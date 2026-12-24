@@ -7,6 +7,11 @@
 
 # People's voices: never commit recordings
 recordings/
+*.webm
+*.wav
+*.m4a
+*.mp4
+*.ogg
 
 # Throwaway experiments from before the app
 first-tests/
@@ -16,6 +21,8 @@ node_modules/
 dist/
 build/
 .wrangler/
+# cf dev keeps local voices and data here
+.cloudflare/
 *.tsbuildinfo
 
 # Tests and logs

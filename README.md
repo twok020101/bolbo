@@ -43,7 +43,9 @@ The puppets and places are drawn beforehand. Your words choose the scenes, and o
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
 
-Bolbo will be a web app that you can add to your home screen (a PWA). We plan to host it on Cloudflare.
+Bolbo will be a web app that you can add to your home screen (a PWA). It will run on Cloudflare.
+
+More detail: [how it is built and why](docs/decisions.md), [formats, addresses and tables](docs/contracts.md), and the [phone test](docs/phone-test.md).
 
 ## The stories
 
