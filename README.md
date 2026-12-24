@@ -1,0 +1,78 @@
+# Bolbo
+
+**Read two minutes of a story. Tell it aloud, and it becomes a puppet video in your own voice.**
+
+People who like your telling can follow you for the next part, and your family can join in. The name joins *bol* ("speak") and *book*. In Bengali, *bolbo* means "I'll tell".
+
+Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
+
+> **Status:** just started. The app isn't in this repo yet, so there is nothing to run. This page describes what we are building.
+
+## How it works
+
+1. **Read** a short part of a story, about two minutes long.
+2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
+3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
+4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
+5. **Share** it with everyone or only with family. The most-liked videos come first in the feed.
+6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
+
+Viewers never have to talk back. Family members who want to can answer the same question by voice, and the answers join into one family video.
+
+## How a telling becomes a video
+
+```mermaid
+flowchart LR
+    V["Your voice"] --> C["Clean up:<br/>pauses, fillers, noise"]
+    V --> S["Saaras:<br/>words with timings"]
+    S --> C
+    S --> M["Sarvam 105B:<br/>a scene for each sentence"]
+    A["Your answer"] --> O["Sarvam 105B:<br/>find the object you named"]
+    O --> F["FLUX:<br/>draw it"]
+    C --> P["Puppet video"]
+    M --> P
+    F --> P
+```
+
+The puppets and places are drawn beforehand. Your words choose the scenes, and only your answer is drawn live.
+
+| Job | Service | Model |
+| --- | --- | --- |
+| Turn speech into words with timings | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4` |
+| Match sentences to scenes, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
+| Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
+| Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
+
+Bolbo will be a web app that you can add to your home screen (a PWA). We plan to host it on Cloudflare.
+
+## The stories
+
+| Story | Author | Parts |
+| --- | --- | --- |
+| Bade Bhai Sahab | Premchand | 3 |
+| Kabuliwala | Rabindranath Tagore | 3 |
+
+Both originals are in the public domain in India. Bolbo uses its own short retellings of them.
+
+## Set up your keys
+
+You will need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai).
+
+```sh
+git clone https://github.com/twok020101/bolbo.git
+cd bolbo
+cp .env.example .env
+```
+
+Then fill in `.env`. Git ignores that file, so your keys stay on your computer. Steps to run the app will be added here with the first working version.
+
+## Ground rules
+
+- **Keys stay on the server.** The browser never sees them.
+- **Voices are private.** Recordings never go into this repo, and nobody's voice is used without their permission.
+- **Real people are never drawn.** Only the story's puppets and objects are.
+- **Likes are real.** We don't make up numbers, even for a demo.
+
+## Licence
+
+[MIT](LICENSE)

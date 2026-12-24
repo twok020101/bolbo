@@ -1,0 +1,30 @@
+# Keys: never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# People's voices: never commit recordings
+recordings/
+
+# Throwaway experiments from before the app
+first-tests/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.wrangler/
+*.tsbuildinfo
+
+# Tests and logs
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
