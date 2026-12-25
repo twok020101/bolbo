@@ -1,0 +1,27 @@
+/* The first screen: two seconds of the story, and then one tap. */
+.b-open .b-stage {
+  flex: 1 0 160px;
+  /* The puppets stay clear of the name. */
+  --tl: 64px;
+}
+.b-open .b-mark {
+  position: absolute;
+  left: 24px;
+  top: calc(22px + env(safe-area-inset-top));
+  height: 34px;
+}
+.b-open .foot {
+  display: grid;
+  gap: 14px;
+  padding: 20px 24px 24px;
+}
+.b-open h1 {
+  font: 800 20px / 1.45 var(--font-ui);
+}
+.b-open h1 span {
+  display: block;
+}
+.b-open .b-btn {
+  min-height: 64px;
+  font-size: 23px;
+}

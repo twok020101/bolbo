@@ -17,6 +17,7 @@ You need to be 18 or over. Use your own phone, with the sound on. Please don't s
 11. Add Bolbo to your home screen. Open it from there and tell the story. Close it completely, open it again, and tell it once more. Did both work?
 12. Share one telling with family only. Send its link to the person who gave you this test.
 13. Delete all your tellings. Are they gone?
+14. Tap Watch, then swipe through three videos without tapping anything. Does each voice start by itself? Is any swipe jerky?
 
 **Send back:** your phone's model, the step numbers that went wrong, and a screen recording of one of them if you can.
 

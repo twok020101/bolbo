@@ -1,0 +1,197 @@
+{
+  "credit": {
+    "hi": "रवींद्रनाथ टैगोर की कहानी, हमारे शब्दों में। भाग 2, दो मिनट",
+    "en": "Rabindranath Tagore’s story, retold by us. Part 2, two minutes"
+  },
+  "text": {
+    "hi": [
+      "पड़ोस के एक आदमी ने रहमत से शॉल ख़रीदी थी। पैसे देने की बारी आई, तो साफ़ झूठ बोल गया। झगड़ा हुआ, और रहमत ने उसे छुरा मार दिया।",
+      "रहमत अब भी ग़ुस्से में चिल्ला रहा है। तभी एक नन्ही आवाज़ आती है, “काबुलीवाला! ओ काबुलीवाला!” उसका चेहरा खिल उठता है। आज उसके पास झोला नहीं है, इसलिए मिनी अपना दूसरा सवाल पूछती है। “तुम {ससुराल|पति या पत्नी के माँ-बाप का घर, और हँसी में जेल} जा रहे हो?” रहमत हँस पड़ता है। “हाँ बिटिया, वहीं तो जा रहा हूँ।”",
+      "रहमत कई साल के लिए जेल चला जाता है। घर के लोग उसे भूल जाते हैं। मिनी भी भूल जाती है।",
+      "अब {शरद|बरसात के बाद का मौसम} के दिन हैं, और घर में {शहनाई|शादी में बजने वाला बाजा} बज रही है। आज मिनी की शादी है। तभी एक आदमी अंदर आता है। न झोला, न वे लंबे बाल, न पहले जैसी ताक़त। पिताजी उसे पहचान नहीं पाते। फिर वह मुस्कुराता है। अरे, यह तो रहमत है! कल शाम ही जेल से छूटा है।",
+      "आज के दिन उसे देखकर पिताजी को अच्छा नहीं लगता। “आज घर में बहुत काम है। फिर कभी आना।”",
+      "रहमत दरवाज़े तक जाता है, फिर रुक जाता है। “बिटिया को एक बार देख लूँ? बस एक पल?” उसे लगता है, मिनी अब भी उतनी ही छोटी है।",
+      "“आज नहीं।”",
+      "वह चला जाता है। फिर ख़ुद ही लौट आता है, हाथ में अंगूर, बादाम और किशमिश लिए। “ये बिटिया को दे दीजिएगा।” पिताजी पैसे निकालने लगते हैं।",
+      "“पैसे रहने दीजिए,” रहमत कहता है। “आपकी एक बेटी है न? मेरे घर पर भी वैसी ही एक बेटी है।”",
+      "वह अपने कुरते के अंदर हाथ डालता है।"
+    ],
+    "en": [
+      "A neighbour bought a shawl from Rahmat and then lied so he wouldn’t have to pay. They fought, and Rahmat struck him with a knife.",
+      "Now he is shouting with anger. Then a small voice calls, “Kabuliwala! Kabuliwala!” His face lights up. He has no bag today, so Mini asks the other question. “Are you going to your {in-laws’ house|the home of your husband’s or wife’s parents, and a joke name for jail}?” Rahmat laughs. “That’s just where I’m going, little one.”",
+      "He goes to jail for years. The family forgets him. Mini forgets him too.",
+      "Now it is autumn, and the wedding {pipes|shehnai, played at weddings} are playing. Today Mini gets married. A man walks in. He has no bag, no long hair, none of his old strength. Her father doesn’t know him, until he smiles. It is Rahmat. He came out of jail last evening.",
+      "Her father is not happy to see him. Not today. “We’re busy. Come another day.”",
+      "Rahmat goes to the door and stops. “Can’t I see the little one, just for a moment?” He thinks she is still small.",
+      "“Not today.”",
+      "He leaves. Then he comes back by himself, holding grapes, almonds and raisins. “Please give her these.” Her father reaches for his money.",
+      "“Don’t give me money,” says Rahmat. “You have a little girl. I have one like her at home.”",
+      "He puts his hand inside his robe."
+    ]
+  },
+  "last": {
+    "hi": "एक छोटा-सा, मैला काग़ज़ निकालता है। और उसे बहुत सँभालकर मेज़ पर खोलता है।",
+    "en": "He takes out a small, dirty piece of paper. Very carefully, he opens it on the table."
+  },
+  "start": {
+    "hi": "फिर सब लोग रहमत को भूल गए…",
+    "en": "And then everyone forgot about Rahmat…"
+  },
+  "question": {
+    "hi": "बचपन में आपको खाने में सबसे ज़्यादा क्या पसंद था?",
+    "en": "What did you love to eat most when you were small?"
+  },
+  "names": ["काबुलीवाला", "मिनी", "रहमत", "टैगोर", "ससुराल", "शहनाई", "शॉल", "किशमिश"],
+  "scenes": [
+    {
+      "id": "street",
+      "when": "After the fight over a shawl, Rahmat is led away with his hands tied; Mini calls out and asks if he is going to his in-laws’ house, and he laughs",
+      "keywords": [
+        "शॉल",
+        "पड़ोस",
+        "झूठ",
+        "झगड़",
+        "लड़ाई",
+        "छुर",
+        "चाकू",
+        "ग़ुस्स",
+        "गुस्स",
+        "चिल्ला",
+        "चेहर",
+        "ससुराल",
+        "पुलिस",
+        "shawl",
+        "neighbour",
+        "neighbor",
+        "lied",
+        "fight",
+        "fought",
+        "knife",
+        "anger",
+        "angry",
+        "face",
+        "in-law",
+        "polic",
+        "padosi",
+        "jhooth",
+        "jhuth",
+        "jhagd",
+        "ladai",
+        "chaku",
+        "gussa",
+        "sasural"
+      ]
+    },
+    {
+      "id": "years",
+      "when": "Rahmat spends years in jail while Mini grows up, and everyone forgets him",
+      "keywords": [
+        "साल",
+        "जेल",
+        "भूल",
+        "बीत",
+        "year",
+        "jail",
+        "prison",
+        "forg",
+        "grew",
+        "grows",
+        "saal",
+        "bhool",
+        "bhul",
+        "beet"
+      ]
+    },
+    {
+      "id": "wedding",
+      "when": "It is Mini’s wedding day; a man with no bag and short hair walks in, and her father recognises Rahmat only by his smile",
+      "keywords": [
+        "शादी",
+        "शहनाई",
+        "शरद",
+        "दुल्हन",
+        "पहचान",
+        "ताक़त",
+        "ताकत",
+        "बाल",
+        "छूट",
+        "wedding",
+        "marri",
+        "pipes",
+        "autumn",
+        "bride",
+        "recogni",
+        "strength",
+        "hair",
+        "shaadi",
+        "shadi",
+        "shehnai",
+        "dulhan",
+        "pehchan",
+        "pahchan"
+      ]
+    },
+    {
+      "id": "refused",
+      "when": "Mini’s father says “not today” and sends him away; Rahmat comes back with grapes, almonds and raisins for her and won’t take money",
+      "keywords": [
+        "काम है",
+        "फिर कभी",
+        "आज नहीं",
+        "रुक",
+        "पल",
+        "लौट",
+        "अंगूर",
+        "बादाम",
+        "किशमिश",
+        "पैसे",
+        "busy",
+        "another day",
+        "not today",
+        "moment",
+        "grape",
+        "almond",
+        "raisin",
+        "money",
+        "comes back",
+        "came back",
+        "kaam hai",
+        "phir kabhi",
+        "aaj nahi",
+        "angoor",
+        "angur",
+        "badam",
+        "kishmish",
+        "paise"
+      ]
+    },
+    {
+      "id": "paper",
+      "when": "Rahmat reaches inside his robe and carefully opens a small, dirty piece of paper on the table",
+      "keywords": [
+        "काग़ज़",
+        "कागज",
+        "मैला",
+        "मैले",
+        "सँभाल",
+        "संभाल",
+        "मेज",
+        "कुरत",
+        "जेब",
+        "paper",
+        "dirty",
+        "careful",
+        "table",
+        "robe",
+        "pocket",
+        "kagaz",
+        "kaagaz",
+        "kagaj",
+        "maila",
+        "sambhal",
+        "mez",
+        "jeb"
+      ]
+    }
+  ]
+}

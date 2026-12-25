@@ -139,6 +139,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["web/design/base.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
     }
   ]
 }

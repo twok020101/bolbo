@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { swingOn } from '../../web/design/parts/swing.ts';
+import { exists, middleOf } from '../../web/design/parts/swipe.ts';
+import { around, orderOf } from '../../web/feed.ts';
+
+describe('the order', () => {
+  it('starts with the shared one, then people they follow, then the most liked', () => {
+    expect(orderOf('s', ['f', 'g'], ['a', 'b'])).toEqual(['s', 'f', 'g', 'a', 'b']);
+    expect(orderOf(undefined, [], ['a', 'b'])).toEqual(['a', 'b']);
+    expect(orderOf(undefined, [], [])).toEqual([]);
+  });
+
+  it('shows nothing twice', () => {
+    expect(orderOf('b', ['f'], ['a', 'b', 'f', 'c'])).toEqual(['b', 'f', 'a', 'c']);
+  });
+});
+
+it('has tellings ready two ahead, and one back for a feed that opens in the middle', () => {
+  const order = [...'abcdefgh'];
+  expect(around(order, 0)).toEqual(['a', 'b', 'c']);
+  expect(around(order, 4)).toEqual(['d', 'e', 'f', 'g']);
+  expect(around(order, 7)).toEqual(['g', 'h']);
+  expect(around(order, 8)).toEqual(['h']);
+});
+
+describe('which reels exist', () => {
+  const built = (at: number, middle?: number) => [...Array(10).keys()].filter((i) => exists(i, at, middle));
+
+  it('builds the first one alone, and its neighbours when it has landed', () => {
+    expect(built(4)).toEqual([4]);
+    expect(built(4, 4)).toEqual([3, 4, 5]);
+  });
+
+  it('keeps the same three during a swipe', () => {
+    expect(built(5, middleOf(4, 5))).toEqual([3, 4, 5]);
+  });
+
+  it('never has more than three, nor an empty one on screen, when swipes come quickly', () => {
+    let middle: number | undefined;
+    for (const at of [1, 2, 3, 4, 3, 2, 1, 0]) {
+      middle = middleOf(middle, at);
+      expect(built(at, middle)).toContain(at);
+      expect(built(at, middle).length).toBeLessThanOrEqual(3);
+    }
+  });
+});
+
+describe('the swing of the puppets', () => {
+  it('follows a swipe, stays within bounds and comes to a stop within a second', () => {
+    let swing = { lean: 0, speed: 0 };
+    const frame = 1 / 60;
+    for (let t = 0; t < 0.3; t += frame) {
+      swing = swingOn(swing, 8, frame);
+      expect(Math.abs(swing.lean)).toBeLessThan(2);
+    }
+    expect(swing.lean).toBeGreaterThan(0.5);
+    for (let t = 0; t < 1; t += frame) swing = swingOn(swing, 0, frame);
+    expect(swing).toEqual({ lean: 0, speed: 0 });
+  });
+});

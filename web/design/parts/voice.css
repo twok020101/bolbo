@@ -1,0 +1,60 @@
+.b-spot {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-top: auto;
+}
+.b-spot[data-away="true"] {
+  visibility: hidden;
+}
+.b-voice {
+  min-width: var(--voice-size);
+  width: max-content;
+  aspect-ratio: 1;
+  padding: 2px 10px 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font: 800 21px / 1.25 var(--font-ui);
+  transition: transform var(--t-tap) var(--e-flick);
+}
+.b-voice:active {
+  transform: scale(0.94);
+}
+
+/* It lands beside the string, just above the button. */
+.b-hint {
+  position: absolute;
+  left: min(50% + 112px, 100% - 60px);
+  top: -94px;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  border-radius: 50%;
+  background: var(--paper);
+  animation: b-hint var(--t-enter);
+  transition: opacity 300ms;
+}
+.b-hint[data-gone="true"] {
+  opacity: 0;
+}
+.b-hint img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+@keyframes b-hint {
+  from {
+    transform: scale(0.3) rotate(-20deg);
+    opacity: 0;
+    animation-timing-function: var(--e-flick);
+  }
+  55% {
+    transform: scale(1.08) rotate(6deg);
+    opacity: 1;
+    animation-timing-function: var(--e-swing);
+  }
+}

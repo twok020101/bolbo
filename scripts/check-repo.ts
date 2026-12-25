@@ -12,7 +12,7 @@ const list = staged
 const secretFile = /(^|\/)(\.env(?!\.example$)[^/]*|\.dev\.vars[^/]*|[^/]+\.(pem|p12|key))$/i;
 const voiceFile = /\.(mp3|wav|webm|ogg|opus|m4a|mp4|aac|flac)$/i;
 // Music and computer voices. A new sound file has to be added here by hand.
-const allowedSound = /^(stories\/[^/]+\/music\.mp3|shared\/sample-voice\.mp3|web\/stage\/silence\.mp3)$/;
+const allowedSound = /^(stories\/[^/]+\/music\.mp3|shared\/sample-voice\.mp3)$/;
 const key =
   /\bsk_[a-z0-9_-]{16,}|\bsk-or-v1-[a-f0-9]{20,}|\bgh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/;
 const filledKey = /^(SARVAM_API_KEY|OPENROUTER_API_KEY|ADMIN_KEY|JUDGE_CODE|CLOUDFLARE_API_TOKEN)=.+/m;

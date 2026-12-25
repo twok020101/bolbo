@@ -45,7 +45,7 @@ flowchart LR
 
 | When | What happens |
 | --- | --- |
-| While they talk | The browser records and counts only speech: up to 45 s, 2 minutes in all |
+| While they talk | The browser records and counts only speech: up to 45 s and the end of that sentence, 2 minutes in all |
 | They stop, and the question appears | The browser cuts the sound at pauses into pieces under 28 s and sends them. The Worker asks Saaras twice at once: `codemix` for captions, `verbatim` only to find fillers. Sarvam 105B then picks a scene for each sentence. The voice is cleaned meanwhile |
 | They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
 | Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
@@ -55,7 +55,7 @@ flowchart LR
 
 **Safe to retry**
 - The browser makes the telling's id. Sending the same request twice never pays twice **[tested]**.
-- Each paid step holds a 40 s lease in D1, and stops after 3 tries.
+- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries.
 - If the connection drops, only the missing piece is sent again, from the phone's memory.
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
@@ -87,7 +87,7 @@ flowchart LR
 
    About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
-3. **Who sees what.** One rule in `db.ts` decides, for every page, voice and picture. Anyone else gets "not found".
+3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
 5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
@@ -120,34 +120,49 @@ One package. Folders follow **where the code runs**, because "is this seen, on t
 ```text
 index.html  package.json  .npmrc  biome.json  vite.config.ts  vitest.config.ts
 playwright.config.ts  tsconfig.json  tsconfig.{base,web,worker,node}.json
-cloudflare.config.ts      Worker name, database, bucket
-.github/workflows/ci.yml  tests on every pull request, deploy on merge
+cloudflare.config.ts      Worker name, database, bucket, fake or real AI
+.github/workflows/ci.yml  tests on every pull request and on main
 .githooks/pre-commit      refuses keys and voices
 web/                      runs in the browser
-  main.tsx  api.ts        addresses of the screens; the only fetch() to our server
-  audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
-                          noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
-  screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
-  stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts  silence.mp3
-  design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
-  lab/                    sound.tsx, and stage.ts (D): test pages for phones
+  main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
+  later.tsx  place.ts     a screen whose code comes when it is opened; where a reader is in the text
+  route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
+  api.ts  store.ts        the only fetch() to our server; a value that screens share
+  words.ts  stories.ts    every word on the screens, in both languages; loads the stories
+  feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
+  mine.ts  film.ts        what became of your tellings; where a family film starts
+  wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
+  audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
+                          send  deliver (sending again) (.ts)
+  screens/                open  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
+                          tell's steps: talk  question  answer  video (.tsx)  steps.ts (what comes next)  mic.ts
+                          the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
+  stage/            (D)   stage.ts (all that the screens use)  player.ts (the clock)  timeline.ts (who moves when)
+                          show  family  actor  captions  card  cutout  sway  motion  files (.ts)  stage.css
+                          music  loop  silence (.ts)
+  design/           (D)   tokens.css  base.css  fonts/  brand/
+                          parts/ (what the screens are made of, each .tsx with its .css)
+                          index.html  bundle.*  components/  tap-through/: the design they were made from
+  lab/                    sound.tsx, and stage.tsx (D): test pages for phones
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
-  routes/                 tellings  feed  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  thing  telling  safety  speak (.ts)
-  paid/                   index.ts (limits, leases, keys)  sarvam.ts  openrouter.ts  fake.ts
-  env.ts  prompts.ts  db.ts  files.ts  guard.ts  delete.ts
-shared/                   telling.ts  story.ts  api.ts  cut.ts  limits.ts  consent.ts
+  routes/                 tellings  make  feed  me  people  family  media  pages  admin (.ts)
+  make/                   transcribe  scenes  thing  telling  safety  speak (.ts), and the parts they use:
+                          sentences  keywords  watchable  allowed  language  ask (.ts)
+  paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
+  db/                     every query: people  tellings  taps  lists  family  spending  owner  common (.ts)
+  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  stories.ts
+shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
-  story.json  part-1.json   text, short version, question, names, scenes, key words
+  story.json  part-1.json   text, short version, question, names, scenes, key words; which parts can be told
   stage-1.json      (D)   backdrop, puppets, props, when each appears
-  pictures/  music.mp3  card-1.jpg   (D)
+  pictures/         (D)   a story without them can only be read
+  music.mp3         (D)   none yet: scripts/make-music.ts makes it
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  try-ai.ts
-                          draw-pictures.ts  make-music.ts (D, with the drawing style)
-tests/                    unit/  worker/  e2e/  ai-cases.json
+scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts  make-music.ts
+tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 ```
@@ -158,21 +173,32 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | --- | --- |
 | A story's words, question or key words | `stories/<name>/part-N.json` |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
-| How puppets move | `web/stage/stage.css` |
+| How puppets move | `web/stage/motion.ts` |
 | Which fillers are cut, or captions that run early | `shared/cut.ts` |
 | How the timer hears speech | `web/audio/loudness.ts` |
-| Music, sound that won't start | `web/stage/player.ts` |
-| What happens after the video | `web/screens/watch.tsx` |
+| Sound that won't start | `web/stage/player.ts` |
+| Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
+| What the app itself says, in both languages | `web/words.ts` |
+| How one part of a screen looks | the part of that name in `web/design/parts/` |
+| Where Close and Back lead | `leave` in `web/route.ts` |
+| When a recording is too short, and what follows each failure | `web/screens/steps.ts` |
+| How the kite flies | `web/design/parts/flight.ts` |
+| What a relative sees who opens a family link | `web/screens/invite.tsx` |
+| The home-screen icon | `web/design/brand/bolbo-icon.svg`, then `node scripts/draw-icons.ts` |
+| What happens after a video in the feed | `web/screens/reel.tsx` |
+| How the feed swipes | `web/design/parts/swipe.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
-| Feed order | `worker/routes/feed.ts` |
+| Feed order | `worker/routes/feed.ts`; what comes before it is in `web/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
+| How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |
+| What is never drawn | `worker/make/allowed.ts` |
 | A limit | the admin page for money; `shared/limits.ts` for lengths and sizes; `worker/paid/index.ts` for prices and retries |
 | What the server sends to the screens | `shared/api.ts` |
-| Who can see a telling | `worker/db.ts` |
+| Who can see a telling | `SEE` in `worker/db/common.ts` |
 | What Delete removes | `worker/delete.ts` |
 
-**Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the names of the controls in `ui.tsx`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.
+**Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the parts in `web/design/parts/`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.
 
 | Pull request | Day | What |
 | --- | --- | --- |
@@ -198,9 +224,9 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 1. `tests/worker/privacy.test.ts`: a stranger gets "not found" for everything in a family telling. Delete leaves nothing behind.
 2. `tests/worker/paid.test.ts`: nothing is paid twice, retries stop, an empty pot refuses.
 3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
-4. `tests/e2e/judge.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
+4. `tests/e2e/tell.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
 
-If time is left: how sentences are split, feed order, and whether every scene has its pictures.
+There are also tests for how sentences are split, the feed's order, whether every scene has its pictures, and each of the other screens in a phone-sized browser.
 
 The fake Sarvam replaces only the network call, so our own checking and retrying are really tested. GitHub runs all of this on each pull request, with no keys.
 
@@ -222,8 +248,8 @@ If the privacy or spending tests fail, the link is not shared.
 
 ## Putting it live
 
-- `main` is what is live. Merging a pull request with passing tests deploys it, through GitHub Actions.
-- That needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
+- `main` is what is live. Merging a pull request with passing tests is meant to deploy it, through GitHub Actions. **Not set up yet:** `ci.yml` only runs the tests, so the owner's computer deploys.
+- It needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
 - The first deploy, the web address, the keys and database changes go through the owner's computer. Such a narrow token can't create a Worker, and the cloud threads' own Cloudflare connection doesn't work with `cf`.
 - There are no separate preview sites. The live site is the test site until 28 December. Its address is not a secret, so the Sarvam and OpenRouter keys are added only in pull request 5, once the limits work.
 - Database changes only add. Rebuilding a table silently erased every like **[tested]**.

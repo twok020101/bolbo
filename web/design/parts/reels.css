@@ -1,0 +1,30 @@
+/* One telling fills the screen, and a swipe brings the next. swipe.ts adds the wheel, the mouse and the keys. */
+.b-reels {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden scroll;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: var(--ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.b-reel {
+  position: relative;
+  height: 100%;
+  /* Not hidden: a browser may still scroll that, to show whatever has the focus. */
+  overflow: clip;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  container-type: size;
+}
+/* Instead of a telling that isn't here. */
+.b-reel > .b-notice {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  background: var(--sky);
+}

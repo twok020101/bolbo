@@ -27,7 +27,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
-- `web/stage/` offers `mount(el, film, { onEnd, onBlocked })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. On `onBlocked`, show Play.
+- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
 
 ## Addresses
 
@@ -36,13 +36,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | Address | Who | What |
 | --- | --- | --- |
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
-| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name |
+| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
 | `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence |
 | `POST /api/tellings/:id/make` | owner | `{cuts, secs, loud, answerAt?, answerText?}`. Returns the `Telling`. The phone plays its own copy at once |
-| `PUT /api/tellings/:id/voice` | owner | The final MP3, 3 MB at most. Written once, never replaced |
+| `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}` |
@@ -51,20 +51,20 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
 | `GET /api/tellings/:id/answers` | see | The family video |
 | `GET /api/media/:id/voice`, `/picture` | see | Supports byte ranges: 206, or 416 past the end |
-| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings |
+| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
-| `POST /api/family/open` | me | `{token}`, sent once by the page `/f#token` |
+| `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
-| `/api/admin/*` | admin key | Approve, hide, limits, stop all spending, judge code, the closing clean-up |
+| `/api/admin/*` | admin key, in the header `x-admin-key` | Approve, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
 ## Limits
 
 | What | Limit |
 | --- | --- |
-| Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all |
+| Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. Check 105B's price on 1 January: its docs call today's price introductory |
-| New people, uploads, hearts, reports | Limited per IP address each minute |
+| New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
 | Reports | 3 per person a day |
 | Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
@@ -87,7 +87,8 @@ Node 22.24, cf 1.4.0, @cloudflare/vite-plugin 2.2.3, vite 8.4.6, vitest 5.1.2, @
 - Keep `vitest.config.ts` separate from `vite.config.ts`.
 - Playwright should start `npx vite`, not `cf dev`, or it never exits.
 - `.npmrc` has `ignore-scripts=true`, so `npm run setup` installs the pre-commit hook.
-- The deploy that first adds the keys needs `cf deploy --secrets-file`, with only the two named keys. Without them it refuses.
+- The four keys are declared in `cloudflare.config.ts` only while `AI` is `'real'`, because Cloudflare refuses a deploy without a declared one. `cf deploy --secrets-file` uploads every line of the file, declared or not, and later deploys keep what is there. README.md has the steps.
+- `/assets/*` is kept for a year, so a missing file there has to be a 404. With `notFoundHandling: 'single-page-application'` it was the page, and a phone would have kept that instead of the script.
 
 ## Database
 
@@ -134,6 +135,7 @@ CREATE TABLE taps (                                    -- kind: heart, ask, repo
   kind TEXT NOT NULL, created_at INTEGER NOT NULL,
   PRIMARY KEY (telling_id, kind, person_id)
 ) STRICT, WITHOUT ROWID;
+CREATE INDEX taps_person ON taps (person_id, telling_id);
 CREATE TABLE follows (
   person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
   teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,

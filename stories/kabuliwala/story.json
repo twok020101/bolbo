@@ -1,0 +1,20 @@
+{
+  "id": "kabuliwala",
+  "title": {
+    "hi": "काबुलीवाला",
+    "en": "Kabuliwala"
+  },
+  "author": {
+    "hi": "रवींद्रनाथ टैगोर",
+    "en": "Rabindranath Tagore"
+  },
+  "original": {
+    "url": "https://gutenberg.org/files/33525/33525-h/33525-h.htm",
+    "label": {
+      "hi": "पूरी कहानी, अंग्रेज़ी अनुवाद में",
+      "en": "The whole story, translated from Bengali"
+    }
+  },
+  "parts": 3,
+  "tellable": []
+}

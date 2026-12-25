@@ -1,0 +1,305 @@
+import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
+import type { Feed } from '../../shared/api.ts';
+import { words } from '../../web/words.ts';
+import { Person } from './person.ts';
+
+declare global {
+  interface Window {
+    /** Every <audio> that was ever told to play. */
+    sounds: Set<HTMLMediaElement>;
+  }
+}
+
+const { watch: say, trouble, part, readPart } = words.en;
+
+let meera: Person;
+let rohan: Person;
+let zoya: Person;
+/** Their Part 1, most liked first. */
+let order: string[] = [];
+let meeraNext = '';
+
+/** Someone new with this name. `page.request` makes it the person at that page. */
+const teller = async (name: string, home = '', browser?: APIRequestContext) =>
+  new Person(browser ?? (await request.newContext()), home).join(name);
+
+test.beforeAll(async ({ baseURL }) => {
+  [meera, rohan, zoya] = await Promise.all([
+    teller('Meera', baseURL),
+    teller('Rohan', baseURL),
+    teller('Zoya', baseURL),
+  ]);
+  // The least liked is told first, because a new telling gets a good place too.
+  const last = await zoya.tell({ voice: 'bolbo', audience: 'everyone' });
+  const second = await rohan.tell({ voice: 'own', audience: 'everyone' });
+  const first = await meera.tell({ secs: 4, audience: 'everyone' });
+  meeraNext = await meera.tell({ part: 2, audience: 'everyone' });
+  order = [first, second, last];
+  await Promise.all([rohan.tap('heart', first), zoya.tap('heart', first, second)]);
+});
+
+/** Everyone's tests share one database, so the feed is cut down to what this file told. */
+async function open(page: Page, path = '/watch', ids = order) {
+  await page.route('**/api/feed', async (route) => {
+    const feed: Feed = await (await route.fetch()).json();
+    const ours = (id: string) => ids.includes(id);
+    await route.fulfill({
+      json: { ids: feed.ids.filter(ours), first: feed.first.filter(({ telling }) => ours(telling.id)) },
+    });
+  });
+  await page.goto(path);
+}
+
+const reel = (page: Page) => page.locator('.b-reel:not([inert])');
+const fold = (page: Page) => reel(page).locator('.b-flap');
+const link = (page: Page, name: string) => reel(page).getByRole('button', { name, exact: true });
+/** The scrolling has stopped, so exactly one reel can be used. */
+const lands = (page: Page, name: string) =>
+  expect(reel(page).locator('.b-byline b')).toHaveText([name], { timeout: 10_000 });
+
+/**
+ * Something on the page under the video, once that page has stopped moving. Playwright tries to scroll to a button that
+ * moves, and here that would bring the next reel.
+ */
+async function choose(page: Page, name: string) {
+  await expect(link(page, name)).toBeVisible();
+  await reel(page)
+    .locator('.floorpage')
+    .evaluate((sheet) =>
+      Promise.allSettled(sheet.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+    );
+  await link(page, name).click();
+}
+
+async function swipe(page: Page, reels: 1 | -1 = 1) {
+  const phone = await page.context().newCDPSession(page);
+  const gesture = {
+    x: 200,
+    y: 400,
+    yDistance: -300 * reels,
+    speed: 2000,
+    gestureSourceType: 'touch' as const,
+  };
+  await phone.send('Input.synthesizeScrollGesture', gesture);
+}
+
+test('a swipe brings the next most liked, and only the reel on screen plays', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.sounds = new Set();
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      window.sounds.add(this);
+      return play.call(this);
+    };
+  });
+  /** How many <audio> were ever used, and what is playing now. */
+  const sound = () =>
+    page.evaluate(() => [
+      window.sounds.size,
+      ...[...window.sounds].filter((audio) => !audio.paused).map((audio) => audio.src),
+    ]);
+
+  await open(page);
+  await lands(page, 'Meera');
+  await reel(page).locator('.b-stage').click(); // in case this browser wants a tap before it plays sound
+  await expect(page).toHaveURL(`/t/${order[0]}`);
+
+  await swipe(page);
+  await lands(page, 'Rohan');
+  await expect(page).toHaveURL(`/t/${order[1]}`);
+  // Its voice was fetched while the first one played.
+  await expect.poll(sound).toEqual([1, expect.stringMatching(/^blob:/)]);
+  await expect(page.locator('.b-watch')).toHaveCount(3);
+  await expect(page.locator('.b-reel[inert] .b-play:visible')).toHaveCount(0);
+
+  await swipe(page);
+  await lands(page, 'Zoya');
+  await expect(reel(page).locator('.b-byline')).toContainText(say.typed);
+  await swipe(page, -1);
+  await lands(page, 'Rohan');
+});
+
+test('the count shows only after a tap on the heart, and stays after swiping back', async ({ page }) => {
+  await open(page);
+  await lands(page, 'Meera');
+  const heart = reel(page).locator('.b-heart');
+  await expect(heart).toHaveText('');
+  await heart.click();
+  await expect(heart).toHaveText(say.liked(2));
+  await expect
+    .poll(async () => (await meera.me()).tellings.find(({ id }) => id === order[0])?.hearts)
+    .toBe(3);
+
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Rohan');
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Zoya');
+  await page.keyboard.press('ArrowUp');
+  await lands(page, 'Rohan');
+  await page.keyboard.press('ArrowUp');
+  await lands(page, 'Meera');
+  await expect(heart).toHaveText(say.liked(2));
+  await heart.click();
+  await expect(heart).toHaveText('');
+});
+
+test('a heart that did not arrive is taken back, and the page says why', async ({ page }) => {
+  await open(page);
+  await lands(page, 'Meera');
+  await page.route('**/heart', (route) => route.abort());
+  await reel(page).locator('.b-heart').click();
+  await expect(reel(page).getByRole('alert')).toContainText(trouble.offline[0]);
+  await expect(reel(page).locator('.b-heart')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('after Follow, their next part is the first reel', async ({ page }) => {
+  await open(page);
+  await lands(page, 'Meera');
+  await reel(page).getByRole('button', { name: say.follow }).click();
+  await expect(reel(page).getByRole('button', { name: say.following })).toBeVisible();
+  await expect(async () => {
+    await page.goto('/watch');
+    await expect(page).toHaveURL(`/t/${meeraNext}`, { timeout: 1000 });
+  }).toPass();
+  await lands(page, 'Meera');
+  await expect(reel(page).locator('.b-byline')).toContainText(part(2));
+});
+
+test('the fold comes up at the end, opens the next page, and back returns to the same reel', async ({
+  page,
+}) => {
+  await open(page, `/t/${order[1]}`);
+  await lands(page, 'Rohan');
+  await expect(reel(page).locator('.b-watch[data-page=up]')).toBeVisible({ timeout: 10_000 });
+  await expect(fold(page)).toHaveText(say.next);
+  await fold(page).click();
+  await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/2/);
+  await expect.poll(async () => (await rohan.me()).tellings[0]?.asks).toBe(1);
+  await page.goBack();
+  await lands(page, 'Rohan');
+});
+
+test('a shared link opens that telling, with the feed below it', async ({ page }) => {
+  await open(page, `/t/${order[2]}`);
+  await lands(page, 'Zoya');
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Meera');
+});
+
+test('when the phone wants a tap before it plays sound, a puppet is already there', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+  });
+  await open(page, `/t/${order[2]}`);
+  await expect(reel(page).locator('.b-play')).toBeVisible();
+  await expect(reel(page).locator('.b-stage .b-actor').first()).toBeInViewport();
+});
+
+test('a shared telling that is gone says so, and the feed is below it', async ({ page }) => {
+  await open(page, `/t/${crypto.randomUUID()}`);
+  await expect(reel(page).getByRole('alert')).toContainText(trouble.gone[0]);
+  await link(page, say.nextVideo).click();
+  await lands(page, 'Meera');
+});
+
+test('the feed ends with the story, not with another video', async ({ page }) => {
+  await open(page, '/watch', order.slice(0, 1));
+  await lands(page, 'Meera');
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 300);
+  await expect(reel(page).getByRole('heading', { name: say.yourTurn })).toBeVisible();
+  await expect(reel(page).locator('.b-asker .b-actor')).toBeVisible();
+  await expect(page.locator('.b-reel')).toHaveCount(2);
+  await reel(page)
+    .getByRole('button', { name: readPart(1) })
+    .click();
+  await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/1/);
+});
+
+test('an empty feed invites the first voice', async ({ page }) => {
+  await open(page, '/watch', []);
+  await expect(page.getByRole('heading', { name: say.yourTurn })).toBeVisible();
+  await expect(page.getByText(say.first)).toBeVisible();
+});
+
+test('without a connection it says so, and tries again', async ({ page }) => {
+  await open(page, '/watch', order);
+  await page.route('**/api/feed', (route) => route.abort(), { times: 1 });
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText(trouble.offline[0]);
+  await page.getByRole('button', { name: trouble.again }).click();
+  await lands(page, 'Meera');
+});
+
+test('your own telling has no heart, and Delete asks once', async ({ page, baseURL }) => {
+  const me = await teller('Kabir', baseURL, page.request);
+  const mine = await me.tell({ audience: 'everyone' });
+  await open(page, `/t/${mine}`);
+  await lands(page, words.en.me.you);
+  await expect(reel(page).locator('.b-heart, .b-follow')).toHaveCount(0);
+  await link(page, say.more).click();
+  await choose(page, say.remove);
+  await expect(reel(page).getByRole('alert')).toContainText(say.sure.remove);
+  await choose(page, say.yes.remove);
+  await expect(reel(page).getByRole('alert')).toContainText(trouble.gone[0]);
+  expect((await me.me()).tellings).toEqual([]);
+});
+
+test('a tap on More before the first reel has landed is not undone', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, watching) => {
+      if (!document.querySelector('.b-watch .b-play')) return; // the stage isn't built yet
+      watching.disconnect();
+      document.querySelector<HTMLElement>('.more')?.click();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await open(page);
+  await expect(page.locator('.b-watch')).toHaveCount(2); // so it has landed
+  await page.waitForTimeout(300);
+  // Looks only once, because the page also comes up when the video ends.
+  expect(await reel(page).locator('.b-watch').getAttribute('data-page')).toBe('up');
+});
+
+test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {
+  const reported = await zoya.tell({ audience: 'everyone' });
+  await open(page, `/t/${reported}`);
+  await lands(page, 'Zoya');
+  await link(page, say.more).click();
+  await choose(page, say.report);
+  await choose(page, say.yes.report);
+  await expect(reel(page).getByRole('alert')).toContainText(words.en.trouble.reported[0]);
+  expect((await page.request.get(`/api/tellings/${reported}`)).status()).toBe(404);
+});
+
+test.describe('on a laptop', () => {
+  test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
+
+  test('the page lies open beside the reels, and the fold opens the next part there', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    const beside = page.locator('.right');
+    await expect(beside.locator('.last')).toBeInViewport();
+    await expect(page.locator('.b-flap:visible')).toHaveCount(1);
+    const before = await beside.locator('p').first().textContent();
+    await beside.getByRole('button', { name: say.next }).click();
+    await expect(beside.locator('p').first()).not.toHaveText(before ?? '');
+    await expect(beside.getByRole('button', { name: words.en.read.tellIt })).toBeAttached();
+
+    await page.mouse.move(300, 500);
+    await page.mouse.down();
+    await page.mouse.move(300, 300);
+    await page.mouse.up();
+    await lands(page, 'Rohan');
+    await expect(beside.locator('p').first()).toHaveText(before ?? '');
+  });
+});
+
+test('with less movement a reel is there at once, and the fold leads straight on', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await lands(page, 'Meera');
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Rohan');
+  await fold(page).click();
+  await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/2/);
+});

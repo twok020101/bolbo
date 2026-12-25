@@ -1,0 +1,97 @@
+import type { PotSize, PotState } from '../../shared/admin.ts';
+import { today } from './common.ts';
+
+/** What keeps the costs down: five tellings a day, one payment for each step, and pots of money. */
+
+export type Pot = 'public' | 'judge' | 'testing';
+
+export type Purse = `${'sarvam' | 'draw'}:${Pot}`;
+
+const START = `UPDATE people SET made=(CASE WHEN day=?2 THEN made ELSE 0 END)+1, day=?2
+WHERE id=?1 AND (pot='testing' OR (CASE WHEN day=?2 THEN made ELSE 0 END)<5) RETURNING pot`;
+
+const LEASE = `INSERT INTO jobs (telling_id,step,lease) VALUES (?1,?2,?3+40000)
+ON CONFLICT DO UPDATE SET lease=?3+40000, tries=tries+1 WHERE done=0 AND lease<?3 AND tries<?4 RETURNING tries`;
+
+const RESERVE = `UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3, day=?2, total_used=total_used+?3
+WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
+  AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used`;
+
+/** Counts one telling towards today's five. False when they are used up. */
+export async function countTelling(db: D1Database, me: string): Promise<boolean> {
+  return (await db.prepare(START).bind(me, today()).first()) !== null;
+}
+
+/** The same as in START. */
+const TELLINGS_A_DAY = 5;
+
+/** How many more tellings they can start today. The testing pot never runs out. */
+export async function tellingsLeft(db: D1Database, me: string): Promise<number> {
+  const made = await db
+    .prepare(`SELECT made FROM people WHERE id=?1 AND day=?2 AND pot<>'testing'`)
+    .bind(me, today())
+    .first<number>('made');
+  return Math.max(0, TELLINGS_A_DAY - (made ?? 0));
+}
+
+/** Takes a paid step for 40 s. Null when it is done, already running, or out of tries. */
+export async function lease(
+  db: D1Database,
+  telling: string,
+  step: string,
+  tries = 3,
+): Promise<number | null> {
+  return db.prepare(LEASE).bind(telling, step, Date.now(), tries).first<number>('tries');
+}
+
+export async function finishStep(db: D1Database, telling: string, step: string): Promise<void> {
+  await db.prepare('UPDATE jobs SET done=1 WHERE telling_id=?1 AND step=?2').bind(telling, step).run();
+}
+
+/** Lets go of a step that failed, so that it can be tried again at once. `tries` is what lease() returned. */
+export async function releaseStep(
+  db: D1Database,
+  telling: string,
+  step: string,
+  tries: number,
+): Promise<void> {
+  await db
+    .prepare('UPDATE jobs SET lease=0 WHERE telling_id=?1 AND step=?2 AND tries=?3 AND done=0')
+    .bind(telling, step, tries)
+    .run();
+}
+
+export async function isRunning(db: D1Database, telling: string, step: string): Promise<boolean> {
+  const running = await db
+    .prepare('SELECT 1 FROM jobs WHERE telling_id=?1 AND step=?2 AND done=0 AND lease>=?3')
+    .bind(telling, step, Date.now())
+    .first();
+  return running !== null;
+}
+
+/** Sets money aside before it is spent. False when the pot is empty or switched off. */
+export async function reserve(db: D1Database, purse: Purse, most: number): Promise<boolean> {
+  return (await db.prepare(RESERVE).bind(purse, today(), most).first()) !== null;
+}
+
+export async function pots(db: D1Database): Promise<PotState[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT id, enabled, CASE WHEN day=?1 THEN day_used ELSE 0 END AS dayUsed, day_cap AS dayCap,
+         total_used AS totalUsed, total_cap AS totalCap FROM pots ORDER BY id DESC`,
+    )
+    .bind(today())
+    .all<PotState>();
+  return results;
+}
+
+/** False when there is no such pot. */
+export async function resizePot(db: D1Database, id: string, size: PotSize): Promise<boolean> {
+  const sql = 'UPDATE pots SET day_cap=?2, total_cap=?3 WHERE id=?1 RETURNING id';
+  return (await db.prepare(sql).bind(id, size.dayCap, size.totalCap).first()) !== null;
+}
+
+/** Stops or restarts every paid call, at once. */
+export async function allowSpending(db: D1Database, allowed: boolean): Promise<void> {
+  await db.prepare('UPDATE pots SET enabled=?1').bind(Number(allowed)).run();
+}

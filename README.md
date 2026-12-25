@@ -6,7 +6,11 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status:** being built. Until the app is ready, you can tap through the design: open `web/design/tap-through/index.html` in your browser. This page describes what we are building.
+> **Status, 25 December 2026.** The whole loop below runs on your own computer: read, tell, answer, watch, share, the feed and the family video. What to know before you try it:
+>
+> - **The AI is switched off, so no voice is understood yet.** You hear your own voice, cleaned up, but the captions, the scenes and the drawing are made-up samples. That costs nothing and needs no keys.
+> - There is no music yet, only the script that makes it.
+> - The whole loop has been tested only in a computer's browser, not yet on phones.
 
 ## How it works
 
@@ -40,39 +44,31 @@ The puppets and places are drawn beforehand. Your words choose the scenes, and o
 | --- | --- | --- |
 | Turn speech into words with timings | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4` |
 | Match sentences to scenes, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
+| Check a telling before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
+| Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
 
-Bolbo will be a web app that you can add to your home screen (a PWA). It will run on Cloudflare.
+Bolbo is a web app that you can add to your home screen (a PWA). It is made to run on Cloudflare.
 
 More detail: [how it is built and why](docs/decisions.md), [formats, addresses and tables](docs/contracts.md), the [design](docs/design.md), and the [phone test](docs/phone-test.md).
 
 ## The stories
 
-| Story | Author | Parts |
-| --- | --- | --- |
-| Bade Bhai Sahab | Premchand | 3 |
-| Kabuliwala | Rabindranath Tagore | 3 |
+| Story | Author | Parts | What you can do |
+| --- | --- | --- | --- |
+| Bade Bhai Sahab | Premchand | 3 | Read and tell |
+| Kabuliwala | Rabindranath Tagore | 3 | Only read. It has no puppets yet |
 
 Both originals are in the public domain in India. Bolbo uses its own short retellings of them.
 
-## Set up your keys
+## Run it
 
-You will need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai).
+You need Node 22.19 or newer. You don't need any keys.
 
 ```sh
 git clone https://github.com/twok020101/bolbo.git
 cd bolbo
-cp .env.example .env
-```
-
-Then fill in `.env`. Git ignores that file, so your keys stay on your computer. You can skip the keys at first: without them the app runs on made-up answers and costs nothing.
-
-## Run it
-
-You need Node 22.19 or newer.
-
-```sh
 npm ci
 npm run setup   # adds a check that refuses to commit keys and voices
 npm run dev     # opens on http://localhost:5173
@@ -83,7 +79,42 @@ npm run dev     # opens on http://localhost:5173
 | `npm run build` | Builds the app and makes the types that `check` needs |
 | `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
-| `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone |
+| `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
+| `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
+| `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
+| `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04 |
+
+## Set up your keys
+
+The last two commands use the real services. They need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai) in a file named `.env`, which Git ignores:
+
+```sh
+cp .env.example .env
+```
+
+Tests and `npm run dev` always use made-up answers and cost nothing, with or without keys.
+
+## Put it live
+
+From the owner's computer:
+
+```sh
+npx cf d1 list --name bolbo-db    # shows the database's id
+npx cf d1 migrations apply <id>   # when there is something new in migrations/
+npx cf deploy
+```
+
+**Switch on the real AI, once**
+
+1. In Sarvam, set "No retention" and turn training off. In OpenRouter, give the key a limit of $5.
+2. Fill in all four lines of `.env`. Then `npm run try-ai` shows whether the Sarvam key works.
+3. In `cloudflare.config.ts`, change `AI` to `'real'`. Tests and `npm run dev` stay on made-up answers.
+4. Run `npx cf deploy --secrets-file .env`. Cloudflare keeps the four values, so every later deploy is `npx cf deploy` again. If one of them was never set, Cloudflare refuses the deploy and names it.
+5. Open `/admin` with your `ADMIN_KEY` and tap "Use the testing pot in this browser". Tell a story in that browser: the captions must be your own words now.
+6. Tidy up on the same page. Hide the posts from before, because their captions are made up and nothing checked them. The made-up calls were counted as money too, so raise each "In all" limit by what was used.
+7. The judges' link is the app's address with `/#judge=` and your `JUDGE_CODE` after it.
+
+"Stop all paid calls" on the admin page works at once. Watching goes on, and whoever tells a story hears that Bolbo is full for today.
 
 ## Ground rules
 

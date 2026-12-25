@@ -7,9 +7,9 @@ Bolbo is read, tell, watch, read on. A person reads two minutes of a story, tell
 - `web/design/tap-through/index.html` to tap through the whole loop, reels included
 - `web/design/index.html` for every colour, type style and part
 
-In the samples, the tellers, their likes and the listening are made up, and there is no sound. None of that goes into the app.
+In the samples, the tellers, their likes and the listening are made up, and there is no sound. None of that is in the app.
 
-This page holds the rules. Each part has its own short page in [`web/design/components/`](../web/design/components), and [`web/design/README.md`](../web/design/README.md) says how it all moves into the app.
+This page holds the rules. Each part has its own short page in [`web/design/components/`](../web/design/components), and [`web/design/README.md`](../web/design/README.md) says what the app uses and what is only the design.
 
 ## The five rules
 1. **Every element has a job.** Before adding one, finish this sentence: "Without this, the person cannot ___." If you can't, leave it out.

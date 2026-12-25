@@ -1,0 +1,590 @@
+{
+  "scenes": {
+    "study": [
+      {
+        "id": "books",
+        "picture": "books",
+        "x": 2,
+        "y": 18,
+        "h": 23,
+        "enter": "drop",
+        "on": ["किताब", "कॉपी", "book", "kitab", "copy", "पढ़", "study", "studi", "read", "padh"],
+        "by": 1.4,
+        "acts": [
+          {
+            "move": "slip",
+            "on": ["थक", "नींद", "tired", "sleep", "thak", "neend"],
+            "by": 7
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "elder",
+        "picture": "brother-study",
+        "x": 24,
+        "y": 18,
+        "h": 38.6,
+        "rod": true,
+        "enter": "right",
+        "voice": true,
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["पढ़", "study", "studi", "read", "padh"]
+          },
+          {
+            "move": "lean",
+            "on": ["किताब", "कॉपी", "book", "kitab", "copy"],
+            "by": 3.2
+          },
+          {
+            "move": "wag",
+            "on": ["चिड़िय", "तस्वीर", "कुत्त", "बिल्ल", "bird", "draw", "picture", "chidiy", "tasveer", "kutt"],
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "wag"]
+      },
+      {
+        "id": "fly",
+        "picture": "butterflies",
+        "x": 8,
+        "top": 13,
+        "h": 18.8,
+        "enter": "drift",
+        "on": ["चिड़िय", "तस्वीर", "कुत्त", "बिल्ल", "bird", "draw", "picture", "chidiy", "tasveer", "kutt"],
+        "by": 4.6,
+        "acts": [
+          {
+            "move": "flutter",
+            "by": 6.2
+          },
+          {
+            "move": "lift",
+            "by": 9.6
+          }
+        ],
+        "idle": ["flutter"]
+      }
+    ],
+    "field": [
+      {
+        "id": "boy",
+        "picture": "boy-run",
+        "x": 20,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["मैदान", "खेल", "बाहर", "field", "play", "ground", "outside", "maidan", "khel", "bahar"],
+            "by": 1.8
+          },
+          {
+            "move": "hop",
+            "on": ["फ़ुटबॉल", "गेंद", "football", "ball", "gend"]
+          }
+        ],
+        "idle": ["hop", "wag"]
+      },
+      {
+        "id": "ball",
+        "picture": "football",
+        "x": 57,
+        "y": 18,
+        "h": 12.2,
+        "enter": "press",
+        "on": ["फ़ुटबॉल", "गेंद", "football", "ball", "gend"],
+        "by": 1.6,
+        "acts": [
+          {
+            "move": "kick",
+            "on": [
+              "तितल",
+              "काग़ज़",
+              "butterfl",
+              "paper",
+              "titli",
+              "titl",
+              "kagaz",
+              "kaagaz",
+              "kick",
+              "goal",
+              "लात",
+              "मार",
+              "फिर",
+              "then",
+              "phir"
+            ],
+            "by": 3.2
+          },
+          {
+            "move": "off-right",
+            "by": 6.6
+          }
+        ],
+        "idle": ["hop"]
+      },
+      {
+        "id": "fly",
+        "picture": "butterflies",
+        "x": 56,
+        "top": 13,
+        "h": 18.8,
+        "enter": "drift",
+        "on": ["तितल", "काग़ज़", "butterfl", "paper", "titli", "titl", "kagaz", "kaagaz"],
+        "by": 4,
+        "acts": [
+          {
+            "move": "flutter",
+            "on": [
+              "तितल",
+              "काग़ज़",
+              "butterfl",
+              "paper",
+              "titli",
+              "titl",
+              "kagaz",
+              "kaagaz",
+              "उड़",
+              "हवा",
+              "आसमान",
+              "fly",
+              "flies",
+              "flying",
+              "wind",
+              "sky",
+              "ud",
+              "uda",
+              "hawa",
+              "aasman",
+              "asman"
+            ],
+            "by": 5.4
+          }
+        ],
+        "idle": ["flutter", "wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-tiptoe",
+        "x": 22,
+        "y": 18,
+        "h": 41.4,
+        "rod": true,
+        "enter": "press",
+        "on": ["पकड़", "धीरे", "catch", "slow", "pakad", "dheere"],
+        "by": 7.4,
+        "voice": true,
+        "acts": [
+          {
+            "move": "creep",
+            "by": 8.8
+          }
+        ],
+        "idle": ["hop", "nod"]
+      }
+    ],
+    "scolding": [
+      {
+        "id": "elder",
+        "picture": "brother-scold",
+        "x": 8,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["कहाँ", "where", "kahan", "kaha"],
+            "by": 1.8
+          },
+          {
+            "move": "wag",
+            "on": ["डाँट", "गुस्स", "चिल्ला", "scold", "angry", "shout", "daant", "dant", "gussa", "chilla"],
+            "by": 3.6
+          },
+          {
+            "move": "lean",
+            "on": [
+              "सिर",
+              "चुप",
+              "जवाब",
+              "head",
+              "quiet",
+              "silent",
+              "answer",
+              "sir",
+              "chup",
+              "jawab",
+              "रोता",
+              "रोत",
+              "रोने",
+              "रोया",
+              "रोना",
+              "रो",
+              "आँसू",
+              "cry",
+              "cried",
+              "tear",
+              "rone",
+              "roya",
+              "rota",
+              "rone",
+              "aansu"
+            ],
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "nod", "lean"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.5,
+        "acts": [
+          {
+            "move": "look",
+            "on": ["कहाँ", "where", "kahan", "kaha"],
+            "by": 1.8
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-down",
+        "x": 62,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "press",
+        "on": [
+          "सिर",
+          "चुप",
+          "जवाब",
+          "head",
+          "quiet",
+          "silent",
+          "answer",
+          "sir",
+          "chup",
+          "jawab",
+          "रोता",
+          "रोत",
+          "रोने",
+          "रोया",
+          "रोना",
+          "रो",
+          "आँसू",
+          "cry",
+          "cried",
+          "tear",
+          "rone",
+          "roya",
+          "rota",
+          "rone",
+          "aansu",
+          "डाँट",
+          "गुस्स",
+          "चिल्ला",
+          "scold",
+          "angry",
+          "shout",
+          "daant",
+          "dant",
+          "gussa",
+          "chilla"
+        ],
+        "by": 2.8,
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["सिर", "चुप", "जवाब", "head", "quiet", "silent", "answer", "sir", "chup", "jawab"],
+            "by": 4.4
+          },
+          {
+            "move": "sob",
+            "on": [
+              "रोता",
+              "रोत",
+              "रोने",
+              "रोया",
+              "रोना",
+              "रो",
+              "आँसू",
+              "cry",
+              "cried",
+              "tear",
+              "rone",
+              "roya",
+              "rota",
+              "rone",
+              "aansu"
+            ],
+            "by": 7
+          }
+        ],
+        "idle": ["droop", "sob"]
+      },
+      {
+        "id": "ball",
+        "picture": "football",
+        "x": 42,
+        "y": 18,
+        "h": 12.2,
+        "enter": "right",
+        "on": ["फ़ुटबॉल", "गेंद", "football", "ball", "gend", "खेल", "play", "game", "khel"],
+        "by": 6,
+        "acts": [
+          {
+            "move": "hop",
+            "by": 7.6
+          }
+        ],
+        "idle": ["hop", "wag"]
+      }
+    ],
+    "timetable": [
+      {
+        "id": "plan",
+        "picture": "timetable",
+        "x": 5,
+        "top": 14,
+        "h": 34.4,
+        "enter": "hang",
+        "hang": true,
+        "on": ["टाइम", "टेबल", "टेबिल", "timetable", "time", "schedule", "plan", "routine"],
+        "by": 0.7,
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["पढ़", "study", "studi", "read", "padh", "हर", "घंट", "every", "hour", "har", "ghant"],
+            "by": 2.6
+          },
+          {
+            "move": "slip",
+            "on": [
+              "ख़त्म",
+              "टूट",
+              "नहीं",
+              "finish",
+              "over",
+              "broke",
+              "fail",
+              "khatam",
+              "khatm",
+              "toot",
+              "tod",
+              "nahi"
+            ],
+            "by": 5.6
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "voice": true,
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["बना", "made", "make", "bana"],
+            "by": 1.8
+          },
+          {
+            "move": "nod",
+            "on": ["पढ़", "study", "studi", "read", "padh"]
+          }
+        ],
+        "idle": ["look", "hop", "nod"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-tiptoe",
+        "x": 42,
+        "y": 18,
+        "h": 41.4,
+        "rod": true,
+        "enter": "press",
+        "on": [
+          "चुपके",
+          "भाग",
+          "निकल",
+          "पहले",
+          "sneak",
+          "slip",
+          "escape",
+          "first",
+          "chupke",
+          "bhaag",
+          "bhag",
+          "nikal",
+          "pehle",
+          "pahle",
+          "मैदान",
+          "खेल",
+          "बाहर",
+          "field",
+          "play",
+          "ground",
+          "outside",
+          "maidan",
+          "khel",
+          "bahar"
+        ],
+        "by": 4.2,
+        "voice": true,
+        "acts": [
+          {
+            "move": "creep",
+            "on": [
+              "चुपके",
+              "भाग",
+              "निकल",
+              "पहले",
+              "sneak",
+              "slip",
+              "escape",
+              "first",
+              "chupke",
+              "bhaag",
+              "bhag",
+              "nikal",
+              "pehle",
+              "pahle",
+              "मैदान",
+              "खेल",
+              "बाहर",
+              "field",
+              "play",
+              "ground",
+              "outside",
+              "maidan",
+              "khel",
+              "bahar"
+            ],
+            "by": 6.4
+          }
+        ],
+        "idle": ["nod", "hop"]
+      },
+      {
+        "id": "ball",
+        "picture": "football",
+        "x": 4,
+        "y": 18,
+        "h": 12.2,
+        "enter": "left",
+        "on": ["फ़ुटबॉल", "गेंद", "football", "ball", "gend"],
+        "by": 8,
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["फ़ुटबॉल", "गेंद", "football", "ball", "gend"],
+            "by": 9.4
+          }
+        ],
+        "idle": ["hop", "wag"]
+      }
+    ],
+    "results": [
+      {
+        "id": "board",
+        "picture": "noticeboard",
+        "x": 14,
+        "y": 18,
+        "h": 38,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["फ़ेल", "fail", "पास", "pass", "नतीज", "रिज़ल्ट", "नोटिस", "result", "notice", "natij"],
+            "by": 2.4
+          }
+        ],
+        "idle": ["nod"]
+      },
+      {
+        "id": "elder",
+        "picture": "brother",
+        "x": 2,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "on": ["दोनों", "भाई", "भैया", "both", "brother", "two", "dono", "bhai", "bhaiya"],
+        "by": 2.6,
+        "voice": true,
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["फ़ेल", "fail", "पास", "pass"],
+            "by": 4.4
+          }
+        ],
+        "idle": ["look", "nod", "lean"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 75,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "flip": true,
+        "on": ["दोनों", "भाई", "भैया", "both", "brother", "two", "dono", "bhai", "bhaiya"],
+        "by": 3.4,
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["फ़ेल", "fail", "पास", "pass"],
+            "by": 5.4
+          }
+        ],
+        "idle": ["look", "hop", "nod"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "elder",
+      "picture": "brother-scold",
+      "x": 4,
+      "y": 18,
+      "h": 57.8,
+      "rod": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "wag",
+          "by": 1.7
+        }
+      ],
+      "idle": ["nod", "wag", "lean"]
+    }
+  ],
+  "hint": "football",
+  "art": {
+    "1": "brother-study",
+    "6": "boy-run"
+  }
+}

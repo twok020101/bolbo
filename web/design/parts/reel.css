@@ -1,0 +1,139 @@
+/* The video, then the edge of the page it was told from. The page comes up when the telling ends. */
+.b-watch {
+  --edge: calc(80px + env(safe-area-inset-bottom));
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+}
+.b-watch .vid {
+  position: absolute;
+  inset: 0 0 var(--edge);
+  transform-origin: 50% 0;
+}
+.b-watch .b-stage {
+  position: absolute;
+  inset: 0;
+  --cap: 84px;
+  --fl: max(28cqh, 184px);
+  /* Things that hang stay clear of the teller's name. */
+  --tl: 76px;
+}
+.b-watch .vid:has(small) .b-stage {
+  --tl: 96px;
+}
+.b-watch .vid > .b-heart {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.b-watch .more {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  min-width: 56px;
+  height: 56px;
+  padding: 2px 16px 0;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-paper);
+  font-weight: 800;
+}
+/* A phone on its side: the words and the buttons share one line. */
+@container (max-height: 400px) and (min-width: 480px) {
+  .b-watch .b-stage {
+    --cap: 16px;
+    --fl: 72px;
+  }
+  .b-watch .b-cap {
+    left: 100px;
+    right: 88px;
+  }
+}
+/* Large text: who liked it goes on two lines, and leaves room for the button beside it. */
+@container (max-width: 280px) {
+  .b-watch .vid > .b-heart {
+    right: 8px;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .b-watch .vid > .b-heart span {
+    max-width: 62px;
+  }
+  .b-watch .more {
+    left: 8px;
+    padding-inline: 8px;
+  }
+}
+
+.b-watch .floorpage {
+  position: absolute;
+  inset: calc(100% - var(--edge)) 0 auto;
+  z-index: 2;
+  height: 100%;
+  background: var(--paper);
+}
+.b-watch .peek {
+  padding: 16px 24px 0;
+  font: 400 25px / 1.45 var(--font-story);
+  text-wrap: balance;
+}
+.b-watch .links {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+}
+.b-watch .floorpage .b-notice {
+  padding: 16px 24px;
+}
+
+.b-watch[data-page="up"] > * {
+  transition: transform var(--t-enter) var(--e-flick);
+}
+/* As high as what shows of it, so that large text can be scrolled. */
+.b-watch[data-page="up"] .floorpage {
+  height: calc(var(--edge) + var(--up));
+  overflow: hidden auto;
+  transform: translateY(calc(var(--up) * -1));
+}
+.b-watch[data-page="up"] .vid {
+  transform: scale(var(--small));
+}
+.b-watch[data-page="up"] .b-flap {
+  animation: b-spring var(--t-settle) var(--e-swing) var(--t-enter);
+}
+@keyframes b-spring {
+  35% {
+    transform: scaleY(1.22);
+  }
+  70% {
+    transform: scaleY(0.95);
+  }
+}
+
+/* The page comes all the way up, to where the next screen has it: under the line that says which part it is. */
+.b-watch[data-page="open"] .floorpage {
+  transform: translateY(calc(var(--edge) + 52px - 100cqh));
+  transition: transform var(--t-settle) cubic-bezier(0.5, 0, 0.2, 1);
+}
+.b-watch[data-page="open"] .b-flap {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  transform: scaleY(0);
+  transition: transform var(--t-swap) var(--e-swing);
+}
+
+/* On a laptop the page lies open beside the video, so only the smaller choices come up from below. */
+@media (min-width: 900px) {
+  .b-watch {
+    --edge: 0px;
+    width: min(100%, 80cqh);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .b-watch :is(.b-flap, .peek) {
+    display: none;
+  }
+}

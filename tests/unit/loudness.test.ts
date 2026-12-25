@@ -57,6 +57,32 @@ it('counts only talking, whatever the room sounds like', () => {
   }
 });
 
+type Stretch = [secs: number, loudness: number];
+const QUIET = -60;
+const again = (times: number, ...part: Stretch[]) => Array.from({ length: times }, () => part).flat();
+/** Two words a second, with a short gap after each. */
+const talk = (secs: number) => again(secs * 2, [0.4, -25], [0.1, QUIET]);
+
+/** Seconds that count as talking, with a reading every 0.05 s. */
+function said(...parts: Stretch[]) {
+  const hear = newMeter();
+  const readings = parts.flatMap(([secs, loudness]) =>
+    Array.from({ length: secs * 20 }, () => hear(loudness)),
+  );
+  return readings.filter(({ talking }) => talking).length / 20;
+}
+
+it('does not count horns outside while the teller is quiet for twelve seconds', () => {
+  const street = again(4, [2, QUIET], [1, -38]);
+  const secs = said(...talk(10), ...street, ...talk(5));
+  expect(secs).toBeGreaterThan(14.5);
+  expect(secs).toBeLessThan(15.5);
+});
+
+it('still hears the teller after something louder than their voice', () => {
+  expect(said([1, QUIET], [2, -10], [1, QUIET], ...talk(10))).toBeGreaterThan(9.5);
+});
+
 it('keeps one digit for every 0.1 s when an answer follows a telling', () => {
   const digits = newDigits();
   digits.add(hiss([0.25, 0]));

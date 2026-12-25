@@ -24,7 +24,7 @@ export class MicError extends Error {
 }
 
 export type Take = {
-  /** Sending the take moves this away, so it can be sent only once. */
+  /** Sending the take moves this away. `file` still has it, for another try. */
   sound: Sound;
   /** Over a second at the end is missing, which some iPhones do. Offer to tell it again. */
   lostEnd: boolean;
@@ -53,21 +53,47 @@ export type Recorder = {
   cancel(): void;
 };
 
-/** Opens the microphone. Call it inside a tap. Stops by itself after `talk` seconds of talking or `inAll` seconds. */
-export async function record({ talk, inAll }: { talk: number; inAll: number }): Promise<Recorder> {
-  useSpeaker(false);
-  // Before anything waits: outside the tap an iPhone would leave it silent.
-  const context = new AudioContext();
-  const stream = await openMicrophone().catch((error: MicError) => {
-    context.close();
-    useSpeaker(true);
-    throw error;
-  });
+/** In seconds. */
+type Limits = { talk: number; inAll: number };
 
+/** At the limit they may still finish their sentence: it ends at their next breath, or after this long. In seconds. */
+const LAST_WORDS = 4;
+
+/** The time in all is never longer, because the server refuses more. */
+export const isOver = (said: number, total: number, talking: boolean, { talk, inAll }: Limits) =>
+  total >= inAll || said >= talk + LAST_WORDS || (said >= talk && !talking);
+
+/** Opens the microphone. Call it inside a tap. Stops by itself after `talk` seconds of talking or `inAll` seconds. */
+export async function record(limits: Limits): Promise<Recorder> {
+  let context: AudioContext | undefined;
+  let stream: MediaStream | undefined;
+  try {
+    useSpeaker(false);
+    // Before anything waits: outside the tap an iPhone would leave it silent.
+    context = new AudioContext();
+    stream = await openMicrophone();
+    return start(stream, context, limits);
+  } catch (error) {
+    release(stream, context);
+    throw error instanceof MicError ? error : new MicError('missing', error);
+  }
+}
+
+function release(stream?: MediaStream, context?: AudioContext) {
+  for (const track of stream?.getTracks() ?? []) track.stop();
+  context?.close();
+  useSpeaker(true);
+}
+
+function start(stream: MediaStream, context: AudioContext, limits: Limits): Recorder {
+  const loudnessNow = listenTo(stream, context);
   const file = new MediaRecorder(stream, { mimeType: bestFormat(), audioBitsPerSecond: 64_000 });
   const chunks: Blob[] = [];
   file.addEventListener('dataavailable', ({ data }) => chunks.push(data));
   const written = new Promise((resolve) => file.addEventListener('stop', resolve));
+  // A piece every second, so that a recording that ends badly is still there.
+  file.start(1000);
+
   let tellEnded: (why: Ending) => void;
   const ended = new Promise<Ending>((resolve) => {
     tellEnded = resolve;
@@ -75,7 +101,6 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
   const interrupted = () => end('interrupted');
   const hidden = () => document.hidden && interrupted();
 
-  const loudnessNow = listenTo(stream, context);
   const hear = newMeter();
   let heard = hear(loudnessNow());
   let said = 0;
@@ -86,7 +111,7 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
     heard = hear(loudnessNow());
     if (heard.talking) said += now - total;
     total = now;
-    if (said >= talk || total >= inAll) end('limit');
+    if (isOver(said, total, heard.talking, limits)) end('limit');
   }, LISTEN_EVERY * 1000);
 
   // The microphone may never come back, so end here and keep what there is.
@@ -95,8 +120,6 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
   track?.addEventListener('ended', interrupted);
   document.addEventListener('visibilitychange', hidden);
   const screen = keepScreenOn();
-  // A piece every second, so that a recording that ends badly is still there.
-  file.start(1000);
 
   let open = true;
   function close() {
@@ -107,10 +130,8 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
     clearInterval(timer);
     document.removeEventListener('visibilitychange', hidden);
     if (file.state !== 'inactive') file.stop();
-    for (const each of stream.getTracks()) each.stop();
-    context.close();
+    release(stream, context);
     screen.then((lock) => lock?.release());
-    useSpeaker(true);
   }
   function end(why: Ending) {
     if (!open) return;

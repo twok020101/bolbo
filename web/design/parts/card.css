@@ -1,0 +1,52 @@
+/* Beside whoever asked, held up where they point. `--u` sizes the words on the card, as in stage.css. */
+.b-answer {
+  --u: 4.8px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(170px, 50cqw, 38cqh);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+}
+.b-answer .paper {
+  position: absolute;
+  inset: 0;
+  animation: b-answer var(--t-enter);
+}
+@keyframes b-answer {
+  from {
+    transform: scale(1.5) rotate(-6deg);
+    opacity: 0;
+    animation-timing-function: var(--e-flick);
+  }
+  60% {
+    transform: scale(0.96) rotate(2deg);
+    opacity: 1;
+    animation-timing-function: var(--e-swing);
+  }
+}
+.b-answer .loop {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  overflow: visible;
+}
+.b-answer .loop path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.62 0.38;
+  vector-effect: non-scaling-stroke;
+  animation: b-loop 1.6s linear infinite;
+}
+@keyframes b-loop {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-answer .loop path {
+    stroke-dasharray: none;
+  }
+}

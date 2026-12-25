@@ -1,0 +1,119 @@
+import { z } from 'zod';
+import type { Question } from '../prompts.ts';
+import { Refused } from '../refused.ts';
+import { asJson, fromBase64, readAs, send, type Ticket } from './ticket.ts';
+
+/** Sarvam's requests and replies, as docs.sarvam.ai described them on 25 December 2026. */
+
+const HOST = 'https://api.sarvam.ai';
+const headers = ({ key }: Ticket) => ({ 'api-subscription-key': key });
+
+/* Saaras: speech to text */
+
+/** `start` and `end` are null when Saaras couldn't tell when the word was said. */
+const Heard = z.object({
+  words: z
+    .array(z.object({ text: z.string(), start: z.number().nullable(), end: z.number().nullable() }))
+    .default([]),
+});
+export type SpokenWord = z.infer<typeof Heard>['words'][number];
+
+/** `codemix` writes English words in Latin letters. `verbatim` keeps "umm". Refuses sound over 30 s. */
+export async function transcribe(
+  ticket: Ticket,
+  mp3: ArrayBuffer,
+  mode: 'codemix' | 'verbatim',
+  names: string[],
+): Promise<SpokenWord[]> {
+  const form = new FormData();
+  form.append('file', new Blob([mp3], { type: 'audio/mpeg' }), 'piece.mp3');
+  form.append('model', 'saaras:v4');
+  form.append('mode', mode);
+  form.append('language_code', 'unknown');
+  form.append('timestamp_granularity', 'word');
+  if (names.length) form.append('keyterms', JSON.stringify(names));
+  const reply = await send(ticket, `${HOST}/speech-to-text`, { headers: headers(ticket), body: form }, Heard);
+  return reply.words;
+}
+
+/* 105B: questions with an answer of a fixed shape */
+
+/** The second is the fallback for the first. */
+export const MODELS = ['sarvam-105b', 'sarvam-105b-conversations'] as const;
+export type Model = (typeof MODELS)[number];
+
+const Reply = z.object({
+  choices: z.tuple(
+    [z.object({ finish_reason: z.string(), message: z.object({ content: z.string().nullable() }) })],
+    z.unknown(),
+  ),
+});
+
+export async function ask<T>(ticket: Ticket, model: Model, question: Question<T>): Promise<T> {
+  const { $schema: _, ...schema } = z.toJSONSchema(question.answer);
+  const body = asJson(headers(ticket), {
+    model,
+    reasoning_effort: 'none',
+    temperature: 0,
+    max_tokens: question.tokens,
+    messages: [
+      { role: 'system', content: question.system },
+      { role: 'user', content: JSON.stringify(question.said) },
+    ],
+    response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } },
+  });
+  const { choices } = await send(ticket, `${HOST}/v2/chat/completions`, body, Reply);
+  const [{ finish_reason, message }] = choices;
+  if (finish_reason !== 'stop') throw new Refused('failed', `stopped by ${finish_reason}`);
+  return readAs(question.answer, parsed(message.content ?? ''));
+}
+
+function parsed(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null; // No question accepts null, so this is refused like any other wrong answer.
+  }
+}
+
+/* Prism: how likely is a yes? */
+
+const Decisions = z.object({ answers: z.record(z.string(), z.object({ noul: z.number() })) });
+
+/** The chance, 0 to 1, that the answer to each question is yes. */
+export async function chances(
+  ticket: Ticket,
+  state: Record<string, unknown>,
+  questions: Record<string, string>,
+): Promise<number[]> {
+  const asked = Object.entries(questions).map(([id, instructions]) => [id, { type: 'noul', instructions }]);
+  const body = asJson(headers(ticket), {
+    model: 'sarvam-prism',
+    state,
+    questions: Object.fromEntries(asked),
+  });
+  const { answers } = await send(ticket, `${HOST}/v2/systemone`, body, Decisions);
+  return Object.keys(questions).map((id) => {
+    const answer = answers[id];
+    if (!answer) throw new Refused('failed', 'a question without an answer');
+    return answer.noul;
+  });
+}
+
+/* Bulbul: text to speech */
+
+const Speech = z.object({ audios: z.tuple([z.string().min(1)], z.unknown()) });
+
+/** Reads up to 2,500 letters aloud, as an MP3. */
+export async function readAloud(ticket: Ticket, text: string, language: string): Promise<ArrayBuffer> {
+  const body = asJson(headers(ticket), {
+    text,
+    language_code: language,
+    model: 'bulbul:v4-flash',
+    speaker: 'roopa_hi_companion',
+    output_audio_codec: 'mp3',
+    speech_sample_rate: 24_000,
+  });
+  const { audios } = await send(ticket, `${HOST}/text-to-speech`, body, Speech);
+  return fromBase64(audios[0]);
+}

@@ -1,0 +1,182 @@
+{
+  "credit": {
+    "hi": "रवींद्रनाथ टैगोर की कहानी, हमारे शब्दों में। भाग 1, दो मिनट",
+    "en": "Rabindranath Tagore’s story, retold by us. Part 1, two minutes"
+  },
+  "text": {
+    "hi": [
+      "मिनी पाँच साल की है, और उसकी ज़बान एक पल को नहीं रुकती। एक सुबह वह दौड़कर अपने पिताजी के कमरे की खिड़की पर जाती है और ज़ोर से पुकारती है, “काबुलीवाला! ओ काबुलीवाला!”",
+      "नीचे कलकत्ते की सड़क पर एक लंबा-सा आदमी जा रहा है। दूर {काबुल|अफ़ग़ानिस्तान का एक शहर} से आया है, फल और {मेवे|बादाम, किशमिश जैसी चीज़ें} बेचता है। सिर पर पगड़ी, ढीले-ढाले, धूल भरे कपड़े, पीठ पर बड़ा-सा झोला। आवाज़ सुनकर वह घर की तरफ़ आने लगता है। और मिनी? भागकर छिप जाती है। उसे पक्का यक़ीन है कि झोले में बच्चे बंद हैं, ठीक उसके जैसे।",
+      "लेकिन कुछ दिन बाद पिताजी देखते हैं कि दोनों दरवाज़े के पास बेंच पर साथ बैठे हैं। मिनी बोले जा रही है। वह बड़ा-सा आदमी सुन रहा है और मुस्कुरा रहा है। और मिनी की छोटी-सी साड़ी के पल्लू में बादाम और किशमिश भरे हैं।",
+      "उसका नाम रहमत है। जल्दी ही दोनों के अपने मज़ाक़ बन जाते हैं। “काबुलीवाला, तुम्हारे झोले में क्या है?” “हाथी!”",
+      "फिर वह पूछता है, “बिटिया, तुम {ससुराल|पति या पत्नी के माँ-बाप का घर} कब जाओगी?” मिनी जानती ही नहीं कि ससुराल किसे कहते हैं। तो वह उलटा पूछती है, “तुम जा रहे हो क्या?” रहमत अपना बड़ा-सा मुक्का तानता है। “मैं तो ससुर को मारूँगा!” और मिनी हँसते-हँसते लोटपोट।",
+      "गली-मोहल्ले में लोग हँसी-हँसी में जेल को भी “ससुराल” कहते हैं।",
+      "मिनी की माँ को उससे डर लगता है। क्या पता, बच्चे उठा ले जाता हो? पर रहमत का आना-जाना चलता रहता है।",
+      "फिर जाड़े की एक सुबह बाहर शोर होता है। पिताजी झाँककर देखते हैं।"
+    ],
+    "en": [
+      "Mini is five, and she cannot stop talking. One morning she runs to the window of her father’s room and shouts, “Kabuliwala! Kabuliwala!”",
+      "Down in the Calcutta street goes a tall fruit seller from {Kabul|a city in Afghanistan}. He has a turban, loose dusty clothes and a big bag on his back. He hears her and comes to the house. Mini runs and hides. She is sure there are children in that bag, children just like her.",
+      "But some days later, her father finds the two of them sitting on the bench by the door. Mini is talking. The big man is listening and smiling. The corner of her little sari is full of almonds and raisins.",
+      "His name is Rahmat. Soon they have their own jokes. “Kabuliwala, what’s in your bag?” “An elephant!”",
+      "Then he asks her, “Little one, when will you go to your {in-laws’ house|the home of your husband’s or wife’s parents}?” Mini doesn’t know what that means. So she asks, “Are you going?” Rahmat shakes his big fist. “I’ll beat that father-in-law!” And Mini laughs and laughs.",
+      "On the street, “the in-laws’ house” is also a joke name for jail.",
+      "Mini’s mother is afraid of him. Don’t children get stolen? But the visits go on.",
+      "Then, one cold morning, there is a noise outside. Mini’s father looks out."
+    ]
+  },
+  "last": {
+    "hi": "रहमत है। दो सिपाहियों के बीच चल रहा है, और उसके हाथ बँधे हैं।",
+    "en": "It is Rahmat, walking between two policemen. His hands are tied."
+  },
+  "start": {
+    "hi": "तो एक छोटी-सी लड़की थी, जो चुप ही नहीं होती थी…",
+    "en": "So there was this little girl who never stopped talking…"
+  },
+  "question": {
+    "hi": "बचपन में आपके बस्ते में हमेशा क्या रहता था?",
+    "en": "What did you always carry in your bag when you were small?"
+  },
+  "names": ["काबुलीवाला", "मिनी", "रहमत", "काबुल", "कलकत्ता", "टैगोर", "ससुराल", "मेवे", "पगड़ी"],
+  "scenes": [
+    {
+      "id": "window",
+      "when": "Little Mini, who never stops talking, runs to the window and shouts “Kabuliwala!” at the man in the street",
+      "keywords": [
+        "खिड़की",
+        "पुकार",
+        "चिल्ला",
+        "ज़बान",
+        "जबान",
+        "चुप",
+        "पाँच",
+        "पांच",
+        "window",
+        "shout",
+        "call",
+        "five",
+        "chatter",
+        "stop talking",
+        "stops talking",
+        "khidki",
+        "pukar",
+        "chilla",
+        "zabaan",
+        "zubaan",
+        "chup",
+        "paanch"
+      ]
+    },
+    {
+      "id": "hiding",
+      "when": "The tall fruit seller with a turban and a big bag comes to the house, and Mini runs and hides because she thinks there are children in the bag; her mother is afraid of him too",
+      "keywords": [
+        "छिप",
+        "छुप",
+        "डर",
+        "पगड़ी",
+        "पीठ",
+        "लंबा",
+        "लम्बा",
+        "सड़क",
+        "बंद",
+        "माँ",
+        "उठा ले",
+        "hide",
+        "afraid",
+        "scared",
+        "turban",
+        "tall",
+        "steal",
+        "stole",
+        "mother",
+        "chhup",
+        "chhip",
+        "chup gayi",
+        "darr",
+        "pagdi",
+        "pagri",
+        "peeth",
+        "lamba"
+      ]
+    },
+    {
+      "id": "bench",
+      "when": "Mini and Rahmat have become friends: they sit side by side on the bench, she chatters, he smiles, and her sari is full of almonds and raisins",
+      "keywords": [
+        "बेंच",
+        "बादाम",
+        "किशमिश",
+        "मुस्कुरा",
+        "मुस्करा",
+        "पल्लू",
+        "साड़ी",
+        "दोस्त",
+        "bench",
+        "almond",
+        "raisin",
+        "smil",
+        "sari",
+        "friend",
+        "listening",
+        "badam",
+        "kishmish",
+        "muskura",
+        "pallu",
+        "dost"
+      ]
+    },
+    {
+      "id": "elephant",
+      "when": "Their jokes: there is an elephant in his bag, and “when will you go to your in-laws’ house?”, when he shakes his fist at the father-in-law and Mini laughs",
+      "keywords": [
+        "हाथी",
+        "मज़ाक",
+        "मजाक",
+        "ससुर",
+        "मुक्का",
+        "हँस",
+        "हंस",
+        "elephant",
+        "joke",
+        "in-law",
+        "fist",
+        "laugh",
+        "haathi",
+        "hathi",
+        "mazaak",
+        "mazak",
+        "majak",
+        "sasur",
+        "mukka",
+        "hasn",
+        "hans"
+      ]
+    },
+    {
+      "id": "arrest",
+      "when": "One cold morning there is noise in the street: Rahmat is walking between two policemen with his hands tied",
+      "keywords": [
+        "सिपाह",
+        "पुलिस",
+        "बँधे",
+        "बंधे",
+        "गिरफ़्तार",
+        "गिरफ्तार",
+        "शोर",
+        "जाड़े",
+        "झाँक",
+        "polic",
+        "arrest",
+        "tied",
+        "noise",
+        "cold morning",
+        "handcuff",
+        "sipahi",
+        "pulis",
+        "bandhe",
+        "giraftar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+/*
+ * The puppet stage. A screen may set these for the `.b-stage` inside it, as px or cqh, never as %:
+ *   --fl   height of the floor, where the words are
+ *   --cap  distance of the words from the bottom
+ *   --tl   things that hang from the top stay clear of this much, such as the teller's name
+ */
+.b-stage {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  color: var(--paper);
+  background: var(--lamp-edge);
+}
+.b-stage[data-lamp="haldi"] {
+  --lamp: var(--lamp-haldi);
+  --lamp-edge: var(--lamp-haldi-edge);
+}
+.b-stage[data-lamp="guava"] {
+  --lamp: var(--lamp-guava);
+  --lamp-edge: var(--lamp-guava-edge);
+}
+.b-stage[data-lamp="parrot"] {
+  --lamp: var(--lamp-parrot);
+  --lamp-edge: var(--lamp-parrot-edge);
+}
+.b-stage[data-lamp="monsoon"] {
+  --lamp: var(--lamp-monsoon);
+  --lamp-edge: var(--lamp-monsoon-edge);
+}
+.b-stage .cloth {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, #fff3cf 0, var(--lamp) 46%, var(--lamp-edge) 118%);
+}
+.b-stage .floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--fl, 20cqh);
+  background: var(--floor);
+}
+.b-stage :is(.set, .scene) {
+  position: absolute;
+  inset: 0;
+}
+.b-stage .scene[data-mirror] {
+  scale: -1 1;
+}
+
+/* `--h` is the puppet's height and `--at` its place from the left, in percent. `--u` is one percent. */
+.b-actor {
+  --x: calc(var(--at) * 1cqw);
+  position: absolute;
+  left: var(--x);
+  height: calc(var(--h) * var(--u, 1%));
+  transform-origin: 50% 96%;
+  will-change: transform;
+}
+/* On a short or a narrow stage everyone shrinks together, and stands closer together too. */
+.b-stage .b-actor {
+  --u: min(1cqh, 1.85cqw, (100cqh - var(--fl, 20cqh) - var(--tl, 0px)) / 61.5);
+  --x: calc(50cqw + (var(--at) - 50) * (0.5cqw + 0.27 * var(--u)));
+}
+.b-actor .body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 96%;
+}
+.b-actor[data-hang],
+.b-actor[data-hang] .body {
+  transform-origin: 50% 0;
+}
+.b-actor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The shadow picture has a margin of 12% of the puppet's height for its blur, and falls down and to the right. */
+.b-actor img.sh {
+  inset: -12% auto auto 50%;
+  width: auto;
+  height: 124%;
+  translate: -41% 4.5%;
+}
+.b-actor .rod {
+  position: absolute;
+  left: 52%;
+  top: 60%;
+  width: max(2px, 0.9cqw);
+  height: 100cqh;
+  margin-left: -1px;
+  background: var(--rod);
+}
+
+/* The teller's own thing: a paper card, with the word in front and the drawing behind. */
+.b-card-sides,
+.b-said,
+.b-drawn {
+  position: absolute;
+  inset: 0;
+}
+.b-said,
+.b-drawn {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+}
+.b-said {
+  padding: calc(var(--u) * 1.6);
+  color: var(--ink);
+  font: 800 calc(var(--u) * 5.4) / 1.3 var(--font-ui);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.b-said[data-long] {
+  font-size: calc(var(--u) * 3.4);
+}
+.b-drawn[hidden] {
+  display: none;
+}
+.b-drawn canvas {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+.b-drawn canvas.sh {
+  inset: -0.84%;
+  width: 101.68%;
+  height: 101.68%;
+  translate: 4% 4%;
+}
+
+/* What is being said */
+.b-cap {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  bottom: var(--cap, 5cqh);
+  margin: 0;
+  padding: 0.28em 0.6em 0.2em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-paper);
+  font: 800 max(18px, min(6.5cqw, 4.4cqh)) / 1.42 var(--font-ui);
+  text-wrap: balance;
+}
+.b-cap[data-quiet] {
+  opacity: 0;
+}
+.b-cap b {
+  font-weight: 800;
+}
+.b-cap b.now {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.22em;
+}
+.b-cap[data-size="big"] {
+  font-size: max(22px, min(8.5cqw, 5.6cqh));
+}
+.b-cap[data-size="alone"] {
+  bottom: calc(var(--fl, 20cqh) + 16cqh);
+  font-size: max(28px, min(12cqw, 8cqh));
+  line-height: 1.36;
+  padding-top: 0.42em;
+}
+
+.b-play {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+}
+.b-play[hidden] {
+  display: none;
+}
+.b-play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+/* A family video: every answer on one string */
+.b-fam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+}
+.b-fam .line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.b-fam .line path {
+  fill: none;
+  stroke: var(--rod);
+  stroke-width: 3;
+}
+.b-peg {
+  position: absolute;
+  width: 30cqw;
+  margin-left: -15cqw;
+  transform-origin: 50% 0;
+  text-align: center;
+}
+.b-peg[data-low]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 30cqh;
+  background: var(--rod);
+}
+.b-peg .p {
+  position: relative;
+  padding: 2cqw 2cqw 1cqw;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-paper);
+  transform-origin: 50% 0;
+}
+.b-peg .b-card-sides {
+  position: relative;
+  height: 27cqw;
+}
+.b-fam[data-many] .b-peg .b-card-sides {
+  height: 21cqw;
+}
+.b-peg .b-said {
+  padding: 0;
+  font-size: 5cqw;
+}
+.b-peg .b-said[data-long] {
+  font-size: 3.4cqw;
+}
+.b-peg b {
+  display: block;
+  font: 800 max(14px, 4.4cqw) / 1.5 var(--font-ui);
+}
+.b-peg b:empty {
+  display: none;
+}

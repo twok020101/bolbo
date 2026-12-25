@@ -37,7 +37,10 @@ export type SceneWords = {
   id: string;
   /** For the model: what happens here, in one English sentence. */
   when: string;
-  /** Used when both models fail. Hindi, English and Hindi in Latin letters. */
+  /**
+   * Used when both models fail: the scene with the most matches wins. Each matches at the start of a word, in any
+   * case, and may hold a space. Hindi, English and Hindi in Latin letters. Compare in NFC, as these files are.
+   */
   keywords: string[];
 };
 
@@ -67,9 +70,20 @@ export type Move =
   | 'kick'
   | 'slip'
   | 'creep'
-  | 'flutter';
+  | 'flutter'
+  | 'nod'
+  | 'look'
+  | 'sob'
+  | 'jump'
+  | 'bump'
+  | 'drift'
+  | 'off-left'
+  | 'off-right';
 
-/** A puppet or a thing. Places and sizes are percentages of the stage. */
+/**
+ * A puppet or a thing. Places and sizes are percentages of the stage.
+ * Two in one scene with the same `id` are two poses of it: when one enters, the one before it leaves.
+ */
 export type Actor = {
   id: string;
   /** A file in pictures/, without its ending. */
@@ -82,6 +96,8 @@ export type Actor = {
   h: number;
   hang?: boolean;
   flip?: boolean;
+  /** Held up on a rod: people and animals. */
+  rod?: boolean;
   /** Nods with the voice. */
   voice?: boolean;
   enter?: Move;
@@ -90,4 +106,6 @@ export type Actor = {
   /** Seconds after the scene starts, when none of the words was said. */
   by?: number;
   acts?: { move: Move; on?: string[]; by?: number }[];
+  /** Small moves for when the teller talks on and none of the words above are said. */
+  idle?: Move[];
 };

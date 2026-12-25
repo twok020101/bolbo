@@ -1,14 +1,20 @@
 import type { Heard } from '../shared/api.ts';
 import type { Line, Telling, Thing } from '../shared/telling.ts';
+import type { Named } from './make/allowed.ts';
 
 /** Everything someone said is a file in R2 under t/<telling id>/. Nothing of it is ever in D1 or in a log. */
 
 /** The JSON files of a telling, and what is in each. */
 type Json = {
   [piece: `piece-${number}`]: Heard;
+  /** One line for each sentence, as the model chose them. The telling has the smoothed ones. */
   scenes: Line[];
+  /** What the answer names. */
+  named: Named;
   telling: Telling;
   thing: Thing;
+  /** Whether Sarvam found nothing wrong with it. */
+  safe: boolean;
 };
 
 type Binary = 'voice.mp3' | 'picture' | 'speech.mp3';
@@ -40,11 +46,40 @@ export async function writeOnce(media: R2Bucket, id: string, name: Binary, body:
   return saved !== null;
 }
 
+/** Keeps the first value and returns it, so that two requests at once get the same answer. */
+export async function writeJsonOnce<K extends keyof Json & string>(
+  media: R2Bucket,
+  id: string,
+  name: K,
+  value: Json[K],
+): Promise<Json[K]> {
+  const saved = await media.put(`${folder(id)}${name}.json`, JSON.stringify(value), {
+    httpMetadata: { contentType: 'application/json' },
+    onlyIf: { etagDoesNotMatch: '*' },
+  });
+  return saved ? value : ((await readJson(media, id, name)) ?? value);
+}
+
+export async function readFile(media: R2Bucket, id: string, name: Binary): Promise<ArrayBuffer | null> {
+  const file = await media.get(`${folder(id)}${name}`);
+  return file ? file.arrayBuffer() : null;
+}
+
 export async function removeAll(media: R2Bucket, id: string) {
   let cursor: string | undefined;
   do {
     const page = await media.list({ prefix: folder(id), cursor });
     if (page.objects.length) await media.delete(page.objects.map((o) => o.key));
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+}
+
+/** The ids of every telling that has files, a page at a time. */
+export async function* tellingsWithFiles(media: R2Bucket): AsyncGenerator<string[]> {
+  let cursor: string | undefined;
+  do {
+    const page = await media.list({ prefix: 't/', delimiter: '/', cursor });
+    yield page.delimitedPrefixes.map((prefix) => prefix.slice('t/'.length, -1));
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
 }

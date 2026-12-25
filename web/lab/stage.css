@@ -1,0 +1,30 @@
+.stage-lab {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  margin: -8px;
+  background: var(--sky);
+  color: var(--ink);
+  font: 600 15px / 1.4 var(--font-ui);
+}
+/* As inside a reel: a tall floor for the heart, and room for the teller's name. */
+.stage-lab .video[data-reel] {
+  --fl: max(28cqh, 184px);
+  --cap: 84px;
+  --tl: 76px;
+}
+.stage-lab .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+.stage-lab :is(button, select) {
+  min-height: 40px;
+  font: inherit;
+  color: inherit;
+}
+.stage-lab input[type="range"] {
+  flex: 1 0 100%;
+}

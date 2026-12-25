@@ -23,15 +23,25 @@ export class ApiError extends Error {
   }
 }
 
-type Options = { query?: Record<string, string>; json?: unknown; body?: Blob; signal?: AbortSignal };
+type Options = {
+  query?: Record<string, string>;
+  json?: unknown;
+  body?: Blob;
+  signal?: AbortSignal;
+  /** Only the owner's page has one. */
+  adminKey?: string;
+};
 
-async function send(
+/** For screens/admin.tsx. Every other screen uses `api`. */
+export async function send(
   method: string,
   path: string,
-  { query, json, body, signal }: Options = {},
+  { query, json, body, signal, adminKey }: Options = {},
 ): Promise<Response> {
   const address = query ? `/api${path}?${new URLSearchParams(query)}` : `/api${path}`;
-  const headers = json === undefined ? undefined : { 'content-type': 'application/json' };
+  const headers = new Headers();
+  if (json !== undefined) headers.set('content-type', 'application/json');
+  if (adminKey) headers.set('x-admin-key', adminKey);
   let reply: Response;
   try {
     reply = await fetch(address, {
@@ -49,8 +59,15 @@ async function send(
   throw new ApiError(refusal.error ?? 'failed');
 }
 
+/** What is in a reply. The connection can be lost while it comes, too. */
+const read = <T>(content: Promise<T>, signal?: AbortSignal): Promise<T> =>
+  content.catch((error: unknown) => {
+    if (signal?.aborted) throw error;
+    throw new ApiError('offline');
+  });
+
 const ask = async <T>(method: string, path: string, options?: Options): Promise<T> =>
-  (await send(method, path, options)).json();
+  read((await send(method, path, options)).json());
 const tell = async (method: string, path: string, options?: Options): Promise<void> => {
   await send(method, path, options);
 };
@@ -66,13 +83,16 @@ export const api = {
   piece: (id: string, n: number, at: number, mp3: Blob) =>
     ask<Heard>('PUT', `/tellings/${id}/pieces/${n}`, { body: mp3, query: { at: at.toFixed(3) } }),
   speak: async (id: string, text: string) =>
-    (await send('POST', `/tellings/${id}/speak`, { json: { text } })).blob(),
+    read((await send('POST', `/tellings/${id}/speak`, { json: { text } })).blob()),
   scenes: (id: string, body: MatchScenes) => tell('POST', `/tellings/${id}/scenes`, { json: body }),
   make: (id: string, body: MakeTelling) => ask<Telling>('POST', `/tellings/${id}/make`, { json: body }),
   voice: (id: string, mp3: Blob) => tell('PUT', `/tellings/${id}/voice`, { body: mp3 }),
   draw: (id: string) => ask<Thing>('POST', `/tellings/${id}/draw`),
 
   telling: (id: string) => ask<TellingView>('GET', `/tellings/${id}`),
+  /** The whole voice file, to have it on this phone before it plays. */
+  voiceFile: async (id: string, signal: AbortSignal) =>
+    read((await send('GET', `/media/${id}/voice`, { signal })).blob(), signal),
   share: (id: string, audience: Exclude<Audience, 'me'>) =>
     ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
   remove: (id: string) => tell('DELETE', `/tellings/${id}`),

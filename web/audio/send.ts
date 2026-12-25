@@ -74,12 +74,13 @@ function send(
     const answered: Answered = said === undefined ? { cuts: [] } : await addAnswer(said);
     const { mp3, secs, loud } = await cleaner.finish();
     const cuts = [...told.cuts, ...answered.cuts];
+    await started; // a typed answer is ready before that
     const made = await deliver(() => api.make(id, { ...told, ...answered, cuts, secs, loud }));
     return { made, mp3 };
   }
 
   async function tell(said: Said): Promise<Told> {
-    if (typeof said !== 'string') return tellAloud(said.sound);
+    if (typeof said !== 'string') return tellAloud(await soundOf(said));
     const reading = await readAloud(said);
     if (reading) return tellAloud(reading);
     await cleaner.silence(readingTime(said));
@@ -107,7 +108,7 @@ function send(
   async function addAnswer(said: Said): Promise<Answered> {
     if (typeof said === 'string')
       return { cuts: [], answerAt: await cleaner.silence(TAIL), answerText: said };
-    const [piece] = await cleaner.add(said.sound); // ANSWER_IN_ALL keeps it to one
+    const [piece] = await cleaner.add(await soundOf(said)); // ANSWER_IN_ALL keeps it to one
     const { words, fillers } = piece ? await hear(ANSWER_PIECE, piece) : NOTHING_HEARD;
     const { cuts, startsAt } = await cleaner.join(words, fillers);
     await cleaner.silence(TAIL);
@@ -150,6 +151,9 @@ function send(
     },
   };
 }
+
+/** Sending moves the sound away, so a second try reads it from the recording again. */
+const soundOf = async ({ sound, file }: Take): Promise<Sound> => (sound.length ? sound : decode(file));
 
 const NOTHING_HEARD: Heard = { words: [], fillers: [] };
 
