@@ -55,7 +55,7 @@ flowchart LR
 
 **Safe to retry**
 - The browser makes the telling's id. Sending the same request twice never pays twice **[tested]**.
-- Each paid step holds a 40 s lease in D1, and stops after 3 tries.
+- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries.
 - If the connection drops, only the missing piece is sent again, from the phone's memory.
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
@@ -134,9 +134,10 @@ web/                      runs in the browser
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
   routes/                 tellings  feed  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  thing  telling  safety  speak (.ts)
-  paid/                   index.ts (limits, leases, keys)  sarvam.ts  openrouter.ts  fake.ts
-  env.ts  prompts.ts  db.ts  files.ts  views.ts  guard.ts  delete.ts
+  make/                   transcribe  scenes  thing  telling  safety  speak (.ts), and the parts they use:
+                          sentences  keywords  watchable  allowed  language  ask (.ts)
+  paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
+  env.ts  prompts.ts  db.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
@@ -167,6 +168,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Feed order | `worker/routes/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
+| How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |
+| What is never drawn | `worker/make/allowed.ts` |
 | A limit | the admin page for money; `shared/limits.ts` for lengths and sizes; `worker/paid/index.ts` for prices and retries |
 | What the server sends to the screens | `shared/api.ts` |
 | Who can see a telling | `worker/db.ts` |

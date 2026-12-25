@@ -1,0 +1,55 @@
+import type { Word } from '../../shared/telling.ts';
+
+/** The words `from` to `to`, both included. */
+type Stretch = { from: number; to: number };
+export type Sentence = Stretch & { text: string };
+
+const MOST_WORDS = 14;
+/** Seconds of quiet that end a sentence when there is no full stop. */
+const PAUSE = 0.7;
+const ENDS_SENTENCE = /[.?!।॥…]["'”’)]*$/;
+
+export function splitSentences(words: Word[]): Sentence[] {
+  const stretches: Stretch[] = [];
+  let from = 0;
+  for (const [to, word] of words.entries()) {
+    const next = words[to + 1];
+    if (next && !ENDS_SENTENCE.test(word.w) && next.s - word.e < PAUSE) continue;
+    stretches.push(...shortened(words, { from, to }));
+    from = to + 1;
+  }
+  return stretches.map((stretch) => ({
+    ...stretch,
+    text: textOf(words.slice(stretch.from, stretch.to + 1)),
+  }));
+}
+
+export const textOf = (words: Word[]) => words.map(({ w }) => w).join(' ');
+
+/** Splits a long sentence where the speaker breathed, as near the middle as possible. */
+function shortened(words: Word[], { from, to }: Stretch): Stretch[] {
+  const count = to - from + 1;
+  if (count <= MOST_WORDS) return [{ from, to }];
+  const middle = (from + to) / 2;
+  let best = from;
+  let bestScore = -Infinity;
+  for (let i = from + 2; i < to - 2; i++) {
+    const breath = (words[i + 1]?.s ?? 0) - (words[i]?.e ?? 0);
+    const comma = words[i]?.w.endsWith(',') ? 0.5 : 0;
+    const score = breath + comma - Math.abs(i - middle) / count;
+    if (score > bestScore) [best, bestScore] = [i, score];
+  }
+  return [...shortened(words, { from, to: best }), ...shortened(words, { from: best + 1, to })];
+}
+
+/** Gives typed words times from `from` to `to`: longer words get more. */
+export function spread(text: string, from: number, to: number): Word[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const letters = words.reduce((sum, w) => sum + w.length + 1, 0);
+  let at = from;
+  return words.map((w) => {
+    const s = at;
+    at += ((w.length + 1) / letters) * (to - from);
+    return { w, s, e: at };
+  });
+}

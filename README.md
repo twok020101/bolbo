@@ -84,6 +84,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone |
+| `node --env-file=.env scripts/try-ai.ts` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 
 ## Ground rules
 

@@ -2,6 +2,7 @@ import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { createMiddleware } from 'hono/factory';
+import { HTTPException } from 'hono/http-exception';
 import { routePath } from 'hono/route';
 import { validator } from 'hono/validator';
 import type { z } from 'zod';
@@ -9,12 +10,23 @@ import type { Refusal } from '../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
 import { addPerson, type Pot, personByToken } from './db.ts';
 import type { App, Person } from './env.ts';
+import { Refused } from './refused.ts';
 
 /** What every request passes before a route sees it: who is asking, from where, how much and how often. */
 
 const STATUS = { bad: 400, gone: 404, day: 429, full: 429, busy: 429, failed: 502 } as const;
 
 export const refuse = (c: Context, why: Refusal) => c.json({ error: why }, STATUS[why]);
+
+/** Turns whatever a route throws into a refusal. */
+export function explain(error: Error, c: Context) {
+  if (error instanceof Refused) return refuse(c, error.why);
+  if (error instanceof HTTPException) return refuse(c, 'bad');
+  // Only where it happened: the message may quote what someone said.
+  const where = error.stack?.split('\n    at ').slice(1, 4);
+  console.error(JSON.stringify({ step: 'error', kind: error.name, where }));
+  return refuse(c, 'failed');
+}
 
 /* Headers and logs */
 

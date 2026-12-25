@@ -1,0 +1,159 @@
+import { mp3Seconds } from '../mp3.ts';
+
+/**
+ * Stands in for the network when AI is 'fake': the same replies as the real services, with made-up answers.
+ * Everything that checks, retries and pays is the real code.
+ */
+
+type Service =
+  'codemix' | 'verbatim' | 'sarvam-105b' | 'sarvam-105b-conversations' | 'prism' | 'bulbul' | 'flux';
+
+/** `slow` never answers, `refused` is an error status, `broken` is what a confused model writes, `empty` finds nothing. */
+export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
+
+/** Tests set what goes wrong here, and clear it afterwards. */
+export const trouble = new Map<Service, Trouble>();
+
+export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
+  const { pathname } = new URL(url);
+  if (init.body instanceof FormData) return hear(init.body, init.signal);
+  const body = JSON.parse(String(init.body));
+  if (pathname.endsWith('/chat/completions')) return answer(body, init.signal);
+  if (pathname.endsWith('/systemone')) return decide(body, init.signal);
+  if (pathname.endsWith('/text-to-speech')) return readAloud(body, init.signal);
+  return draw(init.signal);
+}
+
+/** The reply that a test asked for, or null when all is well. */
+async function inTrouble(service: Service, signal: RequestInit['signal'], broken: object) {
+  const asked = trouble.get(service);
+  if (asked === 'slow') {
+    await new Promise((_, reject) => signal?.addEventListener('abort', () => reject(signal.reason)));
+  }
+  if (asked === 'refused') {
+    return Response.json({ error: { code: 'rate_limit_exceeded_error', message: '' } }, { status: 429 });
+  }
+  return asked === 'broken' ? Response.json(broken) : null;
+}
+
+/* Saaras */
+
+const TELLING =
+  'तो दो भाई थे, बड़ा वाला (उम्म) हमेशा किताब लेकर बैठा रहता था। छोटा मौका मिलते ही field में football खेलने भाग जाता। ' +
+  'वापस आता तो भाई साहब पूछते, कहाँ थे? फिर उसने एक timetable बनाया, और (uh) पहले ही दिन तोड़ दिया। ' +
+  'Exam का result आया, और एक भाई fail हो गया।';
+const ANSWER = 'मेरा मन तो (umm) cricket में लगता था।';
+
+/** The words in brackets are fillers. Only `verbatim` writes them down, and both modes hear them at the same time. */
+async function hear(form: FormData, signal: RequestInit['signal']): Promise<Response> {
+  const mode = form.get('mode') === 'verbatim' ? 'verbatim' : 'codemix';
+  const wrong = await inTrouble(mode, signal, { transcript: null, words: 'none' });
+  if (wrong) return wrong;
+
+  const file = form.get('file');
+  const secs = file instanceof Blob ? mp3Seconds(new Uint8Array(await file.arrayBuffer())) : null;
+  // Names from the story are sent with a telling, never with an answer.
+  const sounds = (form.has('keyterms') ? TELLING : ANSWER).split(' ');
+  const each = Math.min(0.4, (secs ?? 0) / sounds.length);
+  const words = sounds
+    .map((text, i) => ({ text, start: i * each, end: (i + 0.9) * each }))
+    .filter(({ text }) => mode === 'verbatim' || !text.startsWith('('))
+    .map((word) => ({ ...word, text: word.text.replace(/[()]/g, '') }))
+    // Saaras leaves out the time of a word now and then.
+    .map((word, i) => (i === 3 ? { ...word, start: null, end: null } : word));
+  const heard = trouble.get(mode) === 'empty' ? [] : words;
+  return Response.json({
+    request_id: 'fake',
+    transcript: heard.map(({ text }) => text).join(' '),
+    language_code: 'hi-IN',
+    words: heard,
+  });
+}
+
+/* 105B */
+
+type Chat = {
+  model: 'sarvam-105b' | 'sarvam-105b-conversations';
+  max_tokens: number;
+  messages: { content: string }[];
+  response_format: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
+};
+
+const completion = (content: string, finish_reason: string) => ({
+  id: 'fake',
+  object: 'chat.completion',
+  choices: [{ index: 0, finish_reason, message: { role: 'assistant', content } }],
+});
+
+async function answer(body: Chat, signal: RequestInit['signal']): Promise<Response> {
+  // 105B really did this: blank lines until it ran out of tokens.
+  const wrong = await inTrouble(body.model, signal, completion('\n'.repeat(body.max_tokens), 'length'));
+  if (wrong) return wrong;
+
+  const { properties } = body.response_format.json_schema.schema;
+  const said: Record<string, string> = JSON.parse(body.messages.at(-1)?.content ?? '{}');
+  const reply = 'kind' in properties ? findThing(said.answer ?? '') : scenesInOrder(properties);
+  return Response.json(completion(JSON.stringify(reply), 'stop'));
+}
+
+/** The made-up telling follows the story, so the scenes do too. The last choice is the teller's own thoughts. */
+function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
+  const lines = Object.entries(properties);
+  return Object.fromEntries(
+    lines.map(([line, { enum: choices = [] }], i) => [
+      line,
+      choices[Math.floor((i / lines.length) * (choices.length - 1))],
+    ]),
+  );
+}
+
+const THINGS: Record<string, [name: string, kind: string]> = {
+  cricket: ['cricket bat', 'thing'],
+  पतंग: ['kite', 'thing'],
+  kite: ['kite', 'thing'],
+  आम: ['mango', 'thing'],
+  mango: ['mango', 'thing'],
+  माँ: ['mother', 'person'],
+};
+
+function findThing(answer: string) {
+  for (const said of answer.split(/[\s.,।]+/)) {
+    const thing = THINGS[said.toLowerCase()];
+    if (thing) return { said, name: thing[0], kind: thing[1] };
+  }
+  return { said: 'none', name: 'none', kind: 'none' };
+}
+
+/* Prism */
+
+async function decide(body: { questions: object }, signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('prism', signal, { answers: {} });
+  if (wrong) return wrong;
+  const noul = trouble.get('prism') === 'empty' ? 0.5 : 0.02;
+  const answers = Object.keys(body.questions).map((id) => [id, { type: 'noul', noul }]);
+  return Response.json({ model: 'sarvam-prism', answers: Object.fromEntries(answers) });
+}
+
+/* Bulbul */
+
+/** 0.43 s of a hum that swells like a syllable. Any number of them in a row is one MP3. */
+const HUM =
+  '/+MYxAAMkII8AVkAAc6enlcbjcrQnmamdUhtEDgJqynbeds5vpg494iz5ZtFNl7/xuN09PSUlJYwAAAPDw9+lWkr9MAiAOTA/+MYxAgPKHI0AZ8AAPwLApS57emCpjVFcQABLNzCKROcx5oZuBQUYsM8Ji6xLKYGcCMY4GzighZhpII//xXVN3yq//29IOAV/+MYxAYNaFpIAd4AADAgAxMCQB8wLgETAkBbMG4M8xsioTI04XOY0mYyFRLAUFcKgEmA8A2YBIBDQ4BabefdpyEADMAgALTA/+MYxAsPsFowAV8AAAEAgMAcADQaAjGA6gAhgIQFaYKWCsGPwJIJnQohgYJQCimCKgGYNAPQgBTEYAeRAC5fdvnSOq1zBDKh/+MYxAcO2LJEAZ4QAIIRnBAEBhcDJ5SmPZGCAgoYBINK1Jsx1hhwUMoYAwA7SPiUqv9/+tfnpbTY7/3+BKGDX8JKUhK5XXYV/+MYxAYMKJFUoc8AAGqGK3F9FtITEOYnSFQzlIMQouUcvpOVTInla9rqz62YIFOg08Fv///LPK30kLjngQCgGKgYB5HO+ibn';
+
+async function readAloud(body: { text: string }, signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('bulbul', signal, { audios: [] });
+  if (wrong) return wrong;
+  const words = body.text.split(/\s+/).length;
+  return Response.json({ request_id: 'fake', audios: [HUM.repeat(words)] });
+}
+
+/* FLUX */
+
+/** A mango, 96 pixels wide. */
+const MANGO =
+  'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAgMAAACf9p+rAAAADFBMVEX////3pyYufTJdQDdMmGnWAAAA/0lEQVR42u3VMW7DIBTG8T8ulaosZegBOvYYHCFHylEyVxk8dSbnqQcPHSqBRJfUggeWXhQlyhAGy/bPH8/YYMOjwetcHAxrV10LNp+7tcRHF/Yw7DowALyfU/xl2QjYriSeE8BvC1vi2EsYMsBPA28QgGMDHiaIeAEGyIc44gRYgDyedgpwFNH+I/E1+AVcBUbxam0FVpEwFTjN9PEl+ItmoivAXDap7XXWh73dGjwD0q2LJ00iq7qaVcWDpqtQwqxI5AqSIpEqyKuJIMbX6SrUMIubWiCJ2gtkUYKn/xPfpy/ulxzHJJKDKDq1Ix8BcmghVoFygAeI4fELv9P2B/e6M8hBE7ZhAAAAAElFTkSuQmCC';
+
+async function draw(signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('flux', signal, { data: [] });
+  return wrong ?? Response.json({ created: 0, data: [{ b64_json: MANGO, media_type: 'image/png' }] });
+}

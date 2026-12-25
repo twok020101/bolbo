@@ -1,8 +1,7 @@
 import { Hono } from 'hono';
-import { HTTPException } from 'hono/http-exception';
 import { cleanUp } from './delete.ts';
 import type { App, Bindings } from './env.ts';
-import { fromOurPages, limited, logged, refuse, secured, sized, who } from './guard.ts';
+import { explain, fromOurPages, limited, logged, refuse, secured, sized, who } from './guard.ts';
 import { admin } from './routes/admin.ts';
 import { family } from './routes/family.ts';
 import { feed } from './routes/feed.ts';
@@ -32,13 +31,7 @@ app.route('/api/admin', admin);
 app.route('/', pages);
 
 app.notFound((c) => refuse(c, 'gone'));
-app.onError((error, c) => {
-  if (error instanceof HTTPException) return refuse(c, 'bad');
-  // Only where it happened: the message may quote what someone said.
-  const where = error.stack?.split('\n    at ').slice(1, 4);
-  console.error(JSON.stringify({ step: 'error', kind: error.name, where }));
-  return refuse(c, 'failed');
-});
+app.onError(explain);
 
 export default {
   fetch: app.fetch,
