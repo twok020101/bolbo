@@ -1,0 +1,218 @@
+import { describe, expect, it } from 'vitest';
+import sample from '../../shared/sample-telling.json';
+import type { Stage } from '../../shared/story.ts';
+import { ANSWER, TELLER, type Telling } from '../../shared/telling.ts';
+import { moves } from '../../web/stage/motion.ts';
+import { CARD, type Cue, level, type Timeline, timeline } from '../../web/stage/timeline.ts';
+
+const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { eager: true, import: 'default' });
+const pictures = Object.keys(import.meta.glob('../../stories/*/pictures/*.webp'));
+const files = Object.entries(stages);
+
+const [bhai] = files
+  .filter(([file]) => file.endsWith('bade-bhai-sahab/stage-1.json'))
+  .map(([, stage]) => stage);
+if (!bhai) throw new Error('Part 1 has no stage file');
+
+/** `['study', 'he reads books']`: one sentence for each scene, `pace` seconds a word. */
+function telling(lines: [scene: string, text: string][], pace = 0.5, secs = 0): Telling {
+  const words: Telling['words'] = [];
+  const told = lines.map(([scene, text]) => {
+    const from = words.length;
+    for (const w of text.split(' ')) {
+      const s = 0.4 + words.length * pace;
+      words.push({ w, s, e: s + pace * 0.9 });
+    }
+    return { from, to: words.length - 1, scene };
+  });
+  return {
+    v: 1,
+    id: 'test',
+    story: 'bade-bhai-sahab',
+    part: 1,
+    lang: 'hi-IN',
+    by: '',
+    audio: { url: '', secs: Math.max(secs, words.at(-1)?.e ?? 0), voice: 'none' },
+    words,
+    lines: told,
+  };
+}
+
+const nameOf = ({ scenes }: Timeline, { scene, actor }: Cue) => scenes[scene]?.actors[actor]?.picture;
+const of = (plan: Timeline, picture: string) => plan.cues.filter((cue) => nameOf(plan, cue) === picture);
+const kindOf = ({ move }: Cue) => moves[move].kind;
+const endOf = ({ t, move }: Cue) => t + moves[move].ms / 1000;
+
+describe('scenes', () => {
+  it('follow the sentences, and none starts before its first word', () => {
+    const plan = timeline(sample as Telling, bhai);
+    expect(plan.scenes.map(({ id }) => id)).toEqual([
+      ...['study', 'field', 'scolding', TELLER, 'timetable', 'results', ANSWER],
+    ]);
+    expect(plan.scenes[0]?.t).toBe(0);
+    for (const { id, t } of plan.scenes.slice(1)) {
+      const line = sample.lines.find(({ scene }) => scene === id);
+      expect(t).toBe(sample.words[line?.from ?? -1]?.s);
+    }
+    for (const cue of plan.cues) expect(cue.t).toBeGreaterThanOrEqual(plan.scenes[cue.scene]?.t ?? 0);
+    expect(plan.cues.map(({ t }) => t)).toEqual(plan.cues.map(({ t }) => t).sort((a, b) => a - b));
+  });
+
+  it('look different when the same place comes back, or goes on for long', () => {
+    const back = timeline(
+      telling([
+        ['field', 'a b c d'],
+        ['study', 'e f g h'],
+        ['field', 'i j k l'],
+      ]),
+      bhai,
+    );
+    expect(back.scenes.map(({ mirror }) => mirror)).toEqual([false, false, true]);
+    const long = Array.from(
+      { length: 5 },
+      () => ['field', 'one two three four five six seven eight'] as [string, string],
+    );
+    const takes = timeline(telling(long), bhai).scenes;
+    expect(takes.map(({ mirror }) => mirror)).toEqual([false, true]);
+  });
+
+  it('go on when a name is not in the stage file', () => {
+    const plan = timeline(
+      telling([
+        ['moon', 'a b'],
+        ['study', 'c d'],
+        ['moon', 'e f'],
+        ['field', 'g h'],
+      ]),
+      bhai,
+    );
+    expect(plan.scenes.map(({ id }) => id)).toEqual([TELLER, 'study', 'field']);
+    expect(plan.captions[0]?.size).toBe('alone');
+  });
+
+  it('stay through a short thought, and clear for a long one', () => {
+    const short = timeline(
+      telling([
+        ['study', 'a b c d'],
+        [TELLER, 'like my brother'],
+        ['study', 'e f g'],
+      ]),
+      bhai,
+    );
+    expect(short.scenes.map(({ id }) => id)).toEqual(['study']);
+    expect(short.captions.map(({ size }) => size)).toEqual(['plain', 'big', 'plain']);
+    const long = timeline(
+      telling([
+        ['study', 'a b c d'],
+        [TELLER, 'my own brother was just like him you know'],
+      ]),
+      bhai,
+    );
+    expect(long.scenes.map(({ id }) => id)).toEqual(['study', TELLER]);
+    expect(long.captions.at(-1)?.size).toBe('alone');
+  });
+});
+
+describe('puppets', () => {
+  it('come on when they are named, however it is spelled', () => {
+    for (const word of ['फ़ुटबॉल', 'फुटबॉल,', 'Football!', 'गेंद']) {
+      const told = telling([['field', `और फिर वो सीधा भाग गया ${word} लेकर`]]);
+      const [ball] = of(timeline(told, bhai), 'football');
+      const heard = told.words.find(({ w }) => w === word)?.s ?? 0;
+      expect(ball?.t).toBeCloseTo(heard - 0.08, 1);
+    }
+  });
+
+  it('come on by themselves when speech to text failed', () => {
+    const scenes = Object.keys(bhai.scenes);
+    const plan = timeline(
+      telling(
+        scenes.map((id) => [id, '']),
+        10,
+      ),
+      bhai,
+    );
+    expect(plan.captions).toEqual([]);
+    expect(plan.scenes.map(({ id }) => id)).toEqual(scenes);
+    plan.scenes.forEach((_, i) => {
+      const came = plan.cues.filter((cue) => cue.scene === i && kindOf(cue) === 'in');
+      expect(came.length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  it('bring the card on in the answer, only when something was named', () => {
+    const told = telling(
+      [
+        ['study', 'a b c'],
+        [ANSWER, 'I read comics'],
+      ],
+      0.5,
+      9,
+    );
+    expect(timeline(told, bhai).scenes.at(-1)?.actors).not.toContain(CARD);
+    const named = timeline({ ...told, thing: { said: 'comics', state: 'drawing' } }, bhai);
+    expect(named.scenes.at(-1)?.actors).toContain(CARD);
+  });
+
+  it('survive a telling with nothing in it', () => {
+    expect(timeline(telling([]), bhai)).toMatchObject({ scenes: [], cues: [], captions: [] });
+    const broken = { ...telling([['study', 'a']]), lines: [{ from: 4, to: 9, scene: 'study' }] };
+    expect(timeline(broken, bhai).scenes).toEqual([]);
+  });
+});
+
+describe('captions', () => {
+  it('show every word once, in pieces that fit', () => {
+    const plan = timeline(sample as Telling, bhai);
+    const shown = plan.captions.flatMap(({ from, to }) => sample.words.slice(from, to + 1).map(({ w }) => w));
+    expect(shown).toEqual(sample.words.map(({ w }) => w));
+    for (const { from, to } of plan.captions) {
+      const text = sample.words.slice(from, to + 1).map(({ w }) => w);
+      expect(text.join(' ').length).toBeLessThan(50);
+    }
+  });
+});
+
+it('reads loudness from one digit for every 0.1 s', () => {
+  expect([0, 0.15, 0.2, 9].map((t) => level('095', t))).toEqual([0, 1, 5 / 9, 0]);
+});
+
+describe.each(files)('%s', (file, stage) => {
+  const folder = file.slice(0, file.lastIndexOf('/'));
+  const scenes = [...Object.keys(stage.scenes), ANSWER];
+
+  it('uses only pictures that are there', () => {
+    const cast = [...Object.values(stage.scenes).flat(), ...stage.answer].map(({ picture }) => picture);
+    for (const name of [...cast, stage.hint, ...Object.values(stage.art)]) {
+      expect(pictures).toContain(`${folder}/pictures/${name}.webp`);
+    }
+  });
+
+  it.each(scenes)('%s starts with someone on stage and never goes still or wild', (id) => {
+    const secs = 12;
+    const told = telling([[id, '']], 0.5, secs);
+    const { cues, scenes } = timeline({ ...told, thing: { said: 'पतंग', state: 'word' } }, stage);
+    expect(cues[0]?.t).toBe(0);
+
+    const starts = [...cues.map(({ t }) => t), secs];
+    starts.forEach((t, i) => {
+      expect(t - (starts[i - 1] ?? 0)).toBeLessThanOrEqual(2.41);
+    });
+
+    for (const { t } of cues) {
+      const moving = cues.filter((cue) => kindOf(cue) !== 'out' && cue.t <= t && endOf(cue) > t);
+      expect(moving.length).toBeLessThanOrEqual(t < 1 ? 3 : 2);
+    }
+
+    const actors = scenes[0]?.actors ?? [];
+    const on = new Map<string, number>();
+    for (const cue of cues) {
+      const who = actors[cue.actor]?.id ?? '';
+      if (kindOf(cue) === 'in') {
+        expect(on.has(who)).toBe(false);
+        on.set(who, cue.actor);
+      } else expect(on.get(who)).toBe(cue.actor);
+      if (kindOf(cue) === 'out') on.delete(who);
+    }
+  });
+});
