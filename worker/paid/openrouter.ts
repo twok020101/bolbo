@@ -15,15 +15,19 @@ const Pictures = z.object({
 
 export type Picture = { file: ArrayBuffer; type: string };
 
-/** FLUX draws one square picture. */
-export async function draw(ticket: Ticket, prompt: string): Promise<Picture> {
+/** A picture to change, as a data address, and its shape, such as '4:3'. */
+type Over = { picture: string; shape: string };
+
+/** FLUX draws one square picture, or changes the one it gets. */
+export async function draw(ticket: Ticket, prompt: string, over?: Over): Promise<Picture> {
   const body = asJson(
     { authorization: `Bearer ${ticket.key}` },
     {
       model: 'black-forest-labs/flux-3-image-klein',
       prompt,
-      resolution: '768',
-      aspect_ratio: '1:1',
+      input_references: over && [{ type: 'image_url', image_url: { url: over.picture } }],
+      resolution: over ? '1K' : '768',
+      aspect_ratio: over?.shape ?? '1:1',
       output_format: 'jpeg',
       response_format: 'b64_json',
     },

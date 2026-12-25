@@ -1,5 +1,7 @@
+import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import type { Feed, Me, PersonPage, TellingView } from '../../shared/api.ts';
+import { writeJson } from '../../worker/files.ts';
 import { mix } from '../../worker/routes/feed.ts';
 import { Browser, person, told } from './helpers.ts';
 
@@ -65,6 +67,15 @@ it('turns the word into the drawing once it is there', async () => {
   const thing = async (id: string) => (await teller.read<TellingView>(`/api/tellings/${id}`)).telling.thing;
   expect(await thing(word)).toEqual({ said: 'पतंग', state: 'word' });
   expect(await thing(ready)).toEqual({ said: 'पतंग', state: 'ready', picture: `/api/media/${ready}/picture` });
+});
+
+it("shows a teller's own characters once they are drawn", async () => {
+  const teller = await person('मीरा');
+  const id = await told(teller, { look: { mood: 'funny', size: {} } });
+  const look = async () => (await teller.read<TellingView>(`/api/tellings/${id}`)).telling.look;
+  expect(await look()).toEqual({ mood: 'funny', size: {} });
+  await writeJson(env.MEDIA, id, 'cast', ['boy']);
+  expect(await look()).toEqual({ mood: 'funny', size: {}, cast: { boy: `/api/media/${id}/cast-boy` } });
 });
 
 it('brings the next parts of the people you follow, until you have met them', async () => {

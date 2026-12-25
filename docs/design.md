@@ -61,7 +61,8 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 
 ## Puppets
 - Characters are painted leather puppets with stitched edges, cut out whole, on a rod, with their own baked shadow. Things are plain bold cut-outs in their usual view.
-- The same puppet looks the same in every video. Change the pose by leaving and entering, never by fading one pose into another.
+- A character looks the way this teller describes them, and stays the same person in every pose and in all of this teller's parts. Where they say nothing, the story's own puppet is the model. Change the pose by leaving and entering, never by fading one pose into another.
+- The feeling of the telling changes the light, the weather, the music and how big someone is. It never changes the words or the scenes.
 - Never draw a real person: not the teller, not family. Ask for a thing, draw the thing.
 - `boy-down` is for a line in the story. It is never a reaction to a teller who has gone quiet.
 

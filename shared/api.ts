@@ -35,7 +35,8 @@ export type StartAnswer = { id: string; consent: number };
 /** Times are in the recording: the telling, and then the answer, before anything is cut. */
 export type Heard = { words: Word[]; fillers: Cut[] };
 
-export type MatchScenes = { pieces: number };
+/** How many pieces the telling has. All of them were heard. */
+export type Told = { pieces: number };
 
 export type MakeTelling = {
   pieces: number;

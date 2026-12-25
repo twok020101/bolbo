@@ -4,7 +4,8 @@ import type { App } from '../env.ts';
 import { folder } from '../files.ts';
 import { myId, refuse } from '../guard.ts';
 
-const FILES = { voice: 'voice.mp3', picture: 'picture' } as const;
+/** The names of the others are the same in the address. */
+const fileOf = (name: string) => (name === 'voice' ? 'voice.mp3' : name);
 
 /**
  * Which bytes a Range header asks for: undefined for all of them, null when they are past the end.
@@ -23,10 +24,10 @@ export function stretch(range: string | undefined, size: number) {
 export const media = new Hono<App>();
 
 /** Phones ask for the sound a stretch at a time, and iPhones refuse to play it without a 206. */
-media.get('/:id/:file{voice|picture}', async (c) => {
+media.get('/:id/:file{voice|picture|cast-[a-z]+}', async (c) => {
   const telling = await visible(c.env.DB, myId(c), c.req.param('id'));
   if (!telling) return refuse(c, 'gone');
-  const key = folder(telling.id) + FILES[c.req.param('file') as keyof typeof FILES];
+  const key = folder(telling.id) + fileOf(c.req.param('file'));
   const isHead = c.req.method === 'HEAD';
   // The feed asks for whole voices, and then one trip to R2 is enough. Others need the size or the etag first.
   const isPlain = !isHead && !c.req.header('range') && !c.req.header('if-none-match');

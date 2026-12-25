@@ -53,6 +53,17 @@ export async function dropUnfinishedAnswer(
     .first<string>('id');
 }
 
+/** This person's other tellings of the same story, newest first. A few are enough: one of them has the characters. */
+export const earlierTellings = (db: D1Database, { id, person_id, story }: TellingRow) =>
+  ids(
+    db
+      .prepare(
+        `SELECT id FROM tellings WHERE person_id=?1 AND story=?2 AND reply_to IS NULL AND id<>?3
+         ORDER BY created_at DESC LIMIT 5`,
+      )
+      .bind(person_id, story, id),
+  );
+
 /** The voice is there, so the telling is finished and can be shared. */
 export async function finishTelling(db: D1Database, id: string, ms: number): Promise<void> {
   await db.prepare('UPDATE tellings SET ms=coalesce(ms,?2) WHERE id=?1').bind(id, ms).run();

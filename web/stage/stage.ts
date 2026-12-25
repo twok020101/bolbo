@@ -1,16 +1,18 @@
 /** The puppet stage: plays a film inside any element. This file is all the screens use. */
 
-import type { Film, Thing } from '../../shared/telling.ts';
+import type { Film, Mood, Thing } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { drawingOf } from './card.ts';
+import { forget, puppetsOf } from './cast.ts';
 import type { Cutout } from './cutout.ts';
 import { type Family, family } from './family.ts';
-import { loadStage } from './files.ts';
+import { loadCast, loadStage } from './files.ts';
 import { move } from './motion.ts';
 import { startMusic, stopMusic, wakeMusic } from './music.ts';
 import { type Clock, clockOf, type Moment, sharedAudio, unlock as unlockVoice } from './player.ts';
 import { type Show, show, type View } from './show.ts';
 import './stage.css';
+import './mood.css';
 
 export { actor } from './actor.ts';
 export { card, drawingOf } from './card.ts';
@@ -62,16 +64,18 @@ export function unlock(): void {
 }
 
 /** The lamp-lit cloth and the floor. */
-function light(el: HTMLElement, lamp: Lamp = 'haldi'): void {
+function light(el: HTMLElement, lamp: Lamp = 'haldi', mood: Mood = 'plain'): void {
   el.classList.add('b-stage');
   el.dataset.lamp = lamp;
-  el.replaceChildren(make('div', 'cloth'), make('div', 'floor'));
+  el.dataset.mood = mood;
+  const weather = mood === 'plain' ? [] : [make('div', 'far'), make('div', 'air')];
+  el.replaceChildren(make('div', 'cloth'), ...weather, make('div', 'floor'));
 }
 
 export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
   const [first] = film;
   if (!first) throw new Error('A film has at least one telling');
-  light(el, o.lamp);
+  light(el, o.lamp, first.look?.mood);
   const set = make('div', 'set');
   const fam = make('div', 'b-fam');
   const plate = make('p', 'b-cap');
@@ -144,7 +148,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     sign.hidden = true;
     for (const animation of animations('paused')) animation.play();
     clock.play();
-    startMusic(first.story, first.audio.voice === 'none');
+    startMusic(first.story, first.audio.voice === 'none', first.look?.mood);
     o.onPlay?.();
   };
   const pause = () => {
@@ -160,16 +164,23 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     sign.hidden = false;
   };
 
+  const cast = first.look?.cast;
+  const own = cast && loadCast(first.story).then((characters) => puppetsOf(cast, characters));
+  const inTime = <T>(wanted: Promise<T>) =>
+    Promise.race([wanted, new Promise<undefined>((done) => setTimeout(done, PATIENCE))]);
+
   const player: Player = {
-    ready: loadStage(first.story, first.part).then(async (stage) => {
-      if (gone.signal.aborted) return;
-      telling = show({ set, plate }, first, stage, o.posed ?? false);
-      const [drawing] = drawings;
-      if (drawing) telling.draw(drawing);
-      clock.seek(clock.t);
-      await Promise.race([telling.ready, new Promise((done) => setTimeout(done, PATIENCE))]);
-      built = true;
-    }),
+    ready: Promise.all([loadStage(first.story, first.part), own && inTime(own)]).then(
+      async ([stage, puppets]) => {
+        if (gone.signal.aborted) return;
+        telling = show({ set, plate }, first, stage, o.posed ?? false, puppets);
+        const [drawing] = drawings;
+        if (drawing) telling.draw(drawing);
+        clock.seek(clock.t);
+        await inTime(telling.ready);
+        built = true;
+      },
+    ),
     play() {
       wanted = true;
       // Straight away if it can: a phone gives sound to the tap itself, not to what comes after it.
@@ -195,6 +206,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
       if (clock.playing) stopMusic();
       gone.abort();
       clock.destroy();
+      void own?.then(forget);
       for (const animation of el.getAnimations({ subtree: true })) animation.cancel();
       el.replaceChildren();
     },

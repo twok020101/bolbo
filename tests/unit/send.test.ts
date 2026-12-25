@@ -18,7 +18,7 @@ vi.mock('../../web/audio/clean.ts', () => ({ openCleaner: () => cleaner }));
 vi.mock('../../web/api.ts', async (original) => ({
   ...(await original<typeof import('../../web/api.ts')>()),
   api: Object.fromEntries(
-    ['join', 'start', 'answer', 'piece', 'speak', 'scenes', 'make', 'voice', 'draw'].map((name) => [
+    ['join', 'start', 'answer', 'piece', 'speak', 'scenes', 'cast', 'make', 'voice', 'draw'].map((name) => [
       name,
       vi.fn(),
     ]),
@@ -38,6 +38,7 @@ const made: Telling = {
   words: [],
   lines: [],
   thing: { said: 'पतंग', state: 'drawing' },
+  look: { mood: 'funny', size: {} },
 };
 const heard = (w: string, s: number): Heard => ({ words: [{ w, s, e: s + 1 }], fillers: [[s + 1, s + 1.5]] });
 const timings = { noise: 'removed', noiseMs: 0, cutMs: 0, mp3Ms: 0 } as const;
@@ -64,6 +65,7 @@ beforeEach(() => {
   cleaner.finish.mockResolvedValue({ mp3, secs: 48, loud: '123' });
   vi.mocked(api.piece).mockImplementation(async (_, n, at) => heard(`word ${n}`, at));
   vi.mocked(api.scenes).mockResolvedValue();
+  vi.mocked(api.cast).mockResolvedValue({ boy: '/own' });
   vi.mocked(api.make).mockResolvedValue(made);
   vi.mocked(api.draw).mockResolvedValue({ said: 'पतंग', state: 'ready', picture: '/p' });
 });
@@ -111,6 +113,26 @@ it('plays its own copy without waiting for the upload or the drawing', async () 
   expect((await telling.finished).audio.url).toBe('blob:own');
   expect(vi.mocked(api.make).mock.calls[0]?.[1]).not.toHaveProperty('answerAt');
   expect(cleaner.silence).not.toHaveBeenCalled();
+});
+
+it("plays with the teller's own characters, drawn while they answer", async () => {
+  const telling = tell();
+  await vi.waitFor(() => expect(api.cast).toHaveBeenCalledExactlyOnceWith(telling.id, { pieces: 2 }));
+  telling.answer();
+  expect((await telling.finished).look).toEqual({ mood: 'funny', size: {}, cast: { boy: '/own' } });
+});
+
+it("doesn't wait long for them, and uploads the voice meanwhile", async () => {
+  vi.mocked(api.cast).mockReturnValue(new Promise(() => undefined));
+  const telling = tell();
+  telling.answer();
+  await telling.saved;
+  const finished = vi.fn();
+  void telling.finished.then(({ look }) => finished(look));
+  await vi.advanceTimersByTimeAsync(11_000);
+  expect(finished).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(finished).toHaveBeenCalledExactlyOnceWith({ mood: 'funny', size: {}, cast: {} });
 });
 
 it('sends only the missing piece again when the connection drops, however long it takes', async () => {

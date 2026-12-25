@@ -3,7 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { Heard, MakeTelling, Refusal } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import { isFiller } from '../../shared/cut.ts';
-import { ANSWER, type Telling, type Thing } from '../../shared/telling.ts';
+import { ANSWER, type Cast, type Telling, type Thing } from '../../shared/telling.ts';
 import { owned } from '../../worker/db/tellings.ts';
 import type { Person } from '../../worker/env.ts';
 import { folder, readJson, removeAll } from '../../worker/files.ts';
@@ -65,7 +65,8 @@ describe('from a voice to a telling', () => {
   it('pays once for each step, however often the phone asks', async () => {
     const telling = await tellIt();
     const cost = await spent('sarvam:testing');
-    expect(cost).toBe(50 + 5 + 50 + 5);
+    // Two pieces, and four questions: the scenes, the feelings, the brothers and the thing.
+    expect(cost).toBe(50 + 50 + 4 * 5);
     const piece = await (await sendPiece(telling.id, 0, 0)).json<Heard>();
     expect(piece).toEqual(await readJson(env.MEDIA, telling.id, 'piece-0'));
     await send(me, 'POST', `/tellings/${telling.id}/scenes`, { json: { pieces: 1 } });
@@ -267,6 +268,90 @@ describe('drawing', () => {
   });
 });
 
+describe('how a telling looks', () => {
+  const typed = async (text: string) => {
+    const made = { pieces: 0, text, answerAt: undefined };
+    return (await makeIt(await startTelling(me), made)).json<Telling>();
+  };
+
+  it('follows the feeling of the telling', async () => {
+    expect((await tellIt()).look).toEqual({ mood: 'plain', size: {} });
+    expect((await typed('मुझे भैया से बहुत डर लगता था')).look).toEqual({
+      mood: 'scary',
+      size: { elder: 'towering' },
+    });
+    expect((await typed('सब भैया पर हँसते थे')).look).toEqual({ mood: 'funny', size: { elder: 'small' } });
+  });
+
+  it('is plain when Prism fails', async () => {
+    trouble.set('prism', 'refused');
+    expect((await typed('मुझे डर लगता था')).look).toEqual({ mood: 'plain', size: {} });
+  });
+});
+
+describe("the teller's own characters", () => {
+  const told = async (teller: Person) => {
+    const id = await startTelling(teller);
+    await send(teller, 'PUT', `/tellings/${id}/pieces/0?at=0`, { mp3: silence(20) });
+    return id;
+  };
+  const castOf = async (teller: Person, id: string) =>
+    (await send(teller, 'POST', `/tellings/${id}/cast`, { json: { pieces: 1 } })).json<Cast>();
+  const whole = (id: string) => ({
+    elder: `/api/media/${id}/cast-elder`,
+    boy: `/api/media/${id}/cast-boy`,
+  });
+  const drawn = async (id: string, name: 'elder' | 'boy') =>
+    (await env.MEDIA.head(`${folder(id)}cast-${name}`))?.etag;
+
+  it('are drawn once, both at the same time', async () => {
+    const teller = await newPerson('testing');
+    const id = await told(teller);
+    const both = await Promise.all([castOf(teller, id), castOf(teller, id)]);
+    expect(both).toEqual([whole(id), whole(id)]);
+    expect(await spent('draw:testing')).toBe(2);
+    expect((await env.MEDIA.head(`${folder(id)}cast-boy`))?.httpMetadata?.contentType).toBe('image/jpeg');
+  });
+
+  it("are kept for this teller's next telling, and for nobody else's", async () => {
+    const [teller, other] = await Promise.all([newPerson('testing'), newPerson('testing')]);
+    const first = await told(teller);
+    await castOf(teller, first);
+    const next = await told(teller);
+    expect(await castOf(teller, next)).toEqual(whole(next));
+    expect(await drawn(next, 'elder')).toBe(await drawn(first, 'elder'));
+    expect(await spent('draw:testing')).toBe(2);
+    await castOf(other, await told(other));
+    expect(await spent('draw:testing')).toBe(4);
+  });
+
+  it('stay with a telling when the one they were drawn for is deleted', async () => {
+    const teller = await newPerson('testing');
+    const [first, next] = [await told(teller), await told(teller)];
+    await castOf(teller, first);
+    await castOf(teller, next);
+    await removeAll(env.MEDIA, first);
+    expect(await drawn(next, 'boy')).toBeDefined();
+  });
+
+  it("leave the part to the story's puppets when they can't be drawn, and can be tried again", async () => {
+    const teller = await newPerson('testing');
+    const id = await told(teller);
+    trouble.set('flux', 'refused');
+    expect(await castOf(teller, id)).toEqual({});
+    trouble.clear();
+    expect(await castOf(teller, id)).toEqual(whole(id));
+  });
+
+  it('cost nothing when nobody was heard, or without money', async () => {
+    const teller = await newPerson('testing');
+    expect(await castOf(teller, await startTelling(teller))).toEqual({});
+    await env.DB.prepare(`UPDATE pots SET enabled=0 WHERE id='draw:testing'`).run();
+    expect(await castOf(teller, await told(teller))).toEqual({});
+    expect(await spent('draw:testing')).toBe(0);
+  });
+});
+
 describe('the final voice', () => {
   const upload = (id: string, mp3: ArrayBuffer) => send(me, 'PUT', `/tellings/${id}/voice`, { mp3 });
 
@@ -335,6 +420,7 @@ describe('starting', () => {
       [stranger, 'POST', `/tellings/${id}/make`, { json: RECORDING }],
       [stranger, 'POST', `/tellings/${id}/speak`, { json: { text: 'a' } }],
       [stranger, 'POST', `/tellings/${id}/draw`],
+      [stranger, 'POST', `/tellings/${id}/cast`],
       [stranger, 'POST', `/tellings/${id}/answers`, { json: { id, consent: CONSENT } }],
       [null, 'POST', `/tellings/${id}/draw`],
     ];

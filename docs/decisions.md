@@ -47,6 +47,7 @@ flowchart LR
 | --- | --- |
 | While they talk | The browser records and counts only speech: up to 45 s and the end of that sentence, 2 minutes in all |
 | They stop, and the question appears | The browser cuts the sound at pauses into pieces under 28 s and sends them. The Worker asks Saaras twice at once: `codemix` for captions, `verbatim` only to find fillers. Sarvam 105B then picks a scene for each sentence. The voice is cleaned meanwhile |
+| Meanwhile | Sarvam Prism scores how the telling feels, which sets the light, the weather and the music. 105B notes how the teller describes the two brothers, and FLUX redraws both in every pose. That takes 10 to 19 s, and happens once for each teller and story: later parts keep the same characters |
 | They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
 | Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
 | While it plays | FLUX draws the object for the last scene. If it is late, the card shows their word and turns over when the picture is ready |
@@ -68,6 +69,8 @@ flowchart LR
 | Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
 | 105B | `sarvam-105b-conversations`, then key words |
 | Drawing | Their word on a paper card |
+| The teller's own characters | The story's puppets |
+| Prism | The stage as it always was |
 | Bulbul over 6 s | Captions and music |
 | Sound refused by the phone | A big Play button |
 | Daily limit | "Bolbo is full for today". Watching always works |
@@ -92,7 +95,7 @@ flowchart LR
 5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
 7. **Admin page.** Hide or approve posts, stop all spending, see the day's numbers. Opened with a secret key. A missing Sarvam key is an error, never a silent switch to fake replies.
-8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn.
+8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn. The story's characters are redrawn from short English descriptions, which go through the same list.
 9. **Browser rules.** Requests only from our own address, a strict content policy, and size limits on uploads.
 10. **Other projects** in the same Cloudflare account are never touched. Everything of ours starts with `bolbo`.
 
@@ -102,7 +105,7 @@ flowchart LR
 
 - **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
-- Sarvam gets the voice and words. OpenRouter gets only the name of an object.
+- Sarvam gets the voice and words. OpenRouter gets only the name of an object, and how the story's characters should look.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
 - "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.
@@ -147,8 +150,8 @@ web/                      runs in the browser
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
   routes/                 tellings  make  feed  me  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  thing  telling  safety  speak (.ts), and the parts they use:
-                          sentences  keywords  watchable  allowed  language  ask (.ts)
+  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak (.ts), and the parts they use:
+                          sentences  keywords  watchable  mood  allowed  language  ask (.ts)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
   db/                     every query: people  tellings  taps  lists  family  spending  owner  common (.ts)
   env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  stories.ts
@@ -157,12 +160,14 @@ shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits
 stories/<name>/
   story.json  part-1.json   text, short version, question, names, scenes, key words; which parts can be told
   stage-1.json      (D)   backdrop, puppets, props, when each appears
+  cast.json         (D)   the characters, and where each pose is in cast-<id>.jpg. Without it nobody is redrawn
   pictures/         (D)   a story without them can only be read
   music.mp3         (D)   from scripts/make-music.ts, cut so that it loops
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts  make-music.ts
-tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json
+scripts/                  check-repo.ts  try-ai.ts  try-looks.ts  try-cast.ts  looks.ts (what both use)
+                          draw-icons.ts  make-music.ts
+tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 ```
@@ -174,6 +179,9 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | A story's words, question or key words | `stories/<name>/part-N.json` |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
 | How puppets move | `web/stage/motion.ts` |
+| Which mood or size a telling gets | `worker/make/mood.ts` |
+| What the artist is told about a character | `newLookOf` in `worker/prompts.ts`. Then run `scripts/try-looks.ts`: small changes of words lowered the score |
+| How a character is cut out | `web/stage/cutout.ts` |
 | Which fillers are cut, or captions that run early | `shared/cut.ts` |
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Sound that won't start | `web/stage/player.ts` |

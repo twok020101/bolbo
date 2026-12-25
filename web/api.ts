@@ -7,15 +7,15 @@ import type {
   Feed,
   Heard,
   MakeTelling,
-  MatchScenes,
   Me,
   PersonPage,
   Refusal,
   StartAnswer,
   StartTelling,
   TellingView,
+  Told,
 } from '../shared/api.ts';
-import type { Telling, Thing } from '../shared/telling.ts';
+import type { Cast, Telling, Thing } from '../shared/telling.ts';
 
 export class ApiError extends Error {
   constructor(readonly why: Refusal | 'offline') {
@@ -87,7 +87,8 @@ export const api = {
     ask<Heard>('PUT', `/tellings/${id}/pieces/${n}`, { body: mp3, query: { at: at.toFixed(3) } }),
   speak: async (id: string, text: string) =>
     read((await send('POST', `/tellings/${id}/speak`, { json: { text } })).blob()),
-  scenes: (id: string, body: MatchScenes) => tell('POST', `/tellings/${id}/scenes`, { json: body }),
+  scenes: (id: string, body: Told) => tell('POST', `/tellings/${id}/scenes`, { json: body }),
+  cast: (id: string, body: Told) => ask<Cast>('POST', `/tellings/${id}/cast`, { json: body }),
   make: (id: string, body: MakeTelling) => ask<Telling>('POST', `/tellings/${id}/make`, { json: body }),
   voice: (id: string, mp3: Blob) => tell('PUT', `/tellings/${id}/voice`, { body: mp3 }),
   draw: (id: string) => ask<Thing>('POST', `/tellings/${id}/draw`),

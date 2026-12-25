@@ -19,11 +19,17 @@ export type Telling = {
   lines: { from: number; to: number; scene: string }[];   // word numbers; 'teller' = big words
   answerAt?: number;                              // when the answer starts; missing if skipped
   thing?: { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+  look?: {                                        // missing in older videos and family answers: as before
+    mood: 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';   // light, weather and music
+    size: { [character: string]: 'towering' | 'small' };
+    cast?: { [character: string]: string };       // the teller's own puppets: one picture with every pose
+  };
 };
 export type Film = Telling[];                     // one entry, or a family video with the teller first
 ```
 
-- The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the API adds it.
+- The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the teller's own characters in `cast.json`. The API adds both.
+- **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
@@ -40,7 +46,8 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
-| `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence |
+| `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence, and the mood |
+| `POST /api/tellings/:id/cast` | owner | `{pieces}`. Called during the question. The addresses of the teller's own characters, copied from their last telling of this story or drawn now. `{}` when there are none. Not for family answers |
 | `POST /api/tellings/:id/make` | owner | `{cuts, secs, loud, answerAt?, answerText?}`. Returns the `Telling`. The phone plays its own copy at once |
 | `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
@@ -50,7 +57,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
 | `GET /api/tellings/:id/answers` | see | The family video |
-| `GET /api/media/:id/voice`, `/picture` | see | Supports byte ranges: 206, or 416 past the end |
+| `GET /api/media/:id/voice`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
 | `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
@@ -63,10 +70,10 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s |
+| Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.

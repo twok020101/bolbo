@@ -2,13 +2,17 @@ import type { TellingView } from '../shared/api.ts';
 import type { Telling } from '../shared/telling.ts';
 import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
-import { readJson } from './files.ts';
+import { castAddresses, readJson } from './files.ts';
 
 /** Puts tellings together for the screens: the saved film, with what may have changed since it was made. */
 
 /** Null while it isn't finished. `name` is the teller's name today, not the one it was made with. */
 export async function film(media: R2Bucket, id: string, name: string): Promise<Telling | null> {
-  const [saved, thing] = await Promise.all([readJson(media, id, 'telling'), readJson(media, id, 'thing')]);
+  const [saved, thing, cast] = await Promise.all([
+    readJson(media, id, 'telling'),
+    readJson(media, id, 'thing'),
+    readJson(media, id, 'cast'),
+  ]);
   if (!saved) return null;
   return {
     ...saved,
@@ -16,6 +20,7 @@ export async function film(media: R2Bucket, id: string, name: string): Promise<T
     audio: { ...saved.audio, url: `/api/media/${id}/voice` },
     thing:
       thing?.state === 'ready' ? { ...thing, picture: `/api/media/${id}/picture` } : (thing ?? saved.thing),
+    look: saved.look && { ...saved.look, cast: cast ? castAddresses(id, cast) : undefined },
   };
 }
 

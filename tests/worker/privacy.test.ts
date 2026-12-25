@@ -20,6 +20,7 @@ const addresses = (id: string): [string, string, object?][] => [
   ['GET', `/api/media/${id}/voice`],
   ['HEAD', `/api/media/${id}/voice`],
   ['GET', `/api/media/${id}/picture`],
+  ['GET', `/api/media/${id}/cast-elder`],
   ['PUT', `/api/tellings/${id}/heart`],
   ['DELETE', `/api/tellings/${id}/heart`],
   ['PUT', `/api/tellings/${id}/ask`],
@@ -31,6 +32,7 @@ const addresses = (id: string): [string, string, object?][] => [
   ['POST', `/api/tellings/${id}/make`, { json: { pieces: 1, cuts: [], secs: 9, loud: '0' } }],
   ['PUT', `/api/tellings/${id}/voice`, { body: VOICE }],
   ['POST', `/api/tellings/${id}/draw`],
+  ['POST', `/api/tellings/${id}/cast`, { json: { pieces: 1 } }],
   ['POST', `/api/tellings/${id}/answers`, { json: { id: crypto.randomUUID(), consent: 1 } }],
   ['DELETE', `/api/tellings/${id}`],
 ];

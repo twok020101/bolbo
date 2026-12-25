@@ -44,6 +44,22 @@ export type SceneWords = {
   keywords: string[];
 };
 
+/** cast.json: the characters that are redrawn the way each teller sees them. */
+export type Character = {
+  /** The id of its actors in stage-N.json. */
+  id: string;
+  /** Who it is, in English, for the artist. */
+  who: string;
+  /** The picture with all its poses, on a background that no puppet has the colour of. */
+  sheet: string;
+  /** Of the sheet, such as '4:3'. */
+  shape: string;
+  /** How it looks on the sheet, so that the artist knows what to replace. */
+  now: { clothes: string; hair: string; face: string };
+  /** Left, top, right and bottom, from 0 to 1, by the name of the picture. */
+  poses: Record<string, [left: number, top: number, right: number, bottom: number]>;
+};
+
 /** stage-N.json: who is on stage in each scene, and what they do. */
 export type Stage = {
   /** By scene id. */
