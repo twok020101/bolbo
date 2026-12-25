@@ -92,17 +92,6 @@ export type Seen = z.infer<typeof Seen>;
 const Look = z.strictObject({ big_brother: Seen, little_brother: Seen });
 export type Look = z.infer<typeof Look>;
 
-const FIELDS = `- top_in_english: the clothes on the upper body, with their colour, 2 to 8 words
-- legs_in_english: trousers, shorts, a skirt, a pyjama or a dhoti, with its colour, 2 to 5 words
-- feet_in_english: shoes or sandals with their colour, or bare feet, 2 to 4 words
-- hair_in_english: its colour, length and shape, and any beard, 2 to 6 words
-- face_in_english: eyes, eyebrows and expression, 3 to 9 words
-- extra_in_english: a cap, a turban, a shawl, a scarf or a bag, with its colour, or "none"`;
-const FILLED_IN = `Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
-Then fill what is missing with something that fits the place and time: a village, a city, long ago or today. \
-Give every piece of clothing a colour, and never the same colours to two characters. Only things that can be seen. \
-No names, no real people, no gods, no weapons.`;
-
 /** How does this teller see the two brothers? It follows their own words, so that no two tellings look the same. */
 export function whichLook(telling: string): Question<Look> {
   return {
@@ -110,8 +99,16 @@ export function whichLook(telling: string): Question<Look> {
 in their own way. The one who says “I” is the little brother. An artist will draw both brothers the way this teller sees \
 them. For each brother:
 - heard: every word of the teller about how he looks or what he wears, copied exactly, or "none"
-${FIELDS}
-${FILLED_IN} ${ONLY_SPEECH}`,
+- top_in_english: what he wears on his upper body, with its colour, 2 to 8 words
+- legs_in_english: his trousers, shorts, pyjama or dhoti, with its colour, 2 to 5 words
+- feet_in_english: his shoes or sandals with their colour, or bare feet, 2 to 4 words
+- hair_in_english: its colour, length and shape, 2 to 6 words
+- face_in_english: his eyes, eyebrows and expression, 3 to 9 words
+- extra_in_english: a cap, a shawl or a scarf, with its colour, or "none"
+Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
+Then fill what is missing with something that fits the teller's place and time: a village, a city, long ago or today. \
+Give every piece of clothing a colour, and never the same colours to both brothers. Only things that can be seen. \
+No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
     said: { telling },
     answer: Look,
     tokens: 560,
@@ -166,12 +163,20 @@ export function whoIsInIt(story: string): Question<{ characters: Someone[] }> {
     system: `This is a part of a story. An artist will make one puppet for each main character. \
 Choose the one to three who matter most, the most important one first. For each:
 - heard: every word of the story about how they look or what they wear, copied exactly, or "none"
-${FIELDS}
+- top_in_english: the clothes on the upper body, with their colour, 2 to 8 words
+- legs_in_english: trousers, shorts, a skirt, a pyjama or a dhoti, with its colour, 2 to 5 words
+- feet_in_english: shoes or sandals with their colour, or bare feet, 2 to 4 words
+- hair_in_english: its colour, length and shape, and any beard, 2 to 6 words
+- face_in_english: eyes, eyebrows and expression, 3 to 9 words
+- extra_in_english: a cap, a turban, a shawl, a scarf or a bag, with its colour, or "none"
 - name: as the story calls them
 - who_in_english: age, build and work, 3 to 10 words, without the name
 - body: child up to 14 years, man or woman
 - glasses: true only if the story says so
-${FILLED_IN} ${ONLY_SPEECH}`,
+Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
+Then fill what is missing with something that fits the place and time: a village, a city, long ago or today. \
+Give every piece of clothing a colour, and never the same colours to two characters. Only things that can be seen. \
+No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
     said: { story },
     answer: z.strictObject({ characters: z.array(Someone).min(1).max(3) }),
     tokens: 900,
