@@ -1,16 +1,23 @@
-import { type Browser, expect, type Page, test } from '@playwright/test';
+import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { Person } from './person.ts';
 
 /** Your page, your family and the link you send them. */
 
 const HOME = `http://localhost:${process.env.PORT ?? '5173'}`;
 
-async function newcomer(browser: Browser): Promise<Person> {
+/** A person with a browser of their own. */
+class Reader extends Person {
+  constructor(readonly context: BrowserContext) {
+    super(context.request, HOME);
+  }
+}
+
+async function newcomer(browser: Browser): Promise<Reader> {
   const context = await browser.newContext({
     locale: 'en-IN',
     permissions: ['microphone', 'clipboard-read', 'clipboard-write'],
   });
-  return new Person(context, HOME);
+  return new Reader(context);
 }
 
 const three = (browser: Browser) => Promise.all([newcomer(browser), newcomer(browser), newcomer(browser)]);
@@ -19,7 +26,7 @@ const button = (page: Page, name: string | RegExp) => page.getByRole('button', {
 /** Cards on the string of a family video. */
 const cards = (page: Page) => page.locator('.b-peg:visible');
 
-async function open(person: Person, path: string): Promise<Page> {
+async function open(person: Reader, path: string): Promise<Page> {
   const page = await person.context.newPage();
   await page.goto(HOME + path);
   return page;
@@ -46,10 +53,10 @@ test('a page shows real hearts, who is waiting, and what is not posted yet', asy
   await teller.join('Asha');
   const liked = await teller.tell({ audience: 'everyone' });
   await second.join();
-  await second.tap(liked, 'heart');
+  await second.tap('heart', liked);
   await first.join('Meera');
-  await first.tap(liked, 'heart');
-  await first.tap(liked, 'ask');
+  await first.tap('heart', liked);
+  await first.tap('ask', liked);
 
   const page = await open(teller, '/me');
   await expect(page.getByText('Part 1 is told.')).toBeVisible();
@@ -74,7 +81,7 @@ test('a page shows real hearts, who is waiting, and what is not posted yet', asy
 test('a telling that is not posted can be watched first, and Close goes back', async ({ browser }) => {
   const teller = await newcomer(browser);
   await teller.join('Asha');
-  const id = await teller.tell({});
+  const id = await teller.tell();
   const page = await open(teller, '/me');
   await button(page, /Not posted yet/).click();
   await expect(page.locator('.b-stage .b-actor').first()).toBeVisible();
@@ -115,7 +122,7 @@ test('with large text, every button can still be read and pressed', async ({ bro
 test('a telling that is not posted asks for a name, and can be deleted', async ({ browser }) => {
   const teller = await newcomer(browser);
   await teller.join();
-  const [family, unwanted] = [await teller.tell({}), await teller.tell({})];
+  const [family, unwanted] = [await teller.tell(), await teller.tell()];
 
   const page = await open(teller, `/me/${unwanted}`);
   await button(page, 'Delete').click();
@@ -133,7 +140,7 @@ test('a telling that is not posted asks for a name, and can be deleted', async (
 test('a relative watches, answers and joins the film, until there is a new link', async ({ browser }) => {
   const [teller, uncle, stranger] = await three(browser);
   await teller.join('Asha');
-  const id = await teller.tell({ audience: 'family' });
+  const id = await teller.tell({ answer: 'पतंग', audience: 'family' });
   const page = await open(teller, '/family');
   const link = await copiedLink(page);
 

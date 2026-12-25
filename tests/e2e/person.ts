@@ -1,40 +1,63 @@
-import type { BrowserContext } from '@playwright/test';
+import type { APIRequestContext } from '@playwright/test';
 import type { Audience, Me } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import { silence } from '../silence.ts';
 
-/** Someone with a browser of their own, who does things through the app's own API before the test looks at a screen. */
+type Told = {
+  part?: number;
+  secs?: number;
+  /** 'none' has only captions, which costs almost nothing. The local database has a daily limit too. */
+  voice?: 'none' | 'own' | 'bolbo';
+  /** What they typed when the story asked them its question. */
+  answer?: string;
+  audience?: Audience;
+};
+
+const WORDS = 'तो दो भाई थे। बड़ा वाला हमेशा किताब लेकर बैठा रहता था। छोटा मौका मिलते ही भाग जाता।';
+
+/** Someone who does things through the app's own API, with fake AI, before the test looks at a screen. */
 export class Person {
+  /** `page.request` and `context.request` make them the person in that browser. */
   constructor(
-    readonly context: BrowserContext,
-    readonly home: string,
+    private readonly browser: APIRequestContext,
+    private readonly home: string,
   ) {}
 
   private async send(method: string, path: string, data: object = {}) {
     const headers = { origin: this.home, ...(data instanceof Buffer && { 'content-type': 'audio/mpeg' }) };
-    const reply = await this.context.request.fetch(`${this.home}/api${path}`, { method, headers, data });
+    const reply = await this.browser.fetch(`${this.home}/api${path}`, { method, headers, data });
     if (!reply.ok()) throw new Error(`${method} ${path} was refused with ${reply.status()}`);
     return reply;
   }
 
-  async join(name?: string): Promise<Me> {
-    const me = await this.send('POST', '/me');
-    return (name ? await this.send('PATCH', '/me', { name }) : me).json();
+  async join(name?: string): Promise<this> {
+    await this.send('POST', '/me');
+    if (name) await this.send('PATCH', '/me', { name });
+    return this;
   }
 
-  /** A short typed telling with an answer, shared if `audience` says so. Returns its id. */
-  async tell({ part = 1, audience }: { part?: number; audience?: Exclude<Audience, 'me'> }): Promise<string> {
+  /** Tells a part, and shares it if `audience` says so. Returns its id. */
+  async tell({ part = 1, secs = 3, voice = 'none', answer, audience = 'me' }: Told = {}): Promise<string> {
     const id = crypto.randomUUID();
-    const [secs, answerAt] = [4, 2.5];
-    const text = 'तो दो भाई थे, बड़ा वाला हमेशा पढ़ता रहता था।';
+    const telling = `/tellings/${id}`;
+    const mp3 = Buffer.from(silence(secs));
+    const told = { cuts: [], secs, loud: '', ...(answer && { answerAt: secs - 1, answerText: answer }) };
     await this.send('POST', '/tellings', { id, story: 'bade-bhai-sahab', part, consent: CONSENT });
-    const made = { pieces: 0, cuts: [], secs, loud: '', answerAt, answerText: 'पतंग', text };
-    await this.send('POST', `/tellings/${id}/make`, made);
-    await this.send('PUT', `/tellings/${id}/voice`, Buffer.from(silence(secs)));
-    await this.send('POST', `/tellings/${id}/draw`);
-    if (audience) await this.send('PATCH', `/tellings/${id}`, { audience });
+    if (voice === 'none') {
+      await this.send('POST', `${telling}/make`, { ...told, pieces: 0, text: WORDS });
+    } else {
+      if (voice === 'bolbo') await this.send('POST', `${telling}/speak`, { text: WORDS });
+      await this.send('PUT', `${telling}/pieces/0?at=0`, mp3);
+      await this.send('POST', `${telling}/make`, { ...told, pieces: 1 });
+    }
+    await this.send('PUT', `${telling}/voice`, mp3);
+    if (audience !== 'me') await this.send('PATCH', telling, { audience });
     return id;
   }
 
-  tap = (id: string, what: 'heart' | 'ask') => this.send('PUT', `/tellings/${id}/${what}`);
+  async tap(what: 'heart' | 'ask', ...ids: string[]): Promise<void> {
+    for (const id of ids) await this.send('PUT', `/tellings/${id}/${what}`);
+  }
+
+  me = async (): Promise<Me> => (await this.send('GET', '/me', undefined)).json();
 }

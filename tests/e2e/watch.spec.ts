@@ -1,7 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
+import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
 import type { Feed } from '../../shared/api.ts';
 import { words } from '../../web/words.ts';
-import { type Teller, teller } from './tellers.ts';
+import { Person } from './person.ts';
 
 declare global {
   interface Window {
@@ -12,12 +12,16 @@ declare global {
 
 const { watch: say, trouble, part, readPart } = words.en;
 
-let meera: Teller;
-let rohan: Teller;
-let zoya: Teller;
+let meera: Person;
+let rohan: Person;
+let zoya: Person;
 /** Their Part 1, most liked first. */
 let order: string[] = [];
 let meeraNext = '';
+
+/** Someone new with this name. `page.request` makes it the person at that page. */
+const teller = async (name: string, home = '', browser?: APIRequestContext) =>
+  new Person(browser ?? (await request.newContext()), home).join(name);
 
 test.beforeAll(async ({ baseURL }) => {
   [meera, rohan, zoya] = await Promise.all([
@@ -26,12 +30,12 @@ test.beforeAll(async ({ baseURL }) => {
     teller('Zoya', baseURL),
   ]);
   // The least liked is told first, because a new telling gets a good place too.
-  const last = await zoya.tells({ voice: 'bolbo' });
-  const second = await rohan.tells({ voice: 'own' });
-  const first = await meera.tells({ secs: 4 });
-  meeraNext = await meera.tells({ part: 2 });
+  const last = await zoya.tell({ voice: 'bolbo', audience: 'everyone' });
+  const second = await rohan.tell({ voice: 'own', audience: 'everyone' });
+  const first = await meera.tell({ secs: 4, audience: 'everyone' });
+  meeraNext = await meera.tell({ part: 2, audience: 'everyone' });
   order = [first, second, last];
-  await Promise.all([rohan.likes(first), zoya.likes(first, second)]);
+  await Promise.all([rohan.tap('heart', first), zoya.tap('heart', first, second)]);
 });
 
 /** Everyone's tests share one database, so the feed is cut down to what this file told. */
@@ -229,7 +233,7 @@ test('without a connection it says so, and tries again', async ({ page }) => {
 
 test('your own telling has no heart, and Delete asks once', async ({ page, baseURL }) => {
   const me = await teller('Kabir', baseURL, page.request);
-  const mine = await me.tells();
+  const mine = await me.tell({ audience: 'everyone' });
   await open(page, `/t/${mine}`);
   await lands(page, words.en.me.you);
   await expect(reel(page).locator('.b-heart, .b-follow')).toHaveCount(0);
@@ -257,7 +261,7 @@ test('a tap on More before the first reel has landed is not undone', async ({ pa
 });
 
 test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {
-  const reported = await zoya.tells();
+  const reported = await zoya.tell({ audience: 'everyone' });
   await open(page, `/t/${reported}`);
   await lands(page, 'Zoya');
   await link(page, say.more).click();
