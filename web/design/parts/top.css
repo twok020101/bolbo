@@ -29,6 +29,18 @@
 .b-top .close {
   margin-left: auto;
 }
+/* A phone at 200%. */
+@container (max-width: 240px) {
+  .b-top {
+    padding: 0 4px;
+  }
+  .b-top button {
+    padding-inline: 6px;
+  }
+  .b-top button[aria-current]::after {
+    inset-inline: 6px;
+  }
+}
 /* Over a video, words need something solid behind them. */
 .b-top[data-on="video"] {
   position: relative;
