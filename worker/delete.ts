@@ -1,4 +1,4 @@
-import { dropTellings, hideTellings, neverShared, withoutRow } from './db.ts';
+import { dropTellings, hideTellings, neverShared, withoutRow } from './db/tellings.ts';
 import type { Bindings } from './env.ts';
 import { removeAll, tellingsWithFiles } from './files.ts';
 

@@ -1,6 +1,6 @@
 import type { TellingView } from '../shared/api.ts';
 import type { Telling } from '../shared/telling.ts';
-import { type Card, cards } from './db.ts';
+import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
 import { readJson } from './files.ts';
 

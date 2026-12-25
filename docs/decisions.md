@@ -87,7 +87,7 @@ flowchart LR
 
    About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
-3. **Who sees what.** One rule in `db.ts` decides, for every page, voice and picture. Anyone else gets "not found".
+3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
 5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
@@ -124,11 +124,14 @@ cloudflare.config.ts      Worker name, database, bucket
 .github/workflows/ci.yml  tests on every pull request, deploy on merge
 .githooks/pre-commit      refuses keys and voices
 web/                      runs in the browser
-  main.tsx  api.ts        addresses of the screens; the only fetch() to our server
+  main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
+  route.ts  session.ts    addresses of the screens; language and who is here
+  api.ts  store.ts        the only fetch() to our server; a value that screens share
+  words.ts  stories.ts    every word on the screens, in both languages; loads the stories
   audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
                           noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
   screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
-  stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts  silence.mp3
+  stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts
   design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
   lab/                    sound.tsx, and stage.ts (D): test pages for phones
 worker/                   runs on Cloudflare
@@ -137,7 +140,8 @@ worker/                   runs on Cloudflare
   make/                   transcribe  scenes  thing  telling  safety  speak (.ts), and the parts they use:
                           sentences  keywords  watchable  allowed  language  ask (.ts)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
-  env.ts  prompts.ts  db.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts
+  db/                     every query: people  tellings  taps  lists  family  spending  owner  common (.ts)
+  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
@@ -172,7 +176,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What is never drawn | `worker/make/allowed.ts` |
 | A limit | the admin page for money; `shared/limits.ts` for lengths and sizes; `worker/paid/index.ts` for prices and retries |
 | What the server sends to the screens | `shared/api.ts` |
-| Who can see a telling | `worker/db.ts` |
+| Who can see a telling | `SEE` in `worker/db/common.ts` |
 | What Delete removes | `worker/delete.ts` |
 
 **Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the names of the controls in `ui.tsx`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.

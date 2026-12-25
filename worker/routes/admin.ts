@@ -1,7 +1,9 @@
 import { type Context, Hono } from 'hono';
 import { z } from 'zod';
 import type { AdminPage, Decision, PotSize, Spending } from '../../shared/admin.ts';
-import { allowSpending, countToday, decide, mayLook, moveToPot, posts, pots, resizePot } from '../db.ts';
+import { countToday, decide, mayLook, posts } from '../db/owner.ts';
+import { moveToPot } from '../db/people.ts';
+import { allowSpending, pots, resizePot } from '../db/spending.ts';
 import type { App } from '../env.ts';
 import { folder, readJson } from '../files.ts';
 import { isSecret, json, known, refuse } from '../guard.ts';

@@ -2,7 +2,9 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Me } from '../../shared/api.ts';
 import { NAME_LETTERS } from '../../shared/limits.ts';
-import { moveToPot, myTellings, rename, tellingsLeft } from '../db.ts';
+import { myTellings } from '../db/lists.ts';
+import { moveToPot, rename } from '../db/people.ts';
+import { tellingsLeft } from '../db/spending.ts';
 import type { App, Person } from '../env.ts';
 import { isSecret, join, json, known, refuse, within } from '../guard.ts';
 
@@ -37,6 +39,6 @@ me.get('/', known, async (c) => c.json(await meView(c.env.DB, c.var.me)));
 
 me.patch('/', known, json(Rename), async (c) => {
   const { name } = c.req.valid('json');
-  await rename(c.env.DB, c.var.me.id, name);
+  if (!(await rename(c.env.DB, c.var.me.id, name))) return refuse(c, 'bad');
   return c.json(await meView(c.env.DB, { ...c.var.me, name }));
 });

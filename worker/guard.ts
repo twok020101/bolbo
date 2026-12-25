@@ -8,7 +8,8 @@ import { validator } from 'hono/validator';
 import type { z } from 'zod';
 import type { Refusal } from '../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
-import { addPerson, type Pot, personByToken } from './db.ts';
+import { addPerson, personByToken } from './db/people.ts';
+import type { Pot } from './db/spending.ts';
 import type { App, Person } from './env.ts';
 import { Refused } from './refused.ts';
 

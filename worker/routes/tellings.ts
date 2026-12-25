@@ -2,19 +2,10 @@ import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
 import type { FamilyVideo } from '../../shared/api.ts';
-import {
-  deletable,
-  filmRows,
-  hearts,
-  isFamily,
-  owned,
-  report,
-  share,
-  type TellingRow,
-  takeHeartBack,
-  tap,
-  visible,
-} from '../db.ts';
+import type { TellingRow } from '../db/common.ts';
+import { filmRows, isFamily } from '../db/family.ts';
+import { hearts, report, takeHeartBack, tap } from '../db/taps.ts';
+import { deletable, owned, share, visible } from '../db/tellings.ts';
 import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, myId, refuse } from '../guard.ts';

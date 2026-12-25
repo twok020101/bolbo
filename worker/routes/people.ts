@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { PersonPage } from '../../shared/api.ts';
-import { follow, publicTellingsOf, teller, unfollow } from '../db.ts';
+import { publicTellingsOf } from '../db/lists.ts';
+import { follow, teller, unfollow } from '../db/people.ts';
 import type { App } from '../env.ts';
 import { known, myId, refuse } from '../guard.ts';
 import { views } from '../views.ts';

@@ -36,7 +36,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | Address | Who | What |
 | --- | --- | --- |
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
-| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name |
+| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |

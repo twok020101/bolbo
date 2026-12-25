@@ -23,8 +23,8 @@ export function linesByKeywords(words: Word[], scenes: SceneWords[]): Line[] {
   });
 }
 
-/** A key word matches the start of a word. */
-function sceneByKeywords(sentence: string, scenes: SceneWords[]): string | null {
+/** Null when no key word comes up. A key word matches the start of a word. */
+export function sceneByKeywords(sentence: string, scenes: SceneWords[]): string | null {
   const text = ` ${bare(sentence)}`;
   let best: string | null = null;
   let most = 0;

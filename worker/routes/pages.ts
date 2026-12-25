@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { publicTelling } from '../db.ts';
+import { publicTelling } from '../db/tellings.ts';
 import type { App } from '../env.ts';
 import { storyOf } from '../stories.ts';
 

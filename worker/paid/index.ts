@@ -1,4 +1,6 @@
-import { finishStep, isRunning, lease, personById, releaseStep, reserve, type TellingRow } from '../db.ts';
+import type { TellingRow } from '../db/common.ts';
+import { personById } from '../db/people.ts';
+import { finishStep, isRunning, lease, releaseStep, reserve } from '../db/spending.ts';
 import type { Bindings } from '../env.ts';
 import { Refused } from '../refused.ts';
 import { fakeFetch } from './fake.ts';

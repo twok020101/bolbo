@@ -1,4 +1,5 @@
-import { personById, type TellingRow } from '../db.ts';
+import type { TellingRow } from '../db/common.ts';
+import { personById } from '../db/people.ts';
 import type { Bindings } from '../env.ts';
 import { readJson, writeJson } from '../files.ts';
 import { PRICE, paid } from '../paid/index.ts';

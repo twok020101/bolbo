@@ -4,7 +4,7 @@ import type { Heard, MakeTelling, Refusal } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import { isFiller } from '../../shared/cut.ts';
 import { ANSWER, type Telling, type Thing } from '../../shared/telling.ts';
-import { owned } from '../../worker/db.ts';
+import { owned } from '../../worker/db/tellings.ts';
 import type { Person } from '../../worker/env.ts';
 import { folder, readJson, removeAll } from '../../worker/files.ts';
 import { isSafe } from '../../worker/make/safety.ts';

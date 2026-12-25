@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { visible } from '../db.ts';
+import { visible } from '../db/tellings.ts';
 import type { App } from '../env.ts';
 import { folder } from '../files.ts';
 import { myId, refuse } from '../guard.ts';

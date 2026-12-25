@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import type { Feed } from '../../shared/api.ts';
-import { feedRows, followedParts, type Ranked } from '../db.ts';
+import { feedRows, followedParts, type Ranked } from '../db/lists.ts';
 import type { App, Bindings } from '../env.ts';
 import { known, myId } from '../guard.ts';
 import { views } from '../views.ts';

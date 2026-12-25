@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { expect, it } from 'vitest';
 import type { AdminPage } from '../../shared/admin.ts';
 import type { Me } from '../../shared/api.ts';
-import { reserve } from '../../worker/db.ts';
+import { reserve } from '../../worker/db/spending.ts';
 import worker from '../../worker/index.ts';
 import { Browser, HOME, person, told, VOICE } from './helpers.ts';
 

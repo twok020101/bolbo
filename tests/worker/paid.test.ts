@@ -1,6 +1,8 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, expect, it } from 'vitest';
-import { finishStep, lease, owned, type Pot, type TellingRow } from '../../worker/db.ts';
+import type { TellingRow } from '../../worker/db/common.ts';
+import { finishStep, lease, type Pot } from '../../worker/db/spending.ts';
+import { owned } from '../../worker/db/tellings.ts';
 import type { Bindings } from '../../worker/env.ts';
 import { paid, type Step } from '../../worker/paid/index.ts';
 import { Refused } from '../../worker/refused.ts';

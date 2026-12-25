@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import staticHeaders from '../../public/_headers?raw';
 import type { Me } from '../../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../../shared/limits.ts';
-import { tellingsLeft } from '../../worker/db.ts';
+import { tellingsLeft } from '../../worker/db/spending.ts';
 import { SECURITY } from '../../worker/guard.ts';
 import worker from '../../worker/index.ts';
 import { Browser, person, told } from './helpers.ts';

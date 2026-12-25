@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Family } from '../../shared/api.ts';
-import { familyTellings, familyToken, openFamily, renewFamilyToken } from '../db.ts';
+import { familyTellings, familyToken, openFamily, renewFamilyToken } from '../db/family.ts';
 import type { App } from '../env.ts';
 import { json, known, randomToken, refuse } from '../guard.ts';
 

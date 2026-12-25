@@ -169,6 +169,16 @@ describe('sharing', () => {
     expect(await feedIds(new Browser())).toContain(id);
   });
 
+  it('keeps the name that was checked with a post', async () => {
+    const teller = await person('मीरा');
+    const rename = { json: { name: 'रवि' } };
+    await told(teller, { audience: 'family' });
+    expect(await teller.status('PATCH', '/api/me', rename)).toBe(200);
+    await told(teller, { audience: 'everyone' });
+    expect(await teller.status('PATCH', '/api/me', rename)).toBe(200);
+    expect(await teller.status('PATCH', '/api/me', { json: { name: 'मीरा' } })).toBe(400);
+  });
+
   it('refuses a telling that was never finished', async () => {
     const teller = await person('मीरा');
     const id = await told(teller, { finished: false });

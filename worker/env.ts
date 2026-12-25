@@ -1,4 +1,4 @@
-import type { Pot } from './db.ts';
+import type { Pot } from './db/spending.ts';
 
 /** `Env` is made by `cf build` from cloudflare.config.ts. The keys are secrets, set once from the owner's computer. */
 export type Bindings = Omit<Env, 'AI'> & {

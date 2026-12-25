@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Both, Lang, Part, Stage, Story } from '../../shared/story.ts';
 import { ANSWER, TELLER } from '../../shared/telling.ts';
+import { sceneByKeywords } from '../../worker/make/keywords.ts';
 
 const stories = import.meta.glob<Story>('../../stories/*/story.json', { eager: true, import: 'default' });
 const parts = import.meta.glob<Part>('../../stories/*/part-*.json', { eager: true, import: 'default' });
@@ -147,21 +148,11 @@ const saidLoosely: Record<string, [said: string, scene: string][]> = {
   ],
 };
 
-/** The scene with the most key words. When none fits, the scene before it goes on. */
-function sceneByKeywords(said: string, scenes: Part['scenes'], before = ''): string {
-  let best = { id: before, hits: 0 };
-  for (const { id, keywords } of scenes) {
-    const hits = keywords.filter((k) => new RegExp(`(?<![\\p{L}\\p{M}])${k}`, 'iu').test(said)).length;
-    if (hits > best.hits) best = { id, hits };
-  }
-  return best.id;
-}
-
 describe.each(everyPart)('key words of $id part $n', ({ id, n, part }) => {
   it.each(langs)('find the scene of every paragraph (%s)', (lang) => {
     let scene = '';
     const found = [...part.text[lang].map(plain), part.last[lang]].map((paragraph) => {
-      scene = sceneByKeywords(paragraph, part.scenes, scene);
+      scene = sceneByKeywords(paragraph, part.scenes) ?? scene;
       return scene;
     });
     expect(found.join(' ')).toBe(paragraphScenes[`${id} ${n}`]);

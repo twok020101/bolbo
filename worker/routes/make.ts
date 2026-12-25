@@ -16,16 +16,16 @@ import {
   VOICE_BYTES,
 } from '../../shared/limits.ts';
 import type { Part } from '../../shared/story.ts';
+import { countTelling } from '../db/spending.ts';
 import {
   addTelling,
-  countTelling,
   dropUnfinishedAnswer,
   finishTelling,
   type NewTelling,
   owned,
   removeTelling,
   visible,
-} from '../db.ts';
+} from '../db/tellings.ts';
 import type { App } from '../env.ts';
 import { removeAll, writeOnce } from '../files.ts';
 import { json, known, refuse } from '../guard.ts';

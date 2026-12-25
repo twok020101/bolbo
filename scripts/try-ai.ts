@@ -1,5 +1,5 @@
 // Tries the scene and thing questions on the real Sarvam, with the invented tellings in tests/ai-cases.json.
-// Costs well under Rs 1. Run it on the owner's computer only: node --env-file=.env scripts/try-ai.ts
+// Costs well under Rs 1. Run it on the owner’s computer only: npm run try-ai
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import type { Part } from '../shared/story.ts';

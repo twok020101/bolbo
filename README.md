@@ -40,6 +40,8 @@ The puppets and places are drawn beforehand. Your words choose the scenes, and o
 | --- | --- | --- |
 | Turn speech into words with timings | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4` |
 | Match sentences to scenes, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
+| Check a telling before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
+| Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
 
@@ -84,7 +86,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone |
-| `node --env-file=.env scripts/try-ai.ts` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
+| `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 
 ## Ground rules
 
