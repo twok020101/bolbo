@@ -41,8 +41,13 @@ export type Leaves = ReturnType<typeof newLeaves>;
 export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, snaps: HTMLElement) {
   let width = 1;
   let height = 1;
+  let length = 0;
   let count = 1;
   let starts: Start[] = [];
+
+  /** Of all the text together. A typeface that comes late changes it, and nothing else about the page. */
+  const lengthNow = () =>
+    [...sheet.children].reduce((sum, child) => sum + (child as HTMLElement).offsetHeight, 0);
 
   const now = () => Math.min(count - 1, Math.max(0, Math.round(scroller.scrollLeft / width)));
 
@@ -54,14 +59,16 @@ export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, snaps: HTML
     now,
     pageOf,
     count: () => count,
-    /** The phone was turned, and nothing was measured since. */
-    isStale: () => scroller.clientWidth !== width || scroller.clientHeight !== height,
+    /** The phone was turned or the words have moved, and nothing was measured since. */
+    isStale: () =>
+      scroller.clientWidth !== width || scroller.clientHeight !== height || lengthNow() !== length,
 
     /** After anything that moves the words: letters, language, another size, a typeface that came late. */
     measure() {
       width = scroller.clientWidth || 1;
       height = scroller.clientHeight;
       sheet.style.columnWidth = `${width - parseFloat(getComputedStyle(sheet).columnGap)}px`;
+      length = lengthNow();
       count = Math.max(1, Math.round(sheet.scrollWidth / width));
       snaps.replaceChildren(
         ...Array.from({ length: count }, (_, i) => {

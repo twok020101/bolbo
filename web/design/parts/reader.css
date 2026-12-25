@@ -148,6 +148,23 @@
 .b-end .b-flap {
   --lean: 28px;
 }
+/* A phone on its side has no room for the kite, nor for two buttons on top of each other. */
+@container (max-height: 440px) {
+  .b-end {
+    flex-flow: row wrap;
+    align-content: center;
+  }
+  .b-end .bones {
+    display: none;
+  }
+  .b-end > * {
+    flex: 1 0 100%;
+  }
+  .b-end > :is(.b-flap, .b-btn) {
+    flex: 1 0 40%;
+    width: auto;
+  }
+}
 
 .b-foot {
   display: flex;

@@ -74,16 +74,16 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
       turned.current();
     };
     box.addEventListener('scroll', onScroll, { passive: true });
-    // The book's typeface is only asked for once there are words, and comes after them.
-    document.fonts.addEventListener('loadingdone', lay);
-    const watcher = new ResizeObserver(() => here.isStale() && lay());
-    watcher.observe(box);
-    return () => {
-      box.removeEventListener('scroll', onScroll);
-      document.fonts.removeEventListener('loadingdone', lay);
-      watcher.disconnect();
-    };
+    return () => box.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!scroller.current || !sheet.current) return;
+    // The book's typeface is only asked for once there are words, and comes after them. Safari doesn't say when.
+    const watcher = new ResizeObserver(() => leaves.current?.isStale() && lay());
+    for (const element of [scroller.current, ...sheet.current.children]) watcher.observe(element);
+    return () => watcher.disconnect();
+  }, [blocks, lang, size]);
 
   /** Any place in the book. */
   const open = (to: number, at: Spot) => {

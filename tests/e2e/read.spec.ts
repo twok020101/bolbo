@@ -41,7 +41,8 @@ async function turnTo(page: Page, what: Locator) {
 const isSeen = (what: Locator) =>
   what.first().evaluate((element) => {
     const { left } = element.getClientRects()[0] ?? { left: -1 };
-    return left >= 0 && left < innerWidth;
+    const page = document.querySelector('.b-leaves')?.getBoundingClientRect();
+    return page !== undefined && left >= page.left && left < page.right;
   });
 
 /** One finger, as the browser itself feels it. */
@@ -196,6 +197,47 @@ test('a place is kept, whatever moves the words', async ({ page }) => {
   // One press of back is the shelf.
   await page.goBack();
   await expect(page).toHaveURL('/books');
+});
+
+test('every page can be reached when the typeface comes after the words', async ({ page }) => {
+  let arrive = () => {};
+  const late = new Promise<void>((resolve) => {
+    arrive = resolve;
+  });
+  await page.route('**/TiroDevanagariHindi*', async (route) => {
+    await late;
+    await route.continue();
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('bolbo-lang', 'en');
+    localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false }));
+    // Safari never sends this.
+    document.fonts.addEventListener('loadingdone', (event) => event.stopImmediatePropagation());
+  });
+  await page.goto('/read/alice/101');
+  const stops = page.locator('.b-snaps i');
+  const pages = () => page.locator('.b-words').evaluate((text) => Math.round(text.scrollWidth / innerWidth));
+  await expect.poll(async () => (await stops.count()) === (await pages())).toBe(true);
+  const before = await pages();
+  const place = page.getByText('There was nothing so very remarkable in that');
+  await turnTo(page, place);
+
+  arrive();
+  await expect.poll(pages).not.toBe(before);
+  await expect.poll(async () => (await stops.count()) === (await pages())).toBe(true);
+  await expect.poll(() => isSeen(place)).toBe(true);
+});
+
+test('on its side, a phone shows the whole end of a section', async ({ page }) => {
+  await page.setViewportSize({ width: 734, height: 330 });
+  await page.addInitScript(() =>
+    localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false })),
+  );
+  await open(page, 'bade-bhai-sahab/1', 'hi');
+  const { tellIt, goOn } = words.hi.read;
+  await turnTo(page, button(page, tellIt));
+  await expect(button(page, tellIt)).toBeInViewport({ ratio: 1 });
+  await expect(button(page, goOn)).toBeInViewport({ ratio: 1 });
 });
 
 test('a sentence is held, marked, found again and unmarked', async ({ page }) => {

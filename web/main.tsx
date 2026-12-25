@@ -8,6 +8,17 @@ const tools: Record<string, () => Promise<ComponentType>> = {
   '/admin': async () => (await import('./screens/admin.tsx')).Admin,
 };
 
+/** The styles come last in the page, and Safari starts this file without them. Then nothing could be measured. */
+const styles = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map(
+  (link) =>
+    link.sheet ??
+    new Promise((resolve) => {
+      link.addEventListener('load', resolve);
+      link.addEventListener('error', resolve);
+    }),
+);
+await Promise.all(styles);
+
 // Only these are waited for. The app itself comes with this file, so nobody looks at the bare name for longer.
 const tool = await tools[location.pathname]?.();
 if (!tool) openApp();
