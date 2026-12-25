@@ -37,7 +37,10 @@ export type SceneWords = {
   id: string;
   /** For the model: what happens here, in one English sentence. */
   when: string;
-  /** Used when both models fail. Hindi, English and Hindi in Latin letters. */
+  /**
+   * Used when both models fail: the scene with the most matches wins. Each matches at the start of a word, in any
+   * case, and may hold a space. Hindi, English and Hindi in Latin letters. Compare in NFC, as these files are.
+   */
   keywords: string[];
 };
 
