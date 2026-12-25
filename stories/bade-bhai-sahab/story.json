@@ -1,0 +1,20 @@
+{
+  "id": "bade-bhai-sahab",
+  "title": {
+    "hi": "बड़े भाई साहब",
+    "en": "Bade Bhai Sahab"
+  },
+  "author": {
+    "hi": "मुंशी प्रेमचंद",
+    "en": "Munshi Premchand"
+  },
+  "original": {
+    "url": "https://hi.wikisource.org/wiki/%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A5%87_%E0%A4%AD%E0%A4%BE%E0%A4%88_%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%AC",
+    "label": {
+      "hi": "पूरी कहानी, प्रेमचंद के शब्दों में",
+      "en": "The whole story, in Premchand’s words (Hindi)"
+    }
+  },
+  "parts": 3,
+  "tellable": [1]
+}

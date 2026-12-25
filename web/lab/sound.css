@@ -1,0 +1,63 @@
+.lab {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  background: var(--sky);
+  color: var(--ink);
+}
+.lab > * {
+  display: block;
+  max-width: 440px;
+  margin: 0 auto var(--space-4);
+}
+.lab button {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+.lab button:disabled {
+  color: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+.lab button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.lab .talk {
+  width: 100%;
+  min-height: var(--voice-size);
+  background: var(--yellow);
+}
+.lab .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.lab .level {
+  height: var(--space-4);
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.lab .level i {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transform-origin: left;
+}
+.lab .note {
+  padding: var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+}
+.lab pre {
+  padding: var(--space-4);
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

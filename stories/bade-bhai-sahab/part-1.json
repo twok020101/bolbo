@@ -1,0 +1,82 @@
+{
+  "credit": {
+    "hi": "मुंशी प्रेमचंद की कहानी, हमारे शब्दों में। भाग 1, दो मिनट",
+    "en": "Munshi Premchand’s story, retold by us. Part 1, two minutes"
+  },
+  "text": {
+    "hi": [
+      "भाई साहब मुझसे पाँच साल बड़े हैं, लेकिन पढ़ाई में सिर्फ़ तीन {दरजे|क्लास} आगे। वे चौदह साल के हैं, मैं नौ साल का।",
+      "वे हरदम पढ़ते रहते हैं। दिमाग़ थक जाए, तो किताब के {हाशियों|पन्ने के किनारे} पर चिड़ियों, कुत्तों, बिल्लियों की तस्वीरें बनाते हैं।",
+      "और मैं? एक घंटा भी किताब लेकर बैठना पहाड़ लगता है। मौक़ा मिलते ही हॉस्टल से निकलकर मैदान में। कभी कंकरियाँ उछालता हूँ, कभी काग़ज़ की तितलियाँ उड़ाता हूँ। कमरे में लौटता हूँ, तो हर बार वही सवाल।",
+      "“कहाँ थे?”",
+      "मेरे पास कोई जवाब नहीं। बस, डाँट शुरू। “उम्र ही गँवानी है, तो घर चले जाओ और मज़े से गुल्ली-डंडा खेलो!”",
+      "मैं रोता हूँ। फिर टाइम-टेबिल बनाता हूँ। हर विषय का अपना घंटा। खेल के लिए एक मिनट भी नहीं।",
+      "लेकिन टाइम-टेबिल बना लेना एक बात है, उस पर {अमल|उसे सच में करना} करना दूसरी बात। मैदान की वह हरियाली, हवा के हल्के-हल्के झोंके, फ़ुटबॉल की उछल-कूद। पहले ही दिन सब ख़त्म।",
+      "तो वे पढ़ते हैं, मैं खेलता हूँ। वे डाँटते हैं, मैं छिपता हूँ।",
+      "फिर सालाना इम्तिहान हुआ। नतीजा सुनाया गया।"
+    ],
+    "en": [
+      "My brother is five years older than me, but only three classes ahead. He is fourteen. I am nine.",
+      "He is always studying. When his head gets tired, he draws birds, dogs and cats in the margins of his books.",
+      "I can’t sit with a book for an hour. The moment I get a chance, I’m out of the hostel and on the field, throwing pebbles or flying paper butterflies. Then I come back to our room, and he asks the same thing every time.",
+      "“Where were you?”",
+      "I have no answer. So he begins. “If you want to waste your life like this, go home and play {gulli-danda|a street game with two sticks}!”",
+      "I cry. Then I make a timetable. Every subject has its hour. There is no time for play at all.",
+      "But making a timetable is one thing, and following it is another. The green field, the soft breeze, the football jumping about. By the first day, it’s over.",
+      "So he studies, and I play. He scolds, and I hide.",
+      "Then the yearly exams come. The results are read out."
+    ]
+  },
+  "last": {
+    "hi": "हम दोनों में से एक फ़ेल हो गया।",
+    "en": "One of us has failed."
+  },
+  "start": {
+    "hi": "तो दो भाई थे…",
+    "en": "So there were these two brothers…"
+  },
+  "question": {
+    "hi": "पढ़ाई के वक़्त आपका मन कहाँ भागता था?",
+    "en": "What did you do when you should have been studying?"
+  },
+  "names": ["बड़े भाई साहब", "भाई साहब", "हॉस्टल", "गुल्ली-डंडा", "टाइम-टेबिल"],
+  "scenes": [
+    {
+      "id": "study",
+      "when": "The big brother is always studying, and draws birds and dogs in his books",
+      "keywords": ["पढ़", "किताब", "चिड़िया", "study", "book", "padh", "kitab", "draw"]
+    },
+    {
+      "id": "field",
+      "when": "The little one slips out to the field and plays: football, pebbles, paper butterflies",
+      "keywords": [
+        "मैदान",
+        "खेल",
+        "फ़ुटबॉल",
+        "तितली",
+        "बाहर",
+        "field",
+        "play",
+        "football",
+        "butterfl",
+        "maidan",
+        "khel"
+      ]
+    },
+    {
+      "id": "scolding",
+      "when": "The big brother asks \"where were you?\" and scolds him; the little one looks down or cries",
+      "keywords": ["कहाँ", "डाँट", "रोता", "रोने", "where", "scold", "cry", "cried", "kahan", "daant"]
+    },
+    {
+      "id": "timetable",
+      "when": "The little one makes a timetable, and breaks it on the very first day",
+      "keywords": ["टाइम", "टेबल", "टेबिल", "timetable", "time table", "schedule", "plan"]
+    },
+    {
+      "id": "results",
+      "when": "The yearly exam results are read out, and one of the two brothers has failed",
+      "keywords": ["नतीजा", "रिज़ल्ट", "इम्तिहान", "परीक्षा", "फ़ेल", "result", "exam", "fail", "natija"]
+    }
+  ]
+}
