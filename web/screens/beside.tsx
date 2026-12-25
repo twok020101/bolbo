@@ -4,10 +4,9 @@ import { OpenPage } from '../design/parts/laptop.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { storyOf } from '../stories.ts';
+import { storyOf, usePage } from '../stories.ts';
 import { askNext } from '../tellings.ts';
 import { words } from '../words.ts';
-import { usePart } from './part.ts';
 
 type Props = {
   view: TellingView;
@@ -24,7 +23,7 @@ export function Beside({ view, opened, onOpen, fold }: Props) {
   const say = words[lang];
   const { id, story: storyId, part: told } = view.telling;
   const part = opened ? told + 1 : told;
-  const page = usePart(storyId, part);
+  const page = usePage(storyId, part);
   const story = storyOf(storyId);
   if (!story) return null;
 
@@ -42,7 +41,7 @@ export function Beside({ view, opened, onOpen, fold }: Props) {
 
   return (
     <OpenPage key={`${storyId}/${part}/${opened}`} from={opened ? 'start' : 'end'}>
-      {page && <Page story={story} part={part} lang={lang} {...page} />}
+      {typeof page === 'object' && <Page story={story} part={part} lang={lang} {...page} />}
       {fold && <Flap onClick={onFold}>{label}</Flap>}
     </OpenPage>
   );

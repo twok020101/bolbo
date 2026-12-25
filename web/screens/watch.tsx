@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { MyTelling, TellingView } from '../../shared/api.ts';
-import { api } from '../api.ts';
 import { Button, Flap } from '../design/parts/buttons.tsx';
 import { Laptop, useWide } from '../design/parts/laptop.tsx';
 import { EmptyStage, Reel } from '../design/parts/reel.tsx';
 import { OneReel, type Place, Reels } from '../design/parts/reels.tsx';
 import { Places } from '../design/parts/top.tsx';
+import { Trouble, TryAgain } from '../design/parts/trouble.tsx';
 import { Turn } from '../design/parts/turn.tsx';
-import { land, nextToRead, useOrder } from '../feed.ts';
+import { land, useOrder } from '../feed.ts';
+import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
 import { go, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import type { Lamp } from '../stage/stage.ts';
@@ -16,7 +17,6 @@ import { isHere, useSlots } from '../tellings.ts';
 import { words } from '../words.ts';
 import { Beside } from './beside.tsx';
 import { TellingReel } from './reel.tsx';
-import { Trouble } from './trouble.tsx';
 
 /** Two neighbours never share a lamp, so everyone sees that the teller changed. */
 const LAMPS: Lamp[] = ['haldi', 'monsoon', 'guava', 'parrot'];
@@ -31,7 +31,8 @@ export function Watch({ id }: { id?: string }) {
   const { order, again } = useOrder(id);
   const slots = useSlots();
   const tellings = useMyTellings();
-  const { story, part } = nextToRead(tellings);
+  const next = nextPart(ownStories(tellings));
+  const { story, part } = next ?? firstPart();
   const wide = useWide();
 
   const ids = Array.isArray(order) ? order : [];
@@ -55,19 +56,19 @@ export function Watch({ id }: { id?: string }) {
     if (here) history.replaceState(null, '', toPath({ at: 'watch', id: here }));
   };
 
-  const reel = (i: number, place: Place, next: () => void) => {
+  const reel = (i: number, place: Place, onNext: () => void) => {
     const id = ids[i];
     if (id === undefined) {
       return (
         <Turn
           title={tellings.length ? say.watch.allSeen : say.watch.yourTurn}
           line={ids.length ? say.watch.order : say.watch.first}
-          story={story.id}
+          story={story}
           part={part}
           here={place !== 'near'}
         >
-          <Flap onClick={() => go({ at: 'read', story: story.id, part })}>
-            {tellings.length && part === 1 ? say.read.startOver : say.readPart(part)}
+          <Flap onClick={() => go({ at: 'read', story, part })}>
+            {next ? say.readPart(part) : say.read.startOver}
           </Flap>
         </Turn>
       );
@@ -79,14 +80,12 @@ export function Watch({ id }: { id?: string }) {
       // A story that is newer than this copy of the app is as good as gone.
       const why = isHere(slot) ? 'gone' : slot;
       const isOver = why === 'gone' || why === 'reported';
-      return (
+      return isOver ? (
         <Trouble why={why}>
-          {isOver ? (
-            <Button onClick={next}>{say.watch.nextVideo}</Button>
-          ) : (
-            <Button onClick={() => land(ids, i)}>{say.trouble.again}</Button>
-          )}
+          <Button onClick={onNext}>{say.watch.nextVideo}</Button>
         </Trouble>
+      ) : (
+        <TryAgain why={why} onAgain={() => land(ids, i)} />
       );
     }
     return (
@@ -97,7 +96,7 @@ export function Watch({ id }: { id?: string }) {
         lamp={lampOf(i)}
         place={place}
         quiet={opened === id}
-        onNext={next}
+        onNext={onNext}
       />
     );
   };
@@ -116,7 +115,7 @@ export function Watch({ id }: { id?: string }) {
         )
       }
     >
-      <Places now="watch" reading={{ at: 'read', story: story.id, part }} onInk />
+      <Places now="watch" onInk />
       {order === undefined ? (
         <OneReel>
           <Coming i={0} />
@@ -134,9 +133,7 @@ export function Watch({ id }: { id?: string }) {
         </Reels>
       ) : (
         <OneReel>
-          <Trouble why={order}>
-            <Button onClick={again}>{say.trouble.again}</Button>
-          </Trouble>
+          <TryAgain why={order} onAgain={again} />
         </OneReel>
       )}
     </Laptop>
@@ -147,10 +144,8 @@ export function Watch({ id }: { id?: string }) {
 function useMyTellings(): MyTelling[] {
   const [tellings, setTellings] = useState<MyTelling[]>([]);
   useEffect(() => {
-    api.me().then(
-      (me) => setTellings(me.tellings),
-      () => undefined, // Refused to someone without a cookie, and they haven't told anything.
-    );
+    // Without them the feed still ends well: with the first part.
+    myTellings().then(setTellings, () => undefined);
   }, []);
   return tellings;
 }

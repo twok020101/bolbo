@@ -1,17 +1,17 @@
 import type { ComponentChild } from 'preact';
 import { later } from './later.tsx';
 import { go, routeNow, useRoute } from './route.ts';
-import { Family } from './screens/family.tsx';
-import { Invite } from './screens/invite.tsx';
-import { Me } from './screens/me.tsx';
 import { Read } from './screens/read.tsx';
-import { Tell } from './screens/tell.tsx';
-import { Unposted } from './screens/unposted.tsx';
-import { Watch } from './screens/watch.tsx';
 import { hasChosenLang, readingNow, welcomeJudge } from './session.ts';
 import './design/base.css';
 
 const Open = later(async () => (await import('./screens/open.tsx')).Open);
+const Tell = later(async () => (await import('./screens/tell.tsx')).Tell);
+const Watch = later(async () => (await import('./screens/watch.tsx')).Watch);
+const Me = later(async () => (await import('./screens/me.tsx')).Me);
+const Unposted = later(async () => (await import('./screens/unposted.tsx')).Unposted);
+const Family = later(async () => (await import('./screens/family.tsx')).Family);
+const Invite = later(async () => (await import('./screens/invite.tsx')).Invite);
 
 void welcomeJudge();
 // Only a first visit starts with the opening screen. After that, the page they were on is already open.

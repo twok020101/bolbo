@@ -6,7 +6,7 @@ import { type Said, sendAnswer } from '../audio/send.ts';
 import { Heading } from '../design/parts/heading.tsx';
 import { NameField } from '../design/parts/name.tsx';
 import { Closer } from '../design/parts/top.tsx';
-import { NotYet, Trouble } from '../design/parts/trouble.tsx';
+import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { useLang } from '../session.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { words } from '../words.ts';
@@ -39,7 +39,7 @@ export function AnswerToo({ to, onShared, onClose }: Props) {
     <section class="b-screen">
       <Closer onClose={onClose} />
       {naming.why ? (
-        <Trouble why={naming.why} onAgain={naming.forget} />
+        <TryAgain why={naming.why} onAgain={naming.forget} />
       ) : me && !naming.busy ? (
         <>
           <Heading note={text.answer.onlyFamily}>{text.family.join}</Heading>
@@ -83,7 +83,7 @@ function Sending({ to, onShared, onRetry, onClose }: Props & { onRetry: () => Pr
     return (
       <section class="b-screen">
         <Closer onClose={onClose} />
-        <Trouble why={sending.why} onAgain={() => onRetry().then(sending.forget)} />
+        <TryAgain why={sending.why} onAgain={() => onRetry().then(sending.forget)} />
       </section>
     );
   }

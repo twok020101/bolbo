@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Feed, MyTelling } from '../shared/api.ts';
-import type { Story } from '../shared/story.ts';
+import type { Feed } from '../shared/api.ts';
 import { api } from './api.ts';
-import { allStories, storyOf } from './stories.ts';
 import { addTellings, fetchTelling, type Missing, reasonOf } from './tellings.ts';
 
 /** The feed: the order of its reels, and which tellings are fetched when. */
@@ -64,12 +62,4 @@ export function land(order: string[], at: number): void {
   const id = order[at];
   if (id) heard.add(id);
   for (const next of around(order, at)) void fetchTelling(next);
-}
-
-/** What to read when the feed ends: the part after the newest one they told, or the start of a story. */
-export function nextToRead(tellings: MyTelling[]): { story: Story; part: number } {
-  const newest = tellings.find(({ replyTo }) => !replyTo);
-  const told = newest && storyOf(newest.story);
-  if (!newest || !told) return { story: allStories[0] as Story, part: 1 };
-  return { story: told, part: newest.part < told.parts ? newest.part + 1 : 1 };
 }

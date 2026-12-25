@@ -6,7 +6,7 @@ import { Heading } from '../design/parts/heading.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
-import { NotYet, Trouble } from '../design/parts/trouble.tsx';
+import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { withYou } from '../film.ts';
 import { useFamilyLink } from '../link.ts';
 import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
@@ -63,7 +63,7 @@ export function Family() {
 
   return (
     <section class="b-screen">
-      <Places reading={{ at: 'read', ...next }} />
+      <Places />
       <Heading
         note={calm ? note : undefined}
         aside={calm && <TextButton onClick={() => setAsking(true)}>{text.family.newLink}</TextButton>}
@@ -71,7 +71,7 @@ export function Family() {
         {text.family.title}
       </Heading>
       {renewing.why ? (
-        <Trouble why={renewing.why} onAgain={renewing.forget} />
+        <TryAgain why={renewing.why} onAgain={renewing.forget} />
       ) : asking ? (
         <Sure
           {...text.family.sureNew}

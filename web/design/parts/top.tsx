@@ -1,5 +1,5 @@
-import { go, type Route } from '../../route.ts';
-import { useLang } from '../../session.ts';
+import { go } from '../../route.ts';
+import { useLang, useReading } from '../../session.ts';
 import { unlock } from '../../stage/stage.ts';
 import { words } from '../../words.ts';
 import './top.css';
@@ -8,8 +8,9 @@ const places = ['read', 'watch', 'me'] as const;
 type Place = (typeof places)[number];
 
 /** The three places, with the one you are in underlined. `onInk` is for over a video. */
-export function Places({ now, reading, onInk }: { now?: Place; reading: Route; onInk?: boolean }) {
+export function Places({ now, onInk }: { now?: Place; onInk?: boolean }) {
   const { places: names } = words[useLang()];
+  const reading = useReading();
   const open = (place: Place) => {
     if (place === now) return;
     // A phone lets a video start its sound only after a tap, and this is the last one before the feed.

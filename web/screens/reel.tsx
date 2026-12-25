@@ -7,15 +7,16 @@ import { Follow } from '../design/parts/follow.tsx';
 import { Heart } from '../design/parts/heart.tsx';
 import { Reel } from '../design/parts/reel.tsx';
 import type { Place } from '../design/parts/reels.tsx';
+import { Sure } from '../design/parts/sure.tsx';
+import { Trouble } from '../design/parts/trouble.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { askNext, follow, heart, reasonOf, remove, report } from '../tellings.ts';
 import { words } from '../words.ts';
-import { Links, NextPage, Sure } from './sheet.tsx';
-import { Trouble } from './trouble.tsx';
-import { useVideo } from './video.ts';
+import { useReelVideo } from './reel-video.ts';
+import { Links, NextPage } from './sheet.tsx';
 
 /** What the page under the video shows. */
 type Sheet = 'edge' | 'links' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
@@ -42,7 +43,7 @@ export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) 
 
   const [sheet, setSheet] = useState<Sheet>('edge');
   const cloth = useRef<HTMLDivElement>(null);
-  const player = useVideo(cloth, {
+  const player = useReelVideo(cloth, {
     telling,
     place,
     quiet,
@@ -129,7 +130,9 @@ export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) 
         <NextPage story={story} part={part + 1} />
       ) : sheet === 'report' || sheet === 'remove' ? (
         <Sure
-          to={sheet}
+          what={say.watch.sure[sheet]}
+          yes={say.watch.yes[sheet]}
+          no={say.watch.no}
           onYes={() => attempt(sheet === 'report' ? report(view) : remove(view))}
           onNo={() => setSheet('links')}
         />

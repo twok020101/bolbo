@@ -7,7 +7,8 @@ import { words } from './words.ts';
  * Hands a link to WhatsApp, or to whatever else this phone offers. Call it inside a tap.
  * Where that doesn't exist the link is copied, and where that is refused the screen has to show it.
  */
-async function sendLink(url: string, text: string): Promise<'handed over' | 'copied' | 'refused'> {
+export async function sendLink(path: string, text: string): Promise<'handed over' | 'copied' | 'refused'> {
+  const url = location.origin + path;
   if ('share' in navigator) {
     try {
       await navigator.share({ text, url });
@@ -29,10 +30,10 @@ export function useFamilyLink() {
   const [note, setNote] = useState<string>();
   const send = async (token: string) => {
     // The token follows a #, so it never reaches a server's log.
-    const url = location.origin + toPath({ at: 'invite', token });
-    const how = await sendLink(url, text.message);
+    const path = toPath({ at: 'invite', token });
+    const how = await sendLink(path, text.message);
     if (how === 'handed over') setNote(undefined);
-    else setNote(how === 'copied' ? text.copied : url);
+    else setNote(how === 'copied' ? text.copied : location.origin + path);
   };
   return { note, setNote, send };
 }

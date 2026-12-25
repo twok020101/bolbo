@@ -2,11 +2,13 @@ import { useState } from 'preact/hooks';
 import type { Audience } from '../../shared/api.ts';
 import { api } from '../api.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
+import { Beside, Finished } from '../design/parts/finished.tsx';
+import { Title } from '../design/parts/heading.tsx';
 import { NameField } from '../design/parts/name.tsx';
-import { Post } from '../design/parts/post.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Closer } from '../design/parts/top.tsx';
-import { NotYet, Trouble } from '../design/parts/trouble.tsx';
+import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
+import { Video } from '../design/parts/video.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { titleOf } from '../stories.ts';
@@ -42,7 +44,7 @@ export function Unposted({ id }: { id: string }) {
       <section class="b-screen">
         <Closer onClose={leave} />
         {work.why ? (
-          <Trouble why={work.why} onAgain={work.forget} />
+          <TryAgain why={work.why} onAgain={work.forget} />
         ) : asking ? (
           <Sure
             {...text.me.sure}
@@ -61,25 +63,28 @@ export function Unposted({ id }: { id: string }) {
 
   const { telling, isAnswer } = value;
   return (
-    <Post
-      film={[telling]}
-      label={titleOf(telling.story, telling.part, lang)}
-      title={isAnswer ? text.me.yourAnswer : text.video.choosing}
-      aside={<TextButton onClick={() => setAsking(true)}>{text.me.delete}</TextButton>}
-      onClose={leave}
-    >
-      {work.busy ? (
-        <p role="status">{text.me.wait}</p>
-      ) : audience ? (
-        <NameField onName={(name) => post(audience, name)} />
-      ) : isAnswer ? (
-        <Button onClick={() => choose('family')}>{text.family.send}</Button>
-      ) : (
-        <Pair>
-          <Button onClick={() => choose('everyone')}>{text.video.everyone}</Button>
-          <Button onClick={() => choose('family')}>{text.video.family}</Button>
-        </Pair>
-      )}
-    </Post>
+    <section class="b-screen">
+      <Finished
+        video={<Video film={[telling]} label={titleOf(telling.story, telling.part, lang)} />}
+        onClose={leave}
+      >
+        <Beside>
+          <Title>{isAnswer ? text.me.yourAnswer : text.video.choosing}</Title>
+          <TextButton onClick={() => setAsking(true)}>{text.me.delete}</TextButton>
+        </Beside>
+        {work.busy ? (
+          <p role="status">{text.me.wait}</p>
+        ) : audience ? (
+          <NameField onName={(name) => post(audience, name)} />
+        ) : isAnswer ? (
+          <Button onClick={() => choose('family')}>{text.family.send}</Button>
+        ) : (
+          <Pair>
+            <Button onClick={() => choose('everyone')}>{text.video.everyone}</Button>
+            <Button onClick={() => choose('family')}>{text.video.family}</Button>
+          </Pair>
+        )}
+      </Finished>
+    </section>
   );
 }

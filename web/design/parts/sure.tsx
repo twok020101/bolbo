@@ -4,11 +4,11 @@ import { Notice } from './notice.tsx';
 type Props = {
   what: string;
   /** What goes, and what stays. */
-  now: string;
+  now?: string;
   yes: string;
   no: string;
   /** Shown instead of the buttons while it happens. */
-  wait: string | false;
+  wait?: string | false;
   onYes: () => void;
   onNo: () => void;
 };

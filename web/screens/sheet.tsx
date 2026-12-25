@@ -1,14 +1,15 @@
 import { useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
 import type { Story } from '../../shared/story.ts';
-import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
+import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
+import { sendLink } from '../link.ts';
 import { toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import { musicOf } from '../stage/files.ts';
 import { musicOn, setMusic } from '../stage/stage.ts';
+import { usePage, usePart } from '../stories.ts';
 import { words } from '../words.ts';
-import { usePart } from './part.ts';
 
 /** What can be on the page under a video, below its fold. */
 
@@ -26,7 +27,7 @@ export function Links({ view: { telling, teller, mine, audience }, story, onNext
   const lang = useLang();
   const say = words[lang];
   const { id, part } = telling;
-  const last = usePart(story.id, part)?.text.last[lang];
+  const last = usePart(story.id, part)?.last[lang];
   return (
     <>
       {last && (
@@ -48,41 +49,20 @@ export function Links({ view: { telling, teller, mine, audience }, story, onNext
   );
 }
 
-type SureProps = { to: 'report' | 'remove'; onYes: () => void; onNo: () => void };
-
-export function Sure({ to, onYes, onNo }: SureProps) {
-  const { sure, yes, no } = words[useLang()].watch;
-  return (
-    <div class="sure" role="alert">
-      <p>{sure[to]}</p>
-      <Pair>
-        <Button onClick={onYes}>{yes[to]}</Button>
-        <Button onClick={onNo}>{no}</Button>
-      </Pair>
-    </div>
-  );
-}
-
 /** The page that comes up over the video, before the screen it belongs to. */
 export function NextPage({ story, part }: { story: Story; part: number }) {
   const lang = useLang();
-  const page = usePart(story.id, part);
-  return page ? <Page story={story} part={part} lang={lang} {...page} /> : null;
+  const page = usePage(story.id, part);
+  return typeof page === 'object' ? <Page story={story} part={part} lang={lang} {...page} /> : null;
 }
 
 function Send({ id, title }: { id: string; title: string }) {
   const { send, copied } = words[useLang()].watch;
   const [done, setDone] = useState(false);
-  const url = location.origin + toPath({ at: 'watch', id });
-  const onSend = () => {
-    // It rejects when they change their mind.
-    if (navigator.share) navigator.share({ title, url }).catch(() => undefined);
+  const onSend = async () => {
     // It may be refused. The same link is in the browser's address bar.
-    else
-      navigator.clipboard.writeText(url).then(
-        () => setDone(true),
-        () => undefined,
-      );
+    const how = await sendLink(toPath({ at: 'watch', id }), title);
+    setDone(how === 'copied');
   };
   return <TextButton onClick={onSend}>{done ? copied : send}</TextButton>;
 }

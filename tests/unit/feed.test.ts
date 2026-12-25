@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { MyTelling } from '../../shared/api.ts';
 import { swingOn } from '../../web/design/parts/swing.ts';
 import { exists, middleOf } from '../../web/design/parts/swipe.ts';
-import { around, nextToRead, orderOf } from '../../web/feed.ts';
+import { around, orderOf } from '../../web/feed.ts';
 
 describe('the order', () => {
   it('starts with the shared one, then people they follow, then the most liked', () => {
@@ -57,33 +56,5 @@ describe('the swing of the puppets', () => {
     expect(swing.lean).toBeGreaterThan(0.5);
     for (let t = 0; t < 1; t += frame) swing = swingOn(swing, 0, frame);
     expect(swing).toEqual({ lean: 0, speed: 0 });
-  });
-});
-
-describe('what to read when the feed ends', () => {
-  const told = (part: number, more: Partial<MyTelling> = {}): MyTelling => ({
-    id: `${part}`,
-    story: 'bade-bhai-sahab',
-    part,
-    audience: 'everyone',
-    review: 'passed',
-    hearts: 0,
-    asks: 0,
-    at: 0,
-    ...more,
-  });
-  const next = (...tellings: MyTelling[]) => {
-    const { story, part } = nextToRead(tellings);
-    return `${story.id} ${part}`;
-  };
-
-  it('is the part after the newest one they told', () => {
-    expect(next(told(2), told(1))).toBe('bade-bhai-sahab 3');
-    expect(next(told(3))).toBe('bade-bhai-sahab 1');
-  });
-
-  it('is the start for someone who has told nothing, or only answered their family', () => {
-    expect(next()).toBe('bade-bhai-sahab 1');
-    expect(next(told(2, { replyTo: 'someone' }))).toBe('bade-bhai-sahab 1');
   });
 });

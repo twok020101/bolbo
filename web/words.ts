@@ -1,10 +1,10 @@
-import type { Refusal } from '../shared/api.ts';
 import type { Lang } from '../shared/story.ts';
 import type { MicProblem } from './audio/recorder.ts';
+import type { Missing } from './tellings.ts';
 
 /** What happened, and then what is safe or what to do now. */
 export type Says = [what: string, now: string];
-type Trouble = { again: string } & Record<Refusal | 'offline', Says>;
+type Trouble = { again: string } & Record<Missing, Says>;
 
 /**
  * Every word that Bolbo itself says, in both languages. The stories' own words are in stories/.
@@ -19,7 +19,6 @@ const hi = {
   readPart: (n: number) => `भाग ${n} पढ़िए`,
 
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
-  /** What happened, and then what to do now. For every reason in Refusal, and for no connection. */
   trouble: {
     again: 'फिर कोशिश कीजिए',
     offline: ['इंटरनेट नहीं चल रहा।', 'आते ही यहीं से आगे बढ़ेंगे।'],
@@ -29,6 +28,7 @@ const hi = {
     full: ['Bolbo आज के लिए भर गया।', 'कल फिर सुनाइए। देखना हमेशा खुला है।'],
     busy: ['अभी बहुत लोग बोल रहे हैं।', 'एक मिनट बाद फिर कोशिश कीजिए।'],
     failed: ['कुछ अटक गया।', 'एक बार फिर कोशिश कीजिए।'],
+    reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
   } satisfies Trouble,
 
   read: {
@@ -116,7 +116,6 @@ const hi = {
     sure: { report: 'क्या इसे यहाँ नहीं होना चाहिए?', remove: 'इसे हमेशा के लिए हटा दें?' },
     yes: { report: 'हाँ, मत दिखाइए', remove: 'हाँ, हटा दीजिए' },
     no: 'रहने दीजिए',
-    reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'] satisfies Says,
   },
   me: {
     title: 'मेरी कहानियाँ',
@@ -195,6 +194,7 @@ const en: typeof hi = {
     full: ['Bolbo is full for today.', 'Tell yours tomorrow. Watching is always open.'],
     busy: ['Too many people at once.', 'Try again in a minute.'],
     failed: ['Something got stuck.', 'Please try once more.'],
+    reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
   },
 
   read: {
@@ -280,7 +280,6 @@ const en: typeof hi = {
     sure: { report: 'Should this not be here?', remove: 'Delete this for good?' },
     yes: { report: 'Yes, hide it', remove: 'Yes, delete it' },
     no: 'Leave it',
-    reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
   },
   me: {
     title: 'Your stories',

@@ -76,11 +76,7 @@ export function Invite({ token }: { token: string }) {
 
   return (
     <section class="b-screen">
-      {answer ? (
-        <Places reading={{ at: 'read', story: asked.story, part: asked.part }} />
-      ) : (
-        <Closer onClose={leave} />
-      )}
+      {answer ? <Places /> : <Closer onClose={leave} />}
       <Heading note={answer ? (link.note ?? text.family.who) : text.answer.onlyFamily}>
         {answer ? text.family.title : text.family.asks(value.teller.name)}
       </Heading>

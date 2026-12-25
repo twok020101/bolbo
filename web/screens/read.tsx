@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
-import type { Lang, Part, Stage, Story } from '../../shared/story.ts';
+import type { Lang, Story } from '../../shared/story.ts';
 import { api } from '../api.ts';
 import { Button, TextButton } from '../design/parts/buttons.tsx';
 import { Notice, NotLoaded } from '../design/parts/notice.tsx';
@@ -9,33 +9,19 @@ import { Places } from '../design/parts/top.tsx';
 import { goToPlace, placeIn } from '../place.ts';
 import { go } from '../route.ts';
 import { keepReading, placeKept, setLang, useLang, useReading } from '../session.ts';
-import { loadStage } from '../stage/files.ts';
-import { allStories, loadPart, storyOf } from '../stories.ts';
+import { allStories, type PageOf, storyOf, usePage } from '../stories.ts';
 import { words } from '../words.ts';
-
-type Loaded = { text: Part; art: Stage['art'] };
-
-async function load(story: string, part: number): Promise<Loaded | 'gone'> {
-  // Together, so that no picture pushes the words around after someone has begun to read.
-  const [text, { art }] = await Promise.all([loadPart(story, part), loadStage(story, part)]);
-  return text ? { text, art } : 'gone';
-}
 
 /** One part of a story. `from` is the telling that brought them here. */
 export function Read({ story: id, part, from }: { story: string; part: number; from?: string }) {
   const lang = useLang();
   const reading = useReading();
-  const [page, setPage] = useState<Loaded | 'gone' | 'offline'>();
-
-  useEffect(() => {
-    load(id, part).then(setPage, () => setPage('offline'));
-  }, [id, part]);
-
+  const page = usePage(id, part);
   const story = storyOf(id);
   const missing = !story || page === 'gone';
   return (
     <section class="b-screen">
-      <Places now={missing ? undefined : 'read'} reading={reading} />
+      <Places now={missing ? undefined : 'read'} />
       {missing ? (
         <Notice what={words[lang].read.noPage}>
           <Button onClick={() => go(story ? { at: 'read', story: id, part: 1 } : reading)}>
@@ -56,7 +42,7 @@ export function Read({ story: id, part, from }: { story: string; part: number; f
   );
 }
 
-function Text({ story, part, from, text, art }: { story: Story; part: number; from?: string } & Loaded) {
+function Text({ story, part, from, text, art }: { story: Story; part: number; from?: string } & PageOf) {
   const lang = useLang();
   const say = words[lang];
   const { scroller, page, onLang } = usePlace(story.id, part, lang);

@@ -240,7 +240,7 @@ test('a reported telling leaves the feed until the owner has looked', async ({ p
   await link(page, say.more).click();
   await link(page, say.report).click();
   await link(page, say.yes.report).click();
-  await expect(reel(page).getByRole('alert')).toContainText(say.reported[0]);
+  await expect(reel(page).getByRole('alert')).toContainText(words.en.trouble.reported[0]);
   expect((await page.request.get(`/api/tellings/${reported}`)).status()).toBe(404);
 });
 

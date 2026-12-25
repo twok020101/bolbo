@@ -173,15 +173,18 @@ describe('never a dead end', () => {
   });
 
   it('no microphone: Bulbul reads what they typed, once', async () => {
-    const id = await startTelling(me);
+    // Not the pot of the test before: its slow questions may still be running.
+    const judge = await newPerson('judge');
+    const id = await startTelling(judge);
     const read = () =>
-      send(me, 'POST', `/tellings/${id}/speak`, { json: { text: 'दो भाई थे। एक फ़ेल हो गया।' } });
+      send(judge, 'POST', `/tellings/${id}/speak`, { json: { text: 'दो भाई थे। एक फ़ेल हो गया।' } });
     const first = await read();
     expect(first.headers.get('content-type')).toBe('audio/mpeg');
     expect(await (await read()).arrayBuffer()).toEqual(await first.arrayBuffer());
-    expect(await spent('sarvam:testing')).toBe(60);
-    await sendPiece(id, 0, 0);
-    expect((await (await makeIt(id)).json<Telling>()).audio.voice).toBe('bolbo');
+    expect(await spent('sarvam:judge')).toBe(60);
+    await send(judge, 'PUT', `/tellings/${id}/pieces/0?at=0`, { mp3: silence(20) });
+    const made = await send(judge, 'POST', `/tellings/${id}/make`, { json: RECORDING });
+    expect((await made.json<Telling>()).audio.voice).toBe('bolbo');
   });
 
   it('Bulbul fails: captions of what they typed, without a voice', async () => {

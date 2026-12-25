@@ -67,15 +67,8 @@
   flex-wrap: wrap;
   padding: 8px 12px;
 }
-.b-watch .floorpage :is(.b-notice, .sure) {
+.b-watch .floorpage .b-notice {
   padding: 16px 24px;
-}
-.b-watch .sure p {
-  margin-bottom: 14px;
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 1.35;
-  text-wrap: balance;
 }
 
 .b-watch[data-page="up"] > * {

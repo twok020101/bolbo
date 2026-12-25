@@ -4,11 +4,13 @@ import type { Telling } from '../../shared/telling.ts';
 import { ApiError, api } from '../api.ts';
 import type { Sending } from '../audio/send.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
-import { Beside, Finished, Heading } from '../design/parts/finished.tsx';
+import { Beside, Finished } from '../design/parts/finished.tsx';
+import { Title } from '../design/parts/heading.tsx';
 import { NameField } from '../design/parts/name.tsx';
 import { Notice } from '../design/parts/notice.tsx';
+import { nextPart } from '../mine.ts';
 import { go } from '../route.ts';
-import { useLang } from '../session.ts';
+import { keepReading, useLang } from '../session.ts';
 import { mount, type Player } from '../stage/stage.ts';
 import { words } from '../words.ts';
 import { hasNoWords } from './steps.ts';
@@ -93,8 +95,10 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
     setPost({ at: 'posting' });
     const next = await send(telling.id, who, name);
     if (left.current) return;
-    if (next) setPost(next);
-    else go({ at: who === 'everyone' ? 'me' : 'family' }, { replace: true });
+    if (next) return setPost(next);
+    const toRead = nextPart([telling]);
+    if (toRead) keepReading(toRead);
+    go({ at: who === 'everyone' ? 'me' : 'family' }, { replace: true });
   }
 
   /** The voice is still saved when they leave early. */
@@ -102,7 +106,7 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
 
   return (
     <section class="b-screen">
-      <Finished stage={stage} onClose={toMe}>
+      <Finished video={<div ref={stage} />} onClose={toMe}>
         {under()}
       </Finished>
     </section>
@@ -142,7 +146,7 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
               </Beside>
             )}
             <Beside>
-              <Heading>{text[post.at]}</Heading>
+              <Title>{text[post.at]}</Title>
               {post.at !== 'posting' && <TextButton onClick={onAgain}>{text.again}</TextButton>}
             </Beside>
             <Pair>

@@ -7,8 +7,8 @@ import { HeartsRow } from '../design/parts/hearts.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Tile, Tiles } from '../design/parts/tile.tsx';
 import { Places } from '../design/parts/top.tsx';
-import { NotYet, Trouble } from '../design/parts/trouble.tsx';
-import { firstPart, myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
+import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
+import { myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { newHearts, sawHearts, setLang, useLang } from '../session.ts';
 import { titleOf } from '../stories.ts';
@@ -38,11 +38,11 @@ export function Me() {
 
   return (
     <section class="b-screen">
-      <Places now="me" reading={{ at: 'read', ...(nextPart(ownStories(tellings ?? [])) ?? firstPart()) }} />
+      <Places now="me" />
       <Heading>{text.title}</Heading>
       <div class="b-scroll">
         {deleting.why ? (
-          <Trouble why={deleting.why} onAgain={afterFailure} />
+          <TryAgain why={deleting.why} onAgain={afterFailure} />
         ) : asking ? (
           <Sure
             {...text.sureAll}

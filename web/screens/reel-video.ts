@@ -15,7 +15,7 @@ type Video = {
 };
 
 /** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
-export function useVideo(
+export function useReelVideo(
   cloth: { current: HTMLElement | null },
   { telling, place, quiet, onPlay, onEnd, ...look }: Video,
 ) {

@@ -146,7 +146,7 @@ test('a locked phone keeps what was said, and leaving stops the microphone and t
   await button(page, 'Make it from this').click();
   await button(page, 'Skip').click();
   await expect(page.locator('.b-cap b.now')).toBeVisible({ timeout: 15_000 });
-  expect(await isPlaying(page)).toBe(true);
+  await expect.poll(() => isPlaying(page)).toBe(true);
   await button(page, 'Record it again').click();
   await expect.poll(() => isPlaying(page)).toBe(false);
 
