@@ -158,7 +158,7 @@ stories/<name>/
   story.json  part-1.json   text, short version, question, names, scenes, key words; which parts can be told
   stage-1.json      (D)   backdrop, puppets, props, when each appears
   pictures/         (D)   a story without them can only be read
-  music.mp3         (D)   none yet: scripts/make-music.ts makes it
+  music.mp3         (D)   from scripts/make-music.ts, cut so that it loops
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
 scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts  make-music.ts

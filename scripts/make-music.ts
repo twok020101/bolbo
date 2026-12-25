@@ -1,5 +1,9 @@
 // Makes the music that plays under a story's videos, for about $0.04. Listen to it before you commit it.
 // Run it on the owner's computer only: npm run make-music bade-bhai-sahab
+//
+// Then cut it to whole bars plus 2 seconds, because its end plays together with its start for that long (OVERLAP in
+// web/stage/music.ts). At 80 beats a minute a bar takes 3 seconds, so 9 bars are 29 seconds:
+//   ffmpeg -i music.mp3 -t 29 -af volume=-3dB,alimiter=limit=0.84:level=false -b:a 96k cut.mp3
 import { existsSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 
