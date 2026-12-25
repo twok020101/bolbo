@@ -7,6 +7,8 @@ export type Cutout = { picture: Pixels; shadow: Pixels };
 /** How far a pixel may be from the background's colour and still be all background, or part of it. 0 to 255. */
 const SAME = 14;
 const PART = 56;
+/** A closed-in place this near the background's colour is background too, seen through glasses or under an arm. */
+const HOLE = 28;
 /** Less removed than this means the background wasn't plain. More means the drawing went with it. */
 const LEAST = 0.2;
 const MOST = 0.95;
@@ -56,7 +58,7 @@ function walk(far: Uint8ClampedArray, width: number, holes: boolean): Int32Array
     visit(y * width);
     visit(y * width + width - 1);
   }
-  if (holes) for (let i = 0; i < far.length; i++) if ((far[i] ?? 0) <= SAME) visit(i);
+  if (holes) for (let i = 0; i < far.length; i++) if ((far[i] ?? 0) <= HOLE) visit(i);
   for (let k = 0; k < found; k++) {
     const i = reached[k] ?? 0;
     const x = i % width;
