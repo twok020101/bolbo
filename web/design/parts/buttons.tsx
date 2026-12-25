@@ -4,9 +4,14 @@ import './buttons.css';
 
 type Props = { children: ComponentChildren; onClick: () => void; lang?: Lang };
 
-/** Paper with an ink edge. Two equal choices go in a `Pair`, and neither is marked. */
-export const Button = ({ children, ...rest }: Props) => (
-  <button type="button" class="b-btn" {...rest}>
+/** Paper with an ink edge. Two equal choices go in a `Pair`, and neither is marked. `submit` sends its form. */
+export const Button = ({
+  children,
+  submit,
+  ...rest
+}: Omit<Props, 'onClick'> &
+  ({ submit: true; onClick?: never } | { submit?: false; onClick: () => void })) => (
+  <button type={submit ? 'submit' : 'button'} class="b-btn" {...rest}>
     {children}
   </button>
 );

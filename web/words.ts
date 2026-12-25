@@ -1,4 +1,7 @@
+import type { Refusal } from '../shared/api.ts';
 import type { Lang } from '../shared/story.ts';
+
+type Trouble = { again: string } & Record<Refusal | 'offline', [what: string, now: string]>;
 
 /**
  * Every word that Bolbo itself says, in both languages. The stories' own words are in stories/.
@@ -11,6 +14,19 @@ const hi = {
   otherLang: 'English',
   part: (n: number) => `भाग ${n}`,
   readPart: (n: number) => `भाग ${n} पढ़िए`,
+
+  name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
+  /** What happened, and then what to do now. For every reason in Refusal, and for no connection. */
+  trouble: {
+    again: 'फिर कोशिश कीजिए',
+    offline: ['इंटरनेट नहीं चल रहा।', 'आते ही यहीं से आगे बढ़ेंगे।'],
+    bad: ['यह हो नहीं पाया।', 'एक बार फिर कोशिश कीजिए।'],
+    gone: ['यह अब यहाँ नहीं है।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
+    day: ['आज की पाँच कहानियाँ हो गईं।', 'कल फिर सुनाइए। देखना हमेशा खुला है।'],
+    full: ['Bolbo आज के लिए भर गया।', 'कल फिर सुनाइए। देखना हमेशा खुला है।'],
+    busy: ['अभी बहुत लोग बोल रहे हैं।', 'एक मिनट बाद फिर कोशिश कीजिए।'],
+    failed: ['कुछ अटक गया।', 'एक बार फिर कोशिश कीजिए।'],
+  } satisfies Trouble,
 
   read: {
     tellIt: 'अब आप सुनाइए',
@@ -78,6 +94,18 @@ const en: typeof hi = {
   otherLang: 'हिन्दी',
   part: (n) => `Part ${n}`,
   readPart: (n) => `Read Part ${n}`,
+
+  name: { ask: 'Post as', ok: 'OK' },
+  trouble: {
+    again: 'Try again',
+    offline: ['You’re offline.', 'We’ll carry on from here once you’re back.'],
+    bad: ['That didn’t work.', 'Please try once more.'],
+    gone: ['This isn’t here any more.', 'There are other tellings to hear.'],
+    day: ['You’ve told five today.', 'Tell more tomorrow. Watching is always open.'],
+    full: ['Bolbo is full for today.', 'Tell yours tomorrow. Watching is always open.'],
+    busy: ['Too many people at once.', 'Try again in a minute.'],
+    failed: ['Something got stuck.', 'Please try once more.'],
+  },
 
   read: {
     tellIt: 'Now you tell it',
