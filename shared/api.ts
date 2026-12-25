@@ -87,6 +87,9 @@ export type TellingView = {
   review: Review;
 };
 
+/** How far someone got in a telling, in milliseconds, and whether they followed its teller from there. */
+export type Watched = { heard: number; followed: boolean };
+
 export type Feed = { ids: string[]; first: TellingView[] };
 export type PersonPage = { teller: Teller; followed: boolean; tellings: TellingView[] };
 export type Family = { teller: Teller; ids: string[] };

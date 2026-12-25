@@ -5,19 +5,21 @@ type Props = {
   name: string;
   /** Story and part. */
   what: string;
-  /** Whose voice it is, when it isn't the teller's own. */
-  voice?: string;
+  /** What to know before watching: that it isn't the teller's own voice, or that it tells more than they have read. */
+  notes?: string[];
   /** The Follow button. */
   children?: ComponentChildren;
 };
 
 /** Who is telling, on an ink plate over the video. */
-export const Byline = ({ name, what, voice, children }: Props) => (
+export const Byline = ({ name, what, notes = [], children }: Props) => (
   <div class="b-byline">
     <div class="who">
       <b>{name}</b>
       {what}
-      {voice && <small>{voice}</small>}
+      {notes.map((note) => (
+        <small key={note}>{note}</small>
+      ))}
     </div>
     {children}
   </div>

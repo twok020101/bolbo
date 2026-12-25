@@ -1,6 +1,7 @@
+import type { Watched } from '../../shared/api.ts';
 import { startOfToday } from './common.ts';
 
-/** Hearts, “Phir kya hua?” and reports. */
+/** Hearts, “Phir kya hua?” and reports, and how far people watch. */
 
 export async function tap(db: D1Database, me: string, id: string, kind: 'heart' | 'ask'): Promise<void> {
   await db
@@ -19,6 +20,25 @@ export async function takeHeartBack(db: D1Database, me: string, id: string): Pro
 export async function hearts(db: D1Database, id: string): Promise<number> {
   const sql = `SELECT count(*) AS n FROM taps WHERE telling_id=?1 AND kind='heart'`;
   return (await db.prepare(sql).bind(id).first<number>('n')) ?? 0;
+}
+
+/** Keeps the furthest they got. Only for what everyone may see: how a family watches is nobody's business. */
+export async function watch(
+  db: D1Database,
+  me: string,
+  id: string,
+  { heard, followed }: Watched,
+): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO watched (telling_id, person_id, heard, followed, at)
+       SELECT t.id, ?2, min(t.ms, ?3),
+         ?4 AND EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?2 AND f.teller_id=t.person_id), ?5
+       FROM tellings t WHERE t.id=?1 AND t.public=1 AND t.person_id<>?2
+       ON CONFLICT DO UPDATE SET heard=max(heard, excluded.heard), followed=max(followed, excluded.followed)`,
+    )
+    .bind(id, me, heard, Number(followed), Date.now())
+    .run();
 }
 
 /**

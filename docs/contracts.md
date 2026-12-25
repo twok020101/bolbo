@@ -79,7 +79,8 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
 | `GET /api/tellings/:id/answers` | see | The family video, and what is known of its book when someone uploaded that |
 | `GET /api/media/:id/voice`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
-| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
+| `PUT /api/tellings/:id/watched` | anyone | `{heard, followed}`: the furthest they got, in milliseconds. Sent when a video leaves the screen. Not counted for their own, for a family's, or without a cookie |
+| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
@@ -92,7 +93,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
-| New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
+| New people; uploads; hearts, asks, reports and videos watched | 30; 120; 60 each minute from one network |
 | Translations and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
@@ -172,6 +173,15 @@ CREATE TABLE follows (
   teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
   PRIMARY KEY (person_id, teller_id), CHECK (person_id <> teller_id)
 ) STRICT, WITHOUT ROWID;
+CREATE TABLE watched (                                 -- how far each person got in a public telling. Never a history
+  telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  heard INTEGER NOT NULL,                              -- in milliseconds
+  followed INTEGER NOT NULL DEFAULT 0,                 -- 1 when they followed its teller from here
+  at INTEGER NOT NULL,                                 -- the first time
+  PRIMARY KEY (telling_id, person_id)
+) STRICT, WITHOUT ROWID;
+CREATE INDEX watched_person ON watched (person_id, telling_id);
 CREATE TABLE jobs (                                    -- one row per paid step, e.g. 'piece:0:codemix'
   telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
   step TEXT NOT NULL, lease INTEGER NOT NULL,
@@ -242,11 +252,8 @@ UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3, day=?2,
 WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
   AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used;
 
--- FEED: at most 200 ids, by hearts and by newest; mix() then puts the newest unseen one in every 4th slot.
-WITH c AS (SELECT t.id, t.shared_at,
-    (SELECT count(*) FROM taps h WHERE h.telling_id=t.id AND h.kind='heart') AS hearts
-  FROM tellings t WHERE t.public=1 AND t.part=1),
-r AS (SELECT id, row_number() OVER (ORDER BY hearts DESC, shared_at DESC, id) AS top,
-             row_number() OVER (ORDER BY shared_at DESC, id) AS new FROM c)
-SELECT * FROM r WHERE top<=200 OR new<=200;
+-- FEED is in worker/db/lists.ts: every public telling, the newest 500, with what people did with it. A viewer who left
+-- within 3 seconds takes 1 point away. Any other gives the share they heard (0 to 1), 1 for reaching 85%, 2 for a
+-- heart, 3 for following from there, 3 for "Phir kya hua?". A view from n days ago weighs 1/(1+n).
+-- worker/trending.ts makes the order of it.
 ```

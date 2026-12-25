@@ -16,6 +16,8 @@ import { words } from '../words.ts';
 type LinksProps = {
   view: TellingView;
   book: Book;
+  /** What the next reel is, once we know. */
+  after?: string;
   /** Missing when the fold does the same. */
   onNext?: () => void;
   /** They want to report it, or to delete their own. Both ask once more. */
@@ -23,7 +25,7 @@ type LinksProps = {
 };
 
 /** The line this part stops on, and the smaller choices. */
-export function Links({ view: { telling, teller, mine, audience }, book, onNext, onAsk }: LinksProps) {
+export function Links({ view: { telling, teller, mine, audience }, book, after, onNext, onAsk }: LinksProps) {
   const lang = useLang();
   const say = words[lang];
   const { id, part } = telling;
@@ -36,7 +38,7 @@ export function Links({ view: { telling, teller, mine, audience }, book, onNext,
         </p>
       )}
       <div class="links">
-        {onNext && <TextButton onClick={onNext}>{say.watch.nextVideo}</TextButton>}
+        {onNext && <TextButton onClick={onNext}>{after ?? say.watch.nextVideo}</TextButton>}
         {audience === 'everyone' && (
           <Send id={id} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
         )}

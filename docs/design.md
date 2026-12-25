@@ -95,6 +95,9 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 ## Honesty
 - Show only hearts that exist. With none, say "भाग 1 सुना दिया।" and nothing about hearts.
 - The number of hearts stays off the video until you have tapped the heart yourself.
+- The feed says how it is ordered, in one line at its end. No views, ranks or badges.
+- A video that tells more than you have read of that book says so on its plate: This goes past your page. It isn't hidden.
+- A video never leads into the next one by itself. Its last page names who is next.
 - Nothing is posted, sent or shared until the person taps who may see it. Neither choice is marked for them. A family answer can never be posted to everyone.
 
 ## Every phone

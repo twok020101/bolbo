@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
-import type { FamilyVideo } from '../../shared/api.ts';
+import type { FamilyVideo, Watched } from '../../shared/api.ts';
 import type { TellingRow } from '../db/common.ts';
 import { filmRows, isFamily } from '../db/family.ts';
-import { hearts, report, takeHeartBack, tap } from '../db/taps.ts';
+import { hearts, report, takeHeartBack, tap, watch } from '../db/taps.ts';
 import { deletable, owned, share, visible } from '../db/tellings.ts';
 import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
@@ -70,6 +70,14 @@ tellings.delete('/:id/heart', known, anothers, async (c) => {
 
 tellings.put('/:id/ask', known, anothers, async (c) => {
   await tap(c.env.DB, c.var.me.id, c.req.param('id'), 'ask');
+  return c.body(null, 204);
+});
+
+const Seen = z.object({ heard: z.int().min(0), followed: z.boolean() }) satisfies z.ZodType<Watched>;
+
+/** Someone without a cookie left too soon to get one. Then nobody counts it. */
+tellings.put('/:id/watched', json(Seen), async (c) => {
+  if (c.var.me) await watch(c.env.DB, c.var.me.id, c.req.param('id'), c.req.valid('json'));
   return c.body(null, 204);
 });
 

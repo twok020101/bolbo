@@ -20,6 +20,7 @@ import type {
   TellingView,
   Told,
   TranslatedSection,
+  Watched,
   WordMeaning,
 } from '../shared/api.ts';
 import type { Chapter } from '../shared/book.ts';
@@ -115,6 +116,8 @@ export const api = {
     ask<{ hearts?: number }>(on ? 'PUT' : 'DELETE', `/tellings/${id}/heart`, { keepalive: true }),
   /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
   askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`, { keepalive: true }),
+  watched: (id: string, how: Watched) =>
+    tell('PUT', `/tellings/${id}/watched`, { json: how, keepalive: true }),
   report: (id: string) => tell('PUT', `/tellings/${id}/report`, { keepalive: true }),
 
   translate: (book: string, section: number, lang: Language) =>

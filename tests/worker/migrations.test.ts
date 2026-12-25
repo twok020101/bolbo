@@ -1,13 +1,15 @@
 import { env } from 'cloudflare:workers';
 import { expect, it } from 'vitest';
 import { pots, reserve } from '../../worker/db/spending.ts';
-import './helpers.ts';
+import { person, told } from './helpers.ts';
 
 /** What is done to the pots of an app that is already live. The database here has every migration. */
 const lastOf = (file: string, count: number) =>
   env.MIGRATIONS.find(({ name }) => name === file)?.queries.slice(-count) ?? [];
 const [addPot = '', lowerPublic = ''] = lastOf('0003_books.sql', 2);
 const [addUploads = ''] = lastOf('0004_uploads.sql', 1);
+
+const [countHearts = ''] = lastOf('0005_watched.sql', 1);
 
 const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
 async function moved(used: number, cap: number) {
@@ -49,4 +51,16 @@ it('leaves a pot that has already used more than its new limit empty, until the 
   expect(await reserve(env.DB, 'sarvam:public', 5)).toBe(false);
   await env.DB.prepare(`UPDATE pots SET total_cap=43000 WHERE id='sarvam:public'`).run();
   expect(await reserve(env.DB, 'sarvam:public', 5)).toBe(true);
+});
+
+it('counts whoever liked a telling before as someone who watched it', async () => {
+  const [teller, fan, reporter] = await Promise.all([person('मीरा'), person('राजू'), person()]);
+  const id = await told(teller, { audience: 'everyone', review: 'approved' });
+  await fan.send('PUT', `/api/tellings/${id}/heart`);
+  await reporter.send('PUT', `/api/tellings/${id}/report`);
+  await env.DB.prepare(countHearts).run();
+  const { results } = await env.DB.prepare(
+    'SELECT telling_id AS id, person_id AS who, heard FROM watched',
+  ).all();
+  expect(results).toEqual([{ id, who: fan.id, heard: 4500 }]);
 });

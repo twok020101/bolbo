@@ -14,7 +14,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
-5. **Share** it with everyone or only with family. The most-liked videos come first in the feed.
+5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet.
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.

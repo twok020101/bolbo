@@ -12,12 +12,14 @@ type Video = {
   label: string;
   onPlay: () => void;
   onEnd: () => void;
+  /** It stops being the one they watch, after this many seconds of it. */
+  onLeft: (secs: number) => void;
 };
 
 /** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
 export function useReelVideo(
   cloth: { current: HTMLElement | null },
-  { telling, place, quiet, onPlay, onEnd, ...look }: Video,
+  { telling, place, quiet, onPlay, onEnd, onLeft, ...look }: Video,
 ) {
   const player = useRef<Player>(undefined);
   /**
@@ -25,8 +27,8 @@ export function useReelVideo(
    * phone wants a tap first, as after opening a shared link.
    */
   const [posed, setPosed] = useState(place !== 'opening');
-  const on = useRef({ onPlay, onEnd });
-  on.current = { onPlay, onEnd };
+  const on = useRef({ onPlay, onEnd, onLeft });
+  on.current = { onPlay, onEnd, onLeft };
 
   useEffect(() => {
     if (!cloth.current) return;
@@ -49,8 +51,18 @@ export function useReelVideo(
   // Not `place` itself: when the first reel lands, a video that they have paused by then stays paused.
   const plays = (place === 'opening' || place === 'on') && !quiet;
   useEffect(() => {
-    if (plays) player.current?.play();
-    else player.current?.pause();
+    const here = player.current;
+    if (!plays || !here) return;
+    here.play();
+    const leave = () => on.current.onLeft(here.t);
+    // A phone may never come back to a page that it has hidden.
+    const onHide = () => document.hidden && leave();
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      leave();
+      here.pause();
+    };
   }, [plays, telling, posed]);
 
   useEffect(() => {

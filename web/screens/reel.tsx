@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Refusal, TellingView } from '../../shared/api.ts';
 import { type Book, nextSection } from '../../shared/book.ts';
+import { keptIn } from '../book/kept.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { Byline } from '../design/parts/byline.tsx';
 import { Follow } from '../design/parts/follow.tsx';
@@ -14,7 +15,7 @@ import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { titleOf } from '../stories.ts';
-import { askNext, follow, heart, reasonOf, remove, report } from '../tellings.ts';
+import { askNext, follow, heart, reasonOf, remove, report, watched } from '../tellings.ts';
 import { words } from '../words.ts';
 import { useReelVideo } from './reel-video.ts';
 import { Links, NextPage } from './sheet.tsx';
@@ -29,12 +30,14 @@ type Props = {
   place: Place;
   /** On a laptop they are reading the next part beside it, so it is quiet. */
   quiet: boolean;
+  /** What the next reel is, once we know. */
+  after?: string;
   /** Brings the next reel. */
   onNext: () => void;
 };
 
 /** One telling in the feed. */
-export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
+export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
   const { telling, teller, mine } = view;
@@ -44,6 +47,8 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
 
   const [sheet, setSheet] = useState<Sheet>('edge');
   const cloth = useRef<HTMLDivElement>(null);
+  /** They followed the teller because of this one. */
+  const won = useRef(false);
   const player = useReelVideo(cloth, {
     telling,
     place,
@@ -52,6 +57,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
     label: `${name}, ${what}`,
     onPlay: () => setSheet('edge'),
     onEnd: () => setSheet('links'),
+    onLeft: (secs) => watched(view, secs, won.current),
   });
 
   // Going back to it starts it again.
@@ -59,6 +65,8 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
     if (place === 'near') setSheet('edge');
   }, [place]);
 
+  /** Where they are in this book, if they read it. */
+  const page = keptIn(book.id).n;
   const next = nextSection(book, part);
   // The page rises with its words already on it, and then the next screen has them in the same place.
   useEffect(() => {
@@ -98,13 +106,19 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
           <Byline
             name={name}
             what={what}
-            voice={telling.audio.voice === 'bolbo' ? say.watch.typed : undefined}
+            notes={[
+              ...(telling.audio.voice === 'bolbo' ? [say.watch.typed] : []),
+              ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),
+            ]}
           >
             {!mine && (
               <Follow
                 labels={{ off: say.watch.follow, on: say.watch.following }}
                 on={view.followed}
-                onTap={(on) => attempt(follow(view, on))}
+                onTap={(on) => {
+                  won.current = on;
+                  attempt(follow(view, on));
+                }}
               />
             )}
           </Byline>
@@ -140,7 +154,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />
       ) : (
-        <Links view={view} book={book} onNext={next && onNext} onAsk={setSheet} />
+        <Links view={view} book={book} after={after} onNext={next && onNext} onAsk={setSheet} />
       )}
     </Reel>
   );

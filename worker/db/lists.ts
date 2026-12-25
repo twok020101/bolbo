@@ -1,25 +1,36 @@
 import type { Audience, MyTelling, Review } from '../../shared/api.ts';
+import type { Reel } from '../trending.ts';
 import { ids, SEE } from './common.ts';
 
 /** The tellings on a screen, with everything shown around them. */
 
 /**
- * Does ?1 know the section that t tells: did they tell it, or tap something on it? We know of nothing else they did.
- * If its teller has told that section twice, either counts for both.
+ * Does ?1 know the section that t tells: did they tell it, watch it, or tap something on it? If its teller has told that
+ * section twice, either counts for both.
  */
 const SEEN = `(t.person_id=?1 OR (t.person_id, t.story, t.part) IN (
-  SELECT s.person_id, s.story, s.part FROM taps x JOIN tellings s ON s.id=x.telling_id WHERE x.person_id=?1))`;
+  SELECT s.person_id, s.story, s.part FROM tellings s JOIN (
+    SELECT telling_id FROM taps WHERE person_id=?1 UNION SELECT telling_id FROM watched WHERE person_id=?1
+  ) k ON k.telling_id=s.id))`;
 
-/** One telling for each teller and book: the earliest section that ?1 hasn't seen, or just the earliest. */
-const FEED = `WITH p AS (SELECT t.id, t.person_id, t.story, t.part, t.shared_at, ${SEEN} AS seen
-  FROM tellings t WHERE t.public=1),
-f AS (SELECT id, shared_at, seen,
-    row_number() OVER (PARTITION BY person_id, story ORDER BY seen, part, shared_at DESC, id) AS place FROM p),
-c AS (SELECT id, shared_at, seen,
-    (SELECT count(*) FROM taps h WHERE h.telling_id=f.id AND h.kind='heart') AS hearts FROM f WHERE place=1),
-r AS (SELECT id, seen, row_number() OVER (ORDER BY hearts DESC, shared_at DESC, id) AS top,
-                   row_number() OVER (ORDER BY shared_at DESC, id) AS new FROM c)
-SELECT * FROM r WHERE top<=200 OR new<=200`;
+/**
+ * Everything the feed can hold for ?1, at ?2. Whoever left within 3 seconds takes a point away. Everyone else gives a
+ * part of a point for what they heard, 1 for the end, 2 for a heart, 3 for following, and 3 for opening the next page.
+ */
+const FEED = `WITH r AS (SELECT t.id, t.person_id, t.story, t.part, t.ms, t.shared_at, ${SEEN} AS seen
+  FROM tellings t WHERE t.public=1
+    AND NOT EXISTS (SELECT 1 FROM taps x WHERE x.telling_id=t.id AND x.person_id=?1 AND x.kind='report')
+  ORDER BY t.shared_at DESC LIMIT 500),
+v AS (SELECT w.telling_id AS id, 1/(1+max(0, ?2-w.at)/86400000.0) AS weight,
+    CASE WHEN w.heard<3000 THEN -1 ELSE w.heard*1.0/r.ms + (w.heard>=0.85*r.ms) + 3*w.followed
+      + (SELECT coalesce(sum(CASE x.kind WHEN 'heart' THEN 2 WHEN 'ask' THEN 3 ELSE 0 END), 0) FROM taps x
+         WHERE x.telling_id=w.telling_id AND x.person_id=w.person_id) END AS points
+  FROM r JOIN watched w ON w.telling_id=r.id),
+s AS (SELECT id, count(*) AS viewers, sum(weight) AS weight, sum(weight*points) AS points FROM v GROUP BY id)
+SELECT r.id, r.person_id AS teller, r.story, r.part, r.shared_at AS at, r.seen,
+  EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=r.person_id) AS followed,
+  coalesce(s.viewers, 0) AS viewers, coalesce(s.weight, 0) AS weight, coalesce(s.points, 0) AS points
+FROM r LEFT JOIN s ON s.id=r.id`;
 
 /**
  * What comes next from the people that ?1 follows, again one for each teller and book. The first section that a teller
@@ -100,12 +111,9 @@ export async function myTellings(db: D1Database, me: string): Promise<MyTelling[
   }));
 }
 
-/** Places by hearts and by age, both starting at 1. `seen` is 1 when this person knows it already. */
-export type Ranked = { id: string; seen: number; top: number; new: number };
-
-/** What the feed holds for this person, or for someone unknown when `me` is ''. */
-export const feedRows = async (db: D1Database, me: string): Promise<Ranked[]> =>
-  (await db.prepare(FEED).bind(me).all<Ranked>()).results;
+/** For someone unknown `me` is ''. */
+export const feedRows = async (db: D1Database, me: string): Promise<Reel[]> =>
+  (await db.prepare(FEED).bind(me, Date.now()).all<Reel>()).results;
 
 /** Newest first. */
 export const followedParts = (db: D1Database, me: string) => ids(db.prepare(FOLLOWED).bind(me));

@@ -15,7 +15,7 @@ const { watch: say, trouble, part, readIt } = words.en;
 let meera: Person;
 let rohan: Person;
 let zoya: Person;
-/** Their Part 1, most liked first. */
+/** Their Part 1. */
 let order: string[] = [];
 let meeraNext = '';
 
@@ -29,7 +29,6 @@ test.beforeAll(async ({ baseURL }) => {
     teller('Rohan', baseURL),
     teller('Zoya', baseURL),
   ]);
-  // The least liked is told first, because a new telling gets a good place too.
   const last = await zoya.tell({ voice: 'bolbo', audience: 'everyone' });
   const second = await rohan.tell({ voice: 'own', audience: 'everyone' });
   const first = await meera.tell({ secs: 4, audience: 'everyone' });
@@ -38,13 +37,19 @@ test.beforeAll(async ({ baseURL }) => {
   await Promise.all([rohan.tap('heart', first), zoya.tap('heart', first, second)]);
 });
 
-/** Everyone's tests share one database, so the feed is cut down to what this file told. */
+/**
+ * Everyone's tests share one database, so the feed is cut down to what this file told, in this order. How the server
+ * orders it is tested in tests/worker/feed.test.ts.
+ */
 async function open(page: Page, path = '/watch', ids = order) {
   await page.route('**/api/feed', async (route) => {
     const feed: Feed = await (await route.fetch()).json();
     const ours = (id: string) => ids.includes(id);
     await route.fulfill({
-      json: { ids: feed.ids.filter(ours), first: feed.first.filter(({ telling }) => ours(telling.id)) },
+      json: {
+        ids: ids.filter((id) => feed.ids.includes(id)),
+        first: feed.first.filter(({ telling }) => ours(telling.id)),
+      },
     });
   });
   await page.goto(path);
@@ -83,7 +88,7 @@ async function swipe(page: Page, reels: 1 | -1 = 1) {
   await phone.send('Input.synthesizeScrollGesture', gesture);
 }
 
-test('a swipe brings the next most liked, and only the reel on screen plays', async ({ page }) => {
+test('a swipe brings the next one, and only the reel on screen plays', async ({ page }) => {
   await page.addInitScript(() => {
     window.sounds = new Set();
     const play = HTMLMediaElement.prototype.play;
@@ -164,6 +169,29 @@ test('after Follow, their next part is the first reel', async ({ page }) => {
   await expect(page).toHaveURL(`/t/${meeraNext}`);
   await lands(page, 'Meera');
   await expect(reel(page).locator('.b-byline')).toContainText(part(2));
+});
+
+test('what they watched comes last the next time, and at its end they read who is next', async ({ page }) => {
+  await open(page);
+  await lands(page, 'Meera');
+  await expect(link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'))).toBeVisible({ timeout: 10_000 });
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Rohan');
+  const placeOf = async (id = '') =>
+    ((await (await page.request.get('/api/feed')).json()) as Feed).ids.indexOf(id);
+  await expect.poll(async () => (await placeOf(order[0])) > (await placeOf(order[2]))).toBe(true);
+});
+
+test('someone who reads the book is told when a video goes past their page', async ({ page }) => {
+  await page.goto('/read/bade-bhai-sahab/1');
+  await expect(page).toHaveURL('/read/bade-bhai-sahab/1');
+  await expect(page.locator('.b-foot')).toBeVisible();
+  await open(page, `/t/${meeraNext}`);
+  await lands(page, 'Meera');
+  await expect(reel(page).locator('.b-byline')).toContainText(say.past);
+  await page.keyboard.press('ArrowDown');
+  await expect(page).toHaveURL(`/t/${order[0]}`);
+  await expect(reel(page).locator('.b-byline')).not.toContainText(say.past);
 });
 
 test('the fold comes up at the end, opens the next page, and back returns to the same reel', async ({

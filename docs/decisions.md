@@ -120,7 +120,7 @@ flowchart LR
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
 3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
-5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
+5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up. Whoever only watches gets one after 3 seconds of a video, so that the feed can count them once and doesn't show them the same video first again. For each video we keep how far they got and when they first saw it, never how often.
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
 7. **Admin page.** Hide or approve posts, stop all spending, see the day's numbers. Opened with a secret key. A missing Sarvam key is an error, never a silent switch to fake replies.
 8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn. The story's characters are redrawn from short English descriptions, which go through the same list.
@@ -196,6 +196,7 @@ worker/                   runs on Cloudflare
   prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
   db/                     every query: people  tellings  books  taps  lists  family  spending  owner  common (.ts)
+  trending.ts             the order of the feed
   env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  hash.ts  stories.ts  uploads.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts  languages.ts
                           book.ts (the format)  sections.ts  sentences.ts (where they end)  upload.ts (limits)
@@ -262,7 +263,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What happens after a video in the feed | `web/screens/reel.tsx` |
 | How the feed swipes | `web/design/parts/swipe.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
-| Feed order | `worker/routes/feed.ts`; what comes before it is in `web/feed.ts` |
+| Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
 | How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |
