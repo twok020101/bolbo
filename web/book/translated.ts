@@ -3,18 +3,15 @@ import type { TranslatedSection } from '../../shared/api.ts';
 import { type Block, type Book, chapterOf, nextSection, sentencesOf } from '../../shared/book.ts';
 import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
 import type { Lang } from '../../shared/story.ts';
-import { isUpload } from '../../shared/upload.ts';
 import { api } from '../api.ts';
-import { asPerson } from '../person.ts';
 import { type Why, whyOf } from '../wait.ts';
+import { useWaiting, withBook } from './sent.ts';
 
 /** A book in another language. The server translates one section at a time, once for everyone. */
 
 /** The languages a book can be read in, its own first. */
 export function languagesOf(book: Book): string[] {
   if (!book.lang) return ['hi', 'en'];
-  // The server doesn't have the books that people open on their phone.
-  if (isUpload(book.id)) return [book.lang];
   return [book.lang, ...Object.keys(LANGUAGES).filter((lang) => lang !== book.lang)];
 }
 
@@ -24,11 +21,11 @@ export const otherThan = (lang: string, own: Lang): Lang => (lang !== own ? own 
 const asked = new Map<string, Promise<TranslatedSection>>();
 
 /** Asks once. What failed, or came back incomplete, is asked again the next time. */
-export function translate(book: string, n: number, lang: Language): Promise<TranslatedSection> {
-  const name = `${book}/${n}/${lang}`;
+export function translate(book: Book, n: number, lang: Language): Promise<TranslatedSection> {
+  const name = `${book.id}/${n}/${lang}`;
   const known = asked.get(name);
   if (known) return known;
-  const asking = asPerson(() => api.translate(book, n, lang));
+  const asking = withBook(book, chapterOf(n), () => api.translate(book.id, n, lang));
   asked.set(name, asking);
   asking.then(
     ({ left }) => left.length > 0 && asked.delete(name),
@@ -79,13 +76,14 @@ export function useTranslated(book: Book, blocks: Block[] | undefined, lang: str
   const [sections, setSections] = useState<Record<string, Record<number, TranslatedSection>>>({});
   const [state, setState] = useState<Translation['state']>();
   const [tries, setTries] = useState(0);
+  const waiting = useWaiting();
   const wanted = book.lang && lang !== book.lang && isLanguage(lang) ? lang : undefined;
 
   useEffect(() => {
     if (!wanted) return setState(undefined);
     let left = false;
     const get = async (section: number) => {
-      const found = await translate(book.id, section, wanted);
+      const found = await translate(book, section, wanted);
       if (!left && chapterOf(section) === chapterOf(n))
         setSections((all) => ({ ...all, [wanted]: { ...all[wanted], [section]: found } }));
       return found;
@@ -114,7 +112,7 @@ export function useTranslated(book: Book, blocks: Block[] | undefined, lang: str
   return {
     blocks: shown,
     lang: here || !book.lang ? lang : book.lang,
-    state,
+    state: state === 'busy' && waiting ? 'offline' : state,
     again: () => setTries(tries + 1),
   };
 }

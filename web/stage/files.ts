@@ -1,6 +1,6 @@
 /** The stage's files in stories/. Only their addresses are in the app: each is fetched when a video needs it. */
 
-import type { Actor, Character, Stage } from '../../shared/story.ts';
+import { type Actor, type Character, EMPTY_STAGE, type Stage } from '../../shared/story.ts';
 
 const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { import: 'default' });
 const pictures = import.meta.glob<string>('../../stories/*/pictures/*.webp', {
@@ -33,11 +33,16 @@ const findThings = () =>
     () => {},
   );
 
-const EMPTY: Stage = { scenes: {}, answer: [], hint: '', art: {} };
+/** The stages of books that people brought, which come from our server together with a video or a telling. */
+const brought = new Map<string, Stage>();
+export const bringStage = (story: string, part: number, stage: Stage): void => {
+  brought.set(`${story}/${part}`, stage);
+};
 
 /** Without its stage file, or when that cannot be fetched, a part still plays: the teller's words, large. */
 export const loadStage = async (story: string, part: number): Promise<Stage> => {
-  const stage = (await stages[`../../stories/${story}/stage-${part}.json`]?.().catch(() => EMPTY)) ?? EMPTY;
+  const load = stages[`../../stories/${story}/stage-${part}.json`];
+  const stage = brought.get(`${story}/${part}`) ?? (await load?.().catch(() => undefined)) ?? EMPTY_STAGE;
   if (JSON.stringify(stage).includes('"thing-')) await findThings();
   return withPictures(stage, (name) => pictureOf(story, name) !== '');
 };

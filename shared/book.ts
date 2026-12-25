@@ -15,6 +15,8 @@ export type Book = {
   chapters: ChapterInfo[];
   /** In the order they are read. */
   sections: Section[];
+  /** Someone else's, or not on this phone: only its name is known, from a video, and nobody here can open it. */
+  closed?: true;
 };
 
 /** Without a `title` it goes by its number. */
@@ -67,15 +69,15 @@ export const chapterOf = (n: number): number => (n < 100 ? n : Math.floor(n / 10
 export const sectionOf = (book: Book, n: number): Section | undefined =>
   book.sections.find((section) => section.n === n);
 
-/** Undefined at the end of the book, and when there is no section `n`. */
+/** Undefined at the end of the book, in a closed one, and when there is no section `n`. */
 export function nextSection(book: Book, n: number): Section | undefined {
-  const here = sectionOf(book, n);
+  const here = book.closed ? undefined : sectionOf(book, n);
   return here && book.sections[book.sections.indexOf(here) + 1];
 }
 
 export const isLast = (book: Book, n: number): boolean => book.sections.at(-1)?.n === n;
 
-export const sectionsIn = (book: Book, chapter: number): Section[] =>
+export const sectionsIn = (book: Pick<Book, 'sections'>, chapter: number): Section[] =>
   book.sections.filter(({ n }) => chapterOf(n) === chapter);
 
 /** Below 0 when `a` comes first. */

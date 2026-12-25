@@ -40,7 +40,13 @@ export default defineConfig(({ command, isPreview }) => ({
         if (command === 'build' || isPreview) return loaded;
         const { worker } = loaded;
         // The limits on spending live in the real database, so nothing here may pay, even with keys in .env.
-        const env = { ...worker.env, DB: localDatabase(), AI: bindings.text('fake') };
+        const { ADMIN_KEY } = process.env; // from playwright.config.ts. Vite doesn't put what is in .env here.
+        const env = {
+          ...worker.env,
+          DB: localDatabase(),
+          AI: bindings.text('fake'),
+          ...(ADMIN_KEY && { ADMIN_KEY: bindings.text(ADMIN_KEY) }),
+        };
         return { ...loaded, worker: { ...worker, env } };
       },
     }),

@@ -19,9 +19,12 @@
   font: 800 24px / 1.35 var(--font-ui);
 }
 .b-consent p {
-  padding: 8px 0 20px;
+  padding-top: 8px;
   font-size: 18px;
   line-height: 1.5;
+}
+.b-consent .b-pair {
+  padding-top: 20px;
 }
 @keyframes b-consent {
   from {

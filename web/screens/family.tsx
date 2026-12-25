@@ -13,6 +13,7 @@ import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { partName } from '../stories.ts';
+import { familyFilm } from '../tellings.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { words } from '../words.ts';
 
@@ -22,11 +23,11 @@ async function loadFamily() {
   const next = nextPart(mine) ?? firstPart();
   const sent = mine.filter(({ audience }) => audience === 'family');
   if (!sent.length) return { next, sent, films: [], token: '' };
-  const [{ token }, videos] = await Promise.all([
+  const [{ token }, films] = await Promise.all([
     api.familyLink(),
-    Promise.all(sent.map(({ id }) => api.familyVideo(id))),
+    Promise.all(sent.map(({ id }) => familyFilm(id))),
   ]);
-  return { next, sent, films: videos.map(({ film }) => film), token };
+  return { next, sent, films, token };
 }
 
 /** The teller's own family: one video at a time, and the link. */

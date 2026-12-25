@@ -1,5 +1,7 @@
 import type { ComponentChild } from 'preact';
 import { useLetters } from './book/letters.ts';
+import { useOwnBooks } from './book/library.ts';
+import { resumeSending } from './book/sent.ts';
 import { useGround } from './ground.ts';
 import { later } from './later.tsx';
 import { go, type Route, routeNow, useRoute } from './route.ts';
@@ -20,6 +22,7 @@ const Invite = later(async () => (await import('./screens/invite.tsx')).Invite);
 /** Call once, before the first screen is drawn. */
 export function openApp(): void {
   void welcomeJudge();
+  void resumeSending();
   if (routeNow().at !== 'open') return;
   const home = homeNow();
   // Behind an open book is the shelf, so that a swipe back from the edge lands there.
@@ -30,6 +33,7 @@ export function openApp(): void {
 export function App() {
   const route = useRoute();
   const { night } = useLetters();
+  useOwnBooks(); // their names are on many screens
   // Only an open book has a night, and only the feed has ink at the top.
   useGround(route.at === 'watch' ? 'ink' : route.at === 'read' && night ? 'night' : 'sky');
   return <main class="b-app">{screen(route)}</main>;

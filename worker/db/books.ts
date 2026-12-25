@@ -1,5 +1,5 @@
 import type { AdminPage } from '../../shared/admin.ts';
-import type { MyBook } from '../../shared/api.ts';
+import type { MyBook, Refusal } from '../../shared/api.ts';
 import { BOOKS_EACH } from '../../shared/upload.ts';
 import { ID_LIST, ids } from './common.ts';
 
@@ -16,18 +16,30 @@ export async function ownsBook(db: D1Database, me: string, id: string): Promise<
 
 export type NewRow = Omit<MyBook, 'state' | 'at'>;
 
-/** Null when this person has enough books, or Bolbo has. */
-export async function addBook(db: D1Database, me: string, book: NewRow): Promise<MyBook | null> {
+const MINE = `SELECT id, title, author, lang, words, state, created_at AS at FROM books
+  WHERE person_id=?1 AND gone=0`;
+
+/** Adds it once: the same id again gives the book that is there. Otherwise it says why there is no room for it. */
+export async function addBook(db: D1Database, me: string, book: NewRow): Promise<MyBook | Refusal> {
   const { id, title, author, lang, words } = book;
-  return db
-    .prepare(
-      `INSERT INTO books (id, person_id, title, author, lang, words, created_at) SELECT ?1,?2,?3,?4,?5,?6,?7
-       WHERE (SELECT count(*) FROM books WHERE person_id=?2 AND gone=0)<?8
-         AND (SELECT count(*) FROM books WHERE gone=0)<?9
-       RETURNING id, title, author, lang, words, state, created_at AS at`,
-    )
-    .bind(id, me, title, author, lang, words, Date.now(), BOOKS_EACH, BOOKS_IN_ALL)
-    .first<MyBook>();
+  const [, mine, others] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO books (id, person_id, title, author, lang, words, created_at) SELECT ?1,?2,?3,?4,?5,?6,?7
+         WHERE (SELECT count(*) FROM books WHERE person_id=?2 AND gone=0)<?8
+           AND (SELECT count(*) FROM books WHERE gone=0)<?9
+         ON CONFLICT DO NOTHING`,
+      )
+      .bind(id, me, title, author, lang, words, Date.now(), BOOKS_EACH, BOOKS_IN_ALL),
+    db.prepare(MINE).bind(me),
+    // Someone else's, or one that was deleted.
+    db.prepare('SELECT 1 FROM books WHERE id=?1').bind(id),
+  ]);
+  const books = (mine?.results ?? []) as MyBook[];
+  const added = books.find((one) => one.id === id);
+  if (added) return added;
+  if (others?.results.length) return 'gone';
+  return books.length >= BOOKS_EACH ? 'books' : 'full';
 }
 
 /** Every chapter is there, so the owner of Bolbo can look at it. */
@@ -37,19 +49,9 @@ export async function finishBook(db: D1Database, id: string): Promise<void> {
 
 /** Newest first. */
 export async function myBooks(db: D1Database, me: string): Promise<MyBook[]> {
-  const { results } = await db
-    .prepare(
-      `SELECT id, title, author, lang, words, state, created_at AS at FROM books
-       WHERE person_id=?1 AND gone=0 ORDER BY created_at DESC`,
-    )
-    .bind(me)
-    .all<MyBook>();
+  const { results } = await db.prepare(`${MINE} ORDER BY created_at DESC`).bind(me).all<MyBook>();
   return results;
 }
-
-/** Those of this person whose chapters never all arrived. */
-export const unfinishedBooks = (db: D1Database, me: string) =>
-  ids(db.prepare(`SELECT id FROM books WHERE person_id=?1 AND state='sending' AND gone=0`).bind(me));
 
 /** Nobody can open them from this moment. Their files and rows go next. */
 export async function hideBooks(db: D1Database, books: string[]): Promise<void> {
@@ -67,15 +69,16 @@ export async function dropBooks(db: D1Database): Promise<void> {
 }
 
 /**
- * At most 100 that nobody will miss: chapters stopped arriving before `unfinished`, or their owner came before `owner`,
- * and has lost the cookie since.
+ * At most 100 that nobody will miss: chapters stopped arriving before `unfinished` and nothing of it was told, or their
+ * owner came before `owner`, and has lost the cookie since.
  */
 export const forgottenBooks = (db: D1Database, before: { unfinished: number; owner: number }) =>
   ids(
     db
       .prepare(
         `SELECT b.id FROM books b JOIN people p ON p.id=b.person_id WHERE b.gone=0
-         AND ((b.state='sending' AND b.created_at<?1) OR p.created_at<?2) LIMIT 100`,
+         AND ((b.state='sending' AND b.created_at<?1 AND NOT EXISTS (SELECT 1 FROM tellings t WHERE t.story=b.id))
+           OR p.created_at<?2) LIMIT 100`,
       )
       .bind(before.unfinished, before.owner),
   );

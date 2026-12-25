@@ -9,8 +9,11 @@ import type {
   Heard,
   MakeTelling,
   Me,
+  NewBook,
   PersonPage,
+  Prepared,
   Refusal,
+  SentBook,
   StartAnswer,
   StartTelling,
   TellingView,
@@ -18,6 +21,7 @@ import type {
   TranslatedSection,
   WordMeaning,
 } from '../shared/api.ts';
+import type { Chapter } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
 import type { Cast, Telling, Thing } from '../shared/telling.ts';
 
@@ -116,6 +120,14 @@ export const api = {
     ask<TranslatedSection>('POST', `/books/${book}/sections/${section}/${lang}`),
   meaning: (book: string, section: number, word: AskWord) =>
     ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
+
+  /** A book of their own. The same one again says which chapters are there already. */
+  sendBook: (book: NewBook) => ask<SentBook>('POST', '/books', { json: book }),
+  sendChapter: (book: string, n: number, chapter: Chapter) =>
+    tell('PUT', `/books/${book}/chapters/${n}`, { json: chapter }),
+  /** What a telling of this section needs. The first time it is made. */
+  prepare: (book: string, section: number) => ask<Prepared>('POST', `/books/${book}/sections/${section}`),
+  removeBook: (book: string) => tell('DELETE', `/books/${book}`),
 
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */

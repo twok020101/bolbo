@@ -10,7 +10,7 @@ import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, myId, refuse, toTheEnd } from '../guard.ts';
 import { isSafe } from '../make/safety.ts';
-import { film, views } from '../views.ts';
+import { bookOf, film, views } from '../views.ts';
 
 /** What people do with a telling once it is made. Making one is in make.ts. */
 export const tellings = new Hono<App>();
@@ -33,6 +33,9 @@ tellings.patch('/:id', toTheEnd, known, json(Share), async (c) => {
   if (!telling || !(await mayShare(c.env.DB, telling))) return refuse(c, 'gone');
   const opensFamily = audience === 'everyone' && (telling.reply_to || telling.audience === 'family');
   if (!me.name || !telling.ms || opensFamily) return refuse(c, 'bad');
+  // They were told so before they told it, and their screen doesn't offer it.
+  const isForFamily = audience === 'everyone' && (await bookOf(c.env.MEDIA, telling))?.book.onlyFamily;
+  if (isForFamily) return refuse(c, 'bad');
   // Only what strangers will see is checked. What a family sees can never become public.
   const passed = audience === 'family' || (await isSafe(c.env, telling));
   await share(c.env.DB, me.id, telling.id, audience, passed ? 'passed' : 'held');
@@ -79,7 +82,10 @@ tellings.get('/:id/answers', async (c) => {
   const telling = await visible(c.env.DB, myId(c), c.req.param('id'));
   if (!telling) return refuse(c, 'gone');
   const rows = await filmRows(c.env.DB, myId(c), telling.id);
-  const films = await Promise.all(rows.map(({ id, name }) => film(c.env.MEDIA, id, name)));
-  const video: FamilyVideo = { film: films.filter((made) => made !== null) };
+  const [copy, ...films] = await Promise.all([
+    bookOf(c.env.MEDIA, telling),
+    ...rows.map(({ id, name }) => film(c.env.MEDIA, id, name)),
+  ]);
+  const video: FamilyVideo = { film: films.filter((made) => made !== null), book: copy?.book };
   return c.json(video);
 });

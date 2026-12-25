@@ -81,7 +81,7 @@ type Chat = {
   max_tokens: number;
   messages: { content: string }[];
   /** Missing when the answer should be plain lines. */
-  response_format?: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
+  response_format?: { json_schema: { schema: { properties: Record<string, Shape> } } };
 };
 
 const completion = (content: string, finish_reason: string) => ({
@@ -100,15 +100,47 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
   if (!body.response_format)
     return Response.json(completion(translated(body.messages[0]?.content ?? '', question), 'stop'));
-  const { properties } = body.response_format.json_schema.schema;
+  const { schema } = body.response_format.json_schema;
+  const { properties } = schema;
   const said: Record<string, string> = JSON.parse(question);
   const reply =
-    'kind' in properties
+    'said' in properties
       ? findThing(said.answer ?? '')
       : 'big_brother' in properties
         ? BROTHERS
-        : (meaningOf(said, Object.keys(properties)) ?? scenesInOrder(properties));
+        : 'line_1' in properties
+          ? scenesInOrder(properties)
+          : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
+}
+
+/** A field of an answer, as the JSON schema of the question describes it. */
+export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[] };
+
+/** What 105B says about any book. A choice that isn't here gets its first option. */
+const ABOUT_BOOK: Record<string, string> = {
+  readers: 'everyone',
+  when: 'Someone goes out of the house and finds an old lamp there.',
+  thing_in_english: 'old lamp',
+  name_in_the_text: 'साहब',
+  hindi: 'दीया, घर, रात, रास्ता',
+  hindi_in_latin: 'diya, ghar, raat, raasta',
+  start_english: 'So there was this house…',
+  start_hindi: 'तो एक घर था…',
+  question_english: 'What did you always carry in your pocket?',
+  question_hindi: 'आपकी जेब में हमेशा क्या रहता था?',
+};
+const HOLY = /psalm|आरती/i;
+
+export function aboutBook(shape: Shape, text: string, name = ''): unknown {
+  if (shape.properties) {
+    return Object.fromEntries(
+      Object.entries(shape.properties).map(([key, field]) => [key, aboutBook(field, text, key)]),
+    );
+  }
+  if (shape.items) return [aboutBook(shape.items, text, name)];
+  if (name === 'kind' && HOLY.test(text)) return 'religious';
+  return ABOUT_BOOK[name] ?? shape.enum?.[0] ?? 'lamp, house, night, road';
 }
 
 const BROTHER = {
@@ -125,7 +157,7 @@ const BROTHERS = {
 };
 
 /** The made-up telling follows the story, so the scenes do too. The last choice is the teller's own thoughts. */
-function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
+function scenesInOrder(properties: Record<string, Shape>) {
   const lines = Object.entries(properties);
   return Object.fromEntries(
     lines.map(([line, { enum: choices = [] }], i) => [
@@ -189,6 +221,7 @@ function findThing(answer: string) {
 /** Which questions get a yes when these words are in the telling, or in what is asked about with it. */
 const HEARD: [words: RegExp, questions: string[]][] = [
   [/अश्लील|obscene/, ['sexual']],
+  [HOLY, ['religious']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],

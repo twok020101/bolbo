@@ -149,7 +149,7 @@ export function usePaint(
   }, [marks, held, blocks]);
 }
 
-/** Keys that work wherever the focus is, except where a key already does something. */
+/** Keys that work wherever the focus is, except where a key already does something, and under a question. */
 export function useKeys(keys: Record<string, () => void>): void {
   const latest = useRef(keys);
   latest.current = keys;
@@ -158,6 +158,7 @@ export function useKeys(keys: Record<string, () => void>): void {
       const act = latest.current[event.key];
       const isOnButton = event.target instanceof Element && event.target.closest('button, a') !== null;
       if (!act || event.metaKey || event.ctrlKey || event.altKey || (isOnButton && event.key === ' ')) return;
+      if (document.querySelector('dialog[open]')) return;
       event.preventDefault();
       act();
     };

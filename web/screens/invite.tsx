@@ -11,6 +11,7 @@ import { withYou } from '../film.ts';
 import { useFamilyLink } from '../link.ts';
 import { go } from '../route.ts';
 import { homeNow, useLang } from '../session.ts';
+import { familyFilm } from '../tellings.ts';
 import { useLoad } from '../wait.ts';
 import { words } from '../words.ts';
 import { AnswerToo } from './answer-too.tsx';
@@ -19,12 +20,12 @@ import { AnswerToo } from './answer-too.tsx';
 async function openFamily(token: string) {
   const { id: me, tellings } = await api.join();
   const { teller, ids } = await api.openFamily(token);
-  const videos = await Promise.all(ids.map((id) => api.familyVideo(id)));
+  const films = await Promise.all(ids.map(familyFilm));
   const mine = new Set(tellings.map(({ id }) => id));
   return {
     teller,
     isMine: teller.id === me,
-    videos: videos.map(({ film }) => ({ film, answer: film.find(({ id }) => mine.has(id))?.id })),
+    videos: films.map((film) => ({ film, answer: film.find(({ id }) => mine.has(id))?.id })),
   };
 }
 

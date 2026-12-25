@@ -34,6 +34,8 @@ type Post =
 type Props = {
   telling: Telling;
   sending: Sending;
+  /** What it tells is not for everyone. */
+  onlyFamily: boolean;
   /** Makes the video once more from the same words. */
   onRetry: () => void;
   onAgain: () => void;
@@ -56,7 +58,7 @@ async function send(id: string, who: For, name?: string): Promise<Post | undefin
 const LANDED = 300;
 
 /** Their finished video, from this phone's own copy, and who may see it. */
-export function Video({ telling, sending, onRetry, onAgain }: Props) {
+export function Video({ telling, sending, onlyFamily, onRetry, onAgain }: Props) {
   const all = words[useLang()];
   const text = all.video;
   const [post, setPost] = useState<Post>({ at: 'saving' });
@@ -164,9 +166,11 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
               {post.at !== 'posting' && <TextButton onClick={onAgain}>{text.again}</TextButton>}
             </Beside>
             <Pair>
-              <Button disabled={post.at !== 'choosing'} onClick={() => share('everyone')}>
-                {text.everyone}
-              </Button>
+              {!onlyFamily && (
+                <Button disabled={post.at !== 'choosing'} onClick={() => share('everyone')}>
+                  {text.everyone}
+                </Button>
+              )}
               <Button disabled={post.at !== 'choosing'} onClick={() => share('family')}>
                 {text.family}
               </Button>

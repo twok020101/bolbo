@@ -16,6 +16,8 @@ export type Stopped = Exclude<Refusal, Over> | 'notPrepared';
 type Over = 'day' | 'full';
 
 export type Step =
+  /** Only for a book of their own. */
+  | { at: 'prepare' }
   /** `fold`: they come from the page, which folds into the kite. */
   | { at: 'talk'; fold?: boolean }
   /** `why` is set when the microphone is the reason. Then there was no tap. */

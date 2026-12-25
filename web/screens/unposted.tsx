@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Audience } from '../../shared/api.ts';
 import { api } from '../api.ts';
+import { meet } from '../book/met.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
 import { Beside, Finished } from '../design/parts/finished.tsx';
 import { Title } from '../design/parts/heading.tsx';
@@ -20,9 +21,10 @@ export function Unposted({ id }: { id: string }) {
   const lang = useLang();
   const text = words[lang];
   const { value, why, again } = useLoad(async () => {
-    const [me, { telling }] = await Promise.all([api.me(), api.telling(id)]);
+    const [me, { telling, book }] = await Promise.all([api.me(), api.telling(id)]);
+    meet(telling, book);
     const isAnswer = me.tellings.some((mine) => mine.id === id && mine.replyTo);
-    return { telling, isAnswer, named: me.name !== '' };
+    return { telling, isAnswer, onlyFamily: book?.onlyFamily, named: me.name !== '' };
   });
   const [audience, setAudience] = useState<Exclude<Audience, 'me'>>();
   const [asking, setAsking] = useState(false);
@@ -61,7 +63,7 @@ export function Unposted({ id }: { id: string }) {
     );
   }
 
-  const { telling, isAnswer } = value;
+  const { telling, isAnswer, onlyFamily } = value;
   return (
     <section class="b-screen">
       <Finished
@@ -80,7 +82,7 @@ export function Unposted({ id }: { id: string }) {
           <Button onClick={() => choose('family')}>{text.family.send}</Button>
         ) : (
           <Pair>
-            <Button onClick={() => choose('everyone')}>{text.video.everyone}</Button>
+            {!onlyFamily && <Button onClick={() => choose('everyone')}>{text.video.everyone}</Button>}
             <Button onClick={() => choose('family')}>{text.video.family}</Button>
           </Pair>
         )}
