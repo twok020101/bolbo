@@ -69,6 +69,34 @@ export async function writeJsonOnce<K extends keyof Json & string>(
   return saved ? value : ((await readJson(media, id, name)) ?? value);
 }
 
+/**
+ * What was made for everyone who reads a book is under b/<book id>/. Each name ends in a hash of the text it was made
+ * from, so a book that is corrected or cut again never gets what no longer fits.
+ */
+type BookJson = {
+  /** One piece of a page in another language, line by line. */
+  [piece: `page-${string}`]: string[];
+  /** What a word means in one sentence. */
+  [meaning: `word-${string}`]: string;
+};
+
+export async function readForAll<K extends keyof BookJson & string>(media: R2Bucket, book: string, name: K) {
+  const file = await media.get(`b/${book}/${name}.json`);
+  return file ? file.json<BookJson[K]>() : null;
+}
+
+export async function saveForAll<K extends keyof BookJson & string>(
+  media: R2Bucket,
+  book: string,
+  name: K,
+  value: BookJson[K],
+): Promise<BookJson[K]> {
+  await media.put(`b/${book}/${name}.json`, JSON.stringify(value), {
+    httpMetadata: { contentType: 'application/json' },
+  });
+  return value;
+}
+
 export async function readFile(media: R2Bucket, id: string, name: Binary): Promise<ArrayBuffer | null> {
   const file = await media.get(`${folder(id)}${name}`);
   return file ? file.arrayBuffer() : null;

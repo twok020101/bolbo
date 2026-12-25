@@ -1,6 +1,8 @@
 /** What travels between web/api.ts and worker/routes/. The addresses are in docs/contracts.md. */
 
+import type { Spot, Translated } from './book.ts';
 import type { Cut } from './cut.ts';
+import type { Language } from './languages.ts';
 import type { Film, Telling, Word } from './telling.ts';
 
 /** 'me' until its teller chooses who may see it. */
@@ -72,6 +74,26 @@ export type Feed = { ids: string[]; first: TellingView[] };
 export type PersonPage = { teller: Teller; followed: boolean; tellings: TellingView[] };
 export type Family = { teller: Teller; ids: string[] };
 export type FamilyVideo = { film: Film };
+
+/** A section of a book in another language. */
+export type TranslatedSection = {
+  /** Where the first sentence is in its chapter. */
+  from: Spot;
+  /** The sentences of each block from there on, with the same spaces after them as in the original. */
+  blocks: Translated;
+  /**
+   * The numbers, in the chapter, of the blocks where something couldn't be translated and is still in the original.
+   * Asking again tries only that. Empty when all is well.
+   */
+  left: number[];
+  /** Why something is left. */
+  why?: Refusal;
+};
+
+/** A word that a reader tapped. The numbers of its block and sentence are those in the chapter. */
+export type AskWord = { block: number; sentence: number; word: string; lang: Language };
+/** One line of at most 8 words, in the language that was asked for. */
+export type WordMeaning = { meaning: string };
 
 /** Every refusal has one of these. The screens turn it into words. */
 export type Refusal =

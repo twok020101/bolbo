@@ -22,6 +22,7 @@ export type AdminPage = {
 
 /** Money that may be spent: paise for 'sarvam:…', cents for 'draw:…'. */
 export type PotState = {
+  /** Who spends it, 'sarvam:public', or what it is for when it serves everyone, 'sarvam:translation'. */
   id: string;
   /** 0 when every paid call from it is stopped. */
   enabled: number;

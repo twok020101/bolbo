@@ -1,5 +1,5 @@
 import type { NamedThing } from '../prompts.ts';
-import { bare } from './keywords.ts';
+import { bare, trimmed } from './keywords.ts';
 
 /** Decides what may be drawn. The model has the first word on it, and this has the last. */
 
@@ -38,5 +38,5 @@ export function allowedThing(answer: string, { said, english, kind }: NamedThing
   if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isPlain || !isShort(english)) return NOTHING;
   // In case the model called one of them a thing.
   if (PEOPLE.test(english) || GODS_AND_WEAPONS.test(english)) return NOTHING;
-  return { said: said.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''), name: english.toLowerCase() };
+  return { said: trimmed(said), name: english.toLowerCase() };
 }

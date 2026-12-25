@@ -3,7 +3,8 @@ import { z } from 'zod';
 import type { Family } from '../../shared/api.ts';
 import { familyTellings, familyToken, openFamily, renewFamilyToken } from '../db/family.ts';
 import type { App } from '../env.ts';
-import { json, known, randomToken, refuse } from '../guard.ts';
+import { json, known, refuse } from '../guard.ts';
+import { randomToken } from '../hash.ts';
 
 const Open = z.object({ token: z.string().min(1).max(100) });
 const Link = z.object({ fresh: z.boolean() });

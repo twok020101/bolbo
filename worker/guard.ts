@@ -11,6 +11,7 @@ import { PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
 import { addPerson, personByToken } from './db/people.ts';
 import type { Pot } from './db/spending.ts';
 import type { App, Person } from './env.ts';
+import { hashed, randomToken, sha256 } from './hash.ts';
 import { Refused } from './refused.ts';
 
 /** What every request passes before a route sees it: who is asking, from where, how much and how often. */
@@ -92,7 +93,7 @@ export const json = <T extends z.ZodType>(shape: T) =>
 
 /* How often */
 
-type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS';
+type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS';
 
 /** An IPv6 home has billions of addresses, so it is counted by the first half, which is the home. */
 function network(c: Context): string {
@@ -108,12 +109,6 @@ export const limited = (limit: Limit) =>
   createMiddleware<App>(async (c, next) => ((await within(c, limit)) ? next() : refuse(c, 'busy')));
 
 /* Who */
-
-const sha256 = (text: string) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-const hex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-const hashed = async (token: string) => hex(new Uint8Array(await sha256(token)));
-
-export const randomToken = (bytes: number) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
 
 /** Takes the same time however much of it is right. Never true when the secret isn't set. */
 export async function isSecret(secret: string | undefined, given: string): Promise<boolean> {

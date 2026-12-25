@@ -1,0 +1,47 @@
+import { env } from 'cloudflare:workers';
+import { expect, it } from 'vitest';
+import { pots, reserve } from '../../worker/db/spending.ts';
+import './helpers.ts';
+
+/** What 0003_books.sql does to the pots of an app that is already live. The database here has every migration. */
+const [addPot = '', lowerPublic = ''] =
+  env.MIGRATIONS.find(({ name }) => name === '0003_books.sql')?.queries.slice(-2) ?? [];
+
+const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
+async function moved(used: number, cap: number) {
+  await env.DB.prepare(`UPDATE pots SET day_used=0, total_used=?1, total_cap=?2 WHERE id='sarvam:public'`)
+    .bind(used, cap)
+    .run();
+  await env.DB.prepare(lowerPublic).run();
+  return pot('sarvam:public');
+}
+
+it('adds a pot for translation, and lowers the public one', async () => {
+  expect(await pot('sarvam:public')).toMatchObject({ dayCap: 5000, totalCap: 35_000 });
+  expect(await pot('sarvam:translation')).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
+});
+
+it('opens no new pot while the owner has stopped all spending', async () => {
+  await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:translation'`).run();
+  await env.DB.prepare('UPDATE pots SET enabled=0').run();
+  await env.DB.prepare(addPot).run();
+  expect(await pot('sarvam:translation')).toMatchObject({ enabled: 0 });
+  await env.DB.prepare('UPDATE pots SET enabled=1').run();
+});
+
+it.each([
+  ['as it was', 50_000, 35_000],
+  ['raised by the owner', 60_000, 45_000],
+  ['lowered a little', 40_000, 35_000],
+  ['lowered a lot', 10_000, 10_000],
+  ['closed', 0, 0],
+])('takes Rs 150 from the public pot, at most: %s', async (_, before, after) => {
+  expect(await moved(0, before)).toMatchObject({ totalCap: after });
+});
+
+it('leaves a pot that has already used more than its new limit empty, until the owner raises it', async () => {
+  expect(await moved(42_000, 50_000)).toMatchObject({ totalUsed: 42_000, totalCap: 35_000 });
+  expect(await reserve(env.DB, 'sarvam:public', 5)).toBe(false);
+  await env.DB.prepare(`UPDATE pots SET total_cap=43000 WHERE id='sarvam:public'`).run();
+  expect(await reserve(env.DB, 'sarvam:public', 5)).toBe(true);
+});
