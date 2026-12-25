@@ -34,6 +34,17 @@ export function join(a: Line, between: string, b: Line): Line {
   };
 }
 
+/** A letter and its sign can stand in two tags, <b>e</b> and then the accent. In a whole line they are one letter. */
+export function whole({ t, em, links }: Line): Line {
+  if (t === t.normalize('NFC')) return { t, em, links };
+  const moved = (at: number) => t.slice(0, at).normalize('NFC').length;
+  return {
+    t: t.normalize('NFC'),
+    em: em.map(([from, to]): [number, number] => [moved(from), moved(to)]).filter(([from, to]) => from < to),
+    links: links.map((link) => ({ ...link, from: moved(link.from), to: moved(link.to) })),
+  };
+}
+
 /** Takes out the letters `from` to `to`, and the space that would be left over. */
 export function cut({ t, em, links }: Line, from: number, to: number): Line {
   const after = t.slice(to);
@@ -64,9 +75,22 @@ const SLIPS: [RegExp, string][] = [
   [/(?<=[\u0900-\u097f][।,;?!])(?=[\u0904-\u0939])/g, ' '],
 ];
 
-function tidy(raw: string): string {
+/** Signs that an old Windows program wrote where Unicode has none: it\x92s. */
+const OLD_SIGNS: Record<string, string> = {
+  '\x85': '…',
+  '\x91': '‘',
+  '\x92': '’',
+  '\x93': '“',
+  '\x94': '”',
+  '\x96': '–',
+  '\x97': '—',
+};
+
+/** Text as it should have been written: one space for any run of spaces and line ends, and nothing that can't be seen. */
+export function tidy(raw: string): string {
   let text = raw
     .normalize('NFC')
+    .replace(/(?!\s)\p{Cc}/gu, (code) => OLD_SIGNS[code] ?? '')
     // Marks for the printer that nobody sees, and joiners that have no letters to join.
     .replace(/[\u00ad\u200b\u200e\u200f\u2060\ufeff]/g, '')
     .replace(/(?<![\p{L}\p{M}])[\u200c\u200d]+|[\u200c\u200d]+(?![\p{L}\p{M}])/gu, '')

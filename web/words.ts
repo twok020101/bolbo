@@ -1,5 +1,6 @@
 import type { Lang } from '../shared/story.ts';
 import type { MicProblem } from './audio/recorder.ts';
+import type { Reason } from './book/refuse.ts';
 import type { Missing } from './tellings.ts';
 
 /** What happened, and then what is safe or what to do now. */
@@ -34,8 +35,40 @@ const hi = {
     reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
   } satisfies Trouble,
 
-  read: {
+  open: {
     chooseLang: 'अपनी भाषा चुनिए',
+    ask: 'कहानी पढ़ें या देखें?',
+    read: 'किताब पढ़िए',
+    watch: 'वीडियो देखिए',
+  },
+  shelf: {
+    start: 'यहाँ से शुरू कीजिए',
+    all: 'सब किताबें',
+    /** What we retold. */
+    short: 'छोटी, 2 मिनट के भाग',
+    hours: (n: number) => `${n} घंटे`,
+    /** When we have also retold it. */
+    ownWords: (writer: string) => `${writer} के अपने शब्दों में`,
+    bring: 'अपनी किताब लाइए',
+    stays: 'EPUB फ़ाइल। किताब इसी फ़ोन पर रहती है।',
+    opening: 'आपकी किताब खुल रही है…',
+    refused: {
+      'not-epub': 'यह EPUB नहीं है। दूसरी फ़ाइल चुनिए।',
+      locked: 'इस पर ताला है। बिना ताले वाली लाइए।',
+      'no-words': 'इसमें पढ़ने को शब्द नहीं मिले।',
+      'too-big': 'यह किताब बहुत बड़ी है। छोटी वाली लाइए।',
+      broken: 'यह फ़ाइल ख़राब है। दूसरी फ़ाइल चुनिए।',
+      'not-kept': 'यह फ़ोन किताब रख नहीं पाया।',
+    } satisfies Record<Reason | 'not-kept', string>,
+    remove: 'हटाइए',
+    sure: {
+      what: (title: string) => `“${title}” हटा दें?`,
+      now: 'किताब और निशान इस फ़ोन से मिट जाएँगे।',
+      yes: 'हाँ, हटा दीजिए',
+      no: 'रहने दीजिए',
+    },
+  },
+  read: {
     tellIt: 'अब आप सुनाइए',
     hear: (name: string, part: string) => `${name} से ${part} सुनिए`,
     startOver: 'शुरू से पढ़िए',
@@ -239,8 +272,38 @@ const en: typeof hi = {
     reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
   },
 
-  read: {
+  open: {
     chooseLang: 'Choose your language',
+    ask: 'Read a story, or watch one?',
+    read: 'Read a book',
+    watch: 'Watch',
+  },
+  shelf: {
+    start: 'Start here',
+    all: 'All books',
+    short: 'Short, in 2-minute parts',
+    hours: (n) => `${n} hours`,
+    ownWords: (writer) => `In ${writer}’s own words`,
+    bring: 'Bring your own book',
+    stays: 'An EPUB file. It stays on this phone.',
+    opening: 'Opening your book…',
+    refused: {
+      'not-epub': 'This isn’t an EPUB. Choose another file.',
+      locked: 'This one is locked. Bring an unlocked one.',
+      'no-words': 'We found no words to read in it.',
+      'too-big': 'It’s too big. Bring a smaller one.',
+      broken: 'This file is damaged. Choose another one.',
+      'not-kept': 'This phone couldn’t keep the book.',
+    },
+    remove: 'Remove',
+    sure: {
+      what: (title) => `Remove “${title}”?`,
+      now: 'The book and your marks leave this phone.',
+      yes: 'Yes, remove it',
+      no: 'Keep it',
+    },
+  },
+  read: {
     tellIt: 'Now you tell it',
     hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',

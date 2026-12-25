@@ -6,3 +6,15 @@ it('counts the other people who liked it', () => {
   expect([0, 1, 2].map(en)).toEqual(['You', 'You and 1 other', 'You and 2 others']);
   expect([0, 1, 2].map(hi)).toEqual(['आप', 'आप और 1 और', 'आप और 2 लोग']);
 });
+
+/** Every line in a group of words, with something in its gaps. */
+function linesIn(group: object): string[] {
+  return Object.values(group).flatMap((line) =>
+    typeof line === 'string' ? [line] : typeof line === 'function' ? [line('X')] : linesIn(line),
+  );
+}
+
+it('says no more than eight words at once, on the opening and the shelf', () => {
+  const lines = [words.hi, words.en].flatMap(({ open, shelf }) => linesIn({ open, shelf }));
+  expect(lines.filter((line) => line.split(/\s+/).length > 8)).toEqual([]);
+});
