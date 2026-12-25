@@ -35,6 +35,9 @@ export type Take = {
   decodeMs: number;
 };
 
+/** 'interrupted' is a phone call, another app or a locked screen. */
+export type Ending = 'limit' | 'interrupted';
+
 export type Recorder = {
   /** 0 to 1, for the kite. */
   level(): number;
@@ -44,7 +47,7 @@ export type Recorder = {
   /** Seconds so far, pauses included. */
   readonly total: number;
   /** When it ended by itself. What was said is kept: call `stop` for it. Nothing happens if they end it first. */
-  readonly ended: Promise<'limit' | 'interrupted'>;
+  readonly ended: Promise<Ending>;
   /** Closes the microphone at once, so that sound may be started in the same tap. */
   stop(): Promise<Take>;
   cancel(): void;
@@ -65,7 +68,10 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
   const chunks: Blob[] = [];
   file.addEventListener('dataavailable', ({ data }) => chunks.push(data));
   const written = new Promise((resolve) => file.addEventListener('stop', resolve));
-  const ended = Promise.withResolvers<'limit' | 'interrupted'>();
+  let tellEnded: (why: Ending) => void;
+  const ended = new Promise<Ending>((resolve) => {
+    tellEnded = resolve;
+  });
   const interrupted = () => end('interrupted');
   const hidden = () => document.hidden && interrupted();
 
@@ -83,7 +89,7 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
     if (said >= talk || total >= inAll) end('limit');
   }, LISTEN_EVERY * 1000);
 
-  // A phone call, another app or a locked screen. The microphone may never come back, so keep what there is.
+  // The microphone may never come back, so end here and keep what there is.
   const [track] = stream.getAudioTracks();
   track?.addEventListener('mute', interrupted);
   track?.addEventListener('ended', interrupted);
@@ -106,10 +112,10 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
     screen.then((lock) => lock?.release());
     useSpeaker(true);
   }
-  function end(why: 'limit' | 'interrupted') {
+  function end(why: Ending) {
     if (!open) return;
     close();
-    ended.resolve(why);
+    tellEnded(why);
   }
 
   return {
@@ -121,7 +127,7 @@ export async function record({ talk, inAll }: { talk: number; inAll: number }): 
     get total() {
       return total;
     },
-    ended: ended.promise,
+    ended,
     async stop() {
       close();
       // After a phone call some iPhones never say that the recording is written.

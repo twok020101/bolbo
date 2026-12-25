@@ -21,6 +21,7 @@ You need to be 18 or over. Use your own phone, with the sound on. Please don't s
 **Send back:** your phone's model, the step numbers that went wrong, and a screen recording of one of them if you can.
 
 ## For whoever runs the test
+- First open `/lab/sound` on each phone, follow it, and send back the text in its box. It sends nothing to a server, and shows whether recording, cleaning and playing back work there.
 - Before anyone records, set Sarvam to "No retention" and turn training off.
 - Phones: a current iPhone, a cheap Android, one older phone. On the Android, also time the gap between the last word and the video: 6 s is the goal, 12 s the most.
 - Step 12: open the family video's address without the link part, in a private tab. It must not play.

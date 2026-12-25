@@ -36,3 +36,31 @@ test('records, cleans and plays back, twice in one visit, and sends nothing', as
   await expect(result).not.toContainText('Error');
   expect(sent).toEqual([]);
 });
+
+test('keeps what was said when the phone locks in the middle', async ({ page }) => {
+  await page.goto('/lab/sound');
+  await page.getByRole('button', { name: 'Talk' }).click();
+  await expect(page.getByText('In all: 3.')).toBeVisible();
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.getByRole('status')).toContainText('Tap Done to use what you said');
+  await page.waitForTimeout(1000); // it must not go on recording
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.locator('pre')).toContainText(/Length: 3\.\d s by the clock, 3\.\d s decoded/);
+  await expect(page.locator('pre')).not.toContainText('Error');
+});
+
+test('says so when the microphone is blocked', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException('', 'NotAllowedError');
+    };
+  });
+  await page.goto('/lab/sound');
+  await page.getByRole('button', { name: 'Talk' }).click();
+  await expect(page.getByRole('status')).toContainText('The microphone did not open');
+  await expect(page.locator('pre')).toContainText('blocked');
+  await expect(page.getByRole('button', { name: 'Talk' })).toBeEnabled();
+});

@@ -9,6 +9,8 @@ const LONG_PAUSE = 0.6;
 const BREATH = 0.2;
 /** A filler starts and ends a little outside the times that speech to text gives. */
 const FILLER_EDGE = 0.04;
+/** Less than this is only the edge of a real word. */
+const SHORTEST_FILLER = 0.12;
 /** Times from speech to text can be this far off, so a filler this close to a pause belongs to it. */
 const FILLER_NEAR = 0.15;
 /** A pause this close to the start or the end of the recording reaches it. */
@@ -50,7 +52,9 @@ export function planCuts(pauses: Cut[], fillers: Cut[], words: Word[], secs: num
       spoken.filter(({ s, e }) => s > pause[0] && e < pause[1]),
     ),
   );
-  const sounds = fillers.flatMap(([from, to]) => aroundWords([from - FILLER_EDGE, to + FILLER_EDGE], spoken));
+  const sounds = fillers
+    .flatMap(([from, to]) => aroundWords([from - FILLER_EDGE, to + FILLER_EDGE], spoken))
+    .filter(([from, to]) => to - from > SHORTEST_FILLER);
 
   const cuts: Cut[] = [];
   for (const { from, to, fillerFrom, fillerTo } of findGaps(quiet, sounds, spoken)) {
