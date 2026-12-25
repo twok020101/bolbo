@@ -9,6 +9,7 @@ import { Places } from '../design/parts/top.tsx';
 import { goToPlace, placeIn } from '../place.ts';
 import { go } from '../route.ts';
 import { keepReading, placeKept, setLang, useLang, useReading } from '../session.ts';
+import { unlock } from '../stage/stage.ts';
 import { allStories, type PageOf, storyOf, usePage } from '../stories.ts';
 import { words } from '../words.ts';
 
@@ -51,6 +52,10 @@ function Text({ story, part, from, text, art }: { story: Story; part: number; fr
   const last = part === story.parts;
   const tellable = story.tellable.includes(part);
   const turn = last ? 1 : part + 1;
+  const tellIt = () => {
+    unlock(); // when both recordings end by themselves, no later tap would do it
+    go({ at: 'tell', story: story.id, part });
+  };
 
   return (
     <>
@@ -69,7 +74,7 @@ function Text({ story, part, from, text, art }: { story: Story; part: number; fr
           )}
         </Page>
         {tellable ? (
-          <PageEnd onClick={() => go({ at: 'tell', story: story.id, part })}>{say.read.tellIt}</PageEnd>
+          <PageEnd onClick={tellIt}>{say.read.tellIt}</PageEnd>
         ) : (
           <PageEnd onClick={() => go({ at: 'read', story: story.id, part: turn })}>
             {last ? say.read.startOver : say.readPart(turn)}

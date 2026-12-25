@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api.ts';
+import { dropCleaner } from '../audio/clean.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { Foot, Prompt } from '../design/parts/prompt.tsx';
@@ -28,8 +29,9 @@ export function Tell({ story, part }: { story: string; part: number }) {
     if (!storyOf(story)?.tellable.includes(part)) go({ at: 'open' }, { replace: true });
   }, [story, part]);
 
-  useTellingsLeft(() => setStep((now) => (now.at === 'talk' ? { at: 'over', why: 'day' } : now)));
+  useTellingsLeft(step.at === 'talk', () => setStep({ at: 'over', why: 'day' }));
   useWarning(isOnlyHere(step));
+  useEffect(() => dropCleaner, []);
 
   switch (step.at) {
     case 'talk':
@@ -165,13 +167,18 @@ const Trouble = ({
 );
 
 /** Better to hear it before telling a story than after. Someone new, or offline, is not told anything. */
-function useTellingsLeft(onNone: () => void) {
+function useTellingsLeft(willTell: boolean, onNone: () => void) {
   useEffect(() => {
+    if (!willTell) return;
+    let gone = false;
     api.me().then(
-      ({ left }) => left === 0 && onNone(),
+      ({ left }) => left === 0 && !gone && onNone(),
       () => undefined,
     );
-  }, []);
+    return () => {
+      gone = true;
+    };
+  }, [willTell]);
 }
 
 /** The browser asks before it closes the page. While something is being sent, send.ts does this itself. */

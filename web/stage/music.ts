@@ -30,8 +30,11 @@ export function wakeMusic(): void {
     volume.gain.value = 0;
     volume.connect(context.destination);
   }
-  // Refused outside a tap. The next tap wakes it.
-  context.resume().catch(() => {});
+  context.resume().then(
+    // Once awake, it may wake again without a tap. Until there is a video, it must not disturb the microphone.
+    () => !playing && hush(),
+    () => {}, // Refused outside a tap. The next tap wakes it.
+  );
 }
 
 async function load(story: string, url: string): Promise<void> {
@@ -69,8 +72,8 @@ export function startMusic(story: string, alone: boolean): void {
   wakeMusic();
   fadeTo(alone ? ALONE : UNDER);
   load(story, url).catch(() => {
-    // The video is whole without music. The next video tries again.
-    loop = undefined;
+    // The video is whole without music. The next video of this story tries again.
+    if (loop?.story === story) loop = undefined;
   });
 }
 

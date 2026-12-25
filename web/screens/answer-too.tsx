@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Telling, Thing } from '../../shared/telling.ts';
 import { api } from '../api.ts';
+import { dropCleaner, prepareCleaner } from '../audio/clean.ts';
 import { newDelivery } from '../audio/deliver.ts';
 import { type Said, sendAnswer } from '../audio/send.ts';
 import { Heading } from '../design/parts/heading.tsx';
@@ -11,6 +12,7 @@ import { useLang } from '../session.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { words } from '../words.ts';
 import { Answer } from './answer.tsx';
+import type { Answered } from './steps.ts';
 
 type Props = { to: Telling; onShared: () => void; onClose: () => void };
 
@@ -34,7 +36,7 @@ export function AnswerToo({ to, onShared, onClose }: Props) {
       await again();
     });
 
-  if (me?.name) return <Sending to={to} onShared={onShared} onRetry={again} onClose={onClose} />;
+  if (me?.name) return <Sending to={to} onShared={onShared} onClose={onClose} />;
   return (
     <section class="b-screen">
       <Closer onClose={onClose} />
@@ -58,16 +60,29 @@ const PATIENCE = 12_000;
 /** They see their drawing before it takes its place among the others. In milliseconds. */
 const SEEN = 1500;
 
-function Sending({ to, onShared, onRetry, onClose }: Props & { onRetry: () => Promise<void> }) {
+function Sending({ to, onShared, onClose }: Props) {
   const [thing, setThing] = useState<Thing | null>();
   const [offline, setOffline] = useState(false);
+  /** Kept, so that they never have to say it twice. */
+  const [answered, setAnswered] = useState<Answered>();
   const sending = useWork();
   const [stop] = useState(() => new AbortController());
-  useEffect(() => () => stop.abort(), []);
+  useEffect(() => {
+    prepareCleaner();
+    return () => {
+      stop.abort();
+      dropCleaner();
+    };
+  }, []);
 
-  const send = (said?: Said) =>
-    sending.run(async () => {
+  const send = (said?: Said) => {
+    const again = answered !== undefined;
+    setAnswered({ said });
+    setThing(undefined);
+    void sending.run(async () => {
       if (!said) return;
+      if (again) await clearTheWay(to.id);
+      stop.signal.throwIfAborted();
       const answer = sendAnswer({ to: to.id, said, onOffline: setOffline });
       stop.signal.addEventListener('abort', answer.cancel);
       const made = await answer.finished;
@@ -78,12 +93,13 @@ function Sending({ to, onShared, onRetry, onClose }: Props & { onRetry: () => Pr
       if (drawn) setThing(drawn);
       await pause(SEEN);
     }, onShared);
+  };
 
   if (sending.why) {
     return (
       <section class="b-screen">
         <Closer onClose={onClose} />
-        <TryAgain why={sending.why} onAgain={() => onRetry().then(sending.forget)} />
+        <TryAgain why={sending.why} onAgain={() => send(answered?.said)} />
       </section>
     );
   }
@@ -93,6 +109,7 @@ function Sending({ to, onShared, onRetry, onClose }: Props & { onRetry: () => Pr
       part={to.part}
       forFamily
       thing={thing}
+      answered={answered}
       offline={offline}
       onSaid={send}
       onClose={onClose}
