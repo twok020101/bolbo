@@ -8,6 +8,7 @@ export const ADMIN_KEY = 'the-owner-in-a-test';
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  globalSetup: './tests/e2e/enough-money.ts',
   use: {
     ...devices['Pixel 7'],
     baseURL: address,
