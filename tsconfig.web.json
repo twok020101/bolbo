@@ -7,5 +7,5 @@
     "types": ["vite/client"]
   },
   "include": ["web", "shared", "tests/unit"],
-  "exclude": ["web/design/bundle.d.ts", "web/audio/*.worker.ts"]
+  "exclude": ["web/design/bundle.d.ts"]
 }
