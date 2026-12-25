@@ -1,13 +1,15 @@
 import type { ComponentChild } from 'preact';
 import { useLetters } from './book/letters.ts';
+import { useGround } from './ground.ts';
 import { later } from './later.tsx';
-import { go, routeNow, useRoute } from './route.ts';
+import { go, type Route, routeNow, useRoute } from './route.ts';
+import { Open } from './screens/open.tsx';
 import { Read } from './screens/read.tsx';
+import { Shelf } from './screens/shelf.tsx';
 import { homeNow, welcomeJudge } from './session.ts';
 import './design/base.css';
 
-const Open = later(async () => (await import('./screens/open.tsx')).Open);
-const Shelf = later(async () => (await import('./screens/shelf.tsx')).Shelf);
+// The app opens on one of the three above, so they come with it.
 const Tell = later(async () => (await import('./screens/tell.tsx')).Tell);
 const Watch = later(async () => (await import('./screens/watch.tsx')).Watch);
 const Me = later(async () => (await import('./screens/me.tsx')).Me);
@@ -15,8 +17,10 @@ const Unposted = later(async () => (await import('./screens/unposted.tsx')).Unpo
 const Family = later(async () => (await import('./screens/family.tsx')).Family);
 const Invite = later(async () => (await import('./screens/invite.tsx')).Invite);
 
-void welcomeJudge();
-if (routeNow().at === 'open') {
+/** Call once, before the first screen is drawn. */
+export function openApp(): void {
+  void welcomeJudge();
+  if (routeNow().at !== 'open') return;
   const home = homeNow();
   // Behind an open book is the shelf, so that a swipe back from the edge lands there.
   if (home.at === 'read') go({ at: 'books' }, { replace: true });
@@ -26,14 +30,12 @@ if (routeNow().at === 'open') {
 export function App() {
   const route = useRoute();
   const { night } = useLetters();
-  return (
-    <main class="b-app" data-theme={night && route.at === 'read' ? 'night' : undefined}>
-      {screen(route)}
-    </main>
-  );
+  // Only an open book has a night, and only the feed has ink at the top.
+  useGround(route.at === 'watch' ? 'ink' : route.at === 'read' && night ? 'night' : 'sky');
+  return <main class="b-app">{screen(route)}</main>;
 }
 
-function screen(route: ReturnType<typeof useRoute>): ComponentChild {
+function screen(route: Route): ComponentChild {
   switch (route.at) {
     case 'books':
       return <Shelf />;

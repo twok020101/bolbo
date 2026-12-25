@@ -19,9 +19,38 @@
       content="कहानी पढ़िए, अपने ढंग से सुनाइए, और अपनी आवाज़ में कठपुतली वीडियो देखिए। Read a story, tell it your way, and watch it as a puppet video."
     />
     <link rel="stylesheet" href="/web/design/tokens.css" />
+    <!--
+      The first thing anyone sees, before a single file has arrived: --sky and --ink of tokens.css, and the name where the
+      opening screen has it. The content security policy allows styles in the page, but no scripts.
+    -->
+    <style>
+      body {
+        background: #cde7f8;
+      }
+      .start {
+        position: fixed;
+        left: 24px;
+        top: calc(22px + env(safe-area-inset-top));
+        height: 34px;
+        fill: #1a1f5c;
+        fill-rule: evenodd;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <svg class="start" viewBox="-2 2 218 60" role="img" aria-label="Bolbo">
+        <defs>
+          <path id="b" d="M10 10A6 6 0 0 1 22 10V21.03A22 22 0 1 1 36 60H16A6 6 0 0 1 10 54ZM26.5 34.5Q26.5 32 29 32H47Q49.5 32 49.5 34.5C49.5 50.5 26.5 50.5 26.5 34.5Z" />
+          <path id="o" d="M22 16A22 22 0 1 1 22 60A22 22 0 1 1 22 16ZM22 29A9 9 0 1 0 22 47A9 9 0 1 0 22 29Z" />
+        </defs>
+        <use href="#b" x="-10" />
+        <use href="#o" x="52" />
+        <path d="M100 10A6 6 0 0 1 112 10V54A6 6 0 0 1 100 54Z" />
+        <use href="#b" x="108" />
+        <use href="#o" x="170" />
+      </svg>
+    </div>
     <script type="module" src="/web/main.tsx"></script>
   </body>
 </html>

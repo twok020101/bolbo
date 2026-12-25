@@ -62,7 +62,7 @@ export function Admin() {
   }, [key, load]);
 
   return (
-    <main>
+    <main style={{ padding: 'var(--space-4)' }}>
       <h1>Bolbo admin</h1>
       <p role="alert">{problem}</p>
       {page ? (
