@@ -1,3 +1,4 @@
+import { tidy } from './line.ts';
 import { LIMITS, refuse } from './refuse.ts';
 
 /** Turns the files of a book into documents. They are only read, never shown, so nothing in them runs or loads. */
@@ -29,8 +30,7 @@ export const all = (within: Document | Element, name: string): Element[] => [
   ...within.getElementsByTagNameNS('*', name),
 ];
 
-export const textOf = (element: Element | undefined): string =>
-  element?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+export const textOf = (element: Element | undefined): string => tidy(element?.textContent ?? '').trim();
 
 /** Where a link in `file` leads: a file in the book, and a place in it. Undefined when it leads out of the book. */
 export function follow(file: string, href: string | null): { file: string; id: string } | undefined {

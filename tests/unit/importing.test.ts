@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { add, cut, newLine } from '../../web/book/line.ts';
+import { add, cut, newLine, tidy, whole } from '../../web/book/line.ts';
 import { calm, isAboutTheBook, isPart, nameIn, numberIn } from '../../web/book/titles.ts';
 
 // The whole importer needs a browser, so it is tested in tests/e2e/books.spec.ts.
@@ -76,6 +76,28 @@ describe('a line of text', () => {
     expect(written('वह गया | वह आया।फिर हँसा !')).toBe('वह गया। वह आया। फिर हँसा!');
     const right = 'डॉक्टर ज़रा वाङ्मय पढ़ें, फिर क्‍या ऑफ़िस';
     expect(written(right)).toBe(right.normalize('NFC'));
+  });
+
+  it('has nothing in it that can’t be seen', () => {
+    expect(written('a\u0000 \u0007b', '\u001bc\u007f\td')).toBe('a bc d');
+    expect(tidy('it\x92s \x93late\x94\x85')).toBe('it’s “late”…');
+  });
+
+  it('is NFC, even when a letter and its sign were in two tags', () => {
+    const line = newLine();
+    add(line, 'the cafe');
+    add(line, '\u0301', { italic: true });
+    add(line, 's ');
+    add(line, 'ne\u0301', { italic: true });
+    add(line, 'e', { target: 'a' });
+    add(line, '\u0301 today');
+    expect(whole(line)).toEqual({
+      t: 'the cafés néé today',
+      em: [[10, 12]],
+      links: [{ from: 12, to: 13, target: 'a' }],
+    });
+    const right = { t: 'fine', em: [[0, 2] as [number, number]], links: [] };
+    expect(whole(right)).toEqual(right);
   });
 
   it('keeps italics in place when a mark is taken out', () => {

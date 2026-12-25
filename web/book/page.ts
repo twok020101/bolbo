@@ -1,6 +1,6 @@
 import type { Block } from '../../shared/book.ts';
 import { countWords } from '../../shared/sentences.ts';
-import { add, cut, join, type Line, newLine } from './line.ts';
+import { add, cut, join, type Line, newLine, whole } from './line.ts';
 import { follow } from './markup.ts';
 import { LIMITS, refuse } from './refuse.ts';
 
@@ -164,7 +164,7 @@ function isTitle(element: Element): boolean {
 
 /** What was written in one element. Line breaks make a verse of short lines, and paragraphs of long ones. */
 function blocksOf(written: Line[], { k, level }: Style): Draft[] {
-  const lines = written.map((line) => ({ ...line, t: line.t.trimEnd() }));
+  const lines = written.map(whole).map((line) => ({ ...line, t: line.t.trimEnd() }));
   const full = lines.filter((line) => line.t);
   const [first, ...others] = full;
   if (!first) return [];
