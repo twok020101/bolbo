@@ -17,10 +17,15 @@
   border-color: var(--crease);
   color: var(--ink-soft);
 }
+
+/* Side by side and equally wide. Large text puts them under each other. */
 .b-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
+}
+.b-pair > * {
+  flex: 1 1 0;
 }
 .b-text {
   display: inline-block;

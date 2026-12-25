@@ -1,16 +1,20 @@
 import { CONSENT } from '../shared/consent.ts';
 import type { Lang } from '../shared/story.ts';
 import { api } from './api.ts';
+import type { Place } from './place.ts';
+import type { Route } from './route.ts';
 import { newStore } from './store.ts';
 
 /** What this phone remembers about the person using it. */
 
 const LANG = 'bolbo-lang';
+const READING = 'bolbo-reading';
 
 const chosen = localStorage.getItem(LANG);
 const lang = newStore<Lang>(
   chosen === 'hi' || chosen === 'en' ? chosen : navigator.language.startsWith('en') ? 'en' : 'hi',
 );
+document.documentElement.lang = lang.get();
 
 /** False on the very first visit. Then the opening screen asks. */
 export const hasChosenLang = () => localStorage.getItem(LANG) !== null;
@@ -29,10 +33,34 @@ const AGREED = 'bolbo-consent';
 export const hasAgreed = () => localStorage.getItem(AGREED) === String(CONSENT);
 export const agree = () => localStorage.setItem(AGREED, String(CONSENT));
 
+/** The part of a story that someone read last, and how far they got. */
+type Reading = { story: string; part: number; place?: Place };
+
+const saved = localStorage.getItem(READING);
+const reading = newStore<Reading>(saved ? JSON.parse(saved) : { story: 'bade-bhai-sahab', part: 1 });
+
+const toRead = ({ story, part }: Reading): Route => ({ at: 'read', story, part });
+
+/** Where "Read" leads. */
+export const useReading = (): Route => toRead(reading.use());
+export const readingNow = (): Route => toRead(reading.get());
+
+export function keepReading(now: Reading) {
+  localStorage.setItem(READING, JSON.stringify(now));
+  reading.set(now);
+}
+
+/** Where they left this part. Undefined if they finished it, or have opened another one since. */
+export function placeKept(story: string, part: number): Place | undefined {
+  const last = reading.get();
+  return last.story === story && last.part === part ? last.place : undefined;
+}
+
 /** Judges get a link that ends in #judge=…, so that their tellings have their own money. */
 export async function welcomeJudge() {
   const code = new URLSearchParams(location.hash.slice(1)).get('judge');
   if (!code) return;
   history.replaceState(null, '', location.pathname);
-  await api.join(code);
+  // Without it their tellings use everyone's money, which works just the same.
+  await api.join(code).catch(() => undefined);
 }
