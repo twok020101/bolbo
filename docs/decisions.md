@@ -97,6 +97,7 @@ flowchart LR
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
 | A translation of what they said | The teller's own words, and a line that says so |
+| The voice in another language | The real voice, and a line that says so |
 | Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
 | Sending an own book | It goes on by itself once the connection is back |
 | Bulbul over 6 s | Captions and music |
@@ -113,9 +114,10 @@ flowchart LR
    | --- | --- | --- |
    | Our own testing | | Rs 150 |
    | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
-   | Everyone else's tellings | Rs 50 | Rs 350 |
+   | Everyone else's tellings | Rs 50 | Rs 300 |
    | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
+   | Videos that speak another language, about Rs 1.40 each | Rs 20 | Rs 50 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
    About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
@@ -138,6 +140,7 @@ flowchart LR
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
 - A book someone brings stays on their phone until they say yes to sending it, once for each book. The marks and the place never leave it. "Delete everything" also removes what they sent.
 - Sarvam gets the voice and words, the pages that someone asks to translate, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
+- **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
 - "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.
@@ -168,6 +171,7 @@ web/                      runs in the browser
   retold.ts               makes the pages of what we retold from part-N.json
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
   subtitles.ts            the words of a reel in another language, and which one they chose
+  voices.ts               a reel that speaks another language
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
@@ -192,7 +196,7 @@ web/                      runs in the browser
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles (.ts), and the parts they use:
+  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles  likeness (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
                           for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
@@ -250,6 +254,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What is seen before the app has loaded | `index.html`: the sky and the name. `vite.config.ts` puts the stylesheets last |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
 | How puppets move | `web/stage/motion.ts` |
+| A reel that speaks another language, and who may allow that | `web/voices.ts` asks, `worker/make/likeness.ts` answers. The words of the permission are in `shared/consent.ts`. `worker/mp3.ts` cuts the sample and joins what comes back |
 | Which mood or size a telling gets | `worker/make/mood.ts` |
 | What the artist is told about a character | `newLookOf` in `worker/prompts.ts`. Then run `scripts/try-looks.ts`: small changes of words lowered the score |
 | How a character is cut out | `web/stage/cutout.ts` |

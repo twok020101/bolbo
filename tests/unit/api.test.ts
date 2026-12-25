@@ -18,10 +18,12 @@ it('calls a connection offline when it is lost in the middle of a reply', async 
   vi.stubGlobal('fetch', async () => cutOff());
   await expect(api.me()).rejects.toMatchObject({ why: 'offline' });
   await expect(api.speak('x', 'पतंग')).rejects.toMatchObject({ why: 'offline' });
-  await expect(api.voiceFile('x', new AbortController().signal)).rejects.toMatchObject({ why: 'offline' });
+  await expect(api.voiceFile('/api/media/x/voice', new AbortController().signal)).rejects.toMatchObject({
+    why: 'offline',
+  });
 });
 
 it('does not call it offline when the screen was left', async () => {
   vi.stubGlobal('fetch', async () => cutOff());
-  await expect(api.voiceFile('x', AbortSignal.abort())).rejects.toBeInstanceOf(TypeError);
+  await expect(api.voiceFile('/api/media/x/voice', AbortSignal.abort())).rejects.toBeInstanceOf(TypeError);
 });

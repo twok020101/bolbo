@@ -6,7 +6,14 @@ import { mp3Seconds } from '../mp3.ts';
  */
 
 type Service =
-  'codemix' | 'verbatim' | 'sarvam-105b' | 'sarvam-105b-conversations' | 'prism' | 'bulbul' | 'flux';
+  | 'codemix'
+  | 'verbatim'
+  | 'sarvam-105b'
+  | 'sarvam-105b-conversations'
+  | 'prism'
+  | 'bulbul'
+  | 'clone'
+  | 'flux';
 
 /** `slow` never answers, `refused` is an error status, `broken` is what a confused model writes, `empty` finds nothing. */
 export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
@@ -20,7 +27,11 @@ export const merging = new Set<string>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
-  if (init.body instanceof FormData) return hear(init.body, init.signal);
+  if (init.body instanceof FormData) {
+    return pathname.endsWith('/voices/clone')
+      ? speakLike(init.body, init.signal)
+      : hear(init.body, init.signal);
+  }
   const body = JSON.parse(String(init.body));
   if (pathname.endsWith('/chat/completions')) return answer(body, init.signal);
   if (pathname.endsWith('/systemone')) return decide(body, init.signal);
@@ -253,6 +264,18 @@ async function readAloud(body: { text: string }, signal: RequestInit['signal']):
   if (wrong) return wrong;
   const words = body.text.split(/\s+/).length;
   return Response.json({ request_id: 'fake', audios: [HUM.repeat(words)] });
+}
+
+/** Refuses what the real one would refuse. */
+async function speakLike(form: FormData, signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('clone', signal, { audio_b64: '' });
+  if (wrong) return wrong;
+  const [sample, text] = [form.get('ref_audio'), String(form.get('text'))];
+  const secs = sample instanceof Blob ? mp3Seconds(new Uint8Array(await sample.arrayBuffer())) : null;
+  if (!secs || secs < 5 || secs > 15 || !text || text.length > 1000)
+    return new Response(null, { status: 422 });
+  const hums = Math.min(text.split(/\s+/).length, Math.floor(Number(form.get('max_audio_duration')) / 0.432));
+  return Response.json({ request_id: 'fake', audio_b64: HUM.repeat(Math.max(1, hums)) });
 }
 
 /* FLUX */

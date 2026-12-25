@@ -1,5 +1,6 @@
 import type { BookOfTelling, Heard } from '../shared/api.ts';
 import type { Book, Chapter } from '../shared/book.ts';
+import type { Language } from '../shared/languages.ts';
 import type { Character, Cue, Person, Stage } from '../shared/story.ts';
 import type { Cast, Line, Subtitles, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
@@ -34,7 +35,7 @@ type Json = {
   book: BookOfTelling & { next?: number };
 };
 
-type Binary = 'voice.mp3' | 'picture' | 'speech.mp3' | `cast-${string}`;
+type Binary = 'voice.mp3' | `voice-${Language}.mp3` | 'picture' | 'speech.mp3' | `cast-${string}`;
 
 export const folder = (id: string) => `t/${id}/`;
 
@@ -174,6 +175,8 @@ async function removeFiles(media: R2Bucket, prefix: string) {
 }
 
 export const removeAll = (media: R2Bucket, id: string) => removeFiles(media, folder(id));
+/** Those in other languages. The teller's own is voice.mp3. */
+export const removeVoices = (media: R2Bucket, id: string) => removeFiles(media, `${folder(id)}voice-`);
 export const removeBookFiles = (media: R2Bucket, book: string) => removeFiles(media, bookFolder(book));
 
 /** The names of the folders right under this one that start with `start`, a page at a time. */

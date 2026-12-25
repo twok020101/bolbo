@@ -9,3 +9,10 @@ export const consentWords: Both = {
   hi: 'मेरी उम्र 18 साल या उससे ज़्यादा है। मेरी आवाज़ को शब्दों और वीडियो में बदलने के लिए Sarvam AI को भेजा जाएगा। मेरे शब्द दूसरी भाषाओं में भी दिखेंगे।',
   en: 'I’m 18 or older. My voice will be sent to Sarvam AI to turn it into words and a video. My words will also appear in other languages.',
 };
+
+/** The same for a voice like the teller's. It is asked for each telling, and never together with anything else. */
+export const LIKENESS = 1;
+export const likenessWords: Both = {
+  hi: 'यह वीडियो दूसरी भाषाओं में भी आपकी जैसी आवाज़ में बोल सकता है। Sarvam AI वह आवाज़ इसी रिकॉर्डिंग से बनाएगा।',
+  en: 'This video can speak other languages in a voice like yours. Sarvam AI makes that voice from this recording.',
+};

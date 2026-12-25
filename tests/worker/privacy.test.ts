@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { describe, expect, it, vi } from 'vitest';
 import type { FamilyVideo, Feed, Me, TellingView } from '../../shared/api.ts';
-import { CONSENT } from '../../shared/consent.ts';
+import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import worker from '../../worker/index.ts';
 import { NEW_BOOK, prepare, share, TEXT, tell, upload } from './an-upload.ts';
 import { Browser, filesOf, joinFamily, person, told, VOICE } from './helpers.ts';
@@ -21,6 +21,9 @@ const addresses = (id: string): [string, string, object?][] => [
   ['GET', `/api/tellings/${id}/answers`],
   ['GET', `/api/tellings/${id}/subtitles/en`],
   ['POST', `/api/tellings/${id}/subtitles/en`],
+  ['PUT', `/api/tellings/${id}/likeness`, { json: { version: LIKENESS } }],
+  ['POST', `/api/tellings/${id}/voices/en`],
+  ['GET', `/api/media/${id}/voice-en`],
   ['GET', `/api/media/${id}/voice`],
   ['HEAD', `/api/media/${id}/voice`],
   ['GET', `/api/media/${id}/picture`],

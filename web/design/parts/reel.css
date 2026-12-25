@@ -133,6 +133,12 @@
 .b-watch .languages {
   padding: 16px 24px;
 }
+.b-watch .languages > p {
+  margin-top: 10px;
+}
+.b-watch .languages > .b-text {
+  margin-inline-start: -12px;
+}
 .b-watch .links {
   display: flex;
   flex-wrap: wrap;

@@ -1,6 +1,6 @@
 import type { APIRequestContext } from '@playwright/test';
 import type { Audience, Me } from '../../shared/api.ts';
-import { CONSENT } from '../../shared/consent.ts';
+import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import { silence } from '../silence.ts';
 
 type Told = {
@@ -53,6 +53,11 @@ export class Person {
     await this.send('PUT', `${telling}/voice`, mp3);
     if (audience !== 'me') await this.send('PATCH', telling, { audience });
     return id;
+  }
+
+  /** Lets these speak other languages in a voice like theirs. */
+  async allowVoice(...ids: string[]): Promise<void> {
+    for (const id of ids) await this.send('PUT', `/tellings/${id}/likeness`, { version: LIKENESS });
   }
 
   async tap(what: 'heart' | 'ask', ...ids: string[]): Promise<void> {

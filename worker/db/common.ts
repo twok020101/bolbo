@@ -14,6 +14,8 @@ export type TellingRow = {
   part: number;
   /** Which version of the words in shared/consent.ts its teller agreed to. */
   consent: number;
+  /** The same for a voice like theirs. 0 when they haven't allowed it. */
+  likeness: number;
   audience: Audience;
   review: Review;
   /** 1 when anyone may see it. */

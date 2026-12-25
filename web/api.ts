@@ -106,9 +106,15 @@ export const api = {
   draw: (id: string) => ask<Thing>('POST', `/tellings/${id}/draw`),
 
   telling: (id: string) => ask<TellingView>('GET', `/tellings/${id}`),
-  /** The whole voice file, to have it on this phone before it plays. */
-  voiceFile: async (id: string, signal: AbortSignal) =>
-    read((await send('GET', `/media/${id}/voice`, { signal })).blob(), signal),
+  /** The whole file at this address of ours, to have a voice on this phone before it plays. */
+  voiceFile: async (address: string, signal: AbortSignal) =>
+    read((await send('GET', address.replace('/api', ''), { signal })).blob(), signal),
+  /** Lets it speak other languages in a voice like theirs, or takes that back. */
+  allowLikeness: (id: string, version: number) =>
+    tell('PUT', `/tellings/${id}/likeness`, { json: { version } }),
+  /** Makes that voice, if nobody has asked for it before. Then it is at `voiceAddress`. */
+  makeVoice: (id: string, lang: Language) => tell('POST', `/tellings/${id}/voices/${lang}`),
+  voiceAddress: (id: string, lang: Language) => `/api/media/${id}/voice-${lang}`,
   /** What it says in another language. 'gone' when nobody has asked for that yet. */
   subtitles: (id: string, lang: Language) => ask<Subtitles>('GET', `/tellings/${id}/subtitles/${lang}`),
   makeSubtitles: (id: string, lang: Language) => ask<Subtitles>('POST', `/tellings/${id}/subtitles/${lang}`),

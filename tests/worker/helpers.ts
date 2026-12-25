@@ -85,6 +85,9 @@ type Told = {
   consent?: number;
   /** What was said, instead of one word. */
   said?: Pick<Telling, 'words' | 'lines'>;
+  audio?: Partial<Telling['audio']>;
+  /** The voice file, where it has to be a real one. */
+  mp3?: ArrayBuffer;
   thing?: Thing;
   look?: Look;
 };
@@ -95,6 +98,7 @@ export const VOICE = Uint8Array.from({ length: 1000 }, (_, i) => i % 251);
 export async function told(teller: Browser, options: Told = {}): Promise<string> {
   const { story = 'bade-bhai-sahab', part = 1, audience = 'me', review = 'passed' } = options;
   const { answers, at = Date.now(), finished = true, consent = CONSENT, said, thing, look } = options;
+  const { audio, mp3 = VOICE.buffer } = options;
   const id = crypto.randomUUID();
   await env.DB.prepare(
     `INSERT INTO tellings (id, person_id, reply_to, space_id, story, part, consent, audience, review, ms, created_at, shared_at)
@@ -123,7 +127,7 @@ export async function told(teller: Browser, options: Told = {}): Promise<string>
     part,
     lang: 'hi-IN',
     by: 'an old name',
-    audio: { url: '', secs: 9, voice: 'own' },
+    audio: { url: '', secs: 9, voice: 'own', ...audio },
     words: [{ w: 'शब्द', s: 0, e: 1 }],
     lines: [{ from: 0, to: 0, scene: 'teller' }],
     ...said,
@@ -131,7 +135,7 @@ export async function told(teller: Browser, options: Told = {}): Promise<string>
     thing: thing && { said: thing.said, state: 'drawing' },
   };
   await writeJson(env.MEDIA, id, 'telling', telling);
-  await writeOnce(env.MEDIA, id, 'voice.mp3', VOICE.buffer, 'audio/mpeg');
+  await writeOnce(env.MEDIA, id, 'voice.mp3', mp3, 'audio/mpeg');
   if (thing) {
     await writeJson(env.MEDIA, id, 'thing', thing);
     await writeOnce(env.MEDIA, id, 'picture', VOICE.buffer, 'image/webp');

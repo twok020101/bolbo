@@ -5,6 +5,7 @@ import { isUpload } from '../shared/upload.ts';
 import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
 import { castAddresses, readJson } from './files.ts';
+import { hasLikeness } from './make/likeness.ts';
 import { isReadable } from './make/subtitles.ts';
 import { bookFor } from './stories.ts';
 
@@ -42,6 +43,7 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
     followed: card.followed === 1,
     hearted: card.hearted === 1,
     readable: isReadable(telling, card.consent),
+    likeness: hasLikeness(telling, card),
     hearts: card.hearted ? card.hearts : undefined,
     asked: card.asked === 1,
     // Only a telling of the very next section carries on from this one.

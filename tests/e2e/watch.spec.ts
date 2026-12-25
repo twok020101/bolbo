@@ -1,5 +1,6 @@
 import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
 import type { Feed } from '../../shared/api.ts';
+import { likenessWords } from '../../shared/consent.ts';
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
 
@@ -425,6 +426,93 @@ test.describe('the words on a reel', () => {
     await lands(page, 'Meera');
     await expect(reel(page).locator('.b-byline')).toContainText(say.missing);
     await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+  });
+});
+
+test.describe('a voice like the teller’s', () => {
+  const byline = (page: Page) => reel(page).locator('.b-byline');
+  const voices = (page: Page) => reel(page).getByRole('group', { name: say.hearIn });
+  /** By someone else than the three above, whose places in the feed are counted on. */
+  const allowed = async () => {
+    const asha = await teller('Asha', test.info().project.use.baseURL);
+    const id = await asha.tell({ secs: 8, voice: 'own', audience: 'everyone' });
+    await asha.allowVoice(id);
+    return id;
+  };
+  const hear = (page: Page, name: string) => voices(page).getByRole('button', { name, exact: true });
+
+  test('is heard only by who asks for it, always with a label, and the real one is back after a swipe', async ({
+    page,
+  }) => {
+    const id = await allowed();
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const { pathname } = new URL(request.url());
+      if (/^\/api\/.*\/voices?\b/.test(pathname)) asked.push(pathname);
+    });
+    await open(page, `/t/${id}`, order.slice(1, 2));
+    await lands(page, 'Asha');
+    await link(page, say.language).click();
+    await expect(hear(page, say.realVoice)).toHaveAttribute('aria-pressed', 'true');
+    await expect(voices(page)).not.toContainText('हिन्दी'); // it was told in Hindi
+    await expect(reel(page).getByRole('status')).toHaveText(say.byAI('Asha', false));
+    expect(asked.filter((path) => !path.endsWith('/voice'))).toEqual([]);
+
+    await hear(page, 'English').click();
+    await expect(byline(page)).toContainText(say.likeness('Asha', false));
+    await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
+    await expect.poll(() => asked).toContain(`/api/media/${id}/voice-en`);
+    await expect(reel(page).locator('.b-cap b.now')).toBeVisible();
+
+    await swipe(page);
+    await lands(page, 'Rohan');
+    await link(page, say.language).click();
+    await expect(voices(page)).toHaveCount(0); // Rohan was never asked, or said no
+    await page.keyboard.press('ArrowUp');
+    await lands(page, 'Asha');
+    await expect(byline(page)).not.toContainText(say.likeness('Asha', false));
+  });
+
+  test('says so when it could not be made, and the real one stays', async ({ page }) => {
+    const id = await allowed();
+    await page.route('**/voices/**', (route) => route.fulfill({ status: 502, json: { error: 'failed' } }));
+    await open(page, `/t/${id}`, []);
+    await lands(page, 'Asha');
+    await link(page, say.language).click();
+    await hear(page, 'English').click();
+    await expect(reel(page).getByRole('status')).toHaveText(say.noVoice);
+    await expect(hear(page, say.realVoice)).toHaveAttribute('aria-pressed', 'true');
+    await hear(page, say.realVoice).click();
+    await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
+    await expect(byline(page)).not.toContainText(say.likeness('Asha', false));
+  });
+
+  test('is the teller’s to allow and to take back', async ({ page, baseURL }) => {
+    const me = await teller('Kabir', baseURL, page.request);
+    const mine = await me.tell({ secs: 8, voice: 'own', audience: 'everyone' });
+    await open(page, `/t/${mine}`, order.slice(1, 2));
+    await lands(page, words.en.me.you);
+    await link(page, say.language).click();
+    await expect(reel(page)).toContainText(likenessWords.en);
+    await expect(voices(page)).toHaveCount(0);
+    await choose(page, say.allow);
+    await hear(page, 'English').click();
+    await expect(byline(page)).toContainText(say.likeness('', true));
+    const voice = `/api/media/${mine}/voice-en`;
+    expect((await page.request.get(voice)).status()).toBe(200);
+
+    await link(page, say.language).click();
+    await choose(page, say.forbid);
+    await expect(voices(page)).toHaveCount(0);
+    await expect(byline(page)).not.toContainText(say.likeness('', true));
+    expect((await page.request.get(voice)).status()).toBe(404);
+
+    // Nobody can allow it for someone else.
+    await swipe(page);
+    await lands(page, 'Rohan');
+    await link(page, say.language).click();
+    await expect(link(page, say.asTold)).toBeVisible();
+    await expect(link(page, say.allow)).toHaveCount(0);
   });
 });
 

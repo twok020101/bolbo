@@ -138,3 +138,28 @@ export async function readAloud(ticket: Ticket, text: string, language: string):
   const { audios } = await send(ticket, `${HOST}/text-to-speech`, body, Speech);
   return fromBase64(audios[0]);
 }
+
+/* Instant voice cloning: text to speech in someone's own voice */
+
+const Cloned = z.object({ audio_b64: z.string().min(1) });
+
+/**
+ * Says up to 1,000 letters in the voice of `sample`: 5 to 15 s of one person. It speaks faster when that would take
+ * longer than `most` seconds. The sample goes along each time, so Sarvam keeps no voice of anyone.
+ */
+export async function speakLike(
+  ticket: Ticket,
+  sample: ArrayBuffer,
+  { text, language, most }: { text: string; language: string; most: number },
+): Promise<ArrayBuffer> {
+  const form = new FormData();
+  form.append('ref_audio', new Blob([sample], { type: 'audio/mpeg' }), 'sample.mp3');
+  form.append('text', text);
+  form.append('language_code', language);
+  form.append('max_audio_duration', most.toFixed(2));
+  form.append('output_audio_codec', 'mp3');
+  form.append('speech_sample_rate', '24000');
+  form.append('enable_qc', 'true');
+  const reply = await send(ticket, `${HOST}/voices/clone`, { headers: headers(ticket), body: form }, Cloned);
+  return fromBase64(reply.audio_b64);
+}

@@ -20,7 +20,7 @@ const MOST_WORDS = 24;
 /** Most people read one of these, so they are ready before anyone watches. */
 const AT_ONCE: Language[] = ['hi', 'en'];
 
-const isToldIn = (telling: Telling, lang: Language) => telling.lang.startsWith(`${lang}-`);
+export const isToldIn = (telling: Telling, lang: Language) => telling.lang.startsWith(`${lang}-`);
 
 export const savedSubtitles = (env: Bindings, id: string, lang: Language) =>
   readJson(env.MEDIA, id, `subtitles-${lang}`);
