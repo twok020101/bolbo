@@ -108,7 +108,8 @@ test('a book of their own opens, stays when the app is opened again, and can be 
   const address = page.url();
 
   await page.getByRole('button', { name: 'Books' }).click();
-  await page.goto('/books');
+  await expect(page).toHaveURL('/books');
+  await page.reload();
   await expect(page.locator('.b-now')).toContainText('My Own Book');
   await expect(tiles(page)).toHaveCount(8);
   await tile(page, 'My Own Book').getByRole('button', { name: 'A Writer' }).click();

@@ -230,6 +230,7 @@ test('an empty feed invites the first voice', async ({ page }) => {
 
 test('without a connection it says so, and tries again', async ({ page }) => {
   await open(page, '/watch', order);
+  await lands(page, 'Meera'); // or its own question would be the one that is lost
   await page.route('**/api/feed', (route) => route.abort(), { times: 1 });
   await page.reload();
   await expect(page.getByRole('alert')).toContainText(trouble.offline[0]);

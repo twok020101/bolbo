@@ -1,5 +1,6 @@
 import type { Refusal, TellingView } from '../shared/api.ts';
 import { ApiError, api } from './api.ts';
+import { asPerson } from './person.ts';
 import { newStore } from './store.ts';
 
 /** Every telling of this visit, and what a person does to one. A heart is still there after swiping back. */
@@ -44,20 +45,6 @@ export async function fetchTelling(id: string): Promise<void> {
 }
 
 /* What a person does. When it can't be done, each undoes what it showed and rejects with an ApiError. */
-
-let joined: Promise<unknown> | undefined;
-
-/** Someone who only watches has no cookie yet. */
-async function asPerson<T>(act: () => Promise<T>): Promise<T> {
-  joined ??= api.join();
-  try {
-    await joined;
-  } catch (error) {
-    joined = undefined;
-    throw error;
-  }
-  return act();
-}
 
 function change(which: (view: TellingView) => boolean, news: Partial<TellingView>): void {
   const all = Object.entries(slots.get());

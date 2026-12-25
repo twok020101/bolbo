@@ -93,19 +93,28 @@ export const SectionEnd = ({
 );
 
 type FootProps = {
-  /** How long until it is their turn. */
+  /** How long until it is their turn, or what went wrong. */
   left: string;
+  /** Tries that again. */
+  again?: () => void;
   page: number;
   of: number;
   onTurn: (by: 1 | -1) => void;
 };
 
 /** Below the page. The arrows are for a mouse, which can't swipe. */
-export function Foot({ left, page, of, onTurn }: FootProps) {
-  const { read } = words[useLang()];
+export function Foot({ left, again, page, of, onTurn }: FootProps) {
+  const { read, trouble } = words[useLang()];
   return (
     <footer class="b-foot">
-      <span>{left}</span>
+      <span role="status">
+        {left}
+        {again && (
+          <button type="button" class="again" onClick={again}>
+            {trouble.again}
+          </button>
+        )}
+      </span>
       <span class="turn">
         <button type="button" aria-label={read.back} onClick={() => onTurn(-1)}>
           ‹

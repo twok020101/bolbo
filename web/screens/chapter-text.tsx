@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import {
   type Block,
   type Book,
@@ -24,6 +25,8 @@ type Props = {
   chapter: number;
   blocks: Block[];
   credit?: Both;
+  /** It says so above the words. */
+  translated: boolean;
   offer?: Offer;
   onTell: (n: number) => void;
   onOpen: (chapter: number, at: Spot) => void;
@@ -31,22 +34,22 @@ type Props = {
 };
 
 /** The words of a chapter, with a page of its own after each section that can be told, and after the last one. */
-export function ChapterText({ book, chapter, blocks, credit, ...rest }: Props) {
+export function ChapterText({ book, chapter, blocks, credit, translated, ...rest }: Props) {
   const lang = useLang();
   const sections = sectionsIn(book, chapter);
   return (
     <>
       {sections[0] && <Head book={book} n={sections[0].n} lang={lang} credit={credit} />}
+      {translated && <p class="credit">{words[lang].read.translated}</p>}
       {sections.map((section) => {
         const slices = slicesOf(blocks, section.from, endOf(book, section, blocks));
         const last = slices.at(-1);
         const stops = section.tellable || section === sections.at(-1);
         return (
-          <>
+          <Fragment key={section.n}>
             <Text story={book.id} slices={slices} />
             {stops && last && (
               <End
-                key={section.n}
                 book={book}
                 chapter={chapter}
                 section={section}
@@ -54,14 +57,14 @@ export function ChapterText({ book, chapter, blocks, credit, ...rest }: Props) {
                 {...rest}
               />
             )}
-          </>
+          </Fragment>
         );
       })}
     </>
   );
 }
 
-type EndProps = Omit<Props, 'blocks' | 'credit'> & { section: Section; after: Spot };
+type EndProps = Omit<Props, 'blocks' | 'credit' | 'translated'> & { section: Section; after: Spot };
 
 function End({ book, chapter, section, after, offer, onTell, onOpen, onTurn }: EndProps) {
   const lang = useLang();

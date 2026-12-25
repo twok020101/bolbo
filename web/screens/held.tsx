@@ -7,6 +7,7 @@ import { otherThan, translate, translatedBlocks } from '../book/translated.ts';
 import { Button, Pair } from '../design/parts/buttons.tsx';
 import { PaperSlip } from '../design/parts/slip.tsx';
 import '../design/parts/held.css';
+import { asPerson } from '../person.ts';
 import { useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
 import { useWork } from '../wait.ts';
@@ -69,7 +70,9 @@ export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at
   const explain = (asked: string) => async (): Promise<Answer> => {
     const [block, sentence] = held.from;
     const n = sectionAt(book, chapter, held.from)?.n ?? 0;
-    const { meaning } = await api.meaning(book.id, n, { block, sentence, word: asked, lang: own });
+    const { meaning } = await asPerson(() =>
+      api.meaning(book.id, n, { block, sentence, word: asked, lang: own }),
+    );
     return { text: meaning, lang: own };
   };
 

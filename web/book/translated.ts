@@ -5,6 +5,7 @@ import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts'
 import type { Lang } from '../../shared/story.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { api } from '../api.ts';
+import { asPerson } from '../person.ts';
 
 /** A book in another language. The server translates one section at a time, once for everyone. */
 
@@ -26,7 +27,7 @@ export function translate(book: string, n: number, lang: Language): Promise<Tran
   const name = `${book}/${n}/${lang}`;
   const known = asked.get(name);
   if (known) return known;
-  const asking = api.translate(book, n, lang);
+  const asking = asPerson(() => api.translate(book, n, lang));
   asked.set(name, asking);
   asking.then(
     ({ left }) => left.length > 0 && asked.delete(name),
@@ -61,18 +62,22 @@ export function translatedBlocks(blocks: Block[], sections: TranslatedSection[])
   });
 }
 
-export type Translating = 'busy' | 'failed' | undefined;
+export type Translation = {
+  /** As far as they are translated. The rest is still as the writer wrote it. */
+  blocks?: Block[];
+  /** Of what is shown: the book's own language until there is a translation. */
+  lang: string;
+  state?: 'busy' | 'failed';
+  /** After it failed. */
+  again: () => void;
+};
 
-/** The blocks in `lang`, as far as they are translated: the section `n` that is being read, and the next one. */
-export function useTranslated(
-  book: Book,
-  blocks: Block[] | undefined,
-  lang: string,
-  n: number,
-): { blocks?: Block[]; state: Translating } {
+/** A chapter in `lang`: the section `n` that is being read, and then the next one. */
+export function useTranslated(book: Book, blocks: Block[] | undefined, lang: string, n: number): Translation {
   /** By language, and then by section. */
   const [sections, setSections] = useState<Record<string, Record<number, TranslatedSection>>>({});
-  const [state, setState] = useState<Translating>();
+  const [state, setState] = useState<Translation['state']>();
+  const [tries, setTries] = useState(0);
   const wanted = book.lang && lang !== book.lang && isLanguage(lang) ? lang : undefined;
 
   useEffect(() => {
@@ -80,14 +85,15 @@ export function useTranslated(
     let left = false;
     const get = async (section: number) => {
       const found = await translate(book.id, section, wanted);
-      if (left || chapterOf(section) !== chapterOf(n)) return;
-      setSections((all) => ({ ...all, [wanted]: { ...all[wanted], [section]: found } }));
+      if (!left && chapterOf(section) === chapterOf(n))
+        setSections((all) => ({ ...all, [wanted]: { ...all[wanted], [section]: found } }));
+      return found.left.length === 0;
     };
     setState('busy');
     get(n).then(
-      () => {
+      (isWhole) => {
         if (left) return;
-        setState(undefined);
+        setState(isWhole ? undefined : 'failed');
         const next = nextSection(book, n);
         // Ready before they get there. If it fails, they are told when they do.
         if (next) get(next.n).catch(() => undefined);
@@ -97,12 +103,17 @@ export function useTranslated(
     return () => {
       left = true;
     };
-  }, [book, wanted, n]);
+  }, [book, wanted, n, tries]);
 
   const here = wanted && sections[wanted];
   const shown = useMemo(
     () => (blocks && here ? translatedBlocks(blocks, Object.values(here)) : blocks),
     [blocks, here],
   );
-  return { blocks: shown, state };
+  return {
+    blocks: shown,
+    lang: here || !book.lang ? lang : book.lang,
+    state,
+    again: () => setTries(tries + 1),
+  };
 }

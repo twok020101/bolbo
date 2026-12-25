@@ -13,6 +13,29 @@
   padding-top: 6px;
   font-size: 18px;
 }
+/* Strips cut from the page. */
+.b-reminders {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 10px 24px 0;
+  list-style: none;
+}
+.b-reminders li {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 10px;
+  background: var(--paper);
+  font: 400 17px / 1.6 var(--font-story);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The kite needs its sky. */
+@container (max-height: 620px) {
+  .b-reminders li + li {
+    display: none;
+  }
+}
 .b-below {
   display: flex;
   flex: none;

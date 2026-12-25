@@ -17,7 +17,7 @@ import { type Held, watchHands } from '../book/hold.ts';
 import { keep, MARK_LETTERS, type Mark, useKept, withMarks, withoutMarks } from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
-import { languagesOf, type Translating } from '../book/translated.ts';
+import { languagesOf, type Translation } from '../book/translated.ts';
 import { ContentsSlip } from '../design/parts/contents.tsx';
 import { LettersSlip } from '../design/parts/letters.tsx';
 import { Foot, Pages, ReaderBar, type Slip } from '../design/parts/reader.tsx';
@@ -36,22 +36,23 @@ type Props = {
   part: number;
   /** The telling that brought them here. */
   from?: string;
-  /** Of the page. */
+  /** What they want to read it in. The page may not be there yet. */
   lang: string;
   letters: Letters;
   credit?: Both;
   original: Block[];
   /** The same, or translated. */
   blocks: Block[];
-  translating: Translating;
+  page: Translation;
 };
 
 /** A tap this near an edge turns the page. As a part of its width. */
 const EDGE = 0.25;
 
 /** An open book: one chapter of it, a page at a time. */
-export function OpenBook({ book, part, from, lang, letters, credit, original, blocks, translating }: Props) {
+export function OpenBook({ book, part, from, lang: wanted, letters, credit, original, blocks, page }: Props) {
   const own = useLang();
+  const { lang } = page;
   const chapter = chapterOf(part);
   const { marks, folds } = useKept(book.id);
   const offer = useOffer(book, from);
@@ -81,7 +82,8 @@ export function OpenBook({ book, part, from, lang, letters, credit, original, bl
     [marks, lang],
   );
   const heldMarks = held ? spotsBetween(blocks, held).map(markOf) : [];
-  const isMarked = heldMarks.every(({ at }) => here.some((mark) => compareSpots(mark.at, at) === 0));
+  const isMark = (at: Spot) => here.some((mark) => compareSpots(mark.at, at) === 0);
+  const isMarked = heldMarks.every(({ at }) => isMark(at));
   usePaint(pages.sheet, here, held, blocks);
 
   const foldsHere = folds.filter((fold) => fold.chapter === chapter && pages.isHere(fold.at));
@@ -98,13 +100,11 @@ export function OpenBook({ book, part, from, lang, letters, credit, original, bl
       setHeld(now);
     },
     onHeld: () => setTaken(true),
-    onTap(target, across) {
+    onTap(target, across, at) {
       if (slip || held) return clear();
       // The word's own slip closes by itself.
       if (target.closest('button, a') || pages.sheet.current?.querySelector('.b-slip')) return;
-      const marked = target.closest<HTMLElement>('[data-marked]');
-      if (marked) {
-        const at: Spot = [Number(marked.parentElement?.dataset.b), Number(marked.dataset.s)];
+      if (at && isMark(at)) {
         setHeld({ from: at, to: at });
         setTaken(true);
       } else if (across > 1 - EDGE) turn(1);
@@ -123,6 +123,7 @@ export function OpenBook({ book, part, from, lang, letters, credit, original, bl
         chapter={chapter}
         blocks={blocks}
         credit={credit}
+        translated={book.lang !== undefined && lang !== book.lang}
         offer={offer}
         onTell={tell}
         onOpen={open}
@@ -167,7 +168,7 @@ export function OpenBook({ book, part, from, lang, letters, credit, original, bl
             {slip === 'letters' && (
               <LettersSlip
                 {...letters}
-                lang={lang}
+                lang={wanted}
                 langs={languagesOf(book)}
                 onLang={(next) => keep(book.id, { lang: next })}
               />
@@ -195,7 +196,8 @@ export function OpenBook({ book, part, from, lang, letters, credit, original, bl
         {text}
       </Pages>
       <Foot
-        left={footLine(words[own], translating, leaf, leaf && stopAfter(book, chapter, leaf.spot), book)}
+        left={footLine(words[own], page, leaf, leaf && stopAfter(book, chapter, leaf.spot), book)}
+        again={page.state === 'failed' ? page.again : undefined}
         page={leaf?.page ?? 0}
         of={leaf?.of ?? 0}
         onTurn={turn}
@@ -213,7 +215,7 @@ function useHands(scroller: RefObject<HTMLElement | null>, hands: Parameters<typ
     return watchHands(scroller.current, {
       onHold: (held) => latest.current.onHold(held),
       onHeld: () => latest.current.onHeld(),
-      onTap: (target, across) => latest.current.onTap(target, across),
+      onTap: (...tap) => latest.current.onTap(...tap),
       onPast: (by) => latest.current.onPast(by),
     });
   }, []);
@@ -251,12 +253,12 @@ function stopAfter(book: Book, chapter: number, spot: Spot): Section | undefined
 
 function footLine(
   { read, trouble }: Words,
-  translating: Translating,
+  { state }: Translation,
   leaf: Leaf | undefined,
   stop: Section | undefined,
   book: Book,
 ): string {
-  if (translating) return translating === 'busy' ? read.translating : trouble.failed[0];
+  if (state) return state === 'busy' ? read.translating : trouble.failed[0];
   if (!leaf || !stop) return '';
   if (leaf.page === 0)
     return stop.tellable ? read.yourTurn : isLast(book, stop.n) ? read.bookEnd : read.chapterEnd;

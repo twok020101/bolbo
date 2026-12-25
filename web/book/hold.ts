@@ -24,14 +24,22 @@ type Hands = {
   onHold: (held: Held) => void;
   /** The finger is up, and what was held stays taken. */
   onHeld: () => void;
-  /** `across` is where on the page, from 0 to 1. */
-  onTap: (target: Element, across: number) => void;
+  /** `across` is where on the page, from 0 to 1, and `at` the sentence that is there. */
+  onTap: (target: Element, across: number, at?: Spot) => void;
   /** They want to go past the first page, or the last. */
   onPast: (by: 1 | -1) => void;
 };
 
-const sentenceAt = (x: number, y: number) =>
-  document.elementFromPoint(x, y)?.closest<HTMLElement>('.b-sentence') ?? undefined;
+/** Between two lines there is a gap that belongs to no sentence. In pixels. */
+const GAP = 8;
+
+function sentenceAt(x: number, y: number): HTMLElement | undefined {
+  for (const aside of [0, -GAP, GAP]) {
+    const sentence = document.elementFromPoint(x, y + aside)?.closest<HTMLElement>('.b-sentence');
+    if (sentence) return sentence;
+  }
+  return undefined;
+}
 
 const spotOf = (sentence: HTMLElement): Spot => [
   Number(sentence.closest<HTMLElement>('[data-b]')?.dataset.b),
@@ -40,22 +48,26 @@ const spotOf = (sentence: HTMLElement): Spot => [
 
 const WORD = /[\p{L}\p{M}\p{N}]+(?:[’'-][\p{L}\p{M}\p{N}]+)*/gu;
 
-/** The text can't be selected, so the browser won't say which word it is. */
+/** The nearest word. The text can't be selected, so the browser won't say which one it is. */
 function wordAt(sentence: HTMLElement, x: number, y: number): string | undefined {
   const range = document.createRange();
   const texts = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
+  let nearest: string | undefined;
+  let least = Number.POSITIVE_INFINITY;
   while (texts.nextNode()) {
     const text = texts.currentNode;
     for (const { 0: word, index } of (text.nodeValue ?? '').matchAll(WORD)) {
       range.setStart(text, index);
       range.setEnd(text, index + word.length);
-      const isHere = [...range.getClientRects()].some(
-        ({ left, right, top, bottom }) => x >= left && x <= right && y >= top && y <= bottom,
-      );
-      if (isHere) return word;
+      for (const { left, right, top, bottom } of range.getClientRects()) {
+        const away = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+        if (away >= least) continue;
+        least = away;
+        nearest = word;
+      }
     }
   }
-  return undefined;
+  return nearest;
 }
 
 /** Listens until the function it gives back is called. */
@@ -148,10 +160,11 @@ export function watchHands(page: HTMLElement, { onHold, onHeld, onTap, onPast }:
   page.addEventListener('contextmenu', (event) => event.preventDefault(), { signal });
   page.addEventListener(
     'click',
-    ({ target, clientX }) => {
-      if (moved || isScrolled() || !(target instanceof Element)) return;
+    ({ target, clientX, clientY }) => {
+      if (moved || !(target instanceof Element)) return;
       const { left, width } = page.getBoundingClientRect();
-      onTap(target, (clientX - left) / width);
+      const sentence = sentenceAt(clientX, clientY);
+      onTap(target, (clientX - left) / width, sentence && spotOf(sentence));
     },
     { signal },
   );

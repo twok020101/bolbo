@@ -101,8 +101,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   background: linear-gradient(45deg, var(--ink) 50%, var(--sky) 50%);
   transform-origin: 100% 0;
   pointer-events: none;
@@ -167,21 +167,28 @@
   white-space: nowrap;
 }
 .b-foot button {
-  display: none;
-  min-width: 48px;
   min-height: 40px;
   color: var(--ink);
+}
+.b-foot .again {
+  margin-left: 8px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.b-foot .turn button {
+  min-width: 48px;
   font-size: 26px;
   line-height: 1;
 }
-@media (hover: hover) {
-  .b-foot button {
-    display: block;
+/* Fingers swipe. The arrows are for a mouse and for keys. */
+@media (hover: none) {
+  .b-foot .turn button:not(:focus-visible) {
+    display: none;
   }
+}
+@media (hover: hover) {
   .b-foot .turn {
     margin-right: -16px;
   }
-}
-.b-foot button:focus-visible {
-  display: block;
 }

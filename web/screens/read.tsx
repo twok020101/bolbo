@@ -37,7 +37,7 @@ function Chapter({ book, part, from }: { book: Book; part: number; from?: string
   const lang = pageLang(book, kept, own);
   const text = useText(book, chapterOf(part), lang === 'hi' || lang === 'en' ? lang : own);
   const original = typeof text === 'object' ? text.blocks : undefined;
-  const { blocks, state } = useTranslated(book, original, lang, kept.n ?? part);
+  const page = useTranslated(book, original, lang, kept.n ?? part);
 
   if (text === 'gone') return <NoPage book={book} />;
   if (text === 'offline') {
@@ -48,7 +48,7 @@ function Chapter({ book, part, from }: { book: Book; part: number; from?: string
       </section>
     );
   }
-  if (!text || !blocks || !original) return <section class="b-screen b-reader" />;
+  if (!text || !page.blocks || !original) return <section class="b-screen b-reader" />;
   return (
     <OpenBook
       book={book}
@@ -58,8 +58,8 @@ function Chapter({ book, part, from }: { book: Book; part: number; from?: string
       letters={letters}
       credit={text.credit}
       original={original}
-      blocks={blocks}
-      translating={state}
+      page={page}
+      blocks={page.blocks}
     />
   );
 }

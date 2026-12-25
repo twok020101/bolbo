@@ -1,4 +1,4 @@
-import { compareSpots, type Spot } from '../../shared/book.ts';
+import { type Book, compareSpots, type Spot, sectionAt } from '../../shared/book.ts';
 import { newStore } from '../store.ts';
 
 /** What this phone keeps of each book that someone reads: how far they are, their marks and their folded pages. */
@@ -66,6 +66,10 @@ export const withMarks = (marks: Mark[], added: Mark[]): Mark[] =>
 
 export const withoutMarks = (marks: Mark[], gone: Mark[]): Mark[] =>
   marks.filter((mark) => !gone.some((other) => isSame(mark, other)));
+
+/** What they marked in a section, for when they tell it. */
+export const marksIn = (book: Book, n: number): Mark[] =>
+  keptIn(book.id).marks.filter(({ chapter, at }) => sectionAt(book, chapter, at)?.n === n);
 
 const LAST = 'bolbo-reading';
 
