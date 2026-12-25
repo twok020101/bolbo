@@ -1,6 +1,6 @@
 # Design
 
-Bolbo is read, tell, watch, read on. A person reads two minutes of a story, tells it their own way, answers one question about their own life, and gets a puppet video in their own voice. Whoever watches it can open the next page of the same book. The look is a kite-paper day outside and a lamp-lit puppet stage inside the video.
+Bolbo is read, tell, watch, read on. A person reads a book the way they read any book, tells a part of it their own way, answers one question about their own life, and gets a puppet video in their own voice. Whoever watches it can open the next page of the same book. The look is a kite-paper day outside and a lamp-lit puppet stage inside the video.
 
 **See it.** In a clone of this repo, open these files in a browser. They need no server.
 
@@ -16,13 +16,14 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 2. **Pink means "do this next".** One `rani` fold per screen, never two. None on the choice between Everyone and Only family, and none inside a video.
 3. **Yellow means "your voice".** `yellow` is for the talk button, the word being spoken, the part you are on, and word meanings. Nothing else.
 4. **Move only when something happened.** A movement shows what changed, where it went, or that Bolbo heard you. Nothing moves beside words that are being read.
-5. **The page is always near.** Reading ends in telling. Every reel carries the fold into the book and ends on the next page. You swipe to the next reel; it never moves on by itself.
+5. **The page is always near, and so are the videos.** A section ends in telling, or in reading on: neither is hidden behind the other. Every reel carries the fold into the book and ends on the next page. Books and Watch stand at the top of every screen, also of an open book. You swipe to the next reel; it never moves on by itself.
 
 ## Screens
 | Screen | The one job | Filled button |
 |---|---|---|
-| Opening | Choose a language (that tap also turns sound on) | none, two equal buttons |
-| Read | Read one part | अब आप सुनाइए / Now you tell it |
+| Opening | Choose a language (that tap also turns sound on), then Read a book or Watch | none, two equal buttons each time |
+| Shelf | Go on with a book, or choose one | आगे पढ़िए / Read on. On a first visit: यहाँ से शुरू कीजिए / Start here |
+| Read | Read | none on a page. At the end of a section: अब आप सुनाइए / Now you tell it |
 | Tell | Talk | the yellow voice button |
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
@@ -32,8 +33,23 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 
 Left out on purpose: tab bar, splash screen, sign-up wall, settings, pop-up messages, badges, streaks, follower counts, comments, confetti, praise, progress bar, visible countdown, transcript.
 
+## An open book
+It must feel like a book. Everything that isn't the writer's words is a line above them and a line below.
+- **The page.** `paper` from edge to edge, the words in `font-story`, nothing beside them. Pages turn with a swipe that stays under the finger, a tap on the outer quarter of either side, or the keys. There is no scrolling down.
+- **The line above** has five words: Books, Watch, Contents, Letters, Fold. **The line below** says how far your turn is, in minutes, and the page of this section. Never a percentage of the book.
+- **A sentence is the smallest thing you can take.** Hold it for a moment and it turns to `ink`; drag, and the ones you pass come along. A slip of paper then offers three things: mark it, see it in another language, and what the word under your finger means. The slip comes from the edge that is further from the sentence, so it never covers it.
+- **A mark** is `mark` with a line under it, so that it can be seen without colour. Marks are in Contents, and the first three stand on the Tell screen as a reminder.
+- **A folded corner** is really folded: a small triangle of the page. One tap on Fold makes it, another takes it back.
+- **Letters**: four sizes, the language of the page, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
+- **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
+- What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
+- An own book looks like every other book. Until it can be told, its sections just lead on.
+
+**The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
+
 ## Colour
 - Ground: `sky` for the app, `paper` for anything you read. Text is `ink` on both. Use `ink-soft` only for credits and small notes.
+- `ink`, `paper` and `sky` change places at night, inside an open book only. Text on `rani` and `yellow` stays as it is by day: use `on-rani` and `on-yellow`.
 - `rani` with `paper` text for the fold. `rani-shade`, `yellow-shade` and `crease` exist only as the shaded side of a fold.
 - Inside a video: one lamp per teller (`lamp-haldi`, `lamp-guava`, `lamp-parrot`, `lamp-monsoon`, each with its `-edge`), `floor` below, `rod` for sticks and string. Families use parrot.
 - Words over a video always sit on a solid `ink` plate. Never put text straight on a lamp.
@@ -41,7 +57,7 @@ Left out on purpose: tab bar, splash screen, sign-up wall, settings, pop-up mess
 
 ## Type
 - `font-story` (Tiro Devanagari Hindi) carries only the book's words. `font-ui` (Anek Devanagari) carries everything Bolbo or a teller says. The change of letter tells you who is speaking.
-- Hindi story text is `story-hi`, 21 on 36. English is `story-en`, 20 on 31. The last line of a part is `story-last`. Nothing is smaller than 15.
+- Hindi story text is `story-hi`, 21 on 36. English is `story-en`, 20 on 31. Both grow and shrink with the reader's choice of letters. The last line of a part is `story-last`. Nothing is smaller than 15.
 - Set `lang` on every block. Split text only at spaces. Never cut, animate or colour single Devanagari letters. Give Hindi headings a line height of at least 1.3, so no matra is clipped.
 - Line lengths stay under 38 Hindi or 60 English characters on a phone, 440 px on a laptop.
 
@@ -60,7 +76,9 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 - With reduced motion on, arrivals become a 150 ms fade, the fold, the flights and the swing of a swiped reel are skipped, and the kite moves in five steps with the time. Every meaning stays.
 
 ## Puppets
-- Characters are painted leather puppets with stitched edges, cut out whole, on a rod, with their own baked shadow. Things are plain bold cut-outs in their usual view.
+- Characters are painted leather puppets with stitched edges, cut out whole, on a rod, with their own baked shadow. Things are plain bold cut-outs in their usual view. Those that any book can use are flat SVG with a firm dark outline, at least as tall as wide, with air above, or below for what flies. The test: at 60 px, without its name, would a stranger say what it is?
+- A whole book's people have three poses: stand, act and low. All three are pictures of the same height on the same floor, so someone who sits stays the right size. They face right. Nobody wears light blue: it is the background that is cut away.
+- A rod never stands without its puppet. A scene that has nobody shows the teller's words, large.
 - A character looks the way this teller describes them, and stays the same person in every pose and in all of this teller's parts. Where they say nothing, the story's own puppet is the model. Change the pose by leaving and entering, never by fading one pose into another.
 - The feeling of the telling changes the light, the weather, the music and how big someone is. It never changes the words or the scenes.
 - Never draw a real person: not the teller, not family. Ask for a thing, draw the thing.
@@ -80,9 +98,10 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 
 ## Every phone
 - Budget: 300 KB for the first screen, the first scene's pictures before the first word, the rest while it plays. In the feed only three reels exist at a time, the one on screen and its neighbours. Test at 4x CPU slowdown and on one real cheap Android phone.
+- A box takes the focus only inside a tap, or an iPhone shows a ring and no keyboard. Otherwise it says: Tap here to type.
 - Focus is a 3 px `ink` ring with a `paper` gap. On each new screen, move focus to its heading. Say nothing through a screen reader while the microphone is open.
 - Text at 200% must still show every word and reach every button.
 
 ## Not tested yet
 
-No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping was tested only with simulated touches. Check the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone.
+No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping and holding a sentence were tested only with simulated touches. Check the pages of a book at every size of letters, the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone.

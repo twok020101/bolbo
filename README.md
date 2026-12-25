@@ -1,21 +1,23 @@
 # Bolbo
 
-**Read two minutes of a story. Tell it aloud, and it becomes a puppet video in your own voice.**
+**Read a book, page by page. Tell a part of it aloud, and it becomes a puppet video in your own voice.**
 
 People who like your telling can follow you for the next part, and your family can join in. The name joins *bol* ("speak") and *book*. In Bengali, *bolbo* means "I'll tell".
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status, 25 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. On your own computer the captions, scenes and drawings are made-up samples, so it needs no keys and costs nothing.
+> **Status, 26 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. So does reading a book you bring, but you can't tell a part of it yet. On your own computer the captions, scenes, drawings and translations are made-up samples, so it needs no keys and costs nothing.
 
 ## How it works
 
-1. **Read** a short part of a story, about two minutes long.
+1. **Read** one of seven books, or bring your own EPUB: it is opened on your phone and stays there. You turn pages, mark sentences, fold a corner, and hold a sentence to see it in another language or to ask what a word means. A book is cut into sections, and each one ends with your turn.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
 5. **Share** it with everyone or only with family. The most-liked videos come first in the feed.
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
+
+Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
 
 Viewers never have to talk back. Family members who want to can answer the same question by voice, and the answers join into one family video.
 
@@ -44,6 +46,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Turn speech into words with timings | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4` |
 | Match sentences to scenes, note how the characters are described, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
 | Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
+| Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
@@ -52,14 +55,19 @@ Bolbo is a web app that you can add to your home screen (a PWA). It is made to r
 
 More detail: [how it is built and why](docs/decisions.md), [formats, addresses and tables](docs/contracts.md), the [design](docs/design.md), and the [phone test](docs/phone-test.md).
 
-## The stories
+## The books
 
-| Story | Author | Parts | What you can do |
+| Book | Author | Language | Sections you can tell |
 | --- | --- | --- | --- |
-| Bade Bhai Sahab | Premchand | 3 | Read and tell |
-| Kabuliwala | Rabindranath Tagore | 3 | Only read. It has no puppets yet |
+| Bade Bhai Sahab, retold by us | Premchand | Hindi and English | All 3 |
+| Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | None yet: it has no puppets |
+| Bade Bhai Sahab, the whole story | Premchand | Hindi | All 3 |
+| Shatranj ke Khiladi, the whole story | Premchand | Hindi | All 4 |
+| Alice's Adventures in Wonderland | Lewis Carroll | English | The first 2 of 44 |
+| The Adventures of Sherlock Holmes | Arthur Conan Doyle | English | The first 2 of 70 |
+| The Time Machine | H. G. Wells | English | The first of 37 |
 
-Both originals are in the public domain in India. Bolbo uses its own short retellings of them.
+The originals are in the public domain in India. Every page can be read in Hindi, English or Tamil: Sarvam translates it once, for everyone. [THIRD_PARTY.md](THIRD_PARTY.md) says where each text comes from.
 
 ## Run it
 
@@ -84,11 +92,14 @@ npm run dev     # opens on http://localhost:5173
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 | `node --env-file=.env scripts/try-looks.ts <folder>` | Scores how tellings decide what a video looks like, on real Sarvam. Costs under Rs 1. With the names of tellings after the folder it also draws them, 3 cents each |
 | `node --env-file=.env scripts/try-cast.ts <folder> stories/kabuliwala/part-1.json` | Draws two characters of a story that has no puppets yet. Costs about 2 cents |
+| `node --env-file=.env scripts/draw-people.ts <folder>` | Draws the people of the whole books and a plain puppet for every shape, 30 sheets. Costs about 27 cents and stops at 40. With names after the folder, such as `alice-p1`, it draws only those again. Then look at `<folder>/people.png` |
+| `node scripts/add-book.ts <file.epub> <id>` | Puts a whole book on the shelf, to be read. Describe the book in the script first. Free |
+| `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
 
-The last four commands use the real services. They need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai) in a file named `.env`, which Git ignores:
+The commands with a cost use the real services. They need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai) in a file named `.env`, which Git ignores:
 
 ```sh
 cp .env.example .env

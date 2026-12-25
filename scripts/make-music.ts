@@ -29,7 +29,7 @@ function stop(why: string): never {
 }
 
 const [story] = process.argv.slice(2);
-if (!story || !existsSync(`stories/${story}/story.json`))
+if (!story || !existsSync(`stories/${story}/book.json`))
   stop('Which story? Give the name of its folder in stories/.');
 const key = process.env.OPENROUTER_API_KEY;
 if (!key) stop('OPENROUTER_API_KEY is not set.');
