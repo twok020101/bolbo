@@ -50,7 +50,7 @@
 }
 .b-page h1 {
   padding: 22px 0 4px;
-  font: 800 40px / 1.2 var(--font-ui);
+  font: 800 min(40px, 15cqw) / 1.2 var(--font-ui);
 }
 .b-page .credit {
   margin-bottom: 18px;

@@ -1,6 +1,7 @@
-/* One line to type in, with its button beside it. */
+/* One line to type in, with its button beside it, or under it when the text is large. */
 .b-field {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   gap: 8px;
   padding: 0 24px;
@@ -8,7 +9,7 @@
 .b-field label {
   display: grid;
   gap: 6px;
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
   font-weight: 800;
   font-size: 19px;

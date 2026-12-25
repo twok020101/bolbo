@@ -1,8 +1,4 @@
-/* The first screen: two seconds of the story, and then one tap. With large text it scrolls. */
-.b-open {
-  overflow-y: auto;
-  scrollbar-width: none;
-}
+/* The first screen: two seconds of the story, and then one tap. */
 .b-open .b-stage {
   flex: 1 0 160px;
   /* The puppets stay clear of the name. */

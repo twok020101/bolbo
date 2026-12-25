@@ -1,8 +1,7 @@
 /* The question's plate stands over the stage, where the captions were, so it measures from the same box. */
 .b-family {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 240px;
   display: flex;
   container-type: size;
   color: var(--paper);

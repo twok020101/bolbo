@@ -7,6 +7,9 @@
 .b-screen > .b-notice {
   padding-top: 20px;
 }
+.b-notice .b-pair {
+  justify-self: stretch;
+}
 .b-notice p {
   font-weight: 800;
   font-size: 26px;

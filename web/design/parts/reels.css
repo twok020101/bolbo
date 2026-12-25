@@ -15,7 +15,8 @@
 .b-reel {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  /* Not hidden: a browser may still scroll that, to show whatever has the focus. */
+  overflow: clip;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   container-type: size;

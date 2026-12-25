@@ -1,6 +1,9 @@
 .b-prompt {
   padding: 0 24px;
 }
+.b-prompt + .b-field {
+  padding-top: 14px;
+}
 .b-prompt h1 {
   padding-top: 8px;
   font: 800 min(32px, 8.7cqw) / 1.3 var(--font-ui);

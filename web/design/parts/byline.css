@@ -33,3 +33,8 @@
 .b-byline small {
   font-size: inherit;
 }
+@container (max-width: 280px) {
+  .b-byline {
+    flex-wrap: wrap;
+  }
+}

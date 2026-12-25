@@ -2,6 +2,7 @@
 .b-finished {
   position: absolute;
   inset: 0 0 132px;
+  display: flex;
   transform-origin: 50% 60%;
   animation: b-finished var(--t-settle);
 }
@@ -32,8 +33,10 @@
 .b-under :is(.b-field, .b-notice) {
   padding: 8px 0 0;
 }
+/* Large text puts the smaller choice on a line of its own. */
 .b-beside {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -43,7 +46,10 @@
 .b-under h1 {
   font: 800 18px / 1.4 var(--font-ui);
 }
+.b-beside > :first-child {
+  flex: 1 1 130px;
+}
 .b-beside .b-text {
   flex: none;
-  margin-right: -12px;
+  margin-inline: -12px;
 }
