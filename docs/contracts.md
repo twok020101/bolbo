@@ -51,11 +51,11 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
 | `GET /api/tellings/:id/answers` | see | The family video |
 | `GET /api/media/:id/voice`, `/picture` | see | Supports byte ranges: 206, or 416 past the end |
-| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings |
+| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent once by the page `/f#token` |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
-| `/api/admin/*` | admin key | Approve, hide, limits, stop all spending, judge code, the closing clean-up |
+| `/api/admin/*` | admin key, in the header `x-admin-key` | Approve, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
 ## Limits
@@ -64,7 +64,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. Check 105B's price on 1 January: its docs call today's price introductory |
-| New people, uploads, hearts, reports | Limited per IP address each minute |
+| New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
 | Reports | 3 per person a day |
 | Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
@@ -134,6 +134,7 @@ CREATE TABLE taps (                                    -- kind: heart, ask, repo
   kind TEXT NOT NULL, created_at INTEGER NOT NULL,
   PRIMARY KEY (telling_id, kind, person_id)
 ) STRICT, WITHOUT ROWID;
+CREATE INDEX taps_person ON taps (person_id, telling_id);
 CREATE TABLE follows (
   person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
   teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,

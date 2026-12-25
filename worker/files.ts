@@ -48,3 +48,13 @@ export async function removeAll(media: R2Bucket, id: string) {
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
 }
+
+/** The ids of every telling that has files, a page at a time. */
+export async function* tellingsWithFiles(media: R2Bucket): AsyncGenerator<string[]> {
+  let cursor: string | undefined;
+  do {
+    const page = await media.list({ prefix: 't/', delimiter: '/', cursor });
+    yield page.delimitedPrefixes.map((prefix) => prefix.slice('t/'.length, -1));
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+}
