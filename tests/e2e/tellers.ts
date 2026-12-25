@@ -14,9 +14,11 @@ function silence(secs: number): Buffer {
 type Told = {
   part?: number;
   secs?: number;
-  /** Typed, and read by Bolbo's voice. */
-  typed?: boolean;
+  /** 'none' has only captions, which costs almost nothing. The local database has a daily limit too. */
+  voice?: 'none' | 'own' | 'bolbo';
 };
+
+const WORDS = 'तो दो भाई थे। बड़ा वाला हमेशा किताब लेकर बैठा रहता था। छोटा मौका मिलते ही भाग जाता।';
 
 type Body = Pick<NonNullable<Parameters<APIRequestContext['fetch']>[1]>, 'data' | 'headers'>;
 
@@ -40,14 +42,19 @@ export async function teller(name: string, address = '', browser?: APIRequestCon
   return {
     name,
     /** Tells a part and shares it with everyone. Returns its id. */
-    async tells({ part = 1, secs = 3, typed = false }: Told = {}): Promise<string> {
+    async tells({ part = 1, secs = 3, voice = 'none' }: Told = {}): Promise<string> {
       const id = crypto.randomUUID();
       const telling = `/tellings/${id}`;
       const mp3 = { data: silence(secs), headers: { 'content-type': 'audio/mpeg' } };
+      const told = { cuts: [], secs, loud: '' };
       await send('POST', '/tellings', { data: { id, story: 'bade-bhai-sahab', part, consent: CONSENT } });
-      if (typed) await send('POST', `${telling}/speak`, { data: { text: 'तो दो भाई थे' } });
-      await send('PUT', `${telling}/pieces/0?at=0`, mp3);
-      await send('POST', `${telling}/make`, { data: { pieces: 1, cuts: [], secs, loud: '' } });
+      if (voice === 'none') {
+        await send('POST', `${telling}/make`, { data: { ...told, pieces: 0, text: WORDS } });
+      } else {
+        if (voice === 'bolbo') await send('POST', `${telling}/speak`, { data: { text: WORDS } });
+        await send('PUT', `${telling}/pieces/0?at=0`, mp3);
+        await send('POST', `${telling}/make`, { data: { ...told, pieces: 1 } });
+      }
       await send('PUT', `${telling}/voice`, mp3);
       await send('PATCH', telling, { data: { audience: 'everyone' } });
       return id;

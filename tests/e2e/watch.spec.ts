@@ -3,6 +3,13 @@ import type { Feed } from '../../shared/api.ts';
 import { words } from '../../web/words.ts';
 import { type Teller, teller } from './tellers.ts';
 
+declare global {
+  interface Window {
+    /** Every <audio> that was ever told to play. */
+    sounds: Set<HTMLMediaElement>;
+  }
+}
+
 const { watch: say, trouble, part, readPart } = words.en;
 
 let meera: Teller;
@@ -19,8 +26,8 @@ test.beforeAll(async ({ baseURL }) => {
     teller('Zoya', baseURL),
   ]);
   // The least liked is told first, because a new telling gets a good place too.
-  const last = await zoya.tells({ typed: true });
-  const second = await rohan.tells();
+  const last = await zoya.tells({ voice: 'bolbo' });
+  const second = await rohan.tells({ voice: 'own' });
   const first = await meera.tells({ secs: 4 });
   meeraNext = await meera.tells({ part: 2 });
   order = [first, second, last];
@@ -60,20 +67,19 @@ async function swipe(page: Page, reels: 1 | -1 = 1) {
 
 test('a swipe brings the next most liked, and only the reel on screen plays', async ({ page }) => {
   await page.addInitScript(() => {
-    const sounds = new Set<HTMLMediaElement>();
+    window.sounds = new Set();
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
-      sounds.add(this);
+      window.sounds.add(this);
       return play.call(this);
     };
-    Object.assign(window, { sounds });
   });
   /** How many <audio> were ever used, and what is playing now. */
   const sound = () =>
-    page.evaluate(() => {
-      const { sounds } = window as unknown as { sounds: Set<HTMLMediaElement> };
-      return [sounds.size, ...[...sounds].filter((audio) => !audio.paused).map((audio) => audio.src)];
-    });
+    page.evaluate(() => [
+      window.sounds.size,
+      ...[...window.sounds].filter((audio) => !audio.paused).map((audio) => audio.src),
+    ]);
 
   await open(page);
   await lands(page, 'Meera');
@@ -210,6 +216,21 @@ test('your own telling has no heart, and Delete asks once', async ({ page, baseU
   await link(page, say.yes.remove).click();
   await expect(reel(page).getByRole('alert')).toContainText(trouble.gone[0]);
   expect((await me.me()).tellings).toEqual([]);
+});
+
+test('a tap on More before the first reel has landed is not undone', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, watching) => {
+      if (!document.querySelector('.b-watch .b-play')) return; // the stage isn't built yet
+      watching.disconnect();
+      document.querySelector<HTMLElement>('.more')?.click();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await open(page);
+  await expect(page.locator('.b-watch')).toHaveCount(2); // so it has landed
+  await page.waitForTimeout(300);
+  // Looks only once, because the page also comes up when the video ends.
+  expect(await reel(page).locator('.b-watch').getAttribute('data-page')).toBe('up');
 });
 
 test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { MyTelling } from '../../shared/api.ts';
 import { swingOn } from '../../web/design/parts/swing.ts';
 import { exists, middleOf } from '../../web/design/parts/swipe.ts';
-import { nextToRead, orderOf, toFetch } from '../../web/feed.ts';
+import { around, nextToRead, orderOf } from '../../web/feed.ts';
 
 describe('the order', () => {
   it('starts with the shared one, then people they follow, then the most liked', () => {
@@ -16,19 +16,12 @@ describe('the order', () => {
   });
 });
 
-describe('what to fetch', () => {
+it('has tellings ready two ahead, and one back for a feed that opens in the middle', () => {
   const order = [...'abcdefgh'];
-
-  it('looks two ahead, and one back for a feed that opens in the middle', () => {
-    expect(toFetch(order, 0, new Set())).toEqual(['a', 'b', 'c']);
-    expect(toFetch(order, 4, new Set())).toEqual(['d', 'e', 'f', 'g']);
-  });
-
-  it('leaves out what is here, and stops at the end', () => {
-    expect(toFetch(order, 3, new Set('abcde'))).toEqual(['f']);
-    expect(toFetch(order, 7, new Set('abcdefgh'))).toEqual([]);
-    expect(toFetch(order, 8, new Set())).toEqual(['h']);
-  });
+  expect(around(order, 0)).toEqual(['a', 'b', 'c']);
+  expect(around(order, 4)).toEqual(['d', 'e', 'f', 'g']);
+  expect(around(order, 7)).toEqual(['g', 'h']);
+  expect(around(order, 8)).toEqual(['h']);
 });
 
 describe('which reels exist', () => {

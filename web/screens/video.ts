@@ -1,0 +1,84 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Telling } from '../../shared/telling.ts';
+import { api } from '../api.ts';
+import type { Place } from '../design/parts/reels.tsx';
+import { type Lamp, mount, type Player } from '../stage/stage.ts';
+
+type Video = {
+  telling: Telling;
+  place: Place;
+  quiet: boolean;
+  lamp: Lamp;
+  label: string;
+  onPlay: () => void;
+  onEnd: () => void;
+};
+
+/** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
+export function useVideo(
+  cloth: { current: HTMLElement | null },
+  { telling, place, quiet, onPlay, onEnd, ...look }: Video,
+) {
+  const player = useRef<Player>(undefined);
+  /** The puppets walk on in the first reel. In every other one, someone is there before the reel is. */
+  const [posed, setPosed] = useState(place !== 'opening');
+  const on = useRef({ onPlay, onEnd });
+  on.current = { onPlay, onEnd };
+
+  useEffect(() => {
+    if (!cloth.current) return;
+    const voice = posed && telling.audio.voice !== 'none' ? voiceAhead(telling) : undefined;
+    const film = [{ ...telling, audio: voice?.audio ?? telling.audio }];
+    const playing = mount(cloth.current, film, {
+      ...look,
+      posed,
+      onPlay: () => on.current.onPlay(),
+      onEnd: () => on.current.onEnd(),
+    });
+    player.current = playing;
+    return () => {
+      playing.destroy();
+      voice?.drop();
+    };
+  }, [telling, posed]);
+
+  // Not `place` itself: when the first reel lands, a video that they have paused by then stays paused.
+  const plays = (place === 'opening' || place === 'on') && !quiet;
+  useEffect(() => {
+    if (plays) player.current?.play();
+    else player.current?.pause();
+  }, [plays, telling, posed]);
+
+  useEffect(() => {
+    if (place !== 'near') return;
+    player.current?.seek(0);
+    setPosed(true);
+  }, [place]);
+
+  return player;
+}
+
+/** Fetches a voice before its reel arrives, so that it starts at once. Until it is here, it comes from the server. */
+function voiceAhead({ id, audio }: Telling) {
+  const left = new AbortController();
+  let copy: string | undefined;
+  api.voiceFile(id, left.signal).then(
+    (file) => {
+      copy = URL.createObjectURL(file);
+    },
+    () => undefined, // They swiped on, or the connection is bad. Then the stage asks the server itself.
+  );
+  return {
+    audio: {
+      ...audio,
+      // The stage looks here when the voice starts, which may be before or after the copy came.
+      get url() {
+        return copy ?? audio.url;
+      },
+    },
+    drop() {
+      left.abort();
+      if (copy) URL.revokeObjectURL(copy);
+    },
+  };
+}

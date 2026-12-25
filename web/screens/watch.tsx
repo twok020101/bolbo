@@ -2,20 +2,21 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { MyTelling, TellingView } from '../../shared/api.ts';
 import { api } from '../api.ts';
 import { Button, Flap } from '../design/parts/buttons.tsx';
-import { Laptop, OpenPage, useWide } from '../design/parts/laptop.tsx';
-import { Notice } from '../design/parts/notice.tsx';
-import { Page } from '../design/parts/page.tsx';
+import { Laptop, useWide } from '../design/parts/laptop.tsx';
 import { EmptyStage, Reel } from '../design/parts/reel.tsx';
 import { OneReel, type Place, Reels } from '../design/parts/reels.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { Turn } from '../design/parts/turn.tsx';
-import { askNext, fetchNear, isHere, type Missing, nextToRead, useOrder, useSlots } from '../feed.ts';
+import { land, nextToRead, useOrder } from '../feed.ts';
 import { go, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { storyOf } from '../stories.ts';
+import { isHere, useSlots } from '../tellings.ts';
 import { words } from '../words.ts';
-import { TellingReel, usePart } from './reel.tsx';
+import { Beside } from './beside.tsx';
+import { TellingReel } from './reel.tsx';
+import { Trouble } from './trouble.tsx';
 
 /** Two neighbours never share a lamp, so everyone sees that the teller changed. */
 const LAMPS: Lamp[] = ['haldi', 'monsoon', 'guava', 'parrot'];
@@ -48,7 +49,7 @@ export function Watch({ id }: { id?: string }) {
     if (!localStorage.getItem(SWIPED)) localStorage.setItem(SWIPED, 'yes');
   };
   const onRest = (at: number) => {
-    fetchNear(ids, at);
+    land(ids, at);
     const here = ids[at];
     // One press of back leaves the feed, and coming back opens the same reel.
     if (here) history.replaceState(null, '', toPath({ at: 'watch', id: here }));
@@ -77,7 +78,16 @@ export function Watch({ id }: { id?: string }) {
     if (!told) {
       // A story that is newer than this copy of the app is as good as gone.
       const why = isHere(slot) ? 'gone' : slot;
-      return <Trouble why={why} onAgain={() => fetchNear(ids, i)} onNext={next} />;
+      const isOver = why === 'gone' || why === 'reported';
+      return (
+        <Trouble why={why}>
+          {isOver ? (
+            <Button onClick={next}>{say.watch.nextVideo}</Button>
+          ) : (
+            <Button onClick={() => land(ids, i)}>{say.trouble.again}</Button>
+          )}
+        </Trouble>
+      );
     }
     return (
       <TellingReel
@@ -124,7 +134,9 @@ export function Watch({ id }: { id?: string }) {
         </Reels>
       ) : (
         <OneReel>
-          <Trouble why={order} onAgain={again} />
+          <Trouble why={order}>
+            <Button onClick={again}>{say.trouble.again}</Button>
+          </Trouble>
         </OneReel>
       )}
     </Laptop>
@@ -146,58 +158,3 @@ function useMyTellings(): MyTelling[] {
 const Coming = ({ i }: { i: number }) => (
   <Reel page="edge" video={<EmptyStage lamp={lampOf(i)} label={words[useLang()].watch.loading} />} />
 );
-
-/** Why there is no telling here. Without `onNext` it is the whole feed that is missing. */
-function Trouble({ why, onAgain, onNext }: { why: Missing; onAgain: () => void; onNext?: () => void }) {
-  const say = words[useLang()];
-  const [what, now] = why === 'reported' ? say.watch.reported : say.trouble[why];
-  const isOver = why === 'gone' || why === 'reported';
-  return (
-    <Notice what={what} now={now}>
-      {isOver && onNext ? (
-        <Button onClick={onNext}>{say.watch.nextVideo}</Button>
-      ) : (
-        <Button onClick={onAgain}>{say.trouble.again}</Button>
-      )}
-    </Notice>
-  );
-}
-
-type BesideProps = {
-  view: TellingView;
-  /** They opened the next part here. */
-  opened: boolean;
-  onOpen: (id: string) => void;
-  /** False at the end of the feed, which has its own fold. */
-  fold: boolean;
-};
-
-/** On a laptop: the words of this part beside its video, open at the end. */
-function Beside({ view, opened, onOpen, fold }: BesideProps) {
-  const lang = useLang();
-  const say = words[lang];
-  const { id, story: storyId, part: told } = view.telling;
-  const part = opened ? told + 1 : told;
-  const page = usePart(storyId, part);
-  const story = storyOf(storyId);
-  if (!story) return null;
-
-  const [label, onFold] = opened
-    ? [say.read.tellIt, () => go({ at: 'tell', story: storyId, part })]
-    : told < story.parts
-      ? [
-          say.watch.next,
-          () => {
-            askNext(view);
-            onOpen(id);
-          },
-        ]
-      : [say.read.startOver, () => go({ at: 'read', story: storyId, part: 1 })];
-
-  return (
-    <OpenPage key={`${storyId}/${part}/${opened}`} from={opened ? 'start' : 'end'}>
-      {page && <Page story={story} part={part} lang={lang} {...page} />}
-      {fold && <Flap onClick={onFold}>{label}</Flap>}
-    </OpenPage>
-  );
-}
