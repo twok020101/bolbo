@@ -23,7 +23,7 @@ const GODS_AND_WEAPONS = anyOf(
   'gods?|goddess(es)?|lord|idols?|deit(y|ies)|prophet|angels?|devil|temples?|mosques?|church(es)?|gurdwara|shrine|cross',
   'krishna|rama?|sita|shiva?|ganesha?|hanuman|durga|lakshmi|saraswati|kali|vishnu|buddha|jesus|christ|allah',
   'bible|quran|koran|gita|rosary',
-  'weapons?|guns?|rifles?|pistols?|revolvers?|bullets?|bombs?|grenades?|swords?|daggers?|kni(fe|ves)|spears?|missiles?|axes?',
+  'weapons?|guns?|cannons?|rifles?|pistols?|revolvers?|bullets?|bombs?|grenades?|swords?|daggers?|kni(fe|ves)|spears?|missiles?|axes?',
 );
 
 /** For how the teller describes a character. */

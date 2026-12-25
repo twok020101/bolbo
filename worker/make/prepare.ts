@@ -91,7 +91,8 @@ export async function prepareChapter(
   people: Person[],
 ): Promise<ReadyChapter> {
   const before = sectionsIn(book, chapter);
-  if (!canBeTold(sorted)) return { sections: before, people, ready: [] };
+  const isDone = before.length > 0 && before.every(({ tellable }) => tellable);
+  if (isDone || !canBeTold(sorted)) return { sections: before, people, ready: [] };
   const bookWords = book.chapters.reduce((sum, { words }) => sum + words, 0);
   const sections = before.some(({ tellable }) => tellable)
     ? before
@@ -209,7 +210,7 @@ export async function prepareSection(
     last: lastOf(paragraphs),
     start: startFrom(invitation?.start_english, invitation?.start_hindi) ?? START,
     question: questionFrom(invitation?.question_english, invitation?.question_hindi) ?? questionFor(n),
-    names: namesFor(here, text),
+    names: namesFor(here, text, people),
     scenes: scenes.map(({ id, when }, i): SceneWords => ({ id, when, keywords: keywords[i] ?? [] })),
   };
   return { cue, stage: stageOf(castings, (person) => wordsFor(person, here)) };
@@ -290,7 +291,15 @@ const LONGEST_QUESTION = 20;
 
 /** Both, or neither: it is one line in two languages. */
 function both(en = '', hi = '', mostWords: number): Both | undefined {
-  const line = { en: en.replace(/\s+/g, ' ').trim(), hi: hi.normalize('NFC').replace(/\s+/g, ' ').trim() };
+  const clean = (text: string) =>
+    text
+      .normalize('NFC')
+      .replace(/\s*[–—]\s*/g, ', ')
+      .replaceAll("'", '’')
+      .replaceAll('"', '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const line = { en: clean(en), hi: clean(hi) };
   const isGood = isWrittenIn('en', line.en) && isWrittenIn('hi', line.hi);
   return isGood && Object.values(line).every((text) => text && countWords(text) <= mostWords)
     ? line
@@ -307,17 +316,22 @@ function startFrom(en?: string, hi?: string): Both | undefined {
 /** Asks for a person, who can't be drawn. कौन-सी is fine: it asks for a thing. */
 const ASKS_FOR_PERSON = /^who\b|\bwhom?\b|(?:^|\s)(?:किसने|किसको|किसे|किसके|कौन(?![- ]?(?:सा|सी|से)(?:\s|$)))/i;
 
+/** Not तुम: a grandparent may be asked. */
+const IS_POLITE = /(?:^|\s)आप/;
+
 function questionFrom(en?: string, hi?: string): Both | undefined {
   const question = both(en, hi, LONGEST_QUESTION);
-  if (!question || Object.values(question).some((text) => ASKS_FOR_PERSON.test(text) || !text.endsWith('?')))
-    return;
-  return question;
+  if (!question || !IS_POLITE.test(question.hi)) return;
+  const isGood = (text: string) => text.endsWith('?') && !ASKS_FOR_PERSON.test(text);
+  return Object.values(question).every(isGood) ? question : undefined;
 }
 
 const MOST_NAMES = 10;
 
-/** For speech to text, which gets them wrong otherwise. */
-function namesFor(here: Person[], text: string): string[] {
-  const names = here.filter((person) => !isNarrator(person)).flatMap(({ latin, hindi }) => [latin, hindi]);
-  return [...new Set(names.length > 0 ? names : namesIn(text))].slice(0, MOST_NAMES);
+/** For speech to text, which gets them wrong otherwise. When nobody is named here, everyone in the book may come up. */
+function namesFor(here: Person[], text: string, everyone: Person[]): string[] {
+  const namesOf = (people: Person[]) =>
+    people.filter((person) => !isNarrator(person)).flatMap(({ latin, hindi }) => [latin, hindi]);
+  const names = [namesOf(here), namesIn(text), namesOf(everyone)].find((some) => some.length > 0) ?? [];
+  return [...new Set(names)].slice(0, MOST_NAMES);
 }

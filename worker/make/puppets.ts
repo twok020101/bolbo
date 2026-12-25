@@ -108,7 +108,7 @@ export function stageOf(castings: Casting[], namesOf: (person: Person) => string
               enter: 'drop' as const,
               // Alone on the stage, it is there from the start.
               ...(first && { on: thing.words, by: 2.4 }),
-              acts: [{ move: 'wag' as const, by: 5 }],
+              acts: [{ move: 'wag' as const, by: first ? 5 : 2 }],
               idle: ['wag' as const, 'hop' as const],
             },
           ]

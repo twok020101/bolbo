@@ -5,8 +5,9 @@
 //   --dry               made-up answers, no key, nothing is written: shows how many questions it would be
 // Sections that can be told already stay as they are. Read the questions it prints: they are the weakest part.
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { sectionsIn } from '../shared/book.ts';
 import { canBeTold, prepareChapter, sortBook } from '../worker/make/prepare.ts';
 import type { AskModel } from '../worker/prompts/book.ts';
 import { readBlocks, readBook, readPeople, writeBook, writeReady } from './book-files.ts';
@@ -44,6 +45,8 @@ function chaptersIn(text: string): number[] {
   });
 }
 const chapters = chaptersIn(wanted ?? `1-${book.chapters.length}`);
+if (chapters.every((chapter) => sectionsIn(book, chapter).every(({ tellable }) => tellable)))
+  stop('All of this can be told already.');
 
 /** From real replies: how many letters are in a token, and how many tokens of the ones we allow are used. */
 const LETTERS_A_TOKEN = book.lang === 'en' ? 4.5 : 3.6;
@@ -63,7 +66,7 @@ function dryModel() {
 
 // Outside the repo: it is public, and these are hundreds of files.
 const folder = resolve(values.answers ?? join(homedir(), 'bolbo-answers', id));
-if (folder.startsWith(process.cwd())) stop('Keep the replies outside the repo.');
+if (`${folder}${sep}`.startsWith(`${process.cwd()}${sep}`)) stop('Keep the replies outside the repo.');
 const { ask, spent } = values.dry ? dryModel() : savedModel(folder, most);
 
 const sorted = await sortBook(ask, book, readBlocks(id, 1));

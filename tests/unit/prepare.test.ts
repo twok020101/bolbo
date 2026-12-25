@@ -137,6 +137,14 @@ describe('where a section ends', () => {
     expect(bestStop(stops, { a: 'point', b: 'thinking' }).words).toBe(0);
   });
 
+  it('asks nothing when someone can tell all of the chapter', async () => {
+    const book = bookOf(blocks);
+    book.sections = book.sections.map((section) => ({ ...section, tellable: true }));
+    const { ask, asked } = model({});
+    const { sections, ready } = await prepareChapter(ask, book, 1, blocks, STORY, []);
+    expect([sections, ready, asked]).toEqual([book.sections, [], []]);
+  });
+
   it('stays where it is when someone can tell a part of the chapter', async () => {
     const long = [...blocks, ...blocks];
     const book = bookOf(long);
@@ -319,6 +327,7 @@ describe('a section', () => {
   it.each([
     ['in the wrong language', { question_hindi: 'What did you lose?' }],
     ['about a person', { question_english: 'Who was your best friend at school?' }],
+    ['that isn’t polite', { question_hindi: 'बचपन में तुमने क्या खोया था?' }],
     ['about a person, in Hindi', { question_hindi: 'बचपन में आपको किसने डाँटा था?' }],
     ['that is none', { question_english: 'Something you lost.' }],
     ['that goes on and on', { question_english: `What did you ${'really '.repeat(20)}lose?` }],
@@ -327,6 +336,13 @@ describe('a section', () => {
     const { cue } = await prepareSection(ask, 104, paragraphs, people);
     expect(cue.question).toEqual(questionFor(104));
     expect(cue.start.en).toBe('So there was this fox…');
+  });
+
+  it('writes the signs as our own lines do', async () => {
+    const start_english = 'So there\'s this fox - "Old Fox" — and a boat...';
+    const { ask } = model({ ...good, invite: { ...invite, start_english } });
+    const { start } = (await prepareSection(ask, 104, paragraphs, people)).cue;
+    expect(start.en).toBe('So there’s this fox - Old Fox, and a boat…');
   });
 
   it('accepts कौन-सी, which asks for a thing', async () => {
