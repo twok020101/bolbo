@@ -1,0 +1,15 @@
+.b-follow {
+  flex: none;
+  min-width: 92px;
+  padding: 2px 16px 0;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  border-radius: var(--radius-paper);
+  font-weight: 800;
+  transform-origin: 0 50%;
+}
+.b-follow[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}

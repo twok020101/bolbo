@@ -1,0 +1,35 @@
+.b-byline {
+  position: absolute;
+  inset: 12px 16px auto;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  /* Between the plates, a tap reaches the video. */
+  pointer-events: none;
+}
+.b-byline > * {
+  pointer-events: auto;
+}
+.b-byline .who {
+  min-width: 0;
+  padding: 7px 14px 5px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-paper);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.b-byline :is(b, small) {
+  display: block;
+}
+.b-byline b {
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.b-byline small {
+  font-size: inherit;
+}

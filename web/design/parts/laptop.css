@@ -1,0 +1,44 @@
+.b-wide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.b-wide .left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-top: env(safe-area-inset-top);
+  background: var(--ink);
+}
+.b-wide .left > .b-notice {
+  flex: 1;
+  align-content: center;
+  background: var(--sky);
+}
+.b-wide .right {
+  overflow-y: auto;
+  background: var(--paper);
+}
+/* A column that is laid from the bottom also starts at the bottom, whatever loads later. */
+.b-wide .right[data-from="end"] {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.b-wide .right[data-from="start"] > div {
+  animation: b-page-in var(--t-enter) var(--e-flick);
+}
+@keyframes b-page-in {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+.b-wide .right .b-flap {
+  margin-top: 36px;
+}
+@media (min-width: 900px) {
+  .b-wide:has(> .right) {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+}

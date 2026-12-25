@@ -1,7 +1,9 @@
 import type { Refusal } from '../shared/api.ts';
 import type { Lang } from '../shared/story.ts';
 
-type Trouble = { again: string } & Record<Refusal | 'offline', [what: string, now: string]>;
+/** What happened, and what to do now. */
+type News = [what: string, now: string];
+type Trouble = { again: string } & Record<Refusal | 'offline', News>;
 
 /**
  * Every word that Bolbo itself says, in both languages. The stories' own words are in stories/.
@@ -70,6 +72,20 @@ const hi = {
     yourTurn: 'अब आपकी बारी',
     allSeen: 'अभी के लिए बस इतना ही',
     order: 'जो सबसे ज़्यादा पसंद आए, वही सबसे पहले दिखता है।',
+    first: 'यहाँ पहली आवाज़ आपकी हो सकती है।',
+    loading: 'कहानियाँ आ रही हैं',
+    typed: 'Bolbo की आवाज़ में',
+    more: 'और',
+    send: 'भेजिए',
+    copied: 'लिंक कॉपी हो गया',
+    musicOff: 'संगीत बंद कीजिए',
+    musicOn: 'संगीत चालू कीजिए',
+    report: 'शिकायत कीजिए',
+    remove: 'हटाइए',
+    sure: { report: 'क्या इसे यहाँ नहीं होना चाहिए?', remove: 'इसे हमेशा के लिए हटा दें?' },
+    yes: { report: 'हाँ, मत दिखाइए', remove: 'हाँ, हटा दीजिए' },
+    no: 'रहने दीजिए',
+    reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'] satisfies News,
   },
   me: {
     title: 'मेरी कहानियाँ',
@@ -148,6 +164,20 @@ const en: typeof hi = {
     yourTurn: 'Your turn',
     allSeen: 'That’s all for now',
     order: 'The most-liked telling comes first.',
+    first: 'The first voice here can be yours.',
+    loading: 'The stories are on their way',
+    typed: 'Read by Bolbo’s voice',
+    more: 'More',
+    send: 'Send it',
+    copied: 'Link copied',
+    musicOff: 'Turn music off',
+    musicOn: 'Turn music on',
+    report: 'Report it',
+    remove: 'Delete it',
+    sure: { report: 'Should this not be here?', remove: 'Delete this for good?' },
+    yes: { report: 'Yes, hide it', remove: 'Yes, delete it' },
+    no: 'Leave it',
+    reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
   },
   me: {
     title: 'Your stories',

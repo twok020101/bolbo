@@ -1,5 +1,6 @@
 import { go, type Route } from '../../route.ts';
 import { useLang } from '../../session.ts';
+import { unlock } from '../../stage/stage.ts';
 import { words } from '../../words.ts';
 import './top.css';
 
@@ -9,14 +10,20 @@ type Place = (typeof places)[number];
 /** The three places, with the one you are in underlined. `onInk` is for over a video. */
 export function Places({ now, reading, onInk }: { now?: Place; reading: Route; onInk?: boolean }) {
   const { places: names } = words[useLang()];
+  const open = (place: Place) => {
+    if (place === now) return;
+    // A phone lets a video start its sound only after a tap, and this is the last one before the feed.
+    if (place === 'watch') unlock();
+    go(place === 'read' ? reading : { at: place });
+  };
   return (
     <nav class="b-top" data-on={onInk && 'ink'}>
       {places.map((place) => (
         <button
           key={place}
           type="button"
-          aria-current={place === now && 'page'}
-          onClick={() => place !== now && go(place === 'read' ? reading : { at: place })}
+          aria-current={place === now ? 'page' : undefined}
+          onClick={() => open(place)}
         >
           {names[place]}
         </button>

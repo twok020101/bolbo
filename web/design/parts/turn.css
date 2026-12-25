@@ -1,0 +1,32 @@
+.b-turn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--sky);
+}
+.b-turn h1 {
+  padding: 22px 24px 0;
+  font: 800 min(38px, 10cqw) / 1.3 var(--font-ui);
+  text-wrap: balance;
+}
+.b-turn p {
+  padding: 6px 24px 0;
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.b-turn .b-asker {
+  margin: 16px 24px 0;
+}
+.b-turn .b-asker .b-actor {
+  /* He stands in the middle, so he comes from half the screen away. */
+  --x: 50cqw;
+  inset-inline: 0;
+  height: min(100%, 560px);
+  margin-inline: auto;
+}
+.b-turn .b-flap {
+  flex: none;
+}

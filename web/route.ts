@@ -2,7 +2,8 @@ import { newStore } from './store.ts';
 
 export type Route =
   | { at: 'open' }
-  | { at: 'read'; story: string; part: number }
+  /** `from` is the telling whose teller they want to hear more of. */
+  | { at: 'read'; story: string; part: number; from?: string }
   /** Telling, the question and the finished video are steps of one screen: the recording lives only there. */
   | { at: 'tell'; story: string; part: number }
   /** The feed. With an id it opens at that telling, and the rest of the feed is below it. */
