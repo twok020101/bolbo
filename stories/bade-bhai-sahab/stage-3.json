@@ -1,0 +1,884 @@
+{
+  "scenes": {
+    "caught": [
+      {
+        "id": "boy",
+        "picture": "boy-run",
+        "x": 4,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "left",
+        "idle": ["hop"]
+      },
+      {
+        "id": "elder",
+        "picture": "brother-scold",
+        "x": 56,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "right",
+        "flip": true,
+        "by": 0.7,
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "on": [
+              "शर्म",
+              "ज़मीन",
+              "नीचे",
+              "सस्ती",
+              "asham",
+              "shame",
+              "ground",
+              "cheap",
+              "sharam",
+              "sharm",
+              "zameen",
+              "neeche",
+              "sasti",
+              "पकड़",
+              "grab",
+              "caught",
+              "pakad"
+            ],
+            "by": 2.4
+          }
+        ],
+        "idle": ["wag", "nod", "lean"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-down",
+        "x": 14,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "press",
+        "on": [
+          "शर्म",
+          "ज़मीन",
+          "नीचे",
+          "सस्ती",
+          "asham",
+          "shame",
+          "ground",
+          "cheap",
+          "sharam",
+          "sharm",
+          "zameen",
+          "neeche",
+          "sasti",
+          "हाथ",
+          "पकड़",
+          "hand",
+          "grab",
+          "caught",
+          "haath",
+          "hath",
+          "pakad"
+        ],
+        "by": 2.4,
+        "flip": true,
+        "acts": [
+          {
+            "move": "droop",
+            "on": [
+              "शर्म",
+              "ज़मीन",
+              "नीचे",
+              "सस्ती",
+              "asham",
+              "shame",
+              "ground",
+              "cheap",
+              "sharam",
+              "sharm",
+              "zameen",
+              "neeche",
+              "sasti"
+            ],
+            "by": 4.2
+          }
+        ],
+        "idle": ["droop", "nod", "sob"]
+      },
+      {
+        "id": "kite",
+        "picture": "icon-kite",
+        "x": 6,
+        "top": 12,
+        "h": 16,
+        "enter": "drift",
+        "hang": true,
+        "on": ["पतंग", "kite", "patang"],
+        "by": 4.8,
+        "acts": [
+          {
+            "move": "flutter",
+            "by": 6.4
+          },
+          {
+            "move": "off-left",
+            "by": 8.6
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ],
+    "older": [
+      {
+        "id": "elder",
+        "picture": "brother",
+        "x": 16,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "on": [
+              "पाँच",
+              "साल",
+              "बड़ा",
+              "बड़े",
+              "five",
+              "year",
+              "older",
+              "elder",
+              "paanch",
+              "panch",
+              "saal",
+              "bada",
+              "bade"
+            ],
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "on": [
+              "अम्म",
+              "दादा",
+              "माँ",
+              "पिता",
+              "पापा",
+              "amma",
+              "dada",
+              "mother",
+              "father",
+              "parent",
+              "maa",
+              "papa"
+            ]
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.5,
+        "acts": [
+          {
+            "move": "look",
+            "on": [
+              "अम्म",
+              "दादा",
+              "माँ",
+              "पिता",
+              "पापा",
+              "amma",
+              "dada",
+              "mother",
+              "father",
+              "parent",
+              "maa",
+              "papa"
+            ],
+            "by": 3
+          }
+        ],
+        "idle": ["nod", "look"]
+      },
+      {
+        "id": "books",
+        "picture": "books",
+        "x": 43,
+        "y": 18,
+        "h": 14,
+        "enter": "drop",
+        "on": [
+          "पढ़",
+          "study",
+          "studi",
+          "read",
+          "padh",
+          "किताब",
+          "कॉपी",
+          "book",
+          "kitab",
+          "copy",
+          "दरज",
+          "क्लास",
+          "class",
+          "darj"
+        ],
+        "by": 3.8,
+        "acts": [
+          {
+            "move": "slip",
+            "on": ["दुनिया", "समझ", "तजुर", "world", "sense", "experience", "duniya", "samajh", "tajurb"],
+            "by": 6
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "elder",
+        "picture": "brother-scold",
+        "x": 6,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "press",
+        "on": ["नहीं", "कोई", "nobody", "change", "nahi", "koi"],
+        "by": 5.6,
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "on": [
+              "पाँच",
+              "साल",
+              "बड़ा",
+              "बड़े",
+              "five",
+              "year",
+              "older",
+              "elder",
+              "paanch",
+              "panch",
+              "saal",
+              "bada",
+              "bade",
+              "अम्म",
+              "दादा",
+              "माँ",
+              "पिता",
+              "पापा",
+              "amma",
+              "dada",
+              "mother",
+              "father",
+              "parent",
+              "maa",
+              "papa",
+              "दुनिया",
+              "समझ",
+              "तजुर",
+              "world",
+              "sense",
+              "experience",
+              "duniya",
+              "samajh",
+              "tajurb"
+            ],
+            "by": 7
+          }
+        ],
+        "idle": ["wag", "nod", "lean"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-down",
+        "x": 62,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "press",
+        "on": ["छोट", "सही", "small", "little", "right", "chhot", "chot", "sahi"],
+        "by": 8,
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["छोट", "सही", "small", "little", "right", "chhot", "chot", "sahi"],
+            "by": 9.4
+          }
+        ],
+        "idle": ["droop", "nod"]
+      }
+    ],
+    "soft": [
+      {
+        "id": "elder",
+        "picture": "brother",
+        "x": 10,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "lean",
+            "on": ["मुझे", "पसंद", "ललचा", "मन", "like", "love", "want", "mujhe", "pasand", "lalcha", "mann"],
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "on": ["लेकिन", "but", "lekin"],
+            "by": 4.2
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-down",
+        "x": 64,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.4,
+        "idle": ["nod", "droop"]
+      },
+      {
+        "id": "kite",
+        "picture": "icon-kite",
+        "x": 46,
+        "top": 12,
+        "h": 20,
+        "enter": "press",
+        "hang": true,
+        "on": [
+          "पतंग",
+          "kite",
+          "patang",
+          "मुझे",
+          "पसंद",
+          "ललचा",
+          "मन",
+          "like",
+          "love",
+          "want",
+          "mujhe",
+          "pasand",
+          "lalcha",
+          "mann"
+        ],
+        "by": 2.6,
+        "acts": [
+          {
+            "move": "flutter",
+            "on": [
+              "पतंग",
+              "kite",
+              "patang",
+              "मुझे",
+              "पसंद",
+              "ललचा",
+              "मन",
+              "like",
+              "love",
+              "want",
+              "mujhe",
+              "pasand",
+              "lalcha",
+              "mann"
+            ],
+            "by": 4.4
+          },
+          {
+            "move": "lift",
+            "on": [
+              "गले",
+              "प्यार",
+              "hug",
+              "arm",
+              "gale",
+              "pyaar",
+              "pyar",
+              "रोता",
+              "रोत",
+              "रोने",
+              "रोया",
+              "रोना",
+              "रो",
+              "आँसू",
+              "cry",
+              "cried",
+              "tear",
+              "rone",
+              "roya",
+              "rota",
+              "rone",
+              "aansu"
+            ],
+            "by": 7
+          }
+        ],
+        "idle": ["flutter", "wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 36,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "flip": true,
+        "on": [
+          "गले",
+          "प्यार",
+          "hug",
+          "arm",
+          "gale",
+          "pyaar",
+          "pyar",
+          "रोता",
+          "रोत",
+          "रोने",
+          "रोया",
+          "रोना",
+          "रो",
+          "आँसू",
+          "cry",
+          "cried",
+          "tear",
+          "rone",
+          "roya",
+          "rota",
+          "rone",
+          "aansu"
+        ],
+        "by": 6.4,
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["गले", "प्यार", "hug", "arm", "gale", "pyaar", "pyar"],
+            "by": 8
+          }
+        ],
+        "idle": ["nod", "hop"]
+      }
+    ],
+    "cutkite": [
+      {
+        "id": "elder",
+        "picture": "brother",
+        "x": 10,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "look",
+            "on": ["ऊपर", "तभी", "गुज़र", "above", "over", "pass", "upar", "tabhi", "guzar"],
+            "by": 1.8
+          },
+          {
+            "move": "jump",
+            "on": [
+              "उछल",
+              "कूद",
+              "लपक",
+              "पकड़",
+              "डोर",
+              "jump",
+              "leap",
+              "catch",
+              "caught",
+              "grab",
+              "string",
+              "uchhal",
+              "uchal",
+              "kood",
+              "lapak",
+              "pakad",
+              "dor"
+            ],
+            "by": 4
+          }
+        ],
+        "idle": ["look", "nod", "jump"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy",
+        "x": 68,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.4,
+        "acts": [
+          {
+            "move": "hop",
+            "on": [
+              "पतंग",
+              "kite",
+              "patang",
+              "उछल",
+              "कूद",
+              "लपक",
+              "पकड़",
+              "डोर",
+              "jump",
+              "leap",
+              "catch",
+              "caught",
+              "grab",
+              "string",
+              "uchhal",
+              "uchal",
+              "kood",
+              "lapak",
+              "pakad",
+              "dor"
+            ],
+            "by": 3
+          }
+        ],
+        "idle": ["hop", "look", "nod"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-run",
+        "x": 42,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "press",
+        "by": 6.2,
+        "acts": [
+          {
+            "move": "hop",
+            "on": [
+              "पतंग",
+              "kite",
+              "patang",
+              "उछल",
+              "कूद",
+              "लपक",
+              "पकड़",
+              "डोर",
+              "jump",
+              "leap",
+              "catch",
+              "caught",
+              "grab",
+              "string",
+              "uchhal",
+              "uchal",
+              "kood",
+              "lapak",
+              "pakad",
+              "dor",
+              "दौड़",
+              "भाग",
+              "run",
+              "ran",
+              "running",
+              "chase",
+              "daud",
+              "bhaag",
+              "bhag"
+            ],
+            "by": 7.4
+          }
+        ],
+        "idle": ["hop", "wag"]
+      },
+      {
+        "id": "kite",
+        "picture": "icon-kite",
+        "x": 42,
+        "top": 12,
+        "h": 23.7,
+        "enter": "drift",
+        "hang": true,
+        "on": [
+          "पतंग",
+          "kite",
+          "patang",
+          "कटी",
+          "कट",
+          "cut",
+          "kati",
+          "ऊपर",
+          "तभी",
+          "गुज़र",
+          "above",
+          "over",
+          "pass",
+          "upar",
+          "tabhi",
+          "guzar"
+        ],
+        "by": 0.9,
+        "acts": [
+          {
+            "move": "flutter",
+            "on": ["ऊपर", "तभी", "गुज़र", "above", "over", "pass", "upar", "tabhi", "guzar"],
+            "by": 2.6
+          },
+          {
+            "move": "wag",
+            "on": [
+              "उछल",
+              "कूद",
+              "लपक",
+              "पकड़",
+              "डोर",
+              "jump",
+              "leap",
+              "catch",
+              "caught",
+              "grab",
+              "string",
+              "uchhal",
+              "uchal",
+              "kood",
+              "lapak",
+              "pakad",
+              "dor"
+            ],
+            "by": 4.3
+          }
+        ],
+        "idle": ["flutter", "wag"]
+      }
+    ],
+    "run": [
+      {
+        "id": "elder",
+        "picture": "brother",
+        "x": 62,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "jump",
+            "on": ["दौड़", "भाग", "run", "ran", "running", "chase", "daud", "bhaag", "bhag"],
+            "by": 1.6
+          },
+          {
+            "move": "off-right",
+            "on": [
+              "पीछे",
+              "मैं",
+              "छोट",
+              "behind",
+              "follow",
+              "after",
+              "me",
+              "little",
+              "peeche",
+              "piche",
+              "main",
+              "chhot",
+              "chot"
+            ],
+            "by": 4.6
+          }
+        ],
+        "idle": ["hop"]
+      },
+      {
+        "id": "kite",
+        "picture": "icon-kite",
+        "x": 24,
+        "top": 12,
+        "h": 20,
+        "enter": "left",
+        "hang": true,
+        "by": 0.2,
+        "acts": [
+          {
+            "move": "flutter",
+            "on": [
+              "पतंग",
+              "kite",
+              "patang",
+              "दौड़",
+              "भाग",
+              "run",
+              "ran",
+              "running",
+              "chase",
+              "daud",
+              "bhaag",
+              "bhag"
+            ],
+            "by": 2.2
+          },
+          {
+            "move": "off-right",
+            "on": [
+              "पीछे",
+              "मैं",
+              "छोट",
+              "behind",
+              "follow",
+              "after",
+              "me",
+              "little",
+              "peeche",
+              "piche",
+              "main",
+              "chhot",
+              "chot"
+            ],
+            "by": 4.8
+          }
+        ],
+        "idle": ["flutter"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-run",
+        "x": 4,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "left",
+        "on": [
+          "पीछे",
+          "मैं",
+          "छोट",
+          "behind",
+          "follow",
+          "after",
+          "me",
+          "little",
+          "peeche",
+          "piche",
+          "main",
+          "chhot",
+          "chot"
+        ],
+        "by": 1.6,
+        "voice": true,
+        "acts": [
+          {
+            "move": "hop",
+            "on": [
+              "दौड़",
+              "भाग",
+              "run",
+              "ran",
+              "running",
+              "chase",
+              "daud",
+              "bhaag",
+              "bhag",
+              "पीछे",
+              "मैं",
+              "छोट",
+              "behind",
+              "follow",
+              "after",
+              "me",
+              "little",
+              "peeche",
+              "piche",
+              "main",
+              "chhot",
+              "chot"
+            ],
+            "by": 3
+          }
+        ],
+        "idle": ["hop", "wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "boy-run",
+        "x": 26,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "left",
+        "by": 6.4,
+        "voice": true,
+        "acts": [
+          {
+            "move": "hop",
+            "on": [
+              "दौड़",
+              "भाग",
+              "run",
+              "ran",
+              "running",
+              "chase",
+              "daud",
+              "bhaag",
+              "bhag",
+              "पीछे",
+              "मैं",
+              "छोट",
+              "behind",
+              "follow",
+              "after",
+              "me",
+              "little",
+              "peeche",
+              "piche",
+              "main",
+              "chhot",
+              "chot"
+            ],
+            "by": 7.8
+          }
+        ],
+        "idle": ["hop", "wag"]
+      },
+      {
+        "id": "kite",
+        "picture": "icon-kite",
+        "x": 62,
+        "top": 12,
+        "h": 20,
+        "enter": "left",
+        "hang": true,
+        "by": 8.2,
+        "idle": ["flutter", "wag"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "elder",
+      "picture": "brother-scold",
+      "x": 4,
+      "y": 18,
+      "h": 57.8,
+      "rod": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "wag",
+          "by": 1.7
+        }
+      ],
+      "idle": ["nod", "wag", "lean"]
+    }
+  ],
+  "hint": "icon-kite",
+  "art": {}
+}

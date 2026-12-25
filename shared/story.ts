@@ -67,9 +67,20 @@ export type Move =
   | 'kick'
   | 'slip'
   | 'creep'
-  | 'flutter';
+  | 'flutter'
+  | 'nod'
+  | 'look'
+  | 'sob'
+  | 'jump'
+  | 'bump'
+  | 'drift'
+  | 'off-left'
+  | 'off-right';
 
-/** A puppet or a thing. Places and sizes are percentages of the stage. */
+/**
+ * A puppet or a thing. Places and sizes are percentages of the stage.
+ * Two in one scene with the same `id` are two poses of it: when one enters, the one before it leaves.
+ */
 export type Actor = {
   id: string;
   /** A file in pictures/, without its ending. */
@@ -82,6 +93,8 @@ export type Actor = {
   h: number;
   hang?: boolean;
   flip?: boolean;
+  /** Held up on a rod: people and animals. */
+  rod?: boolean;
   /** Nods with the voice. */
   voice?: boolean;
   enter?: Move;
@@ -90,4 +103,6 @@ export type Actor = {
   /** Seconds after the scene starts, when none of the words was said. */
   by?: number;
   acts?: { move: Move; on?: string[]; by?: number }[];
+  /** Small moves for when the teller talks on and none of the words above are said. */
+  idle?: Move[];
 };
