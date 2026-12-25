@@ -1,10 +1,10 @@
 import { bindings, defineConfig, triggers } from 'cf/config';
 import * as entrypoint from './worker/index.ts' with { type: 'cf-worker' };
 
-/** 'fake' makes up its answers in worker/paid/fake.ts and costs nothing. How to switch is in README.md. */
-const AI = 'fake' as 'fake' | 'real';
+/** 'fake' makes up its answers in worker/paid/fake.ts and costs nothing. Tests and `npm run dev` always use it. */
+const AI = 'real' as 'fake' | 'real';
 
-/** Cloudflare keeps the values. Once AI is 'real', it refuses a deploy while one of them has never been set. */
+/** Cloudflare keeps the values. It refuses a deploy while one of them has never been set. */
 const keys = {
   SARVAM_API_KEY: bindings.secret(),
   OPENROUTER_API_KEY: bindings.secret(),
