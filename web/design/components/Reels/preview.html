@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Reels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}ol button{display:block;width:112px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1.5 var(--font-ui);text-align:left;cursor:pointer}ol .b-app{display:block;height:196px;border-radius:4px;margin-bottom:6px}ol .b-app>span{display:block;height:100%}ol b{margin-right:8px}ol [aria-current] .b-app{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body>
+<div class="row"><div class="cell"><p>Swipe, scroll, drag, or press the down arrow.</p><div class="b-app" lang="hi" style="height:712px;border-radius:4px"><div id="f" style="height:100%"></div></div></div><div class="cell" style="flex:1 1 380px"><p>The order: most hearts first. The number is made up here, and never shown on a reel.</p><ol id="o"></ol></div></div>
+<script src="../../tap-through/data.js"></script>
+<script>
+const D=BolboDemo,L=D.feed,T=D.text.hi,U=D.ui.hi,f=document.getElementById('f'),o=document.getElementById('o'),nm=x=>D.who[x.id.slice(0,-1)].hi;
+L.forEach((x,i)=>{const b=Bolbo.el(`<li><button type="button"><span class="b-app"><span></span></span><b>${nm(x)}</b>${x.likes}</button></li>`),s=D.show(x.id,'hi'),s0=s.scenes[0];Bolbo.poster(b.querySelector('.b-app>span'),s0.actors.slice(0,2),s.lamp);b.firstChild.onclick=()=>go(i);o.append(b)});
+let seen=false;const mark=i=>[...o.children].forEach((e,j)=>e.firstChild.toggleAttribute('aria-current',i===j));
+const F=Bolbo.reels(f,L.length,{label:U.feed,nudge:2600,onAt:mark,fill(i,el,first){const x=L[i],s=D.show(x.id,'hi'),w=Bolbo.el('<div class="b-watch"><div class="vid"><div></div></div><div class="floorpage"></div></div>'),vid=w.firstChild;el.append(w);
+const by=Bolbo.el(`<div class="b-byline"><div class="who"><b>${nm(x)}</b>${T.title}, ${U.part} 1</div></div>`);by.append(Bolbo.follow(U.follow));vid.append(by,Bolbo.heart({label:U.heart,after:U.count(x.likes)}));w.lastChild.append(Bolbo.flap(U.next,{down:true}));
+const v=Bolbo.stage(vid.firstChild,s,{lamp:s.lamp,label:nm(x),posed:!first});let on=false;return{play(){on=true;v.ready.then(()=>on&&seen&&v.play())},pause(){on=false;v.pause()},reset(){v.seek(0)},get playing(){return v.playing}}}});
+const go=i=>{const d=i-F.at;for(let n=0;n<Math.abs(d);n++)F.go(Math.sign(d))};
+Bolbo.whenSeen(f,()=>{seen=true;F.reel().play()},()=>{seen=false;F.reel().pause()})
+</script></body></html>

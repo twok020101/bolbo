@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Family</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>One question, everyone’s answer, one string</p><div class="b-app" lang="hi" style="height:640px;display:flex;flex-direction:column"><div style="padding:14px 24px 12px"><p style="font-weight:800;font-size:28px;line-height:1.35">आपका परिवार</p><p>यह सिर्फ़ उन्हें दिखेगा जिनके पास लिंक है</p></div><div id="f" style="flex:1;min-height:0"></div><div style="padding-top:16px"><button type="button" class="b-flap">परिवार को भेजिए</button></div></div></div><div class="cell"><p>What Papa sees from the link: who asks, and who will hear, before the microphone</p><div class="b-app" lang="hi" style="height:616px;display:flex;flex-direction:column"><div style="padding:14px 24px 12px"><p style="font-weight:800;font-size:28px;line-height:1.35">आशा का सवाल</p><p>सिर्फ़ आपका परिवार सुनेगा</p></div><div id="g" style="flex:1;min-height:0"></div><div style="padding-top:16px"><button type="button" class="b-flap">आप भी बताइए</button></div></div></div></div>
+<script src="../../tap-through/data.js"></script>
+<script>
+const A=BolboDemo.family.hi,q=BolboDemo.ui.hi.ask[0],f=document.getElementById('f');let on=false;const go=()=>{if(!on){on=true;Bolbo.family(f,A,{lamp:'parrot',end:q})}};Bolbo.whenSeen(f,go);f.onclick=()=>Bolbo.family(f,A,{lamp:'parrot',end:q});
+Bolbo.family(document.getElementById('g'),[{name:'आशा',img:'icon-comic',line:'आशा: कॉमिक्स',quick:1}],{lamp:'parrot',end:q})
+</script></body></html>

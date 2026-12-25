@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Button</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>Two equal choices. Neither is filled.</p><div class="b-app" lang="hi" style="height:150px;padding:20px 24px"><p style="font-weight:800;font-size:22px;margin-bottom:12px">किसके लिए पोस्ट करें?</p><div class="b-pair"><button type="button" class="b-btn">सब</button><button type="button" class="b-btn">सिर्फ़ परिवार</button></div></div></div><div class="cell"><p>Ways out, as plain words</p><div class="b-app" lang="hi" style="height:150px;display:flex;justify-content:center;align-items:center;gap:12px"><button type="button" class="b-text">लिखकर बताइए</button><button type="button" class="b-text">रहने दीजिए</button></div></div><div class="cell"><p>Your voice. The word changes when it is listening.</p><div class="b-app" lang="hi" style="height:150px"><button type="button" class="b-voice" style="display:block;margin:19px auto">बोलिए</button></div></div><div class="cell"><p>Keyboard focus</p><div class="b-app" style="height:110px;padding:28px 24px"><button type="button" class="b-btn" style="outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)">Everyone</button></div></div></div>
+<script>
+const v=document.querySelector('.b-voice');v.onclick=()=>v.textContent=v.textContent==='बोलिए'?'हो गया':'बोलिए'
+</script></body></html>

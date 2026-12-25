@@ -1,6 +1,6 @@
 # Bolbo
 
-Read `README.md` first for what the app does and which models it uses. Then `docs/decisions.md` for how it is built, and `docs/contracts.md` before touching a format, an address or a table.
+Read `README.md` first for what the app does and which models it uses. Then `docs/decisions.md` for how it is built, `docs/contracts.md` before touching a format, an address or a table, and `docs/design.md` before changing how anything looks, moves or reads.
 
 ## Rules
 

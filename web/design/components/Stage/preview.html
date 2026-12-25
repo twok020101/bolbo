@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Stage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+.lamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}.lamps .b-app{height:196px;border-radius:4px}.lamps span{display:block;padding-top:4px}input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+</style></head><body>
+<div class="row"><div class="cell"><p>A telling, playing on its own. Tap to stop or start.</p><div class="b-app" lang="hi" style="height:600px"><div id="s" style="height:100%"></div></div></div><div class="cell" style="flex:1 1 420px"><p>Four lamps. A teller keeps one, so a feed never looks like one long video.</p><div class="lamps"></div><p style="margin:20px 0 8px">Move through it</p><input id="r" type="range" min="0" max="100" value="0" step="0.1" aria-label="Move through the video"></div></div>
+<script src="../../tap-through/data.js"></script>
+<script>
+const st=document.getElementById('s'),r=document.getElementById('r'),N=['haldi','guava','parrot','monsoon'],box=document.querySelector('.lamps');
+N.forEach((n,i)=>{const d=document.createElement('div');d.innerHTML=`<div class="b-app"><div style="height:100%"></div></div><span>${n}</span>`;Bolbo.poster(d.querySelector('.b-app>div'),[{id:'a',img:i%2?'boy-run':'brother-study',x:i%2?20:6,y:20,h:i%2?46:52}],n);box.append(d)});
+const show=BolboDemo.show('you1','hi','icon-comic'),v=Bolbo.stage(st,show,{lamp:'haldi',label:'Sample telling of Bade Bhai Sahab, part 1',onEnd(){setTimeout(()=>seen&&v.play(),1400)}});let seen=false,user=false;
+st.addEventListener('click',()=>{user=!v.playing});Bolbo.whenSeen(st,()=>{seen=true;user||v.ready.then(()=>v.play())},()=>{seen=false;v.pause()});
+r.max=show.end;r.oninput=()=>{user=true;v.seek(+r.value)};setInterval(()=>{if(v.playing)r.value=v.t},100)
+</script></body></html>

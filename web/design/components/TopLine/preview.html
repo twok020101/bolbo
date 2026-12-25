@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>TopLine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>On every reading and listing screen</p><div class="b-app" lang="hi" style="height:48px"><nav class="b-top"><button type="button" aria-current="page">पढ़िए</button><button type="button">देखिए</button><button type="button">मैं</button></nav></div></div><div class="cell"><p>Over a video</p><div class="b-app" lang="en" style="height:48px;background:var(--ink);color:var(--paper)"><nav class="b-top"><button type="button">Read</button><button type="button" aria-current="page">Watch</button><button type="button">You</button></nav></div></div><div class="cell"><p>While someone is telling: one way out, nothing else</p><div class="b-app" lang="hi" style="height:48px"><div class="b-top"><button type="button" class="x">बंद कीजिए</button></div></div></div></div>
+<script>
+document.querySelectorAll('nav').forEach(n=>n.onclick=e=>{const b=e.target.closest('button');if(!b)return;n.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page')})
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Page</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>Hindi. Tap a dotted word.</p><div class="b-app" lang="hi" style="height:710px;overflow-y:auto;background:var(--paper)" id="hi"></div></div><div class="cell"><p>English</p><div class="b-app" lang="en" style="height:710px;overflow-y:auto;background:var(--paper)" id="en"></div></div><div class="cell"><p>Where it ends</p><div class="b-app" lang="hi" style="height:710px;overflow-y:auto;background:var(--paper)" id="end"></div></div></div>
+<script src="../../tap-through/data.js"></script>
+<script>
+for(const l of ['hi','en'])document.getElementById(l).append(BolboDemo.page(l));
+const e=document.getElementById('end');e.append(BolboDemo.page('hi'));const d=document.createElement('div');d.style.paddingTop='36px';d.append(Bolbo.flap('अब आप सुनाइए'));e.append(d);e.scrollTop=99999;document.fonts.ready.then(()=>e.scrollTop=99999)
+</script></body></html>

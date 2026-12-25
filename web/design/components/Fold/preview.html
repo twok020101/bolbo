@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Fold</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell" style="flex:1 1 420px"><p>The page you just read becomes the kite that carries your voice.</p><div class="b-app" style="height:380px" id="k"></div></div><div class="cell" style="flex:1 1 260px"><p>Try it</p><div class="b-app" style="height:auto;container-type:normal;background:none;display:flex;gap:12px;overflow:visible"><button type="button" class="b-btn" data-b="0">Fold</button><button type="button" class="b-btn" data-b="1">Unfold</button></div><p style="margin:16px 0 0;color:var(--ink);max-width:34ch">Four corners, 340 ms each, 110 ms apart. The bamboo arrives last, in 200 ms. Unfolding is the same film backwards, when Part 2 opens.</p></div></div>
+<script>
+const b=document.getElementById('k');let k,busy;const put=f=>{b.replaceChildren();k=Bolbo.kite(f);k.style.transform=`translate(${b.clientWidth/2}px,${b.clientHeight/2-14}px)`;b.append(k)};put(false);
+const go=async back=>{if(busy)return;busy=true;put(back);await new Promise(r=>setTimeout(r,250));await k.fold(back);busy=false};document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>go(x.dataset.b==='1'));Bolbo.whenSeen(b,()=>go(false));
+</script></body></html>

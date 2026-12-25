@@ -1,0 +1,60 @@
+/* Every colour, size, time and type style in Bolbo, with what each is for. Use these names, never a raw value. */
+:root, [data-theme="light"] {
+  --sky: #CDE7F8;  /* The app's ground: everywhere outside a video. */
+  --paper: #FFFFFF;  /* The story's page, inputs, outlined buttons, and text on ink or rani. */
+  --ink: #1A1F5C;  /* All text and outlines on sky, paper and yellow. Also the solid plate behind captions. */
+  --ink-soft: #4A5080;  /* Secondary text on sky and paper: author line, dates. Never on yellow or a lamp. */
+  --rani: #B80F52;  /* The one next action on a screen, and nothing else: the Flap. White label. Never text, never inside a video, never on the Everyone / Only family choice. */
+  --rani-shade: #930B41;  /* The shaded panel of the kite. Not a button colour. */
+  --yellow: #FFC61A;  /* Your voice: the voice button, the word being spoken, the current part. Always with ink on it or an ink outline. */
+  --yellow-shade: #F0AE00;  /* The shaded yellow panel of the kite. */
+  --crease: #D3DDEA;  /* The paper edge seen beside a Flap. Decoration only, no text on it. */
+  --floor: #4A1A10;  /* The floor inside a video. */
+  --rod: #3A1207;  /* The puppets' rods and the family string, inside a video only. */
+  --lamp-haldi: #FFC24D;  /* First teller's cloth. Behind puppets only. */
+  --lamp-haldi-edge: #B85A14;  /* Rim of the haldi cloth. */
+  --lamp-guava: #FFA497;  /* Second teller's cloth. */
+  --lamp-guava-edge: #A33A3E;  /* Rim of the guava cloth. */
+  --lamp-parrot: #BFDD74;  /* Third teller's cloth. */
+  --lamp-parrot-edge: #4F7A2A;  /* Rim of the parrot cloth. */
+  --lamp-monsoon: #86D0E8;  /* Fourth teller's cloth. */
+  --lamp-monsoon-edge: #1F6E92;  /* Rim of the monsoon cloth. */
+}
+:root {
+  --space-1: 4px;  /* Hairline gaps. */
+  --space-2: 8px;  /* Between parts of one control. */
+  --space-3: 12px;  /* Between two buttons. */
+  --space-4: 16px;  /* Video edges, paragraphs. */
+  --space-6: 24px;  /* Side margin of every page. */
+  --space-11: 44px;  /* Before the last line of a part. */
+  --flap-height: 64px;  /* Height of the Flap; its sides slope in by 60px. */
+  --voice-size: 112px;  /* The voice button. */
+  --radius-paper: 4px;  /* Anything cut from paper: buttons, plates, tiles, inputs. */
+  --radius-round: 999px;  /* Only things you talk into or that hang on the string: the voice button and the hint. */
+  --t-tap: 120ms;  /* Pressed states. */
+  --t-swap: 240ms;  /* Leaving: a scene lifts off, a count appears. */
+  --t-enter: 420ms;  /* Arriving: a page rises, an object lands, a heart fills. */
+  --t-settle: 640ms;  /* A puppet's hop or a swing that settles. */
+  --t-show: 900ms;  /* The longest move allowed: the page folding into the kite. */
+  --e-flick: cubic-bezier(.2, .9, .25, 1);  /* Arriving. Fast, then soft. */
+  --e-swing: cubic-bezier(.45, 0, .55, 1);  /* Swinging back and settling. */
+  --e-leave: cubic-bezier(.6, 0, .9, .4);  /* Leaving. Slow, then gone. */
+  --font-story: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --font-ui: "Anek Devanagari", "Noto Sans Devanagari", sans-serif;
+}
+.story-last { font-family: var(--font-story); font-size: 44px; line-height: 62px; font-weight: 400; }  /* The cliffhanger, once per part. English 42/50. */
+.story-hi { font-family: var(--font-story); font-size: 21px; line-height: 36px; font-weight: 400; }  /* Story text in Hindi, or any line with Hindi in it. */
+.story-en { font-family: var(--font-story); font-size: 20px; line-height: 31px; font-weight: 400; }  /* Story text in English. */
+.title { font-family: var(--font-ui); font-size: 40px; line-height: 48px; font-weight: 800; }  /* Story title. */
+.prompt { font-family: var(--font-ui); font-size: 32px; line-height: 42px; font-weight: 800; }  /* Tell and Ask screens. */
+.caption { font-family: var(--font-ui); font-size: 26px; line-height: 37px; font-weight: 800; }  /* Words on a video. 6.5% of the video's width, so it scales with it. */
+.flap-label { font-family: var(--font-ui); font-size: 24px; line-height: 31px; font-weight: 800; }  /* The Flap. */
+.button { font-family: var(--font-ui); font-size: 19px; line-height: 27px; font-weight: 800; }  /* Buttons and the voice button (21px). */
+.body { font-family: var(--font-ui); font-size: 17px; line-height: 27px; font-weight: 600; }  /* Everything else. */
+.small { font-family: var(--font-ui); font-size: 15px; line-height: 22px; font-weight: 600; }  /* Author line, reassurance. Nothing is smaller. */
+@font-face { font-family: "Anek Devanagari"; src: url("fonts/AnekDevanagari-600-deva.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0900-0903, U+0905-090B, U+090D-0943, U+0945-0950, U+0958-095F, U+0964-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anek Devanagari"; src: url("fonts/AnekDevanagari-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+00E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+20B9; }
+@font-face { font-family: "Anek Devanagari"; src: url("fonts/AnekDevanagari-800-deva.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; unicode-range: U+0900-0903, U+0905-090B, U+090D-0943, U+0945-0950, U+0958-095F, U+0964-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anek Devanagari"; src: url("fonts/AnekDevanagari-800-latin.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+00E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+20B9; }
+@font-face { font-family: "Tiro Devanagari Hindi"; src: url("fonts/TiroDevanagariHindi-deva.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0900-0903, U+0905-090B, U+090D-0943, U+0945-0950, U+0958-095F, U+0964-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Tiro Devanagari Hindi"; src: url("fonts/TiroDevanagariHindi-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+00E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+20B9; }
