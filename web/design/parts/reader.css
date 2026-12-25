@@ -57,9 +57,13 @@
 }
 .b-leaves > .b-words {
   height: 100%;
-  padding: 0 24px 6px;
-  column-gap: 48px;
+  padding: 0 20px 6px;
+  column-gap: 40px;
   column-fill: auto;
+}
+/* Safari cuts a column off at its left edge, and with it the tail of a "j" that starts a line. */
+.b-leaves > .b-words > * {
+  padding-inline: 4px;
 }
 /* A page after the first starts at its first line. This is the air above it. */
 .b-leaves {
@@ -148,13 +152,13 @@
 .b-end .b-flap {
   --lean: 28px;
 }
-/* A phone on its side has no room for the kite, nor for two buttons on top of each other. */
+/* A phone on its side has room for the buttons, next to each other, and a link. The foot says that it is their turn. */
 @container (max-height: 440px) {
   .b-end {
     flex-flow: row wrap;
     align-content: center;
   }
-  .b-end .bones {
+  .b-end :is(.bones, p) {
     display: none;
   }
   .b-end > * {

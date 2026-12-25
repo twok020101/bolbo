@@ -179,17 +179,27 @@ test('every page can be reached when the typeface comes after the words', async 
   await expect.poll(() => isSeen(place)).toBe(true);
 });
 
-test('on its side, a phone shows the whole end of a section', async ({ page }) => {
-  await page.setViewportSize({ width: 734, height: 330 });
-  await page.addInitScript(() =>
-    localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false })),
-  );
-  await open(page, 'bade-bhai-sahab/1', 'hi');
-  const { tellIt, goOn } = words.hi.read;
-  await turnTo(page, button(page, tellIt));
-  await expect(button(page, tellIt)).toBeInViewport({ ratio: 1 });
-  await expect(button(page, goOn)).toBeInViewport({ ratio: 1 });
-});
+for (const book of ['bade-bhai-sahab/1', 'shatranj-ke-khiladi/101'] as const) {
+  test(`on its side, a phone shows the whole end of a section of ${book}`, async ({ page }) => {
+    await page.setViewportSize({ width: 734, height: 290 });
+    await page.addInitScript(() =>
+      localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false })),
+    );
+    await open(page, book, 'hi');
+    const outside = await page.locator('.b-end').evaluateAll((ends) =>
+      ends.flatMap((end) => {
+        const leaf = end.getBoundingClientRect();
+        return [...end.querySelectorAll('button, a')]
+          .filter((one) => {
+            const { left, right, top, bottom } = one.getBoundingClientRect();
+            return left < leaf.left || right > leaf.right || top < leaf.top || bottom > leaf.bottom;
+          })
+          .map((one) => one.textContent);
+      }),
+    );
+    expect(outside).toEqual([]);
+  });
+}
 
 test('a sentence is held, marked, found again and unmarked', async ({ page }) => {
   await open(page, 'alice/101');
