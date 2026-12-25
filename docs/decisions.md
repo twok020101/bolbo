@@ -129,12 +129,14 @@ web/                      runs in the browser
   route.ts  session.ts    addresses of the screens; language and who is here
   api.ts  store.ts        the only fetch() to our server; a value that screens share
   words.ts  stories.ts    every word on the screens, in both languages; loads the stories
+  feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
                           noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
   screens/                read  tell  answer  watch  me  unposted  family  invite  answer-too (.tsx, no colours or sizes)
                           tell's steps: talk  question  video (.tsx)  steps.ts (what comes next)  mic.ts
+                          the feed's: reel  video  sheet  beside  trouble
   stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts
   design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
   lab/                    sound.tsx, and stage.ts (D): test pages for phones
@@ -171,13 +173,14 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Which fillers are cut, or captions that run early | `shared/cut.ts` |
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Music, sound that won't start | `web/stage/player.ts` |
-| What happens after the video | `web/screens/watch.tsx` |
 | When a recording is too short, and what follows each failure | `web/screens/steps.ts` |
 | How the kite flies | `web/design/parts/flight.ts` |
 | What a relative sees who opens a family link | `web/screens/invite.tsx` |
 | The home-screen icon | `web/design/brand/bolbo-icon.svg`, then `node scripts/draw-icons.ts` |
+| What happens after a video in the feed | `web/screens/reel.tsx` |
+| How the feed swipes | `web/design/parts/swipe.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
-| Feed order | `worker/routes/feed.ts` |
+| Feed order | `worker/routes/feed.ts`; what comes before it is in `web/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
 | How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |

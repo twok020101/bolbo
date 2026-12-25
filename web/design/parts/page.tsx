@@ -66,7 +66,7 @@ type PageProps = {
   art: Stage['art'];
   /** What follows the last line. */
   children?: ComponentChildren;
-  pageRef: Ref<HTMLElement>;
+  pageRef?: Ref<HTMLElement>;
 };
 
 /** One part of a story. Its blocks are the same in both languages, so that a reader's place can be found again. */

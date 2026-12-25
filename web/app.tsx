@@ -7,6 +7,7 @@ import { Me } from './screens/me.tsx';
 import { Read } from './screens/read.tsx';
 import { Tell } from './screens/tell.tsx';
 import { Unposted } from './screens/unposted.tsx';
+import { Watch } from './screens/watch.tsx';
 import { hasChosenLang, readingNow, welcomeJudge } from './session.ts';
 import './design/base.css';
 
@@ -33,6 +34,8 @@ function screen(route: ReturnType<typeof useRoute>): ComponentChild {
       return <Family />;
     case 'invite':
       return <Invite key={route.token} token={route.token} />;
+    case 'watch':
+      return <Watch key={route.id} id={route.id} />;
     default:
       return <Open />;
   }

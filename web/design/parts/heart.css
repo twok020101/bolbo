@@ -1,0 +1,36 @@
+.b-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 13px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-paper);
+  font-weight: 800;
+}
+.b-heart svg {
+  flex: none;
+  width: 30px;
+  height: 28px;
+}
+.b-heart path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.b-heart[aria-pressed="true"] path {
+  fill: currentColor;
+}
+.b-heart span {
+  animation: b-liked var(--t-swap) var(--e-flick);
+}
+@keyframes b-liked {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}

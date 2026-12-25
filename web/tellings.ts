@@ -1,0 +1,111 @@
+import type { Refusal, TellingView } from '../shared/api.ts';
+import { ApiError, api } from './api.ts';
+import { newStore } from './store.ts';
+
+/** Every telling of this visit, and what a person does to one. A heart is still there after swiping back. */
+
+/** Why a telling isn't here. 'reported' is what the person who reported it sees. */
+export type Missing = Refusal | 'offline' | 'reported';
+type Slot = TellingView | Missing;
+
+/** By telling id. One that isn't in here yet is on its way. */
+const slots = newStore<Record<string, Slot>>({});
+export const useSlots = slots.use;
+
+export const isHere = (slot: Slot | undefined): slot is TellingView => typeof slot === 'object';
+
+/** For whoever catches what these functions throw. */
+export function reasonOf(error: unknown): Refusal | 'offline' {
+  if (error instanceof ApiError) return error.why;
+  throw error;
+}
+
+/* Fetching */
+
+/** Here, or on their way. */
+const asked = new Set<string>();
+
+const put = (id: string, slot: Slot) => slots.set({ ...slots.get(), [id]: slot });
+
+/** These came with something else, so nobody has to ask for them. */
+export function addTellings(views: TellingView[]): void {
+  for (const { telling } of views) asked.add(telling.id);
+  slots.set({ ...slots.get(), ...Object.fromEntries(views.map((view) => [view.telling.id, view])) });
+}
+
+/** Does nothing if it is here already. */
+export async function fetchTelling(id: string): Promise<void> {
+  if (asked.has(id)) return;
+  asked.add(id);
+  const slot = await api.telling(id).catch(reasonOf);
+  // After any other reason it is worth asking again.
+  if (!isHere(slot) && slot !== 'gone') asked.delete(id);
+  put(id, slot);
+}
+
+/* What a person does. When it can't be done, each undoes what it showed and rejects with an ApiError. */
+
+let joined: Promise<unknown> | undefined;
+
+/** Someone who only watches has no cookie yet. */
+async function asPerson<T>(act: () => Promise<T>): Promise<T> {
+  joined ??= api.join();
+  try {
+    await joined;
+  } catch (error) {
+    joined = undefined;
+    throw error;
+  }
+  return act();
+}
+
+function change(which: (view: TellingView) => boolean, news: Partial<TellingView>): void {
+  const all = Object.entries(slots.get());
+  slots.set(
+    Object.fromEntries(
+      all.map(([id, slot]) => [id, isHere(slot) && which(slot) ? { ...slot, ...news } : slot]),
+    ),
+  );
+}
+
+export async function heart({ telling: { id } }: TellingView, on: boolean): Promise<void> {
+  const show = (news: Partial<TellingView>) => change(({ telling }) => telling.id === id, news);
+  show({ hearted: on, hearts: undefined });
+  try {
+    show(await asPerson(() => api.heart(id, on)));
+  } catch (error) {
+    show({ hearted: !on });
+    throw error;
+  }
+}
+
+/** Shown on every telling of this teller. */
+export async function follow({ teller: { id } }: TellingView, on: boolean): Promise<void> {
+  const show = (followed: boolean) => change(({ teller }) => teller.id === id, { followed });
+  show(on);
+  try {
+    await asPerson(() => api.follow(id, on));
+  } catch (error) {
+    show(!on);
+    throw error;
+  }
+}
+
+/** Lets the teller know that someone wants the next part. It never fails. */
+export function askNext({ telling: { id }, mine, asked: already }: TellingView): void {
+  if (mine || already) return;
+  asPerson(() => api.askNext(id)).then(
+    () => change(({ telling }) => telling.id === id, { asked: true }),
+    () => undefined, // The page opens all the same. The teller only sees one person fewer waiting.
+  );
+}
+
+export async function report({ telling: { id } }: TellingView): Promise<void> {
+  await asPerson(() => api.report(id));
+  put(id, 'reported');
+}
+
+export async function remove({ telling: { id } }: TellingView): Promise<void> {
+  await api.remove(id);
+  put(id, 'gone');
+}

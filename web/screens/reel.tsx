@@ -1,0 +1,143 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Refusal, TellingView } from '../../shared/api.ts';
+import type { Story } from '../../shared/story.ts';
+import { Flap } from '../design/parts/buttons.tsx';
+import { Byline } from '../design/parts/byline.tsx';
+import { Follow } from '../design/parts/follow.tsx';
+import { Heart } from '../design/parts/heart.tsx';
+import { Reel } from '../design/parts/reel.tsx';
+import type { Place } from '../design/parts/reels.tsx';
+import { go } from '../route.ts';
+import { useLang } from '../session.ts';
+import { still, time } from '../stage/motion.ts';
+import type { Lamp } from '../stage/stage.ts';
+import { askNext, follow, heart, reasonOf, remove, report } from '../tellings.ts';
+import { words } from '../words.ts';
+import { Links, NextPage, Sure } from './sheet.tsx';
+import { Trouble } from './trouble.tsx';
+import { useVideo } from './video.ts';
+
+/** What the page under the video shows. */
+type Sheet = 'edge' | 'links' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
+
+type Props = {
+  view: TellingView;
+  story: Story;
+  lamp: Lamp;
+  place: Place;
+  /** On a laptop they are reading the next part beside it, so it is quiet. */
+  quiet: boolean;
+  /** Brings the next reel. */
+  onNext: () => void;
+};
+
+/** One telling in the feed. */
+export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) {
+  const lang = useLang();
+  const say = words[lang];
+  const { telling, teller, mine } = view;
+  const { id, part } = telling;
+  const name = mine ? say.me.you : teller.name;
+  const what = `${story.title[lang]}, ${say.part(part)}`;
+
+  const [sheet, setSheet] = useState<Sheet>('edge');
+  const cloth = useRef<HTMLDivElement>(null);
+  const player = useVideo(cloth, {
+    telling,
+    place,
+    quiet,
+    lamp,
+    label: `${name}, ${what}`,
+    onPlay: () => setSheet('edge'),
+    onEnd: () => setSheet('links'),
+  });
+
+  // Going back to it starts it again.
+  useEffect(() => {
+    if (place === 'near') setSheet('edge');
+  }, [place]);
+
+  const isLast = part === story.parts;
+  // The page rises with its words already on it, and then the next screen has them in the same place.
+  useEffect(() => {
+    if (sheet !== 'next') return;
+    const risen = setTimeout(
+      () => go({ at: 'read', story: story.id, part: part + 1, from: id }),
+      still() ? 0 : time.settle,
+    );
+    return () => clearTimeout(risen);
+  }, [sheet]);
+
+  const onFold = () => {
+    if (isLast) return onNext();
+    askNext(view);
+    player.current?.pause();
+    setSheet('next');
+  };
+  const onMore = () => {
+    if (sheet !== 'edge') return player.current?.play(); // which puts the page down again
+    player.current?.pause();
+    setSheet('links');
+  };
+  /** What went wrong is said on the page. */
+  const attempt = (act: Promise<void>) => {
+    act.catch((error) => {
+      player.current?.pause();
+      setSheet({ why: reasonOf(error) });
+    });
+  };
+
+  return (
+    <Reel
+      page={sheet === 'edge' ? 'edge' : sheet === 'next' ? 'open' : 'up'}
+      video={
+        <>
+          <div ref={cloth} />
+          <Byline
+            name={name}
+            what={what}
+            voice={telling.audio.voice === 'bolbo' ? say.watch.typed : undefined}
+          >
+            {!mine && (
+              <Follow
+                labels={{ off: say.watch.follow, on: say.watch.following }}
+                on={view.followed}
+                onTap={(on) => attempt(follow(view, on))}
+              />
+            )}
+          </Byline>
+          <button type="button" class="more" aria-expanded={sheet !== 'edge'} onClick={onMore}>
+            {say.watch.more}
+          </button>
+          {!mine && (
+            <Heart
+              label={say.watch.heart}
+              on={view.hearted}
+              liked={view.hearts ? say.watch.liked(view.hearts - 1) : undefined}
+              onTap={(on) => attempt(heart(view, on))}
+            />
+          )}
+        </>
+      }
+      fold={
+        <Flap down onClick={onFold}>
+          {isLast ? say.watch.nextVideo : say.watch.next}
+        </Flap>
+      }
+    >
+      {sheet === 'next' ? (
+        <NextPage story={story} part={part + 1} />
+      ) : sheet === 'report' || sheet === 'remove' ? (
+        <Sure
+          to={sheet}
+          onYes={() => attempt(sheet === 'report' ? report(view) : remove(view))}
+          onNo={() => setSheet('links')}
+        />
+      ) : typeof sheet === 'object' ? (
+        <Trouble why={sheet.why} />
+      ) : (
+        <Links view={view} story={story} onNext={isLast ? undefined : onNext} onAsk={setSheet} />
+      )}
+    </Reel>
+  );
+}

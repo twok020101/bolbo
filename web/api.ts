@@ -83,6 +83,9 @@ export const api = {
   draw: (id: string) => ask<Thing>('POST', `/tellings/${id}/draw`),
 
   telling: (id: string) => ask<TellingView>('GET', `/tellings/${id}`),
+  /** The whole voice file, to have it on this phone before it plays. */
+  voiceFile: async (id: string, signal: AbortSignal) =>
+    (await send('GET', `/media/${id}/voice`, { signal })).blob(),
   share: (id: string, audience: Exclude<Audience, 'me'>) =>
     ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
   remove: (id: string) => tell('DELETE', `/tellings/${id}`),
