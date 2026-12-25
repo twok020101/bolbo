@@ -131,6 +131,7 @@ web/                      runs in the browser
   audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
                           noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
   screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
+                          tell's steps: talk  question  video (.tsx)  steps.ts (what comes next)  mic.ts
   stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts
   design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
   lab/                    sound.tsx, and stage.ts (D): test pages for phones
@@ -168,6 +169,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Music, sound that won't start | `web/stage/player.ts` |
 | What happens after the video | `web/screens/watch.tsx` |
+| When a recording is too short, and what follows each failure | `web/screens/steps.ts` |
+| How the kite flies | `web/design/parts/flight.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/routes/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
