@@ -3,7 +3,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { createMiddleware } from 'hono/factory';
 import { HTTPException } from 'hono/http-exception';
-import { routePath } from 'hono/route';
+import { matchedRoutes } from 'hono/route';
 import { validator } from 'hono/validator';
 import type { z } from 'zod';
 import type { Refusal } from '../shared/api.ts';
@@ -45,11 +45,12 @@ export const secured = createMiddleware(async (c, next) => {
   if (!c.res.headers.has('cache-control')) c.header('cache-control', 'no-store');
 });
 
-/** Logs the route's pattern, because the real address has an id in it. */
+/** Logs the route's pattern, because the real address has an id in it. The routes for pages match every address. */
 export const logged = createMiddleware(async (c, next) => {
   const start = Date.now();
   await next();
-  const step = `${c.req.method} ${routePath(c, -1)}`;
+  const route = matchedRoutes(c).findLast(({ path }) => path.startsWith('/api/'));
+  const step = `${c.req.method} ${route?.path}`;
   console.log(JSON.stringify({ step, ms: Date.now() - start, status: c.res.status }));
 });
 
