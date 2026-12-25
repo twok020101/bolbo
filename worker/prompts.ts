@@ -155,7 +155,7 @@ const visible = (...texts: string[]) =>
     .join(', ');
 
 /** What to change in a sheet of poses. What nobody described stays as it is. */
-function changesIn({ now }: Character, seen: Seen, hasGlasses: boolean): string {
+function changesIn({ now }: Character, seen: Omit<Seen, 'heard'>, hasGlasses: boolean): string {
   const changes = [
     [
       `Replace his ${now.clothes} with`,
@@ -171,8 +171,9 @@ function changesIn({ now }: Character, seen: Seen, hasGlasses: boolean): string 
   return changes.flatMap(([what, how]) => (how ? [`${what}: ${how}.`] : [])).join('\n');
 }
 
+const STYLE = 'a flat puppet of painted leather with dark outlines and rows of small stitched dots';
 const SAME_SHEET = `Keep the number of figures, their places, poses and side views, and the plain light blue background. \
-Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
+Keep the style: ${STYLE}. No text.`;
 
 /** Redraws one character's sheet of poses the way a teller sees them. */
 export const newLookOf = (character: Character, seen: Seen, hasGlasses: boolean) =>
@@ -215,13 +216,37 @@ No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
   };
 }
 
-/** Turns the character of a prepared sheet into someone from another story, in the same poses. */
-export const someoneElse = (character: Character, someone: Someone) =>
+/** Who can take the brothers' poses. */
+const FITS = {
+  child: 'a child',
+  man: 'a grown man',
+  woman: 'a grown woman',
+  creature: 'a creature that walks on two legs and has no human skin anywhere',
+};
+type OnTwoLegs = Omit<Someone, 'heard' | 'name' | 'body'> & { body: keyof typeof FITS };
+
+/**
+ * Turns the character of a prepared sheet into someone from another story, in the same poses. `also` are more changes,
+ * such as what becomes of the things in his hands.
+ */
+export const someoneElse = (character: Character, someone: OnTwoLegs, also: string[] = []) =>
   `Turn the boy in this picture into another character, the same in every pose: ${someone.who_in_english}.
-Change the body, height, age and face to fit: ${{ child: 'a child', man: 'a grown man', woman: 'a grown woman' }[someone.body]}.
-${changesIn(character, someone, someone.glasses)}
+Change the body, height, age and face to fit: ${FITS[someone.body]}.
+${[changesIn(character, someone, someone.glasses), ...also].join('\n')}
 Every figure is the same person in the same clothes and colours.
 ${SAME_SHEET}`;
+
+/** Someone on four legs or with wings, whom no prepared sheet fits. */
+export type OnePerPose = { who: string; looks: string; stand: string; act: string; low: string };
+
+/** Draws a new sheet of poses from words alone, with room between the figures to cut them apart. */
+export const threePoses = ({ who, looks, stand, act, low }: OnePerPose) =>
+  `Three pictures of the same ${who}, next to each other in one row: ${looks}.
+On the left it ${stand}. In the middle it ${act}. On the right it ${low}.
+All three are seen exactly from the side and look to the right. They have the same colours, the same size and the same \
+floor line, and each is whole, with wide empty space around it. They never touch.
+Background: one plain, flat light blue, with no floor, no shadow, no frame and nothing else in the picture.
+Style: ${STYLE}. No text.`;
 
 /* Books */
 
