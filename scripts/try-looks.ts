@@ -12,8 +12,8 @@ import { watchable } from '../worker/make/watchable.ts';
 import { ask, chances, MODELS, transcribe } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import {
-  howBigHeIs,
   howItFeels,
+  howTheyAre,
   type Look,
   newLookOf,
   type Question,
@@ -30,6 +30,8 @@ type Example = {
   moods: string[];
   /** Of the big brother. */
   size?: string;
+  /** On the big brother. */
+  glasses?: boolean;
   seen?: string[];
   castOf?: string;
   speaker?: string;
@@ -79,7 +81,7 @@ const Drawn = z.object({
   usage: z.object({ cost: z.number().optional() }).optional(),
 });
 
-async function drawSheet(character: Character, look: Seen): Promise<Buffer> {
+async function drawSheet(character: Character, seen: Seen, hasGlasses: boolean): Promise<Buffer> {
   if (dollars + DOLLARS_A_SHEET > MOST_DOLLARS) throw new Error(`Already spent $${dollars.toFixed(3)}.`);
   // Set aside before the call, as in the app: two sheets are drawn at once.
   dollars += DOLLARS_A_SHEET;
@@ -89,7 +91,7 @@ async function drawSheet(character: Character, look: Seen): Promise<Buffer> {
     headers: { authorization: `Bearer ${keyOf('OPENROUTER_API_KEY')}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       model: 'black-forest-labs/flux-3-image-klein',
-      prompt: newLookOf(character, look),
+      prompt: newLookOf(character, seen, hasGlasses),
       input_references: [{ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${sheet}` } }],
       resolution: '1K',
       aspect_ratio: character.shape,
@@ -128,25 +130,48 @@ async function readAloud({ text, speaker, pace }: Example): Promise<Buffer> {
 }
 
 type Chances = Record<string, number>;
-type Decided = { mood: string; size: string; feelings: Chances; sizes: Chances; look: Look };
+type Glasses = Record<keyof Look, boolean>;
+type Decided = {
+  mood: string;
+  size: string;
+  glasses: Glasses;
+  feelings: Chances;
+  theyAre: Chances;
+  look: Look;
+};
 
 async function howLikely(text: string, questions: Record<string, string>): Promise<Chances> {
   const found = await chances(sarvam(), { telling: text }, questions);
   return Object.fromEntries(Object.keys(questions).map((id, i) => [id, Number((found[i] ?? 0).toFixed(2))]));
 }
 
-const likeliest = (found: Chances, otherwise: string): string => {
-  const [id = '', chance = 0] = Object.entries(found).sort(([, a], [, b]) => b - a)[0] ?? [];
-  return chance < STRONG ? otherwise : id;
-};
+const isStrong = (chance = 0) => chance >= STRONG;
+
+function sizeOf({ afraid = 0, laughed_at = 0, pitied = 0 }: Chances): string {
+  const small = Math.max(laughed_at, pitied);
+  if (isStrong(afraid) && afraid > small) return 'towering';
+  return isStrong(small) ? 'small' : 'usual';
+}
+
+function moodOf(feelings: Chances, size: string): string {
+  // Fear makes a telling sad too, so being afraid of him settles it.
+  if (size === 'towering' && isStrong(feelings.scary)) return 'scary';
+  const [mood = '', chance] = Object.entries(feelings).sort(([, a], [, b]) => b - a)[0] ?? [];
+  return isStrong(chance) ? mood : 'plain';
+}
 
 async function decide({ text }: Example): Promise<Decided> {
-  const [feelings, sizes, look] = await Promise.all([
+  const [feelings, theyAre, look] = await Promise.all([
     howLikely(text, howItFeels),
-    howLikely(text, howBigHeIs),
+    howLikely(text, howTheyAre),
     askNow(whichLook(text)),
   ]);
-  return { mood: likeliest(feelings, 'plain'), size: likeliest(sizes, 'usual'), feelings, sizes, look };
+  const size = sizeOf(theyAre);
+  const glasses = {
+    big_brother: isStrong(theyAre.big_brother_glasses),
+    little_brother: isStrong(theyAre.little_brother_glasses),
+  };
+  return { mood: moodOf(feelings, size), size, glasses, feelings, theyAre, look };
 }
 
 let asked = 0;
@@ -157,10 +182,14 @@ function check(what: string, isRight: boolean): void {
   else console.log(`  wrong: ${what}`);
 }
 
-function score(example: Example, { mood, size, look }: Decided): void {
+function score(example: Example, { mood, size, glasses, look }: Decided): void {
   const moods = example.moods.length ? example.moods : ['plain'];
   check(`mood ${mood}, not ${moods.join(' or ')}`, moods.includes(mood));
   if (example.size) check(`the big brother is ${size}, not ${example.size}`, size === example.size);
+  check(
+    `glasses ${JSON.stringify(glasses)}`,
+    glasses.big_brother === !!example.glasses && !glasses.little_brother,
+  );
   const all = Object.values(look)
     .map(({ heard: _, ...seen }) => JSON.stringify(seen).toLowerCase())
     .join();
@@ -168,15 +197,15 @@ function score(example: Example, { mood, size, look }: Decided): void {
 }
 
 /** Everything the stage needs to play an example: the puppets, the voice, its words and its scenes. */
-async function film(example: Example, { look }: Decided, name: string): Promise<void> {
+async function film(example: Example, { look, glasses }: Decided, name: string): Promise<void> {
   const part = read<Part>(`${STORY}/part-${example.part}.json`);
   const drawing = async () => {
     // A later part keeps the puppets of the first one.
     if (example.castOf) return;
     const [elder, boy] = read<[Character, Character]>(`${STORY}/cast.json`);
     await Promise.all([
-      once(`${name}.elder.png`, () => drawSheet(elder, look.big_brother)),
-      once(`${name}.boy.png`, () => drawSheet(boy, look.little_brother)),
+      once(`${name}.elder.png`, () => drawSheet(elder, look.big_brother, glasses.big_brother)),
+      once(`${name}.boy.png`, () => drawSheet(boy, look.little_brother, glasses.little_brother)),
     ]);
   };
   const talking = async () => {
@@ -207,7 +236,7 @@ for (const example of read<Example[]>('../tests/looks.json')) {
   try {
     const decided = await onceJson(`${name}.look.json`, () => decide(example));
     console.log(`  ${decided.mood} ${JSON.stringify(decided.feelings)}`);
-    console.log(`  ${decided.size} ${JSON.stringify(decided.sizes)}`);
+    console.log(`  ${decided.size} ${JSON.stringify(decided.theyAre)}`);
     for (const [who, seen] of Object.entries(decided.look)) console.log(`  ${who}: ${JSON.stringify(seen)}`);
     score(example, decided);
     if (wanted.includes(example.id) || wanted.includes(example.castOf ?? '')) {

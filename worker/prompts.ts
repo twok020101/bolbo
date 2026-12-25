@@ -65,19 +65,24 @@ export const howItFeels = {
   exciting: 'Is this told like an adventure or a match, fast and full of energy?',
 };
 
-/** What does the teller make of the big brother? It decides how big he is. Asked of Prism. */
-export const howBigHeIs = {
-  towering: 'Is the teller afraid of the big brother?',
-  small: 'Does the teller laugh at the big brother or feel sorry for him?',
+/** What does the teller make of the brothers? It decides how big the big one is, and who wears glasses. Asked of Prism. */
+export const howTheyAre = {
+  afraid: 'Is the teller afraid of the big brother?',
+  laughed_at: 'Does the teller make fun of the big brother, or make him look silly?',
+  pitied: 'Does the teller feel sorry for the big brother?',
+  big_brother_glasses: 'Does the teller say that the big brother wears glasses?',
+  little_brother_glasses: 'Does the teller say that the little brother, who is telling this, wears glasses?',
 };
 
 /** Without “in English” in their names, some of these came back in Hindi. */
 const english = z.string().refine((text) => /^[\w\s,.;:'’()/-]+$/.test(text));
 
-/** A character of the story, as this teller sees them. */
+/** A character of the story, as this teller sees them. Each piece of clothing has its own field, or it gets left out. */
 const Seen = z.strictObject({
   heard: z.string(),
-  clothes_in_english: english,
+  top_in_english: english,
+  legs_in_english: english,
+  feet_in_english: english,
   hair_in_english: english,
   face_in_english: english,
   extra_in_english: english,
@@ -94,35 +99,49 @@ export function whichLook(telling: string): Question<Look> {
 in their own way. The one who says “I” is the little brother. An artist will draw both brothers the way this teller sees \
 them. For each brother:
 - heard: every word of the teller about how he looks or what he wears, copied exactly, or "none"
-- clothes_in_english: what he wears on his body and feet, each piece with its colour, 4 to 14 words
-- hair_in_english: 2 to 6 words
+- top_in_english: what he wears on his upper body, with its colour, 2 to 8 words
+- legs_in_english: his trousers, shorts, pyjama or dhoti, with its colour, 2 to 5 words
+- feet_in_english: his shoes or sandals with their colour, or bare feet, 2 to 4 words
+- hair_in_english: its colour, length and shape, 2 to 6 words
 - face_in_english: his eyes, eyebrows and expression, 3 to 9 words
-- extra_in_english: glasses, a cap, a shawl or a scarf, with its colour, or "none"
+- extra_in_english: a cap, a shawl or a scarf, with its colour, or "none"
 Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
 Then fill what is missing with something that fits the teller's place and time: a village, a city, long ago or today. \
 Give every piece of clothing a colour, and never the same colours to both brothers. Only things that can be seen. \
 No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
     said: { telling },
     answer: Look,
-    tokens: 480,
+    tokens: 560,
   };
 }
 
-/** What a character has on besides clothes. '' for “none”, and for “nothing on his head”. */
-const extraOf = (text: string) => text.replace(/(^|\W+(and|but|with)\s+)(none|nothing|no)\b.*$/i, '');
+/** Leaves out “none”, and the end of “a shawl and nothing on his head”. */
+const seenOnly = (...texts: string[]) =>
+  texts
+    .map((text) => text.replace(/(^|\W+(and|but|with)\s+)(none|nothing|no)\b.*$/i, ''))
+    .filter(Boolean)
+    .join(', ');
 
-/** Redraws one character's sheet of poses with another look. */
-export const newLookOf = ({ who, now }: Character, seen: Seen) => {
-  const extra = extraOf(seen.extra_in_english);
+/** Redraws one character's sheet of poses with another look. What the teller left open stays as it is. */
+export function newLookOf({ who, now }: Character, seen: Seen, hasGlasses: boolean): string {
+  const changes = [
+    [
+      `Replace his ${now.clothes} with`,
+      seenOnly(seen.top_in_english, seen.legs_in_english, seen.feet_in_english),
+    ],
+    [`Replace his ${now.hair} with`, seenOnly(seen.hair_in_english)],
+    [`Replace his ${now.face} with`, seenOnly(seen.face_in_english)],
+    [
+      'Add, clearly visible in every pose',
+      seenOnly(seen.extra_in_english, hasGlasses ? 'big round glasses' : ''),
+    ],
+  ];
   return `Give the boy in this picture a completely new look, the same in every pose.
-Replace his ${now.clothes} with: ${seen.clothes_in_english}.
-Replace his ${now.hair} with: ${seen.hair_in_english}.
-Replace his ${now.face} with: ${seen.face_in_english}.
-${extra && `Add, clearly visible in every pose: ${extra}.\n`}\
+${changes.flatMap(([what, how]) => (how ? [`${what}: ${how}.`] : [])).join('\n')}
 He is ${who}. Every figure is the same boy in the same new clothes and colours.
 Keep the number of figures, their places, poses and side views, and the plain light blue background. \
 Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
-};
+}
 
 /** Asked of Prism before a telling goes to everyone. A yes to any of them holds it back. */
 export const isItHarmful = {
