@@ -525,11 +525,18 @@ test.describe('someone who comes from a video', () => {
 
   test('can begin at the beginning', async ({ page }) => {
     await open(page, 'alice/102?from=t1');
-    await expect(arrived(page)).toBeVisible();
+    await expect(arrived(page)).toContainText('jumped into its hole');
     await button(page, say.startOver).click();
     await expect(arrived(page)).toHaveCount(0);
     await expect(page).toHaveURL('/read/alice/101');
     await onPage(page, 1);
+  });
+
+  test('sees the way out on a short screen, before what happened so far', async ({ page }) => {
+    await page.setViewportSize({ width: 734, height: 290 });
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toContainText('jumped into its hole');
+    await expect(button(page, say.startOver)).toBeInViewport({ ratio: 1 });
   });
 
   test('gets back to their own page, in another chapter too', async ({ page }) => {

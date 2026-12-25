@@ -75,6 +75,11 @@ export function nextSection(book: Book, n: number): Section | undefined {
   return here && book.sections[book.sections.indexOf(here) + 1];
 }
 
+export function sectionBefore(book: Book, n: number): Section | undefined {
+  const here = sectionOf(book, n);
+  return here && book.sections[book.sections.indexOf(here) - 1];
+}
+
 export const isLast = (book: Book, n: number): boolean => book.sections.at(-1)?.n === n;
 
 export const sectionsIn = (book: Pick<Book, 'sections'>, chapter: number): Section[] =>
