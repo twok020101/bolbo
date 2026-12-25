@@ -27,6 +27,7 @@ import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
 import { minutesFor } from '../stories.ts';
 import { type Words, words } from '../words.ts';
+import { ArrivedSlip, wayFrom } from './arrived.tsx';
 import { ChapterText } from './chapter-text.tsx';
 import { HeldSlip } from './held.tsx';
 import { useOffer } from './offer.ts';
@@ -62,12 +63,15 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const [held, setHeld] = useState<Held>();
   /** The finger is up, and what it held stays taken. */
   const [taken, setTaken] = useState(false);
+  /** Looked up before this page becomes their place in the book. */
+  const [way, setWay] = useState(() => (from ? wayFrom(book, part) : undefined));
 
   /** Only the page is left. */
   const clear = () => {
     setSlip(undefined);
     setHeld(undefined);
     setTaken(false);
+    setWay(undefined);
   };
   const pages = usePages({ book, part, blocks, lang, size: letters.size }, clear);
   const { leaf, turn, open } = pages;
@@ -105,7 +109,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     },
     onHeld: () => setTaken(true),
     onTap(target, across, at) {
-      if (slip || held) return clear();
+      if (slip || held || way) return clear();
       // The word's own slip closes by itself.
       if (target.closest('button, a') || pages.sheet.current?.querySelector('.b-slip')) return;
       if (at && isMark(at)) {
@@ -178,6 +182,15 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                   const change = () => keep(book.id, { lang: next });
                   if (next === book.lang) change();
                   else consent.first(change);
+                }}
+              />
+            )}
+            {way && (
+              <ArrivedSlip
+                way={way}
+                onGo={() => {
+                  clear();
+                  open(chapterOf(way.n), way.at);
                 }}
               />
             )}

@@ -77,6 +77,9 @@ const hi = {
     tellIt: 'अब आप सुनाइए',
     hear: (name: string, part: string) => `${name} से ${part} सुनिए`,
     startOver: 'शुरू से पढ़िए',
+    /** For someone who comes from a video. */
+    arrived: 'वीडियो की कहानी यहाँ तक थी।',
+    yourPage: 'अपने पन्ने पर जाइए',
     goOn: 'आगे पढ़िए',
     noPage: 'यह पन्ना यहाँ नहीं है।',
 
@@ -352,6 +355,8 @@ const en: typeof hi = {
     tellIt: 'Now you tell it',
     hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',
+    arrived: 'The video told it up to here.',
+    yourPage: 'Go to your page',
     goOn: 'Read on',
     noPage: 'There is no such page.',
 

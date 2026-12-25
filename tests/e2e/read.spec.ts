@@ -483,3 +483,46 @@ test('without a connection, the page says so and waits', async ({ page, context 
   await button(page, trouble.again).click();
   await expect(page.getByRole('heading', { name: /^Bade Bhai Sahab, Munshi Premchand/ })).toBeVisible();
 });
+
+test.describe('someone who comes from a video', () => {
+  const arrived = (page: Page) => slip(page).filter({ hasText: say.arrived });
+
+  test('can begin at the beginning', async ({ page }) => {
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await button(page, say.startOver).click();
+    await expect(arrived(page)).toHaveCount(0);
+    await expect(page).toHaveURL('/read/alice/101');
+    await onPage(page, 1);
+  });
+
+  test('gets back to their own page, in another chapter too', async ({ page }) => {
+    await open(page, 'alice/201');
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    const { at } = await page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}'));
+    await page.goto('/read/alice/102?from=t1');
+    await button(page, say.yourPage).click();
+    await expect(page).toHaveURL('/read/alice/201');
+    await onPage(page, 2);
+    expect(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}')),
+    ).toMatchObject({ n: 201, at });
+  });
+
+  test('just reads on, and is not asked again', async ({ page }) => {
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+    await page.reload();
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+  });
+
+  test('is not asked at the first page of a book', async ({ page }) => {
+    await open(page, 'alice/101?from=t1');
+    await expect(slip(page)).toHaveCount(0);
+  });
+});

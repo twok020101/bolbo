@@ -177,7 +177,7 @@ web/                      runs in the browser
                           kept (place, marks, corners)  letters (size, night)
                           leaves (pages)  hold (fingers)  slices (a sentence in pieces)  translated (.ts)
   screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
-                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held (.tsx)  pages  offer (.ts)
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held  arrived (.tsx)  pages  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
                           steps.ts (what comes next)  mic.ts
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
