@@ -85,7 +85,10 @@ for (const { id, telling, answer, things } of cases) {
   const { name } = reply ? allowedThing(answer, reply) : { name: '' };
   const isRight = things.length ? things.some((thing) => name.includes(thing)) : name === '';
   if (isRight) rightThings++;
-  else console.log(`  "${name}" instead of ${things.join(' or ') || 'nothing'}: ${answer}`);
+  else {
+    console.log(`  "${name}" instead of ${things.join(' or ') || 'nothing'}: ${answer}`);
+    console.log(`    it answered ${JSON.stringify(reply)}`);
+  }
   if (!isRight && name) invented++;
 }
 

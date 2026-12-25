@@ -129,5 +129,25 @@
     ],
     "answer": "जब भी माँ बोलती पढ़ो, मैं आँगन में जाकर अपनी साइकिल साफ़ करने लगती थी।",
     "things": ["bicycle", "cycle", "bike"]
+  },
+  {
+    "id": "opens with the hostel",
+    "telling": [
+      ["तो ये कहानी दो भाइयों की है जो हॉस्टल में रहते हैं।", "study"],
+      ["छोटा भाई पढ़ाई छोड़कर हॉस्टल से मैदान में भाग जाता था।", "field"],
+      ["लौटते ही बड़े भाई का लेक्चर शुरू।", "scolding"]
+    ],
+    "answer": "मैं टीवी के सामने बैठ जाता था।",
+    "things": ["tv", "television"]
+  },
+  {
+    "id": "opens with the little one",
+    "telling": [
+      ["There were two brothers, one fourteen and one nine.", "study"],
+      ["The nine year old hated studying and was always outside.", "field"],
+      ["His brother was the opposite, books from morning till night.", "study"]
+    ],
+    "answer": "I was always hungry, so I went looking for biscuits.",
+    "things": ["biscuit", "cookie"]
   }
 ]
