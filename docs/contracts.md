@@ -62,7 +62,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 
 | What | Limit |
 | --- | --- |
-| Talking | 45 s of speech, 2 minutes in all; answer 10 s |
+| Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people, uploads, hearts, reports | Limited per IP address each minute |
 | Reports | 3 per person a day |

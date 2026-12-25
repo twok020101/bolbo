@@ -3,6 +3,8 @@
 export const TALK = 45;
 export const TALK_IN_ALL = 120;
 export const ANSWER_TALK = 10;
+/** An answer is sent in one piece, so it can't be longer than this. */
+export const ANSWER_IN_ALL = 20;
 
 /** Saaras refuses sound over 30 s. */
 export const PIECE = 28;

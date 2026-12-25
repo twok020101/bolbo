@@ -6,7 +6,8 @@ import type { Sound } from './sound.ts';
 export type Ask =
   | { do: 'add'; sound: Sound }
   | { do: 'join'; words: Word[]; fillers: Cut[] }
-  | { do: 'finish'; silence: number };
+  | { do: 'silence'; secs: number }
+  | { do: 'finish' };
 export type Reply<T> = { answer: T } | { error: string };
 
 /** A stretch of the recording for speech to text. `at` is where it starts, in seconds. */
@@ -31,8 +32,9 @@ export type Cleaner = {
   add(sound: Sound): Promise<Piece[]>;
   /** Cuts the oldest sound not joined yet, and puts it at the end of the voice file. */
   join(words: Word[], fillers: Cut[]): Promise<Joined>;
-  /** Ends the voice file with this many seconds of silence. */
-  finish(silence: number): Promise<Voice>;
+  /** Adds silence, as if they had recorded it. Returns where it starts in the voice file. */
+  silence(secs: number): Promise<number>;
+  finish(): Promise<Voice>;
   close(): void;
 };
 
@@ -51,7 +53,7 @@ function start(): Started {
   return { worker, broken };
 }
 
-/** Call when they start talking. Then a connection lost at the end can't stop the clean-up from loading. */
+/** Call when the screen for telling opens. Then a connection lost at the end can't stop the clean-up from loading. */
 export function prepareCleaner() {
   spare ??= start();
 }
@@ -80,7 +82,8 @@ export function openCleaner(): Cleaner {
   return {
     add: (sound) => ask<Piece[]>({ do: 'add', sound }, [sound.buffer]),
     join: (words, fillers) => ask<Joined>({ do: 'join', words, fillers }),
-    finish: (silence) => ask<Voice>({ do: 'finish', silence }),
+    silence: (secs) => ask<number>({ do: 'silence', secs }),
+    finish: () => ask<Voice>({ do: 'finish' }),
     close: () => worker.terminate(),
   };
 }

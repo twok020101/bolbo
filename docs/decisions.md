@@ -126,6 +126,7 @@ cloudflare.config.ts      Worker name, database, bucket
 web/                      runs in the browser
   main.tsx  api.ts        addresses of the screens; the only fetch() to our server
   audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
+                          noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
   screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
   stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts  silence.mp3
   design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/

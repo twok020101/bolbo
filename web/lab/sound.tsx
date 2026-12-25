@@ -88,7 +88,7 @@ export function SoundLab() {
       step = 'cleaning';
       await cleaner.add(take.sound);
       const joined = await cleaner.join([], []);
-      const voice = await cleaner.finish(0);
+      const voice = await cleaner.finish();
       lines.push(...describeVoice(joined, voice));
       const after = URL.createObjectURL(voice.mp3);
       setTracks({ before: URL.createObjectURL(take.file), after });

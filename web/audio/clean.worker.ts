@@ -37,8 +37,13 @@ addEventListener('message', async ({ data: ask }: MessageEvent<Ask>) => {
       waiting.push({ at, sound: clean ?? sound, noise, noiseMs: performance.now() - started });
     } else if (ask.do === 'join') {
       reply<Joined>(join(ask, voice));
+    } else if (ask.do === 'silence') {
+      const startsAt = voiceSecs;
+      const silence = new Float32Array(Math.round(ask.secs * RATE));
+      recordedSecs += secondsOf(silence);
+      write(silence, voice);
+      reply<number>(startsAt);
     } else {
-      write(new Float32Array(Math.round(ask.silence * RATE)), voice);
       reply<Voice>({ mp3: voice.end(), secs: voiceSecs, loud: digits.read() });
     }
   } catch (error) {
