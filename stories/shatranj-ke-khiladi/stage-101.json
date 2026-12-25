@@ -4,9 +4,9 @@
       {
         "id": "thing",
         "picture": "thing-quail",
-        "x": 32,
+        "x": 30,
         "y": 18,
-        "h": 38,
+        "h": 36,
         "enter": "drop",
         "acts": [
           {

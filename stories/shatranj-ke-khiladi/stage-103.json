@@ -244,9 +244,9 @@
       {
         "id": "thing",
         "picture": "thing-chessboard",
-        "x": 58,
+        "x": 52,
         "y": 18,
-        "h": 26,
+        "h": 24,
         "enter": "drop",
         "on": ["chess", "board", "शतरंज", "बाज़ी", "बाजी", "बिछा", "shatranj", "bazi", "bichha"],
         "by": 2.4,

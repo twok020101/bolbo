@@ -45,12 +45,12 @@ const DO: Record<Doing, { pose: Pose; moves: [Move, Move] }> = {
 /** On the floor, in percent of the stage. */
 const FLOOR = 18;
 
-/** How far from the left each of them stands, and how tall the thing is. */
+/** How far from the left each of them stands, and how tall the thing is. On a phone, one as wide as tall just fits. */
 function placesFor({ first, second, thing }: Casting) {
   if (first && second)
     return thing ? { first: 2, second: 66, thing: 40, tall: 16 } : { first: 4, second: 62 };
-  if (first) return thing ? { first: 10, thing: 58, tall: 26 } : { first: 30 };
-  return { thing: 32, tall: 38 };
+  if (first) return thing ? { first: 10, thing: 52, tall: 24 } : { first: 30 };
+  return { thing: 30, tall: 36 };
 }
 
 /** The names of its pictures, until someone draws this person or this thing for the book: girl-stand, thing-watch. */
@@ -104,7 +104,7 @@ export function stageOf(castings: Casting[], namesOf: (person: Person) => string
               picture: pictureOfThing(thing.name),
               x: places.thing ?? 32,
               y: FLOOR,
-              h: places.tall ?? 26,
+              h: places.tall ?? 24,
               enter: 'drop' as const,
               // Alone on the stage, it is there from the start.
               ...(first && { on: thing.words, by: 2.4 }),
