@@ -28,6 +28,8 @@ type Options = {
   json?: unknown;
   body?: Blob;
   signal?: AbortSignal;
+  /** Finish sending it when the person closes the page right after a tap. */
+  keepalive?: boolean;
   /** Only the owner's page has one. */
   adminKey?: string;
 };
@@ -36,7 +38,7 @@ type Options = {
 export async function send(
   method: string,
   path: string,
-  { query, json, body, signal, adminKey }: Options = {},
+  { query, json, body, signal, keepalive, adminKey }: Options = {},
 ): Promise<Response> {
   const address = query ? `/api${path}?${new URLSearchParams(query)}` : `/api${path}`;
   const headers = new Headers();
@@ -48,6 +50,7 @@ export async function send(
       method,
       headers,
       signal,
+      keepalive,
       body: json === undefined ? body : JSON.stringify(json),
     });
   } catch (error) {
@@ -97,16 +100,17 @@ export const api = {
     ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
   remove: (id: string) => tell('DELETE', `/tellings/${id}`),
   heart: (id: string, on: boolean) =>
-    ask<{ hearts?: number }>(on ? 'PUT' : 'DELETE', `/tellings/${id}/heart`),
+    ask<{ hearts?: number }>(on ? 'PUT' : 'DELETE', `/tellings/${id}/heart`, { keepalive: true }),
   /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
-  askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`),
-  report: (id: string) => tell('PUT', `/tellings/${id}/report`),
+  askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`, { keepalive: true }),
+  report: (id: string) => tell('PUT', `/tellings/${id}/report`, { keepalive: true }),
 
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */
   following: () => ask<Feed>('GET', '/feed/following'),
   person: (id: string) => ask<PersonPage>('GET', `/people/${id}`),
-  follow: (id: string, on: boolean) => tell(on ? 'PUT' : 'DELETE', `/people/${id}/follow`),
+  follow: (id: string, on: boolean) =>
+    tell(on ? 'PUT' : 'DELETE', `/people/${id}/follow`, { keepalive: true }),
 
   openFamily: (token: string) => ask<Family>('POST', '/family/open', { json: { token } }),
   /** The link to send. A new one shuts out everyone who used the old one. */
