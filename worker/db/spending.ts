@@ -5,8 +5,8 @@ import { today } from './common.ts';
 
 /** Whose money a telling spends. */
 export type Pot = 'public' | 'judge' | 'testing';
-/** What is made for everyone who reads a book has pots of its own, named after what they pay for. */
-export type BookPot = 'translation';
+/** What is made from a book has pots of its own: one for the shelf, where it serves everyone, and one for uploads. */
+export type BookPot = 'translation' | 'uploads';
 
 export type Purse = `${'sarvam' | 'draw'}:${Pot | BookPot}`;
 

@@ -38,6 +38,8 @@ export default defineConfig({
       UPLOADS: bindings.rateLimit({ namespace: '26122502', simple: { limit: 120, period: 60 } }),
       TAPS: bindings.rateLimit({ namespace: '26122503', simple: { limit: 60, period: 60 } }),
       TRANSLATIONS: bindings.rateLimit({ namespace: '26122504', simple: { limit: 30, period: 60 } }),
+      NEW_BOOKS: bindings.rateLimit({ namespace: '26122505', simple: { limit: 10, period: 60 } }),
+      CHAPTERS: bindings.rateLimit({ namespace: '26122506', simple: { limit: 600, period: 60 } }),
     },
   },
 });

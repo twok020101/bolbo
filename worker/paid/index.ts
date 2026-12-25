@@ -1,3 +1,4 @@
+import { isUpload } from '../../shared/upload.ts';
 import type { TellingRow } from '../db/common.ts';
 import { personById } from '../db/people.ts';
 import {
@@ -10,7 +11,7 @@ import {
   releaseStep,
   reserve,
 } from '../db/spending.ts';
-import type { Bindings } from '../env.ts';
+import type { Bindings, Person } from '../env.ts';
 import { Refused } from '../refused.ts';
 import { fakeFetch } from './fake.ts';
 import type { Fetch, Ticket } from './ticket.ts';
@@ -36,8 +37,17 @@ export const PRICE = {
 } satisfies Record<string, Price>;
 
 export type Work = { env: Bindings; telling: TellingRow };
-/** Work on a book is for everyone who reads it, so it isn't paid with the money of whoever asked first. */
-export type BookWork = { env: Bindings; book: string; pot: BookPot };
+/** Whatever is made from a book. When the first pot is empty, the next one pays. */
+export type BookWork = { env: Bindings; book: string; pots: (Pot | BookPot)[] };
+
+/**
+ * A page of the shelf serves everyone, so it isn't paid with the money of whoever asked first. An uploaded book has only
+ * one reader: the pot of the judges pays for theirs.
+ */
+export function workOn(env: Bindings, { pot }: Person, book: string): BookWork {
+  if (!isUpload(book)) return { env, book, pots: ['translation'] };
+  return { env, book, pots: pot === 'judge' ? ['judge', 'uploads'] : [pot === 'testing' ? pot : 'uploads'] };
+}
 
 const ownerOf = (work: Work | BookWork): Owner =>
   'book' in work ? { kind: 'book', id: work.book } : { kind: 'telling', id: work.telling.id };
@@ -98,7 +108,7 @@ async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<
 
 /** When the judges' pot is empty, they use the public one. */
 async function potsFor(work: Work | BookWork): Promise<(Pot | BookPot)[]> {
-  if ('book' in work) return [work.pot];
+  if ('book' in work) return work.pots;
   const person = await personById(work.env.DB, work.telling.person_id);
   if (!person) return [];
   return person.pot === 'judge' ? ['judge', 'public'] : [person.pot];

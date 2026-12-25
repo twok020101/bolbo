@@ -47,6 +47,8 @@ export type Card = {
   /** The earliest later section by the same teller, and its number. Not always the very next one. */
   next: string | null;
   next_part: number | null;
+  /** 1 when this is an uploaded book that `me` can open. */
+  opens: number;
 };
 
 /** Those of these tellings that `me` may see, in any order. */
@@ -60,7 +62,8 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
          EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=o.person_id) AS followed,
          (SELECT count(*) FROM taps x WHERE x.telling_id=o.id AND x.kind='heart') AS hearts,
          ${tapped('heart')} AS hearted, ${tapped('ask')} AS asked,
-         n.id AS next, n.part AS next_part
+         n.id AS next, n.part AS next_part,
+         EXISTS (SELECT 1 FROM books b WHERE b.id=o.story AND b.person_id=?1 AND b.gone=0) AS opens
        FROM o JOIN people p ON p.id=o.person_id LEFT JOIN tellings n ON n.id=(SELECT t.id FROM tellings t
          WHERE t.person_id=o.person_id AND t.story=o.story AND t.part>o.part AND t.reply_to IS NULL
            AND t.ms IS NOT NULL AND ${SEE} ORDER BY t.part, t.shared_at DESC LIMIT 1)`,
@@ -70,7 +73,8 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
   return results;
 }
 
-type MyRow = Omit<MyTelling, 'fan' | 'replyTo'> & { fan: string | null; replyTo: string | null };
+type MyRow = Omit<MyTelling, 'title' | 'fan' | 'replyTo'> &
+  Record<'title' | 'fan' | 'replyTo', string | null>;
 
 /** Everything they finished, newest first, with who liked it and how many are waiting for more. */
 export async function myTellings(db: D1Database, me: string): Promise<MyTelling[]> {
@@ -78,16 +82,22 @@ export async function myTellings(db: D1Database, me: string): Promise<MyTelling[
     `(SELECT count(*) FROM taps x WHERE x.telling_id=t.id AND x.kind='${kind}')`;
   const { results } = await db
     .prepare(
-      `SELECT t.id, t.story, t.part, t.audience, t.review, t.reply_to AS replyTo,
+      `SELECT t.id, t.story, t.part, b.title, t.audience, t.review, t.reply_to AS replyTo,
          coalesce(t.shared_at, t.created_at) AS at, ${count('heart')} AS hearts, ${count('ask')} AS asks,
          (SELECT p.name FROM taps x JOIN people p ON p.id=x.person_id
           WHERE x.telling_id=t.id AND x.kind='heart' AND p.name IS NOT NULL
           ORDER BY x.created_at DESC LIMIT 1) AS fan
-       FROM tellings t WHERE t.person_id=?1 AND t.ms IS NOT NULL ORDER BY at DESC`,
+       FROM tellings t LEFT JOIN books b ON b.id=t.story
+       WHERE t.person_id=?1 AND t.ms IS NOT NULL ORDER BY at DESC`,
     )
     .bind(me)
     .all<MyRow>();
-  return results.map((row) => ({ ...row, fan: row.fan ?? undefined, replyTo: row.replyTo ?? undefined }));
+  return results.map(({ title, fan, replyTo, ...row }) => ({
+    ...row,
+    title: title ?? undefined,
+    fan: fan ?? undefined,
+    replyTo: replyTo ?? undefined,
+  }));
 }
 
 /** Places by hearts and by age, both starting at 1. `seen` is 1 when this person knows it already. */

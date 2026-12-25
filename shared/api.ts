@@ -1,8 +1,9 @@
 /** What travels between web/api.ts and worker/routes/. The addresses are in docs/contracts.md. */
 
-import type { Spot, Translated } from './book.ts';
+import type { ChapterInfo, Section, Spot, Translated } from './book.ts';
 import type { Cut } from './cut.ts';
 import type { Language } from './languages.ts';
+import type { Both, Character, Stage } from './story.ts';
 import type { Film, Telling, Word } from './telling.ts';
 
 /** 'me' until its teller chooses who may see it. */
@@ -17,6 +18,8 @@ export type MyTelling = {
   id: string;
   story: string;
   part: number;
+  /** Only when someone uploaded the book. It stays when the book is deleted. */
+  title?: string;
   audience: Audience;
   review: Review;
   hearts: number;
@@ -55,8 +58,20 @@ export type MakeTelling = {
   text?: string;
 };
 
+/** All that anyone gets to know of an uploaded book from a video of it. Never the book's own lines. */
+export type BookOfTelling = {
+  title: string;
+  author: string;
+  question: Both;
+  /** What stands on stage, when it has been made: the same as stage-N.json and cast.json of a book on the shelf. */
+  stage?: Stage;
+  cast?: Character[];
+};
+
 export type TellingView = {
   telling: Telling;
+  /** Only when someone uploaded the book. `opens` is false for everyone but its owner, and once it is deleted. */
+  book?: BookOfTelling & { opens: boolean };
   teller: Teller;
   mine: boolean;
   followed: boolean;
@@ -94,6 +109,31 @@ export type TranslatedSection = {
 export type AskWord = { block: number; sentence: number; word: string; lang: Language };
 /** One line of at most 8 words, in the language that was asked for. */
 export type WordMeaning = { meaning: string };
+
+/** What starts an upload. The title and the author are in the language of the book. */
+export type NewBook = {
+  title: string;
+  /** '' if nobody knows. */
+  author: string;
+  /** Two or three letters, such as 'hi'. */
+  lang: string;
+  chapters: ChapterInfo[];
+  sections: Omit<Section, 'tellable'>[];
+};
+
+/** 'sending' until every chapter has arrived. 'waiting' until the owner of Bolbo has looked at it. */
+export type BookState = 'sending' | 'waiting' | 'approved' | 'refused';
+
+/** A book that this person uploaded. Its videos can be shown to everyone only while it is 'approved'. */
+export type MyBook = {
+  id: string;
+  title: string;
+  author: string;
+  lang: string;
+  words: number;
+  state: BookState;
+  at: number;
+};
 
 /** Every refusal has one of these. The screens turn it into words. */
 export type Refusal =

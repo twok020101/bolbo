@@ -40,7 +40,7 @@ import { hear } from '../make/transcribe.ts';
 import { mp3Seconds } from '../mp3.ts';
 import type { Work } from '../paid/index.ts';
 import { Refused } from '../refused.ts';
-import { cueOf } from '../stories.ts';
+import { bookFor, cueOf } from '../stories.ts';
 
 /** From speech to a finished telling: the addresses that a phone calls, in the order it calls them. */
 export const make = new Hono<App>();
@@ -50,7 +50,7 @@ const mine = createMiddleware<App & { Variables: { work: Work & { cue: Cue } } }
   const { env } = c;
   const [me, id] = [c.var.me?.id ?? '', c.req.param('id') ?? ''];
   const telling = await owned(env.DB, me, id);
-  const cue = telling && cueOf(telling.story, telling.part);
+  const cue = telling && (await cueOf(env, telling.story, telling.part));
   if (!cue) return refuse(c, 'gone');
   c.set('work', { env, telling, cue });
 
@@ -75,7 +75,8 @@ const StartAnswer = z.object({ id: Id, consent: Consent });
 make.post('/tellings', known, json(Start), async (c) => {
   const { id, story, part, consent } = c.req.valid('json');
   const me = c.var.me.id;
-  if (!cueOf(story, part)) return refuse(c, 'bad');
+  const canTell = (await bookFor(c.env, me, story)) && (await cueOf(c.env, story, part));
+  if (!canTell) return refuse(c, 'bad');
   const refusal = await begin(c.env.DB, {
     id,
     person_id: me,
@@ -96,10 +97,12 @@ make.post('/tellings/:id/answers', known, json(StartAnswer), async (c) => {
   const telling = await visible(DB, me, c.req.param('id'));
   if (telling?.audience !== 'family' || telling.reply_to) return refuse(c, 'gone');
   if (telling.person_id === me) return refuse(c, 'bad');
+  const { space_id, story, part } = telling;
+  // The book has been deleted since, and its question with it.
+  if (!(await cueOf(c.env, story, part))) return refuse(c, 'gone');
 
   const leftHalfway = await dropUnfinishedAnswer(DB, me, telling.id, id);
   if (leftHalfway) await removeAll(MEDIA, leftHalfway);
-  const { space_id, story, part } = telling;
   const refusal = await begin(DB, {
     id,
     person_id: me,

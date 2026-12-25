@@ -5,19 +5,13 @@ import { NAME_LETTERS } from '../../shared/limits.ts';
 import { myTellings } from '../db/lists.ts';
 import { moveToPot, rename } from '../db/people.ts';
 import { tellingsLeft } from '../db/spending.ts';
+import { removeEverything } from '../delete.ts';
 import type { App, Person } from '../env.ts';
-import { isSecret, join, json, known, refuse, within } from '../guard.ts';
+import { isSecret, join, json, known, oneLine, refuse, toTheEnd, within } from '../guard.ts';
 
 const Join = z.object({ judge: z.string().max(100).optional() });
 
-/** Not control characters, or the invisible ones that turn the text around them backwards. */
-const Name = z
-  .string()
-  .trim()
-  .min(1)
-  .max(NAME_LETTERS)
-  .regex(/^[^\p{Cc}\u2028-\u202e\u2066-\u2069]+$/u);
-const Rename = z.object({ name: Name });
+const Rename = z.object({ name: oneLine(NAME_LETTERS).min(1) });
 
 const meView = async (db: D1Database, { id, name }: Person): Promise<Me> => {
   const [tellings, left] = await Promise.all([myTellings(db, id), tellingsLeft(db, id)]);
@@ -41,4 +35,10 @@ me.patch('/', known, json(Rename), async (c) => {
   const { name } = c.req.valid('json');
   if (!(await rename(c.env.DB, c.var.me.id, name))) return refuse(c, 'bad');
   return c.json(await meView(c.env.DB, { ...c.var.me, name }));
+});
+
+/** Everything they told and uploaded. The cookie stays, and so does what counts today's tellings. */
+me.delete('/', toTheEnd, known, async (c) => {
+  await removeEverything(c.env, c.var.me.id);
+  return c.body(null, 204);
 });

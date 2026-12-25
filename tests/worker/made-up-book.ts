@@ -44,7 +44,7 @@ export const CHAPTERS = [FIRST, SECOND];
 
 export const withMadeUpBook = (stories: typeof Stories): typeof Stories => ({
   ...stories,
-  bookOf: (id) => (id === BOOK.id ? BOOK : stories.bookOf(id)),
-  loadChapter: async (id, chapter) =>
-    id === BOOK.id ? CHAPTERS[chapter - 1] : stories.loadChapter(id, chapter),
+  bookFor: async (env, me, id) => (id === BOOK.id ? BOOK : stories.bookFor(env, me, id)),
+  loadChapter: async (env, id, chapter) =>
+    id === BOOK.id ? CHAPTERS[chapter - 1] : stories.loadChapter(env, id, chapter),
 });

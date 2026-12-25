@@ -1,4 +1,5 @@
 import type { Audience } from '../../shared/api.ts';
+import { holdForBook } from './books.ts';
 import { ID_LIST, ids, SEE, type TellingRow } from './common.ts';
 
 /** One telling, from its first piece until it is deleted. */
@@ -69,7 +70,10 @@ export async function finishTelling(db: D1Database, id: string, ms: number): Pro
   await db.prepare('UPDATE tellings SET ms=coalesce(ms,?2) WHERE id=?1').bind(id, ms).run();
 }
 
-/** Changes nothing when it isn't finished, or when it would make a family telling public. */
+/**
+ * Changes nothing when it isn't finished, or when it would make a family telling public. One of an uploaded book that
+ * isn't approved yet stays 'held'.
+ */
 export async function share(
   db: D1Database,
   me: string,
@@ -77,18 +81,19 @@ export async function share(
   audience: Exclude<Audience, 'me'>,
   review: 'passed' | 'held',
 ): Promise<void> {
-  await db.prepare(SHARE).bind(me, id, audience, review, Date.now()).run();
+  await db.batch([db.prepare(SHARE).bind(me, id, audience, review, Date.now()), holdForBook(db, id)]);
 }
 
-/** What a preview outside the app may say. Null unless everyone may see the telling. */
+/** What a preview outside the app may say. Null unless everyone may see the telling. `title` is of an uploaded book. */
 export async function publicTelling(db: D1Database, id: string) {
   return db
     .prepare(
-      `SELECT coalesce(p.name,'') AS name, t.story, t.part
-       FROM tellings t JOIN people p ON p.id=t.person_id WHERE t.id=?1 AND t.public=1`,
+      `SELECT coalesce(p.name,'') AS name, t.story, t.part, b.title
+       FROM tellings t JOIN people p ON p.id=t.person_id LEFT JOIN books b ON b.id=t.story
+       WHERE t.id=?1 AND t.public=1`,
     )
     .bind(id)
-    .first<{ name: string; story: string; part: number }>();
+    .first<{ name: string; story: string; part: number; title: string | null }>();
 }
 
 /** The telling and the answers to it, if `me` may delete it: their own voice, or an answer to their telling. */
@@ -101,6 +106,10 @@ export const deletable = (db: D1Database, me: string, id: string) =>
       )
       .bind(me, id),
   );
+
+/** All that `me` told, and what their family answered. */
+export const tellingsAround = (db: D1Database, me: string) =>
+  ids(db.prepare('SELECT id FROM tellings WHERE person_id=?1 OR space_id=?1').bind(me));
 
 /** At most 100, so that one run of the clean-up stays short. */
 export const neverShared = (db: D1Database, before: number) =>

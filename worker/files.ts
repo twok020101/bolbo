@@ -1,4 +1,6 @@
-import type { Heard } from '../shared/api.ts';
+import type { BookOfTelling, Heard } from '../shared/api.ts';
+import type { Book, Chapter } from '../shared/book.ts';
+import type { Character, Cue, Stage } from '../shared/story.ts';
 import type { Cast, Line, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
 import type { Brothers, Feelings } from './make/mood.ts';
@@ -24,6 +26,8 @@ type Json = {
   cast: string[];
   /** Whether Sarvam found nothing wrong with it. */
   safe: boolean;
+  /** Only of an uploaded book: what others may know of it, and the number of the section after this one. */
+  book: BookOfTelling & { next?: number };
 };
 
 type Binary = 'voice.mp3' | 'picture' | 'speech.mp3' | `cast-${string}`;
@@ -70,31 +74,56 @@ export async function writeJsonOnce<K extends keyof Json & string>(
 }
 
 /**
- * What was made for everyone who reads a book is under b/<book id>/. Each name ends in a hash of the text it was made
- * from, so a book that is corrected or cut again never gets what no longer fits.
+ * Whatever belongs to a book is under b/<book id>/. For a book on the shelf that is only what was made for everyone who
+ * reads it. What was made from its text has a hash of that text in its name, so a book that is corrected or cut again
+ * never gets what no longer fits.
  */
 type BookJson = {
   /** One piece of a page in another language, line by line. Null where the model mixed them up. */
   [piece: `page-${string}`]: InTurn;
   /** What a word means in one sentence. */
   [meaning: `word-${string}`]: string;
+
+  /* Only of an uploaded book: the same files that a book on the shelf has in stories/<id>/. */
+  book: Book;
+  [chapter: `chapter-${number}`]: Chapter;
+  /** Written once the section is prepared. It can be told from then on. */
+  [cue: `cue-${number}`]: Cue;
+  [stage: `stage-${number}`]: Stage;
+  cast: Character[];
 };
 
-export async function readForAll<K extends keyof BookJson & string>(media: R2Bucket, book: string, name: K) {
-  const file = await media.get(`b/${book}/${name}.json`);
+const bookFolder = (book: string) => `b/${book}/`;
+
+export async function readBookFile<K extends keyof BookJson & string>(
+  media: R2Bucket,
+  book: string,
+  name: K,
+) {
+  const file = await media.get(`${bookFolder(book)}${name}.json`);
   return file ? file.json<BookJson[K]>() : null;
 }
 
-export async function saveForAll<K extends keyof BookJson & string>(
+export async function saveBookFile<K extends keyof BookJson & string>(
   media: R2Bucket,
   book: string,
   name: K,
   value: BookJson[K],
 ): Promise<BookJson[K]> {
-  await media.put(`b/${book}/${name}.json`, JSON.stringify(value), {
+  await media.put(`${bookFolder(book)}${name}.json`, JSON.stringify(value), {
     httpMetadata: { contentType: 'application/json' },
   });
   return value;
+}
+
+/** The numbers of the chapters or cues that an uploaded book has, and how many bytes they take together. */
+export async function numbered(media: R2Bucket, book: string, kind: 'chapter' | 'cue') {
+  const prefix = `${bookFolder(book)}${kind}-`;
+  const files = await everyFile(media, prefix);
+  return {
+    numbers: new Set(files.map(({ key }) => Number.parseInt(key.slice(prefix.length), 10))),
+    bytes: files.reduce((sum, { size }) => sum + size, 0),
+  };
 }
 
 export async function readFile(media: R2Bucket, id: string, name: Binary): Promise<ArrayBuffer | null> {
@@ -115,21 +144,36 @@ export async function copyFile(media: R2Bucket, name: Binary, from: string, to: 
 export const castAddresses = (id: string, characters: string[]): Cast =>
   Object.fromEntries(characters.map((character) => [character, `/api/media/${id}/cast-${character}`]));
 
-export async function removeAll(media: R2Bucket, id: string) {
+async function everyFile(media: R2Bucket, prefix: string): Promise<R2Object[]> {
+  const files: R2Object[] = [];
   let cursor: string | undefined;
   do {
-    const page = await media.list({ prefix: folder(id), cursor });
-    if (page.objects.length) await media.delete(page.objects.map((o) => o.key));
+    const page = await media.list({ prefix, cursor });
+    files.push(...page.objects);
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return files;
+}
+
+async function removeFiles(media: R2Bucket, prefix: string) {
+  const keys = (await everyFile(media, prefix)).map(({ key }) => key);
+  // R2 deletes at most 1,000 at a time.
+  for (let i = 0; i < keys.length; i += 1000) await media.delete(keys.slice(i, i + 1000));
+}
+
+export const removeAll = (media: R2Bucket, id: string) => removeFiles(media, folder(id));
+export const removeBookFiles = (media: R2Bucket, book: string) => removeFiles(media, bookFolder(book));
+
+/** The names of the folders right under this one that start with `start`, a page at a time. */
+async function* foldersIn(media: R2Bucket, parent: string, start = ''): AsyncGenerator<string[]> {
+  let cursor: string | undefined;
+  do {
+    const page = await media.list({ prefix: parent + start, delimiter: '/', cursor });
+    yield page.delimitedPrefixes.map((folder) => folder.slice(parent.length, -1));
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
 }
 
-/** The ids of every telling that has files, a page at a time. */
-export async function* tellingsWithFiles(media: R2Bucket): AsyncGenerator<string[]> {
-  let cursor: string | undefined;
-  do {
-    const page = await media.list({ prefix: 't/', delimiter: '/', cursor });
-    yield page.delimitedPrefixes.map((prefix) => prefix.slice('t/'.length, -1));
-    cursor = page.truncated ? page.cursor : undefined;
-  } while (cursor);
-}
+/** The ids of every telling, and of every uploaded book, that has files. */
+export const tellingsWithFiles = (media: R2Bucket) => foldersIn(media, 't/');
+export const uploadsWithFiles = (media: R2Bucket) => foldersIn(media, 'b/', 'u_');

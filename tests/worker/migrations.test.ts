@@ -3,9 +3,11 @@ import { expect, it } from 'vitest';
 import { pots, reserve } from '../../worker/db/spending.ts';
 import './helpers.ts';
 
-/** What 0003_books.sql does to the pots of an app that is already live. The database here has every migration. */
-const [addPot = '', lowerPublic = ''] =
-  env.MIGRATIONS.find(({ name }) => name === '0003_books.sql')?.queries.slice(-2) ?? [];
+/** What is done to the pots of an app that is already live. The database here has every migration. */
+const lastOf = (file: string, count: number) =>
+  env.MIGRATIONS.find(({ name }) => name === file)?.queries.slice(-count) ?? [];
+const [addPot = '', lowerPublic = ''] = lastOf('0003_books.sql', 2);
+const [addUploads = ''] = lastOf('0004_uploads.sql', 1);
 
 const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
 async function moved(used: number, cap: number) {
@@ -16,16 +18,19 @@ async function moved(used: number, cap: number) {
   return pot('sarvam:public');
 }
 
-it('adds a pot for translation, and lowers the public one', async () => {
+it('adds pots for translation and uploads, and lowers the public one', async () => {
   expect(await pot('sarvam:public')).toMatchObject({ dayCap: 5000, totalCap: 35_000 });
-  expect(await pot('sarvam:translation')).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
+  for (const id of ['sarvam:translation', 'sarvam:uploads'])
+    expect(await pot(id)).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
 });
 
 it('opens no new pot while the owner has stopped all spending', async () => {
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:translation'`).run();
+  await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:uploads'`).run();
   await env.DB.prepare('UPDATE pots SET enabled=0').run();
-  await env.DB.prepare(addPot).run();
+  await env.DB.batch([env.DB.prepare(addPot), env.DB.prepare(addUploads)]);
   expect(await pot('sarvam:translation')).toMatchObject({ enabled: 0 });
+  expect(await pot('sarvam:uploads')).toMatchObject({ enabled: 0 });
   await env.DB.prepare('UPDATE pots SET enabled=1').run();
 });
 

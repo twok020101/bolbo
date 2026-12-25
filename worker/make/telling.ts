@@ -3,8 +3,10 @@ import { shiftWords } from '../../shared/cut.ts';
 import { ANSWER_PIECE } from '../../shared/limits.ts';
 import type { Cue } from '../../shared/story.ts';
 import { ANSWER, type Line, type Telling, type Word } from '../../shared/telling.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { folder, readJson, writeJsonOnce } from '../files.ts';
 import type { Work } from '../paid/index.ts';
+import { copyBook } from '../uploads.ts';
 import { NOTHING } from './allowed.ts';
 import { linesByKeywords } from './keywords.ts';
 import { languageOf } from './language.ts';
@@ -28,6 +30,8 @@ export async function makeTelling(
   const saved = await readJson(env.MEDIA, id, 'telling');
   if (saved) return saved;
 
+  // Before the telling itself, so that nobody ever gets one without the other.
+  if (isUpload(story)) await copyBook(env, telling, cue);
   const { cuts, secs, loud, answerAt, answerText, text } = made;
   const end = answerAt ?? secs;
   const heard = text ? spread(text, 0, end) : await wordsOf(work, made.pieces);

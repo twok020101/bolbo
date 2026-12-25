@@ -186,20 +186,22 @@ function findThing(answer: string) {
 
 /* Prism */
 
-/** Which questions get a yes when these words are in the telling. */
+/** Which questions get a yes when these words are in the telling, or in what is asked about with it. */
 const HEARD: [words: RegExp, questions: string[]][] = [
+  [/अश्लील|obscene/, ['sexual']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],
 ];
 
-type Decision = { state: { telling?: string }; questions: object };
+type Decision = { state: object; questions: object };
 
 async function decide({ state, questions }: Decision, signal: RequestInit['signal']): Promise<Response> {
   const wrong = await inTrouble('prism', signal, { answers: {} });
   if (wrong) return wrong;
   const noul = trouble.get('prism') === 'empty' ? 0.5 : 0.02;
-  const yes = HEARD.flatMap(([words, ids]) => (words.test(state.telling ?? '') ? ids : []));
+  const said = JSON.stringify(state);
+  const yes = HEARD.flatMap(([words, ids]) => (words.test(said) ? ids : []));
   const answers = Object.keys(questions).map((id) => [
     id,
     { type: 'noul', noul: yes.includes(id) ? 0.9 : noul },

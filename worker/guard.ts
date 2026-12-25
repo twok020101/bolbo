@@ -5,9 +5,10 @@ import { createMiddleware } from 'hono/factory';
 import { HTTPException } from 'hono/http-exception';
 import { matchedRoutes } from 'hono/route';
 import { validator } from 'hono/validator';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { Refusal } from '../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
+import { CHAPTER_BYTES, LIST_BYTES } from '../shared/upload.ts';
 import { addPerson, personByToken } from './db/people.ts';
 import type { Pot } from './db/spending.ts';
 import type { App, Person } from './env.ts';
@@ -77,11 +78,16 @@ export const fromOurPages = createMiddleware(async (c, next) => {
 const atMost = (maxSize: number) => bodyLimit({ maxSize, onError: (c) => refuse(c, 'bad') });
 const sizedVoice = atMost(VOICE_BYTES);
 const sizedPiece = atMost(PIECE_BYTES);
+const sizedChapter = atMost(CHAPTER_BYTES);
+const sizedList = atMost(LIST_BYTES);
 const sizedJson = atMost(64_000);
 
 export const sized = createMiddleware(async (c, next) => {
-  if (c.req.path.endsWith('/voice')) return sizedVoice(c, next);
-  return c.req.path.includes('/pieces/') ? sizedPiece(c, next) : sizedJson(c, next);
+  const { path } = c.req;
+  if (path.endsWith('/voice')) return sizedVoice(c, next);
+  if (path.includes('/pieces/')) return sizedPiece(c, next);
+  if (path.includes('/chapters/')) return sizedChapter(c, next);
+  return path === '/api/books' ? sizedList(c, next) : sizedJson(c, next);
 });
 
 /** Reads the body as JSON of this shape. Anything else is refused. */
@@ -91,9 +97,18 @@ export const json = <T extends z.ZodType>(shape: T) =>
     return read.success ? read.data : refuse(c, 'bad');
   });
 
+/** One line that others will see: no control characters, or the invisible ones that turn the text around them backwards. */
+export const oneLine = (letters: number) =>
+  z
+    .string()
+    .trim()
+    .normalize('NFC')
+    .max(letters)
+    .regex(/^[^\p{Cc}\p{Cs}\u2028-\u202e\u2066-\u2069]*$/u);
+
 /* How often */
 
-type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS';
+type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS';
 
 /** An IPv6 home has billions of addresses, so it is counted by the first half, which is the home. */
 function network(c: Context): string {
@@ -120,6 +135,9 @@ export async function isSecret(secret: string | undefined, given: string): Promi
 const isLocal = (c: Context) => new URL(c.req.url).hostname === 'localhost';
 const cookieName = (c: Context) => (isLocal(c) ? 'bolbo' : '__Host-bolbo');
 
+/** The cookie is never renewed, so after this time nobody can be that person again. In milliseconds. */
+export const COOKIE_LIFE = 30 * 24 * 3600_000;
+
 /** Makes a new person and gives this browser the cookie. Only its hash is kept. */
 export async function join(c: Context<App>, pot: Pot): Promise<Person> {
   const token = randomToken(32);
@@ -129,7 +147,7 @@ export async function join(c: Context<App>, pot: Pot): Promise<Person> {
     httpOnly: true,
     secure: !isLocal(c),
     sameSite: 'Lax',
-    maxAge: 30 * 24 * 3600,
+    maxAge: COOKIE_LIFE / 1000,
   });
   return person;
 }

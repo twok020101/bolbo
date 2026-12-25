@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { describe, expect, it, vi } from 'vitest';
 import type { FamilyVideo, Feed, Me, TellingView } from '../../shared/api.ts';
 import worker from '../../worker/index.ts';
+import { NEW_BOOK, prepare, share, TEXT, tell, upload } from './an-upload.ts';
 import { Browser, filesOf, joinFamily, person, told, VOICE } from './helpers.ts';
 
 /** The most important tests here: who may see, hear or change what. */
@@ -37,8 +38,23 @@ const addresses = (id: string): [string, string, object?][] => [
   ['DELETE', `/api/tellings/${id}`],
 ];
 
-async function expectNothing(browser: Browser, id: string) {
-  for (const [method, path, extra] of addresses(id))
+/** Everything that can be asked about one uploaded book. */
+const bookAddresses = (id: string): [string, string, object?][] => [
+  ['GET', `/api/books/${id}`],
+  ['GET', `/api/books/${id}/chapters/1`],
+  ['PUT', `/api/books/${id}/chapters/1`, { json: TEXT[0] }],
+  ['POST', `/api/books/${id}/sections/101/hi`],
+  [
+    'POST',
+    `/api/books/${id}/sections/101/word`,
+    { json: { block: 1, sentence: 0, word: 'coat', lang: 'hi' } },
+  ],
+  ['DELETE', `/api/books/${id}`],
+  ['PUT', `/api/admin/books/${id}`, { json: { state: 'approved' } }],
+];
+
+async function expectNothing(browser: Browser, id: string, asked = addresses) {
+  for (const [method, path, extra] of asked(id))
     expect(`${method} ${path} ${await browser.status(method, path, extra)}`).toBe(`${method} ${path} 404`);
 }
 
@@ -78,6 +94,46 @@ describe('a stranger', () => {
     const { film } = await new Browser().read<FamilyVideo>(`/api/tellings/${id}/answers`);
     expect(film.map((telling) => telling.id)).toEqual([id]);
     await expectNothing(new Browser(), answer);
+  });
+});
+
+describe('an uploaded book', () => {
+  it('is there for its owner alone, whoever has told, seen or approved it', async () => {
+    const [owner, uncle, viewer] = [await person('मीरा'), await person('चाचा'), await person()];
+    const book = await upload(owner);
+    await prepare(book, 101);
+    const family = await tell(owner, book, 101);
+    await share(owner, family, 'family');
+    await joinFamily(owner, uncle);
+    const post = await tell(owner, book, 102);
+    await share(owner, post);
+    await expectNothing(viewer, post);
+    await expectNothing(uncle, post);
+
+    const strangers = [new Browser(), viewer, uncle];
+    for (const browser of strangers) await expectNothing(browser, book, bookAddresses);
+    const headers = { 'x-admin-key': 'test-admin' };
+    await owner.send('PUT', `/api/admin/books/${book}`, { headers, json: { state: 'approved' } });
+    expect(await viewer.status('GET', `/api/tellings/${post}`)).toBe(200);
+    for (const browser of strangers) await expectNothing(browser, book, bookAddresses);
+
+    expect(await new Browser().status('GET', '/api/books')).toBe(404);
+    expect(await new Browser().status('POST', '/api/books', { json: NEW_BOOK })).toBe(404);
+    expect(await uncle.read('/api/books')).toEqual([]);
+    expect(await owner.status('GET', `/api/books/${book}/chapters/1`)).toBe(200);
+  });
+
+  it('is not even there for its owner once it is deleted', async () => {
+    const owner = await person();
+    const book = await upload(owner);
+    await owner.send('DELETE', `/api/books/${book}`);
+    await expectNothing(owner, book, bookAddresses);
+  });
+
+  it('can only be looked into by the owner of Bolbo with the key', async () => {
+    await upload(await person());
+    const reply = await new Browser().send('GET', '/api/admin');
+    expect([reply.status, await reply.json()]).toEqual([404, { error: 'gone' }]);
   });
 });
 

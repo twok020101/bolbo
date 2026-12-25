@@ -1,10 +1,9 @@
 import type { TranslatedSection } from '../../shared/api.ts';
 import type { Language } from '../../shared/languages.ts';
 import { countWords } from '../../shared/sentences.ts';
-import type { Bindings } from '../env.ts';
-import { readForAll, saveForAll } from '../files.ts';
+import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
-import { PRICE } from '../paid/index.ts';
+import { type BookWork, PRICE } from '../paid/index.ts';
 import { type BookLine, howToSayIt, type InTurn } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
@@ -52,7 +51,7 @@ function piecesOf(lines: BookLine[]): BookLine[][] {
 
 /** Refuses only when nothing at all could be translated. Otherwise what is missing stays as the writer wrote it. */
 export async function translateSection(
-  env: Bindings,
+  work: BookWork,
   section: SectionText,
   lang: Language,
 ): Promise<TranslatedSection> {
@@ -64,7 +63,7 @@ export async function translateSection(
     try {
       // Each time around, at least one paragraph is done.
       while (rest.length > 0) {
-        const answers = await translatePiece(env, section, lang, lines, rest);
+        const answers = await translatePiece(work, section, lang, lines, rest);
         for (const [i, line] of rest.entries()) if (answers[i]) said.set(line, answers[i]);
         rest = rest.filter((line) => !said.has(line));
       }
@@ -91,12 +90,13 @@ export async function translateSection(
 }
 
 async function translatePiece(
-  env: Bindings,
+  work: BookWork,
   { book, n }: SectionText,
   lang: Language,
   lines: BookLine[],
   piece: BookLine[],
 ): Promise<InTurn> {
+  const { MEDIA } = work.env;
   const start = piece[0] ? lines.indexOf(piece[0]) : 0;
   const before = lines
     .slice(Math.max(0, start - 2), start)
@@ -105,15 +105,15 @@ async function translatePiece(
   const question = howToSayIt(piece, lang, {
     title: book.title.en,
     before,
-    names: cueOf(book.id, n)?.names,
+    names: (await cueOf(work.env, book.id, n))?.names,
   });
   const name = `page-${lang}-${await hashed(piece.map(({ text }) => text).join('\n'))}` as const;
   return askInTurn(
-    { env, book: book.id, pot: 'translation' },
+    work,
     name,
     question,
-    () => readForAll(env.MEDIA, book.id, name),
-    (answer) => saveForAll(env.MEDIA, book.id, name, answer),
+    () => readBookFile(MEDIA, book.id, name),
+    (answer) => saveBookFile(MEDIA, book.id, name, answer),
     PRICE.translate,
   );
 }

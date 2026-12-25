@@ -1,4 +1,5 @@
 import type { AdminPage } from '../../shared/admin.ts';
+import { holdForBook } from './books.ts';
 import { startOfToday } from './common.ts';
 
 /** What the owner sees and decides on the admin page. */
@@ -8,13 +9,14 @@ const LOOK = `(t.audience='everyone' OR t.review='removed')`;
 
 export type PostRow = Omit<AdminPage['posts'][number], 'words'>;
 
-/** Waiting ones first, then reported ones, then the newest. */
+/** Waiting ones first, then reported ones, then the newest. Those that wait only for their book are counted there. */
 export async function posts(db: D1Database): Promise<PostRow[]> {
   const { results } = await db
     .prepare(
-      `SELECT t.id, coalesce(p.name,'') AS name, t.story, t.part, t.audience, t.review, t.shared_at AS at,
+      `SELECT t.id, coalesce(p.name,'') AS name, coalesce(b.title, t.story) AS story, t.part, t.audience, t.review, t.shared_at AS at,
          (SELECT count(*) FROM taps x WHERE x.telling_id=t.id AND x.kind='report') AS reports
-       FROM tellings t JOIN people p ON p.id=t.person_id WHERE ${LOOK}
+       FROM tellings t JOIN people p ON p.id=t.person_id LEFT JOIN books b ON b.id=t.story
+       WHERE ${LOOK} AND NOT (t.review='held' AND t.waits=1)
        ORDER BY t.review='held' DESC, reports DESC, t.shared_at DESC LIMIT 50`,
     )
     .all<PostRow>();
@@ -25,10 +27,11 @@ export async function mayLook(db: D1Database, id: string): Promise<boolean> {
   return (await db.prepare(`SELECT 1 FROM tellings t WHERE t.id=?1 AND ${LOOK}`).bind(id).first()) !== null;
 }
 
-/** False when it isn't one that the owner may look at. */
+/** False when it isn't one that the owner may look at. An approved one still waits for its book, if that is new. */
 export async function decide(db: D1Database, id: string, review: 'approved' | 'removed'): Promise<boolean> {
   const sql = `UPDATE tellings AS t SET review=?2 WHERE t.id=?1 AND ${LOOK} RETURNING id`;
-  return (await db.prepare(sql).bind(id, review).first()) !== null;
+  const [decided] = await db.batch([db.prepare(sql).bind(id, review), holdForBook(db, id)]);
+  return decided?.results.length === 1;
 }
 
 export async function countToday(db: D1Database): Promise<AdminPage['today']> {

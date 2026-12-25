@@ -12,6 +12,7 @@ import { media } from './routes/media.ts';
 import { pages } from './routes/pages.ts';
 import { people } from './routes/people.ts';
 import { tellings } from './routes/tellings.ts';
+import { uploads } from './routes/uploads.ts';
 
 const app = new Hono<App>();
 
@@ -19,12 +20,15 @@ app.use(secured);
 app.use('/api/*', logged, fromOurPages, sized, who);
 app.on('PUT', ['/api/tellings/:id/pieces/:n', '/api/tellings/:id/voice'], limited('UPLOADS'));
 app.use('/api/tellings/:id/:tap{heart|ask|report}', limited('TAPS'));
-app.use('/api/books/*', limited('TRANSLATIONS'));
+app.use('/api/books/:id/sections/*', limited('TRANSLATIONS'));
+app.on('POST', '/api/books', limited('NEW_BOOKS'));
+app.on('PUT', '/api/books/:id/chapters/:n', limited('CHAPTERS'));
 
 app.get('/api/health', (c) => c.json({ ok: true, ai: c.env.AI, version: c.env.VERSION.id }));
 app.route('/api/me', me);
 app.route('/api', make);
 app.route('/api/tellings', tellings);
+app.route('/api/books', uploads);
 app.route('/api/books', books);
 app.route('/api/feed', feed);
 app.route('/api/people', people);

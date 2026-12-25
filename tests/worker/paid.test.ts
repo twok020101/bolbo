@@ -157,7 +157,7 @@ it('refuses to run for real without a key, instead of making things up', async (
 });
 
 describe('a step of a book', () => {
-  const newBook = (): BookWork => ({ env, book: crypto.randomUUID(), pot: 'translation' });
+  const newBook = (): BookWork => ({ env, book: crypto.randomUUID(), pots: ['translation'] });
 
   it('is paid for once, from a pot of its own', async () => {
     const work = newBook();

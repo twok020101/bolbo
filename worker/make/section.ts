@@ -1,15 +1,24 @@
 import { type Book, chapterOf, type Spot, sectionOf, sectionsIn, sentencesOf } from '../../shared/book.ts';
-import { bookOf, loadChapter } from '../stories.ts';
+import type { Bindings } from '../env.ts';
+import { bookFor, loadChapter } from '../stories.ts';
 
 /** A section with its text: the sentences of each block, the first of which is at `from` in its chapter. */
 export type SectionText = { book: Book; n: number; from: Spot; blocks: string[][] };
 
-/** Undefined when there is no such section, or no text of it in one language that the others could be made from. */
-export async function sectionText(id: string, n: number): Promise<SectionText | undefined> {
-  const book = bookOf(id);
+/**
+ * Undefined when `me` may not open that book, when it has no such section, or no text in one language that the others
+ * could be made from.
+ */
+export async function sectionText(
+  env: Bindings,
+  me: string,
+  id: string,
+  n: number,
+): Promise<SectionText | undefined> {
+  const book = await bookFor(env, me, id);
   const section = book && sectionOf(book, n);
   if (!section) return;
-  const chapter = await loadChapter(id, chapterOf(n));
+  const chapter = await loadChapter(env, id, chapterOf(n));
   if (!chapter) return;
 
   const inChapter = sectionsIn(book, chapterOf(n));
