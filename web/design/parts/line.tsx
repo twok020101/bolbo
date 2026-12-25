@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { useLang } from '../../session.ts';
 import { words } from '../../words.ts';
 import { Button } from './buttons.tsx';
+import { useKeyboard } from './keyboard.ts';
 import './field.css';
 
 type Props = {
@@ -10,14 +11,16 @@ type Props = {
   hint?: string;
   letters: number;
   autocomplete?: 'nickname';
+  /** A tap brought them here, so the keyboard comes too. */
+  tapped: boolean;
   onLine: (line: string) => void;
 };
 
 /** One line to type, and OK. */
-export function LineField({ label, hint, letters, autocomplete, onLine }: Props) {
+export function LineField({ label, hint, letters, autocomplete, tapped, onLine }: Props) {
   const [line, setLine] = useState('');
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => input.current?.focus(), []);
+  const box = useKeyboard<HTMLInputElement>(tapped);
+  const { name, tapToType } = words[useLang()];
   return (
     <form
       class="b-field"
@@ -29,17 +32,17 @@ export function LineField({ label, hint, letters, autocomplete, onLine }: Props)
       <label>
         {!hint && label}
         <input
-          ref={input}
+          ref={box}
           type="text"
           aria-label={hint && label}
-          placeholder={hint}
+          placeholder={tapped ? hint : tapToType}
           maxLength={letters}
           autocomplete={autocomplete ?? 'off'}
           value={line}
           onInput={(event) => setLine(event.currentTarget.value)}
         />
       </label>
-      <Button submit>{words[useLang()].name.ok}</Button>
+      <Button submit>{name.ok}</Button>
     </form>
   );
 }

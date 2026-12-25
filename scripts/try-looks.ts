@@ -144,7 +144,7 @@ async function film(example: Example, { look, glasses }: Decided, name: string):
     await onceJson(`${name}.lines.json`, async () => {
       const sentences = splitSentences(words);
       const texts = sentences.map(({ text }) => text);
-      const scenes = await askNow(whichScenes(part, texts));
+      const scenes = await askNow(whichScenes(part, texts, false));
       return watchable(
         sentences.map(({ from, to }, i) => ({ from, to, scene: scenes[`line_${i + 1}`] ?? 'teller' })),
         words,

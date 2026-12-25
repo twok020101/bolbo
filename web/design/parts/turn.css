@@ -27,6 +27,10 @@
   height: min(100%, 560px);
   margin-inline: auto;
 }
+/* He stands on the fold, so his rod ends behind it. */
+.b-turn .b-asker .b-actor .rod {
+  height: calc(8% + var(--flap-height) / 2);
+}
 .b-turn .b-flap {
   flex: none;
 }

@@ -9,7 +9,8 @@ declare global {
 }
 
 export type MicProblem =
-  | 'blocked' // the person or the phone said no
+  | 'refused' // the person said no, and the phone will ask them again
+  | 'blocked' // off in the settings of the phone or the browser
   | 'missing' // no microphone, or this browser can't record
   | 'busy' // a call or another app has it
   | 'unreadable'; // recorded, but this phone can't open its own recording
@@ -182,9 +183,19 @@ async function openMicrophone(): Promise<MediaStream> {
     });
   } catch (error) {
     const name = error instanceof DOMException ? error.name : '';
-    if (name === 'NotAllowedError' || name === 'SecurityError') throw new MicError('blocked', error);
+    if (name === 'NotAllowedError' || name === 'SecurityError')
+      throw new MicError((await asksAgain()) ? 'refused' : 'blocked', error);
     if (name === 'NotFoundError' || name === 'OverconstrainedError') throw new MicError('missing', error);
     throw new MicError('busy', error);
+  }
+}
+
+/** Safari asks again after a no. Chrome only does so when its question was closed without an answer. */
+async function asksAgain(): Promise<boolean> {
+  try {
+    return (await navigator.permissions.query({ name: 'microphone' })).state === 'prompt';
+  } catch {
+    return false; // This browser can't tell.
   }
 }
 

@@ -39,7 +39,7 @@ export function Answer({ story, part, forFamily, thing, answered, offline, onSai
   const question = useCue(story, part)?.question[lang];
   const consent = useConsent();
   const [answer, setAnswer] = useState(answered);
-  const [typing, setTyping] = useState(false);
+  const [typing, setTyping] = useState<{ tapped: boolean }>();
   const [note, setNote] = useState<string>();
 
   const say = (said?: Said) => {
@@ -52,7 +52,7 @@ export function Answer({ story, part, forFamily, thing, answered, offline, onSai
       onTake: (take, said) => (isHeard(said) ? say(take) : setNote(text.notHeard)),
       onProblem(why) {
         setNote(tell.noMic[why]);
-        setTyping(true);
+        setTyping({ tapped: false });
       },
     },
   );
@@ -76,13 +76,13 @@ export function Answer({ story, part, forFamily, thing, answered, offline, onSai
       <Closer onClose={onClose} />
       <Prompt sub={note ?? (forFamily && text.onlyFamily)}>{question}</Prompt>
       {typing && !answer && question && (
-        <LineField label={question} hint={text.hint} letters={ANSWER_LETTERS} onLine={inTap} />
+        <LineField label={question} hint={text.hint} letters={ANSWER_LETTERS} {...typing} onLine={inTap} />
       )}
       <Asker story={story} part={part} answered={answer !== undefined}>
         {showCard && <AnswerCard said={typed ?? '…'} thing={thing} />}
       </Asker>
       <VoiceButton
-        away={typing || answer !== undefined}
+        away={typing !== undefined || answer !== undefined}
         disabled={mic.at === 'opening' || mic.at === 'closing'}
         voice={recorder}
         onClick={() => (recorder ? finish() : consent.first(talk))}
@@ -95,7 +95,9 @@ export function Answer({ story, part, forFamily, thing, answered, offline, onSai
         <Foot>
           {recorder && tell.listening}
           {mic.at === 'closed' && !typing && (
-            <TextButton onClick={() => consent.first(() => setTyping(true))}>{text.type}</TextButton>
+            <TextButton onClick={() => consent.first(() => setTyping({ tapped: true }))}>
+              {text.type}
+            </TextButton>
           )}
           {mic.at === 'closed' && !forFamily && <TextButton onClick={() => inTap()}>{text.skip}</TextButton>}
         </Foot>

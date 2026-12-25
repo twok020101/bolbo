@@ -72,6 +72,7 @@ for (const { id, telling, answer, things } of cases) {
     whichScenes(
       part,
       telling.map(([sentence]) => sentence),
+      false,
     ),
   );
   for (const [i, [sentence, ...fit]] of telling.entries()) {
@@ -81,7 +82,7 @@ for (const { id, telling, answer, things } of cases) {
     else console.log(`  ${scene} instead of ${fit.join(' or ')}: ${sentence}`);
   }
 
-  const reply = await askNow(whichThing(part.question.en, answer));
+  const reply = await askNow(whichThing(part.question.en, answer, false));
   const { name } = reply ? allowedThing(answer, reply) : { name: '' };
   const isRight = things.length ? things.some((thing) => name.includes(thing)) : name === '';
   if (isRight) rightThings++;

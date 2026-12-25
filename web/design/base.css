@@ -13,6 +13,10 @@ body {
   margin: 0;
   background: var(--sky);
 }
+/* Watch, whose top line is ink. ground.ts says which screen it is. */
+body[data-ground="ink"] {
+  background: var(--ink);
+}
 .b-app {
   position: relative;
   height: 100%;
@@ -24,16 +28,16 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* No weight, so that any class wins over these. */
-:where(h1, h2, p, ul, figure, form) {
+/* No weight, so that any class wins over these. Only in the app: the owner's page keeps the browser's own buttons. */
+:where(.b-app) :where(h1, h2, p, ul, figure, form) {
   margin: 0;
   padding: 0;
 }
-:where(button, input) {
+:where(.b-app) :where(button, input) {
   font: inherit;
   color: inherit;
 }
-:where(button) {
+:where(.b-app) :where(button) {
   margin: 0;
   padding: 0;
   border: 0;
@@ -41,7 +45,7 @@ body {
   cursor: pointer;
   touch-action: manipulation;
 }
-:where(img, svg) {
+:where(.b-app) :where(img, svg) {
   display: block;
 }
 [hidden] {

@@ -45,7 +45,7 @@ export function AnswerToo({ to, onShared, onClose }: Props) {
       ) : me && !naming.busy ? (
         <>
           <Heading note={text.answer.onlyFamily}>{text.family.join}</Heading>
-          <NameField onName={rename} />
+          <NameField tapped={false} onName={rename} />
         </>
       ) : (
         <NotYet why={why} onAgain={again} />
