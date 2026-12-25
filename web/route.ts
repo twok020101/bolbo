@@ -55,8 +55,18 @@ addEventListener('popstate', () => route.set(toRoute(location)));
 export const useRoute = route.use;
 export const routeNow = route.get;
 
+/** Kept with an address that was opened from another screen of the app. */
+const FROM_INSIDE = 'from inside';
+
 /** `replace` keeps the back button on the screen before this one. */
 export function go(to: Route, { replace = false } = {}) {
-  history[replace ? 'replaceState' : 'pushState'](null, '', toPath(to));
+  if (replace) history.replaceState(history.state, '', toPath(to));
+  else history.pushState(FROM_INSIDE, '', toPath(to));
   route.set(to);
+}
+
+/** Closes a screen: back to where they came from, or to `home` for someone who opened its address directly. */
+export function leave(home: Route) {
+  if (history.state === FROM_INSIDE) history.back();
+  else go(home, { replace: true });
 }

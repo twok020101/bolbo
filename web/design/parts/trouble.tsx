@@ -28,6 +28,9 @@ export const TryAgain = ({ why, onAgain }: { why: Missing } & Again) => (
   </Trouble>
 );
 
+/** A piece of the app itself could not be fetched. Opening the page again also finds a newer Bolbo. */
+export const NotLoaded = () => <TryAgain why="offline" onAgain={() => location.reload()} />;
+
 /** Stands where the content will be: a word of patience, or why it isn't coming. */
 export function NotYet({ why, onAgain }: { why?: Missing } & Again) {
   const { wait } = words[useLang()].me;

@@ -1,41 +1,36 @@
 import type { ComponentChildren, Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Lang, Part, Stage, Story } from '../../../shared/story.ts';
+import { useLang } from '../../session.ts';
 import { pictureOf } from '../../stage/files.ts';
 import { bitsOf } from '../../stories.ts';
 import { words } from '../../words.ts';
-import { Flap, TextButton } from './buttons.tsx';
+import { Flap } from './buttons.tsx';
+import { OtherLang } from './lang.tsx';
 import './page.css';
 
 /** Which part this is, and the way to the other language. */
-export function PartBar({
+export const PartBar = ({
   part,
   parts,
-  lang,
   onLang,
 }: {
   part: number;
   parts: number;
-  lang: Lang;
-  onLang: (lang: Lang) => void;
-}) {
-  const other = lang === 'hi' ? 'en' : 'hi';
-  return (
-    <div class="b-bar">
-      <span>
-        <span class="b-parts" aria-hidden="true">
-          {Array.from({ length: parts }, (_, i) => (
-            <i key={i} data-on={i + 1 === part || undefined} />
-          ))}
-        </span>
-        {words[lang].part(part)}
+  onLang?: (lang: Lang) => void;
+}) => (
+  <div class="b-bar">
+    <span>
+      <span class="b-parts" aria-hidden="true">
+        {Array.from({ length: parts }, (_, i) => (
+          <i key={i} data-on={i + 1 === part || undefined} />
+        ))}
       </span>
-      <TextButton lang={other} onClick={() => onLang(other)}>
-        {words[lang].otherLang}
-      </TextButton>
-    </div>
-  );
-}
+      {words[useLang()].part(part)}
+    </span>
+    <OtherLang onLang={onLang} />
+  </div>
+);
 
 /** Space between a slip and the edge of the page. */
 const EDGE = 16;
@@ -115,6 +110,7 @@ export function Page({ story, part, lang, text, art, children, pageRef }: PagePr
                   {bit.word}
                 </button>
                 <output>{open === id && <Slip>{bit.meaning}</Slip>}</output>
+                {bit.after}
               </span>
             );
           })}

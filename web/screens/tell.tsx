@@ -6,7 +6,7 @@ import { Notice } from '../design/parts/notice.tsx';
 import { Foot, Prompt } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { WriteField } from '../design/parts/write.tsx';
-import { go } from '../route.ts';
+import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
 import { storyOf } from '../stories.ts';
@@ -20,12 +20,12 @@ import { Video } from './video.tsx';
 export function Tell({ story, part }: { story: string; part: number }) {
   const [step, setStep] = useState<Step>({ at: 'talk', fold: true });
   const text = words[useLang()];
-  const toPage = () => go({ at: 'read', story, part }, { replace: true });
+  const toPage = () => leave({ at: 'read', story, part });
   const talk = () => setStep({ at: 'talk' });
   const write = () => setStep({ at: 'type' });
 
   useEffect(() => {
-    if (!storyOf(story)?.tellable.includes(part)) go({ at: 'open' }, { replace: true });
+    if (!storyOf(story)?.tellable.includes(part)) go({ at: 'read', story, part }, { replace: true });
   }, [story, part]);
 
   useTellingsLeft(() => setStep((now) => (now.at === 'talk' ? { at: 'over', why: 'day' } : now)));

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { NotLoaded } from './design/parts/notice.tsx';
+import { NotLoaded } from './design/parts/trouble.tsx';
 
 /** Long enough for the first page to be read, and too short to have finished it. In milliseconds. */
 const HEAD_START = 3000;

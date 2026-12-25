@@ -100,8 +100,8 @@ for (const viewport of [
       await expect(page.getByRole('heading')).toBeVisible();
       expect(await tooWide('.b-open')).toBe(0);
       await choose(page, 'हिन्दी');
-      for (const part of [1, 2, 3]) {
-        await page.goto(`/read/bade-bhai-sahab/${part}`);
+      for (const part of ['bade-bhai-sahab/1', 'bade-bhai-sahab/2', 'bade-bhai-sahab/3', 'kabuliwala/1']) {
+        await page.goto(`/read/${part}`);
         await expect(page.getByRole('heading')).toBeVisible();
         expect(await tooWide('.b-scroll')).toBe(0);
       }
@@ -139,6 +139,15 @@ test('a page that is not there leads back into the story', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('There is no such page.');
   await page.getByRole('button', { name: 'Read Part 1' }).click();
   await expect(title(page, 'Bade Bhai Sahab')).toBeVisible();
+});
+
+test('closing the telling leads to its page, and so does a part that can’t be told yet', async ({ page }) => {
+  await begin(page, 'English');
+  await page.goto('/tell/bade-bhai-sahab/2');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page).toHaveURL('/read/bade-bhai-sahab/2');
+  await page.goto('/tell/kabuliwala/1');
+  await expect(page).toHaveURL('/read/kabuliwala/1');
 });
 
 test('without a connection, the page says so and waits', async ({ page, context }) => {

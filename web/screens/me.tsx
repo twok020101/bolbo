@@ -4,13 +4,14 @@ import { api } from '../api.ts';
 import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { HeartsRow } from '../design/parts/hearts.tsx';
+import { OtherLang } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Tile, Tiles } from '../design/parts/tile.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
-import { newHearts, sawHearts, setLang, useLang } from '../session.ts';
+import { newHearts, sawHearts, useLang } from '../session.ts';
 import { titleOf } from '../stories.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
@@ -64,7 +65,6 @@ export function Me() {
 
 function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAll: () => void }) {
   const lang = useLang();
-  const otherLang = lang === 'hi' ? 'en' : 'hi';
   const text = words[lang];
   const [last] = ownStories(tellings);
   const next = nextPart(ownStories(tellings));
@@ -131,9 +131,7 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
         {last && !family[0] && (
           <TextButton onClick={() => go({ at: 'family' })}>{text.family.title}</TextButton>
         )}
-        <TextButton lang={otherLang} onClick={() => setLang(otherLang)}>
-          {text.otherLang}
-        </TextButton>
+        <OtherLang />
         {tellings.length > 0 && <TextButton onClick={onDeleteAll}>{text.me.deleteAll}</TextButton>}
       </Quiet>
     </>

@@ -3,9 +3,10 @@ import type { TellingView } from '../../shared/api.ts';
 import type { Lang, Story } from '../../shared/story.ts';
 import { api } from '../api.ts';
 import { Button, TextButton } from '../design/parts/buttons.tsx';
-import { Notice, NotLoaded } from '../design/parts/notice.tsx';
+import { Notice } from '../design/parts/notice.tsx';
 import { Page, PageEnd, PartBar } from '../design/parts/page.tsx';
 import { Places } from '../design/parts/top.tsx';
+import { NotLoaded } from '../design/parts/trouble.tsx';
 import { goToPlace, placeIn } from '../place.ts';
 import { go } from '../route.ts';
 import { keepReading, placeKept, setLang, useLang, useReading } from '../session.ts';
@@ -34,7 +35,7 @@ export function Read({ story: id, part, from }: { story: string; part: number; f
         <Text story={story} part={part} from={from} {...page} />
       ) : (
         <>
-          <PartBar part={part} parts={story.parts} lang={lang} onLang={setLang} />
+          <PartBar part={part} parts={story.parts} />
           <div class="b-page" />
         </>
       )}
@@ -54,7 +55,7 @@ function Text({ story, part, from, text, art }: { story: Story; part: number; fr
 
   return (
     <>
-      <PartBar part={part} parts={story.parts} lang={lang} onLang={onLang} />
+      <PartBar part={part} parts={story.parts} onLang={onLang} />
       <div class="b-scroll" ref={scroller}>
         <Page story={story} part={part} lang={lang} text={text} art={art} pageRef={page}>
           {next && (

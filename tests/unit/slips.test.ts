@@ -14,6 +14,14 @@ it('finds every marked word, and loses nothing around it', () => {
   ]);
 });
 
+it('keeps what touches a marked word with it', () => {
+  expect(bitsOf('go home and play {gulli-danda|a street game with two sticks}!” I cry.')).toEqual([
+    'go home and play ',
+    { word: 'gulli-danda', meaning: 'a street game with two sticks', after: '!”' },
+    ' I cry.',
+  ]);
+});
+
 it('takes several words with one meaning', () => {
   expect(bitsOf('a {cut kite|a kite whose string has been cut} comes')).toEqual([
     'a ',

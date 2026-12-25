@@ -34,21 +34,10 @@ export function Places({ now, onInk }: { now?: Place; onInk?: boolean }) {
 }
 
 /** While someone is telling or answering, there is only the way out. */
-export function Closer({
-  label,
-  onVideo,
-  onClose,
-}: {
-  label?: string;
-  onVideo?: boolean;
-  onClose: () => void;
-}) {
-  return (
-    <div class="b-top" data-on={onVideo && 'video'}>
-      {label && <span class="label">{label}</span>}
-      <button type="button" class="close" onClick={onClose}>
-        {words[useLang()].close}
-      </button>
-    </div>
-  );
-}
+export const Closer = ({ onVideo, onClose }: { onVideo?: boolean; onClose: () => void }) => (
+  <div class="b-top" data-on={onVideo && 'video'}>
+    <button type="button" class="close" onClick={onClose}>
+      {words[useLang()].close}
+    </button>
+  </div>
+);

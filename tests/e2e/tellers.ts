@@ -1,15 +1,9 @@
 import { type APIRequestContext, expect, request } from '@playwright/test';
 import type { Me } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
+import { silence } from '../silence.ts';
 
 /** People with finished tellings, made through the app's own addresses and with fake AI. */
-
-/** A silent MP3, in frames of 36 ms. */
-function silence(secs: number): Buffer {
-  const frame = Buffer.alloc(36);
-  frame.set([0xff, 0xf3, 0x18, 0xc4]);
-  return Buffer.concat(new Array(Math.round(secs / 0.036)).fill(frame));
-}
 
 type Told = {
   part?: number;
@@ -45,7 +39,7 @@ export async function teller(name: string, address = '', browser?: APIRequestCon
     async tells({ part = 1, secs = 3, voice = 'none' }: Told = {}): Promise<string> {
       const id = crypto.randomUUID();
       const telling = `/tellings/${id}`;
-      const mp3 = { data: silence(secs), headers: { 'content-type': 'audio/mpeg' } };
+      const mp3 = { data: Buffer.from(silence(secs)), headers: { 'content-type': 'audio/mpeg' } };
       const told = { cuts: [], secs, loud: '' };
       await send('POST', '/tellings', { data: { id, story: 'bade-bhai-sahab', part, consent: CONSENT } });
       if (voice === 'none') {

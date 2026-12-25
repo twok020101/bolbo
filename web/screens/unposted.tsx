@@ -9,7 +9,7 @@ import { Sure } from '../design/parts/sure.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { Video } from '../design/parts/video.tsx';
-import { go } from '../route.ts';
+import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { titleOf } from '../stories.ts';
 import { useLoad, useWork } from '../wait.ts';
@@ -28,21 +28,21 @@ export function Unposted({ id }: { id: string }) {
   const [asking, setAsking] = useState(false);
   const work = useWork();
 
-  const leave = () => go({ at: 'me' }, { replace: true });
+  const toMe = () => leave({ at: 'me' });
   const post = (to: Exclude<Audience, 'me'>, name?: string) =>
     work.run(
       async () => {
         if (name) await api.rename(name);
         await api.share(id, to);
       },
-      () => (to === 'family' && !value?.isAnswer ? go({ at: 'family' }, { replace: true }) : leave()),
+      () => (to === 'family' && !value?.isAnswer ? go({ at: 'family' }, { replace: true }) : toMe()),
     );
   const choose = (to: Exclude<Audience, 'me'>) => (value?.named ? post(to) : setAudience(to));
 
   if (!value || work.why || asking) {
     return (
       <section class="b-screen">
-        <Closer onClose={leave} />
+        <Closer onClose={toMe} />
         {work.why ? (
           <TryAgain why={work.why} onAgain={work.forget} />
         ) : asking ? (
@@ -51,7 +51,7 @@ export function Unposted({ id }: { id: string }) {
             yes={text.me.delete}
             no={text.me.keep}
             wait={work.busy && text.me.wait}
-            onYes={() => work.run(() => api.remove(id), leave)}
+            onYes={() => work.run(() => api.remove(id), toMe)}
             onNo={() => setAsking(false)}
           />
         ) : (
@@ -66,7 +66,7 @@ export function Unposted({ id }: { id: string }) {
     <section class="b-screen">
       <Finished
         video={<Video film={[telling]} label={titleOf(telling.story, telling.part, lang)} />}
-        onClose={leave}
+        onClose={toMe}
       >
         <Beside>
           <Title>{isAnswer ? text.me.yourAnswer : text.video.choosing}</Title>

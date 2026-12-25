@@ -3,6 +3,7 @@ import { api } from '../api.ts';
 import { Button } from '../design/parts/buttons.tsx';
 import { FamilyFilms } from '../design/parts/family.tsx';
 import { Heading } from '../design/parts/heading.tsx';
+import { OtherLang } from '../design/parts/lang.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { Closer, Places } from '../design/parts/top.tsx';
 import { NotYet } from '../design/parts/trouble.tsx';
@@ -10,7 +11,7 @@ import { withYou } from '../film.ts';
 import { useFamilyLink } from '../link.ts';
 import { firstPart } from '../mine.ts';
 import { go } from '../route.ts';
-import { useLang } from '../session.ts';
+import { homeNow, useLang } from '../session.ts';
 import { useLoad } from '../wait.ts';
 import { words } from '../words.ts';
 import { AnswerToo } from './answer-too.tsx';
@@ -40,7 +41,7 @@ export function Invite({ token }: { token: string }) {
     if (value?.isMine) go({ at: 'family' }, { replace: true });
   }, [value]);
 
-  const leave = () => go({ at: 'open' });
+  const leave = () => go(homeNow());
   const { film, answer } = value?.videos[shown] ?? {};
   const [asked] = film ?? [];
 
@@ -77,7 +78,10 @@ export function Invite({ token }: { token: string }) {
   return (
     <section class="b-screen">
       {answer ? <Places /> : <Closer onClose={leave} />}
-      <Heading note={answer ? (link.note ?? text.family.who) : text.answer.onlyFamily}>
+      <Heading
+        note={answer ? (link.note ?? text.family.who) : text.answer.onlyFamily}
+        aside={!answer && <OtherLang />}
+      >
         {answer ? text.family.title : text.family.asks(value.teller.name)}
       </Heading>
       <FamilyFilms

@@ -16,9 +16,6 @@ const lang = newStore<Lang>(
 );
 document.documentElement.lang = lang.get();
 
-/** False on the very first visit. Then the opening screen asks. */
-export const hasChosenLang = () => localStorage.getItem(LANG) !== null;
-
 export const useLang = lang.use;
 
 export function setLang(next: Lang) {
@@ -44,6 +41,9 @@ const toRead = ({ story, part }: Reading): Route => ({ at: 'read', story, part }
 /** Where "Read" leads. */
 export const useReading = (): Route => toRead(reading.use());
 export const readingNow = (): Route => toRead(reading.get());
+
+/** Where the app opens: at the page they were on. On the very first visit it asks for a language. */
+export const homeNow = (): Route => (localStorage.getItem(LANG) ? readingNow() : { at: 'open' });
 
 export function keepReading(now: Reading) {
   localStorage.setItem(READING, JSON.stringify(now));
