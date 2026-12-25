@@ -6,11 +6,7 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status, 25 December 2026.** The whole loop below runs on your own computer: read, tell, answer, watch, share, the feed and the family video. What to know before you try it:
->
-> - **The AI is switched off, so no voice is understood yet.** You hear your own voice, cleaned up, but the captions, the scenes and the drawing are made-up samples. That costs nothing and needs no keys.
-> - There is no music yet, only the script that makes it.
-> - The whole loop has been tested only in a computer's browser, not yet on phones.
+> **Status, 25 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. On your own computer the captions, scenes and drawings are made-up samples, so it needs no keys and costs nothing. There is no music yet, only the script that makes it.
 
 ## How it works
 
@@ -104,15 +100,15 @@ npx cf d1 migrations apply <id>   # when there is something new in migrations/
 npx cf deploy
 ```
 
-**Switch on the real AI, once**
+**The first time, for the real AI**
 
 1. In Sarvam, set "No retention" and turn training off. In OpenRouter, give the key a limit of $5.
 2. Fill in all four lines of `.env`. Then `npm run try-ai` shows whether the Sarvam key works.
-3. In `cloudflare.config.ts`, change `AI` to `'real'`. Tests and `npm run dev` stay on made-up answers.
-4. Run `npx cf deploy --secrets-file .env`. Cloudflare keeps the four values, so every later deploy is `npx cf deploy` again. If one of them was never set, Cloudflare refuses the deploy and names it.
-5. Open `/admin` with your `ADMIN_KEY` and tap "Use the testing pot in this browser". Tell a story in that browser: the captions must be your own words now.
-6. Tidy up on the same page. Hide the posts from before, because their captions are made up and nothing checked them. The made-up calls were counted as money too, so raise each "In all" limit by what was used.
-7. The judges' link is the app's address with `/#judge=` and your `JUDGE_CODE` after it.
+3. Run `npx cf deploy --secrets-file .env`. Cloudflare keeps the four values, so every later deploy is `npx cf deploy` again. If one of them was never set, Cloudflare refuses the deploy and names it.
+4. Open `/admin` with your `ADMIN_KEY` and tap "Use the testing pot in this browser". Tell a story in that browser: the captions must be your own words.
+5. The judges' link is the app's address with `/#judge=` and your `JUDGE_CODE` after it.
+
+If the app was online with made-up answers before, tidy up on the same page. Hide the posts from that time, because nothing checked them. The made-up calls were counted as money too, so raise each "In all" limit by what was used.
 
 "Stop all paid calls" on the admin page works at once. Watching goes on, and whoever tells a story hears that Bolbo is full for today.
 
