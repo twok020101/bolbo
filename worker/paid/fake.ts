@@ -107,7 +107,7 @@ function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
   );
 }
 
-const THINGS: Record<string, [name: string, kind: string]> = {
+const THINGS: Record<string, [english: string, kind: string]> = {
   cricket: ['cricket bat', 'thing'],
   पतंग: ['kite', 'thing'],
   kite: ['kite', 'thing'],
@@ -119,9 +119,9 @@ const THINGS: Record<string, [name: string, kind: string]> = {
 function findThing(answer: string) {
   for (const said of answer.split(/[\s.,।]+/)) {
     const thing = THINGS[said.toLowerCase()];
-    if (thing) return { said, name: thing[0], kind: thing[1] };
+    if (thing) return { said, english: thing[0], kind: thing[1] };
   }
-  return { said: 'none', name: 'none', kind: 'none' };
+  return { said: 'none', english: 'none', kind: 'none' };
 }
 
 /* Prism */

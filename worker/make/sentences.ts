@@ -4,10 +4,13 @@ import type { Word } from '../../shared/telling.ts';
 type Stretch = { from: number; to: number };
 export type Sentence = Stretch & { text: string };
 
-const MOST_WORDS = 14;
+/** Saaras often writes several things that happen as one sentence. In a longer stretch, a change of scene would be lost. */
+const MOST_WORDS = 10;
 /** Seconds of quiet that end a sentence when there is no full stop. */
 const PAUSE = 0.7;
 const ENDS_SENTENCE = /[.?!।॥…]["'”’)]*$/;
+/** Words that start the next thing that happens, in Hindi, Marathi and English. Not पर, which is also “on”. */
+const STARTS_NEXT = /^(और|फिर|तो|लेकिन|मगर|आणि|मग|पण|and|then|but|so|aur|phir|fir|toh|lekin|magar)$/i;
 
 export function splitSentences(words: Word[]): Sentence[] {
   const stretches: Stretch[] = [];
@@ -26,7 +29,7 @@ export function splitSentences(words: Word[]): Sentence[] {
 
 export const textOf = (words: Word[]) => words.map(({ w }) => w).join(' ');
 
-/** Splits a long sentence where the speaker breathed, as near the middle as possible. */
+/** Splits a long sentence at a breath, a comma or an “and then”, as near the middle as possible. */
 function shortened(words: Word[], { from, to }: Stretch): Stretch[] {
   const count = to - from + 1;
   if (count <= MOST_WORDS) return [{ from, to }];
@@ -36,7 +39,8 @@ function shortened(words: Word[], { from, to }: Stretch): Stretch[] {
   for (let i = from + 2; i < to - 2; i++) {
     const breath = (words[i + 1]?.s ?? 0) - (words[i]?.e ?? 0);
     const comma = words[i]?.w.endsWith(',') ? 0.5 : 0;
-    const score = breath + comma - Math.abs(i - middle) / count;
+    const starts = STARTS_NEXT.test(words[i + 1]?.w ?? '') ? 0.3 : 0;
+    const score = breath + comma + starts - Math.abs(i - middle) / count;
     if (score > bestScore) [best, bestScore] = [i, score];
   }
   return [...shortened(words, { from, to: best }), ...shortened(words, { from: best + 1, to })];

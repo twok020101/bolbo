@@ -155,12 +155,13 @@ test('a heart that did not arrive is taken back, and the page says why', async (
 test('after Follow, their next part is the first reel', async ({ page }) => {
   await open(page);
   await lands(page, 'Meera');
+  // The button turns at once, but leaving before the server has answered would cancel the request.
+  const saved = page.waitForResponse('**/follow');
   await reel(page).getByRole('button', { name: say.follow }).click();
   await expect(reel(page).getByRole('button', { name: say.following })).toBeVisible();
-  await expect(async () => {
-    await page.goto('/watch');
-    await expect(page).toHaveURL(`/t/${meeraNext}`, { timeout: 1000 });
-  }).toPass();
+  await saved;
+  await page.goto('/watch');
+  await expect(page).toHaveURL(`/t/${meeraNext}`);
   await lands(page, 'Meera');
   await expect(reel(page).locator('.b-byline')).toContainText(part(2));
 });

@@ -35,7 +35,8 @@ If a sentence only joins two others, give it the scene of the one before it. ${O
 
 const NamedThing = z.strictObject({
   said: z.string(),
-  name: z.string(),
+  /** Called `name` before, it often came back in Hindi. */
+  english: z.string(),
   kind: z.enum(['thing', 'person', 'god', 'weapon', 'none']),
 });
 export type NamedThing = z.infer<typeof NamedThing>;
@@ -46,8 +47,8 @@ export function whichThing(question: string, answer: string): Question<NamedThin
     system: `Someone was asked: "${question}" Find the one thing in their answer that an artist could draw: \
 an object, a food, an animal or a place. If they name only something they do, choose what it needs, such as a pillow for sleeping.
 - said: the one to four words of the answer that name it, copied exactly
-- name: what to draw, in plain English, one to four words
-- kind: thing, person, god or weapon. If the answer names nothing: none, and write "none" for said and name too
+- english: what to draw, translated into plain English words that can't be mistaken, one to four words: cricket bat, not bat
+- kind: thing, person, god or weapon. Things for sport and play are not weapons. If the answer names nothing: none, and write "none" for said and english too
 Never add a thing that they didn't mention. ${ONLY_SPEECH}`,
     said: { answer },
     answer: NamedThing,

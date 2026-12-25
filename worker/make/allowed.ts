@@ -26,12 +26,12 @@ const NEVER = new RegExp(
 );
 
 /** Keeps the model's thing only if the teller really said those words and it may be drawn. */
-export function allowedThing(answer: string, { said, name, kind }: NamedThing): Named {
+export function allowedThing(answer: string, { said, english, kind }: NamedThing): Named {
   const quote = bare(said);
   const isShort = (text: string) => text !== '' && text.split(/\s+/).length <= MOST_WORDS;
   const wasSaid = ` ${bare(answer)} `.includes(` ${quote} `);
-  const isPlain = /^[a-z][a-z -]{1,38}$/i.test(name);
-  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isPlain || !isShort(name)) return NOTHING;
-  if (NEVER.test(name)) return NOTHING;
-  return { said: said.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''), name: name.toLowerCase() };
+  const isPlain = /^[a-z][a-z -]{1,38}$/i.test(english);
+  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isPlain || !isShort(english)) return NOTHING;
+  if (NEVER.test(english)) return NOTHING;
+  return { said: said.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''), name: english.toLowerCase() };
 }

@@ -46,10 +46,21 @@ describe('splitting speech into sentences', () => {
     expect(texts(speech(breath))[0]).toBe('toh bhai sahab hamesha kitaab lekar baithe rehte the aur');
   });
 
+  it('splits what Saaras wrote as one sentence where the next thing happens', () => {
+    expect(
+      texts(speech('बड़ा वाला हमेशा किताब लेकर बैठा रहता था और छोटा मौका मिलते ही मैदान में भाग जाता था।')),
+    ).toEqual(['बड़ा वाला हमेशा किताब लेकर बैठा रहता था', 'और छोटा मौका मिलते ही मैदान में भाग जाता था।']);
+    expect(texts(speech('छोटा सिर झुकाकर सब सुन लेता था और अगले दिन फिर वही मैदान, फिर वही पतंग।'))).toEqual([
+      'छोटा सिर झुकाकर सब सुन लेता था',
+      'और अगले दिन फिर वही मैदान,',
+      'फिर वही पतंग।',
+    ]);
+  });
+
   it('keeps every sentence of a breathless telling short', () => {
     const words = spread('और फिर वो भागा '.repeat(20), 0, 40);
     const sentences = splitSentences(words);
-    expect(Math.max(...sentences.map(({ from, to }) => to - from + 1))).toBeLessThanOrEqual(14);
+    expect(Math.max(...sentences.map(({ from, to }) => to - from + 1))).toBeLessThanOrEqual(10);
     expect(sentences.at(-1)?.to).toBe(words.length - 1);
     expect(sentences.every(({ from }, i) => from === (sentences[i - 1]?.to ?? -1) + 1)).toBe(true);
   });
@@ -119,7 +130,7 @@ describe('a video that is good to watch', () => {
 
   it('does not flicker between two scenes', () => {
     const flicker = told(
-      ['study', 3],
+      ['study', 4],
       ['field', 3],
       ['study', 3],
       ['field', 3],
@@ -127,8 +138,20 @@ describe('a video that is good to watch', () => {
       ['results', 4],
     );
     expect(flicker).toEqual([
-      ['study', 15],
+      ['study', 16],
       ['results', 4],
+    ]);
+  });
+
+  it('opens on a scene that stays for a while', () => {
+    expect(told(['field', 3], ['study', 3], ['field', 5], ['scolding', 6])).toEqual([
+      ['study', 6],
+      ['field', 5],
+      ['scolding', 6],
+    ]);
+    expect(told(['field', 3], ['scolding', 3])).toEqual([
+      ['field', 3],
+      ['scolding', 3],
     ]);
   });
 

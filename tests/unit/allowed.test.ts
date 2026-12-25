@@ -4,8 +4,8 @@ import { languageOf } from '../../worker/make/language.ts';
 
 describe('what may be drawn', () => {
   const answer = 'मैं तो छत पर पतंग उड़ाने भाग जाता था, या Cricket Bat लेकर';
-  const thing = (said: string, name: string, kind: 'thing' | 'person' | 'none' = 'thing') =>
-    allowedThing(answer, { said, name, kind });
+  const thing = (said: string, english: string, kind: 'thing' | 'person' | 'none' = 'thing') =>
+    allowedThing(answer, { said, english, kind });
 
   it('keeps what was really said', () => {
     expect(thing('पतंग', 'Kite')).toEqual({ said: 'पतंग', name: 'kite' });

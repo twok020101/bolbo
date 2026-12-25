@@ -28,7 +28,7 @@ flowchart LR
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| Hosting | One Cloudflare Worker that also serves the static files, at its own web address | One thing to deploy. A phone's microphone needs HTTPS, and permission belongs to one address |
+| Hosting | One Cloudflare Worker that also serves the static files, at its own web address | One thing to deploy. A phone's microphone needs HTTPS, and permission belongs to one address. The Worker runs in Singapore, next to the database: some Indian networks enter Cloudflare in Europe, and every question to the database made the trip again |
 | Database | One D1 database, `bolbo-db` | Likes, follows and spending limits need exact counts |
 | Files | One private R2 bucket, `bolbo-media` | Every voice is checked for permission before it plays |
 | Server code | TypeScript, Hono 5, zod on the server only | Small, and zod stays out of the browser |

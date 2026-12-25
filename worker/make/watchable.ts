@@ -26,12 +26,23 @@ export function withoutWords(scenes: string[], end: number): { words: Word[]; li
 const SHORTEST = 1.8;
 /** Away and back again needs a little longer, or it flickers. */
 const SHORTEST_VISIT = 3.5;
+/** So does the first one: nobody has met the puppets yet. */
+const SHORTEST_OPENING = 3.5;
 
 /** `lines` has a scene for each sentence. `end` is when the telling stops, in seconds. */
 export function watchable(lines: Line[], words: Word[], scenes: string[], end: number): Line[] {
   const told = new Set(lines.map(({ scene }) => scene));
   // One scene from start to end is a still picture, and usually a sign that the match went wrong.
-  return steady(told.size > 1 ? lines : inStoryOrder(lines, words, scenes, end), words, end);
+  const matched = told.size > 1 ? lines : inStoryOrder(lines, words, scenes, end);
+  return steady(settled(joinSame(matched), words), words, end);
+}
+
+/** Opens on the second scene when the first is too short, which is often an introduction that was matched wrong. */
+function settled(lines: Line[], words: Word[]): Line[] {
+  const [first, second, third] = lines;
+  // With only two scenes there would be none left to change to.
+  if (!first || !second || !third || startOf(second, words) >= SHORTEST_OPENING) return lines;
+  return [{ ...first, scene: second.scene }, ...lines.slice(1)];
 }
 
 function inStoryOrder(lines: Line[], words: Word[], scenes: string[], end: number): Line[] {

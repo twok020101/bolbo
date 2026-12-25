@@ -54,7 +54,7 @@
   "scenes": [
     {
       "id": "study",
-      "when": "Meet the two brothers: the big one studies all day long, buried in books, and doodles birds, dogs and cats in the margins",
+      "when": "Says who the two brothers are: how old, in which class, that they live in a hostel; or tells that the big one studies all day, buried in books, and doodles birds, dogs and cats in the margins",
       "keywords": [
         "पढ़",
         "किताब",
@@ -79,7 +79,7 @@
     },
     {
       "id": "field",
-      "when": "The little one slips out of the hostel to the field and has fun: football, pebbles, paper butterflies, or just running outside instead of studying",
+      "when": "The little one runs out to the field and plays: football, pebbles, paper butterflies, or just being outside",
       "keywords": [
         "मैदान",
         "खेल",
