@@ -1,0 +1,265 @@
+{
+  "scenes": {
+    "lucknow": [
+      {
+        "id": "thing",
+        "picture": "thing-quail",
+        "x": 32,
+        "y": 18,
+        "h": 38,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "game": [
+      {
+        "id": "p1",
+        "picture": "man-low",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Meer", "Raushan", "रौशनअली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-chessboard",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["chess", "शतरंज", "बिसात", "shatranj", "bisat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "headache": [
+      {
+        "id": "p3",
+        "picture": "woman-low",
+        "x": 4,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "droop",
+            "by": 2
+          },
+          {
+            "move": "sob",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p4",
+        "picture": "woman-stand",
+        "x": 62,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Hiriya", "हिरिया"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "thrown": [
+      {
+        "id": "p3",
+        "picture": "woman-act",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Meer", "Raushan", "रौशनअली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-chess-piece",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["piece", "मुहर", "मोहर", "फेंक", "mohre", "muhre", "phenk", "fenk", "threw", "throw"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "moved": [
+      {
+        "id": "p2",
+        "picture": "man-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Mirza", "Sajjad", "मिर्जा", "सज्जादअली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-chessboard",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["chess", "शतरंज", "बिसात", "shatranj", "bisat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 4,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-quail",
+  "art": {}
+}

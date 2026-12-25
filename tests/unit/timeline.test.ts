@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import sample from '../../shared/sample-telling.json';
-import type { Stage } from '../../shared/story.ts';
+import { SHAPES, type Stage } from '../../shared/story.ts';
 import { ANSWER, TELLER, type Telling } from '../../shared/telling.ts';
 import { pictureOf, withPictures } from '../../web/stage/files.ts';
 import { moves } from '../../web/stage/motion.ts';
@@ -210,14 +210,23 @@ it('reads loudness from one digit for every 0.1 s', () => {
   expect([0, 0.15, 0.2, 9].map((t) => level('095', t))).toEqual([0, 1, 5 / 9, 0]);
 });
 
+/** Puppets and things that worker/make/puppets.ts names. Until someone draws them, the words have the stage. */
+const isShared = (name: string) =>
+  name.startsWith('thing-') || SHAPES.some((shape) => new RegExp(`^${shape}-(stand|act|low)$`).test(name));
+
 describe.each(files)('%s', (file, stage) => {
   const folder = file.slice(0, file.lastIndexOf('/'));
-  const scenes = [...Object.keys(stage.scenes), ANSWER];
+  /** A scene without anyone is for the words. */
+  const scenes = Object.entries({ ...stage.scenes, [ANSWER]: stage.answer })
+    .filter(([, actors]) => actors.length > 0)
+    .map(([id]) => id);
 
-  it('uses only pictures that are there', () => {
+  it('uses only pictures that are there, or that every book can share', () => {
     const cast = [...Object.values(stage.scenes).flat(), ...stage.answer].map(({ picture }) => picture);
-    for (const name of [...cast, stage.hint, ...Object.values(stage.art)]) {
-      expect(pictures).toContain(`${folder}/pictures/${name}.webp`);
+    for (const name of [...cast, stage.hint, ...Object.values(stage.art)].filter((name) => !isShared(name))) {
+      const [own, other] = name.split('/');
+      const path = other ? `../../stories/${own}/pictures/${other}.webp` : `${folder}/pictures/${name}.webp`;
+      expect(pictures).toContain(path);
     }
   });
 
