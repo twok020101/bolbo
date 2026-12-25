@@ -5,9 +5,9 @@ import type { Refusal } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import type { Cut } from '../../shared/cut.ts';
 import {
+  ANSWER_IN_ALL,
   ANSWER_LETTERS,
   ANSWER_PIECE,
-  ANSWER_TALK,
   PIECE,
   PIECE_BYTES,
   TAIL,
@@ -120,8 +120,8 @@ async function begin(db: D1Database, telling: NewTelling): Promise<Refusal | nul
 
 /* The recording */
 
-/** No recording and no video is longer. In seconds, with some room for pauses at the end. */
-const LONGEST = TALK_IN_ALL + ANSWER_TALK + TAIL + 10;
+/** No recording and no video is longer. In seconds, with a little room, because phones stop a moment late. */
+const LONGEST = TALK_IN_ALL + ANSWER_IN_ALL + TAIL + 2;
 const Time = z.number().min(0).max(LONGEST);
 const PieceAddress = z.object({
   n: z.coerce.number().pipe(z.int().min(0).max(ANSWER_PIECE)),

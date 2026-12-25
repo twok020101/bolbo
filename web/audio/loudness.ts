@@ -37,19 +37,36 @@ export type Reading = {
   level: number;
 };
 
-/** Tells talking from the room's own noise: louder than the quietest tenth of the last 10 s. */
+/** A syllable gets softer as it ends, so the teller's loudness is taken over this long. In seconds. */
+const SYLLABLE = 0.2;
+/** Cars and horns outside are at least this much softer than the teller usually is, in decibels. */
+const OUTSIDE = 10;
+
+/**
+ * Tells talking from the room's own noise: louder than the quietest tenth of the last 10 s. Tells it from the street
+ * too: about as loud as the loud half of what was heard so far, which a single bang doesn't change.
+ */
 export function newMeter() {
   const recent: number[] = [];
+  /** The last 20 s of loud sound, however long ago, so that a long pause doesn't make it forget the teller. */
+  const loud: number[] = [];
   let hold = 0;
   return (loudness: number): Reading => {
-    recent.push(loudness);
-    if (recent.length > 10 / LISTEN_EVERY) recent.shift();
+    remember(recent, loudness, 10);
     const room = Math.max(percentile(recent, 0.1), -64);
+    const isLoud = loudness > room + 9;
+    const lately = average(recent.slice(-SYLLABLE / LISTEN_EVERY));
+    if (isLoud) remember(loud, lately, 20);
     // The short gaps between words are talking too.
-    if (loudness > room + 9) hold = 0.25 / LISTEN_EVERY;
+    if (isLoud && lately > percentile(loud, 0.5) - OUTSIDE) hold = 0.25 / LISTEN_EVERY;
     else if (hold > 0) hold--;
     return { talking: hold > 0, level: Math.min(1, Math.max(0, (loudness - room) / 35)) };
   };
+}
+
+function remember(readings: number[], reading: number, secs: number) {
+  readings.push(reading);
+  if (readings.length > secs / LISTEN_EVERY) readings.shift();
 }
 
 /* Afterwards */
