@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -109 262 262" width="262" height="262" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Black mask</title>
+  <path d="M24 44C4 60 14 100 4 146M232 44C252 60 242 100 252 146" stroke-width="14"/>
+  <path d="M24 44C4 60 14 100 4 146M232 44C252 60 242 100 252 146" stroke="#c62a1e" stroke-width="6"/>
+  <path d="M20 24C52 4 96 10 128 26 160 10 204 4 236 24 244 74 214 118 172 116 148 114 138 92 128 84 118 92 108 114 84 116 42 118 12 74 20 24ZM46 58C62 84 94 82 106 62 92 42 60 38 46 58ZM210 58C194 84 162 82 150 62 164 42 196 38 210 58Z" stroke="#fffaf0" stroke-width="15"/>
+  <path d="M20 24C52 4 96 10 128 26 160 10 204 4 236 24 244 74 214 118 172 116 148 114 138 92 128 84 118 92 108 114 84 116 42 118 12 74 20 24ZM46 58C62 84 94 82 106 62 92 42 60 38 46 58ZM210 58C194 84 162 82 150 62 164 42 196 38 210 58Z" fill="#3a3036" fill-rule="evenodd"/>
+  <path d="M40 34Q74 20 104 28" stroke="#7d6f78" stroke-width="5"/>
+</svg>

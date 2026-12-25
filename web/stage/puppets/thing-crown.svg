@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -65 242 242" width="242" height="242" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Crown</title>
+  <path d="M22 146 4 44 62 88 110 16 158 88 216 44 198 146Z" fill="#f6c445"/>
+  <path d="M213 50 195 143H160L176 100Z" fill="#b9731a" stroke="none"/>
+  <path d="M20 144H200V174H20Z" fill="#eaa42a"/>
+  <circle cx="4" cy="40" r="12" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="216" cy="40" r="12" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="110" cy="14" r="13" fill="#c62a1e" stroke-width="5"/>
+  <g stroke-width="4"><circle cx="110" cy="159" r="9" fill="#1f7f7c"/><circle cx="66" cy="159" r="7" fill="#c62a1e"/><circle cx="154" cy="159" r="7" fill="#c62a1e"/></g>
+  <path d="M110 82 126 106 110 130 94 106Z" fill="#1f7f7c" stroke-width="5"/>
+</svg>

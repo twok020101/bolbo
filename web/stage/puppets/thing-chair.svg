@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 136 198" width="136" height="198" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Chair</title>
+  <path d="M108 118V178M44 112V172" stroke-width="15"/>
+  <path d="M108 118V176M44 114V170" stroke="#5c2c14" stroke-width="6"/>
+  <path d="M18 6H34L40 108H22ZM102 6H118L116 108H100Z" fill="#95501f"/>
+  <path d="M32 14H104L103 34H33ZM34 46H102V62H35ZM36 74H101V90H37Z" fill="#cf9350" stroke-width="5"/>
+  <path d="M22 100H118L136 128H6Z" fill="#c62a1e"/>
+  <path d="M6 128H136V142H6Z" fill="#95501f"/>
+  <path d="M8 142H24V198H10ZM118 142H134V198H120Z" fill="#95501f"/>
+</svg>

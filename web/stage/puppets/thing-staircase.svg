@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -38 226 237" width="226" height="237" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Staircase</title>
+  <path d="M26 164V88M66 134V58M106 104V28M146 74V-2M196 44V-22" stroke-width="12"/>
+  <path d="M26 164V88M66 134V58M106 104V28M146 74V-2M196 44V-22" stroke="#f6c445" stroke-width="4"/>
+  <path d="M16 92 156-14 206-28" stroke-width="20"/>
+  <path d="M16 92 156-14 206-28" stroke="#c62a1e" stroke-width="10"/>
+  <path d="M6 196V166H46V136H86V106H126V76H166V46H226V196Z" fill="#95501f"/>
+  <path d="M12 172H52V142H92V112H132V82H172V52H223V60H180V90H140V120H100V150H60V180H12Z" fill="#b9731a" stroke="none"/>
+  <path d="M6 196V166H46V136H86V106H126V76H166V46H226V196Z"/>
+</svg>

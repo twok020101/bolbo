@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 -92 288 288" width="288" height="288" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bicycle</title>
+  <circle cx="60" cy="138" r="52" stroke-width="12"/>
+  <path d="M10 138 110 138M24.6 102.6 95.4 173.4M60 88 60 188M95.4 102.6 24.6 173.4" stroke-width="2.5"/>
+  <circle cx="60" cy="138" r="7" fill="#f6c445" stroke-width="5"/>
+  <circle cx="232" cy="138" r="52" stroke-width="12"/>
+  <path d="M182 138 282 138M196.6 102.6 267.4 173.4M232 88 232 188M267.4 102.6 196.6 173.4" stroke-width="2.5"/>
+  <circle cx="232" cy="138" r="7" fill="#f6c445" stroke-width="5"/>
+  <path d="M60 138 104 66H196L142 138ZM104 66 142 138M232 138 192 46" stroke-width="17"/>
+  <path d="M60 138 104 66H196L142 138ZM104 66 142 138M232 138 192 46" stroke="#c62a1e" stroke-width="8"/>
+  <path d="M192 46 186 30H214Q226 32 222 44" stroke-width="14"/>
+  <path d="M192 46 186 30H214Q226 32 222 44" stroke="#a9a6a0" stroke-width="4"/>
+  <path d="M104 66 98 46" stroke-width="12"/>
+  <path d="M72 36H122Q128 46 112 48H84Q70 48 72 36Z" fill="#24100a"/>
+  <circle cx="142" cy="138" r="14" fill="#f6c445" stroke-width="6"/>
+  <path d="M142 138 156 164M148 166H168" stroke-width="9"/>
+</svg>

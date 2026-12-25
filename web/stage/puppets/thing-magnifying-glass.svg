@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 196 196" width="196" height="196" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Magnifying glass</title>
+  <path d="M124 124 184 184" stroke-width="34"/>
+  <path d="M128 128 184 184" stroke="#95501f" stroke-width="22"/>
+  <path d="M120 120 134 134" stroke="#f6c445" stroke-width="22"/>
+  <circle cx="78" cy="78" r="70" fill="#f6c445"/>
+  <circle cx="78" cy="78" r="54" fill="#d9eef2"/>
+  <path d="M44 80Q46 46 78 42" stroke="#ffffff" stroke-width="9"/>
+</svg>

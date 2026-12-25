@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 8 158 193" width="158" height="193" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Chess piece</title>
+  <g transform="translate(48 190)scale(1.45)">
+    <path d="M-32 0H32V-16H-32Z" fill="#c62a1e"/>
+    <path d="M-22-16C-14-40-14-62-16-84H16C14-62 14-40 22-16Z" fill="#c62a1e"/>
+    <path d="M-28-84V-122H-14V-110H-7V-122H7V-110H14V-122H28V-84Z" fill="#c62a1e"/>
+    <path d="M6-81H13C11-62 12-40 18-19H6ZM14-107H25V-87H14Z" fill="#8e1a17" stroke="none"/>
+  </g>
+  <g transform="translate(118 196)scale(1.35)">
+    <path d="M-24 0H24V-14H-24Z" fill="#f7e6bf"/>
+    <path d="M-17-14C-8-30-8-44-10-54H10C8-44 8-30 17-14Z" fill="#f7e6bf"/>
+    <path d="M-17-64H17V-54H-17Z" fill="#f7e6bf"/>
+    <circle cx="0" cy="-80" r="17" fill="#f7e6bf"/>
+    <path d="M4-50H8C6-40 8-28 14-17H4Z" fill="#e0c08a" stroke="none"/>
+  </g>
+</svg>

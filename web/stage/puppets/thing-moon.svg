@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 3 186 260" width="186" height="260" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Moon</title>
+  <path d="M126 8A94 94 0 1 0 194 140 80 80 0 1 1 126 8Z" fill="#fffaf0"/>
+  <path d="M20 62A91 91 0 0 0 188 146 85 85 0 0 1 20 62Z" fill="#e0c08a" stroke="none"/>
+  <circle cx="44" cy="104" r="10" fill="#e0c08a" stroke="none"/>
+  <circle cx="70" cy="148" r="12" fill="#f7e6bf" stroke="none"/>
+  <circle cx="62" cy="62" r="7" fill="#e0c08a" stroke="none"/>
+  <circle cx="96" cy="170" r="6" fill="#f7e6bf" stroke="none"/>
+</svg>

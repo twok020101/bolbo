@@ -105,3 +105,11 @@ test('with less movement everything is still told', async ({ page }) => {
   );
   expect(longest).toBe(150);
 });
+
+test('a whole book shows its things, each with its shadow', async ({ page }) => {
+  await page.goto('/lab/stage?story=alice&film=101/rabbit');
+  await expect(page.locator('.video[data-ready]')).toBeVisible();
+  await seek(page, 6);
+  await expect(picture(page, 'thing-watch.svg')).toBeVisible();
+  await expect(picture(page, 'thing-watch.shadow.webp')).toBeVisible();
+});

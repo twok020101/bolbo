@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 -71 234 234" width="234" height="234" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Book</title>
+  <path d="M8 38Q62 16 122 40 182 16 236 38V158Q182 138 122 160 62 138 8 158Z" fill="#c62a1e"/>
+  <path d="M20 28Q72 8 122 34V146Q72 122 20 142Z" fill="#fffaf0"/>
+  <path d="M224 28Q172 8 122 34V146Q172 122 224 142Z" fill="#f7e6bf"/>
+  <path d="M36 48Q74 38 106 52M36 68Q74 58 106 72M36 88Q74 78 106 92M36 108Q74 98 106 112M138 52Q170 38 208 48M138 72Q170 58 208 68M138 92Q170 78 208 88M138 112Q170 98 180 98" stroke="#b9731a" stroke-width="5"/>
+</svg>

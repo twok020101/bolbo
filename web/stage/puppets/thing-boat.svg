@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -29 226 226" width="226" height="226" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Boat</title>
+  <path d="M112 150V8" stroke-width="12"/>
+  <path d="M112 146V10" stroke="#cf9350" stroke-width="4"/>
+  <path d="M104 16V128H20C62 100 92 64 104 16Z" fill="#fffaf0"/>
+  <path d="M122 28C142 60 170 96 208 116V128H122Z" fill="#c62a1e"/>
+  <path d="M50 108H100M76 82H102" stroke="#e0c08a" stroke-width="4"/>
+  <path d="M6 140H226C216 178 196 194 168 194H60C34 194 14 176 6 140Z" fill="#95501f"/>
+  <path d="M14 158H218" stroke="#f6c445" stroke-width="7"/>
+</svg>

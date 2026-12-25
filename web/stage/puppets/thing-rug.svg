@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -47 246 246" width="246" height="246" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Rolled rug</title>
+  <path d="M18 178V196M34 178V196M50 178V196M66 178V196M82 178V196M98 178V196M114 178V196M130 178V196M146 178V196M162 178V196M178 178V196M194 178V196M210 178V196M226 178V196" stroke-width="5"/>
+  <path d="M44 66H214L240 178H8Z" fill="#c62a1e"/>
+  <path d="M58 84H200L216 160H32Z" fill="#1c2c5b" stroke-width="4"/>
+  <path d="M124 90 172 122 124 154 76 122Z" fill="#f6c445" stroke-width="4"/>
+  <path d="M124 106 148 122 124 138 100 122Z" fill="#c62a1e" stroke-width="4"/>
+  <path d="M34 24H214V84H34Z" fill="#8e1a17"/>
+  <path d="M60 26V82M78 26V82M170 26V82M188 26V82" stroke="#f6c445" stroke-width="7"/>
+  <g><circle cx="34" cy="54" r="30" fill="#f7e6bf"/><path d="M34 54A8 8 0 0 1 42 62 16 16 0 0 1 20 50 20 20 0 0 1 56 50" stroke="#c62a1e" stroke-width="5"/></g>
+  <path d="M214 24A30 30 0 0 1 214 84" stroke-width="6"/>
+</svg>

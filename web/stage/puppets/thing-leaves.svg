@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -117 325 325" width="325" height="325" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Heap of leaves</title>
+  <path d="M22 186C40 130 80 96 124 96S208 130 226 186Z" fill="#5c2c14"/>
+  <g transform="translate(108 112)rotate(22)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(142 112)rotate(43)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(74 134)rotate(1)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#eaa42a"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(124 134)rotate(-16)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#8e1a17"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(172 134)rotate(14)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#f6c445"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(48 156)rotate(-15)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(98 156)rotate(-32)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(150 156)rotate(-14)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#eaa42a"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(200 156)rotate(79)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#6b9a34"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(30 176)rotate(-40)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(76 176)rotate(-46)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(124 176)rotate(-30)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#eaa42a"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(172 176)rotate(0)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#8e1a17"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(218 176)rotate(90)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#f6c445"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(12 194)rotate(-37)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(56 194)rotate(-58)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(100 194)rotate(-45)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#eaa42a"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(146 194)rotate(-16)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#6b9a34"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(190 194)rotate(11)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(236 194)rotate(39)scale(1.12)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(204 76)rotate(58)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#e2701c"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+  <g transform="translate(52 60)rotate(-112)"><path d="M0 0C-20-10-24-34 0-62 24-34 20-10 0 0Z" fill="#c62a1e"/><path d="M0 10V-42M0-16 10-26M0-16-10-26" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 -69 272 272" width="272" height="272" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Horse carriage</title>
+  <path d="M150 142H262M262 142 286 128" stroke-width="14"/>
+  <path d="M150 142H262M262 142 284 129" stroke="#b9731a" stroke-width="5"/>
+  <path d="M196 70H246V84H234L228 132H196Z" fill="#5c2c14"/>
+  <path d="M40 34H186Q200 34 200 48L194 112Q190 142 160 142H72Q44 142 40 112L32 48Q30 34 40 34Z" fill="#1c2c5b"/>
+  <path d="M26 34Q30 16 50 16H182Q204 16 208 34Z" fill="#24100a"/>
+  <path d="M88 48H142V96H88Z" fill="#f6c445"/>
+  <path d="M91 51H112Q110 76 91 90ZM139 51H118Q120 76 139 90Z" fill="#c62a1e" stroke="none"/>
+  <path d="M88 104H142V138H88Z" fill="#2f5fa5" stroke-width="4"/>
+  <circle cx="134" cy="116" r="3.5" fill="#f6c445" stroke="none"/>
+  <path d="M206 50H222V68H206Z" fill="#f6c445" stroke-width="5"/>
+  <circle cx="76" cy="148" r="46" stroke-width="17"/>
+  <circle cx="76" cy="148" r="46" stroke="#c62a1e" stroke-width="7"/>
+  <path d="M30.9 138.9 121.1 157.1M50.6 109.7 101.4 186.3M85.1 102.9 66.9 193.1M114.3 122.6 37.7 173.4" stroke-width="9"/>
+  <path d="M30.9 138.9 121.1 157.1M50.6 109.7 101.4 186.3M85.1 102.9 66.9 193.1M114.3 122.6 37.7 173.4" stroke="#c62a1e" stroke-width="3"/>
+  <circle cx="76" cy="148" r="10" fill="#f6c445" stroke-width="5"/>
+  <circle cx="206" cy="160" r="34" stroke-width="17"/>
+  <circle cx="206" cy="160" r="34" stroke="#c62a1e" stroke-width="7"/>
+  <path d="M172.7 153.2 239.3 166.8M187.2 131.7 224.8 188.3M212.8 126.7 199.2 193.3M234.3 141.2 177.7 178.8" stroke-width="9"/>
+  <path d="M172.7 153.2 239.3 166.8M187.2 131.7 224.8 188.3M212.8 126.7 199.2 193.3M234.3 141.2 177.7 178.8" stroke="#c62a1e" stroke-width="3"/>
+  <circle cx="206" cy="160" r="8" fill="#f6c445" stroke-width="5"/>
+</svg>

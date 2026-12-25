@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 3 278 278" width="278" height="278" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Flying bat</title>
+  <path d="M140 60C120 40 100 8 56 6 26 6 8 30 4 58 22 46 36 54 42 72 58 58 78 66 84 86 98 74 118 84 126 108 134 116 146 116 154 108 162 84 182 74 196 86 202 66 222 58 238 72 244 54 258 46 276 58 272 30 254 6 224 6 180 8 160 40 140 60Z" fill="#5b3a55"/>
+  <path d="M56 8C50 30 44 50 42 70M60 8C74 34 82 60 84 84M224 8C230 30 236 50 238 70M220 8C206 34 198 60 196 84" stroke-width="4"/>
+  <path d="M122 46 114 18 132 32H148L166 18 158 46C166 62 164 100 140 122 116 100 114 62 122 46Z" fill="#3a2438"/>
+  <circle cx="131" cy="50" r="5" fill="#f6c445" stroke="none"/>
+  <circle cx="149" cy="50" r="5" fill="#f6c445" stroke="none"/>
+  <path d="M133 62H147L144 71 140 65 136 71Z" fill="#fffaf0" stroke="none"/>
+</svg>

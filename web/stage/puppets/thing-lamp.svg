@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -6 135 201" width="135" height="201" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Lamp</title>
+  <path d="M26 128V54A54 54 0 0 1 134 54V128" stroke-width="11"/>
+  <path d="M26 128V54A54 54 0 0 1 134 54V128" stroke="#a9a6a0" stroke-width="3"/>
+  <path d="M58 38H102L108 52H52Z" fill="#c62a1e"/>
+  <path d="M64 24H96V38H64Z" fill="#8e1a17"/>
+  <path d="M52 52H108C128 78 128 108 108 130H52C32 108 32 78 52 52Z" fill="#fff1c4"/>
+  <path d="M80 66C84 82 98 88 98 106 98 120 90 126 80 126S62 120 62 106C62 88 76 84 80 66Z" fill="#e2701c" stroke-width="4"/>
+  <path d="M80 94C82 102 88 106 88 113 88 120 84 122 80 122S72 120 72 113C72 106 78 102 80 94Z" fill="#f6c445" stroke="none"/>
+  <path d="M44 130H116V146H44Z" fill="#8e1a17"/>
+  <path d="M52 146H108C130 152 138 172 136 192H24C22 172 30 152 52 146Z" fill="#c62a1e"/>
+  <path d="M36 176H124" stroke="#f6c445" stroke-width="5"/>
+  <path d="M134 158H152V170H134Z" fill="#f6c445" stroke-width="5"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 -18 214 214" width="214" height="214" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Umbrella</title>
+  <path d="M112 20V168C112 194 78 194 78 170" stroke-width="15"/>
+  <path d="M112 20V168C112 192 78 192 78 170" stroke="#cf9350" stroke-width="6"/>
+  <path d="M8 108C12 46 62 18 112 18S212 46 216 108C200 92 176 92 164 108 150 92 126 92 112 108 98 92 74 92 60 108 48 92 24 92 8 108Z" fill="#c62a1e"/>
+  <path d="M112 21C152 32 162 70 164 104 176 90 198 88 212 100 206 48 160 22 112 21ZM112 21C72 32 62 70 60 104 74 92 98 92 112 104Z" fill="#eaa42a" stroke="none"/>
+  <path d="M112 20C72 32 62 70 60 106M112 20C152 32 162 70 164 106M112 20V106" stroke-width="4"/>
+  <path d="M8 108C12 46 62 18 112 18S212 46 216 108C200 92 176 92 164 108 150 92 126 92 112 108 98 92 74 92 60 108 48 92 24 92 8 108Z"/>
+  <path d="M112 18V6" stroke-width="8"/>
+</svg>

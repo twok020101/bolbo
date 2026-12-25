@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 18 206 206" width="206" height="206" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Key</title>
+  <g transform="translate(-12 172)rotate(-45)">
+    <path d="M94 52H234M210 52V88M180 52V80" stroke-width="34"/>
+    <path d="M94 52H234M210 52V86M180 52V78" stroke="#f6c445" stroke-width="20"/>
+    <circle cx="56" cy="52" r="34" stroke-width="40"/>
+    <circle cx="56" cy="52" r="34" stroke="#f6c445" stroke-width="26"/>
+    <path d="M26 40Q34 22 54 17" stroke="#fffaf0" stroke-width="6"/>
+  </g>
+</svg>

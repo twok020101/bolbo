@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -16 185 185" width="185" height="185" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cup</title>
+  <path d="M138 62C186 46 190 116 130 112" stroke-width="22"/>
+  <path d="M138 62C186 46 190 116 130 112" stroke="#fffaf0" stroke-width="10"/>
+  <ellipse cx="84" cy="150" rx="80" ry="16" fill="#fffaf0"/>
+  <path d="M14 40H146C148 100 128 146 80 146S12 100 14 40Z" fill="#fffaf0"/>
+  <path d="M122 43H143C144 98 126 140 86 143 112 128 122 92 122 43Z" fill="#e0c08a" stroke="none"/>
+  <path d="M17 66H143L141 84H19Z" fill="#c62a1e" stroke="none"/>
+  <ellipse cx="80" cy="40" rx="66" ry="16" fill="#95501f"/>
+  <path d="M58 14Q50 6 58-4M84 14Q76 4 84-8M110 14Q102 6 110-4" stroke="#fffaf0" stroke-width="6"/>
+</svg>

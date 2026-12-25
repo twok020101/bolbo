@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -4 207 207" width="207" height="207" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Money bag</title>
+  <path d="M58 62C16 84 0 130 14 168 22 192 50 194 92 194S162 192 170 168C184 130 168 84 126 62Z" fill="#cf9350"/>
+  <path d="M126 66C164 88 178 130 167 167 160 188 136 191 104 191 148 176 152 110 120 66Z" fill="#95501f" stroke="none"/>
+  <path d="M58 56C54 36 40 24 46 12 58 4 66 18 78 10 88 2 98 2 106 10 118 18 128 4 138 12 144 24 130 36 126 56Z" fill="#cf9350"/>
+  <path d="M52 54H132V68H52Z" fill="#c62a1e"/>
+  <path d="M120 66 146 92 130 96 112 68Z" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="88" cy="132" r="34" fill="#f6c445"/>
+  <circle cx="88" cy="132" r="23" fill="#eaa42a" stroke-width="4"/>
+  <path d="M166 176V184A20 8 0 0 0 206 184V176A20 8 0 0 0 166 176A20 8 0 0 0 206 176" fill="#f6c445" stroke-width="5"/>
+  <path d="M166 164V172A20 8 0 0 0 206 172V164A20 8 0 0 0 166 164A20 8 0 0 0 206 164" fill="#f6c445" stroke-width="5"/>
+  <path d="M170 152V160A20 8 0 0 0 210 160V152A20 8 0 0 0 170 152A20 8 0 0 0 210 152" fill="#f6c445" stroke-width="5"/>
+  <path d="M130 184V192A20 8 0 0 0 170 192V184A20 8 0 0 0 130 184A20 8 0 0 0 170 184" fill="#f6c445" stroke-width="5"/>
+</svg>

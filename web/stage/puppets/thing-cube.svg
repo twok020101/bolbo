@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 182 194" width="182" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Wooden cube</title>
+  <path d="M96 8 184 52 96 96 8 52Z" fill="#e3ab66"/>
+  <path d="M8 52 96 96V196L8 150Z" fill="#cf9350"/>
+  <path d="M184 52 96 96V196L184 150Z" fill="#95501f"/>
+  <path d="M24 78 80 106M24 98 60 116M24 124 80 152M44 154 80 172M112 108 168 80M112 132 146 114M112 158 168 130M56 52 96 32 128 48M88 64 104 56" stroke="#6f3714" stroke-width="4"/>
+</svg>

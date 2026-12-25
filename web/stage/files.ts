@@ -9,7 +9,7 @@ const pictures = import.meta.glob<string>('../../stories/*/pictures/*.webp', {
   query: '?url&no-inline',
 });
 /** Plain puppets by shape, such as girl-stand, for every book that has none of its own. */
-const puppets = import.meta.glob<string>('./puppets/*.webp', {
+const puppets = import.meta.glob<string>(['./puppets/*.webp', '!./puppets/thing-*'], {
   eager: true,
   import: 'default',
   query: '?url&no-inline',
@@ -22,12 +22,24 @@ const music = import.meta.glob<string>('../../stories/*/music.mp3', {
 
 const casts = import.meta.glob<Character[]>('../../stories/*/cast.json', { import: 'default' });
 
+/** Knows nothing until a stage needs a thing that any book can use. Their addresses are not in the app itself. */
+let thingOf = (_: string): string => '';
+const findThings = () =>
+  import('./things.ts').then(
+    (things) => {
+      thingOf = things.thingOf;
+    },
+    // The puppets play without them.
+    () => {},
+  );
+
 const EMPTY: Stage = { scenes: {}, answer: [], hint: '', art: {} };
 
 /** Without its stage file, or when that cannot be fetched, a part still plays: the teller's words, large. */
 export const loadStage = async (story: string, part: number): Promise<Stage> => {
-  const stage = stages[`../../stories/${story}/stage-${part}.json`]?.().catch(() => EMPTY);
-  return withPictures((await stage) ?? EMPTY, (name) => pictureOf(story, name) !== '');
+  const stage = (await stages[`../../stories/${story}/stage-${part}.json`]?.().catch(() => EMPTY)) ?? EMPTY;
+  if (JSON.stringify(stage).includes('"thing-')) await findThings();
+  return withPictures(stage, (name) => pictureOf(story, name) !== '');
 };
 
 /** Only what can be seen. A puppet that nobody has drawn yet would leave a hole, with its rod and its moves. */
@@ -49,7 +61,11 @@ export const loadCast = async (story: string): Promise<Character[]> =>
 /** '' when nobody has drawn it. A name can say whose it is, as in `bade-bhai-sahab/boy`. */
 export function pictureOf(story: string, name: string): string {
   const [file = '', owner = story] = name.split('/').reverse();
-  return pictures[`../../stories/${owner}/pictures/${file}.webp`] ?? puppets[`./puppets/${file}.webp`] ?? '';
+  return (
+    pictures[`../../stories/${owner}/pictures/${file}.webp`] ??
+    puppets[`./puppets/${file}.webp`] ??
+    thingOf(file)
+  );
 }
 
 export const musicOf = (story: string): string | undefined => music[`../../stories/${story}/music.mp3`];

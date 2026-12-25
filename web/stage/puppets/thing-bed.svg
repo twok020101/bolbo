@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -69 266 266" width="266" height="266" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bed</title>
+  <path d="M8 194V22H26V194ZM246 194V74H264V194Z" fill="#95501f"/>
+  <path d="M26 34C50 34 58 52 58 100H26Z" fill="#cf9350"/>
+  <circle cx="17" cy="18" r="11" fill="#f6c445" stroke-width="5"/>
+  <circle cx="255" cy="70" r="11" fill="#f6c445" stroke-width="5"/>
+  <path d="M26 140H246V168H26Z" fill="#95501f"/>
+  <path d="M26 108H246V142H26Z" fill="#fffaf0"/>
+  <path d="M34 80C60 72 90 76 98 88 102 100 96 112 86 114H34Z" fill="#fffaf0"/>
+  <path d="M92 112C110 88 190 84 246 96V152H92Z" fill="#c62a1e"/>
+  <path d="M112 104V150M146 96V150M180 94V150M214 94V150" stroke="#f6c445" stroke-width="5"/>
+  <path d="M84 112H108V152H84Z" fill="#f7e6bf"/>
+</svg>

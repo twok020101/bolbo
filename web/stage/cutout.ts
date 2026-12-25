@@ -144,7 +144,7 @@ function smooth(from: Float32Array, width: number, height: number, across: boole
 }
 
 /** A soft, dark shape of the drawing, with a margin for the blur to run into. */
-function shadowOf({ data, width, height }: Pixels): Pixels {
+export function shadowOf({ data, width, height }: Pixels): Pixels {
   const { color, margin } = SHADOW;
   const scale = SHADOW.size / Math.max(width, height);
   const [w, h] = [Math.round(width * scale) + margin * 2, Math.round(height * scale) + margin * 2];

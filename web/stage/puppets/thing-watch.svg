@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 -10 215 215" width="215" height="215" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pocket watch</title>
+  <path d="M112 18C150 0 194 34 180 84 168 124 208 150 220 186" stroke-width="15"/>
+  <path d="M112 18C150 0 194 34 180 84 168 124 208 150 220 186" stroke="#f6c445" stroke-width="7" stroke-dasharray="9 7" stroke-linecap="butt"/>
+  <circle cx="92" cy="24" r="17" stroke-width="17"/>
+  <circle cx="92" cy="24" r="17" stroke="#f6c445" stroke-width="7"/>
+  <rect x="80" y="36" width="24" height="20" rx="3" fill="#b9731a"/>
+  <circle cx="92" cy="126" r="76" fill="#f6c445"/>
+  <circle cx="92" cy="126" r="59" fill="#fffaf0"/>
+  <path d="M92 78V86M92 166V174M44 126H52M132 126H140" stroke-width="6"/>
+  <path d="M92 126V94M92 126 116 142" stroke-width="8"/>
+  <circle cx="92" cy="126" r="5" fill="#24100a" stroke="none"/>
+</svg>
