@@ -20,6 +20,8 @@ export default defineConfig({
     compatibilityDate: '2026-12-17',
     workersDev: true,
     triggers: [triggers.scheduled({ schedule: '17 * * * *' })],
+    // The database is in Singapore and each step asks it several things in turn, so the Worker runs next to it.
+    placement: { region: 'aws:ap-southeast-1' },
     // An address without a file goes to the Worker: see worker/routes/pages.ts.
     assets: { notFoundHandling: 'none', runWorkerFirst: ['/api/*', '/t/*'] },
     // Cloudflare's own line for each request holds the full address, and an address can be a private link.

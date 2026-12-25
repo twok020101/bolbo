@@ -130,7 +130,7 @@ describe('a video that is good to watch', () => {
 
   it('does not flicker between two scenes', () => {
     const flicker = told(
-      ['study', 3],
+      ['study', 4],
       ['field', 3],
       ['study', 3],
       ['field', 3],
@@ -138,8 +138,20 @@ describe('a video that is good to watch', () => {
       ['results', 4],
     );
     expect(flicker).toEqual([
-      ['study', 15],
+      ['study', 16],
       ['results', 4],
+    ]);
+  });
+
+  it('opens on a scene that stays for a while', () => {
+    expect(told(['field', 3], ['study', 3], ['field', 5], ['scolding', 6])).toEqual([
+      ['study', 6],
+      ['field', 5],
+      ['scolding', 6],
+    ]);
+    expect(told(['field', 3], ['scolding', 3])).toEqual([
+      ['field', 3],
+      ['scolding', 3],
     ]);
   });
 
