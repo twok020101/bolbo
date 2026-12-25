@@ -22,6 +22,8 @@ const hi = {
   readIt: (what: string) => `${what} पढ़िए`,
 
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
+  /** In an empty box that has no keyboard yet. */
+  tapToType: 'लिखने के लिए यहाँ छुइए',
   trouble: {
     again: 'फिर कोशिश कीजिए',
     offline: ['इंटरनेट नहीं चल रहा।', 'आते ही यहीं से आगे बढ़ेंगे।'],
@@ -104,6 +106,7 @@ const hi = {
     readByUs: 'इसे Bolbo की आवाज़ पढ़ेगी।',
     /** Before "type it instead". */
     noMic: {
+      refused: 'माइक अभी बंद है।',
       blocked: 'माइक बंद है। फ़ोन की सेटिंग में चालू कीजिए।',
       missing: 'यहाँ माइक नहीं मिला।',
       busy: 'माइक किसी और ऐप के पास है।',
@@ -227,6 +230,7 @@ const en: typeof hi = {
   readIt: (what) => `Read ${what}`,
 
   name: { ask: 'Post as', ok: 'OK' },
+  tapToType: 'Tap here to type',
   trouble: {
     again: 'Try again',
     offline: ['You’re offline.', 'We’ll carry on from here once you’re back.'],
@@ -305,6 +309,7 @@ const en: typeof hi = {
     aloud: 'Say it aloud',
     readByUs: 'Bolbo’s voice will read it.',
     noMic: {
+      refused: 'The microphone is off for now.',
       blocked: 'The microphone is off. Allow it in settings.',
       missing: 'We found no microphone here.',
       busy: 'Another app is using the microphone.',

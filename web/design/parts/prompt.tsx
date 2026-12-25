@@ -12,7 +12,7 @@ export const Prompt = ({ children, sub }: { children: ComponentChildren; sub?: C
 
 /** The small line, or the smaller choices, under the voice button. */
 export const Foot = ({ children, status }: { children?: ComponentChildren; status?: boolean }) => (
-  <div class="b-foot" role={status ? 'status' : undefined}>
+  <div class="b-below" role={status ? 'status' : undefined}>
     {children}
   </div>
 );

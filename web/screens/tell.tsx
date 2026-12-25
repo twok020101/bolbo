@@ -55,6 +55,7 @@ export function Tell({ story, part }: { story: string; part: number }) {
             label={text.tell.write}
             note={text.tell.readByUs}
             ok={text.tell.done}
+            tapped={!step.why}
             onText={(said) => {
               unlock();
               setStep({ at: 'question', said });

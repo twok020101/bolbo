@@ -22,7 +22,8 @@ type Post =
   /** Until the voice is on the server, nobody else could hear it. */
   | { at: 'saving' }
   | { at: 'choosing' }
-  | { at: 'naming'; who: For }
+  /** `tapped`: straight after their choice, so the keyboard may come. */
+  | { at: 'naming'; who: For; tapped: boolean }
   | { at: 'posting' }
   | { at: 'stopped'; why: ApiError['why']; who: For }
   /** The voice could not be put on the server. */
@@ -42,7 +43,7 @@ type Props = {
 async function send(id: string, who: For, name?: string): Promise<Post | undefined> {
   try {
     const me = name ? await api.rename(name) : await api.me();
-    if (!me.name) return { at: 'naming', who };
+    if (!me.name) return { at: 'naming', who, tapped: false };
     const { review } = await api.share(id, who);
     return who === 'everyone' && review === 'held' ? { at: 'held' } : undefined;
   } catch (error) {
@@ -59,6 +60,8 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
   const all = words[useLang()];
   const text = all.video;
   const [post, setPost] = useState<Post>({ at: 'saving' });
+  /** Asked while the voice is saved, so that a choice leads to the box for the name without a wait. */
+  const nameless = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
   const player = useRef<Player>(null);
   const left = useRef(false);
@@ -71,6 +74,12 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
     sending.drawn.then(
       (thing) => thing && !left.current && film.setThing(0, thing),
       () => undefined, // their word stays on the card
+    );
+    api.me().then(
+      ({ name }) => {
+        nameless.current = !name;
+      },
+      () => undefined, // sharing asks again
     );
     sending.saved.then(
       () => !left.current && setPost({ at: 'choosing' }),
@@ -93,6 +102,10 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
 
   async function share(who: For, name?: string) {
     player.current?.pause();
+    if (nameless.current) {
+      nameless.current = false; // asked now, and from here on sharing finds out by itself
+      return setPost({ at: 'naming', who, tapped: true });
+    }
     setPost({ at: 'posting' });
     const next = await send(telling.id, who, name);
     if (left.current) return;
@@ -116,7 +129,7 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
   function under() {
     switch (post.at) {
       case 'naming':
-        return <NameField onName={(name) => share(post.who, name)} />;
+        return <NameField tapped={post.tapped} onName={(name) => share(post.who, name)} />;
       case 'held':
         return (
           <Notice what={text.held[0]} now={text.held[1]}>

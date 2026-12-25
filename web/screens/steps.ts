@@ -18,7 +18,7 @@ type Over = 'day' | 'full';
 export type Step =
   /** `fold`: they come from the page, which folds into the kite. */
   | { at: 'talk'; fold?: boolean }
-  /** `why` is set when the microphone is the reason. */
+  /** `why` is set when the microphone is the reason. Then there was no tap. */
   | { at: 'type'; why?: MicProblem }
   /** Nobody was heard. */
   | { at: 'silent' }

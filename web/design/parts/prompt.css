@@ -13,7 +13,7 @@
   padding-top: 6px;
   font-size: 18px;
 }
-.b-foot {
+.b-below {
   display: flex;
   flex: none;
   justify-content: center;
@@ -27,7 +27,7 @@
   text-wrap: balance;
 }
 /* Not the small print: something to do, or something that is happening. */
-.b-foot[role="status"],
-.b-foot .b-text {
+.b-below[role="status"],
+.b-below .b-text {
   font-size: 17px;
 }
