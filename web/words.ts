@@ -192,7 +192,7 @@ const hi = {
     sure: { what: 'यह कहानी मिटा दें?', now: 'आवाज़, शब्द और चित्र तुरंत मिट जाएँगे।' },
     sureAll: {
       what: 'सब कुछ मिटा दें?',
-      now: 'आपकी कहानियाँ, आवाज़, चित्र और उन पर घरवालों के जवाब तुरंत मिट जाएँगे। नाम और दिल हमारे बैकअप से 30 दिन में हटेंगे।',
+      now: 'आपकी कहानियाँ, आवाज़, चित्र, घरवालों के जवाब और हमें भेजी हुई किताबें तुरंत मिट जाएँगी। नाम और दिल हमारे बैकअप से 30 दिन में हटेंगे।',
     },
   },
   family: {
@@ -389,7 +389,7 @@ const en: typeof hi = {
     sure: { what: 'Delete this telling?', now: 'The voice, words and drawing go at once.' },
     sureAll: {
       what: 'Delete everything you told?',
-      now: 'Your tellings, voice, drawings and your family’s answers to them go at once. Your name and hearts leave our backups within 30 days.',
+      now: 'Your tellings, voice, drawings, your family’s answers and any books you sent us go at once. Your name and hearts leave our backups within 30 days.',
     },
   },
   family: {

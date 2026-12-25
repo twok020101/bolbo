@@ -84,6 +84,8 @@ export const api = {
   join: (judge?: string) => ask<Me>('POST', '/me', { json: { judge } }),
   me: () => ask<Me>('GET', '/me'),
   rename: (name: string) => ask<Me>('PATCH', '/me', { json: { name } }),
+  /** Every telling of theirs with its answers, and every book they sent. */
+  removeAll: () => tell('DELETE', '/me'),
 
   start: (telling: StartTelling) => tell('POST', '/tellings', { json: telling }),
   /** `at` is where the piece starts in the recording, in seconds. */

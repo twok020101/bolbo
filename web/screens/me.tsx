@@ -26,7 +26,7 @@ export function Me() {
   const deleteAll = () =>
     deleting.run(
       async () => {
-        await Promise.all((tellings ?? []).map(({ id }) => api.remove(id)));
+        await api.removeAll();
         await again();
       },
       () => setAsking(false),
