@@ -29,14 +29,20 @@ const GODS_AND_WEAPONS = anyOf(
 /** For how the teller describes a character. */
 export const isDrawable = (description: string): boolean => !GODS_AND_WEAPONS.test(description);
 
+/** One object in plain English: a few words, and no person, god or weapon. */
+export const isThing = (english: string): boolean =>
+  /^[a-z][a-z -]{1,38}$/i.test(english) &&
+  isShort(english) &&
+  !PEOPLE.test(english) &&
+  !GODS_AND_WEAPONS.test(english);
+
+const isShort = (text: string) => text !== '' && text.split(/\s+/).length <= MOST_WORDS;
+
 /** Keeps the model's thing only if the teller really said those words and it may be drawn. */
 export function allowedThing(answer: string, { said, english, kind }: NamedThing): Named {
   const quote = bare(said);
-  const isShort = (text: string) => text !== '' && text.split(/\s+/).length <= MOST_WORDS;
   const wasSaid = ` ${bare(answer)} `.includes(` ${quote} `);
-  const isPlain = /^[a-z][a-z -]{1,38}$/i.test(english);
-  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isPlain || !isShort(english)) return NOTHING;
-  // In case the model called one of them a thing.
-  if (PEOPLE.test(english) || GODS_AND_WEAPONS.test(english)) return NOTHING;
+  // The model sometimes calls a person a thing.
+  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isThing(english)) return NOTHING;
   return { said: trimmed(said), name: english.toLowerCase() };
 }

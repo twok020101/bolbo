@@ -40,6 +40,33 @@ export type SceneWords = {
   keywords: string[];
 };
 
+/** What a puppet of someone would be. */
+export const SHAPES = [
+  'boy',
+  'girl',
+  'man',
+  'woman',
+  'old_man',
+  'old_woman',
+  'animal',
+  'bird',
+  'being',
+] as const;
+export type Shape = (typeof SHAPES)[number];
+
+/** people.json: who is in a whole book. Everyone keeps their id in every chapter. Real people are not in it. */
+export type Person = {
+  /** 'p1', 'p2' and so on. */
+  id: string;
+  /** Their name in Latin letters. */
+  latin: string;
+  /** What a Hindi book calls them. In a book that is in Hindi, copied from the text. */
+  hindi: string;
+  shape: Shape;
+  /** For the artist, in English: clothes and hair, or fur and size. */
+  looks: string;
+};
+
 /** cast.json: the characters that are redrawn the way each teller sees them. */
 export type Character = {
   /** The id of its actors in stage-N.json. */
