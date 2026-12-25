@@ -136,8 +136,8 @@ worker/                   runs on Cloudflare
   routes/                 tellings  feed  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  thing  telling  safety  speak (.ts)
   paid/                   index.ts (limits, leases, keys)  sarvam.ts  openrouter.ts  fake.ts
-  env.ts  prompts.ts  db.ts  files.ts  guard.ts  delete.ts
-shared/                   telling.ts  story.ts  api.ts  cut.ts  limits.ts  consent.ts
+  env.ts  prompts.ts  db.ts  files.ts  views.ts  guard.ts  delete.ts
+shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
   story.json  part-1.json   text, short version, question, names, scenes, key words

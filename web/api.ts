@@ -23,15 +23,25 @@ export class ApiError extends Error {
   }
 }
 
-type Options = { query?: Record<string, string>; json?: unknown; body?: Blob; signal?: AbortSignal };
+type Options = {
+  query?: Record<string, string>;
+  json?: unknown;
+  body?: Blob;
+  signal?: AbortSignal;
+  /** Only the owner's page has one. */
+  adminKey?: string;
+};
 
-async function send(
+/** For screens/admin.tsx. Every other screen uses `api`. */
+export async function send(
   method: string,
   path: string,
-  { query, json, body, signal }: Options = {},
+  { query, json, body, signal, adminKey }: Options = {},
 ): Promise<Response> {
   const address = query ? `/api${path}?${new URLSearchParams(query)}` : `/api${path}`;
-  const headers = json === undefined ? undefined : { 'content-type': 'application/json' };
+  const headers = new Headers();
+  if (json !== undefined) headers.set('content-type', 'application/json');
+  if (adminKey) headers.set('x-admin-key', adminKey);
   let reply: Response;
   try {
     reply = await fetch(address, {

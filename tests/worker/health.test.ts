@@ -1,7 +1,7 @@
-import { exports } from 'cloudflare:workers';
 import { expect, it } from 'vitest';
+import { Browser } from './helpers.ts';
 
 it('answers', async () => {
-  const reply = await exports.default.fetch(new Request('https://bolbo.test/api/health'));
-  expect(await reply.json()).toEqual({ ok: true, ai: 'fake' });
+  const health = await new Browser().read('/api/health');
+  expect(health).toEqual({ ok: true, ai: 'fake', version: expect.any(String) });
 });

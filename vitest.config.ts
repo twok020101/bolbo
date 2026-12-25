@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vitest/config';
 
@@ -7,7 +8,13 @@ export default defineConfig({
     cloudflareTest(async () => ({
       config: true,
       miniflare: {
-        bindings: { MIGRATIONS: await readD1Migrations('./migrations') },
+        bindings: {
+          MIGRATIONS: await readD1Migrations('./migrations'),
+          ADMIN_KEY: 'test-admin',
+          JUDGE_CODE: 'test-judge',
+        },
+        // The plugin leaves static files out, and worker/routes/pages.ts needs this one.
+        serviceBindings: { ASSETS: async () => new Response(await readFile('index.html')) },
         outboundService: () => {
           throw new Error('Tests must not use the internet');
         },
