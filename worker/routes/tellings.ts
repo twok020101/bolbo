@@ -8,7 +8,7 @@ import { hearts, report, takeHeartBack, tap } from '../db/taps.ts';
 import { deletable, owned, share, visible } from '../db/tellings.ts';
 import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
-import { json, known, myId, refuse } from '../guard.ts';
+import { json, known, myId, refuse, toTheEnd } from '../guard.ts';
 import { isSafe } from '../make/safety.ts';
 import { film, views } from '../views.ts';
 
@@ -26,7 +26,7 @@ const Share = z.object({ audience: z.enum(['family', 'everyone']) });
 const mayShare = async (db: D1Database, { person_id, reply_to, space_id }: TellingRow) =>
   !reply_to || (await isFamily(db, person_id, space_id));
 
-tellings.patch('/:id', known, json(Share), async (c) => {
+tellings.patch('/:id', toTheEnd, known, json(Share), async (c) => {
   const { me } = c.var;
   const { audience } = c.req.valid('json');
   const telling = await owned(c.env.DB, me.id, c.req.param('id'));
@@ -40,7 +40,7 @@ tellings.patch('/:id', known, json(Share), async (c) => {
   return view ? c.json(view) : refuse(c, 'gone');
 });
 
-tellings.delete('/:id', known, async (c) => {
+tellings.delete('/:id', toTheEnd, known, async (c) => {
   const ids = await deletable(c.env.DB, c.var.me.id, c.req.param('id'));
   if (!ids.length) return refuse(c, 'gone');
   await removeTellings(c.env, ids);

@@ -53,6 +53,13 @@ export const logged = createMiddleware(async (c, next) => {
   console.log(JSON.stringify({ step, ms: Date.now() - start, status: c.res.status }));
 });
 
+/** For a write that must not stop halfway: it goes on even if the phone loses its connection. */
+export const toTheEnd = createMiddleware(async (c, next) => {
+  const work = next();
+  c.executionCtx.waitUntil(work);
+  await work;
+});
+
 /* Requests that are refused before they are read */
 
 /** Browsers send Origin with every write. If one leaves it out, Sec-Fetch-Site has to vouch for it. */

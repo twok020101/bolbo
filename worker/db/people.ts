@@ -28,10 +28,11 @@ export async function addPerson(db: D1Database, tokenHash: string, pot: Pot): Pr
   return person;
 }
 
-/** False once everyone can see something they told: the name was checked with it, and must stay the same. */
+/** False once a telling of theirs is for everyone, or is being checked for that: the name is checked with it. */
 export async function rename(db: D1Database, me: string, name: string): Promise<boolean> {
   const sql = `UPDATE people SET name=?2 WHERE id=?1
-    AND (name=?2 OR NOT EXISTS (SELECT 1 FROM tellings WHERE person_id=?1 AND audience='everyone')) RETURNING id`;
+    AND (name=?2 OR NOT EXISTS (SELECT 1 FROM tellings t WHERE t.person_id=?1 AND (t.audience='everyone'
+      OR EXISTS (SELECT 1 FROM jobs j WHERE j.telling_id=t.id AND j.step='safe')))) RETURNING id`;
   return (await db.prepare(sql).bind(me, name).first()) !== null;
 }
 

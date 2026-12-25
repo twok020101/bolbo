@@ -18,7 +18,6 @@ export async function isSafe(env: Bindings, telling: TellingRow): Promise<boolea
   // Without words nobody can tell what the voice says.
   if (!text) return false;
 
-  const teller = await personById(env.DB, telling.person_id);
   const safe = await paid(
     { env, telling },
     {
@@ -26,6 +25,8 @@ export async function isSafe(env: Bindings, telling: TellingRow): Promise<boolea
       price: PRICE.ask,
       saved: () => readJson(env.MEDIA, telling.id, 'safe'),
       run: async (ticket) => {
+        // Read only now: once this step has started, rename() refuses, so this name is the one that is posted.
+        const teller = await personById(env.DB, telling.person_id);
         const found = await chances(ticket, { name: teller?.name ?? '', telling: text }, isItHarmful);
         const nothingFound = found.every((chance) => chance < DOUBT);
         await writeJson(env.MEDIA, telling.id, 'safe', nothingFound);
