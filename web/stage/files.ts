@@ -42,9 +42,18 @@ export const loadStage = async (story: string, part: number): Promise<Stage> => 
   return withPictures(stage, (name) => pictureOf(story, name) !== '');
 };
 
+/** The shape in the name of a person's picture, such as girl-stand. */
+const SHAPE = /^[a-z_]+(?=-(stand|act|low)$)/;
+/** A book's own person is drawn under their id, as p1-stand. Until then the plain girl-stand plays them. */
+const namesOf = ({ id, picture }: Actor) => [picture.replace(SHAPE, id), picture];
+
 /** Only what can be seen. A puppet that nobody has drawn yet would leave a hole, with its rod and its moves. */
 export function withPictures(stage: Stage, isDrawn: (picture: string) => boolean): Stage {
-  const drawn = (actors: Actor[]) => actors.filter(({ picture }) => isDrawn(picture));
+  const drawn = (actors: Actor[]) =>
+    actors.flatMap((actor) => {
+      const picture = namesOf(actor).find((name) => isDrawn(name));
+      return picture ? [{ ...actor, picture }] : [];
+    });
   const scenes = Object.entries(stage.scenes).map(([id, actors]) => [id, drawn(actors)]);
   return {
     scenes: Object.fromEntries(scenes),

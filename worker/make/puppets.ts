@@ -28,7 +28,7 @@ const TALL: Record<Shape, number> = {
 };
 
 /** Each shape has these three, and there is no time for more. */
-type Pose = 'stand' | 'act' | 'low';
+export type Pose = 'stand' | 'act' | 'low';
 
 const DO: Record<Doing, { pose: Pose; moves: [Move, Move] }> = {
   talks: { pose: 'stand', moves: ['nod', 'lean'] },
