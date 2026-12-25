@@ -207,7 +207,8 @@ test('a connection that breaks off goes on where it was, and sends nothing twice
   await expect(page.getByText(trouble.offline[0])).toBeVisible();
   expect((await onServer(page))[0]?.state).toBe('sending');
 
-  // Opened again later, on a better connection.
+  // Opened again later, on a better connection. A page that is still open would go on by itself.
+  await page.goto('about:blank');
   sent.length = 0;
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   await page.goto('/books');
