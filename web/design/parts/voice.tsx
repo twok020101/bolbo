@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadStage, pictureOf } from '../../stage/files.ts';
 import { still } from '../../stage/motion.ts';
 import type { Voice } from './flight.ts';
@@ -43,17 +43,20 @@ export function VoiceButton({ children, onClick, disabled, away, voice, hint }: 
   );
 }
 
-/** One thing from the story, for someone who has stopped talking. `gone`: the voice is back. */
+/** One thing from the story, for someone who has stopped talking. `gone`: the voice is back. Not every part has one. */
 export function Hint({ story, part, gone }: { story: string; part: number; gone: boolean }) {
-  const picture = useRef<HTMLImageElement>(null);
+  const [picture, setPicture] = useState('');
   useEffect(() => {
-    loadStage(story, part).then(({ hint }) => {
-      if (picture.current) picture.current.src = pictureOf(story, hint);
-    });
+    let left = false;
+    loadStage(story, part).then(({ hint }) => left || setPicture(pictureOf(story, hint)));
+    return () => {
+      left = true;
+    };
   }, [story, part]);
+  if (!picture) return null;
   return (
     <div class="b-hint" data-gone={gone} aria-hidden="true">
-      <img alt="" ref={picture} />
+      <img alt="" src={picture} />
     </div>
   );
 }

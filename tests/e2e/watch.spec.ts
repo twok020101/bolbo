@@ -221,6 +221,11 @@ test('an empty feed invites the first voice', async ({ page }) => {
   await open(page, '/watch', []);
   await expect(page.getByRole('heading', { name: say.yourTurn })).toBeVisible();
   await expect(page.getByText(say.first)).toBeVisible();
+  // His rod ends behind the fold that he stands on.
+  const bottomOf = (part: string) =>
+    page.locator(part).evaluate((element) => element.getBoundingClientRect().bottom);
+  await expect(page.locator('.b-turn .b-actor')).toBeVisible();
+  expect(await bottomOf('.b-turn .rod')).toBeLessThan(await bottomOf('.b-turn .b-flap'));
 });
 
 test('without a connection it says so, and tries again', async ({ page }) => {
