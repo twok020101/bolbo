@@ -201,6 +201,28 @@ for (const book of ['bade-bhai-sahab/1', 'shatranj-ke-khiladi/101'] as const) {
   });
 }
 
+test('with large text, each button at the end of a section is whole on its page', async ({ page }) => {
+  await page.setViewportSize({ width: 196, height: 330 });
+  await open(page, 'bade-bhai-sahab/1');
+  const cut = await page.locator('.b-leaves').evaluate((leaves) => {
+    const { left, top, bottom, width } = leaves.getBoundingClientRect();
+    const pageOf = (x: number) => Math.floor((x - left + leaves.scrollLeft) / width);
+    return [...leaves.querySelectorAll('.b-end button')]
+      .filter((one) => {
+        const boxes = [...one.getClientRects()];
+        const [box] = boxes;
+        const isWhole = box && boxes.length === 1 && box.top >= top - 1 && box.bottom <= bottom + 1;
+        return !isWhole || pageOf(box.left) !== pageOf(box.right);
+      })
+      .map((one) => one.textContent);
+  });
+  expect(cut).toEqual([]);
+  await turnTo(page, button(page, say.tellIt));
+  await expect(button(page, say.tellIt)).toBeInViewport({ ratio: 1 });
+  await turnTo(page, button(page, say.goOn));
+  await expect(button(page, say.goOn)).toBeInViewport({ ratio: 1 });
+});
+
 test('a page that is turning when the words move still turns', async ({ page }) => {
   await open(page, 'alice/101');
   await onPage(page, 1);
