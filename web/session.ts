@@ -56,6 +56,15 @@ export function placeKept(story: string, part: number): Place | undefined {
   return last.story === story && last.part === part ? last.place : undefined;
 }
 
+const HEARTS = 'bolbo-hearts';
+
+/** How many of a telling's hearts its teller hasn't seen on this phone yet. */
+export function newHearts(id: string, hearts: number): number {
+  const [seenOn, seen] = localStorage.getItem(HEARTS)?.split(' ') ?? [];
+  return Math.max(0, hearts - (seenOn === id ? Number(seen) : 0));
+}
+export const sawHearts = (id: string, hearts: number) => localStorage.setItem(HEARTS, `${id} ${hearts}`);
+
 /** Judges get a link that ends in #judge=…, so that their tellings have their own money. */
 export async function welcomeJudge() {
   const code = new URLSearchParams(location.hash.slice(1)).get('judge');

@@ -1,8 +1,12 @@
 import type { ComponentChild } from 'preact';
 import { later } from './later.tsx';
 import { go, routeNow, useRoute } from './route.ts';
+import { Family } from './screens/family.tsx';
+import { Invite } from './screens/invite.tsx';
+import { Me } from './screens/me.tsx';
 import { Read } from './screens/read.tsx';
 import { Tell } from './screens/tell.tsx';
+import { Unposted } from './screens/unposted.tsx';
 import { hasChosenLang, readingNow, welcomeJudge } from './session.ts';
 import './design/base.css';
 
@@ -23,6 +27,12 @@ function screen(route: ReturnType<typeof useRoute>): ComponentChild {
       return <Tell key={`${route.story}/${route.part}`} story={route.story} part={route.part} />;
     case 'read':
       return <Read key={`${route.story}/${route.part}`} {...route} />;
+    case 'me':
+      return route.id ? <Unposted key={route.id} id={route.id} /> : <Me />;
+    case 'family':
+      return <Family />;
+    case 'invite':
+      return <Invite key={route.token} token={route.token} />;
     default:
       return <Open />;
   }

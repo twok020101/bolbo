@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Part, Story } from '../shared/story.ts';
+import type { Lang, Part, Story } from '../shared/story.ts';
+import { words } from './words.ts';
 
 const stories = import.meta.glob<Story>('../stories/*/story.json', { eager: true, import: 'default' });
 const parts = import.meta.glob<Part>('../stories/*/part-*.json', { import: 'default' });
@@ -34,3 +35,7 @@ export const bitsOf = (paragraph: string): Bit[] =>
     const [, word, meaning] = bit.match(/^\{(.+)\|(.+)\}$/) ?? [];
     return word && meaning ? { word, meaning } : bit || [];
   });
+
+/** "बड़े भाई साहब, भाग 1" */
+export const titleOf = (id: string, part: number, lang: Lang): string =>
+  `${storyOf(id)?.title[lang] ?? ''}, ${words[lang].part(part)}`;

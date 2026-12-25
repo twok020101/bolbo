@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'preact/hooks';
+import { api } from '../api.ts';
+import { Flap, TextButton } from '../design/parts/buttons.tsx';
+import { FamilyFilms } from '../design/parts/family.tsx';
+import { Heading } from '../design/parts/heading.tsx';
+import { Notice } from '../design/parts/notice.tsx';
+import { Sure } from '../design/parts/sure.tsx';
+import { Places } from '../design/parts/top.tsx';
+import { NotYet, Trouble } from '../design/parts/trouble.tsx';
+import { withYou } from '../film.ts';
+import { useFamilyLink } from '../link.ts';
+import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
+import { go } from '../route.ts';
+import { useLang } from '../session.ts';
+import { useLoad, useWork } from '../wait.ts';
+import { words } from '../words.ts';
+
+/** What they told their family with everyone's answers, and the link to send. */
+async function loadFamily() {
+  const mine = ownStories(await myTellings());
+  const next = nextPart(mine) ?? firstPart();
+  const sent = mine.filter(({ audience }) => audience === 'family');
+  if (!sent.length) return { next, sent, films: [], token: '' };
+  const [{ token }, videos] = await Promise.all([
+    api.familyLink(),
+    Promise.all(sent.map(({ id }) => api.familyVideo(id))),
+  ]);
+  return { next, sent, films: videos.map(({ film }) => film), token };
+}
+
+/** The teller's own family: one video at a time, and the link. */
+export function Family() {
+  const text = words[useLang()];
+  const { value, why, again } = useLoad(loadFamily);
+  const [shown, setShown] = useState(0);
+  const [asking, setAsking] = useState(false);
+  const renewing = useWork();
+  const link = useFamilyLink();
+
+  // They come back from WhatsApp, and someone may have answered.
+  useEffect(() => {
+    const look = () => void (document.hidden || again());
+    document.addEventListener('visibilitychange', look);
+    return () => document.removeEventListener('visibilitychange', look);
+  }, []);
+
+  const renew = () =>
+    renewing.run(
+      async () => {
+        await api.familyLink(true);
+        await again();
+      },
+      () => {
+        setAsking(false);
+        link.setNote(text.family.renewed);
+      },
+    );
+
+  const { films = [], sent = [], token = '', next = firstPart() } = value ?? {};
+  const who = films.length > 1 ? text.family.whoAll : text.family.who;
+  const note = link.note ?? (sent[shown]?.review === 'removed' ? text.me.short.hidden : who);
+  const calm = films.length > 0 && !asking;
+
+  return (
+    <section class="b-screen">
+      <Places reading={{ at: 'read', ...next }} />
+      <Heading
+        note={calm ? note : undefined}
+        aside={calm && <TextButton onClick={() => setAsking(true)}>{text.family.newLink}</TextButton>}
+      >
+        {text.family.title}
+      </Heading>
+      {renewing.why ? (
+        <Trouble why={renewing.why} onAgain={renewing.forget} />
+      ) : asking ? (
+        <Sure
+          {...text.family.sureNew}
+          yes={text.family.newLink}
+          no={text.me.keep}
+          wait={renewing.busy && text.me.wait}
+          onYes={renew}
+          onNo={() => setAsking(false)}
+        />
+      ) : films.length ? (
+        <FamilyFilms
+          films={films.map((film) => withYou(film, film[0]?.id, text.me.you))}
+          shown={shown}
+          onShow={setShown}
+          newest
+          fold={text.family.send}
+          onFold={() => link.send(token)}
+        />
+      ) : value ? (
+        <Notice {...text.family.none}>
+          <Flap onClick={() => go({ at: 'read', ...next })}>{text.readPart(next.part)}</Flap>
+        </Notice>
+      ) : (
+        <NotYet why={why} onAgain={again} />
+      )}
+    </section>
+  );
+}

@@ -36,6 +36,11 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
+.b-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 12px 28px;
+}
 
 /* The page's coloured back, folded over its edge: the one thing to do next. */
 .b-flap {

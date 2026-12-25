@@ -53,7 +53,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/media/:id/voice`, `/picture` | see | Supports byte ranges: 206, or 416 past the end |
 | `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
-| `POST /api/family/open` | me | `{token}`, sent once by the page `/f#token` |
+| `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
 | `/api/admin/*` | admin key, in the header `x-admin-key` | Approve, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |

@@ -1,0 +1,9 @@
+.b-video {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.b-video .b-stage {
+  position: absolute;
+  inset: 0;
+}

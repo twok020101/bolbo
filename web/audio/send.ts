@@ -74,6 +74,7 @@ function send(
     const answered: Answered = said === undefined ? { cuts: [] } : await addAnswer(said);
     const { mp3, secs, loud } = await cleaner.finish();
     const cuts = [...told.cuts, ...answered.cuts];
+    await started; // a typed answer is ready before that
     const made = await deliver(() => api.make(id, { ...told, ...answered, cuts, secs, loud }));
     return { made, mp3 };
   }

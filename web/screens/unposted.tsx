@@ -1,0 +1,85 @@
+import { useState } from 'preact/hooks';
+import type { Audience } from '../../shared/api.ts';
+import { api } from '../api.ts';
+import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
+import { NameField } from '../design/parts/name.tsx';
+import { Post } from '../design/parts/post.tsx';
+import { Sure } from '../design/parts/sure.tsx';
+import { Closer } from '../design/parts/top.tsx';
+import { NotYet, Trouble } from '../design/parts/trouble.tsx';
+import { go } from '../route.ts';
+import { useLang } from '../session.ts';
+import { titleOf } from '../stories.ts';
+import { useLoad, useWork } from '../wait.ts';
+import { words } from '../words.ts';
+
+/** A telling of theirs that nobody else can see yet: they can still post it, or delete it. */
+export function Unposted({ id }: { id: string }) {
+  const lang = useLang();
+  const text = words[lang];
+  const { value, why, again } = useLoad(async () => {
+    const [me, { telling }] = await Promise.all([api.me(), api.telling(id)]);
+    const isAnswer = me.tellings.some((mine) => mine.id === id && mine.replyTo);
+    return { telling, isAnswer, named: me.name !== '' };
+  });
+  const [audience, setAudience] = useState<Exclude<Audience, 'me'>>();
+  const [asking, setAsking] = useState(false);
+  const work = useWork();
+
+  const leave = () => go({ at: 'me' }, { replace: true });
+  const post = (to: Exclude<Audience, 'me'>, name?: string) =>
+    work.run(
+      async () => {
+        if (name) await api.rename(name);
+        await api.share(id, to);
+      },
+      () => (to === 'family' && !value?.isAnswer ? go({ at: 'family' }, { replace: true }) : leave()),
+    );
+  const choose = (to: Exclude<Audience, 'me'>) => (value?.named ? post(to) : setAudience(to));
+
+  if (!value || work.why || asking) {
+    return (
+      <section class="b-screen">
+        <Closer onClose={leave} />
+        {work.why ? (
+          <Trouble why={work.why} onAgain={work.forget} />
+        ) : asking ? (
+          <Sure
+            {...text.me.sure}
+            yes={text.me.delete}
+            no={text.me.keep}
+            wait={work.busy && text.me.wait}
+            onYes={() => work.run(() => api.remove(id), leave)}
+            onNo={() => setAsking(false)}
+          />
+        ) : (
+          <NotYet why={why} onAgain={again} />
+        )}
+      </section>
+    );
+  }
+
+  const { telling, isAnswer } = value;
+  return (
+    <Post
+      film={[telling]}
+      label={titleOf(telling.story, telling.part, lang)}
+      title={isAnswer ? text.me.yourAnswer : text.video.choosing}
+      aside={<TextButton onClick={() => setAsking(true)}>{text.me.delete}</TextButton>}
+      onClose={leave}
+    >
+      {work.busy ? (
+        <p role="status">{text.me.wait}</p>
+      ) : audience ? (
+        <NameField onName={(name) => post(audience, name)} />
+      ) : isAnswer ? (
+        <Button onClick={() => choose('family')}>{text.family.send}</Button>
+      ) : (
+        <Pair>
+          <Button onClick={() => choose('everyone')}>{text.video.everyone}</Button>
+          <Button onClick={() => choose('family')}>{text.video.family}</Button>
+        </Pair>
+      )}
+    </Post>
+  );
+}

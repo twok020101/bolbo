@@ -107,17 +107,60 @@ const hi = {
   me: {
     title: 'मेरी कहानियाँ',
     none: 'अभी आपकी कोई कहानी नहीं है।',
-    told: (n: number) => `भाग ${n} सुना दिया।`,
-    notPosted: (n: number) => `भाग ${n} अभी पोस्ट नहीं हुआ।`,
+    /** What became of the part they told last. */
+    news: {
+      told: (n: number) => `भाग ${n} सुना दिया।`,
+      notPosted: (n: number) => `भाग ${n} अभी पोस्ट नहीं हुआ।`,
+      checking: (n: number) => `भाग ${n} जाँच के बाद सबको दिखेगा।`,
+      hidden: (n: number) => `भाग ${n} अब सिर्फ़ आपको दिखता है।`,
+    },
+    /** `fan` is the newest person with a name who liked it. `others` leaves them out. */
+    liked: (n: number, others: number, fan?: string) => {
+      const people = others > 1 ? `${others} लोगों` : 'किसी';
+      const who = fan ? `${fan}${others ? ` और ${others > 1 ? people : '1 और'}` : ''}` : people;
+      return `${who} को आपका भाग ${n} पसंद आया`;
+    },
+    waiting: (people: number, n: number) =>
+      `${people > 1 ? `${people} लोगों` : 'किसी'} को भाग ${n} का इंतज़ार है`,
+    /** The same, on a tile. */
+    short: {
+      notPosted: 'अभी पोस्ट नहीं हुआ',
+      checking: 'जाँच हो रही है',
+      hidden: 'सिर्फ़ आपको दिखता है',
+      hearts: (n: number) => `${n} दिल`,
+    },
+    yourAnswer: 'आपका जवाब',
     others: 'औरों से सुनिए',
     you: 'आप',
+    delete: 'मिटा दीजिए',
+    deleteAll: 'सब कुछ मिटा दीजिए',
+    keep: 'रहने दीजिए',
+    wait: 'एक पल…',
+    sure: { what: 'यह कहानी मिटा दें?', now: 'आवाज़, शब्द और चित्र तुरंत मिट जाएँगे।' },
+    sureAll: {
+      what: 'सब कुछ मिटा दें?',
+      now: 'आपकी कहानियाँ, आवाज़, चित्र और उन पर घरवालों के जवाब तुरंत मिट जाएँगे। नाम और दिल हमारे बैकअप से 30 दिन में हटेंगे।',
+    },
   },
   family: {
     title: 'आपका परिवार',
     who: 'यह सिर्फ़ उन्हें दिखेगा जिनके पास लिंक है',
+    /** When there is more than one video: one link opens them all. */
+    whoAll: 'ये सब सिर्फ़ उन्हें दिखेंगे जिनके पास लिंक है',
     send: 'परिवार को भेजिए',
+    message: 'मेरी आवाज़ में एक कहानी सुनिए, और आप भी बताइए:',
+    copied: 'लिंक कॉपी हो गया। अब परिवार को भेजिए।',
+    none: { what: 'अभी परिवार को कुछ नहीं भेजा।', now: 'कहानी सुनाइए, फिर “सिर्फ़ परिवार” चुनिए।' },
+    newLink: 'नया लिंक',
+    sureNew: {
+      what: 'नया लिंक बनाएँ?',
+      now: 'पुराना लिंक बंद हो जाएगा, और उससे जुड़े लोगों को कुछ नहीं दिखेगा। उनके जवाब रहेंगे।',
+    },
+    renewed: 'पुराना लिंक बंद है। अब नया भेजिए।',
     asks: (name: string) => `${name} का सवाल`,
     join: 'आप भी बताइए',
+    oldLink: { what: 'यह लिंक अब नहीं खुलता।', now: 'जिन्होंने भेजा, उनसे नया लिंक माँगिए।' },
+    empty: { what: 'यहाँ अभी कोई वीडियो नहीं है।', now: 'थोड़ी देर बाद यही लिंक फिर खोलिए।' },
   },
 };
 
@@ -214,17 +257,56 @@ const en: typeof hi = {
   me: {
     title: 'Your stories',
     none: 'You haven’t told a story yet.',
-    told: (n) => `Part ${n} is told.`,
-    notPosted: (n) => `Part ${n} isn’t posted yet.`,
+    news: {
+      told: (n) => `Part ${n} is told.`,
+      notPosted: (n) => `Part ${n} isn’t posted yet.`,
+      checking: (n) => `Part ${n} goes up after a check.`,
+      hidden: (n) => `Only you can see Part ${n} now.`,
+    },
+    liked: (n, others, fan) => {
+      const people = others > 1 ? `${others} people` : 'Someone';
+      const who = fan ? `${fan}${others ? ` and ${others} other${others > 1 ? 's' : ''}` : ''}` : people;
+      return `${who} liked your Part ${n}`;
+    },
+    waiting: (people, n) =>
+      people > 1 ? `${people} people are waiting for Part ${n}` : `Someone is waiting for Part ${n}`,
+    short: {
+      notPosted: 'Not posted yet',
+      checking: 'Being checked',
+      hidden: 'Only you can see it',
+      hearts: (n) => (n > 1 ? `${n} hearts` : '1 heart'),
+    },
+    yourAnswer: 'Your answer',
     others: 'Hear others tell it',
     you: 'You',
+    delete: 'Delete',
+    deleteAll: 'Delete everything',
+    keep: 'Keep it',
+    wait: 'One moment…',
+    sure: { what: 'Delete this telling?', now: 'The voice, words and drawing go at once.' },
+    sureAll: {
+      what: 'Delete everything you told?',
+      now: 'Your tellings, voice, drawings and your family’s answers to them go at once. Your name and hearts leave our backups within 30 days.',
+    },
   },
   family: {
     title: 'Your family',
     who: 'Only people with the link can watch',
+    whoAll: 'Only people with the link can see them all',
     send: 'Send to family',
+    message: 'Hear me tell a story, then answer too:',
+    copied: 'Link copied. Now send it to family.',
+    none: { what: 'Nothing sent to family yet.', now: 'Tell a story, then choose “Only family”.' },
+    newLink: 'New link',
+    sureNew: {
+      what: 'Make a new link?',
+      now: 'The old one stops working, and whoever came with it can’t watch any more. Their answers stay.',
+    },
+    renewed: 'The old link is closed. Send this one.',
     asks: (name) => `${name} asks`,
     join: 'Answer too',
+    oldLink: { what: 'This link doesn’t open any more.', now: 'Ask whoever sent it for a new one.' },
+    empty: { what: 'There’s no video here yet.', now: 'Open this link again in a while.' },
   },
 };
 
