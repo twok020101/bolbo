@@ -15,13 +15,14 @@ import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { titleOf } from '../stories.ts';
+import { readIn, useSubtitles } from '../subtitles.ts';
 import { askNext, follow, heart, reasonOf, remove, report, watched } from '../tellings.ts';
 import { words } from '../words.ts';
 import { useReelVideo } from './reel-video.ts';
-import { Links, NextPage } from './sheet.tsx';
+import { Languages, Links, NextPage } from './sheet.tsx';
 
 /** What the page under the video shows. */
-type Sheet = 'edge' | 'links' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
+type Sheet = 'edge' | 'links' | 'language' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
 
 type Props = {
   view: TellingView;
@@ -49,8 +50,10 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
   const cloth = useRef<HTMLDivElement>(null);
   /** They followed the teller because of this one. */
   const won = useRef(false);
+  const { now, subtitles, state } = useSubtitles(telling);
   const player = useReelVideo(cloth, {
     telling,
+    subtitles,
     place,
     quiet,
     lamp,
@@ -84,10 +87,11 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
     player.current?.pause();
     setSheet('next');
   };
-  const onMore = () => {
-    if (sheet !== 'edge') return player.current?.play(); // which puts the page down again
+  /** Brings this up on the page. The same button again puts it down. */
+  const open = (what: 'links' | 'language') => () => {
+    if (sheet === what) return player.current?.play();
     player.current?.pause();
-    setSheet('links');
+    setSheet(what);
   };
   /** What went wrong is said on the page. */
   const attempt = (act: Promise<void>) => {
@@ -109,6 +113,7 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
             notes={[
               ...(telling.audio.voice === 'bolbo' ? [say.watch.typed] : []),
               ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),
+              ...(subtitles ? [say.watch.translated] : state ? [say.watch[state]] : []),
             ]}
           >
             {!mine && (
@@ -122,9 +127,14 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
               />
             )}
           </Byline>
-          <button type="button" class="more" aria-expanded={sheet !== 'edge'} onClick={onMore}>
-            {say.watch.more}
-          </button>
+          <div class="tools">
+            <button type="button" aria-expanded={sheet === 'links'} onClick={open('links')}>
+              {say.watch.more}
+            </button>
+            <button type="button" aria-expanded={sheet === 'language'} onClick={open('language')}>
+              {say.watch.language}
+            </button>
+          </div>
           {!mine && (
             <Heart
               label={say.watch.heart}
@@ -151,10 +161,26 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
           onYes={() => attempt(sheet === 'report' ? report(view) : remove(view))}
           onNo={() => setSheet('links')}
         />
+      ) : sheet === 'language' ? (
+        <Languages
+          telling={telling}
+          now={now}
+          onChoose={(choice) => {
+            readIn(choice);
+            player.current?.play();
+          }}
+        />
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />
       ) : (
-        <Links view={view} book={book} after={after} onNext={next && onNext} onAsk={setSheet} />
+        <Links
+          view={view}
+          book={book}
+          after={after}
+          onNext={next && onNext}
+          onLanguage={open('language')}
+          onAsk={setSheet}
+        />
       )}
     </Reel>
   );

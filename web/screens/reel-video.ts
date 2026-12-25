@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Telling } from '../../shared/telling.ts';
+import type { Subtitles, Telling } from '../../shared/telling.ts';
 import { api } from '../api.ts';
 import type { Place } from '../design/parts/reels.tsx';
 import { type Lamp, mount, type Player } from '../stage/stage.ts';
 
 type Video = {
   telling: Telling;
+  /** Shown instead of the teller's own words. */
+  subtitles?: Subtitles;
   place: Place;
   quiet: boolean;
   lamp: Lamp;
@@ -19,7 +21,7 @@ type Video = {
 /** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
 export function useReelVideo(
   cloth: { current: HTMLElement | null },
-  { telling, place, quiet, onPlay, onEnd, onLeft, ...look }: Video,
+  { telling, subtitles, place, quiet, onPlay, onEnd, onLeft, ...look }: Video,
 ) {
   const player = useRef<Player>(undefined);
   /**
@@ -47,6 +49,8 @@ export function useReelVideo(
       voice?.drop();
     };
   }, [telling, posed]);
+
+  useEffect(() => player.current?.setSubtitles(subtitles), [subtitles, telling, posed]);
 
   // Not `place` itself: when the first reel lands, a video that they have paused by then stays paused.
   const plays = (place === 'opening' || place === 'on') && !quiet;

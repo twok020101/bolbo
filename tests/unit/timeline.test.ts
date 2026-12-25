@@ -258,3 +258,31 @@ describe.each(files)('%s', (file, stage) => {
     }
   });
 });
+
+describe('in another language', () => {
+  const told = telling([
+    ['study', 'वह हमेशा किताब लेकर बैठा रहता था'],
+    [TELLER, 'सच में'],
+    ['field', 'छोटा भाग जाता था'],
+  ]);
+  const english = telling([
+    ['study', 'He was always sitting there with a book, day after day, from morning until late at night'],
+    [TELLER, 'Really'],
+    ['field', 'The little one ran away'],
+  ]);
+
+  it('the same puppets do the same things, under other words', () => {
+    const [own, read] = [timeline(told, bhai), timeline(told, bhai, english)];
+    expect({ ...read, captions: [] }).toEqual({ ...own, captions: [] });
+    const text = read.captions.map(({ from, to }) => english.words.slice(from, to + 1).map(({ w }) => w));
+    expect(text.flat()).toEqual(english.words.map(({ w }) => w));
+    // Each piece fits on the plate, however long the sentence has become.
+    for (const words of text) expect(words.join(' ').length).toBeLessThanOrEqual(44);
+    expect(read.captions.at(-1)?.size).toBe('plain');
+  });
+
+  it('the plate keeps the words of a line that has no translation', () => {
+    const { captions } = timeline(told, bhai, { words: told.words, lines: [] });
+    expect(captions).toEqual(timeline(told, bhai).captions);
+  });
+});

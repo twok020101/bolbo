@@ -13,6 +13,7 @@ import type {
   TranslatedSection,
 } from '../../shared/api.ts';
 import type { Book, Chapter } from '../../shared/book.ts';
+import { CONSENT } from '../../shared/consent.ts';
 import type { Stage } from '../../shared/story.ts';
 import { BOOK_WORDS, BOOKS_EACH, isUpload } from '../../shared/upload.ts';
 import { readJson, saveBookFile } from '../../worker/files.ts';
@@ -298,7 +299,7 @@ describe('a telling of an uploaded book', () => {
     const book = await upload(owner);
     const begin = (browser: Browser, story = book) =>
       browser.status('POST', '/api/tellings', {
-        json: { id: crypto.randomUUID(), story, part: 101, consent: 1 },
+        json: { id: crypto.randomUUID(), story, part: 101, consent: CONSENT },
       });
     expect(await begin(owner)).toBe(400);
     await prepare(book, 101);
@@ -444,7 +445,7 @@ describe('a telling of an uploaded book', () => {
     await joinFamily(owner, aunt);
     const answer = (relative: Browser) =>
       relative.status('POST', `/api/tellings/${id}/answers`, {
-        json: { id: crypto.randomUUID(), consent: 1 },
+        json: { id: crypto.randomUUID(), consent: CONSENT },
       });
     expect(await answer(uncle)).toBe(204);
     const { book: seen } = await uncle.read<FamilyVideo>(`/api/tellings/${id}/answers`);
@@ -493,7 +494,7 @@ describe('Delete', () => {
     await joinFamily(owner, uncle);
     const theirs = await tell(uncle, await upload(uncle), 101);
     const answer = crypto.randomUUID();
-    await uncle.send('POST', `/api/tellings/${id}/answers`, { json: { id: answer, consent: 1 } });
+    await uncle.send('POST', `/api/tellings/${id}/answers`, { json: { id: answer, consent: CONSENT } });
 
     expect(await new Browser().status('DELETE', '/api/me')).toBe(404);
     expect(await owner.status('DELETE', '/api/me')).toBe(204);

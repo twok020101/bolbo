@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
 import type { FamilyVideo, Watched } from '../../shared/api.ts';
+import { isLanguage } from '../../shared/languages.ts';
 import type { TellingRow } from '../db/common.ts';
 import { filmRows, isFamily } from '../db/family.ts';
 import { hearts, report, takeHeartBack, tap, watch } from '../db/taps.ts';
@@ -10,6 +11,7 @@ import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, myId, refuse, toTheEnd } from '../guard.ts';
 import { isSafe } from '../make/safety.ts';
+import { makeCommonSubtitles, makeSubtitles, savedSubtitles } from '../make/subtitles.ts';
 import { bookOf, film, views } from '../views.ts';
 
 /** What people do with a telling once it is made. Making one is in make.ts. */
@@ -39,8 +41,23 @@ tellings.patch('/:id', toTheEnd, known, json(Share), async (c) => {
   // Only what strangers will see is checked. What a family sees can never become public.
   const passed = audience === 'family' || (await isSafe(c.env, telling));
   await share(c.env.DB, me.id, telling.id, audience, passed ? 'passed' : 'held');
+  if (audience === 'everyone' && passed) c.executionCtx.waitUntil(makeCommonSubtitles(c.env, telling));
   const [view] = await views(c.env, me.id, [telling.id]);
   return view ? c.json(view) : refuse(c, 'gone');
+});
+
+/** What it says in another language, if someone has asked for it before. */
+tellings.get('/:id/subtitles/:lang', async (c) => {
+  const { id, lang } = c.req.param();
+  const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
+  const saved = telling && (await savedSubtitles(c.env, id, lang));
+  return saved ? c.json(saved) : refuse(c, 'gone');
+});
+
+tellings.post('/:id/subtitles/:lang', toTheEnd, known, async (c) => {
+  const { id, lang } = c.req.param();
+  const telling = isLanguage(lang) && (await visible(c.env.DB, c.var.me.id, id));
+  return telling ? c.json(await makeSubtitles(c.env, telling, lang)) : refuse(c, 'gone');
 });
 
 tellings.delete('/:id', toTheEnd, known, async (c) => {

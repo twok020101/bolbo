@@ -1,15 +1,18 @@
 import { useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
 import { type Book, chapterOf } from '../../shared/book.ts';
+import type { Telling } from '../../shared/telling.ts';
 import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
+import { Choices } from '../design/parts/slip.tsx';
 import { sendLink } from '../link.ts';
 import { toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import { musicOf } from '../stage/files.ts';
 import { musicOn, setMusic } from '../stage/stage.ts';
 import { titleOf, useCue, useText } from '../stories.ts';
-import { words } from '../words.ts';
+import { AS_TOLD, type Choice, choicesFor } from '../subtitles.ts';
+import { languageName, words } from '../words.ts';
 
 /** What can be on the page under a video, below its fold. */
 
@@ -20,12 +23,21 @@ type LinksProps = {
   after?: string;
   /** Missing when the fold does the same. */
   onNext?: () => void;
+  /** Only where there is no room for this choice on the video. */
+  onLanguage: () => void;
   /** They want to report it, or to delete their own. Both ask once more. */
   onAsk: (to: 'report' | 'remove') => void;
 };
 
 /** The line this part stops on, and the smaller choices. */
-export function Links({ view: { telling, teller, mine, audience }, book, after, onNext, onAsk }: LinksProps) {
+export function Links({
+  view: { telling, teller, mine, audience },
+  book,
+  after,
+  onNext,
+  onLanguage,
+  onAsk,
+}: LinksProps) {
   const lang = useLang();
   const say = words[lang];
   const { id, part } = telling;
@@ -42,12 +54,34 @@ export function Links({ view: { telling, teller, mine, audience }, book, after, 
         {audience === 'everyone' && (
           <Send id={id} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
         )}
+        <span class="narrow">
+          <TextButton onClick={onLanguage}>{say.watch.language}</TextButton>
+        </span>
         {musicOf(book.id) && <Music />}
         <TextButton onClick={() => onAsk(mine ? 'remove' : 'report')}>
           {mine ? say.watch.remove : say.watch.report}
         </TextButton>
       </div>
     </>
+  );
+}
+
+type LanguagesProps = { telling: Telling; now: Choice; onChoose: (choice: Choice) => void };
+
+/** What language the words on the video are in. The voice stays the teller's own. */
+export function Languages({ telling, now, onChoose }: LanguagesProps) {
+  const { readIn, asTold } = words[useLang()].watch;
+  return (
+    <div class="languages">
+      <Choices
+        label={readIn}
+        now={now}
+        onChoose={onChoose}
+        options={choicesFor(telling).map((is) =>
+          is === AS_TOLD ? { is, name: asTold } : { is, name: languageName(is), lang: is },
+        )}
+      />
+    </div>
   );
 }
 

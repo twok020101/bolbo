@@ -1,5 +1,7 @@
 /** What the server makes and the stage plays. Every time is in seconds in the final voice file. */
 
+import type { Language } from './languages.ts';
+
 export type Word = { w: string; s: number; e: number };
 
 /** A stretch of words, by number, both ends included. `scene` is a scene of the part, or one of the two below. */
@@ -52,6 +54,12 @@ export type Telling = {
   /** Missing in tellings from before there were looks. */
   look?: Look;
 };
+
+/**
+ * What was told, to read in another language. The puppets still follow the teller's own words, so there is one line here
+ * for each of the telling's, at the same time and in the same scene.
+ */
+export type Subtitles = Pick<Telling, 'words' | 'lines'> & { lang: Language };
 
 /** One telling, or a family video with the teller first. */
 export type Film = Telling[];

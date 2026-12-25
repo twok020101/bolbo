@@ -285,7 +285,7 @@ test('a tap on More before the first reel has landed is not undone', async ({ pa
     new MutationObserver((_, watching) => {
       if (!document.querySelector('.b-watch .b-play')) return; // the stage isn't built yet
       watching.disconnect();
-      document.querySelector<HTMLElement>('.more')?.click();
+      document.querySelector<HTMLElement>('.b-watch .tools button')?.click();
     }).observe(document, { childList: true, subtree: true });
   });
   await open(page);
@@ -293,6 +293,96 @@ test('a tap on More before the first reel has landed is not undone', async ({ pa
   await page.waitForTimeout(300);
   // Looks only once, because the page also comes up when the video ends.
   expect(await reel(page).locator('.b-watch').getAttribute('data-page')).toBe('up');
+});
+
+test.describe('the words on a reel', () => {
+  const plate = (page: Page) => reel(page).locator('.b-cap');
+  const choice = (page: Page, name: string) => reel(page).getByRole('button', { name, exact: true });
+  const LATIN = /^[a-z\s,.।]+$/;
+
+  test('are in the language of the app, and say who translated them', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await expect(plate(page)).toHaveText(LATIN);
+    await expect(plate(page)).toHaveAttribute('lang', 'en');
+    await expect(reel(page).locator('.b-byline')).toContainText(say.translated);
+  });
+
+  test('can be the teller’s own, on this reel and every one after it', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await link(page, say.language).click();
+    await expect(choice(page, 'English')).toHaveAttribute('aria-pressed', 'true');
+    await expect(choice(page, 'हिन्दी')).toHaveCount(0); // it was told in Hindi
+    await choice(page, say.asTold).click();
+    await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
+    await expect(plate(page)).toContainText(/[क-ह]/);
+    await expect(reel(page).locator('.b-byline')).not.toContainText(say.translated);
+    await swipe(page);
+    await lands(page, 'Rohan');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    await page.reload();
+    await lands(page, 'Rohan');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+  });
+
+  test('are made for the first person who wants that language', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await link(page, say.language).click();
+    const made = page.waitForRequest(
+      (request) => request.method() === 'POST' && request.url().endsWith('/ta'),
+    );
+    await choice(page, 'தமிழ்').click();
+    await made;
+    await expect(plate(page)).toHaveAttribute('lang', 'ta');
+    await expect(plate(page)).toContainText(/[அ-ஹ]/);
+  });
+
+  test.describe('where there is little room', () => {
+    /** Nothing that lies on the video covers its words, or a button. */
+    const covered = (page: Page) =>
+      reel(page)
+        .locator('.vid')
+        .evaluate((video) => {
+          const plates = [...video.querySelectorAll('.b-cap, .who, .b-follow, .tools button, .b-heart')]
+            .map((plate) => plate.getBoundingClientRect())
+            .filter(({ width }) => width > 0);
+          return plates.filter((a, i) =>
+            plates.some(
+              (b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom,
+            ),
+          ).length;
+        });
+
+    test('they are clear of the buttons on a phone on its side', async ({ page }) => {
+      await page.setViewportSize({ width: 734, height: 330 });
+      await open(page);
+      await lands(page, 'Meera');
+      await expect(plate(page)).toHaveText(LATIN);
+      expect(await covered(page)).toBe(0);
+    });
+
+    test('at 200% they are too, and their language is on the page', async ({ page }) => {
+      await page.setViewportSize({ width: 195, height: 420 });
+      await open(page);
+      await lands(page, 'Meera');
+      await expect(plate(page)).toHaveText(LATIN);
+      expect(await covered(page)).toBe(0);
+      await link(page, say.more).click();
+      await choose(page, say.language);
+      await choose(page, say.asTold);
+      await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    });
+  });
+
+  test('stay the teller’s own when there is no translation', async ({ page }) => {
+    await page.route('**/subtitles/**', (route) => route.fulfill({ status: 502, json: { error: 'failed' } }));
+    await open(page);
+    await lands(page, 'Meera');
+    await expect(reel(page).locator('.b-byline')).toContainText(say.missing);
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+  });
 });
 
 test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {

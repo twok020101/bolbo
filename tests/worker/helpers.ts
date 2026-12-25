@@ -3,6 +3,7 @@ import { applyD1Migrations, type D1Migration } from 'cloudflare:test';
 import { env, exports } from 'cloudflare:workers';
 import { beforeAll } from 'vitest';
 import type { Audience, Family, Me, Review } from '../../shared/api.ts';
+import { CONSENT } from '../../shared/consent.ts';
 import type { Look, Telling, Thing } from '../../shared/telling.ts';
 import { folder, writeJson, writeOnce } from '../../worker/files.ts';
 
@@ -81,6 +82,9 @@ type Told = {
   at?: number;
   /** False for one whose voice never arrived. */
   finished?: boolean;
+  consent?: number;
+  /** What was said, instead of one word. */
+  said?: Pick<Telling, 'words' | 'lines'>;
   thing?: Thing;
   look?: Look;
 };
@@ -90,11 +94,11 @@ export const VOICE = Uint8Array.from({ length: 1000 }, (_, i) => i % 251);
 /** A telling with its rows and files, as if it had been made and shared. */
 export async function told(teller: Browser, options: Told = {}): Promise<string> {
   const { story = 'bade-bhai-sahab', part = 1, audience = 'me', review = 'passed' } = options;
-  const { answers, at = Date.now(), finished = true, thing, look } = options;
+  const { answers, at = Date.now(), finished = true, consent = CONSENT, said, thing, look } = options;
   const id = crypto.randomUUID();
   await env.DB.prepare(
     `INSERT INTO tellings (id, person_id, reply_to, space_id, story, part, consent, audience, review, ms, created_at, shared_at)
-     VALUES (?1,?2,?3,?4,?5,?6,1,?7,?8,?9,?10,?11)`,
+     VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)`,
   )
     .bind(
       id,
@@ -103,6 +107,7 @@ export async function told(teller: Browser, options: Told = {}): Promise<string>
       answers?.teller.id ?? teller.id,
       story,
       part,
+      consent,
       audience,
       review,
       finished ? 9000 : null,
@@ -121,6 +126,7 @@ export async function told(teller: Browser, options: Told = {}): Promise<string>
     audio: { url: '', secs: 9, voice: 'own' },
     words: [{ w: 'शब्द', s: 0, e: 1 }],
     lines: [{ from: 0, to: 0, scene: 'teller' }],
+    ...said,
     look,
     thing: thing && { said: thing.said, state: 'drawing' },
   };

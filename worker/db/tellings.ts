@@ -20,9 +20,10 @@ export async function owned(db: D1Database, me: string, id: string): Promise<Tel
   return db.prepare('SELECT * FROM tellings WHERE id=?2 AND person_id=?1').bind(me, id).first<TellingRow>();
 }
 
-export type NewTelling = Pick<TellingRow, 'id' | 'person_id' | 'reply_to' | 'space_id' | 'story' | 'part'> & {
-  consent: number;
-};
+export type NewTelling = Pick<
+  TellingRow,
+  'id' | 'person_id' | 'reply_to' | 'space_id' | 'story' | 'part' | 'consent'
+>;
 
 /** False when the id is taken, or when this person has already answered that telling. */
 export async function addTelling(db: D1Database, telling: NewTelling): Promise<boolean> {

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { CONSENT } from '../../shared/consent.ts';
 import { speaking } from './made-up-voice.ts';
 
 test.use({ launchOptions: { args: speaking({ talk: 5, pause: 5 }, { talk: 5 }) }, locale: 'en-IN' });
@@ -10,7 +11,8 @@ const question = (page: Page) => page.getByRole('heading', { name: /What did you
 async function open(page: Page, { asked = false, section = 'bade-bhai-sahab/1' } = {}) {
   // Without the fold a test starts two seconds sooner.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  if (!asked) await page.addInitScript(() => localStorage.setItem('bolbo-consent', '1'));
+  const consent = String(CONSENT);
+  if (!asked) await page.addInitScript((agreed) => localStorage.setItem('bolbo-consent', agreed), consent);
   // Keeps everything that uses the phone, to see that all of it ends.
   await page.addInitScript(() => {
     const { mediaDevices } = navigator;

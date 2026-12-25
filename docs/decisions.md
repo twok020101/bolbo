@@ -74,6 +74,7 @@ flowchart LR
 | Meanwhile | Sarvam Prism scores how the telling feels, which sets the light, the weather and the music. 105B notes how the teller describes the two brothers, and FLUX redraws both in every pose. That takes 10 to 19 s, and happens once for each teller and story: later parts keep the same characters |
 | They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
 | Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
+| It is posted to everyone | 105B translates what they said into Hindi or English, whichever it isn't in, for one or two paise. Another language is made for the first person who asks for it. Each is kept for everyone who watches |
 | While it plays | FLUX draws the object for the last scene. If it is late, the card shows their word and turns over when the picture is ready |
 
 **Goal:** 6 s from the last word to the video, 12 s at most **[phone]**.
@@ -95,6 +96,7 @@ flowchart LR
 | Drawing | Their word on a paper card |
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
+| A translation of what they said | The teller's own words, and a line that says so |
 | Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
 | Sending an own book | It goes on by itself once the connection is back |
 | Bulbul over 6 s | Captions and music |
@@ -112,7 +114,7 @@ flowchart LR
    | Our own testing | | Rs 150 |
    | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
    | Everyone else's tellings | Rs 50 | Rs 350 |
-   | Pages in another language, and what words mean | Rs 20 | Rs 100 |
+   | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
@@ -165,6 +167,7 @@ web/                      runs in the browser
   words.ts  stories.ts    every word on the screens, in both languages; loads the books
   retold.ts               makes the pages of what we retold from part-N.json
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
+  subtitles.ts            the words of a reel in another language, and which one they chose
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
@@ -189,7 +192,7 @@ web/                      runs in the browser
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak (.ts), and the parts they use:
+  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
                           for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
@@ -239,6 +242,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts` |
+| The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
 | How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>` |

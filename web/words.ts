@@ -215,6 +215,12 @@ const hi = {
     closed: 'यह किताब सिर्फ़ इसके पाठक के पास है।',
     loading: 'कहानियाँ आ रही हैं',
     typed: 'Bolbo की आवाज़ में',
+    language: 'भाषा',
+    readIn: 'किस भाषा में पढ़ेंगे?',
+    asTold: 'जैसे सुनाया गया',
+    translated: 'अनुवाद कंप्यूटर का',
+    making: 'अनुवाद हो रहा है…',
+    missing: 'अनुवाद अभी नहीं है',
     more: 'और',
     send: 'भेजिए',
     copied: 'लिंक कॉपी हो गया',
@@ -475,6 +481,12 @@ const en: typeof hi = {
     closed: 'Only its reader has this book.',
     loading: 'The stories are on their way',
     typed: 'Read by Bolbo’s voice',
+    language: 'Language',
+    readIn: 'Read the words in',
+    asTold: 'As it was told',
+    translated: 'Translated by computer',
+    making: 'Translating…',
+    missing: 'No translation yet',
     more: 'More',
     send: 'Send it',
     copied: 'Link copied',
@@ -544,3 +556,7 @@ const en: typeof hi = {
 
 export const words: Record<Lang, typeof hi> = { hi, en };
 export type Words = typeof hi;
+
+/** What a language calls itself. */
+export const languageName = (lang: string): string =>
+  new Intl.DisplayNames([lang], { type: 'language' }).of(lang) ?? lang;

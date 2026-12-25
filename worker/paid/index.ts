@@ -30,7 +30,7 @@ export const PRICE = {
   draw: { purse: 'draw', most: 1, seconds: 20 },
   /** One character in every pose. It took 9 to 19 s. */
   sheet: { purse: 'draw', most: 1, seconds: 35 },
-  /** One piece of a page in another language: at most 4,500 tokens there and 3,000 back, at Rs 10 and Rs 25 a million. */
+  /** One piece of a page, or all that a telling says, in another language: at most 4,500 tokens there and 3,000 back, at Rs 10 and Rs 25 a million. */
   translate: { purse: 'sarvam', most: 12, seconds: 20 },
   /** What one word means: at most 1,500 tokens there and 100 back. */
   explain: { purse: 'sarvam', most: 2, seconds: 3 },
@@ -46,7 +46,8 @@ export const priceFor = (letters: number, tokens: number): Price => ({
   seconds: 6,
 });
 
-export type Work = { env: Bindings; telling: TellingRow };
+/** The teller's own pot pays for a telling, unless `pots` says who does. */
+export type Work = { env: Bindings; telling: TellingRow; pots?: (Pot | BookPot)[] };
 /** Whatever is made from a book. When the first pot is empty, the next one pays. */
 export type BookWork = { env: Bindings; book: string; pots: (Pot | BookPot)[] };
 
@@ -119,6 +120,7 @@ async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<
 /** When the judges' pot is empty, they use the public one. */
 async function potsFor(work: Work | BookWork): Promise<(Pot | BookPot)[]> {
   if ('book' in work) return work.pots;
+  if (work.pots) return work.pots;
   const person = await personById(work.env.DB, work.telling.person_id);
   if (!person) return [];
   return person.pot === 'judge' ? ['judge', 'public'] : [person.pot];

@@ -97,6 +97,7 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 - The number of hearts stays off the video until you have tapped the heart yourself.
 - The feed says how it is ordered, in one line at its end. No views, ranks or badges.
 - A video that tells more than you have read of that book says so on its plate: This goes past your page. It isn't hidden.
+- The voice on a video is always the teller's. If it speaks another language than the app, the words are translated by themselves, and the plate says who did that: Translated by computer. In a translation no word is yellow, because that means: this is being said now. One tap on Language gives the teller's own words back, for this video and all that follow.
 - A video never leads into the next one by itself. Its last page names who is next.
 - Nothing is posted, sent or shared until the person taps who may see it. Neither choice is marked for them. A family answer can never be posted to everyone.
 

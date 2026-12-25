@@ -33,8 +33,15 @@
 .b-byline small {
   font-size: inherit;
 }
+/* Large text: every line counts, because the words on the video need their room too. */
 @container (max-width: 280px) {
   .b-byline {
+    inset: 8px 8px auto;
     flex-wrap: wrap;
+    gap: 6px;
+  }
+  .b-byline .who {
+    padding: 5px 10px 3px;
+    line-height: 1.25;
   }
 }

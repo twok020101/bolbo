@@ -21,6 +21,7 @@ app.use('/api/*', logged, fromOurPages, sized, who);
 app.on('PUT', ['/api/tellings/:id/pieces/:n', '/api/tellings/:id/voice'], limited('UPLOADS'));
 app.use('/api/tellings/:id/:tap{heart|ask|report|watched}', limited('TAPS'));
 app.use('/api/books/:id/sections/*', limited('TRANSLATIONS'));
+app.on('POST', '/api/tellings/:id/subtitles/:lang', limited('TRANSLATIONS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));
 app.on('PUT', '/api/books/:id/chapters/:n', limited('CHAPTERS'));
 

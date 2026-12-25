@@ -25,7 +25,7 @@ import type {
 } from '../shared/api.ts';
 import type { Chapter } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
-import type { Cast, Telling, Thing } from '../shared/telling.ts';
+import type { Cast, Subtitles, Telling, Thing } from '../shared/telling.ts';
 
 export class ApiError extends Error {
   constructor(readonly why: Refusal | 'offline') {
@@ -109,6 +109,9 @@ export const api = {
   /** The whole voice file, to have it on this phone before it plays. */
   voiceFile: async (id: string, signal: AbortSignal) =>
     read((await send('GET', `/media/${id}/voice`, { signal })).blob(), signal),
+  /** What it says in another language. 'gone' when nobody has asked for that yet. */
+  subtitles: (id: string, lang: Language) => ask<Subtitles>('GET', `/tellings/${id}/subtitles/${lang}`),
+  makeSubtitles: (id: string, lang: Language) => ask<Subtitles>('POST', `/tellings/${id}/subtitles/${lang}`),
   share: (id: string, audience: Exclude<Audience, 'me'>) =>
     ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
   remove: (id: string) => tell('DELETE', `/tellings/${id}`),

@@ -1,6 +1,6 @@
 /** The puppet stage: plays a film inside any element. This file is all the screens use. */
 
-import type { Film, Mood, Thing } from '../../shared/telling.ts';
+import type { Film, Mood, Subtitles, Thing } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { drawingOf } from './card.ts';
 import { forget, puppetsOf } from './cast.ts';
@@ -45,6 +45,8 @@ export type Player = {
   seek(seconds: number): void;
   /** News about the drawing of telling `i`: when it is ready, its card turns over, even after the end. */
   setThing(i: number, thing: Thing): void;
+  /** The first telling's words in another language, or its own again. */
+  setSubtitles(subtitles: Subtitles | undefined): void;
   destroy(): void;
   readonly t: number;
   readonly playing: boolean;
@@ -80,7 +82,6 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
   const fam = make('div', 'b-fam');
   const plate = make('p', 'b-cap');
   const sign = make('span', 'b-play');
-  plate.lang = first.lang;
   sign.innerHTML = SIGN;
   sign.hidden = fam.hidden = true;
   el.append(set, fam, plate, sign);
@@ -91,6 +92,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
   const gone = new AbortController();
   const drawings: (Cutout | undefined)[] = [];
   let telling: Show | undefined;
+  let subtitles: Subtitles | undefined;
   let answers: Family | undefined;
   let now: Moment = { clip: 0, t: 0 };
   let view: View | undefined;
@@ -176,6 +178,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
         telling = show({ set, plate }, first, stage, o.posed ?? false, puppets);
         const [drawing] = drawings;
         if (drawing) telling.draw(drawing);
+        telling.write(subtitles);
         clock.seek(clock.t);
         await inTime(telling.ready);
         built = true;
@@ -201,6 +204,11 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
         // Nothing steps a video that has stopped, but its card still turns.
         if (!clock.playing) view?.step(now.t, 0);
       });
+    },
+    setSubtitles(next) {
+      subtitles = next;
+      telling?.write(next);
+      if (!clock.playing) view?.step(now.t, 0);
     },
     destroy() {
       if (clock.playing) stopMusic();

@@ -1,6 +1,7 @@
 import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
 import { ADMIN_KEY } from '../../playwright.config.ts';
 import type { MyBook, TellingView } from '../../shared/api.ts';
+import { CONSENT } from '../../shared/consent.ts';
 import { words } from '../../web/words.ts';
 import { Finger, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
@@ -32,10 +33,10 @@ async function bring(page: Page) {
     if (pathname.startsWith('/api/books')) sent.push(`${asked.method()} ${pathname.replace(/u_\w+/, 'ID')}`);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript(() => {
+  await page.addInitScript((consent) => {
     localStorage.setItem('bolbo-lang', 'en');
-    localStorage.setItem('bolbo-consent', '1');
-  });
+    localStorage.setItem('bolbo-consent', consent);
+  }, String(CONSENT));
   await page.goto('/books');
   await page.getByLabel(shelf.bring).setInputFiles(makeEpub(CHAPTERS, { title: 'My Own Book' }));
   await expect(page).toHaveURL(/\/read\/u_[0-9a-f]{32}\/101$/);

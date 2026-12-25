@@ -25,15 +25,18 @@ export type Telling = {
     cast?: { [character: string]: string };       // the teller's own puppets: one picture with every pose
   };
 };
+export type Subtitles = { lang: 'hi' | 'en' | 'ta'; words: Word[]; lines: Telling['lines'] };
+                                                  // the same lines in another language, at the same times
 export type Film = Telling[];                     // one entry, or a family video with the teller first
 ```
 
 - The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the teller's own characters in `cast.json`. The API adds both.
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
+- **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
-- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
+- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
 
 ## A book
 
@@ -45,7 +48,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
 - **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody.
 - An uploaded book's id is `u_` and 32 hexadecimal digits. The phone makes it when the book is brought, and the server keeps the book under the same one. Books on the shelf have short names.
-- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners, and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-reading` the last book. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners, and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
 - **`closed`** marks a book that is known only from a video: the title, the author, and the sections up to the one that was told. `nextSection` finds nothing in it.
 
 ## Addresses
@@ -73,6 +76,8 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/books`, `/api/books/:id`, `/api/books/:id/chapters/:n` | me, book's owner | My uploads, and what is in one |
 | `DELETE /api/books/:id` | book's owner | Removes the text. Its title stays while there are videos of it |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
+| `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
+| `POST /api/tellings/:id/subtitles/:lang` | see, me | The same, made now if it has to be. Not for the language it was told in, or for a teller who agreed before version 2 of `shared/consent.ts` |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
 | `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
@@ -92,13 +97,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks, reports and videos watched | 30; 120; 60 each minute from one network |
-| Translations and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| Translations of books and tellings, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, a piece of a page 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
+| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.

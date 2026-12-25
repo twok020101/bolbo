@@ -1,12 +1,10 @@
 import { type Letters, setLetters } from '../../book/letters.ts';
 import { useLang } from '../../session.ts';
-import { words } from '../../words.ts';
+import { languageName, words } from '../../words.ts';
 import { Choices, PaperSlip } from './slip.tsx';
 
 /** In px, on the four buttons. */
 const SIZES = [16, 20, 25, 30];
-
-const nameOf = (lang: string) => new Intl.DisplayNames([lang], { type: 'language' }).of(lang) ?? lang;
 
 type Props = Letters & { lang: string; langs: string[]; onLang: (lang: string) => void };
 
@@ -30,7 +28,7 @@ export function LettersSlip({ size, night, lang, langs, onLang }: Props) {
           label={read.pageLang}
           now={lang}
           onChoose={onLang}
-          options={langs.map((is) => ({ is, name: nameOf(is), lang: is }))}
+          options={langs.map((is) => ({ is, name: languageName(is), lang: is }))}
         />
       )}
       <Choices
