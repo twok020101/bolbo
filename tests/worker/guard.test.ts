@@ -138,7 +138,19 @@ describe('from one network, in a minute', () => {
     const id = await told(teller, { audience: 'everyone' });
     expect(await together(65, () => viewer.status('PUT', `/api/tellings/${id}/heart`))).toBe(60);
     expect(await viewer.status('PUT', `/api/tellings/${id}/report`)).toBe(429);
+    // Reels that leave a screen are counted on their own: a whole room may be watching.
+    expect(
+      await viewer.status('PUT', `/api/tellings/${id}/watched`, { json: { heard: 1, followed: false } }),
+    ).toBe(204);
     expect(await viewer.status('GET', `/api/tellings/${id}`)).toBe(200);
+  });
+
+  it('any heart, however many reels were watched', async () => {
+    const [teller, viewer] = await Promise.all([person('मीरा'), person()]);
+    const id = await told(teller, { audience: 'everyone' });
+    const seen = { json: { heard: 9000, followed: false } };
+    expect(await together(100, () => viewer.status('PUT', `/api/tellings/${id}/watched`, seen))).toBe(100);
+    expect(await viewer.status('PUT', `/api/tellings/${id}/heart`)).toBe(200);
   });
 
   it('120 uploads', async () => {

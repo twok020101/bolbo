@@ -40,6 +40,7 @@ export default defineConfig({
       TRANSLATIONS: bindings.rateLimit({ namespace: '26122504', simple: { limit: 30, period: 60 } }),
       NEW_BOOKS: bindings.rateLimit({ namespace: '26122505', simple: { limit: 10, period: 60 } }),
       CHAPTERS: bindings.rateLimit({ namespace: '26122506', simple: { limit: 600, period: 60 } }),
+      WATCHED: bindings.rateLimit({ namespace: '26122507', simple: { limit: 600, period: 60 } }),
     },
   },
 });

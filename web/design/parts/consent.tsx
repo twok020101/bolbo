@@ -65,10 +65,17 @@ type SheetProps = Omit<Asks, 'has' | 'give'> & { onYes: () => void; onNo: () => 
 
 function Sheet({ first, lines, yes, no, onYes, onNo }: SheetProps) {
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => dialog.current?.showModal(), []);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    dialog.current?.showModal();
+    // It would focus its first button and scroll there. With large text that hides what they agree to.
+    title.current?.focus();
+  }, []);
   return (
     <dialog class="b-consent" ref={dialog} aria-labelledby="consent" onClose={onNo}>
-      <h2 id="consent">{first}</h2>
+      <h2 id="consent" tabIndex={-1} ref={title}>
+        {first}
+      </h2>
       {lines.map((line) => (
         <p key={line}>{line}</p>
       ))}

@@ -16,6 +16,8 @@ export type Reel = {
   viewers: number;
   /** The same, but someone from yesterday counts half, and from two days ago a third. */
   weight: number;
+  /** That of those who didn't leave at once. */
+  stayed: number;
   /** What they thought of it, all together, with those weights. lists.ts has what is worth how much. */
   points: number;
 };
@@ -27,10 +29,10 @@ const TRIAL = 10;
 const START = { viewers: 8, points: 12 };
 const HOUR = 3600_000;
 
-/** How good people found it, times how many there were lately, times how new it is: twice as much in its first hour. */
-export function worth({ points, weight, at }: Reel, now: number): number {
+/** How good people found it, times how many stayed lately, times how new it is: twice as much in its first hour. */
+export function worth({ points, weight, stayed, at }: Reel, now: number): number {
   const good = (points + START.points) / (weight + START.viewers);
-  const many = Math.log2(2 + weight / 4);
+  const many = Math.log2(2 + stayed / 4);
   const fresh = 1 + 1 / (1 + Math.max(0, now - at) / (12 * HOUR));
   return good * many * fresh;
 }

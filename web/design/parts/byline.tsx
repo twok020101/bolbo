@@ -16,7 +16,7 @@ export const Byline = ({ name, what, notes = [], children }: Props) => (
   <div class="b-byline">
     <div class="who">
       <b>{name}</b>
-      {what}
+      <span>{what}</span>
       {notes.map((note) => (
         <small key={note}>{note}</small>
       ))}

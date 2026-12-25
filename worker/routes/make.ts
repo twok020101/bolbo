@@ -26,6 +26,7 @@ import {
   removeTelling,
   visible,
 } from '../db/tellings.ts';
+import { removeIfGone } from '../delete.ts';
 import type { App } from '../env.ts';
 import { removeAll, writeOnce } from '../files.ts';
 import { json, known, refuse } from '../guard.ts';
@@ -58,8 +59,7 @@ const mine = createMiddleware<App & { Variables: { work: Work & { cue: Cue } } }
   // This goes on even if the phone loses its connection, so what was paid for is saved.
   c.executionCtx.waitUntil(
     answer.finally(async () => {
-      // They may have tapped Delete in the meantime. Then nothing that was just written may stay.
-      if (!(await owned(env.DB, me, id))) await removeAll(env.MEDIA, id);
+      await removeIfGone(env, id);
     }),
   );
   await answer;
@@ -68,7 +68,8 @@ const mine = createMiddleware<App & { Variables: { work: Work & { cue: Cue } } }
 /* Starting */
 
 const Id = z.uuid();
-const Consent = z.literal(CONSENT);
+/** A page that was open when the words changed still sends what its teller agreed to. */
+const Consent = z.int().min(1).max(CONSENT);
 const Start = z.object({ id: Id, story: z.string(), part: z.int(), consent: Consent });
 const StartAnswer = z.object({ id: Id, consent: Consent });
 

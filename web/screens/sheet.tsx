@@ -23,19 +23,21 @@ type LinksProps = {
   after?: string;
   /** Missing when the fold does the same. */
   onNext?: () => void;
-  /** Only where there is no room for this choice on the video. */
-  onLanguage: () => void;
+  /** These two are here only where there is no room for them on the video. */
+  onLanguage?: () => void;
+  onFollow?: (on: boolean) => void;
   /** They want to report it, or to delete their own. Both ask once more. */
   onAsk: (to: 'report' | 'remove') => void;
 };
 
 /** The line this part stops on, and the smaller choices. */
 export function Links({
-  view: { telling, teller, mine, audience },
+  view: { telling, teller, mine, followed, audience },
   book,
   after,
   onNext,
   onLanguage,
+  onFollow,
   onAsk,
 }: LinksProps) {
   const lang = useLang();
@@ -54,9 +56,18 @@ export function Links({
         {audience === 'everyone' && (
           <Send id={id} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
         )}
-        <span class="narrow">
-          <TextButton onClick={onLanguage}>{say.watch.language}</TextButton>
-        </span>
+        {onLanguage && (
+          <span class="narrow">
+            <TextButton onClick={onLanguage}>{say.watch.language}</TextButton>
+          </span>
+        )}
+        {onFollow && (
+          <span class="tiny">
+            <TextButton onClick={() => onFollow(!followed)}>
+              {followed ? say.watch.following : say.watch.follow}
+            </TextButton>
+          </span>
+        )}
         {musicOf(book.id) && <Music />}
         <TextButton onClick={() => onAsk(mine ? 'remove' : 'report')}>
           {mine ? say.watch.remove : say.watch.report}

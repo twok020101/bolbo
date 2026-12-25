@@ -345,7 +345,7 @@ test.describe('the words on a reel', () => {
       reel(page)
         .locator('.vid')
         .evaluate((video) => {
-          const plates = [...video.querySelectorAll('.b-cap, .who, .b-follow, .tools button, .b-heart')]
+          const plates = [...video.querySelectorAll('.b-cap, .who, .b-follow, .tools button')]
             .map((plate) => plate.getBoundingClientRect())
             .filter(({ width }) => width > 0);
           return plates.filter((a, i) =>
@@ -355,12 +355,40 @@ test.describe('the words on a reel', () => {
           ).length;
         });
 
-    test('they are clear of the buttons on a phone on its side', async ({ page }) => {
-      await page.setViewportSize({ width: 734, height: 330 });
+    /** Only on this screen: other tests count the hearts. */
+    const like = async (page: Page) => {
+      await page.route('**/heart', (route) => route.fulfill({ json: { hearts: 3 } }));
+      await reel(page).locator('.b-heart').click();
+      await expect(reel(page).locator('.b-heart span')).toHaveText(say.liked(2));
+    };
+
+    for (const [how, width, height] of [
+      ['upright', 390, 664],
+      ['at 115%', 341, 580],
+      ['on its side', 734, 330],
+      ['on its side, when it is a large one', 932, 350],
+    ] as const)
+      test(`they are clear of the buttons on a phone ${how}, and of who liked it`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await open(page);
+        await lands(page, 'Meera');
+        await expect(plate(page)).toHaveText(LATIN);
+        expect(await covered(page)).toBe(0);
+        await like(page);
+        expect(await covered(page)).toBe(0);
+      });
+
+    test('at 200%, between the bars of the browser, following is on the page as well', async ({ page }) => {
+      await page.setViewportSize({ width: 197, height: 330 });
       await open(page);
       await lands(page, 'Meera');
       await expect(plate(page)).toHaveText(LATIN);
       expect(await covered(page)).toBe(0);
+      await like(page);
+      expect(await covered(page)).toBe(0);
+      await link(page, say.more).click();
+      await choose(page, say.follow);
+      await expect(link(page, say.following)).toBeVisible();
     });
 
     test('at 200% they are too, and their language is on the page', async ({ page }) => {
@@ -376,6 +404,21 @@ test.describe('the words on a reel', () => {
     });
   });
 
+  test('are not offered in another language when their teller was never told of it', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (request) => request.url().includes('/subtitles/') && asked.push(request.url()));
+    await page.route('**/api/tellings/*', async (route) => {
+      const view = await (await route.fetch()).json();
+      await route.fulfill({ json: { ...view, readable: false } });
+    });
+    await open(page, `/t/${order[0]}`, []);
+    await lands(page, 'Meera');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    await expect(link(page, say.more)).toBeVisible();
+    await expect(link(page, say.language)).toHaveCount(0);
+    expect(asked).toEqual([]);
+  });
+
   test('stay the teller’s own when there is no translation', async ({ page }) => {
     await page.route('**/subtitles/**', (route) => route.fulfill({ status: 502, json: { error: 'failed' } }));
     await open(page);
@@ -383,6 +426,20 @@ test.describe('the words on a reel', () => {
     await expect(reel(page).locator('.b-byline')).toContainText(say.missing);
     await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
   });
+});
+
+test('the video fits again after the phone was turned with its page up', async ({ page }) => {
+  const share = () =>
+    reel(page)
+      .locator('.vid')
+      .evaluate((video) => video.getBoundingClientRect().width / innerWidth);
+  await page.setViewportSize({ width: 734, height: 330 });
+  await open(page);
+  await lands(page, 'Meera');
+  await link(page, say.more).click();
+  await expect.poll(share).toBeLessThan(0.5);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await expect.poll(share).toBeGreaterThan(0.6);
 });
 
 test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {

@@ -1,9 +1,12 @@
 import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Refusal } from '../../shared/api.ts';
+import type { Refusal, TellingView } from '../../shared/api.ts';
 import { TRANSLATED_SINCE } from '../../shared/consent.ts';
 import type { Subtitles } from '../../shared/telling.ts';
+import { owned } from '../../worker/db/tellings.ts';
+import type { Bindings } from '../../worker/env.ts';
 import { spread } from '../../worker/make/sentences.ts';
+import { makeSubtitles } from '../../worker/make/subtitles.ts';
 import { merging, trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
 import { Browser, filesOf, person, told } from './helpers.ts';
@@ -73,10 +76,13 @@ describe('a telling in another language', () => {
     expect(await paidFrom('public')).toBe(0);
   });
 
-  it('is not made for someone without the cookie', async () => {
-    const id = await posted();
-    expect(await why(await make(new Browser(), id))).toEqual([404, 'gone']);
-    expect(await paidFrom('translation')).toBe(0);
+  it('gives nobody a cookie, and is not made for someone who may not see the telling', async () => {
+    const viewer = new Browser();
+    expect((await made(viewer, await posted())).lang).toBe('en');
+    expect(viewer.cookie).toBe('');
+    const id = await told(teller, { audience: 'family', said });
+    expect(await why(await make(viewer, id))).toEqual([404, 'gone']);
+    expect(await paidFrom('translation')).toBe(PRICE.translate.most);
   });
 
   it('keeps a sentence as it was said when only that one was mixed up', async () => {
@@ -107,6 +113,9 @@ describe('a telling in another language', () => {
     ['from before its teller knew of this', { consent: TRANSLATED_SINCE - 1 }, 'en'],
   ])('does not exist %s', async (_, options, lang) => {
     const id = await posted(options);
+    // Whoever watches it isn't offered one either. In its own language there is nothing to offer.
+    const { readable } = await teller.read<TellingView>(`/api/tellings/${id}`);
+    expect(readable).toBe(Object.keys(options).length === 0);
     expect(await why(await make(await person(), id, lang))).toEqual([404, 'gone']);
     expect(await paidFrom('translation')).toBe(0);
   });
@@ -132,6 +141,23 @@ describe('a post', () => {
     const id = await told(teller, { said });
     expect(await share(id, audience)).toBe(200);
     expect(await paidFrom('translation')).toBe(0);
+  });
+
+  it('leaves nothing behind when it is deleted while it is translated', async () => {
+    const id = await posted();
+    const row = await owned(env.DB, teller.id, id);
+    if (!row) throw new Error('not told');
+    const deletedFirst = new Proxy(env.MEDIA, {
+      get: (media, name: keyof R2Bucket) =>
+        name === 'put'
+          ? async (...args: Parameters<R2Bucket['put']>) => {
+              await teller.status('DELETE', `/api/tellings/${id}`);
+              return media.put(...args);
+            }
+          : media[name].bind(media),
+    });
+    await makeSubtitles({ ...(env as unknown as Bindings), MEDIA: deletedFirst }, row, 'en');
+    expect(await filesOf(id)).toEqual([]);
   });
 
   it('takes its translations with it when it is deleted', async () => {

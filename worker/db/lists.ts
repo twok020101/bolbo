@@ -14,22 +14,24 @@ const SEEN = `(t.person_id=?1 OR (t.person_id, t.story, t.part) IN (
   ) k ON k.telling_id=s.id))`;
 
 /**
- * Everything the feed can hold for ?1, at ?2. Whoever left within 3 seconds takes a point away. Everyone else gives a
- * part of a point for what they heard, 1 for the end, 2 for a heart, 3 for following, and 3 for opening the next page.
+ * Everything the feed can hold for ?1, at ?2. Whoever left within 3 seconds gives nothing. Everyone else gives a part
+ * of a point for what they heard, 1 for the end, 2 for a heart, 3 for following, and 3 for opening the next page.
  */
 const FEED = `WITH r AS (SELECT t.id, t.person_id, t.story, t.part, t.ms, t.shared_at, ${SEEN} AS seen
   FROM tellings t WHERE t.public=1
     AND NOT EXISTS (SELECT 1 FROM taps x WHERE x.telling_id=t.id AND x.person_id=?1 AND x.kind='report')
   ORDER BY t.shared_at DESC LIMIT 500),
 v AS (SELECT w.telling_id AS id, 1/(1+max(0, ?2-w.at)/86400000.0) AS weight,
-    CASE WHEN w.heard<3000 THEN -1 ELSE w.heard*1.0/r.ms + (w.heard>=0.85*r.ms) + 3*w.followed
+    w.heard>=3000 AS stayed, CASE WHEN w.heard<3000 THEN 0 ELSE w.heard*1.0/r.ms + (w.heard>=0.85*r.ms) + 3*w.followed
       + (SELECT coalesce(sum(CASE x.kind WHEN 'heart' THEN 2 WHEN 'ask' THEN 3 ELSE 0 END), 0) FROM taps x
          WHERE x.telling_id=w.telling_id AND x.person_id=w.person_id) END AS points
   FROM r JOIN watched w ON w.telling_id=r.id),
-s AS (SELECT id, count(*) AS viewers, sum(weight) AS weight, sum(weight*points) AS points FROM v GROUP BY id)
+s AS (SELECT id, count(*) AS viewers, sum(weight) AS weight, sum(weight*stayed) AS stayed,
+    sum(weight*points) AS points FROM v GROUP BY id)
 SELECT r.id, r.person_id AS teller, r.story, r.part, r.shared_at AS at, r.seen,
   EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=r.person_id) AS followed,
-  coalesce(s.viewers, 0) AS viewers, coalesce(s.weight, 0) AS weight, coalesce(s.points, 0) AS points
+  coalesce(s.viewers, 0) AS viewers, coalesce(s.weight, 0) AS weight,
+  coalesce(s.stayed, 0) AS stayed, coalesce(s.points, 0) AS points
 FROM r LEFT JOIN s ON s.id=r.id`;
 
 /**
@@ -60,6 +62,7 @@ export type Card = {
   next_part: number | null;
   /** 1 when this is an uploaded book that `me` can open. */
   opens: number;
+  consent: number;
 };
 
 /** Those of these tellings that `me` may see, in any order. */
@@ -69,7 +72,7 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
   const { results } = await db
     .prepare(
       `WITH o AS (SELECT t.* FROM tellings t WHERE t.id IN (SELECT value FROM json_each(?2)) AND ${SEE})
-       SELECT o.id, o.person_id, coalesce(p.name,'') AS name, o.audience, o.review,
+       SELECT o.id, o.person_id, coalesce(p.name,'') AS name, o.audience, o.review, o.consent,
          EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=o.person_id) AS followed,
          (SELECT count(*) FROM taps x WHERE x.telling_id=o.id AND x.kind='heart') AS hearts,
          ${tapped('heart')} AS hearted, ${tapped('ask')} AS asked,

@@ -201,6 +201,19 @@ for (const book of ['bade-bhai-sahab/1', 'shatranj-ke-khiladi/101'] as const) {
   });
 }
 
+test('a page that is turning when the words move still turns', async ({ page }) => {
+  await open(page, 'alice/101');
+  await onPage(page, 1);
+  // As when the typeface comes late.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('.b-leaves')?.focus();
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    const words = document.querySelector<HTMLElement>('.b-words');
+    if (words) words.style.letterSpacing = '0.4px';
+  });
+  await onPage(page, 2);
+});
+
 test('a sentence is held, marked, found again and unmarked', async ({ page }) => {
   await open(page, 'alice/101');
   const finger = await Finger.on(page);
@@ -433,6 +446,7 @@ test('whoever brought them here can be heard telling this part', async ({ page }
     mine: false,
     followed: false,
     hearted: false,
+    readable: true,
     asked: false,
     next: 't2',
     audience: 'everyone',
@@ -508,6 +522,24 @@ test.describe('someone who comes from a video', () => {
     expect(
       await page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}')),
     ).toMatchObject({ n: 201, at });
+  });
+
+  test('keeps their own page while they only look at this part', async ({ page }) => {
+    const place = () =>
+      page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}').n as number);
+    await open(page, 'alice/201');
+    await page.goto('/read/alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+    expect(await place()).toBe(201);
+    // Past its end they are reading here.
+    await turnTo(page, button(page, say.tellIt).nth(1)); // the first one is at the end of the part before
+    expect(await place()).toBe(201);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(place).not.toBe(201);
+    expect(page.url()).not.toContain('from');
   });
 
   test('just reads on, and is not asked again', async ({ page }) => {

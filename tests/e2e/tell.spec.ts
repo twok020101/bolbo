@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { CONSENT } from '../../shared/consent.ts';
+import { words } from '../../web/words.ts';
 import { speaking } from './made-up-voice.ts';
 
 test.use({ launchOptions: { args: speaking({ talk: 5, pause: 5 }, { talk: 5 }) }, locale: 'en-IN' });
@@ -101,6 +102,18 @@ async function tell(page: Page, secs = 5) {
   await page.waitForTimeout(secs * 1000);
   await button(page, 'Done').click();
 }
+
+test('with large text, what they agree to starts at its beginning', async ({ page }) => {
+  await page.setViewportSize({ width: 197, height: 330 }); // a phone at 200%, between the bars of the browser
+  await open(page, { asked: true });
+  await button(page, words.en.tell.talk).click();
+  const title = page.getByRole('heading', { name: words.en.tell.agree.first });
+  await expect(title).toBeFocused();
+  await expect(title).toBeInViewport({ ratio: 1 });
+  await button(page, words.en.tell.agree.yes).scrollIntoViewIfNeeded();
+  await button(page, words.en.tell.agree.yes).click();
+  await expect(page.getByRole('heading', { name: words.en.tell.listening })).toBeVisible();
+});
 
 test('from the first word to a video that everyone can see', async ({ page }) => {
   await open(page, { asked: true });

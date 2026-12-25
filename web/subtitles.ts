@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { TellingView } from '../shared/api.ts';
 import { isLanguage, LANGUAGES, type Language } from '../shared/languages.ts';
 import type { Lang } from '../shared/story.ts';
 import type { Subtitles, Telling } from '../shared/telling.ts';
 import { ApiError, api } from './api.ts';
-import { asPerson } from './person.ts';
 import { useLang } from './session.ts';
 import { newStore } from './store.ts';
 
@@ -47,7 +47,7 @@ async function find({ id }: Telling, lang: Language, onMaking: () => void): Prom
   } catch (error) {
     if (!(error instanceof ApiError) || error.why !== 'gone') throw error;
     onMaking();
-    return asPerson(() => api.makeSubtitles(id, lang));
+    return api.makeSubtitles(id, lang);
   }
 }
 
@@ -69,14 +69,14 @@ type Shown = {
   state?: 'making' | 'missing';
 };
 
-export function useSubtitles(telling: Telling): Shown {
-  const now = choiceFor(telling, useLang(), choice.use());
+export function useSubtitles({ telling, readable }: Pick<TellingView, 'telling' | 'readable'>): Shown {
+  const wanted = choiceFor(telling, useLang(), choice.use());
+  const now = readable ? wanted : AS_TOLD;
   const [found, setFound] = useState<Omit<Shown, 'now'>>({});
-  const hasWords = telling.words.some(({ w }) => w !== '');
 
   useEffect(() => {
     setFound({});
-    if (now === AS_TOLD || !hasWords) return;
+    if (now === AS_TOLD) return;
     let left = false;
     const show = (news: Omit<Shown, 'now'>) => left || setFound(news);
     subtitlesOf(telling, now, () => show({ state: 'making' })).then(

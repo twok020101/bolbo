@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import type { Lamp } from '../../stage/stage.ts';
 import './reel.css';
 
@@ -27,7 +27,7 @@ export function Reel({ video, fold, children, page }: Props) {
   const words = useRef<HTMLDivElement>(null);
 
   // As far as the words on it need, which nobody knows before they are there.
-  useLayoutEffect(() => {
+  const rise = () => {
     if (page !== 'up' || !frame.current || !cloth.current || !sheet.current || !words.current) return;
     const edge = frame.current.clientHeight - sheet.current.offsetTop;
     const high = cloth.current.clientHeight;
@@ -35,7 +35,17 @@ export function Reel({ video, fold, children, page }: Props) {
     const up = Math.max(0, Math.min(needed, high * (1 - SMALLEST)));
     frame.current.style.setProperty('--up', `${up}px`);
     frame.current.style.setProperty('--small', String(1 - up / high));
-  });
+  };
+  useLayoutEffect(rise);
+  // Also when they turn the phone.
+  const latest = useRef(rise);
+  latest.current = rise;
+  useEffect(() => {
+    if (!frame.current) return;
+    const watcher = new ResizeObserver(() => latest.current());
+    watcher.observe(frame.current);
+    return () => watcher.disconnect();
+  }, []);
 
   return (
     <div class="b-watch" data-page={page} ref={frame}>

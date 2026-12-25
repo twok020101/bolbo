@@ -50,7 +50,7 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
   const cloth = useRef<HTMLDivElement>(null);
   /** They followed the teller because of this one. */
   const won = useRef(false);
-  const { now, subtitles, state } = useSubtitles(telling);
+  const { now, subtitles, state } = useSubtitles(view);
   const player = useReelVideo(cloth, {
     telling,
     subtitles,
@@ -101,6 +101,11 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
     });
   };
 
+  const onFollow = (on: boolean) => {
+    won.current = on;
+    attempt(follow(view, on));
+  };
+
   return (
     <Reel
       page={sheet === 'edge' ? 'edge' : sheet === 'next' ? 'open' : 'up'}
@@ -120,29 +125,33 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
               <Follow
                 labels={{ off: say.watch.follow, on: say.watch.following }}
                 on={view.followed}
-                onTap={(on) => {
-                  won.current = on;
-                  attempt(follow(view, on));
-                }}
+                onTap={onFollow}
               />
             )}
           </Byline>
           <div class="tools">
-            <button type="button" aria-expanded={sheet === 'links'} onClick={open('links')}>
+            <button type="button" class="tool" aria-expanded={sheet === 'links'} onClick={open('links')}>
               {say.watch.more}
             </button>
-            <button type="button" aria-expanded={sheet === 'language'} onClick={open('language')}>
-              {say.watch.language}
-            </button>
+            {view.readable && (
+              <button
+                type="button"
+                class="tool"
+                aria-expanded={sheet === 'language'}
+                onClick={open('language')}
+              >
+                {say.watch.language}
+              </button>
+            )}
+            {!mine && (
+              <Heart
+                label={say.watch.heart}
+                on={view.hearted}
+                liked={view.hearts ? say.watch.liked(view.hearts - 1) : undefined}
+                onTap={(on) => attempt(heart(view, on))}
+              />
+            )}
           </div>
-          {!mine && (
-            <Heart
-              label={say.watch.heart}
-              on={view.hearted}
-              liked={view.hearts ? say.watch.liked(view.hearts - 1) : undefined}
-              onTap={(on) => attempt(heart(view, on))}
-            />
-          )}
         </>
       }
       fold={
@@ -178,7 +187,8 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
           book={book}
           after={after}
           onNext={next && onNext}
-          onLanguage={open('language')}
+          onLanguage={view.readable ? open('language') : undefined}
+          onFollow={mine ? undefined : onFollow}
           onAsk={setSheet}
         />
       )}

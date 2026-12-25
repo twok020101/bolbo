@@ -26,7 +26,7 @@ const CHAPTERS = {
 };
 
 /** Puts a made-up book on the shelf of someone new, and opens it. Returns its id and what was sent to our server. */
-async function bring(page: Page) {
+async function bring(page: Page, lang = 'en') {
   const sent: string[] = [];
   page.on('request', (asked) => {
     const { pathname } = new URL(asked.url());
@@ -38,7 +38,7 @@ async function bring(page: Page) {
     localStorage.setItem('bolbo-consent', consent);
   }, String(CONSENT));
   await page.goto('/books');
-  await page.getByLabel(shelf.bring).setInputFiles(makeEpub(CHAPTERS, { title: 'My Own Book' }));
+  await page.getByLabel(shelf.bring).setInputFiles(makeEpub(CHAPTERS, { title: 'My Own Book', lang }));
   await expect(page).toHaveURL(/\/read\/u_[0-9a-f]{32}\/101$/);
   const id = page.url().split('/')[4] ?? '';
   return { id, sent };
@@ -128,6 +128,31 @@ test('from their own book to a video that everyone can see', async ({ page, brow
     'POST /api/books/ID/sections/201',
   ]);
   await viewer.close();
+});
+
+test('a phone that closed its database in the background opens it again', async ({ page }) => {
+  await page.addInitScript(() => {
+    const open = indexedDB.open.bind(indexedDB);
+    indexedDB.open = (...asked) => {
+      const request = open(...asked);
+      request.addEventListener('success', () =>
+        document.addEventListener('close-it', () => request.result.close()),
+      );
+      return request;
+    };
+  });
+  await bring(page);
+  await page.evaluate(() => document.dispatchEvent(new Event('close-it')));
+  await button(page, say.contents).click();
+  await slip(page).getByRole('button', { name: 'The River' }).click();
+  await expect(page.getByText('She came to the river at night.').first()).toBeVisible();
+});
+
+test('a book that names its language in words can be told too', async ({ page }) => {
+  await bring(page, 'English');
+  await tellFromContents(page, 1);
+  await button(page, say.send.yes).click();
+  await expect(button(page, tell.talk)).toBeVisible();
 });
 
 test('whoever says no goes on reading, and nothing leaves the phone', async ({ page }) => {

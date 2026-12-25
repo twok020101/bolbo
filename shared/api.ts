@@ -78,6 +78,8 @@ export type TellingView = {
   mine: boolean;
   followed: boolean;
   hearted: boolean;
+  /** Its words can be shown in another language. */
+  readable: boolean;
   /** Only after this person has tapped the heart. */
   hearts?: number;
   asked: boolean;

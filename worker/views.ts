@@ -5,6 +5,7 @@ import { isUpload } from '../shared/upload.ts';
 import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
 import { castAddresses, readJson } from './files.ts';
+import { isReadable } from './make/subtitles.ts';
 import { bookFor } from './stories.ts';
 
 /** Puts tellings together for the screens: the saved film, with what may have changed since it was made. */
@@ -40,6 +41,7 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
     mine: card.person_id === me,
     followed: card.followed === 1,
     hearted: card.hearted === 1,
+    readable: isReadable(telling, card.consent),
     hearts: card.hearted ? card.hearts : undefined,
     asked: card.asked === 1,
     // Only a telling of the very next section carries on from this one.

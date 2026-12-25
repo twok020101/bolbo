@@ -45,9 +45,11 @@ export function ChapterText({ book, chapter, blocks, credit, translated, ...rest
         const slices = slicesOf(blocks, section.from, endOf(book, section, blocks));
         const last = slices.at(-1);
         const stops = section.tellable || section === sections.at(-1);
+        // The page after it parts two scenes already, and this line could get a page of its own.
+        const shown = stops && last?.block.k === 'gap' ? slices.slice(0, -1) : slices;
         return (
           <Fragment key={section.n}>
-            <Text story={book.id} slices={slices} />
+            <Text story={book.id} slices={shown} />
             {stops && last && (
               <End
                 book={book}

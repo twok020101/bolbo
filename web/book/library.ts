@@ -41,9 +41,19 @@ function open(): Promise<IDBDatabase> {
   return database;
 }
 
+/** An iPhone may close the database while the app is in the background, and says so only when it is used again. */
+async function begin(names: string | string[], mode?: IDBTransactionMode): Promise<IDBTransaction> {
+  try {
+    return (await open()).transaction(names, mode);
+  } catch {
+    database = undefined;
+    return (await open()).transaction(names, mode);
+  }
+}
+
 /** Everything in it is saved, or nothing. */
 async function write(work: (books: IDBObjectStore, chapters: IDBObjectStore) => void): Promise<void> {
-  const change = (await open()).transaction([BOOKS, CHAPTERS], 'readwrite');
+  const change = await begin([BOOKS, CHAPTERS], 'readwrite');
   const saved = new Promise<void>((resolve, reject) => {
     change.oncomplete = () => resolve();
     change.onabort = () => reject(change.error);
@@ -67,7 +77,7 @@ const withTurns = ({ readOnly = [], ...book }: Saved): Book => ({
 /** The newest first. A phone that refuses to keep anything has none. */
 async function look(): Promise<void> {
   try {
-    const books: Saved[] = await done((await open()).transaction(BOOKS).objectStore(BOOKS).getAll());
+    const books: Saved[] = await done((await begin(BOOKS)).objectStore(BOOKS).getAll());
     own.set(books.sort((a, b) => b.at - a.at).map(withTurns));
   } catch (error) {
     console.warn(error);
@@ -114,12 +124,12 @@ export async function addBook(file: File): Promise<Book> {
 }
 
 export async function ownChapter(id: string, chapter: number): Promise<Chapter | undefined> {
-  return done((await open()).transaction(CHAPTERS).objectStore(CHAPTERS).get(`${id}/${chapter}`));
+  return done((await begin(CHAPTERS)).objectStore(CHAPTERS).get(`${id}/${chapter}`));
 }
 
 /** From now on nobody is asked to tell this section, or `all` of the book. */
 export async function keepForReading(id: string, what: number | 'all'): Promise<void> {
-  const book: Saved | undefined = await done((await open()).transaction(BOOKS).objectStore(BOOKS).get(id));
+  const book: Saved | undefined = await done((await begin(BOOKS)).objectStore(BOOKS).get(id));
   if (!book) return;
   const { readOnly = [] } = book;
   const next = what === 'all' || readOnly === 'all' ? 'all' : [...readOnly, what];

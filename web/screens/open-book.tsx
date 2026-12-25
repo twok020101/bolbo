@@ -64,7 +64,8 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   /** The finger is up, and what it held stays taken. */
   const [taken, setTaken] = useState(false);
   /** Looked up before this page becomes their place in the book. */
-  const [way, setWay] = useState(() => (from ? wayFrom(book, part) : undefined));
+  const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
+  const [way, setWay] = useState(other);
 
   /** Only the page is left. */
   const clear = () => {
@@ -73,7 +74,10 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     setTaken(false);
     setWay(undefined);
   };
-  const pages = usePages({ book, part, blocks, lang, size: letters.size }, clear);
+  const pages = usePages(
+    { book, part, blocks, lang, size: letters.size, visit: other?.isOwn ? from : undefined },
+    clear,
+  );
   const { leaf, turn, open } = pages;
 
   const tell = (n: number) =>

@@ -109,11 +109,16 @@ function languageOf(said: string, { blocks }: Pages): string {
     .join(' ');
   const count = (letters: RegExp) => sample.match(letters)?.length ?? 0;
   const isHindi = count(/[\u0900-\u097f]/g) > count(/[a-z]/gi);
+  const lang = codeOf(said) ?? 'en';
+  return isHindi && lang === 'en' ? 'hi' : lang;
+}
+
+/** 'hin' and 'hi-IN' are 'hi'. Some books say "Hindi" in words, which looks like a code but is none. */
+function codeOf(said: string): string | undefined {
   try {
-    // 'hin' and 'hi-IN' are 'hi' too.
     const { language } = new Intl.Locale(said);
-    return isHindi && language === 'en' ? 'hi' : language;
+    return language.length <= 3 ? language : undefined;
   } catch {
-    return isHindi ? 'hi' : 'en';
+    return undefined;
   }
 }

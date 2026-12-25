@@ -2,6 +2,7 @@ import { TRANSLATED_SINCE } from '../../shared/consent.ts';
 import type { Language } from '../../shared/languages.ts';
 import type { Subtitles, Telling, Word } from '../../shared/telling.ts';
 import type { TellingRow } from '../db/common.ts';
+import { removeIfGone } from '../delete.ts';
 import type { Bindings } from '../env.ts';
 import { readJson, writeJsonOnce } from '../files.ts';
 import { PRICE } from '../paid/index.ts';
@@ -24,17 +25,19 @@ const isToldIn = (telling: Telling, lang: Language) => telling.lang.startsWith(`
 export const savedSubtitles = (env: Bindings, id: string, lang: Language) =>
   readJson(env.MEDIA, id, `subtitles-${lang}`);
 
-/** Refuses when it was told in this language, without words, or before tellers knew that they would be translated. */
+/** Not when it has no words, or when its teller agreed before we told them that others would read theirs. */
+export const isReadable = ({ words }: Telling, consent: number) =>
+  consent >= TRANSLATED_SINCE && words.some(({ w }) => hasWords(w));
+
 export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Language): Promise<Subtitles> {
   const telling = await readJson(env.MEDIA, row.id, 'telling');
-  if (!telling || row.consent < TRANSLATED_SINCE || isToldIn(telling, lang)) throw new Refused('gone');
+  if (!telling || !isReadable(telling, row.consent) || isToldIn(telling, lang)) throw new Refused('gone');
   const lines = sentencesOf(telling);
   const spoken = lines.flat().map(textOf).filter(hasWords);
-  if (spoken.length === 0) throw new Refused('gone');
 
   const names = (await cueOf(env, telling.story, telling.part))?.names ?? [];
   const name = `subtitles-${lang}` as const;
-  return askInTurn(
+  const made = await askInTurn(
     { env, telling: row, pots: ['translation'] },
     name,
     howToCaption(spoken, lang, names),
@@ -42,6 +45,8 @@ export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Langua
     (answer) => writeJsonOnce(env.MEDIA, row.id, name, { lang, ...timed(telling, lines, answer) }),
     PRICE.translate,
   );
+  await removeIfGone(env, row.id);
+  return made;
 }
 
 /** For a telling that everyone may see from now on. What fails is made for the first person who asks for it. */

@@ -9,6 +9,11 @@ body,
 #app {
   height: 100%;
 }
+html {
+  /* Otherwise an iPhone on its side makes some of the words larger, and not what is around them. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   background: var(--sky);

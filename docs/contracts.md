@@ -60,7 +60,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
 | `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
 | `DELETE /api/me` | me | Everything: every telling with its answers, and every book |
-| `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
+| `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day. An older `consent` is kept as it is: that page was open when the words changed |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
 | `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence, and the mood |
@@ -77,7 +77,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `DELETE /api/books/:id` | book's owner | Removes the text. Its title stays while there are videos of it |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
-| `POST /api/tellings/:id/subtitles/:lang` | see, me | The same, made now if it has to be. Not for the language it was told in, or for a teller who agreed before version 2 of `shared/consent.ts` |
+| `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
 | `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
@@ -98,7 +98,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
-| New people; uploads; hearts, asks, reports and videos watched | 30; 120; 60 each minute from one network |
+| New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
@@ -258,7 +258,7 @@ WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
   AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used;
 
 -- FEED is in worker/db/lists.ts: every public telling, the newest 500, with what people did with it. A viewer who left
--- within 3 seconds takes 1 point away. Any other gives the share they heard (0 to 1), 1 for reaching 85%, 2 for a
+-- within 3 seconds gives nothing. Any other gives the share they heard (0 to 1), 1 for reaching 85%, 2 for a
 -- heart, 3 for following from there, 3 for "Phir kya hua?". A view from n days ago weighs 1/(1+n).
 -- worker/trending.ts makes the order of it.
 ```

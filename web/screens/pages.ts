@@ -18,10 +18,21 @@ import { still } from '../stage/motion.ts';
 
 /** What the screen of an open book does with its pages. */
 
-type Opened = { book: Book; part: number; blocks: Block[]; lang: string; size: number };
+type Opened = {
+  book: Book;
+  part: number;
+  blocks: Block[];
+  lang: string;
+  size: number;
+  /**
+   * The telling that brought someone here who has a page of their own in this book. That stays their place until they
+   * read on past this section.
+   */
+  visit?: string;
+};
 
 /** Lays out a chapter, turns its pages, and keeps the reader's place. `onTurned` is called when they left a page. */
-export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: () => void) {
+export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTurned: () => void) {
   const chapter = chapterOf(part);
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLElement>(null);
@@ -29,15 +40,19 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
   const leaves = useRef<Leaves>(undefined);
   const page = useRef(0);
   const place = useRef<Spot>(startIn(book, part));
+  /** Where a page is turning to, until it is there. */
+  const ahead = useRef<Spot>(undefined);
   const [leaf, setLeaf] = useState<Leaf>();
   const turned = useRef(onTurned);
   turned.current = onTurned;
 
   const save = (at: Spot) => {
     place.current = at;
+    ahead.current = undefined;
     const n = sectionAt(book, chapter, at)?.n ?? part;
-    keepPlace(book.id, n, at);
-    history.replaceState(history.state, '', toPath({ at: 'read', story: book.id, part: n }));
+    const from = n === part ? visit : undefined;
+    if (!from) keepPlace(book.id, n, at);
+    history.replaceState(history.state, '', toPath({ at: 'read', story: book.id, part: n, from }));
   };
   const show = (now: number) => {
     page.current = now;
@@ -51,6 +66,7 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
     // The book may be closed already: what listens here is only taken away a moment later.
     if (!here || !scroller.current?.isConnected) return;
     here.measure();
+    place.current = ahead.current ?? place.current;
     const now = here.pageOf(place.current);
     here.show(now);
     const spot = show(now);
@@ -106,7 +122,10 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
     const to = here.now() + by;
     if (to < 0) open(chapter - 1, THE_END);
     else if (to >= here.count()) open(chapter + 1, [0, 0]);
-    else here.show(to, still() ? 'instant' : 'smooth');
+    else {
+      ahead.current = here.leaf(to).spot;
+      here.show(to, still() ? 'instant' : 'smooth');
+    }
   };
 
   return {

@@ -54,9 +54,10 @@ tellings.get('/:id/subtitles/:lang', async (c) => {
   return saved ? c.json(saved) : refuse(c, 'gone');
 });
 
-tellings.post('/:id/subtitles/:lang', toTheEnd, known, async (c) => {
+/** Made now if it has to be: once for everyone, so it doesn't matter who asks. */
+tellings.post('/:id/subtitles/:lang', toTheEnd, async (c) => {
   const { id, lang } = c.req.param();
-  const telling = isLanguage(lang) && (await visible(c.env.DB, c.var.me.id, id));
+  const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
   return telling ? c.json(await makeSubtitles(c.env, telling, lang)) : refuse(c, 'gone');
 });
 
