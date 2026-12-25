@@ -15,6 +15,8 @@ export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
 export const trouble = new Map<Service, Trouble>();
 /** 105B is always confused by a question that holds one of these words, so that a test can spoil one of several. */
 export const confusing = new Set<string>();
+/** In a book, 105B puts a line that holds one of these into the line before it, and its number is lost. */
+export const merging = new Set<string>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
@@ -78,7 +80,8 @@ type Chat = {
   model: 'sarvam-105b' | 'sarvam-105b-conversations';
   max_tokens: number;
   messages: { content: string }[];
-  response_format: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
+  /** Missing when the answer should be plain lines. */
+  response_format?: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
 };
 
 const completion = (content: string, finish_reason: string) => ({
@@ -93,16 +96,18 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   const wrong = await inTrouble(body.model, signal, broken);
   if (wrong) return wrong;
 
-  const { properties } = body.response_format.json_schema.schema;
   const question = body.messages.at(-1)?.content ?? '{}';
   if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
+  if (!body.response_format)
+    return Response.json(completion(translated(body.messages[0]?.content ?? '', question), 'stop'));
+  const { properties } = body.response_format.json_schema.schema;
   const said: Record<string, string> = JSON.parse(question);
   const reply =
     'kind' in properties
       ? findThing(said.answer ?? '')
       : 'big_brother' in properties
         ? BROTHERS
-        : (inAnotherLanguage(said, Object.keys(properties)) ?? scenesInOrder(properties));
+        : (meaningOf(said, Object.keys(properties)) ?? scenesInOrder(properties));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -143,13 +148,23 @@ const madeUp = (text: string, letters: string): string =>
     (letter) => letters[(letter.codePointAt(0) ?? 0) % letters.length] ?? letter,
   );
 
-/** For fields such as `line_3_in_tamil` and `meaning_in_hindi`. Null when the question isn't about a book. */
-function inAnotherLanguage(said: Record<string, string>, fields: string[]): Record<string, string> | null {
-  const answers = fields.map((field) => {
-    const [, what = '', language = ''] = field.match(/^(line_\d+|meaning)_in_([a-z]+)$/) ?? [];
-    return [field, madeUp(said[what] ?? said.word ?? '', LETTERS[language] ?? '')];
-  });
-  return answers.every(([, answer]) => answer) ? Object.fromEntries(answers) : null;
+/** The numbered lines of a book, in the language that our instructions ask for. */
+function translated(system: string, question: string): string {
+  const letters = LETTERS[system.match(/ into (\w+)/)?.[1]?.toLowerCase() ?? ''] ?? '';
+  return question
+    .slice(question.search(/^\[/m))
+    .split('\n')
+    .map((line) => {
+      const said = madeUp(line, letters);
+      return [...merging].some((word) => line.includes(word)) ? said.replace(/^\S+/, '') : `\n${said}`;
+    })
+    .join('');
+}
+
+/** For the field `meaning_in_hindi`. Null when the question isn't about a word. */
+function meaningOf({ word }: Record<string, string>, [field = '']: string[]) {
+  const letters = LETTERS[field.split('meaning_in_')[1] ?? ''];
+  return word && letters ? { [field]: madeUp(word, letters) } : null;
 }
 
 const THINGS: Record<string, [english: string, kind: string]> = {

@@ -1,13 +1,13 @@
 import { type BookWork, PRICE, type Price, paid, type Work } from '../paid/index.ts';
-import { ask, MODELS } from '../paid/sarvam.ts';
-import type { Question } from '../prompts.ts';
+import { ask, askInLines, MODELS } from '../paid/sarvam.ts';
+import type { LinesQuestion, Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 
 /** Asks 105B, and the smaller model when it fails. Refuses when both did, for the reason that the last one gave. */
 export async function askInTurn<Answer, Result>(
   work: Work | BookWork,
   step: string,
-  question: Question<Answer>,
+  question: Question<Answer> | LinesQuestion<Answer>,
   saved: () => Promise<Result | null>,
   save: (answer: Answer) => Promise<Result>,
   price: Price = PRICE.ask,
@@ -19,7 +19,10 @@ export async function askInTurn<Answer, Result>(
         name: `${step}:${model}`,
         price,
         saved,
-        run: async (ticket) => save(await ask(ticket, model, question)),
+        run: async (ticket) =>
+          save(
+            await ('read' in question ? askInLines(ticket, model, question) : ask(ticket, model, question)),
+          ),
       });
     } catch (error) {
       if (!(error instanceof Refused)) throw error;

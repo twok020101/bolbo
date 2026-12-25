@@ -2,7 +2,7 @@ import type { Heard } from '../shared/api.ts';
 import type { Cast, Line, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
 import type { Brothers, Feelings } from './make/mood.ts';
-import type { BrothersSeen } from './prompts.ts';
+import type { BrothersSeen, InTurn } from './prompts.ts';
 
 /** Everything someone said is a file in R2 under t/<telling id>/. Nothing of it is ever in D1 or in a log. */
 
@@ -74,8 +74,8 @@ export async function writeJsonOnce<K extends keyof Json & string>(
  * from, so a book that is corrected or cut again never gets what no longer fits.
  */
 type BookJson = {
-  /** One piece of a page in another language, line by line. */
-  [piece: `page-${string}`]: string[];
+  /** One piece of a page in another language, line by line. Null where the model mixed them up. */
+  [piece: `page-${string}`]: InTurn;
   /** What a word means in one sentence. */
   [meaning: `word-${string}`]: string;
 };

@@ -41,43 +41,91 @@ describe('a book', () => {
   const AROUND = { title: 'Alice', before: 'She fell.', names: ['ऐलिस'] };
   const LONG = 'Alice was beginning to get very tired of sitting by her sister on the bank.';
 
+  const PAGE = [
+    { block: 4, text: LONG },
+    { block: 4, text: 'Oh dear!' },
+    { block: 5, text: 'ORANGE MARMALADE' },
+    { block: 7, text: '“Come back!” the Caterpillar called after her.' },
+    { block: 7, text: 'Alice turned.' },
+  ];
+  const HINDI = [
+    'ऐलिस अपनी बहन के पास बैठे-बैठे अब बहुत ऊबने लगी थी।',
+    'अरे बाप रे!',
+    'ORANGE MARMALADE',
+    '“लौट आओ!” इल्ली ने उसे पीछे से पुकारा।',
+    'ऐलिस मुड़ी।',
+  ];
+  const NUMBERS = ['1.1', '1.2', '2.1', '3.1', '3.2'];
+  const answer = (lines = HINDI, numbers = NUMBERS) =>
+    lines.map((line, i) => `[${numbers[i]}] ${line}`).join('\n');
+  const { system, said, read, tokens } = howToSayIt(PAGE, 'hi', AROUND);
+
   it('is kept out of our instructions', () => {
-    const page = howToSayIt([ORDER], 'hi', { title: ORDER, before: ORDER, names: [ORDER] });
+    const page = howToSayIt([{ block: 0, text: ORDER }], 'hi', {
+      title: ORDER,
+      before: ORDER,
+      names: [ORDER],
+    });
     expect(page.system).not.toContain(ORDER);
-    expect(page.said).toEqual({ title: ORDER, before: ORDER, names: [ORDER], line_1: ORDER });
+    expect(page.said).toBe(`Title: ${ORDER}\nNames: ${ORDER}\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
     const word = whatItMeans('moon', ORDER, 'hi');
     expect(word.system).not.toContain('moon');
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
   });
 
-  it('is accepted in another language only line for line, and in its letters', () => {
-    const { answer, tokens } = howToSayIt([LONG, 'Oh dear!', 'ORANGE MARMALADE'], 'hi', AROUND);
-    const HINDI = 'ऐलिस अपनी बहन के पास बैठे-बैठे अब बहुत ऊबने लगी थी।';
-    const good = { line_1_in_hindi: HINDI, line_2_in_hindi: 'हाय राम!', line_3_in_hindi: 'ORANGE MARMALADE' };
-    const accepts = (change: object) => answer.safeParse({ ...good, ...change }).success;
-    expect(accepts({})).toBe(true);
-    // A line that was forgotten, left empty, or left as it was.
-    expect(answer.safeParse({ line_1_in_hindi: HINDI, line_2_in_hindi: 'हाय राम!' }).success).toBe(false);
-    for (const wrong of ['', '…', LONG, 'அவள் தன் அக்காவின் அருகில் அமர்ந்திருந்தாள்.', HINDI.repeat(9)])
-      expect(accepts({ line_1_in_hindi: wrong })).toBe(false);
-    expect(accepts({ line_2_in_hindi: 'हाय राम! '.repeat(20) })).toBe(false);
-    expect(accepts({ line_4_in_hindi: HINDI })).toBe(false);
-    expect(tokens).toBeLessThan(400);
+  it('is sent with a number for every sentence of every paragraph', () => {
+    expect(system).toContain('Translate a book into Hindi');
+    expect(said.split('\n').slice(3)).toEqual(PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text}`));
+    expect(tokens).toBeLessThan(450);
   });
 
-  it('is not accepted when only its short lines are there, in the wrong letters', () => {
-    const { answer } = howToSayIt(['Oh dear!', 'Come back!'], 'ta', AROUND);
-    const accepts = (line_1_in_tamil: string, line_2_in_tamil: string) =>
-      answer.safeParse({ line_1_in_tamil, line_2_in_tamil }).success;
-    expect(accepts('ஐயோ!', 'திரும்பி வா!')).toBe(true);
-    expect(accepts('Oh dear!', 'Come back!')).toBe(false);
+  it('is read back line by line', () => {
+    expect(read(answer())).toEqual(HINDI);
+    expect(read(`Here it is:\n\n${answer().replaceAll('\n', '\n\n')}\n`)).toEqual(HINDI);
+    // All on one line, and a paragraph of one line by its own number.
+    expect(read(answer().replaceAll('\n', ' ').replace('[2.1]', '[2]'))).toEqual(HINDI);
+  });
+
+  it.each<[what: string, lines: string[], numbers: string[], wrong: number]>([
+    ['joined two sentences', HINDI, ['1.1', '1.1', '2.1', '3.1', '3.2'], 1],
+    ['left a sentence out', HINDI.toSpliced(1, 1), NUMBERS.toSpliced(1, 1), 1],
+    ['numbered only the paragraph', HINDI.toSpliced(4, 1), ['1.1', '1.2', '2.1', '3'], 3],
+    [
+      'told a paragraph too early',
+      [HINDI[2] ?? '', ...HINDI.toSpliced(2, 1)],
+      ['2.1', '1.1', '1.2', '3.1', '3.2'],
+      2,
+    ],
+    ['told a paragraph twice', [...HINDI, 'फिर से'], [...NUMBERS, '2.1'], 2],
+    ['added a sentence', [...HINDI, 'फिर से'], [...NUMBERS, '3.3'], 3],
+    ['added words of its own', HINDI.with(4, 'ऐलिस मुड़ी।\n\nयह रहा अनुवाद।'), NUMBERS, 3],
+    ['left a line empty', HINDI.with(1, '…'), NUMBERS, 1],
+    ['left a long line as it was', HINDI.with(0, LONG), NUMBERS, 1],
+    ['used other letters', HINDI.with(0, 'அவள் தன் அக்காவின் அருகில் அமர்ந்திருந்தாள்.'), NUMBERS, 1],
+    ['went on and on', HINDI.with(1, 'अरे बाप रे! '.repeat(20)), NUMBERS, 1],
+    ['said almost nothing', HINDI.with(3, 'लौटो।'), NUMBERS, 3],
+  ])('loses only the paragraph where 105B %s', (_, lines, numbers, wrong) => {
+    const kept = HINDI.map((line, i) => (Number(NUMBERS[i]?.[0]) === wrong ? null : line));
+    expect(read(answer(lines, numbers))).toEqual(kept);
+  });
+
+  it('is not accepted when nothing of it is right', () => {
+    expect(read('')).toBeNull();
+    expect(read(HINDI.join('\n'))).toBeNull();
+    const short = howToSayIt(
+      ['Oh dear!', 'Come back!'].map((text) => ({ block: 0, text })),
+      'ta',
+      AROUND,
+    );
+    expect(short.read('[1.1] ஐயோ!\n[1.2] திரும்பி வா!')).toEqual(['ஐயோ!', 'திரும்பி வா!']);
+    // Each may stay as it is, but not all of them.
+    expect(short.read('[1.1] Oh dear!\n[1.2] Come back!')).toBeNull();
   });
 
   it('never costs more than was set aside', () => {
-    const tokensFor = (lines: string[]) => howToSayIt(lines, 'ta', AROUND).tokens;
-    expect(tokensFor(Array(60).fill('It was a very long and rather quiet afternoon by the river.'))).toBe(
-      3000,
-    );
+    const text = 'It was a very long and rather quiet afternoon by the river.';
+    const lines = Array.from({ length: 60 }, (_, block) => ({ block, text }));
+    expect(howToSayIt(lines, 'ta', AROUND).tokens).toBe(3000);
   });
 
   it('has its words explained in at most 8 words', () => {

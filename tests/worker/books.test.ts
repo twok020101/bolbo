@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AskWord, Refusal, TranslatedSection, WordMeaning } from '../../shared/api.ts';
 import { type Spot, sentencesOf } from '../../shared/book.ts';
-import { confusing, trouble } from '../../worker/paid/fake.ts';
+import { confusing, merging, trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
 import { Browser, person } from './helpers.ts';
 import { BOOK, CHAPTERS } from './made-up-book.ts';
@@ -22,6 +22,7 @@ beforeEach(async () => {
 afterEach(() => {
   trouble.clear();
   confusing.clear();
+  merging.clear();
   vi.useRealTimers();
 });
 
@@ -119,6 +120,27 @@ describe('a section in another language', () => {
     expect(again).toMatchObject({ left: [] });
     expect(beside(again).filter(([original, shown]) => original === shown)).toEqual([]);
     expect(await spentOnBooks()).toBe((2 + 2 + 1) * PIECE);
+  });
+
+  it('never shows a sentence in the place of another when 105B joins two of them', async () => {
+    const reader = await person();
+    merging.add('Nobody at number 20 ');
+    const reply = await translated(reader, 102);
+    expect([reply.left, reply.why]).toEqual([[5 + 19], 'failed']);
+    const untranslated = beside(reply).filter(([original, shown]) => original === shown);
+    expect(untranslated.map(([original]) => original.trim())).toEqual([
+      'The fox came to house number 20.',
+      '“Is the tailor in?” she asked.',
+      'Nobody at number 20 said a word.',
+    ]);
+    // That paragraph was asked again by itself, of both models.
+    expect(await spentOnBooks()).toBe((3 + 2) * PIECE);
+
+    merging.clear();
+    const again = await translated(reader, 102);
+    expect(again.left).toEqual([]);
+    expect(beside(again).filter(([, shown]) => !HINDI.test(shown))).toEqual([]);
+    expect(await spentOnBooks()).toBe((3 + 2 + 1) * PIECE);
   });
 
   it('stops after 3 tries, and starts again the next day', async () => {
