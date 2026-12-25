@@ -1,0 +1,26 @@
+/* The question's plate stands over the stage, where the captions were, so it measures from the same box. */
+.b-family {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  container-type: size;
+  color: var(--paper);
+}
+.b-family[data-over] .b-stage .b-cap {
+  visibility: hidden;
+}
+
+.b-which {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.b-which button {
+  flex: none;
+}
+
+/* Room for the edge of the fold. */
+.b-fold {
+  flex: none;
+  padding-top: 16px;
+}

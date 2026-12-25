@@ -1,0 +1,11 @@
+/* Most waits are over before anyone needs to read about them. */
+.b-wait {
+  padding: 20px 24px;
+  font-size: 19px;
+  animation: b-wait 1ms 600ms backwards;
+}
+@keyframes b-wait {
+  from {
+    opacity: 0;
+  }
+}

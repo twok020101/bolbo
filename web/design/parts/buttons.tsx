@@ -25,6 +25,9 @@ export const TextButton = ({ children, ...rest }: Props) => (
   </button>
 );
 
+/** Smaller choices at the foot of a page. */
+export const Quiet = ({ children }: { children: ComponentChildren }) => <div class="b-quiet">{children}</div>;
+
 /** The one thing to do next. One on a screen. `down` hangs it under a video instead of closing a page. */
 export const Flap = ({
   children,

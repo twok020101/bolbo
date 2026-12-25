@@ -128,9 +128,11 @@ web/                      runs in the browser
   route.ts  session.ts    addresses of the screens; language and who is here
   api.ts  store.ts        the only fetch() to our server; a value that screens share
   words.ts  stories.ts    every word on the screens, in both languages; loads the stories
+  mine.ts  film.ts        what became of your tellings; where a family film starts
+  wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
                           noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
-  screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
+  screens/                read  tell  answer  watch  me  unposted  family  invite  answer-too (.tsx, no colours or sizes)
   stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts
   design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
   lab/                    sound.tsx, and stage.ts (D): test pages for phones
@@ -150,7 +152,7 @@ stories/<name>/
   pictures/  music.mp3  card-1.jpg   (D)
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  try-ai.ts
+scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts
                           draw-pictures.ts  make-music.ts (D, with the drawing style)
 tests/                    unit/  worker/  e2e/  ai-cases.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
@@ -168,6 +170,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Music, sound that won't start | `web/stage/player.ts` |
 | What happens after the video | `web/screens/watch.tsx` |
+| What a relative sees who opens a family link | `web/screens/invite.tsx` |
+| The home-screen icon | `web/design/brand/bolbo-icon.svg`, then `node scripts/draw-icons.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/routes/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |

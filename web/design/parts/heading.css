@@ -1,0 +1,25 @@
+.b-heading {
+  flex: none;
+  padding: 12px 24px 14px;
+}
+.b-heading div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.b-heading h1 {
+  font: 800 32px / 1.35 var(--font-ui);
+}
+.b-heading .b-text {
+  flex: none;
+  margin: -4px -12px -4px 0;
+}
+.b-heading[data-note] {
+  padding-top: 8px;
+}
+.b-heading p {
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.45;
+}
