@@ -15,7 +15,7 @@ export function Places({ now, reading, onInk }: { now?: Place; reading: Route; o
         <button
           key={place}
           type="button"
-          aria-current={place === now && 'page'}
+          aria-current={place === now ? 'page' : undefined}
           onClick={() => place !== now && go(place === 'read' ? reading : { at: place })}
         >
           {names[place]}

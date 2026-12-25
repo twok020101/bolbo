@@ -26,6 +26,8 @@ export type Options = {
   label?: string;
   /** Whoever opens the first scene is on stage before the voice starts. */
   posed?: boolean;
+  /** It starts, goes on after a pause, or starts over after its end. */
+  onPlay?(): void;
   onEnd?(): void;
   /** The phone refused to start the sound. The play sign is up, and a tap on it plays. */
   onBlocked?(): void;
@@ -139,6 +141,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     for (const animation of animations('paused')) animation.play();
     clock.play();
     startMusic(first.story, first.audio.voice === 'none');
+    o.onPlay?.();
   };
   const pause = () => {
     wanted = false;
