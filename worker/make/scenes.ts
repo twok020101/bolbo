@@ -1,4 +1,4 @@
-import type { Part } from '../../shared/story.ts';
+import type { Cue } from '../../shared/story.ts';
 import { type Line, TELLER, type Word } from '../../shared/telling.ts';
 import { readJson, writeJson } from '../files.ts';
 import type { Work } from '../paid/index.ts';
@@ -16,8 +16,8 @@ export async function wordsOf({ env, telling }: Work, pieces: number): Promise<W
 }
 
 /** Finds the scene that each sentence tells, and saves it. */
-export async function matchScenes(work: Work & { part: Part }, words: Word[]): Promise<Line[]> {
-  const { env, telling, part } = work;
+export async function matchScenes(work: Work & { cue: Cue }, words: Word[]): Promise<Line[]> {
+  const { env, telling, cue } = work;
   if (!words.length) return [];
 
   const sentences = splitSentences(words);
@@ -31,11 +31,11 @@ export async function matchScenes(work: Work & { part: Part }, words: Word[]): P
     return lines?.at(-1)?.to === words.length - 1 ? lines : null;
   };
   const question = whichScenes(
-    part,
+    cue,
     sentences.map(({ text }) => text),
   );
   const lines = await askEither(work, 'scenes', question, saved, (answer) =>
     save(sentences.map(({ from, to }, i) => ({ from, to, scene: answer[`line_${i + 1}`] ?? TELLER }))),
   );
-  return lines ?? save(linesByKeywords(words, part.scenes));
+  return lines ?? save(linesByKeywords(words, cue.scenes));
 }

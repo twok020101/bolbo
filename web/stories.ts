@@ -1,57 +1,85 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Lang, Part, Stage, Story } from '../shared/story.ts';
+import { type Book, type Chapter, chapterOf, sectionOf, sectionsIn } from '../shared/book.ts';
+import type { Both, Cue, Lang, Part } from '../shared/story.ts';
+import { chapterOfPart } from './retold.ts';
 import { loadStage } from './stage/files.ts';
 import { words } from './words.ts';
 
-const stories = import.meta.glob<Story>('../stories/*/story.json', { eager: true, import: 'default' });
+/** The books on the shelf. Their titles and sections are in the app, and each text is fetched when it is opened. */
+
+const books = import.meta.glob<Book>('../stories/*/book.json', { eager: true, import: 'default' });
 const parts = import.meta.glob<Part>('../stories/*/part-*.json', { import: 'default' });
+const chapters = import.meta.glob<Chapter>('../stories/*/chapter-*.json', { import: 'default' });
+const cues = import.meta.glob<Cue>('../stories/*/cue-*.json', { import: 'default' });
 
-export const allStories: Story[] = Object.values(stories);
+const wordsIn = (book: Book) => book.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
 
-export const storyOf = (id: string): Story | undefined => stories[`../stories/${id}/story.json`];
+/** The shortest first. */
+export const shelf: Book[] = Object.values(books).sort((a, b) => wordsIn(a) - wordsIn(b));
 
-/** Undefined when there is no such part. */
-const loadPart = async (story: string, part: number): Promise<Part | undefined> =>
-  parts[`../stories/${story}/part-${part}.json`]?.();
+export const bookOf = (id: string): Book | undefined => books[`../stories/${id}/book.json`];
 
-/** The words of a part, and the pictures beside them. */
-export type PageOf = { text: Part; art: Stage['art'] };
+/** A chapter with what stands under its title. */
+export type Text = Chapter & { credit?: Both };
 
-/** Undefined while it loads. 'gone' when there is no such part, 'offline' when it can't be fetched. */
-export function usePage(story: string, part: number): PageOf | 'gone' | 'offline' | undefined {
-  const [page, setPage] = useState<PageOf | 'gone' | 'offline'>();
+/** Undefined when there is no such chapter. `lang` only matters for what we retold, which is in both languages. */
+async function loadText({ id }: Book, chapter: number, lang: Lang): Promise<Text | undefined> {
+  const part = parts[`../stories/${id}/part-${chapter}.json`];
+  if (!part) return chapters[`../stories/${id}/chapter-${chapter}.json`]?.();
+  // Together, so that no picture pushes the words around after someone has begun to read.
+  const [text, { art }] = await Promise.all([part(), loadStage(id, chapter)]);
+  return { ...chapterOfPart(text, art, lang), credit: text.credit };
+}
+
+/** Undefined while it loads. 'gone' when there is no such chapter, 'offline' when it can't be fetched. */
+export function useText(id: string, chapter: number, lang: Lang): Text | 'gone' | 'offline' | undefined {
+  const [text, setText] = useState<Text | 'gone' | 'offline'>();
+  useEffect(() => setText(undefined), [id, chapter]);
   useEffect(() => {
     let left = false;
-    const show = (next: typeof page) => left || setPage(next);
-    show(undefined);
-    // Together, so that no picture pushes the words around after someone has begun to read.
-    Promise.all([loadPart(story, part), loadStage(story, part)]).then(
-      ([text, { art }]) => show(text ? { text, art } : 'gone'),
-      () => show('offline'),
-    );
+    const show = (next: typeof text) => left || setText(next);
+    const book = bookOf(id);
+    if (book)
+      loadText(book, chapter, lang).then(
+        (found) => show(found ?? 'gone'),
+        () => show('offline'),
+      );
+    else show('gone');
     return () => {
       left = true;
     };
-  }, [story, part]);
-  return page;
+  }, [id, chapter, lang]);
+  return text;
 }
 
-/** Only the words, for a screen that can do without them for a moment. */
-export function usePart(story: string, part: number): Part | undefined {
-  const page = usePage(story, part);
-  return typeof page === 'object' ? page.text : undefined;
+/** What a telling of this section needs, for a screen that can do without it for a moment. */
+export function useCue(id: string, n: number): Cue | undefined {
+  const [cue, setCue] = useState<Cue>();
+  useEffect(() => {
+    let left = false;
+    const load = parts[`../stories/${id}/part-${n}.json`] ?? cues[`../stories/${id}/cue-${n}.json`];
+    load?.().then(
+      (found) => left || setCue(found),
+      () => undefined,
+    );
+    return () => {
+      left = true;
+      setCue(undefined);
+    };
+  }, [id, n]);
+  return cue;
 }
 
-/** Plain text, or a word that opens its meaning. A comma `after` it belongs on the same line. */
-export type Bit = string | { word: string; meaning: string; after?: string };
-
-/** A paragraph of a part, cut at its `{word|meaning}` marks. */
-export const bitsOf = (paragraph: string): Bit[] =>
-  paragraph.split(/(\{[^{}|]+\|[^{}|]+\}\S*)/).flatMap((bit) => {
-    const [, word, meaning, after] = bit.match(/^\{(.+)\|(.+)\}(\S*)$/) ?? [];
-    return word && meaning ? { word, meaning, after: after || undefined } : bit || [];
-  });
+/** "Part 1", or in a whole book "Down the Rabbit-Hole, 2". */
+export function sectionName(book: Book, n: number, lang: Lang): string {
+  const chapter = chapterOf(n);
+  if (!book.lang) return words[lang].part(n);
+  const name = book.chapters[chapter - 1]?.title || words[lang].chapter(chapter);
+  return sectionsIn(book, chapter).length > 1 ? `${name}, ${n % 100}` : name;
+}
 
 /** "बड़े भाई साहब, भाग 1" */
-export const titleOf = (id: string, part: number, lang: Lang): string =>
-  `${storyOf(id)?.title[lang] ?? ''}, ${words[lang].part(part)}`;
+export function titleOf(id: string, n: number, lang: Lang): string {
+  const book = bookOf(id);
+  return book && sectionOf(book, n) ? `${book.title[lang]}, ${sectionName(book, n, lang)}` : '';
+}

@@ -1,7 +1,7 @@
 import type { Heard } from '../../shared/api.ts';
 import { isFiller } from '../../shared/cut.ts';
 import { ANSWER_PIECE } from '../../shared/limits.ts';
-import type { Part } from '../../shared/story.ts';
+import type { Cue } from '../../shared/story.ts';
 import type { Word } from '../../shared/telling.ts';
 import { readJson, writeJson } from '../files.ts';
 import { PRICE, paid, type Work } from '../paid/index.ts';
@@ -17,10 +17,10 @@ const LONGEST_GUESS = 0.6;
 export type Piece = { n: number; at: number; secs: number; mp3: ArrayBuffer };
 
 /** Turns one piece of the recording into captions, and finds the fillers in it. */
-export function hear(work: Work & { part: Part }, { n, at, secs, mp3 }: Piece): Promise<Heard> {
-  const { env, telling, part } = work;
+export function hear(work: Work & { cue: Cue }, { n, at, secs, mp3 }: Piece): Promise<Heard> {
+  const { env, telling, cue } = work;
   // A name from the story could turn up in the answer without having been said.
-  const names = n === ANSWER_PIECE ? [] : part.names;
+  const names = n === ANSWER_PIECE ? [] : cue.names;
   return paid(work, {
     name: `piece:${n}`,
     price: PRICE.hear,

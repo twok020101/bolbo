@@ -6,7 +6,7 @@ import { PRICE, paid, type Work } from '../paid/index.ts';
 import { draw } from '../paid/openrouter.ts';
 import { type BrothersSeen, newLookOf, type Seen, whichLook } from '../prompts.ts';
 import { orNull } from '../refused.ts';
-import { castOfStory, sheetOf } from '../stories.ts';
+import { castOf, sheetOf } from '../stories.ts';
 import { isDrawable } from './allowed.ts';
 import { askEither } from './ask.ts';
 import { askBrothers } from './look.ts';
@@ -21,7 +21,7 @@ export async function castFor(work: Work, text: string): Promise<Cast> {
   const saved = await readJson(env.MEDIA, telling.id, 'cast');
   if (saved) return castAddresses(telling.id, saved);
 
-  const characters = castOfStory(telling.story);
+  const characters = castOf(telling.story);
   if (!characters.length || !text) return {};
   const earlier = await earlierTellings(env.DB, telling);
   let asked: Promise<Described | null> | undefined;

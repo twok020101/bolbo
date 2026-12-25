@@ -1,0 +1,87 @@
+/** A book on the shelf, and how its text is cut into blocks, sentences and sections. */
+
+import type { Both } from './story.ts';
+
+/** book.json */
+export type Book = {
+  id: string;
+  title: Both;
+  author: Both;
+  /** The language of the writer's own words. Missing when we have retold it, in Hindi and in English. */
+  lang?: string;
+  /** Where the whole text comes from. */
+  original: { url: string; label: Both };
+  /** Numbered from 1. */
+  chapters: ChapterInfo[];
+  /** In the order they are read. */
+  sections: Section[];
+};
+
+/** Without a `title` it goes by its number. */
+export type ChapterInfo = { title: string; words: number };
+
+/**
+ * What is read before it is someone's turn to tell. `n` is in addresses, and in the database as `part`. In a book it is
+ * the chapter × 100, and then 1, 2, 3 inside that chapter. What we retold has one section in each chapter: 1, 2, 3.
+ */
+export type Section = {
+  n: number;
+  /** Where it starts in its chapter. It ends where the next one starts. */
+  from: Spot;
+  words: number;
+  /** It has what a telling needs. The others can only be read. */
+  tellable: boolean;
+};
+
+/** The number of the block in a chapter, and of the sentence in that block. Both from 0. */
+export type Spot = [block: number, sentence: number];
+
+export type Block = {
+  /**
+   * A paragraph, a small heading, a quotation, a verse, a pause between two scenes, or a picture we don't show.
+   * 'last' is the line that something we retold stops on, set large.
+   */
+  k: 'p' | 'h2' | 'h3' | 'quote' | 'verse' | 'gap' | 'pic' | 'last';
+  /** Plain text in NFC. In a verse, each line ends with a line break. */
+  t: string;
+  /** Where each sentence starts in `t`. Missing when there is only one. */
+  s?: number[];
+  /** In italics: from and to, in `t`. */
+  em?: [from: number, to: number][];
+  /** Harder words, and an easier one for each. */
+  words?: [from: number, to: number, meaning: string][];
+  /** What the writer put at the foot of the page: the mark, and the text. */
+  notes?: [mark: string, text: string][];
+  /** A picture beside the paragraph, by its name in the story's pictures/. */
+  art?: string;
+};
+
+/** chapter-N.json */
+export type Chapter = { blocks: Block[] };
+
+/** A chapter in another language: the sentences of each block. */
+export type Translated = string[][];
+
+export const chapterOf = (n: number): number => (n < 100 ? n : Math.floor(n / 100));
+
+export const sectionOf = (book: Book, n: number): Section | undefined =>
+  book.sections.find((section) => section.n === n);
+
+/** Undefined at the end of the book. */
+export const nextSection = (book: Book, n: number): Section | undefined =>
+  book.sections[book.sections.findIndex((section) => section.n === n) + 1];
+
+export const isLast = (book: Book, n: number): boolean => book.sections.at(-1)?.n === n;
+
+export const sectionsIn = (book: Book, chapter: number): Section[] =>
+  book.sections.filter(({ n }) => chapterOf(n) === chapter);
+
+/** Below 0 when `a` comes first. */
+export const compareSpots = (a: Spot, b: Spot): number => a[0] - b[0] || a[1] - b[1];
+
+/** The section that this place in a chapter belongs to. */
+export const sectionAt = (book: Book, chapter: number, spot: Spot): Section | undefined =>
+  sectionsIn(book, chapter).findLast(({ from }) => compareSpots(from, spot) <= 0);
+
+/** The sentences of a block, each with the spaces after it. */
+export const sentencesOf = ({ t, s = [0] }: Block): string[] => s.map((from, i) => t.slice(from, s[i + 1]));

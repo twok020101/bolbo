@@ -16,6 +16,7 @@ const hi = {
   /** The other language, in its own letters. */
   otherLang: 'English',
   part: (n: number) => `भाग ${n}`,
+  chapter: (n: number) => `अध्याय ${n}`,
   readPart: (n: number) => `भाग ${n} पढ़िए`,
 
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
@@ -182,6 +183,7 @@ const en: typeof hi = {
   places: { read: 'Read', watch: 'Watch', me: 'You' },
   otherLang: 'हिन्दी',
   part: (n) => `Part ${n}`,
+  chapter: (n) => `Chapter ${n}`,
   readPart: (n) => `Read Part ${n}`,
 
   name: { ask: 'Post as', ok: 'OK' },

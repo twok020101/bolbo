@@ -1,26 +1,22 @@
-/** The files in stories/<id>/. Adding a story means adding a folder, with no code changes. */
+/**
+ * The files in stories/<id>/, beside book.json, which is in book.ts. Adding a book means adding a folder, with no code
+ * changes. What we retold has part-N.json for each section. A whole book has chapter-N.json, and cue-N.json for each
+ * section that can be told.
+ */
 
 export type Lang = 'hi' | 'en';
 export type Both = Record<Lang, string>;
 
-/** story.json */
-export type Story = {
-  id: string;
-  title: Both;
-  author: Both;
-  /** The whole story in the writer's own words. */
-  original: { url: string; label: Both };
-  parts: number;
-  /** Parts that have scenes and puppets. The others can only be read. */
-  tellable: number[];
-};
-
-/** part-N.json: the words. */
-export type Part = {
+/** part-N.json: a section that we retold, with its words. */
+export type Part = Cue & {
   /** Under the title: the writer, that it is retold, and how long it takes. */
   credit: Both;
   /** Paragraphs. `{word|meaning}` marks a word that opens its meaning when tapped. */
   text: Record<Lang, string[]>;
+};
+
+/** What a telling of one section needs. */
+export type Cue = {
   /** The line it stops on. */
   last: Both;
   /** One way to begin: "So there were these two brothers…" */

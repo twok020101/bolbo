@@ -15,6 +15,38 @@
       "en": "The whole story, translated from Bengali"
     }
   },
-  "parts": 3,
-  "tellable": []
+  "chapters": [
+    {
+      "title": "",
+      "words": 223
+    },
+    {
+      "title": "",
+      "words": 236
+    },
+    {
+      "title": "",
+      "words": 235
+    }
+  ],
+  "sections": [
+    {
+      "n": 1,
+      "from": [0, 0],
+      "words": 223,
+      "tellable": false
+    },
+    {
+      "n": 2,
+      "from": [0, 0],
+      "words": 236,
+      "tellable": false
+    },
+    {
+      "n": 3,
+      "from": [0, 0],
+      "words": 235,
+      "tellable": false
+    }
+  ]
 }

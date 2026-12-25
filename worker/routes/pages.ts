@@ -1,15 +1,18 @@
 import { type Context, Hono } from 'hono';
 import { publicTelling } from '../db/tellings.ts';
 import type { App } from '../env.ts';
-import { storyOf } from '../stories.ts';
+import { bookOf } from '../stories.ts';
 
 /** Every screen is the same page. The browser works out from the address which one to show. */
 
 async function titleOf(db: D1Database, id: string): Promise<string | null> {
   const told = await publicTelling(db, id);
-  const story = told && storyOf(told.story);
-  if (!story) return null;
-  return `${story.title.hi}, भाग ${told.part}: ${told.name} की आवाज़ में · ${story.title.en}, Part ${told.part}`;
+  const book = told && bookOf(told.story);
+  if (!book) return null;
+  const { title, lang } = book;
+  // In a whole book the number says nothing to someone who hasn't opened it.
+  const [hi, en] = lang ? [title.hi, title.en] : [`${title.hi}, भाग ${told.part}`, `${title.en}, Part ${told.part}`];
+  return `${hi}: ${told.name} की आवाज़ में · ${en}`;
 }
 
 async function page(c: Context<App>): Promise<Response> {
