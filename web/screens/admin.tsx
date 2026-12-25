@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useState } from 'preact/hooks';
-import type { AdminPage, Decision, PotSize, PotState, Spending } from '../../shared/admin.ts';
+import type { AdminPage, BookDecision, Decision, PotSize, PotState, Spending } from '../../shared/admin.ts';
 import { ApiError, api, send } from '../api.ts';
 
-/** The owner's page, at /admin: judge posts, set the limits, stop all spending. Plain on purpose. */
+/** The owner's page, at /admin: judge books and posts, set the limits, stop all spending. Plain on purpose. */
 
 /** Forgotten when the tab closes. */
 const SAVED = 'bolbo-admin-key';
 
 type Post = AdminPage['posts'][number];
+type UploadedBook = AdminPage['books'][number];
 /** Undefined when it failed. The page has said so by then. */
 type Ask = (
   method: string,
   path: string,
-  json?: Decision | PotSize | Spending,
+  json?: Decision | BookDecision | PotSize | Spending,
 ) => Promise<Response | undefined>;
 type Change = (...asked: Parameters<Ask>) => Promise<void>;
 
@@ -21,6 +22,12 @@ const REVIEWS = {
   passed: 'Showing, checked by Sarvam',
   approved: 'Showing, approved by you',
   removed: 'Hidden',
+};
+
+const STATES = {
+  waiting: 'Waiting for you. Until then only the family sees its videos',
+  approved: 'Approved. Everyone can see its videos',
+  refused: 'Refused. Only the family sees its videos',
 };
 
 export function Admin() {
@@ -110,6 +117,10 @@ function Everything({ page, ask, change }: { page: AdminPage; ask: Ask; change: 
       {page.pots.map((pot) => (
         <Pot key={pot.id} pot={pot} change={change} />
       ))}
+      <h2>Uploaded books</h2>
+      {page.books.map((book) => (
+        <BookRow key={book.id} book={book} change={change} />
+      ))}
       <h2>Posts</h2>
       {page.posts.map((post) => (
         <PostRow key={post.id} post={post} ask={ask} change={change} />
@@ -142,6 +153,31 @@ function Pot({ pot, change }: { pot: PotState; change: Change }) {
       {cap('Today', pot.dayUsed, 'dayCap')} {cap('In all', pot.totalUsed, 'totalCap')}{' '}
       <button type="submit">Save</button>
     </form>
+  );
+}
+
+function BookRow({ book, change }: { book: UploadedBook; change: Change }) {
+  const { id, title, author, lang, words, state, videos, name, at, start } = book;
+  const decide = (label: string, to: BookDecision['state']) =>
+    state !== to && (
+      <button type="button" onClick={() => change('PUT', `/books/${id}`, { state: to })}>
+        {label}
+      </button>
+    );
+  return (
+    <article>
+      <h3>
+        {title}, {author || 'no author'}
+      </h3>
+      <p>
+        {STATES[state]}. Videos that wait: {videos}. {words.toLocaleString()} words, {lang}. From{' '}
+        {name || 'someone without a name'}, {new Date(at).toLocaleString()}
+      </p>
+      <p lang={lang} style={{ whiteSpace: 'pre-line' }}>
+        {start}…
+      </p>
+      {decide('Approve', 'approved')} {decide('Refuse', 'refused')}
+    </article>
   );
 }
 
