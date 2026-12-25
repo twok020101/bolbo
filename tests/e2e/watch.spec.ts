@@ -1,4 +1,4 @@
-import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
+import { type APIRequestContext, expect, type Locator, type Page, request, test } from '@playwright/test';
 import type { Feed } from '../../shared/api.ts';
 import { likenessWords } from '../../shared/consent.ts';
 import { words } from '../../web/words.ts';
@@ -67,14 +67,15 @@ const lands = (page: Page, name: string) =>
  * Something on the page under the video, once that page has stopped moving. Playwright tries to scroll to a button that
  * moves, and here that would bring the next reel.
  */
-async function choose(page: Page, name: string) {
-  await expect(link(page, name)).toBeVisible();
+async function choose(page: Page, choice: string | Locator) {
+  const button = typeof choice === 'string' ? link(page, choice) : choice;
+  await expect(button).toBeVisible();
   await reel(page)
     .locator('.floorpage')
     .evaluate((sheet) =>
       Promise.allSettled(sheet.getAnimations({ subtree: true }).map(({ finished }) => finished)),
     );
-  await link(page, name).click();
+  await button.click();
 }
 
 async function swipe(page: Page, reels: 1 | -1 = 1) {
@@ -464,7 +465,7 @@ test.describe('a voice like the teller’s', () => {
     await expect(reel(page).getByRole('status')).toHaveText(say.byAI('Asha', false));
     expect(asked.filter((path) => !path.endsWith('/voice'))).toEqual([]);
 
-    await hear(page, 'English').click();
+    await choose(page, hear(page, 'English'));
     await expect(byline(page)).toContainText(say.likeness('Asha', false));
     await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
     await expect.poll(() => asked).toContain(`/api/media/${id}/voice-en`);
@@ -485,10 +486,10 @@ test.describe('a voice like the teller’s', () => {
     await open(page, `/t/${id}`, []);
     await lands(page, 'Asha');
     await link(page, say.language).click();
-    await hear(page, 'English').click();
+    await choose(page, hear(page, 'English'));
     await expect(reel(page).getByRole('status')).toHaveText(say.noVoice);
     await expect(hear(page, say.realVoice)).toHaveAttribute('aria-pressed', 'true');
-    await hear(page, say.realVoice).click();
+    await choose(page, hear(page, say.realVoice));
     await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
     await expect(byline(page)).not.toContainText(say.likeness('Asha', false));
   });
@@ -506,7 +507,7 @@ test.describe('a voice like the teller’s', () => {
     await open(page, `/t/${id}`, []);
     await lands(page, 'Asha');
     await link(page, say.language).click();
-    await hear(page, 'English').click();
+    await choose(page, hear(page, 'English'));
     await expect(reel(page).getByRole('status')).toHaveText(say.speaking);
     await link(page, say.more).click();
     await choose(page, say.report);
@@ -527,7 +528,7 @@ test.describe('a voice like the teller’s', () => {
     await expect(reel(page)).toContainText(likenessWords.en);
     await expect(voices(page)).toHaveCount(0);
     await choose(page, say.allow);
-    await hear(page, 'English').click();
+    await choose(page, hear(page, 'English'));
     await expect(byline(page)).toContainText(say.likeness('', true));
     const voice = `/api/media/${mine}/voice-en`;
     expect((await page.request.get(voice)).status()).toBe(200);
