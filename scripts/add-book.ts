@@ -1,13 +1,13 @@
 // Puts a whole book on the shelf: node scripts/add-book.ts <file.epub> <id>
 // It opens the file with the importer that people use in the app, and writes stories/<id>/. Describe the book below
 // first: what a file says about itself is often wrong. Its sections can only be read until their cue-N.json exists.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import type { Block, Book } from '../shared/book.ts';
 import { cutBook, type Kind, sectionWords } from '../shared/sections.ts';
 import { sentenceStarts } from '../shared/sentences.ts';
 import type { Both } from '../shared/story.ts';
+import { writeBook } from './book-files.ts';
 import { openImporter } from './importer.ts';
 import { misprints } from './misprints.ts';
 
@@ -133,19 +133,7 @@ for (const [i, blocks] of texts.entries()) {
   writeFileSync(`${folder}/chapter-${i + 1}.json`, json);
 }
 const { title, author, original } = about;
-const top = JSON.stringify({ id, title, author, lang, original }, null, 2).slice(0, -2);
-const chapterLines = chapters.map(
-  (chapter) => `    { "title": ${JSON.stringify(chapter.title)}, "words": ${chapter.words} }`,
-);
-const sectionLines = sections.map(
-  ({ n, from, words, tellable }) =>
-    `    { "n": ${n}, "from": [${from.join(', ')}], "words": ${words}, "tellable": ${tellable} }`,
-);
-writeFileSync(
-  `${folder}/book.json`,
-  `${top},\n  "chapters": [\n${chapterLines.join(',\n')}\n  ],\n  "sections": [\n${sectionLines.join(',\n')}\n  ]\n}\n`,
-);
-execFileSync('npx', ['biome', 'format', '--write', `${folder}/book.json`]);
+writeBook({ id, title, author, lang, original, chapters, sections });
 console.log(
   `${folder}: ${chapters.length} chapters, ${sections.length} sections, ${words} words, ${Math.round(size / 1000)} KB`,
 );
