@@ -1,5 +1,6 @@
 import type { Cue } from '../../shared/story.ts';
 import { type Line, TELLER, type Word } from '../../shared/telling.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { readJson, writeJson } from '../files.ts';
 import type { Work } from '../paid/index.ts';
 import { whichScenes } from '../prompts.ts';
@@ -33,6 +34,7 @@ export async function matchScenes(work: Work & { cue: Cue }, words: Word[]): Pro
   const question = whichScenes(
     cue,
     sentences.map(({ text }) => text),
+    isUpload(telling.story),
   );
   const lines = await askEither(work, 'scenes', question, saved, (answer) =>
     save(sentences.map(({ from, to }, i) => ({ from, to, scene: answer[`line_${i + 1}`] ?? TELLER }))),

@@ -1,5 +1,6 @@
 import type { Cue } from '../../shared/story.ts';
 import type { Thing } from '../../shared/telling.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { readJson, writeJson, writeOnce } from '../files.ts';
 import { PRICE, paid, type Work } from '../paid/index.ts';
 import { draw } from '../paid/openrouter.ts';
@@ -15,7 +16,7 @@ export async function findThing(work: Work & { cue: Cue }, answer: string): Prom
   const named = await askEither(
     work,
     'thing',
-    whichThing(cue.question.en, answer),
+    whichThing(cue.question.en, answer, isUpload(telling.story)),
     () => readJson(env.MEDIA, telling.id, 'named'),
     async (reply) => {
       const allowed = allowedThing(answer, reply);
