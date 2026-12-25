@@ -48,7 +48,8 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
   /** Whatever moved the words, the reader stays with theirs. */
   const lay = () => {
     const here = leaves.current;
-    if (!here) return;
+    // The book may be closed already: what listens here is only taken away a moment later.
+    if (!here || !scroller.current?.isConnected) return;
     here.measure();
     const now = here.pageOf(place.current);
     here.show(now);
@@ -68,7 +69,7 @@ export function usePages({ book, part, blocks, lang, size }: Opened, onTurned: (
     sheet.current?.querySelector('h1')?.focus({ preventScroll: true });
     const onScroll = () => {
       const now = here.now();
-      if (here.isStale() || now === page.current) return;
+      if (!box.isConnected || here.isStale() || now === page.current) return;
       save(show(now));
       turned.current();
     };
