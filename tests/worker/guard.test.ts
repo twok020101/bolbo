@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { env } from 'cloudflare:workers';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import staticHeaders from '../../public/_headers?raw';
 import type { Me } from '../../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../../shared/limits.ts';
@@ -166,4 +166,14 @@ it('says how many tellings are left today', async () => {
   expect(await tellingsLeft(env.DB, id)).toBe(5);
   await madeOn(new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10));
   expect(await tellingsLeft(env.DB, id)).toBe(1);
+});
+
+it('logs which kind of address was asked for, never the one with an id in it', async () => {
+  const log = vi.spyOn(console, 'log');
+  const browser = await person();
+  await browser.status('GET', `/api/people/${browser.id}`);
+  await browser.status('PUT', `/api/tellings/${crypto.randomUUID()}/heart`);
+  const steps = log.mock.calls.map(([line]) => JSON.parse(line).step);
+  log.mockRestore();
+  expect(steps).toEqual(['POST /api/me', 'GET /api/people/:id', 'PUT /api/tellings/:id/heart']);
 });
