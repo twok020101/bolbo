@@ -6,7 +6,7 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status:** just started. The app isn't in this repo yet. The design is, and you can tap through it: open `web/design/tap-through/index.html` in your browser. This page describes what we are building.
+> **Status:** being built. Until the app is ready, you can tap through the design: open `web/design/tap-through/index.html` in your browser. This page describes what we are building.
 
 ## How it works
 
@@ -66,7 +66,24 @@ cd bolbo
 cp .env.example .env
 ```
 
-Then fill in `.env`. Git ignores that file, so your keys stay on your computer. Steps to run the app will be added here with the first working version.
+Then fill in `.env`. Git ignores that file, so your keys stay on your computer. You can skip the keys at first: without them the app runs on made-up answers and costs nothing.
+
+## Run it
+
+You need Node 22.19 or newer.
+
+```sh
+npm ci
+npm run setup   # adds a check that refuses to commit keys and voices
+npm run dev     # opens on http://localhost:5173
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the app and makes the types that `check` needs |
+| `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
+| `npm test` | The parts, and the server with a local database, with no internet and no keys |
+| `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone |
 
 ## Ground rules
 

@@ -119,7 +119,7 @@ One package. Folders follow **where the code runs**, because "is this seen, on t
 
 ```text
 index.html  package.json  .npmrc  biome.json  vite.config.ts  vitest.config.ts
-playwright.config.ts  tsconfig.json  tsconfig.web.json  tsconfig.worker.json
+playwright.config.ts  tsconfig.json  tsconfig.{base,web,worker,node}.json
 cloudflare.config.ts      Worker name, database, bucket
 .github/workflows/ci.yml  tests on every pull request, deploy on merge
 .githooks/pre-commit      refuses keys and voices
@@ -135,8 +135,8 @@ worker/                   runs on Cloudflare
   routes/                 tellings  feed  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  thing  telling  safety  speak (.ts)
   paid/                   index.ts (limits, leases, keys)  sarvam.ts  openrouter.ts  fake.ts
-  prompts.ts  db.ts  files.ts  guard.ts  delete.ts
-shared/                   telling.ts  story.ts  cut.ts  consent.ts
+  env.ts  prompts.ts  db.ts  files.ts  guard.ts  delete.ts
+shared/                   telling.ts  story.ts  api.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
   story.json  part-1.json   text, short version, question, names, scenes, key words
@@ -166,7 +166,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Feed order | `worker/routes/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
-| A limit | the admin page; `worker/paid/index.ts` for prices, retries and tellings a day |
+| A limit | the admin page for money; `shared/limits.ts` for lengths and sizes; `worker/paid/index.ts` for prices and retries |
+| What the server sends to the screens | `shared/api.ts` |
 | Who can see a telling | `worker/db.ts` |
 | What Delete removes | `worker/delete.ts` |
 

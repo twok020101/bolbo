@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["*.config.ts", "scripts", "tests/e2e"],
+  "exclude": ["cloudflare.config.ts"]
+}

@@ -1,6 +1,6 @@
 # Formats, addresses and tables
 
-The details behind [decisions.md](decisions.md). These are fixed in pull request 2 and change only in a `both:` pull request.
+The details behind [decisions.md](decisions.md). They change only in a `both:` pull request. The formats themselves are in `shared/`: `telling.ts`, `story.ts` (the files in `stories/`) and `api.ts` (what the addresses below take and return).
 
 ## `Telling`: what the server makes and the stage plays
 

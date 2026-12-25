@@ -1,0 +1,93 @@
+/** The files in stories/<id>/. Adding a story means adding a folder, with no code changes. */
+
+export type Lang = 'hi' | 'en';
+export type Both = Record<Lang, string>;
+
+/** story.json */
+export type Story = {
+  id: string;
+  title: Both;
+  author: Both;
+  /** The whole story in the writer's own words. */
+  original: { url: string; label: Both };
+  parts: number;
+  /** Parts that have scenes and puppets. The others can only be read. */
+  tellable: number[];
+};
+
+/** part-N.json: the words. */
+export type Part = {
+  /** Under the title: the writer, that it is retold, and how long it takes. */
+  credit: Both;
+  /** Paragraphs. `{word|meaning}` marks a word that opens its meaning when tapped. */
+  text: Record<Lang, string[]>;
+  /** The line it stops on. */
+  last: Both;
+  /** One way to begin: "So there were these two brothers…" */
+  start: Both;
+  /** Asked after the telling. The answer is one thing that can be drawn, never a person. */
+  question: Both;
+  /** Names in the story, so that speech to text spells them right. */
+  names: string[];
+  /** In story order. */
+  scenes: SceneWords[];
+};
+
+export type SceneWords = {
+  id: string;
+  /** For the model: what happens here, in one English sentence. */
+  when: string;
+  /** Used when both models fail. Hindi, English and Hindi in Latin letters. */
+  keywords: string[];
+};
+
+/** stage-N.json: who is on stage in each scene, and what they do. */
+export type Stage = {
+  /** By scene id. */
+  scenes: Record<string, Actor[]>;
+  /** The last scene: someone from the story hears the teller's answer. */
+  answer: Actor[];
+  /** A small picture that helps someone who has stopped talking. */
+  hint: string;
+  /** Pictures beside the text, by paragraph number. */
+  art: Record<string, string>;
+};
+
+export type Move =
+  | 'left'
+  | 'right'
+  | 'drop'
+  | 'press'
+  | 'hang'
+  | 'lift'
+  | 'hop'
+  | 'wag'
+  | 'droop'
+  | 'lean'
+  | 'kick'
+  | 'slip'
+  | 'creep'
+  | 'flutter';
+
+/** A puppet or a thing. Places and sizes are percentages of the stage. */
+export type Actor = {
+  id: string;
+  /** A file in pictures/, without its ending. */
+  picture: string;
+  x: number;
+  /** Distance from the floor, for things that stand. */
+  y?: number;
+  /** Distance from the top, for things that hang. */
+  top?: number;
+  h: number;
+  hang?: boolean;
+  flip?: boolean;
+  /** Nods with the voice. */
+  voice?: boolean;
+  enter?: Move;
+  /** Words that bring it in, in every language people may use. Without them it enters with the scene. */
+  on?: string[];
+  /** Seconds after the scene starts, when none of the words was said. */
+  by?: number;
+  acts?: { move: Move; on?: string[]; by?: number }[];
+};

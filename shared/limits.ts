@@ -1,0 +1,19 @@
+/** Limits that both the browser and the server keep to. Times are in seconds, sizes in bytes. */
+
+export const TALK = 45;
+export const TALK_IN_ALL = 120;
+export const ANSWER_TALK = 10;
+
+/** Saaras refuses sound over 30 s. */
+export const PIECE = 28;
+/** The telling is pieces 0 to 5. The answer is always piece 6. */
+export const ANSWER_PIECE = 6;
+export const PIECE_BYTES = 1_000_000;
+export const VOICE_BYTES = 3_000_000;
+
+/** Silence after an answer, so the drawing has time on screen. */
+export const TAIL = 4;
+
+export const TYPED_LETTERS = 300;
+export const ANSWER_LETTERS = 40;
+export const NAME_LETTERS = 24;
