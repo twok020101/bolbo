@@ -4,7 +4,7 @@
   flex: none;
   align-items: stretch;
   gap: 2px;
-  height: 48px;
+  min-height: 48px;
   padding: 0 12px;
 }
 .b-top[data-on="ink"] {

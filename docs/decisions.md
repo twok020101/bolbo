@@ -125,6 +125,7 @@ cloudflare.config.ts      Worker name, database, bucket
 .githooks/pre-commit      refuses keys and voices
 web/                      runs in the browser
   main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
+  later.tsx  place.ts     a screen whose code comes when it is opened; where a reader is in the text
   route.ts  session.ts    addresses of the screens; language and who is here
   api.ts  store.ts        the only fetch() to our server; a value that screens share
   words.ts  stories.ts    every word on the screens, in both languages; loads the stories

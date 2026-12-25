@@ -29,9 +29,12 @@ const hi = {
   } satisfies Trouble,
 
   read: {
+    chooseLang: 'अपनी भाषा चुनिए',
     tellIt: 'अब आप सुनाइए',
     hear: (name: string, n: number) => `${name} से भाग ${n} सुनिए`,
     startOver: 'शुरू से पढ़िए',
+    other: (title: string) => `${title} पढ़िए`,
+    noPage: 'यह पन्ना यहाँ नहीं है।',
   },
   tell: {
     prompt: 'ऐसे सुनाइए जैसे दोस्त को',
@@ -108,9 +111,12 @@ const en: typeof hi = {
   },
 
   read: {
+    chooseLang: 'Choose your language',
     tellIt: 'Now you tell it',
     hear: (name, n) => `Hear ${name} tell Part ${n}`,
     startOver: 'Read it from the start',
+    other: (title) => `Read ${title}`,
+    noPage: 'There is no such page.',
   },
   tell: {
     prompt: 'Tell it like you’d tell a friend',
