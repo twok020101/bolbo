@@ -1,6 +1,7 @@
 /** Soft music under the voice. It carries on from one video of a story to the next, and has its own switch. */
 
 import { musicOf } from './files.ts';
+import { seamless } from './loop.ts';
 
 const KEY = 'bolbo:music';
 /** How loud it is under a voice, and when there is only music. 0 to 1. */
@@ -8,6 +9,8 @@ const UNDER = 0.1;
 const ALONE = 0.35;
 /** In seconds. */
 const FADE = 0.3;
+/** How long the end of the tune sounds together with its start, in seconds. */
+const OVERLAP = 2;
 
 /** Not an <audio>: an iPhone plays only one at a time, and ignores its volume. */
 let context: AudioContext | undefined;
@@ -39,9 +42,19 @@ async function load(story: string, url: string): Promise<void> {
   const file = await fetch(url);
   const buffer = await context.decodeAudioData(await file.arrayBuffer());
   if (loop !== mine) return;
-  mine.source = new AudioBufferSourceNode(context, { buffer, loop: true });
+  mine.source = new AudioBufferSourceNode(context, { buffer: withoutSeam(buffer), loop: true });
   mine.source.connect(volume);
   mine.source.start();
+}
+
+function withoutSeam(tune: AudioBuffer): AudioBuffer {
+  const { numberOfChannels, sampleRate, length } = tune;
+  const overlap = Math.min(OVERLAP * sampleRate, length / 2) | 0;
+  const looped = new AudioBuffer({ numberOfChannels, sampleRate, length: length - overlap });
+  for (let i = 0; i < numberOfChannels; i++) {
+    looped.copyToChannel(seamless(tune.getChannelData(i), overlap), i);
+  }
+  return looped;
 }
 
 const fadeTo = (level: number) => {
