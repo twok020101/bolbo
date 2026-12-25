@@ -11,7 +11,7 @@ async function open(page: Page, { asked = false } = {}) {
   // Without the fold a test starts two seconds sooner.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   if (!asked) await page.addInitScript(() => localStorage.setItem('bolbo-consent', '1'));
-  // Keeps what the microphone gives and what has played, to see that all of it ends.
+  // Keeps everything that uses the phone, to see that all of it ends.
   await page.addInitScript(() => {
     const { mediaDevices } = navigator;
     const real = mediaDevices.getUserMedia.bind(mediaDevices);
@@ -27,19 +27,56 @@ async function open(page: Page, { asked = false } = {}) {
       players.add(this);
       return play.call(this);
     };
+    const contexts: AudioContext[] = [];
+    window.AudioContext = class extends AudioContext {
+      constructor() {
+        super();
+        contexts.push(this);
+      }
+    };
+    const cleaners = new Set<Worker>();
+    window.Worker = class extends Worker {
+      constructor(url: URL | string, options?: WorkerOptions) {
+        super(url, options);
+        cleaners.add(this);
+      }
+      override terminate() {
+        super.terminate();
+        cleaners.delete(this);
+      }
+    };
+    const micState = () => tracks.map(({ readyState }) => readyState);
+    const isPlaying = () => [...players].some(({ paused }) => !paused);
+    const inUse = {
+      microphone: () => micState().includes('live'),
+      sound: () => contexts.some(({ state }) => state === 'running'),
+      cleaner: () => cleaners.size > 0,
+      player: isPlaying,
+    };
     Object.assign(window, {
-      micState: () => tracks.map(({ readyState }) => readyState),
-      isPlaying: () => [...players].some(({ paused }) => !paused),
+      micState,
+      isPlaying,
+      playedTo: () => Math.max(...[...players].map(({ currentTime }) => currentTime)),
+      inUse: () => Object.entries(inUse).flatMap(([name, isOn]) => (isOn() ? name : [])),
     });
   });
   await page.goto('/tell/bade-bhai-sahab/1');
 }
 const micState = (page: Page) => page.evaluate<string[]>('micState()');
 const isPlaying = (page: Page) => page.evaluate<boolean>('isPlaying()');
+/** What is on now: 'microphone', 'sound', 'cleaner' and 'player'. */
+const inUse = (page: Page) => expect.poll(() => page.evaluate<string[]>('inUse()'));
 const micIsClosed = (page: Page) => expect.poll(() => micState(page)).not.toContain('live');
 
 const warnsBeforeClosing = (page: Page) =>
   page.evaluate(() => !dispatchEvent(new Event('beforeunload', { cancelable: true })));
+
+/** As when the phone is locked, or the app is left for another one. */
+const hide = (page: Page, hidden: boolean) =>
+  page.evaluate((value) => {
+    Object.defineProperty(document, 'hidden', { value, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
 
 async function tell(page: Page, secs = 5) {
   await button(page, 'Talk').click();
@@ -136,11 +173,8 @@ test('a locked phone keeps what was said, and leaving stops the microphone and t
   await open(page);
   await button(page, 'Talk').click();
   await page.waitForTimeout(2000);
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { value: true, configurable: true });
-    document.dispatchEvent(new Event('visibilitychange'));
-    Object.defineProperty(document, 'hidden', { value: false });
-  });
+  await hide(page, true);
+  await hide(page, false);
   await expect(page.getByText('We still have what you said.')).toBeVisible();
   await micIsClosed(page);
   await button(page, 'Make it from this').click();
@@ -165,4 +199,100 @@ test('after five tellings they hear it before they start', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('You’ve told five today.');
   await button(page, 'Watch').click();
   await expect(page).toHaveURL('/watch');
+});
+
+test('after the fifth telling they hear it before they start another', async ({ page }) => {
+  let left = 1;
+  await page.route('**/api/me', (route) =>
+    left ? route.continue() : route.fulfill({ json: { left, tellings: [], id: '', name: '' } }),
+  );
+  await open(page);
+  await tell(page);
+  await button(page, 'Skip').click();
+  await expect(page.locator('.b-cap b.now')).toBeVisible({ timeout: 15_000 });
+  left = 0;
+  await button(page, 'Record it again').click();
+  await expect(page.getByRole('alert')).toContainText('You’ve told five today.');
+});
+
+test('leaving at any step lets go of everything', async ({ page }) => {
+  const again = () => button(page, 'Now you tell it').click();
+  await open(page);
+  await inUse(page).toEqual(['cleaner']);
+  await button(page, 'Close').click();
+  await inUse(page).toEqual([]);
+
+  await again();
+  await button(page, 'Talk').click();
+  await inUse(page).toEqual(['microphone', 'sound', 'cleaner']);
+  await button(page, 'Close').click();
+  await inUse(page).toEqual([]);
+
+  await again();
+  await tell(page);
+  await expect(question(page)).toBeVisible();
+  // The tap on Done woke the music. It must not play into the answer.
+  await inUse(page).toEqual(['cleaner']);
+  await button(page, 'Talk').click();
+  await inUse(page).toEqual(['microphone', 'sound', 'cleaner']);
+  await button(page, 'Close').click();
+  await inUse(page).toEqual([]);
+
+  await again();
+  await tell(page);
+  await button(page, 'Skip').click();
+  await inUse(page).toContain('player');
+  await page.goBack();
+  await inUse(page).toEqual([]);
+});
+
+test('a video that is ready while the phone is locked waits for a tap', async ({ page }) => {
+  await open(page);
+  let locked = () => {};
+  const isLocked = new Promise<void>((resolve) => {
+    locked = resolve;
+  });
+  await page.route('**/make', async (route) => {
+    await isLocked;
+    await route.continue();
+  });
+  await tell(page);
+  await button(page, 'Skip').click();
+  await hide(page, true);
+  locked();
+  const sign = page.locator('.b-play');
+  await expect(sign).toBeVisible({ timeout: 15_000 });
+  // The sign is also there after the end, so look at how far it came.
+  expect(await page.evaluate<number>('playedTo()')).toBeLessThan(1);
+  await hide(page, false);
+  expect(await isPlaying(page)).toBe(false);
+  await page.locator('.b-stage').click();
+  await expect(sign).toBeHidden();
+  await expect.poll(() => isPlaying(page)).toBe(true);
+});
+
+test('a microphone that can’t be recorded is closed, and they type', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    MediaRecorder.prototype.start = () => {
+      throw new DOMException('No encoder', 'NotSupportedError');
+    };
+  });
+  await button(page, 'Talk').click();
+  await expect(page.getByRole('textbox')).toBeVisible();
+  await inUse(page).toEqual(['cleaner']);
+});
+
+test('a clean-up that could not load is loaded when it is needed', async ({ page }) => {
+  let lost = 0;
+  await page.route(/\.wasm$/, (route) => {
+    lost++;
+    return route.abort();
+  });
+  await open(page);
+  await expect.poll(() => lost).toBeGreaterThan(1);
+  await page.unroute(/\.wasm$/);
+  await tell(page);
+  await button(page, 'Skip').click();
+  await expect(page.locator('.b-cap b.now')).toBeVisible({ timeout: 15_000 });
 });

@@ -53,9 +53,15 @@ function start(): Started {
   return { worker, broken };
 }
 
-/** Call when the screen for telling opens. Then a connection lost at the end can't stop the clean-up from loading. */
+/** Call when a screen for telling opens. Then a connection lost at the end can't stop the clean-up from loading. */
 export function prepareCleaner() {
   spare ??= start();
+}
+
+/** Call when that screen is left. A clean-up that nobody used would keep over 30 MB. */
+export function dropCleaner() {
+  spare?.worker.terminate();
+  spare = undefined;
 }
 
 export function openCleaner(): Cleaner {

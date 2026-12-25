@@ -20,8 +20,6 @@ export { musicOn, setMusic } from './music.ts';
 export type Lamp = 'haldi' | 'guava' | 'parrot' | 'monsoon';
 
 export type Options = {
-  /** The app's one <audio>. Left out, the stage takes it by itself. */
-  audio?: HTMLAudioElement;
   lamp?: Lamp;
   /** For screen readers: whose telling this is. */
   label?: string;
@@ -32,8 +30,6 @@ export type Options = {
   /** It starts, goes on after a pause, or starts over after its end. */
   onPlay?(): void;
   onEnd?(): void;
-  /** The phone refused to start the sound. The play sign is up, and a tap on it plays. */
-  onBlocked?(): void;
 };
 
 export type Player = {
@@ -58,9 +54,9 @@ const SIGN =
   '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5L27 16L9 27Z" stroke-linejoin="round"/></svg>';
 
 /** Call inside a tap, such as the one on Done or Skip. After it, a video can start its sound by itself. */
-export function unlock(): HTMLAudioElement {
+export function unlock(): void {
   wakeMusic();
-  return unlockVoice();
+  unlockVoice();
 }
 
 /** The lamp-lit cloth and the floor. */
@@ -124,7 +120,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     if (!jumped) view?.step(t, dt);
   };
 
-  const clock: Clock = clockOf(film, o.audio ?? sharedAudio(), {
+  const clock: Clock = clockOf(film, sharedAudio(), {
     frame: (moment, dt) => see(moment, dt, false),
     jump: (moment) => see(moment, 0, true),
     end() {
@@ -133,14 +129,13 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
       sign.hidden = !o.replay;
       o.onEnd?.();
     },
-    blocked() {
-      stop();
-      o.onBlocked?.();
-    },
+    blocked: () => stop(),
   });
 
   const start = () => {
     if (gone.signal.aborted || !wanted || clock.playing) return;
+    // It was made while the phone was locked, and must not talk in someone's pocket.
+    if (document.hidden) return stop();
     sign.hidden = true;
     for (const animation of animations('paused')) animation.play();
     clock.play();

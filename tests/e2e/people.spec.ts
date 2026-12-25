@@ -112,7 +112,12 @@ test('a relative watches, answers and joins the film, until there is a new link'
   await button(phone, 'Type it').click();
   await button(phone, 'I agree').click();
   await phone.getByLabel(/What did you do/).fill('cricket');
+  let refused = 0;
+  await phone.route('**/make', (route) =>
+    ++refused > 2 ? route.continue() : route.fulfill({ status: 502, json: { error: 'failed' } }),
+  );
   await button(phone, 'OK').click();
+  await button(phone, 'Try again').click();
   await expect(phone.getByRole('heading', { name: 'Your family' })).toBeVisible({ timeout: 20_000 });
   await expect(cards(phone)).toHaveCount(2);
   await expect(cards(phone).last()).toContainText(/cricket.*You/);

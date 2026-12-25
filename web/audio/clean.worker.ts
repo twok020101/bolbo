@@ -6,15 +6,18 @@ import { loadNoiseRemover } from './noise.ts';
 import { PIECE_STEP, planPieces } from './pieces.ts';
 import { RATE, type Sound, secondsOf, without } from './sound.ts';
 
-/**
- * Turns the recordings of one telling into its voice file, away from the screen. clean.ts says what can be asked.
- * Everything is loaded at once, so that a connection lost later can't stop the clean-up.
- */
-const loading = Promise.all([
-  loadMp3(),
-  loadNoiseRemover().catch(() => undefined), // the rest of the clean-up works without it
-]);
-const voiceFile = loading.then(([mp3]) => mp3.voice());
+/** Turns the recordings of one telling into its voice file, away from the screen. clean.ts says what can be asked. */
+
+async function load() {
+  const [mp3, removeNoise] = await Promise.all([
+    loadMp3(),
+    loadNoiseRemover().catch(() => undefined), // the rest of the clean-up works without it
+  ]);
+  return { newPiece: mp3.piece, voice: mp3.voice(), removeNoise };
+}
+/** At once, so that a connection lost later can't stop the clean-up. One that was bad now gets another try later. */
+let tools = load();
+tools.catch(() => undefined);
 
 /** Recordings that are not in the voice file yet. `at` is where each starts, as if one followed the other uncut. */
 const waiting: { at: number; sound: Sound; noise: Joined['noise']; noiseMs: number }[] = [];
@@ -24,13 +27,14 @@ let voiceSecs = 0;
 
 addEventListener('message', async ({ data: ask }: MessageEvent<Ask>) => {
   try {
-    const [[mp3, removeNoise], voice] = await Promise.all([loading, voiceFile]);
+    tools = tools.catch(load);
+    const { newPiece, voice, removeNoise } = await tools;
     // From here on nothing waits, so one ask is finished before the next begins.
     if (ask.do === 'add') {
       const { sound } = ask;
       const at = recordedSecs;
       recordedSecs += secondsOf(sound);
-      reply<Piece[]>(toPieces(sound, at, mp3.piece));
+      reply<Piece[]>(toPieces(sound, at, newPiece));
       const started = performance.now();
       const clean = removeNoise?.(sound);
       const noise = clean ? 'removed' : removeNoise ? 'too slow' : 'failed';

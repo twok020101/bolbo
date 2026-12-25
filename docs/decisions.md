@@ -45,7 +45,7 @@ flowchart LR
 
 | When | What happens |
 | --- | --- |
-| While they talk | The browser records and counts only speech: up to 45 s, 2 minutes in all |
+| While they talk | The browser records and counts only speech: up to 45 s and the end of that sentence, 2 minutes in all |
 | They stop, and the question appears | The browser cuts the sound at pauses into pieces under 28 s and sends them. The Worker asks Saaras twice at once: `codemix` for captions, `verbatim` only to find fillers. Sarvam 105B then picks a scene for each sentence. The voice is cleaned meanwhile |
 | They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
 | Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
