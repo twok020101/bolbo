@@ -56,6 +56,44 @@ Never add a thing that they didn't mention. ${ONLY_SPEECH}`,
   };
 }
 
+export const MOODS = ['funny', 'scary', 'tender', 'sad', 'exciting', 'plain'] as const;
+
+/** A character of the story, as this teller sees them. */
+const Seen = z.strictObject({
+  looks: z.string(),
+  size: z.enum(['towering', 'usual', 'small']),
+});
+
+const Look = z.strictObject({ mood: z.enum(MOODS), big_brother: Seen, little_brother: Seen });
+export type Look = z.infer<typeof Look>;
+
+/** How should the video of this telling look? It follows the teller's own words, so that no two are the same. */
+export function whichLook(telling: string): Question<Look> {
+  return {
+    system: `Someone read a story about two brothers in a hostel, the big one 14 and the little one 9, and retold it aloud \
+in their own way. A shadow puppet show is made from it. Decide how it looks, so that it fits this teller and nobody else.
+- mood: the feeling of the whole telling
+- looks: how an artist should draw him, in 10 to 25 plain English words: build, hair, face, clothes with their colours. \
+Use everything the teller says about how he looks, exactly as they say it. Fill the rest with what fits their words: \
+their place, their time, their mood. The big brother and the little one never wear the same colours
+- size: towering if he frightens or awes the teller, small if the teller laughs at him or he feels helpless, or else usual
+Write no names, no real people, no gods, no weapons and nothing he does. ${ONLY_SPEECH}`,
+    said: { telling },
+    answer: Look,
+    tokens: 260,
+  };
+}
+
+/** Redraws a story's sheet of puppets: the same poses in the same places, with other looks. */
+export const sheetOf = (big: string, little: string) =>
+  `Redraw this sheet of flat leather shadow puppets. Keep the seven figures exactly where they are, in the same poses, \
+sizes and side views, each whole and apart from the others, on the same plain flat light blue background. \
+Keep the style: painted translucent leather, dark outlines, rows of small stitched dots. \
+Change only how the two boys look.
+Top row, three poses of one boy of 14, the same face, hair and clothes in all three: ${big}.
+Bottom row, four poses of one boy of 9, the same face, hair and clothes in all four: ${little}.
+No text, no frame, no shadows on the background, nothing added.`;
+
 /** Asked of Prism before a telling goes to everyone. A yes to any of them holds it back. */
 export const isItHarmful = {
   sexual: 'Is any of this sexual?',
