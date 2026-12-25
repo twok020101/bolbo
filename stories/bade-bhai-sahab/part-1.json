@@ -54,7 +54,7 @@
   "scenes": [
     {
       "id": "study",
-      "when": "Says who the two brothers are, how old, or in which class; or tells that the big one studies all day, buried in books, and doodles birds, dogs and cats in the margins",
+      "when": "Says who the two brothers are: how old, in which class, that they live in a hostel; or tells that the big one studies all day, buried in books, and doodles birds, dogs and cats in the margins",
       "keywords": [
         "पढ़",
         "किताब",

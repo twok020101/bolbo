@@ -149,5 +149,23 @@
     ],
     "answer": "I was always hungry, so I went looking for biscuits.",
     "things": ["biscuit", "cookie"]
+  },
+  {
+    "id": "short lines, as the app splits them",
+    "telling": [
+      ["तो 2 भाई थे, दोनों hostel में रहते थे।", "study"],
+      ["बड़ा वाला हमेशा किताब लेकर बैठा रहता था", "study"],
+      ["और छोटा मौका मिलते ही मैदान में भाग जाता था।", "field"],
+      ["कभी पतंग, कभी गुल्ली-डंडा।", "field"],
+      ["फिर वापस आता", "scolding", "field"],
+      ["तो बड़े भाई साहब दरवाज़े पर खड़े मिलते", "scolding"],
+      ["और बस एक ही सवाल पूछते, \"कहाँ थे?\"", "scolding"],
+      ["फिर लंबा सा भाषण शुरू हो जाता।", "scolding"],
+      ["छोटा सिर झुकाकर सब सुन लेता था", "scolding"],
+      ["और अगले दिन फिर वही मैदान,", "field"],
+      ["फिर वही पतंग।", "field"]
+    ],
+    "answer": "मैं क्रिकेट खेलने भाग जाता था",
+    "things": ["cricket", "bat", "ball"]
   }
 ]
