@@ -12,7 +12,7 @@ import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { newHearts, sawHearts, useLang } from '../session.ts';
-import { titleOf } from '../stories.ts';
+import { partName, titleOf } from '../stories.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 
@@ -81,7 +81,8 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
   /** The hearts are told once they have landed. */
   const sentence = () => {
     if (!last) return text.me.none;
-    const { part, hearts, fan } = last;
+    const { hearts, fan } = last;
+    const part = partName(last.story, last.part, lang);
     const news = newsOf(last);
     if (news !== 'liked') return text.me.news[news](part);
     return fresh ? text.me.news.told(part) : text.me.liked(part, fan ? hearts - 1 : hearts, fan);
@@ -90,14 +91,16 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
   return (
     <>
       <HeartsRow
-        fold={next ? text.readPart(next.part) : text.me.others}
+        fold={next ? text.readIt(partName(next.story, next.part, lang)) : text.me.others}
         onFold={() => go(next ? { at: 'read', ...next } : { at: 'watch' })}
         fresh={fresh}
         from={newestTile}
         onLanded={landed}
       >
         <p>{sentence()}</p>
-        {last && next && last.asks > 0 && <p>{text.me.waiting(last.asks, next.part)}</p>}
+        {last && next && last.asks > 0 && (
+          <p>{text.me.waiting(last.asks, partName(next.story, next.part, lang))}</p>
+        )}
       </HeartsRow>
       <Tiles>
         {family[0] && (
@@ -118,7 +121,7 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
             lamp={telling.replyTo ? 'parrot' : 'haldi'}
             label={
               telling.replyTo
-                ? `${text.me.yourAnswer}, ${text.part(telling.part)}`
+                ? `${text.me.yourAnswer}, ${partName(telling.story, telling.part, lang)}`
                 : titleOf(telling.story, telling.part, lang)
             }
             note={noteOn(telling, text)}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { type Book, type Chapter, chapterOf, sectionOf, sectionsIn } from '../shared/book.ts';
 import type { Both, Cue, Lang, Part } from '../shared/story.ts';
+import { isUpload } from '../shared/upload.ts';
+import { ownChapter, useOwnBooks } from './book/library.ts';
 import { chapterOfPart } from './retold.ts';
 import { loadStage } from './stage/files.ts';
 import { words } from './words.ts';
@@ -12,18 +14,31 @@ const parts = import.meta.glob<Part>('../stories/*/part-*.json', { import: 'defa
 const chapters = import.meta.glob<Chapter>('../stories/*/chapter-*.json', { import: 'default' });
 const cues = import.meta.glob<Cue>('../stories/*/cue-*.json', { import: 'default' });
 
-const wordsIn = (book: Book) => book.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
+/** How fast people read, slowly enough that nobody feels late. A guess. */
+const WORDS_A_MINUTE = 130;
+export const minutesFor = (count: number) => Math.max(1, Math.round(count / WORDS_A_MINUTE));
+
+export const wordsIn = (book: Book) => book.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
 
 /** The shortest first. */
 export const shelf: Book[] = Object.values(books).sort((a, b) => wordsIn(a) - wordsIn(b));
 
+/** A book on the shelf. The ones that people brought are only in `useBook`. */
 export const bookOf = (id: string): Book | undefined => books[`../stories/${id}/book.json`];
+
+/** Undefined while we look for it on this phone. */
+export function useBook(id: string): Book | 'gone' | undefined {
+  const own = useOwnBooks();
+  if (!isUpload(id)) return bookOf(id) ?? 'gone';
+  return own && (own.find((book) => book.id === id) ?? 'gone');
+}
 
 /** A chapter with what stands under its title. */
 export type Text = Chapter & { credit?: Both };
 
 /** Undefined when there is no such chapter. `lang` only matters for what we retold, which is in both languages. */
-async function loadText({ id }: Book, chapter: number, lang: Lang): Promise<Text | undefined> {
+export async function loadText({ id }: Book, chapter: number, lang: Lang): Promise<Text | undefined> {
+  if (isUpload(id)) return ownChapter(id, chapter);
   const part = parts[`../stories/${id}/part-${chapter}.json`];
   if (!part) return chapters[`../stories/${id}/chapter-${chapter}.json`]?.();
   // Together, so that no picture pushes the words around after someone has begun to read.
@@ -32,23 +47,20 @@ async function loadText({ id }: Book, chapter: number, lang: Lang): Promise<Text
 }
 
 /** Undefined while it loads. 'gone' when there is no such chapter, 'offline' when it can't be fetched. */
-export function useText(id: string, chapter: number, lang: Lang): Text | 'gone' | 'offline' | undefined {
+export function useText(book: Book, chapter: number, lang: Lang): Text | 'gone' | 'offline' | undefined {
   const [text, setText] = useState<Text | 'gone' | 'offline'>();
-  useEffect(() => setText(undefined), [id, chapter]);
+  useEffect(() => setText(undefined), [book, chapter]);
   useEffect(() => {
     let left = false;
     const show = (next: typeof text) => left || setText(next);
-    const book = bookOf(id);
-    if (book)
-      loadText(book, chapter, lang).then(
-        (found) => show(found ?? 'gone'),
-        () => show('offline'),
-      );
-    else show('gone');
+    loadText(book, chapter, lang).then(
+      (found) => show(found ?? 'gone'),
+      () => show('offline'),
+    );
     return () => {
       left = true;
     };
-  }, [id, chapter, lang]);
+  }, [book, chapter, lang]);
   return text;
 }
 
@@ -70,12 +82,26 @@ export function useCue(id: string, n: number): Cue | undefined {
   return cue;
 }
 
-/** "Part 1", or in a whole book "Down the Rabbit-Hole, 2". */
+/** '' for a story that is one chapter without a name. */
+export function chapterName(book: Book, chapter: number, lang: Lang): string {
+  if (!book.lang) return words[lang].part(chapter);
+  const { title } = book.chapters[chapter - 1] ?? {};
+  return title || (book.chapters.length > 1 ? words[lang].chapter(chapter) : '');
+}
+
+/** "Part 1", in a whole book "Down the Rabbit-Hole, 2", and in a story without chapters "Part 2" again. */
 export function sectionName(book: Book, n: number, lang: Lang): string {
   const chapter = chapterOf(n);
-  if (!book.lang) return words[lang].part(n);
-  const name = book.chapters[chapter - 1]?.title || words[lang].chapter(chapter);
+  const name = chapterName(book, chapter, lang);
+  if (!book.lang) return name;
+  if (!name) return words[lang].part(n % 100);
   return sectionsIn(book, chapter).length > 1 ? `${name}, ${n % 100}` : name;
+}
+
+/** The same for a telling, whose book may be newer than this copy of the app. */
+export function partName(id: string, n: number, lang: Lang): string {
+  const book = bookOf(id);
+  return book ? sectionName(book, n, lang) : words[lang].part(chapterOf(n));
 }
 
 /** "बड़े भाई साहब, भाग 1" */
@@ -83,3 +109,7 @@ export function titleOf(id: string, n: number, lang: Lang): string {
   const book = bookOf(id);
   return book && sectionOf(book, n) ? `${book.title[lang]}, ${sectionName(book, n, lang)}` : '';
 }
+
+/** Someone can tell this section, because what that needs has been made. */
+export const isTellable = (book: Book | undefined, n: number): boolean =>
+  (book && sectionOf(book, n)?.tellable) ?? false;

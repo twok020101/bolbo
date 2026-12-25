@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Film } from '../../../shared/telling.ts';
 import { newestAnswerAt } from '../../film.ts';
 import { useLang } from '../../session.ts';
-import { titleOf, usePart } from '../../stories.ts';
+import { titleOf, useCue } from '../../stories.ts';
 import { Flap } from './buttons.tsx';
 import './family.css';
 import { Video } from './video.tsx';
@@ -18,7 +18,7 @@ function FamilyFilm({ film, newest }: FilmProps) {
   const lang = useLang();
   const [over, setOver] = useState(false);
   const { story = '', part = 1 } = film[0] ?? {};
-  const question = usePart(story, part)?.question[lang];
+  const question = useCue(story, part)?.question[lang];
   return (
     <div class="b-family" data-over={over || undefined}>
       <Video

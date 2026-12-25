@@ -11,7 +11,7 @@ import { writeBook } from './book-files.ts';
 import { openImporter } from './importer.ts';
 import { misprints } from './misprints.ts';
 
-type About = { title: Both; author: Both; kind: Kind; original: Book['original'] };
+type About = { title: Both; author: Both; kind: Kind; original: NonNullable<Book['original']> };
 
 const freeLibrary: Both = {
   hi: 'पूरी किताब, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से',

@@ -10,7 +10,7 @@ import { WriteField } from '../design/parts/write.tsx';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
-import { storyOf } from '../stories.ts';
+import { bookOf, isTellable } from '../stories.ts';
 import { type Says, words } from '../words.ts';
 import { Question } from './question.tsx';
 import { afterFailing, isOnlyHere, type Step } from './steps.ts';
@@ -26,7 +26,7 @@ export function Tell({ story, part }: { story: string; part: number }) {
   const write = () => setStep({ at: 'type' });
 
   useEffect(() => {
-    if (!storyOf(story)?.tellable.includes(part)) go({ at: 'read', story, part }, { replace: true });
+    if (!isTellable(bookOf(story), part)) go({ at: 'read', story, part }, { replace: true });
   }, [story, part]);
 
   useTellingsLeft(step.at === 'talk', () => setStep({ at: 'over', why: 'day' }));

@@ -8,7 +8,7 @@ import { Foot, Prompt } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { Hint, VoiceButton } from '../design/parts/voice.tsx';
 import { useLang } from '../session.ts';
-import { usePart } from '../stories.ts';
+import { useCue } from '../stories.ts';
 import { words } from '../words.ts';
 import { useMic } from './mic.ts';
 import { afterTalking, NO_HELP, newHelper, type Step } from './steps.ts';
@@ -27,7 +27,7 @@ type Props = {
 export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
   const lang = useLang();
   const text = words[lang].tell;
-  const start = usePart(story, part)?.start[lang];
+  const start = useCue(story, part)?.start[lang];
   const consent = useConsent();
   const [next, setNext] = useState<Step>();
   const [kiteGone, setKiteGone] = useState(false);

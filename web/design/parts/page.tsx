@@ -1,144 +1,59 @@
-import type { ComponentChildren, Ref } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import type { Lang, Part, Stage, Story } from '../../../shared/story.ts';
-import { useLang } from '../../session.ts';
-import { pictureOf } from '../../stage/files.ts';
-import { bitsOf } from '../../stories.ts';
-import { words } from '../../words.ts';
-import { Flap } from './buttons.tsx';
-import { OtherLang } from './lang.tsx';
+import { type Book, chapterOf, sectionOf, sectionsIn } from '../../../shared/book.ts';
+import type { Both, Lang } from '../../../shared/story.ts';
+import { endOf, slicesOf } from '../../book/slices.ts';
+import { chapterName, sectionName, type Text as TextOf } from '../../stories.ts';
+import { Text } from './text.tsx';
 import './page.css';
 
-/** Which part this is, and the way to the other language. */
-export const PartBar = ({
-  part,
-  parts,
-  onLang,
-}: {
-  part: number;
-  parts: number;
-  onLang?: (lang: Lang) => void;
-}) => (
-  <div class="b-bar">
-    <span>
-      <span class="b-parts" aria-hidden="true">
-        {Array.from({ length: parts }, (_, i) => (
-          <i key={i} data-on={i + 1 === part || undefined} />
-        ))}
-      </span>
-      {words[useLang()].part(part)}
-    </span>
-    <OtherLang onLang={onLang} />
-  </div>
-);
-
-/** Space between a slip and the edge of the page. */
-const EDGE = 16;
-
-function Slip({ children }: { children: string }) {
-  const slip = useRef<HTMLSpanElement>(null);
-
-  // It starts under its word, or further left when it would stick out of the page.
-  useLayoutEffect(() => {
-    const page = slip.current?.closest('.b-page');
-    if (!slip.current || !page) return;
-    const over = slip.current.getBoundingClientRect().right + EDGE - page.getBoundingClientRect().right;
-    if (over > 0) slip.current.style.left = `${-over}px`;
-  }, []);
-
-  return (
-    <span class="b-slip" ref={slip}>
-      {children}
-    </span>
-  );
-}
-
-type PageProps = {
-  story: Story;
-  part: number;
+type HeadProps = {
+  book: Book;
+  /** The section that starts here. */
+  n: number;
   lang: Lang;
-  text: Part;
-  art: Stage['art'];
-  /** What follows the last line. */
-  children?: ComponentChildren;
-  pageRef?: Ref<HTMLElement>;
+  /** Who wrote it. In what we retold, also that we did. */
+  credit?: Both;
 };
 
-/** One part of a story. Its blocks are the same in both languages, so that a reader's place can be found again. */
-export function Page({ story, part, lang, text, art, children, pageRef }: PageProps) {
-  /** The word whose meaning is open, by paragraph and place in it. */
-  const [open, setOpen] = useState('');
-  const title = story.title[lang];
-
-  return (
-    <article
-      class="b-page"
-      lang={lang}
-      ref={pageRef}
-      onClick={() => setOpen('')}
-      onKeyDown={({ key }) => key === 'Escape' && setOpen('')}
-    >
-      <h1 class={part > 1 ? 'credit' : ''} tabIndex={-1}>
-        {part > 1 ? `${title}, ${text.credit[lang]}` : title}
+/** What stands above the words: the title where the book starts, and one line everywhere else. */
+export function Head({ book, n, lang, credit }: HeadProps) {
+  const chapter = chapterOf(n);
+  const title = book.title[lang];
+  const name = book.lang ? chapterName(book, chapter, lang) : '';
+  const startsChapter = sectionsIn(book, chapter)[0]?.n === n;
+  if (startsChapter && chapter === 1) {
+    return (
+      <>
+        <h1 tabIndex={-1}>{title}</h1>
+        <p class="credit">{(credit ?? book.author)[lang]}</p>
+        {name && <h2>{name}</h2>}
+      </>
+    );
+  }
+  if (startsChapter && name) {
+    return (
+      <h1 class="chapter" tabIndex={-1}>
+        {name}
       </h1>
-      {part === 1 && <p class="credit">{text.credit[lang]}</p>}
-      {text.text[lang].map((paragraph, i) => (
-        <p key={i} class={part > 1 && i === 0 ? 'first' : ''}>
-          {art[i] && (
-            <img
-              class="art"
-              data-picture={art[i]}
-              src={pictureOf(story.id, art[i])}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          {bitsOf(paragraph).map((bit, j) => {
-            if (typeof bit === 'string') return bit;
-            const id = `${i}.${j}`;
-            return (
-              <span key={id} class="b-word">
-                <button
-                  type="button"
-                  aria-expanded={open === id}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setOpen(open === id ? '' : id);
-                  }}
-                >
-                  {bit.word}
-                </button>
-                <output>{open === id && <Slip>{bit.meaning}</Slip>}</output>
-                {bit.after}
-              </span>
-            );
-          })}
-        </p>
-      ))}
-      <p class="last">{text.last[lang]}</p>
-      {children}
-    </article>
+    );
+  }
+  return (
+    <h1 class="credit" tabIndex={-1}>
+      {title}, {credit?.[lang] ?? sectionName(book, n, lang)}
+    </h1>
   );
 }
 
-/** The bottom edge of the page: the one thing to do next. */
-export function PageEnd({ children, onClick }: { children: string; onClick: () => void }) {
-  const end = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+type PageProps = Omit<HeadProps, 'credit'> & { text: TextOf };
 
-  useEffect(() => {
-    if (!end.current) return;
-    const watcher = new IntersectionObserver(([entry]) => entry?.isIntersecting && setSeen(true), {
-      threshold: 0.35,
-    });
-    watcher.observe(end.current);
-    return () => watcher.disconnect();
-  }, []);
-
+/** One section on one long page, beside or below a video. The book itself is read in screens/read.tsx. */
+export function Page({ book, n, lang, text }: PageProps) {
+  const section = sectionOf(book, n);
+  if (!section) return null;
+  const { blocks, credit } = text;
   return (
-    <div class="b-page-end" data-seen={seen || undefined} ref={end}>
-      <Flap onClick={onClick}>{children}</Flap>
-    </div>
+    <article class="b-words b-page" data-retold={!book.lang} lang={book.lang ?? lang}>
+      <Head book={book} n={n} lang={lang} credit={credit} />
+      <Text story={book.id} slices={slicesOf(blocks, section.from, endOf(book, section, blocks))} />
+    </article>
   );
 }

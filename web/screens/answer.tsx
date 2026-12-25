@@ -12,7 +12,7 @@ import { Closer } from '../design/parts/top.tsx';
 import { VoiceButton } from '../design/parts/voice.tsx';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
-import { usePart } from '../stories.ts';
+import { useCue } from '../stories.ts';
 import { words } from '../words.ts';
 import { useMic } from './mic.ts';
 import { type Answered, isHeard } from './steps.ts';
@@ -36,7 +36,7 @@ type Props = {
 export function Answer({ story, part, forFamily, thing, answered, offline, onSaid, onClose }: Props) {
   const lang = useLang();
   const { answer: text, tell, trouble } = words[lang];
-  const question = usePart(story, part)?.question[lang];
+  const question = useCue(story, part)?.question[lang];
   const consent = useConsent();
   const [answer, setAnswer] = useState(answered);
   const [typing, setTyping] = useState(false);

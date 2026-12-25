@@ -5,7 +5,7 @@ import { Button, Pair } from '../design/parts/buttons.tsx';
 import { Mark } from '../design/parts/mark.tsx';
 import '../design/parts/opening.css';
 import { go } from '../route.ts';
-import { readingNow, setLang } from '../session.ts';
+import { setLang } from '../session.ts';
 import { still } from '../stage/motion.ts';
 import { unlock } from '../stage/stage.ts';
 import { words } from '../words.ts';
@@ -20,7 +20,7 @@ export function Open() {
 
   useEffect(() => {
     if (!chosen) return;
-    const id = setTimeout(() => go(readingNow(), { replace: true }), still() ? CALM_FAREWELL : FAREWELL);
+    const id = setTimeout(() => go({ at: 'books' }, { replace: true }), still() ? CALM_FAREWELL : FAREWELL);
     return () => clearTimeout(id);
   }, [chosen]);
 

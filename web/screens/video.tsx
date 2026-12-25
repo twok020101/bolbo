@@ -3,6 +3,7 @@ import type { Audience } from '../../shared/api.ts';
 import type { Telling } from '../../shared/telling.ts';
 import { ApiError, api } from '../api.ts';
 import type { Sending } from '../audio/send.ts';
+import { keepPlace } from '../book/kept.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
 import { Beside, Finished } from '../design/parts/finished.tsx';
 import { Title } from '../design/parts/heading.tsx';
@@ -10,7 +11,7 @@ import { NameField } from '../design/parts/name.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { nextPart } from '../mine.ts';
 import { go } from '../route.ts';
-import { keepReading, useLang } from '../session.ts';
+import { useLang } from '../session.ts';
 import { mount, type Player } from '../stage/stage.ts';
 import { words } from '../words.ts';
 import { hasNoWords } from './steps.ts';
@@ -97,7 +98,7 @@ export function Video({ telling, sending, onRetry, onAgain }: Props) {
     if (left.current) return;
     if (next) return setPost(next);
     const toRead = nextPart([telling]);
-    if (toRead) keepReading(toRead);
+    if (toRead) keepPlace(toRead.story, toRead.part);
     go({ at: who === 'everyone' ? 'me' : 'family' }, { replace: true });
   }
 

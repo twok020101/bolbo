@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-const { watch: say, trouble, part, readPart } = words.en;
+const { watch: say, trouble, part, readIt } = words.en;
 
 let meera: Person;
 let rohan: Person;
@@ -212,7 +212,7 @@ test('the feed ends with the story, not with another video', async ({ page }) =>
   await expect(reel(page).locator('.b-asker .b-actor')).toBeVisible();
   await expect(page.locator('.b-reel')).toHaveCount(2);
   await reel(page)
-    .getByRole('button', { name: readPart(1) })
+    .getByRole('button', { name: readIt(part(1)) })
     .click();
   await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/1/);
 });

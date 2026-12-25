@@ -12,7 +12,7 @@ import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
 import { go, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import type { Lamp } from '../stage/stage.ts';
-import { storyOf } from '../stories.ts';
+import { bookOf, partName } from '../stories.ts';
 import { isHere, useSlots } from '../tellings.ts';
 import { words } from '../words.ts';
 import { Beside } from './beside.tsx';
@@ -27,7 +27,8 @@ const SWIPED = 'bolbo-swiped';
 
 /** The feed: one telling fills the screen, and a swipe brings the next. With an id it opens at that telling. */
 export function Watch({ id }: { id?: string }) {
-  const say = words[useLang()];
+  const lang = useLang();
+  const say = words[lang];
   const { order, again } = useOrder(id);
   const slots = useSlots();
   const tellings = useMyTellings();
@@ -68,16 +69,16 @@ export function Watch({ id }: { id?: string }) {
           here={place !== 'near'}
         >
           <Flap onClick={() => go({ at: 'read', story, part })}>
-            {next ? say.readPart(part) : say.read.startOver}
+            {next ? say.readIt(partName(story, part, lang)) : say.read.startOver}
           </Flap>
         </Turn>
       );
     }
     const slot = slots[id];
     if (!slot) return <Coming i={i} />;
-    const told = isHere(slot) && storyOf(slot.telling.story);
+    const told = isHere(slot) && bookOf(slot.telling.story);
     if (!told) {
-      // A story that is newer than this copy of the app is as good as gone.
+      // A book that is newer than this copy of the app is as good as gone.
       const why = isHere(slot) ? 'gone' : slot;
       const isOver = why === 'gone' || why === 'reported';
       return isOver ? (
@@ -92,7 +93,7 @@ export function Watch({ id }: { id?: string }) {
       <TellingReel
         key={id}
         view={slot}
-        story={told}
+        book={told}
         lamp={lampOf(i)}
         place={place}
         quiet={opened === id}

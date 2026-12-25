@@ -1,0 +1,67 @@
+/* Paper laid over the page: what was asked about a sentence, and what hangs from the line above. */
+.b-paper {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  max-height: 85%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 16px 24px 20px;
+  background: var(--sky);
+  color: var(--ink);
+}
+.b-paper[data-at="bottom"] {
+  bottom: 0;
+  border-top: 3px solid var(--ink);
+  animation: b-slip-up var(--t-swap) var(--e-flick);
+}
+.b-paper[data-at="top"] {
+  top: 0;
+  border-bottom: 3px solid var(--ink);
+  animation: b-slip-down var(--t-swap) var(--e-flick);
+}
+@keyframes b-slip-up {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+@keyframes b-slip-down {
+  from {
+    transform: translateY(-32px);
+    opacity: 0;
+  }
+}
+
+.b-choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.b-choices + .b-choices {
+  margin-top: 14px;
+}
+.b-choices legend {
+  padding: 0 0 6px;
+  font-weight: 800;
+}
+.b-choices div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.b-choices button {
+  flex: 1 1 56px;
+  min-height: 52px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.b-choices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}

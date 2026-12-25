@@ -1,0 +1,187 @@
+/* An open book: nothing but the page, one line above it and one below. */
+.b-reader {
+  background: var(--paper);
+  color: var(--ink);
+}
+.b-reader-bar {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 8px;
+  background: var(--sky);
+  font-weight: 800;
+  font-size: 16px;
+}
+.b-reader-bar button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 6px 0;
+}
+.b-reader-bar :is([aria-expanded="true"], [aria-pressed="true"]) {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.b-reader-bar button:disabled {
+  color: var(--ink-soft);
+}
+/* Large text puts the line on two lines. */
+@container (max-width: 300px) {
+  .b-reader-bar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+.b-book {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.b-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: scroll hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Fingers that don't turn the page hold its words. */
+  touch-action: pan-x pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.b-leaves::-webkit-scrollbar {
+  display: none;
+}
+.b-leaves > .b-words {
+  height: 100%;
+  padding: 0 24px 6px;
+  column-gap: 48px;
+  column-fill: auto;
+}
+/* A page after the first starts at its first line. This is the air above it. */
+.b-leaves {
+  top: 16px;
+}
+.b-leaves h1 {
+  padding-top: 6px;
+}
+.b-snaps {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 1px;
+}
+.b-snaps i {
+  position: absolute;
+  height: 1px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (hover: hover) {
+  .b-leaves {
+    cursor: pointer;
+  }
+}
+
+.b-sentence[data-marked] {
+  background: var(--mark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.b-sentence[data-held] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The bookmark: the page's own corner, turned down. */
+.b-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(45deg, var(--ink) 50%, var(--sky) 50%);
+  transform-origin: 100% 0;
+  pointer-events: none;
+  animation: b-corner var(--t-swap) var(--e-flick);
+}
+@keyframes b-corner {
+  from {
+    transform: scale(0);
+  }
+}
+
+.b-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  break-before: column;
+  break-after: column;
+  font: 600 19px / 1.45 var(--font-ui);
+  text-align: center;
+}
+.b-end .bones {
+  flex: 0 1 170px;
+  min-height: 60px;
+  margin: 0 auto 28px;
+  overflow: visible;
+}
+.b-end .stick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.b-end .b-btn {
+  min-height: var(--flap-height);
+  font-size: 22px;
+}
+.b-end p + p {
+  text-indent: 0;
+}
+/* The fold stays inside the page's margins here, so its sides lean less. */
+.b-end .b-flap {
+  --lean: 28px;
+}
+
+.b-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 24px 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.b-foot .turn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.b-foot button {
+  display: none;
+  min-width: 48px;
+  min-height: 40px;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .b-foot button {
+    display: block;
+  }
+  .b-foot .turn {
+    margin-right: -16px;
+  }
+}
+.b-foot button:focus-visible {
+  display: block;
+}

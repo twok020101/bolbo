@@ -8,6 +8,9 @@
   --rani-shade: #930B41;  /* The shaded panel of the kite. Not a button colour. */
   --yellow: #FFC61A;  /* Your voice: the voice button, the word being spoken, the current part. Always with ink on it or an ink outline. */
   --yellow-shade: #F0AE00;  /* The shaded yellow panel of the kite. */
+  --on-rani: #FFFFFF;  /* The label of the Flap, by day and by night. */
+  --on-yellow: #1A1F5C;  /* Words on yellow, by day and by night. */
+  --mark: #CDE7F8;  /* Behind a sentence that a reader marked, always with a line under it. */
   --crease: #D3DDEA;  /* The paper edge seen beside a Flap. Decoration only, no text on it. */
   --floor: #4A1A10;  /* The floor inside a video. */
   --rod: #3A1207;  /* The puppets' rods and the family string, inside a video only. */
@@ -19,6 +22,15 @@
   --lamp-parrot-edge: #4F7A2A;  /* Rim of the parrot cloth. */
   --lamp-monsoon: #86D0E8;  /* Fourth teller's cloth. */
   --lamp-monsoon-edge: #1F6E92;  /* Rim of the monsoon cloth. */
+}
+/* Reading in the dark: only an open book, never a video. */
+[data-theme="night"] {
+  --sky: #11143D;
+  --paper: #1A1F5C;
+  --ink: #FFFFFF;
+  --ink-soft: #C3C9E8;
+  --mark: #33479A;
+  --crease: #3B4283;
 }
 :root {
   --space-1: 4px;  /* Hairline gaps. */

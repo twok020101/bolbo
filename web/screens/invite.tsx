@@ -9,7 +9,6 @@ import { Closer, Places } from '../design/parts/top.tsx';
 import { NotYet } from '../design/parts/trouble.tsx';
 import { withYou } from '../film.ts';
 import { useFamilyLink } from '../link.ts';
-import { firstPart } from '../mine.ts';
 import { go } from '../route.ts';
 import { homeNow, useLang } from '../session.ts';
 import { useLoad } from '../wait.ts';
@@ -64,7 +63,7 @@ export function Invite({ token }: { token: string }) {
         <Closer onClose={leave} />
         {why === 'gone' ? (
           <Notice {...text.family.oldLink}>
-            <Button onClick={() => go({ at: 'read', ...firstPart() })}>{text.readPart(1)}</Button>
+            <Button onClick={() => go({ at: 'books' })}>{text.places.books}</Button>
           </Notice>
         ) : value && !why ? (
           <Notice {...text.family.empty} />

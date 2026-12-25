@@ -9,8 +9,8 @@ export type Book = {
   author: Both;
   /** The language of the writer's own words. Missing when we have retold it, in Hindi and in English. */
   lang?: string;
-  /** Where the whole text comes from. */
-  original: { url: string; label: Both };
+  /** Where the whole text comes from. Missing when someone brought their own book. */
+  original?: { url: string; label: Both };
   /** Numbered from 1. */
   chapters: ChapterInfo[];
   /** In the order they are read. */
@@ -67,9 +67,11 @@ export const chapterOf = (n: number): number => (n < 100 ? n : Math.floor(n / 10
 export const sectionOf = (book: Book, n: number): Section | undefined =>
   book.sections.find((section) => section.n === n);
 
-/** Undefined at the end of the book. */
-export const nextSection = (book: Book, n: number): Section | undefined =>
-  book.sections[book.sections.findIndex((section) => section.n === n) + 1];
+/** Undefined at the end of the book, and when there is no section `n`. */
+export function nextSection(book: Book, n: number): Section | undefined {
+  const here = sectionOf(book, n);
+  return here && book.sections[book.sections.indexOf(here) + 1];
+}
 
 export const isLast = (book: Book, n: number): boolean => book.sections.at(-1)?.n === n;
 

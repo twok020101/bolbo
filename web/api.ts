@@ -1,6 +1,7 @@
 /** The only place that talks to our server. What travels is described in shared/api.ts. */
 
 import type {
+  AskWord,
   Audience,
   Family,
   FamilyVideo,
@@ -14,7 +15,10 @@ import type {
   StartTelling,
   TellingView,
   Told,
+  TranslatedSection,
+  WordMeaning,
 } from '../shared/api.ts';
+import type { Language } from '../shared/languages.ts';
 import type { Cast, Telling, Thing } from '../shared/telling.ts';
 
 export class ApiError extends Error {
@@ -105,6 +109,11 @@ export const api = {
   /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
   askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`, { keepalive: true }),
   report: (id: string) => tell('PUT', `/tellings/${id}/report`, { keepalive: true }),
+
+  translate: (book: string, section: number, lang: Language) =>
+    ask<TranslatedSection>('POST', `/books/${book}/sections/${section}/${lang}`),
+  meaning: (book: string, section: number, word: AskWord) =>
+    ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
 
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */

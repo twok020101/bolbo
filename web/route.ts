@@ -2,7 +2,9 @@ import { newStore } from './store.ts';
 
 export type Route =
   | { at: 'open' }
-  /** `from` is the telling that made them want to read on. */
+  /** The shelf. */
+  | { at: 'books' }
+  /** A section of a book. `from` is the telling that made them want to read on. */
   | { at: 'read'; story: string; part: number; from?: string }
   /** Telling, the question and the finished video are steps of one screen: the recording lives only there. */
   | { at: 'tell'; story: string; part: number }
@@ -45,7 +47,7 @@ export function toRoute({ pathname, search, hash }: Pick<URL, 'pathname' | 'sear
   if (at === 't' && first) return { at: 'watch', id: first };
   if (at === 'f' && hash) return { at: 'invite', token: hash.slice(1) };
   if (at === 'me') return { at, id: first };
-  if (at === 'watch' || at === 'family') return { at };
+  if (at === 'books' || at === 'watch' || at === 'family') return { at };
   return { at: 'open' };
 }
 

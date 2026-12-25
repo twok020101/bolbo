@@ -12,12 +12,14 @@ type Trouble = { again: string } & Record<Missing, Says>;
  */
 const hi = {
   close: 'बंद कीजिए',
-  places: { read: 'पढ़िए', watch: 'देखिए', me: 'मैं' },
+  places: { books: 'किताबें', watch: 'देखिए', me: 'आप' },
   /** The other language, in its own letters. */
   otherLang: 'English',
   part: (n: number) => `भाग ${n}`,
   chapter: (n: number) => `अध्याय ${n}`,
-  readPart: (n: number) => `भाग ${n} पढ़िए`,
+  minutes: (n: number) => `${n} मिनट`,
+  /** `what` is a part, a section or a book. */
+  readIt: (what: string) => `${what} पढ़िए`,
 
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
   trouble: {
@@ -35,10 +37,47 @@ const hi = {
   read: {
     chooseLang: 'अपनी भाषा चुनिए',
     tellIt: 'अब आप सुनाइए',
-    hear: (name: string, n: number) => `${name} से भाग ${n} सुनिए`,
+    hear: (name: string, part: string) => `${name} से ${part} सुनिए`,
     startOver: 'शुरू से पढ़िए',
-    other: (title: string) => `${title} पढ़िए`,
+    goOn: 'आगे पढ़िए',
     noPage: 'यह पन्ना यहाँ नहीं है।',
+
+    contents: 'सूची',
+    letters: 'अक्षर',
+    fold: 'मोड़िए',
+    page: (n: number, of: number) => `पन्ना ${n}, कुल ${of}`,
+    back: 'पिछला पन्ना',
+    on: 'अगला पन्ना',
+    /** At the foot of the page. */
+    turnIn: (minutes: number) => `आपकी बारी ${minutes} मिनट में`,
+    chapterEndsIn: (minutes: number) => `अध्याय के ${minutes} मिनट बाक़ी`,
+    yourTurn: 'आपकी बारी',
+    chapterEnd: 'अध्याय पूरा हुआ',
+    bookEnd: 'किताब पूरी हुई',
+
+    /** For a sentence that is held. */
+    mark: 'निशान लगाइए',
+    unmark: 'निशान हटाइए',
+    translate: 'अनुवाद',
+    original: 'मूल में',
+    meaning: (word: string) => `“${word}” का मतलब`,
+    translated: 'Bolbo का अनुवाद',
+    translating: 'अनुवाद हो रहा है…',
+    looking: 'देख रहे हैं…',
+
+    /** On the slip that opens from the line above. */
+    chapters: 'अध्याय',
+    marks: 'निशान',
+    noMarks: 'किसी वाक्य को दबाकर रखिए। निशान यहाँ मिलेंगे।',
+    folded: 'मुड़ा हुआ पन्ना',
+    tellNow: 'अभी सुनाइए',
+    size: 'अक्षरों का आकार',
+    sizes: ['छोटे', 'सामान्य', 'बड़े', 'सबसे बड़े'],
+    letter: 'अ',
+    pageLang: 'पढ़ने की भाषा',
+    light: 'रोशनी',
+    day: 'दिन',
+    night: 'रात',
   },
   tell: {
     prompt: 'ऐसे सुनाइए जैसे दोस्त को',
@@ -123,19 +162,19 @@ const hi = {
     none: 'अभी आपकी कोई कहानी नहीं है।',
     /** What became of the part they told last. */
     news: {
-      told: (n: number) => `भाग ${n} सुना दिया।`,
-      notPosted: (n: number) => `भाग ${n} अभी पोस्ट नहीं हुआ।`,
-      checking: (n: number) => `भाग ${n} जाँच के बाद सबको दिखेगा।`,
-      hidden: (n: number) => `भाग ${n} अब सिर्फ़ आपको दिखता है।`,
+      told: (part: string) => `${part} सुना दिया।`,
+      notPosted: (part: string) => `${part} अभी पोस्ट नहीं हुआ।`,
+      checking: (part: string) => `${part} जाँच के बाद सबको दिखेगा।`,
+      hidden: (part: string) => `${part} अब सिर्फ़ आपको दिखता है।`,
     },
     /** `fan` is the newest person with a name who liked it. `others` leaves them out. */
-    liked: (n: number, others: number, fan?: string) => {
+    liked: (part: string, others: number, fan?: string) => {
       const people = others > 1 ? `${others} लोगों` : 'किसी';
       const who = fan ? `${fan}${others ? ` और ${others > 1 ? people : '1 और'}` : ''}` : people;
-      return `${who} को आपका भाग ${n} पसंद आया`;
+      return `${who} को आपका ${part} पसंद आया`;
     },
-    waiting: (people: number, n: number) =>
-      `${people > 1 ? `${people} लोगों` : 'किसी'} को भाग ${n} का इंतज़ार है`,
+    waiting: (people: number, part: string) =>
+      `${people > 1 ? `${people} लोगों` : 'किसी'} को ${part} का इंतज़ार है`,
     /** The same, on a tile. */
     short: {
       notPosted: 'अभी पोस्ट नहीं हुआ',
@@ -180,11 +219,12 @@ const hi = {
 
 const en: typeof hi = {
   close: 'Close',
-  places: { read: 'Read', watch: 'Watch', me: 'You' },
+  places: { books: 'Books', watch: 'Watch', me: 'You' },
   otherLang: 'हिन्दी',
   part: (n) => `Part ${n}`,
   chapter: (n) => `Chapter ${n}`,
-  readPart: (n) => `Read Part ${n}`,
+  minutes: (n) => `${n} min`,
+  readIt: (what) => `Read ${what}`,
 
   name: { ask: 'Post as', ok: 'OK' },
   trouble: {
@@ -202,10 +242,44 @@ const en: typeof hi = {
   read: {
     chooseLang: 'Choose your language',
     tellIt: 'Now you tell it',
-    hear: (name, n) => `Hear ${name} tell Part ${n}`,
+    hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',
-    other: (title) => `Read ${title}`,
+    goOn: 'Read on',
     noPage: 'There is no such page.',
+
+    contents: 'Contents',
+    letters: 'Letters',
+    fold: 'Fold',
+    page: (n, of) => `Page ${n} of ${of}`,
+    back: 'Page back',
+    on: 'Next page',
+    turnIn: (minutes) => `Your turn in ${minutes} min`,
+    chapterEndsIn: (minutes) => `${minutes} min left in this chapter`,
+    yourTurn: 'Your turn',
+    chapterEnd: 'End of the chapter',
+    bookEnd: 'The end',
+
+    mark: 'Mark',
+    unmark: 'Remove mark',
+    translate: 'Translate',
+    original: 'In the original',
+    meaning: (word) => `What is “${word}”?`,
+    translated: 'Translated by Bolbo',
+    translating: 'Translating…',
+    looking: 'Looking…',
+
+    chapters: 'Chapters',
+    marks: 'Marks',
+    noMarks: 'Hold a sentence to mark it. Your marks wait here.',
+    folded: 'Folded page',
+    tellNow: 'Tell it now',
+    size: 'Letter size',
+    sizes: ['Small', 'Normal', 'Large', 'Largest'],
+    letter: 'A',
+    pageLang: 'Read in',
+    light: 'Light',
+    day: 'Day',
+    night: 'Night',
   },
   tell: {
     prompt: 'Tell it like you’d tell a friend',
@@ -287,18 +361,18 @@ const en: typeof hi = {
     title: 'Your stories',
     none: 'You haven’t told a story yet.',
     news: {
-      told: (n) => `Part ${n} is told.`,
-      notPosted: (n) => `Part ${n} isn’t posted yet.`,
-      checking: (n) => `Part ${n} goes up after a check.`,
-      hidden: (n) => `Only you can see Part ${n} now.`,
+      told: (part) => `${part} is told.`,
+      notPosted: (part) => `${part} isn’t posted yet.`,
+      checking: (part) => `${part} goes up after a check.`,
+      hidden: (part) => `Only you can see ${part} now.`,
     },
-    liked: (n, others, fan) => {
+    liked: (part, others, fan) => {
       const people = others > 1 ? `${others} people` : 'Someone';
       const who = fan ? `${fan}${others ? ` and ${others} other${others > 1 ? 's' : ''}` : ''}` : people;
-      return `${who} liked your Part ${n}`;
+      return `${who} liked your ${part}`;
     },
-    waiting: (people, n) =>
-      people > 1 ? `${people} people are waiting for Part ${n}` : `Someone is waiting for Part ${n}`,
+    waiting: (people, part) =>
+      people > 1 ? `${people} people are waiting for ${part}` : `Someone is waiting for ${part}`,
     short: {
       notPosted: 'Not posted yet',
       checking: 'Being checked',

@@ -77,7 +77,7 @@ describe.each(books)('$id', (book) => {
     const names = [
       ...Object.values(book.title),
       ...Object.values(book.author),
-      ...Object.values(book.original.label),
+      ...Object.values(book.original?.label ?? {}),
     ];
     const lines = [...names, ...book.chapters.map(({ title }) => title)];
     for (const { k, t, notes = [] } of texts.flatMap((text) => text?.blocks ?? [])) {

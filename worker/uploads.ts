@@ -131,7 +131,6 @@ export async function startBook(env: Bindings, me: string, sent: NewBook): Promi
     title: { hi: title, en: title },
     author: { hi: author, en: author },
     lang,
-    original: { url: '', label: { hi: '', en: '' } },
     chapters,
     // Which of them can be told is seen from the cues that are there.
     sections: sent.sections.map((section) => ({ ...section, tellable: false })),
