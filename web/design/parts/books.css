@@ -1,0 +1,80 @@
+/* The shelf. */
+.b-now {
+  padding: 20px 24px 0;
+  background: var(--paper);
+}
+.b-now > button:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+  width: 100%;
+  text-align: left;
+}
+.b-now .about b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.b-now .b-flap {
+  width: calc(100% + 48px);
+  margin: 18px -24px 0;
+}
+
+.b-books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+  padding: 0 24px;
+  list-style: none;
+}
+.b-books li > button:first-child {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.b-books .b-cover {
+  margin-bottom: 8px;
+}
+:is(.b-now, .b-books) small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.b-books .b-text {
+  margin-left: -12px;
+}
+@container (max-width: 280px) {
+  .b-now > button:first-child,
+  .b-books {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.b-shelf h2 {
+  padding: 28px 24px 12px;
+  font: 800 22px / 1.35 var(--font-ui);
+}
+/* The way in for another book. */
+.b-bring {
+  display: grid;
+  gap: 8px;
+  padding: 28px 24px 12px;
+}
+.b-bring small {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.b-bring [role="status"] {
+  min-height: 52px;
+  font-weight: 800;
+  font-size: 19px;
+}
+.b-bring [role="alert"] {
+  font-weight: 800;
+}

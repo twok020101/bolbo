@@ -52,6 +52,7 @@ export function keep(id: string, change: Partial<Kept>): void {
 export function forgetBook(id: string): void {
   localStorage.removeItem(nameOf(id));
   stores.delete(id);
+  if (lastBook() === id) localStorage.removeItem(LAST);
 }
 
 const isSame = (a: Mark, b: Mark) =>

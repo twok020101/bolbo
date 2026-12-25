@@ -1,29 +1,112 @@
-import { TextButton } from '../design/parts/buttons.tsx';
+import { useState } from 'preact/hooks';
+import { type Book, sectionOf } from '../../shared/book.ts';
+import { isUpload } from '../../shared/upload.ts';
+import { forgetBook, keptIn, lastBook } from '../book/kept.ts';
+import { removeBook, useOwnBooks } from '../book/library.ts';
+import { Books, BookTile, OpenBookRow } from '../design/parts/books.tsx';
+import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
+import { OtherLang } from '../design/parts/lang.tsx';
+import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { shelf } from '../stories.ts';
-import { words } from '../words.ts';
+import { bookOf, minutesFor, sectionName, shelf, shortestFirst, wordsIn } from '../stories.ts';
+import { type Words, words } from '../words.ts';
+import { Bring } from './bring.tsx';
 
-/** Every book there is. */
+/** For someone who has never opened a book here. */
+const FIRST = 'bade-bhai-sahab';
+
+/** Every book there is, and the one they are in before all others. */
 export function Shelf() {
   const lang = useLang();
-  const { places } = words[lang];
+  const text = words[lang];
+  const own = useOwnBooks();
+  const [removing, setRemoving] = useState<Book>();
+
+  const all = shortestFirst([...shelf, ...(own ?? [])]);
+  const last = lastBook();
+  const reading = all.find(({ id }) => id === last);
+  // Until we have looked, their own book could still be the one they were in.
+  const isLooking = !own && last !== null && isUpload(last);
+  const first = reading ?? (isLooking ? undefined : bookOf(FIRST));
+
+  const remove = async ({ id }: Book) => {
+    await removeBook(id);
+    forgetBook(id);
+    setRemoving(undefined);
+  };
+
   return (
-    <section class="b-screen">
+    <section class="b-screen b-shelf">
       <Places now="books" />
-      <Heading>{places.books}</Heading>
-      <div class="b-scroll">
-        {shelf.map((book) => (
-          <TextButton
-            key={book.id}
-            onClick={() => go({ at: 'read', story: book.id, part: book.sections[0]?.n ?? 1 })}
-          >
-            {book.title[lang]}
-          </TextButton>
-        ))}
+      <Heading>{text.places.books}</Heading>
+      {removing && (
+        <Sure
+          what={text.shelf.sure.what(removing.title[lang])}
+          now={text.shelf.sure.now}
+          yes={text.shelf.sure.yes}
+          no={text.shelf.sure.no}
+          onYes={() => remove(removing)}
+          onNo={() => setRemoving(undefined)}
+        />
+      )}
+      {/* It stays, so that they come back to the same place in it. */}
+      <div class="b-scroll" hidden={removing !== undefined}>
+        {first && (
+          <OpenBookRow
+            book={first}
+            writer={writerOf(first, text, first.author[lang])}
+            place={reading ? sectionName(reading, placeIn(reading), lang) : timeFor(first, text)}
+            fold={reading ? text.read.goOn : text.shelf.start}
+            onOpen={() => open(first)}
+          />
+        )}
+        <h2>{text.shelf.all}</h2>
+        <Books>
+          {all.map((book) => (
+            <BookTile
+              key={book.id}
+              book={book}
+              writer={writerOf(book, text, book.author[lang])}
+              time={timeFor(book, text)}
+              onOpen={() => open(book)}
+            >
+              {isUpload(book.id) && (
+                <TextButton onClick={() => setRemoving(book)}>{text.shelf.remove}</TextButton>
+              )}
+            </BookTile>
+          ))}
+        </Books>
+        <Bring onBrought={open} />
+        <Quiet>
+          <OtherLang />
+        </Quiet>
       </div>
     </section>
   );
+}
+
+/** The section they were in, or the first. */
+function placeIn(book: Book): number {
+  const { n } = keptIn(book.id);
+  return n && sectionOf(book, n) ? n : (book.sections[0]?.n ?? 1);
+}
+
+const open = (book: Book) => go({ at: 'read', story: book.id, part: placeIn(book) });
+
+/** A story can stand here twice: once as we retold it, and once as it was written. */
+function writerOf(book: Book, text: Words, author: string): string {
+  const isRetoldToo = book.lang && shelf.some((other) => !other.lang && other.title.hi === book.title.hi);
+  return isRetoldToo && bookOf(book.id) ? text.shelf.ownWords(author) : author;
+}
+
+/** From here on, minutes would say more than we know. */
+const MOST_MINUTES = 90;
+
+function timeFor(book: Book, text: Words): string {
+  if (!book.lang) return text.shelf.short;
+  const minutes = minutesFor(wordsIn(book));
+  return minutes < MOST_MINUTES ? text.minutes(minutes) : text.shelf.hours(Math.round(minutes / 60));
 }

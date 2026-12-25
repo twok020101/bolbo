@@ -20,8 +20,10 @@ export const minutesFor = (count: number) => Math.max(1, Math.round(count / WORD
 
 export const wordsIn = (book: Book) => book.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
 
+export const shortestFirst = (books: Book[]) => books.toSorted((a, b) => wordsIn(a) - wordsIn(b));
+
 /** The shortest first. */
-export const shelf: Book[] = Object.values(books).sort((a, b) => wordsIn(a) - wordsIn(b));
+export const shelf: Book[] = shortestFirst(Object.values(books));
 
 /** A book on the shelf. The ones that people brought are only in `useBook`. */
 export const bookOf = (id: string): Book | undefined => books[`../stories/${id}/book.json`];

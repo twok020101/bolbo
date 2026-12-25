@@ -1,0 +1,57 @@
+/* A book's cover: one object on lamp cloth, and the title on ink, because words never stand on a lamp. */
+.b-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 4;
+  /* Unlike "hidden", this lets it grow with a long title. */
+  overflow: clip;
+  border-radius: var(--radius-paper);
+  background: radial-gradient(circle at 50% 38%, #fff3cf 0, var(--lamp) 58%, var(--edge) 150%);
+}
+.b-cover svg {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  padding: 12px 14px;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.b-cover[data-bare] svg {
+  padding: 0;
+}
+.b-cover [data-tint] {
+  fill: var(--edge);
+}
+.b-cover [data-line] {
+  fill: none;
+}
+.b-cover .plate {
+  display: grid;
+  flex: none;
+  align-content: center;
+  /* Two lines, so that the plates in a row are alike. */
+  min-height: calc(2.7em + 17px);
+  padding: 9px 10px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
+}
+.b-cover b {
+  font-weight: 800;
+}
+
+/* Someone's own book has only a label, like a book bound in cloth. */
+.b-cover[data-plain="true"] {
+  justify-content: center;
+  padding: 12px 10px;
+}
+[data-plain="true"] .plate {
+  gap: 4px;
+  overflow-wrap: anywhere;
+}

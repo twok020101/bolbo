@@ -57,13 +57,21 @@ async function look(): Promise<void> {
 }
 void look();
 
-/** Opens an EPUB and puts it on the shelf. Throws a `BookError` when it can't be read. Gives its id. */
-export async function addBook(file: File): Promise<string> {
+/** "the_time_machine.epub" is "the time machine". A Mac takes the letters of a file's name apart. */
+const nameOf = (file: File) =>
+  file.name
+    .normalize('NFC')
+    .replace(/\.epub$/i, '')
+    .replace(/[_+\s]+/g, ' ')
+    .trim();
+
+/** Opens an EPUB and puts it on the shelf. Throws a `BookError` when it can't be read. */
+export async function addBook(file: File): Promise<Book> {
   const { readEpub } = await import('./epub.ts');
   const opened = await readEpub(file);
   const texts: Chapter[] = opened.chapters.map(({ blocks }) => ({ blocks }));
   const words = opened.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
-  const title = opened.title || file.name.replace(/\.epub$/i, '');
+  const title = opened.title || nameOf(file);
   const book: Book = {
     id: `u_${crypto.randomUUID().replaceAll('-', '')}`,
     title: { hi: title, en: title },
@@ -77,7 +85,7 @@ export async function addBook(file: File): Promise<string> {
     for (const [i, text] of texts.entries()) chapters.put(text, `${book.id}/${i + 1}`);
   });
   await look();
-  return book.id;
+  return book;
 }
 
 export async function ownChapter(id: string, chapter: number): Promise<Chapter | undefined> {
