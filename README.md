@@ -9,7 +9,6 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 > **Status, 25 December 2026.** The whole loop below runs on your own computer: read, tell, answer, watch, share, the feed and the family video. What to know before you try it:
 >
 > - **The AI is switched off, so no voice is understood yet.** You hear your own voice, cleaned up, but the captions, the scenes and the drawing are made-up samples. That costs nothing and needs no keys.
-> - There is no music yet, only the script that makes it.
 > - The whole loop has been tested only in a computer's browser, not yet on phones.
 
 ## How it works
@@ -82,7 +81,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
-| `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04 |
+| `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
 
