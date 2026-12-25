@@ -154,6 +154,8 @@ test('says why it refuses a file', async ({ page }) => {
   ).toBeUndefined();
   expect(await reason(makeEpub({ 'one.xhtml': '<div>'.repeat(100_000) }))).toBe('broken');
   expect(await reason(makeEpub({ 'one.xhtml': '<b/>'.repeat(300_000) }))).toBe('too-big');
+  // Here the browser's own parser would be busy for most of a minute.
+  expect(await reason(makeEpub({ 'one.xhtml': `a < b ${'<b/>'.repeat(140_000)}` }))).toBe('broken');
   expect(await reason(makeEpub({ 'one.xhtml': 'word '.repeat(250_001) }))).toBe('too-big');
 });
 

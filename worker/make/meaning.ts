@@ -8,6 +8,15 @@ import { askInTurn } from './ask.ts';
 import { bare, trimmed } from './keywords.ts';
 import { type SectionText, sentenceAt } from './section.ts';
 
+/** A sentence that is longer than this is cut around the word. In letters. */
+const MOST_LETTERS = 1000;
+
+function around(text: string, word: string): string {
+  if (text.length <= MOST_LETTERS) return text;
+  const at = Math.max(0, text.toLowerCase().indexOf(word.toLowerCase()) - MOST_LETTERS / 2);
+  return text.slice(at, at + MOST_LETTERS);
+}
+
 /** What one word means in its sentence, in a few words. Saved for everyone who taps the same word there. */
 export async function meaningOf(
   work: BookWork,
@@ -25,7 +34,7 @@ export async function meaningOf(
   return askInTurn(
     work,
     name,
-    whatItMeans(trimmed(word), text, lang),
+    whatItMeans(trimmed(word), around(text, trimmed(word)), lang),
     () => readBookFile(MEDIA, id, name),
     (answer) => saveBookFile(MEDIA, id, name, (answer[meaningIn(lang)] ?? '').replace(/\s+/g, ' ').trim()),
     PRICE.explain,

@@ -15,7 +15,9 @@ export function parsePage(source: string): Document {
   checkTags(text);
   const parser = new DOMParser();
   const page = parser.parseFromString(DOCTYPE + text, 'application/xhtml+xml');
-  return isWrong(page) ? parser.parseFromString(text, 'text/html') : page;
+  if (!isWrong(page)) return page;
+  if ((text.match(/<[a-z]/gi)?.length ?? 0) > LIMITS.looseTags) refuse('broken');
+  return parser.parseFromString(text, 'text/html');
 }
 
 /** The files that say what is in the book. */

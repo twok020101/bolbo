@@ -145,13 +145,17 @@ export async function addChapter(env: Bindings, me: string, id: string, n: numbe
   if (!book?.chapters[n - 1]) throw new Refused('gone');
   const before = await numbered(MEDIA, id, 'chapter');
   if (before.numbers.has(n)) return;
-  if (!fits(book, n, sent) || before.bytes > BOOK_BYTES) throw new Refused('bad');
+  if (!fits(book, n, sent)) throw new Refused('bad');
 
   await saveBookFile(MEDIA, id, `chapter-${n}`, sent);
   // They may have deleted the book in the meantime.
   if (!(await ownsBook(DB, me, id))) return removeBookFiles(MEDIA, id);
   // Counted again, because chapters may arrive at the same time.
-  const { numbers } = await numbered(MEDIA, id, 'chapter');
+  const { numbers, bytes } = await numbered(MEDIA, id, 'chapter');
+  if (bytes > BOOK_BYTES) {
+    await removeBooks(env, [id]);
+    throw new Refused('bad', 'more text than a book has');
+  }
   if (numbers.size === book.chapters.length) await finishBook(DB, id);
 }
 

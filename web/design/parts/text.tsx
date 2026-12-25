@@ -16,7 +16,18 @@ export const Text = ({ story, slices }: { story: string; slices: Slice[] }) => (
   </>
 );
 
-function BlockOf({ story, block, at, sentences }: Slice & { story: string }) {
+const BlockOf = ({ story, ...slice }: Slice & { story: string }) => (
+  <>
+    <WordsOf story={story} {...slice} />
+    {slice.block.notes?.map(([mark, text]) => (
+      <p key={mark} class="note">
+        {mark} {text}
+      </p>
+    ))}
+  </>
+);
+
+function WordsOf({ story, block, at, sentences }: Slice & { story: string }) {
   const inside = (
     <>
       {block.art && (
@@ -49,16 +60,9 @@ function BlockOf({ story, block, at, sentences }: Slice & { story: string }) {
       return null;
     default:
       return (
-        <>
-          <p data-b={at} class={block.k === 'p' ? undefined : block.k}>
-            {inside}
-          </p>
-          {block.notes?.map(([mark, text]) => (
-            <p key={mark} class="note">
-              {mark} {text}
-            </p>
-          ))}
-        </>
+        <p data-b={at} class={block.k === 'p' ? undefined : block.k}>
+          {inside}
+        </p>
       );
   }
 }

@@ -44,7 +44,7 @@ export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at
   const ask = (wait: string, work: () => Promise<Answer>) => {
     setAnswer(undefined);
     setWaiting(wait);
-    void asking.run(async () => setAnswer(await work()));
+    void asking.run(work, setAnswer);
   };
   const inOrder = [held.from, held.to].sort(compareSpots);
   const [first = held.from, last = held.to] = inOrder;

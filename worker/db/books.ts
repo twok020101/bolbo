@@ -92,14 +92,18 @@ export const withoutBook = (db: D1Database, books: string[]) =>
  * Takes back what everyone could see while the book isn't approved. `waits` means that nothing else is in the way.
  * ?1 is the id of one telling, or of a book. A report or the owner may be in the way too: those stay as they are.
  */
-const HOLD = (which: 'id' | 'story') => `UPDATE tellings SET review='held', waits=1
+const HOLD = (which: 'id' | 'story', books = '') => `UPDATE tellings SET review='held', waits=1
 WHERE ${which}=?1 AND audience='everyone' AND review IN ('passed','approved')
-  AND EXISTS (SELECT 1 FROM books b WHERE b.id=tellings.story AND b.state<>'approved')`;
+  AND EXISTS (SELECT 1 FROM books b WHERE b.id=tellings.story AND b.state<>'approved' ${books})`;
 
 const RELEASE = `UPDATE tellings SET review='passed', waits=0 WHERE story=?1 AND review='held' AND waits=1`;
 
 /** Goes into the same batch as anything that lets everyone see a telling. It changes nothing for a book on the shelf. */
 export const holdForBook = (db: D1Database, telling: string) => db.prepare(HOLD('id')).bind(telling);
+
+/** The owner approved this telling itself. When its book is deleted there is nothing left to wait for. */
+export const holdUnlessGone = (db: D1Database, telling: string) =>
+  db.prepare(HOLD('id', 'AND b.gone=0')).bind(telling);
 
 /** Approving a book shows all its videos that wait only for this, and refusing it hides them. False when it's gone. */
 export async function decideBook(db: D1Database, id: string, state: 'approved' | 'refused') {

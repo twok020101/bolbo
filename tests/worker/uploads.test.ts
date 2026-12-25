@@ -156,6 +156,18 @@ describe('an upload', () => {
       expect(await owner.status('PUT', `/api/books/${id}/chapters/${n}`, { json: other })).toBe(404);
   });
 
+  it('has at most 9 MB of text, also when its chapters come at the same time', async () => {
+    const owner = await person();
+    const chapters = Array.from({ length: 11 }, () => ({ title: '', words: 100 }));
+    const sections = chapters.map((_, i) => ({ n: 100 * i + 101, from: [0, 0], words: 100 }));
+    const { id } = await (await start(owner, { chapters, sections } as Partial<NewBook>)).json<MyBook>();
+    const long = { blocks: Array.from({ length: 48 }, () => ({ k: 'p', t: 'a'.repeat(20_000) })) };
+    const replies = await Promise.all(chapters.map((_, i) => sendChapter(owner, id, i + 1, long)));
+    expect(replies).toContain(400);
+    expect(await filesOf(id)).toEqual([]);
+    expect(await booksOf(owner)).toEqual([]);
+  });
+
   it('takes at most 1 MB for a chapter', async () => {
     const owner = await person();
     const { id } = await (await start(owner)).json<MyBook>();
@@ -218,6 +230,19 @@ describe('reading one in another language', () => {
     expect(await owner.status('POST', `/api/books/${id}/sections/201/word`, WORD)).toBe(200);
     expect(await spent('sarvam:uploads')).toBe(PRICE.translate.most + PRICE.explain.most);
     expect(await spent('sarvam:translation')).toBe(0);
+  });
+
+  it('costs what it is long, also when there are no spaces in it', async () => {
+    const owner = await person();
+    const { id } = await (await start(owner)).json<MyBook>();
+    const long = ['fox', 'coat', 'tailor'].map((word) => `${word.repeat(3600 / word.length)}.`);
+    const blocks = [...long, 'a'.repeat(20_000)].map((t) => ({ k: 'p', t }));
+    await sendChapter(owner, id, 1);
+    await sendChapter(owner, id, 2, { blocks });
+    const translated = await (await translate(owner, id)).json<TranslatedSection>();
+    expect(await spent('sarvam:uploads')).toBe(3 * PRICE.translate.most);
+    // Nobody wrote the last one, so it isn't missing either.
+    expect([translated.blocks[3], translated.left]).toEqual([['a'.repeat(20_000)], []]);
   });
 
   it('is paid from the pot of the judges for a judge, while there is something in it', async () => {
@@ -348,6 +373,19 @@ describe('a telling of an uploaded book', () => {
     expect(await decidePost(id, 'approved')).toBe(204);
     expect(await seen(id)).toBe(404);
     await decide(book, 'approved');
+    expect(await seen(id)).toBe(200);
+  });
+
+  it('is decided about by itself once its book is deleted', async () => {
+    const owner = await person('मीरा');
+    const book = await upload(owner);
+    const id = await tell(owner, book, 101);
+    await share(owner, id);
+    expect((await look()).posts.map((post) => post.id)).not.toContain(id);
+    await owner.send('DELETE', `/api/books/${book}`);
+    expect(await seen(id)).toBe(404);
+    expect((await look()).posts.find((post) => post.id === id)).toMatchObject({ review: 'held' });
+    await decidePost(id, 'approved');
     expect(await seen(id)).toBe(200);
   });
 

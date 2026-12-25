@@ -14,7 +14,7 @@ import {
 } from '../../shared/book.ts';
 import type { Both } from '../../shared/story.ts';
 import { type Held, watchHands } from '../book/hold.ts';
-import { keep, MARK_LETTERS, type Mark, useKept, withMarks, withoutMarks } from '../book/kept.ts';
+import { keep, keptIn, MARK_LETTERS, type Mark, useKept, withMarks, withoutMarks } from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
 import { languagesOf, type Translation } from '../book/translated.ts';
@@ -89,6 +89,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const foldsHere = folds.filter((fold) => fold.chapter === chapter && pages.isHere(fold.at));
   const onFold = () => {
     if (!leaf) return;
+    const { folds } = keptIn(book.id);
     keep(book.id, {
       folds: foldsHere.length ? withoutMarks(folds, foldsHere) : withMarks(folds, [markOf(leaf.spot)]),
     });
@@ -183,6 +184,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 marked={isMarked}
                 at={isLow(pages.sheet) ? 'top' : 'bottom'}
                 onMark={() => {
+                  const { marks } = keptIn(book.id);
                   keep(book.id, {
                     marks: isMarked ? withoutMarks(marks, heldMarks) : withMarks(marks, heldMarks),
                   });
@@ -197,7 +199,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       </Pages>
       <Foot
         left={footLine(words[own], page, leaf, leaf && stopAfter(book, chapter, leaf.spot), book)}
-        again={page.state === 'failed' ? page.again : undefined}
+        again={canAskAgain(page) ? page.again : undefined}
         page={leaf?.page ?? 0}
         of={leaf?.of ?? 0}
         onTurn={turn}
@@ -251,6 +253,9 @@ function stopAfter(book: Book, chapter: number, spot: Spot): Section | undefined
   return sections.slice(at).find((section) => section.tellable) ?? sections.at(-1);
 }
 
+/** Not while it is on its way, nor when today's money for it is used up. */
+const canAskAgain = ({ state }: Translation) => state && state !== 'busy' && state !== 'full';
+
 function footLine(
   { read, trouble }: Words,
   { state }: Translation,
@@ -258,7 +263,7 @@ function footLine(
   stop: Section | undefined,
   book: Book,
 ): string {
-  if (state) return state === 'busy' ? read.translating : trouble.failed[0];
+  if (state) return state === 'busy' ? read.translating : trouble[state][0];
   if (!leaf || !stop) return '';
   if (leaf.page === 0)
     return stop.tellable ? read.yourTurn : isLast(book, stop.n) ? read.bookEnd : read.chapterEnd;

@@ -6,7 +6,7 @@ import { ApiError } from './api.ts';
 export type Why = ApiError['why'];
 
 /** Anything but a refusal is a mistake of ours. It goes to the console, and they can try again. */
-function whyOf(error: unknown): Why {
+export function whyOf(error: unknown): Why {
   if (error instanceof ApiError) return error.why;
   console.error(error);
   return 'failed';
@@ -42,19 +42,23 @@ export function useLoad<T>(load: () => Promise<T>): { value?: T; why?: Why; agai
 
 const IDLE = { busy: false };
 
-/** Something they asked for. `then` runs once it is done, if they are still here. */
+/** Something they asked for. `then` runs once it is done, if they are still here and have asked for nothing else since. */
 export function useWork() {
   const left = useLeft();
   const [state, setState] = useState<{ busy: boolean; why?: Why }>(IDLE);
-  const run = async (work: () => Promise<unknown>, then?: () => void) => {
+  const last = useRef(0);
+  const run = async <T>(work: () => Promise<T>, then?: (result: T) => void) => {
+    last.current++;
+    const mine = last.current;
+    const isOver = () => left.current || mine !== last.current;
     setState({ busy: true });
     try {
-      await work();
-      if (left.current) return;
+      const result = await work();
+      if (isOver()) return;
       setState(IDLE);
-      then?.();
+      then?.(result);
     } catch (error) {
-      if (!left.current) setState({ busy: false, why: whyOf(error) });
+      if (!isOver()) setState({ busy: false, why: whyOf(error) });
     }
   };
   return { ...state, run, forget: () => setState(IDLE) };

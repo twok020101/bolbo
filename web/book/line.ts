@@ -37,7 +37,15 @@ export function join(a: Line, between: string, b: Line): Line {
 /** A letter and its sign can stand in two tags, <b>e</b> and then the accent. In a whole line they are one letter. */
 export function whole({ t, em, links }: Line): Line {
   if (t === t.normalize('NFC')) return { t, em, links };
-  const moved = (at: number) => t.slice(0, at).normalize('NFC').length;
+  /** For each place in `t`, where it is once the signs before it have joined their letters. */
+  const places: number[] = [];
+  let length = 0;
+  for (const [letter] of t.matchAll(/\P{M}\p{M}*|\p{M}+/gu)) {
+    for (let i = 0; i < letter.length; i++)
+      places.push(length + (i && letter.slice(0, i).normalize('NFC').length));
+    length += letter.normalize('NFC').length;
+  }
+  const moved = (at: number) => places[at] ?? length;
   return {
     t: t.normalize('NFC'),
     em: em.map(([from, to]): [number, number] => [moved(from), moved(to)]).filter(([from, to]) => from < to),

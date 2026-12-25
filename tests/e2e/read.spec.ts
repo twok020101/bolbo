@@ -2,6 +2,7 @@ import { type CDPSession, expect, type Locator, type Page, test } from '@playwri
 import type { TellingView } from '../../shared/api.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
+import { makeEpub } from './made-up-book.ts';
 
 const { read: say, places, trouble, part } = words.en;
 
@@ -282,11 +283,95 @@ test('a translation that fails can be tried again', async ({ page }) => {
   await button(page, say.letters).click();
   await button(page, 'हिन्दी').click();
   await page.keyboard.press('Escape');
-  await expect(page.locator('.b-foot')).toContainText(trouble.failed[0]);
+  await expect(page.locator('.b-foot')).toContainText(trouble.offline[0]);
   await expect(page.getByText('Alice was beginning to get very tired')).toBeVisible();
   await page.unrouteAll();
   await button(page, trouble.again).click();
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'hi');
+});
+
+test('a translation only stands in its own chapter', async ({ page }) => {
+  await open(page, 'alice/301');
+  await button(page, say.letters).click();
+  await button(page, 'हिन्दी').click();
+  await expect(page.locator('.b-words')).toHaveAttribute('lang', 'hi');
+  await page.route('**/api/books/**', () => {}); // no answer
+  // As a video of the first chapter does.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/read/alice/101');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByText('Alice was beginning to get very tired')).toBeVisible();
+  await expect(page.locator('.b-words')).toHaveAttribute('lang', 'en');
+});
+
+test('without money for translations the page says so, and asks nobody to try again', async ({ page }) => {
+  await open(page, 'alice/101');
+  await page.route('**/sections/*/hi', (route) => route.fulfill({ status: 429, json: { error: 'full' } }));
+  await button(page, say.letters).click();
+  await button(page, 'हिन्दी').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.b-foot')).toContainText(trouble.full[0]);
+  await expect(button(page, trouble.again)).toBeHidden();
+});
+
+test('only what they asked last is answered', async ({ page }) => {
+  await open(page, 'alice/101');
+  const { promise: wait, resolve: answer } = Promise.withResolvers<void>();
+  await page.route('**/sections/*/hi', async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await (await Finger.on(page)).hold(page.getByText('Alice was beginning to get very tired'));
+  await button(page, say.translate).click();
+  await button(page, say.meaning('Alice')).click();
+  await expect(slip(page).locator('.answer')).toHaveAttribute('lang', 'en');
+  const late = page.waitForResponse('**/sections/*/hi');
+  answer();
+  await late;
+  await page.waitForTimeout(200);
+  await expect(slip(page).locator('.answer')).toHaveAttribute('lang', 'en');
+});
+
+test('a book that is open in two tabs keeps the marks of both', async ({ page, context }) => {
+  const other = await context.newPage();
+  for (const each of [page, other]) await open(each, 'alice/101');
+  await page.bringToFront();
+  await (await Finger.on(page)).hold(page.getByText('Alice was beginning to get very tired'));
+  await button(page, say.mark).click();
+  await other.bringToFront();
+  await other.keyboard.press('ArrowRight');
+  await onPage(other, 2);
+  await (await Finger.on(other)).hold(other.locator('[data-b="2"] [data-s="0"]'));
+  await button(other, say.mark).click();
+  await page.reload();
+  await expect(page.locator('[data-marked]')).toHaveCount(2);
+});
+
+test('a book that was removed in another tab is not opened again', async ({ page, context }) => {
+  const note = '<p id="n"><a href="#top">1</a> A small town.</p>';
+  const text = `<h1>The Road</h1><blockquote><p>We left Ujjain<a href="#n">1</a> at dawn.</p></blockquote>`;
+  const prose = '<p>The road went on, and nobody came.</p>'.repeat(60);
+  await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'en'));
+  await page.goto('/books');
+  await page
+    .getByLabel(words.en.shelf.bring)
+    .setInputFiles(makeEpub({ 'a.xhtml': text + prose + note }, { title: 'My Own Book' }));
+  await expect(page.getByText('We left Ujjain at dawn.')).toBeVisible();
+  await expect(page.getByText('1 A small town.')).toBeVisible();
+
+  const other = await context.newPage();
+  await other.goto('/books');
+  await other.getByRole('button', { name: 'Remove' }).click();
+  await other.getByRole('button', { name: 'Yes, remove it' }).click();
+  await expect(other.getByRole('listitem')).toHaveCount(7);
+  await page.bringToFront();
+  await page.keyboard.press('ArrowRight');
+  await onPage(page, 2);
+  await page.goto('/');
+  await expect(page.getByRole('alert')).toContainText(say.noPage);
+  await page.goto('/');
+  await expect(page).toHaveURL('/books');
 });
 
 test('what we retold has its other language at once, and its own meanings', async ({ page }) => {

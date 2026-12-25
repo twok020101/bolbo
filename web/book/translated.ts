@@ -6,6 +6,7 @@ import type { Lang } from '../../shared/story.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { api } from '../api.ts';
 import { asPerson } from '../person.ts';
+import { type Why, whyOf } from '../wait.ts';
 
 /** A book in another language. The server translates one section at a time, once for everyone. */
 
@@ -67,12 +68,12 @@ export type Translation = {
   blocks?: Block[];
   /** Of what is shown: the book's own language until there is a translation. */
   lang: string;
-  state?: 'busy' | 'failed';
-  /** After it failed. */
+  /** It is on its way, or didn't come, and why. */
+  state?: 'busy' | Why;
   again: () => void;
 };
 
-/** A chapter in `lang`: the section `n` that is being read, and then the next one. */
+/** The chapter of `blocks` in `lang`: the section `n` that is being read, and then the next one. */
 export function useTranslated(book: Book, blocks: Block[] | undefined, lang: string, n: number): Translation {
   /** By language, and then by section. */
   const [sections, setSections] = useState<Record<string, Record<number, TranslatedSection>>>({});
@@ -87,18 +88,18 @@ export function useTranslated(book: Book, blocks: Block[] | undefined, lang: str
       const found = await translate(book.id, section, wanted);
       if (!left && chapterOf(section) === chapterOf(n))
         setSections((all) => ({ ...all, [wanted]: { ...all[wanted], [section]: found } }));
-      return found.left.length === 0;
+      return found;
     };
     setState('busy');
     get(n).then(
-      (isWhole) => {
+      (found) => {
         if (left) return;
-        setState(isWhole ? undefined : 'failed');
+        setState(found.left.length > 0 ? (found.why ?? 'failed') : undefined);
         const next = nextSection(book, n);
         // Ready before they get there. If it fails, they are told when they do.
         if (next) get(next.n).catch(() => undefined);
       },
-      () => left || setState('failed'),
+      (error) => left || setState(whyOf(error)),
     );
     return () => {
       left = true;

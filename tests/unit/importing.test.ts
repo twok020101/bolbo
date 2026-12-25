@@ -100,6 +100,15 @@ describe('a line of text', () => {
     expect(whole(right)).toEqual(right);
   });
 
+  it('is quick, however many italics it has', () => {
+    const line = newLine();
+    for (let i = 0; i < 20_000; i++) add(line, 'word', { italic: i % 2 === 0 });
+    add(line, '\u0301');
+    const start = performance.now();
+    expect(whole(line).em).toHaveLength(10_000);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it('keeps italics in place when a mark is taken out', () => {
     const line = newLine();
     add(line, 'She read');

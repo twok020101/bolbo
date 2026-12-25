@@ -18,13 +18,17 @@ import type { SectionText } from './section.ts';
 /** With more in one request, 105B begins to leave lines out. */
 const MOST_WORDS = 350;
 const MOST_BLOCKS = 12;
+/** Far more than so many words have. Text without spaces must not cost more than we set aside for it. */
+const MOST_LETTERS = 4000;
+/** Letters of what comes before a piece, so that 105B knows who "she" is. */
+const MOST_BEFORE = 600;
 /** A Worker can wait for six replies at a time. In the queue a seventh would use up its time, so one place stays free. */
 const AT_ONCE = 5;
 
 /** What stands on one line of a sentence, without the spaces around it. Only in a verse there are several. */
 const LINE = /\S(?:.*\S)?/g;
-/** The others, such as a row of stars, are the same in every language. */
-const hasWords = (line: string) => /\p{L}/u.test(line);
+/** The others, such as a row of stars, are the same in every language. So is what no writer would call a sentence. */
+const hasWords = (line: string) => /\p{L}/u.test(line) && line.length <= MOST_LETTERS;
 
 const linesOf = (blocks: string[][]): BookLine[] =>
   blocks.flatMap((sentences, block) =>
@@ -36,15 +40,19 @@ const linesOf = (blocks: string[][]): BookLine[] =>
 function piecesOf(lines: BookLine[]): BookLine[][] {
   const pieces: BookLine[][] = [];
   let words = 0;
+  let letters = 0;
   for (const line of lines) {
     const count = countWords(line.text);
     const first = pieces.at(-1)?.[0];
-    if (!first || words + count > MOST_WORDS || line.block - first.block >= MOST_BLOCKS) {
+    const isFull = words + count > MOST_WORDS || letters + line.text.length > MOST_LETTERS;
+    if (!first || isFull || line.block - first.block >= MOST_BLOCKS) {
       pieces.push([]);
       words = 0;
+      letters = 0;
     }
     pieces.at(-1)?.push(line);
     words += count;
+    letters += line.text.length;
   }
   return pieces;
 }
@@ -101,7 +109,8 @@ async function translatePiece(
   const before = lines
     .slice(Math.max(0, start - 2), start)
     .map(({ text }) => text)
-    .join(' ');
+    .join(' ')
+    .slice(-MOST_BEFORE);
   const question = howToSayIt(piece, lang, {
     title: book.title.en,
     before,

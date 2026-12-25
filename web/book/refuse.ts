@@ -26,6 +26,8 @@ export const LIMITS = {
   unpackedInAll: 12_000_000,
   /** Tags in one file, and how deep they may be inside each other. */
   tags: 200_000,
+  /** In a file with mistakes nobody can tell beforehand which tags are inside which, and a browser is slow at it. */
+  looseTags: 20_000,
   depth: 200,
   blocks: 20_000,
   /** Letters in one block. A longer one is cut. */

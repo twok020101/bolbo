@@ -1,5 +1,6 @@
+import { useEffect } from 'preact/hooks';
 import { type Book, chapterOf, sectionOf } from '../../shared/book.ts';
-import { type Kept, useKept } from '../book/kept.ts';
+import { forgetBook, type Kept, useKept } from '../book/kept.ts';
 import { useLetters } from '../book/letters.ts';
 import { useTranslated } from '../book/translated.ts';
 import { Button } from '../design/parts/buttons.tsx';
@@ -22,6 +23,11 @@ type Props = {
 /** A book, open at one of its sections. */
 export function Read({ story, part, from }: Props) {
   const book = useBook(story);
+  const isGone = book === 'gone';
+  // Removed, perhaps in another tab. The app won't open at it again.
+  useEffect(() => {
+    if (isGone) forgetBook(story);
+  }, [isGone]);
   if (book === undefined) return <section class="b-screen" />;
   if (book === 'gone' || !sectionOf(book, part)) return <NoPage book={book === 'gone' ? undefined : book} />;
   return <Chapter book={book} part={part} from={from} />;
@@ -37,7 +43,9 @@ function Chapter({ book, part, from }: { book: Book; part: number; from?: string
   const lang = pageLang(book, kept, own);
   const text = useText(book, chapterOf(part), lang === 'hi' || lang === 'en' ? lang : own);
   const original = typeof text === 'object' ? text.blocks : undefined;
-  const page = useTranslated(book, original, lang, kept.n ?? part);
+  // They may have read another chapter last, and turn pages in this one since.
+  const now = kept.n && chapterOf(kept.n) === chapterOf(part) ? kept.n : part;
+  const page = useTranslated(book, original, lang, now);
 
   if (text === 'gone') return <NoPage book={book} />;
   if (text === 'offline') {
