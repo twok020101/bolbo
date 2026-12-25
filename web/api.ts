@@ -1,0 +1,97 @@
+/** The only place that talks to our server. What travels is described in shared/api.ts. */
+
+import type {
+  Audience,
+  Family,
+  FamilyVideo,
+  Feed,
+  Heard,
+  MakeTelling,
+  MatchScenes,
+  Me,
+  PersonPage,
+  Refusal,
+  StartAnswer,
+  StartTelling,
+  TellingView,
+} from '../shared/api.ts';
+import type { Telling, Thing } from '../shared/telling.ts';
+
+export class ApiError extends Error {
+  constructor(readonly why: Refusal | 'offline') {
+    super(why);
+  }
+}
+
+type Options = { query?: Record<string, string>; json?: unknown; body?: Blob; signal?: AbortSignal };
+
+async function send(
+  method: string,
+  path: string,
+  { query, json, body, signal }: Options = {},
+): Promise<Response> {
+  const address = query ? `/api${path}?${new URLSearchParams(query)}` : `/api${path}`;
+  const headers = json === undefined ? undefined : { 'content-type': 'application/json' };
+  let reply: Response;
+  try {
+    reply = await fetch(address, {
+      method,
+      headers,
+      signal,
+      body: json === undefined ? body : JSON.stringify(json),
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new ApiError('offline');
+  }
+  if (reply.ok) return reply;
+  const refusal: { error?: Refusal } = await reply.json().catch(() => ({}));
+  throw new ApiError(refusal.error ?? 'failed');
+}
+
+const ask = async <T>(method: string, path: string, options?: Options): Promise<T> =>
+  (await send(method, path, options)).json();
+const tell = async (method: string, path: string, options?: Options): Promise<void> => {
+  await send(method, path, options);
+};
+
+export const api = {
+  /** Makes this browser a person, if it isn't one yet. Reading and watching work without it. */
+  join: (judge?: string) => ask<Me>('POST', '/me', { json: { judge } }),
+  me: () => ask<Me>('GET', '/me'),
+  rename: (name: string) => ask<Me>('PATCH', '/me', { json: { name } }),
+
+  start: (telling: StartTelling) => tell('POST', '/tellings', { json: telling }),
+  /** `at` is where the piece starts in the recording, in seconds. */
+  piece: (id: string, n: number, at: number, mp3: Blob) =>
+    ask<Heard>('PUT', `/tellings/${id}/pieces/${n}`, { body: mp3, query: { at: at.toFixed(3) } }),
+  speak: async (id: string, text: string) =>
+    (await send('POST', `/tellings/${id}/speak`, { json: { text } })).blob(),
+  scenes: (id: string, body: MatchScenes) => tell('POST', `/tellings/${id}/scenes`, { json: body }),
+  make: (id: string, body: MakeTelling) => ask<Telling>('POST', `/tellings/${id}/make`, { json: body }),
+  voice: (id: string, mp3: Blob) => tell('PUT', `/tellings/${id}/voice`, { body: mp3 }),
+  draw: (id: string) => ask<Thing>('POST', `/tellings/${id}/draw`),
+
+  telling: (id: string) => ask<TellingView>('GET', `/tellings/${id}`),
+  share: (id: string, audience: Exclude<Audience, 'me'>) =>
+    ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
+  remove: (id: string) => tell('DELETE', `/tellings/${id}`),
+  heart: (id: string, on: boolean) =>
+    ask<{ hearts?: number }>(on ? 'PUT' : 'DELETE', `/tellings/${id}/heart`),
+  /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
+  askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`),
+  report: (id: string) => tell('PUT', `/tellings/${id}/report`),
+
+  feed: () => ask<Feed>('GET', '/feed'),
+  /** Next parts, not yet heard, from people this person follows. */
+  following: () => ask<Feed>('GET', '/feed/following'),
+  person: (id: string) => ask<PersonPage>('GET', `/people/${id}`),
+  follow: (id: string, on: boolean) => tell(on ? 'PUT' : 'DELETE', `/people/${id}/follow`),
+
+  openFamily: (token: string) => ask<Family>('POST', '/family/open', { json: { token } }),
+  /** The link to send. A new one shuts out everyone who used the old one. */
+  familyLink: (fresh = false) => ask<{ token: string }>('POST', '/family/link', { json: { fresh } }),
+  answer: (telling: string, body: StartAnswer) =>
+    tell('POST', `/tellings/${telling}/answers`, { json: body }),
+  familyVideo: (telling: string) => ask<FamilyVideo>('GET', `/tellings/${telling}/answers`),
+};

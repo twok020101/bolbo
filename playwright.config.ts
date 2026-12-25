@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const address = 'http://localhost:5173';
+const port = process.env.PORT ?? '5173';
+const address = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -11,5 +12,5 @@ export default defineConfig({
     launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
   },
   // `cf dev` never exits when Playwright stops it, so start Vite directly.
-  webServer: { command: 'npx vite --strictPort', url: address, reuseExistingServer: false },
+  webServer: { command: `npx vite --strictPort --port ${port}`, url: address, reuseExistingServer: false },
 });
