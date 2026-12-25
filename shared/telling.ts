@@ -13,6 +13,18 @@ export const ANSWER = 'answer';
 /** The one thing named in the answer. It starts as a word on a card, and turns over when the drawing is ready. */
 export type Thing = { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
 
+/** The feeling of a whole telling. */
+export type Mood = 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';
+
+/** How this telling looks, decided from the teller's own words. */
+export type Look = {
+  mood: Mood;
+  /** How big the teller makes someone, by actor id. Missing means as usual. */
+  size: Partial<Record<string, 'towering' | 'small'>>;
+  /** The teller's own puppets, by actor id: one picture with every pose, laid out as in the story's cast.json. */
+  cast?: Partial<Record<string, string>>;
+};
+
 export type Telling = {
   v: 1;
   id: string;
@@ -34,6 +46,8 @@ export type Telling = {
   /** When the answer starts. Missing if it was skipped. */
   answerAt?: number;
   thing?: Thing;
+  /** Missing in tellings from before there were looks. */
+  look?: Look;
 };
 
 /** One telling, or a family video with the teller first. */

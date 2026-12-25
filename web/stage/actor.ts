@@ -1,6 +1,7 @@
 /** A puppet or a thing, cut out whole, with its own shadow. */
 
 import type { Actor } from '../../shared/story.ts';
+import type { Puppets } from './cast.ts';
 import { pictureOf } from './files.ts';
 
 export function make(
@@ -37,9 +38,11 @@ const image = (src: string, name = ''): HTMLImageElement => {
   return img;
 };
 
-export function actor(story: string, a: Actor): HTMLElement {
-  const picture = image(pictureOf(story, a.picture));
-  const shadow = image(pictureOf(story, `${a.picture}.shadow`), 'sh');
+/** `own` are the teller's puppets. Whoever isn't among them looks as in every other video. */
+export function actor(story: string, a: Actor, own?: Puppets): HTMLElement {
+  const drawn = own?.get(a.picture);
+  const picture = image(drawn?.picture ?? pictureOf(story, a.picture));
+  const shadow = image(drawn?.shadow ?? pictureOf(story, `${a.picture}.shadow`), 'sh');
   const puppet = stand(a, ...(a.rod ? [make('i', 'rod')] : []), shadow, picture);
   picture.onload = () => {
     puppet.style.aspectRatio = `${picture.naturalWidth} / ${picture.naturalHeight}`;

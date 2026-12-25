@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Part } from '../shared/story.ts';
+import type { Character, Part } from '../shared/story.ts';
 import { TELLER } from '../shared/telling.ts';
 
 /** Everything we ask a model, with the only answers it may give. */
@@ -56,43 +56,58 @@ Never add a thing that they didn't mention. ${ONLY_SPEECH}`,
   };
 }
 
-export const MOODS = ['funny', 'scary', 'tender', 'sad', 'exciting', 'plain'] as const;
+/** How does the whole telling feel? The one that is most likely wins. Asked of Prism. */
+export const howItFeels = {
+  funny: 'Is this told as a joke, making fun of someone or of the teller, to make people laugh?',
+  scary: 'Is this told with fear, so that people feel dread or are afraid of someone?',
+  tender: 'Is this told with love and longing, like a dear memory of long ago?',
+  sad: 'Is this told with sorrow, pity or loneliness?',
+  exciting: 'Is this told like an adventure or a match, fast and full of energy?',
+};
 
 /** A character of the story, as this teller sees them. */
 const Seen = z.strictObject({
-  looks: z.string(),
+  clothes: z.string(),
+  hair: z.string(),
+  face: z.string(),
+  extra: z.string(),
   size: z.enum(['towering', 'usual', 'small']),
 });
+export type Seen = z.infer<typeof Seen>;
 
-const Look = z.strictObject({ mood: z.enum(MOODS), big_brother: Seen, little_brother: Seen });
+const Look = z.strictObject({ big_brother: Seen, little_brother: Seen });
 export type Look = z.infer<typeof Look>;
 
-/** How should the video of this telling look? It follows the teller's own words, so that no two are the same. */
+/** How does this teller see the two brothers? It follows their own words, so that no two tellings look the same. */
 export function whichLook(telling: string): Question<Look> {
   return {
     system: `Someone read a story about two brothers in a hostel, the big one 14 and the little one 9, and retold it aloud \
-in their own way. A shadow puppet show is made from it. Decide how it looks, so that it fits this teller and nobody else.
-- mood: the feeling of the whole telling
-- looks: how an artist should draw him, in 10 to 25 plain English words: build, hair, face, clothes with their colours. \
-Use everything the teller says about how he looks, exactly as they say it. Fill the rest with what fits their words: \
-their place, their time, their mood. The big brother and the little one never wear the same colours
-- size: towering if he frightens or awes the teller, small if the teller laughs at him or he feels helpless, or else usual
-Write no names, no real people, no gods, no weapons and nothing he does. ${ONLY_SPEECH}`,
+in their own way. An artist will draw both brothers the way this teller sees them. Describe each brother in plain English:
+- clothes: every piece he wears on his body and feet, each with its colour, 4 to 14 words
+- hair: 2 to 6 words
+- face: eyes, eyebrows and expression, 3 to 9 words
+- extra: what he wears on his head, eyes, neck or shoulders, such as glasses, a cap or a shawl, or "nothing"
+- size: small if the teller laughs at him or pities him, towering if the teller is afraid of him, or else usual
+Take everything the teller says about how he looks, with the same colours. Where they say nothing, choose something \
+that fits their place and time: a village, a city, long ago or today. Never leave a colour out, and never give the two \
+brothers the same colours. Only things that can be seen: no feelings, no places, no names, no real people, no gods, no \
+weapons. ${ONLY_SPEECH}`,
     said: { telling },
     answer: Look,
-    tokens: 260,
+    tokens: 320,
   };
 }
 
-/** Redraws a story's sheet of puppets: the same poses in the same places, with other looks. */
-export const sheetOf = (big: string, little: string) =>
-  `Redraw this sheet of flat leather shadow puppets. Keep the seven figures exactly where they are, in the same poses, \
-sizes and side views, each whole and apart from the others, on the same plain flat light blue background. \
-Keep the style: painted translucent leather, dark outlines, rows of small stitched dots. \
-Change only how the two boys look.
-Top row, three poses of one boy of 14, the same face, hair and clothes in all three: ${big}.
-Bottom row, four poses of one boy of 9, the same face, hair and clothes in all four: ${little}.
-No text, no frame, no shadows on the background, nothing added.`;
+/** Redraws one character's sheet of poses with another look. */
+export const newLookOf = ({ who, now }: Character, { clothes, hair, face, extra }: Seen) =>
+  `Give the boy in this picture a completely new look, the same in every pose.
+Replace his ${now.clothes} with: ${clothes}.
+Replace his ${now.hair} with: ${hair}.
+Replace his ${now.face} with: ${face}.
+${/^(nothing|none)?\W*$/i.test(extra) ? '' : `Add, clearly visible in every pose: ${extra}.\n`}\
+He is ${who}. Every figure is the same boy in the same new clothes and colours.
+Keep the number of figures, their places, poses and side views, and the plain light blue background. \
+Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
 
 /** Asked of Prism before a telling goes to everyone. A yes to any of them holds it back. */
 export const isItHarmful = {

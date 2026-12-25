@@ -38,7 +38,7 @@ function distances({ data }: Pixels, [r, g, b]: Color): Uint8ClampedArray {
 }
 
 /** Walks in from the edges for as long as it looks like background. Returns the pixels it reached. */
-function walk(far: Uint8ClampedArray, width: number): Int32Array {
+function walk(far: Uint8ClampedArray, width: number, holes: boolean): Int32Array {
   const height = far.length / width;
   const seen = new Uint8Array(far.length);
   const reached = new Int32Array(far.length);
@@ -56,6 +56,7 @@ function walk(far: Uint8ClampedArray, width: number): Int32Array {
     visit(y * width);
     visit(y * width + width - 1);
   }
+  if (holes) for (let i = 0; i < far.length; i++) if ((far[i] ?? 0) <= SAME) visit(i);
   for (let k = 0; k < found; k++) {
     const i = reached[k] ?? 0;
     const x = i % width;
@@ -162,11 +163,14 @@ function shadowOf({ data, width, height }: Pixels): Pixels {
   return { data: shadow, width: w, height: h };
 }
 
-/** Undefined when too little or too much came away: then the teller's word stays on the card. */
-export function cutout(drawing: Pixels): Cutout | undefined {
+/**
+ * Undefined when too little or too much came away: then the teller's word stays on the card. `holes` also takes out
+ * background that the drawing closes in, as under an arm. Only for a background colour that no drawing has.
+ */
+export function cutout(drawing: Pixels, holes = false): Cutout | undefined {
   const ground = backgroundOf(drawing);
   const far = distances(drawing, ground);
-  const reached = walk(far, drawing.width);
+  const reached = walk(far, drawing.width, holes);
   const removed = reached.length / far.length;
   if (removed < LEAST || removed > MOST) return undefined;
   const picture = lift(drawing, soften(far, reached, drawing.width), ground);

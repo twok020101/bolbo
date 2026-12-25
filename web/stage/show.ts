@@ -1,10 +1,11 @@
 /** Plays one telling: brings the puppets on and off, and turns the card. */
 
-import type { Move, Stage } from '../../shared/story.ts';
-import type { Telling } from '../../shared/telling.ts';
+import type { Actor, Move, Stage } from '../../shared/story.ts';
+import type { Look, Telling } from '../../shared/telling.ts';
 import { actor, loaded, make, stand } from './actor.ts';
 import { captions } from './captions.ts';
 import { card } from './card.ts';
+import type { Puppets } from './cast.ts';
 import type { Cutout } from './cutout.ts';
 import { move, moves } from './motion.ts';
 import { swayOf } from './sway.ts';
@@ -35,8 +36,26 @@ const READ = 1.1;
 /** Long enough ago that the move is over. */
 const DONE = -10;
 
+/** How much taller or shorter someone gets. When one towers, the other shrinks: there is no room above. */
+const SIZE = { towering: { self: 1.06, other: 0.74 }, small: { self: 0.7, other: 1.08 } } as const;
+
+/** People grow and shrink with what the teller thinks of them. Things stay as they are. */
+function sized(a: Actor, look: Look | undefined): Actor {
+  if (!look || !a.rod) return a;
+  let { h } = a;
+  for (const [id, size] of Object.entries(look.size))
+    if (size) h *= SIZE[size][id === a.id ? 'self' : 'other'];
+  return { ...a, h };
+}
+
 /** `posed`: whoever opens the video without waiting for a word is already standing there. */
-export function show({ set, plate }: Boards, telling: Telling, stage: Stage, posed: boolean): Show {
+export function show(
+  { set, plate }: Boards,
+  telling: Telling,
+  stage: Stage,
+  posed: boolean,
+  owned?: Puppets,
+): Show {
   const { scenes, cues: planned, captions: chunks } = timeline(telling, stage);
   const opens = ({ scene, actor, move: name }: Cue) =>
     scene === 0 && moves[name].kind === 'in' && !scenes[0]?.actors[actor]?.on;
@@ -56,7 +75,9 @@ export function show({ set, plate }: Boards, telling: Telling, stage: Stage, pos
     if (!scene) return [];
     const built = casts[i];
     if (built) return built;
-    const puppets = scene.actors.map((a) => (a === CARD && own ? stand(a, own.el) : actor(telling.story, a)));
+    const puppets = scene.actors.map((a) =>
+      a === CARD && own ? stand(a, own.el) : actor(telling.story, sized(a, telling.look), owned),
+    );
     for (const puppet of puppets) puppet.hidden = true;
     const place = make('div', 'scene', ...puppets);
     place.toggleAttribute('data-mirror', scene.mirror);

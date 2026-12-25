@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import sample from '../../shared/sample-telling.json';
 import sampleVoice from '../../shared/sample-voice.mp3?url';
-import type { Film, Telling } from '../../shared/telling.ts';
+import type { Film, Mood, Telling } from '../../shared/telling.ts';
 import { ANSWER } from '../../shared/telling.ts';
 import { loadStage, pictureOf } from '../stage/files.ts';
 import { sharedAudio } from '../stage/player.ts';
@@ -42,8 +42,13 @@ async function filmOf(name: string): Promise<Film> {
   const [part = '', scene = ''] = name.split('/');
   if (name === 'sample') return [await sampleTelling()];
   if (name === 'family') return familyFilm(await sampleTelling());
+  // What scripts/try-looks.ts made, served beside the page while someone looks at it.
+  if (part === 'look') return [await (await fetch(`/looks/${scene}.json`)).json()];
+  const mood = asked.get('mood') as Mood | null;
   const [id = '', failed] = scene.split(':');
-  return sceneFilm(await loadStage(STORY, Number(part)), Number(part), id, !failed);
+  const film = sceneFilm(await loadStage(STORY, Number(part)), Number(part), id, !failed);
+  if (mood) for (const telling of film) telling.look = { mood, size: {} };
+  return film;
 }
 
 /** Every scene of every part, as names for `filmOf`. */
