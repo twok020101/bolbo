@@ -14,6 +14,9 @@ export const PIECE_BYTES = 1_000_000;
 /** The longest video at 8 KB a second. Anyone can fill our storage with these, so there is little room above it. */
 export const VOICE_BYTES = 1_250_000;
 
+/** Of someone's speech, to make a voice like theirs. Sarvam takes 5 to 15, and the ends are cut at whole frames. */
+export const SAMPLE = { least: 5.5, most: 14 };
+
 /** Silence after an answer, so the drawing has time on screen. */
 export const TAIL = 4;
 

@@ -81,7 +81,7 @@ flowchart LR
 
 **Safe to retry**
 - The browser makes the telling's id. Sending the same request twice never pays twice **[tested]**.
-- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries.
+- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries. What serves everyone, such as captions in another language, gets 3 new ones each day.
 - If the connection drops, only the missing piece is sent again, from the phone's memory.
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
@@ -140,7 +140,7 @@ flowchart LR
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
 - A book someone brings stays on their phone until they say yes to sending it, once for each book. The marks and the place never leave it. "Delete everything" also removes what they sent.
 - Sarvam gets the voice and words, the pages that someone asks to translate, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
-- **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once.
+- **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once, stops one that is still being made, and is never refused for doing too much. Phones ask again each time before they play one.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
 - "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.

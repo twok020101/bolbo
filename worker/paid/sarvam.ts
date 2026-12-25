@@ -145,7 +145,7 @@ const Cloned = z.object({ audio_b64: z.string().min(1) });
 
 /**
  * Says up to 1,000 letters in the voice of `sample`: 5 to 15 s of one person. It speaks faster when that would take
- * longer than `most` seconds. The sample goes along each time, so Sarvam keeps no voice of anyone.
+ * longer than `most` seconds, or than the sample if that is longer. The sample goes along each time, so Sarvam keeps no voice of anyone.
  */
 export async function speakLike(
   ticket: Ticket,

@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Refusal, TellingView } from '../../shared/api.ts';
 import { LIKENESS, TRANSLATED_SINCE } from '../../shared/consent.ts';
 import { owned } from '../../worker/db/tellings.ts';
@@ -13,7 +13,6 @@ import { Browser, filesOf, person, told } from './helpers.ts';
 
 /** A telling in another language, in a voice like its teller's. Only if they allow it, and for as long as they do. */
 
-/** Two breaths: the first two sentences belong together. */
 const said = {
   words: [
     ...spread('तो दो भाई थे।', 0.5, 2),
@@ -100,34 +99,82 @@ describe('a voice like the teller’s', () => {
     expect((await listen(teller, id)).status).toBe(200);
   });
 
+  /** Makes it with a bucket where they change their mind just before a file of this name is written. */
+  async function makeWhile(id: string, name: string, change: () => Promise<number>) {
+    const row = await owned(env.DB, teller.id, id);
+    if (!row) throw new Error('No telling');
+    const read: string[] = [];
+    const MEDIA = new Proxy(env.MEDIA, {
+      get(media, does) {
+        if (does === 'get')
+          return (key: string) => {
+            read.push(key);
+            return media.get(key);
+          };
+        if (does === 'put')
+          return async (key: string, ...rest: [ArrayBuffer]) => {
+            if (key.includes(name)) expect(await change()).toBe(204);
+            return media.put(key, ...rest);
+          };
+        return Reflect.get(media, does).bind(media);
+      },
+    });
+    await makeVoice({ ...env, MEDIA } satisfies Bindings, row, 'en').catch(() => undefined);
+    return read;
+  }
+
   it.each([
     ['taken back', (id: string) => allow(teller, id, 0)],
     ['deleted', (id: string) => teller.status('DELETE', `/api/tellings/${id}`)],
   ])('leaves nothing behind when it is %s while it is being made', async (_, stop) => {
     const id = await allowed();
-    const row = await owned(env.DB, teller.id, id);
-    if (!row) throw new Error('No telling');
-    // The answer of Sarvam comes after they have changed their mind.
-    const bindings: Bindings = {
-      ...env,
-      MEDIA: new Proxy(env.MEDIA, {
-        get(media, name) {
-          if (name !== 'put') return Reflect.get(media, name).bind(media);
-          return async (key: string, ...rest: [ArrayBuffer]) => {
-            if (key.includes('voice-')) await stop(id);
-            return media.put(key, ...rest);
-          };
-        },
-      }),
-    };
-    await makeVoice(bindings, row, 'en').catch(() => undefined);
+    await makeWhile(id, 'voice-', () => stop(id));
+    expect(await paidFrom('voices')).toBeGreaterThan(0);
     expect(await made(id)).toEqual([]);
+  });
+
+  it('sends nothing of their voice when they take it back while the captions are made', async () => {
+    const id = await allowed();
+    const read = await makeWhile(id, 'subtitles-', () => allow(teller, id, 0));
+    expect(read.filter((key) => key.endsWith('voice.mp3'))).toEqual([]);
+    expect(await paidFrom('voices')).toBe(0);
+  });
+
+  it('can always be taken back, also from a network with many hearts', async () => {
+    const id = await allowed();
+    for (let i = 0; i < 70; i++) await teller.status('PUT', `/api/tellings/${id}/heart`);
+    expect(await teller.status('PUT', `/api/tellings/${id}/heart`)).toBe(429);
+    expect(await allow(teller, id, 0)).toBe(204);
+  });
+
+  it('is asked for again by every phone, because it may be taken back', async () => {
+    const id = await allowed();
+    await make(teller, id);
+    const kept = async (name: string) =>
+      (await teller.send('GET', `/api/media/${id}/${name}`)).headers.get('cache-control');
+    expect(await kept('voice-en')).toBe('private, no-cache');
+    expect(await kept('voice')).toBe('private, max-age=300');
+  });
+
+  it('keeps to the times of the original when it has more to say than time', async () => {
+    const many = 'ना '.repeat(60).trim();
+    const words = [0, 9, 18].flatMap((at) => spread(`${many}।`, at, at + 8.5));
+    const lines = [{ from: 0, to: words.length - 1, scene: 'book' }];
+    const id = await posted({ said: { words, lines }, audio: { secs: 30 }, mp3: silence(30) });
+    await allow(teller, id);
+    expect((await make(teller, id)).status).toBe(204);
+    const voice = new Uint8Array(await (await listen(teller, id)).arrayBuffer());
+    expect(mp3Seconds(voice)).toBeCloseTo(30, 0);
   });
 
   it.each([
     ['was typed, and read by Bolbo', { audio: { secs: 12, voice: 'bolbo' as const } }],
     ['is from before its teller knew of other languages', { consent: TRANSLATED_SINCE - 1 }],
     ['is not finished', { finished: false, audience: 'me' as const }],
+    [
+      'is too short to sound like anyone',
+      { said: { words: spread('तो दो भाई थे।', 0, 5), lines: [{ from: 0, to: 3, scene: 'book' }] } },
+    ],
   ])('cannot be allowed for a telling that %s', async (_, options) => {
     const id = await posted(options);
     expect(await allow(teller, id)).toBe(400);
@@ -136,14 +183,6 @@ describe('a voice like the teller’s', () => {
   it('is not made in the language of the telling, or in one we do not have', async () => {
     const id = await allowed();
     for (const lang of ['hi', 'fr']) expect(await why(await make(teller, id, lang))).toEqual([404, 'gone']);
-  });
-
-  it('needs five seconds of their voice', async () => {
-    const short = { words: spread('तो दो भाई थे।', 0, 3), lines: [{ from: 0, to: 3, scene: 'book' }] };
-    const id = await posted({ said: short, audio: { secs: 3 }, mp3: silence(3) });
-    await allow(teller, id);
-    expect(await why(await make(teller, id))).toEqual([502, 'failed']);
-    expect(await made(id)).toEqual([]);
   });
 
   it.each(['refused', 'broken'] as const)(
@@ -158,19 +197,60 @@ describe('a voice like the teller’s', () => {
     },
   );
 
+  it.each([
+    ['the voice', ['clone']],
+    ['the captions it says', ['sarvam-105b', 'sarvam-105b-conversations']],
+  ] as const)('gets three new tries the next day when %s failed', async (_, services) => {
+    const id = await allowed();
+    for (const service of services) trouble.set(service, 'refused');
+    for (let i = 0; i < 3; i++) expect((await make(teller, id)).status).toBe(502);
+    trouble.clear();
+    expect((await make(teller, id)).status).toBe(502);
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 24 * 3600_000 });
+    expect((await make(teller, id)).status).toBe(204);
+    vi.useRealTimers();
+  });
+
   it('stops when its own pot is empty, and leaves the others alone', async () => {
     const id = await allowed();
-    await env.DB.prepare(`UPDATE pots SET day_used=day_cap WHERE id='sarvam:voices'`).run();
+    await env.DB.prepare(`UPDATE pots SET total_used=total_cap WHERE id='sarvam:voices'`).run();
     expect(await why(await make(teller, id))).toEqual([429, 'full']);
     expect((await teller.send('POST', `/api/tellings/${id}/subtitles/en`)).status).toBe(200);
   });
 });
 
 describe('what is said in one breath', () => {
-  it('is whole sentences until six seconds are full, each with the time until the next', () => {
-    expect(breathsOf(said, 12)).toEqual([
-      { text: 'तो दो भाई थे। बड़ा वाला हमेशा किताब लेकर बैठा रहता था।', at: 0.5, until: 7.5 },
-      { text: 'छोटा मौका मिलते ही भाग जाता।', at: 7.5, until: 12 },
-    ]);
+  const at = (...starts: number[]) => ({ words: starts.map((s) => ({ w: `${s}।`, s, e: s + 1 })) });
+  it.each([
+    [
+      'sentences until eight seconds are full',
+      at(1, 4, 8, 10, 14),
+      20,
+      [
+        [1, 10],
+        [10, 20],
+      ],
+    ],
+    [
+      'no short one at the end',
+      at(0, 9, 15),
+      18,
+      [
+        [0, 9],
+        [9, 18],
+      ],
+    ],
+    [
+      'a pause counts, because it leaves time',
+      at(0, 12),
+      24,
+      [
+        [0, 12],
+        [12, 24],
+      ],
+    ],
+    ['everything, when there is little', at(0, 3, 5), 7, [[0, 7]]],
+  ])('is %s', (_, words, secs, expected) => {
+    expect(breathsOf(words, secs).map(({ at, until }) => [at, until])).toEqual(expected);
   });
 });

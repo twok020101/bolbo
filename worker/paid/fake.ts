@@ -274,7 +274,9 @@ async function speakLike(form: FormData, signal: RequestInit['signal']): Promise
   const secs = sample instanceof Blob ? mp3Seconds(new Uint8Array(await sample.arrayBuffer())) : null;
   if (!secs || secs < 5 || secs > 15 || !text || text.length > 1000)
     return new Response(null, { status: 422 });
-  const hums = Math.min(text.split(/\s+/).length, Math.floor(Number(form.get('max_audio_duration')) / 0.432));
+  // It lets the clip be as long as its sample, whatever the limit.
+  const most = Math.max(secs, Number(form.get('max_audio_duration')));
+  const hums = Math.min(text.split(/\s+/).length, Math.floor(most / 0.432));
   return Response.json({ request_id: 'fake', audio_b64: HUM.repeat(Math.max(1, hums)) });
 }
 

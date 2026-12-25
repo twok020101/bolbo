@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
 import { type Book, chapterOf } from '../../shared/book.ts';
-import { likenessWords } from '../../shared/consent.ts';
+import { hasOwnVoice, likenessWords } from '../../shared/consent.ts';
 import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { Choices } from '../design/parts/slip.tsx';
@@ -123,7 +123,7 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
           </p>
         </>
       )}
-      {mine && view.readable && telling.audio.voice === 'own' && (
+      {mine && view.readable && hasOwnVoice(telling) && (
         <>
           {!likeness && <p>{likenessWords[lang]}</p>}
           <TextButton onClick={() => onAllow(!likeness)}>{likeness ? say.forbid : say.allow}</TextButton>

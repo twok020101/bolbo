@@ -91,6 +91,8 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
   };
   /** Brings this up on the page. The same button again puts it down. */
   const open = (what: 'links' | 'language') => () => {
+    // A voice that arrives now would close the page and play.
+    if (what === 'links') voice.hear(voice.now);
     if (sheet === what) return player.current?.play();
     player.current?.pause();
     setSheet(what);

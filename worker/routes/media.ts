@@ -28,7 +28,8 @@ media.get('/:id/:file{voice|voice-[a-z]+|picture|cast-[a-z]+}', async (c) => {
   const telling = await visible(c.env.DB, myId(c), c.req.param('id'));
   const name = c.req.param('file');
   // Nobody hears a made voice once its teller has taken back the permission, even if deleting it failed.
-  if (!telling || (name.startsWith('voice-') && !telling.likeness)) return refuse(c, 'gone');
+  const isMade = name.startsWith('voice-');
+  if (!telling || (isMade && !telling.likeness)) return refuse(c, 'gone');
   const key = folder(telling.id) + fileOf(name);
   const isHead = c.req.method === 'HEAD';
   // The feed asks for whole voices, and then one trip to R2 is enough. Others need the size or the etag first.
@@ -41,7 +42,8 @@ media.get('/:id/:file{voice|voice-[a-z]+|picture|cast-[a-z]+}', async (c) => {
     'accept-ranges': 'bytes',
     etag: file.httpEtag,
     // Nobody between us and the phone may keep it. The phone asks again each time, unless it is public.
-    'cache-control': telling.public ? 'private, max-age=300' : 'private, no-cache',
+    // It also asks for a made voice, because its teller may have taken that back.
+    'cache-control': telling.public && !isMade ? 'private, max-age=300' : 'private, no-cache',
   });
   if (c.req.header('if-none-match')?.includes(file.httpEtag))
     return new Response(null, { status: 304, headers });

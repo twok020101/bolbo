@@ -493,6 +493,31 @@ test.describe('a voice like the teller’s', () => {
     await expect(byline(page)).not.toContainText(say.likeness('Asha', false));
   });
 
+  test('does not break in on someone who went on to something else', async ({ page }) => {
+    const id = await allowed();
+    let arrive = () => {};
+    const waiting = new Promise<void>((resolve) => {
+      arrive = resolve;
+    });
+    await page.route('**/voices/**', async (route) => {
+      await waiting;
+      await route.fulfill({ status: 204 });
+    });
+    await open(page, `/t/${id}`, []);
+    await lands(page, 'Asha');
+    await link(page, say.language).click();
+    await hear(page, 'English').click();
+    await expect(reel(page).getByRole('status')).toHaveText(say.speaking);
+    await link(page, say.more).click();
+    await choose(page, say.report);
+    const arrived = page.waitForResponse('**/voices/**');
+    arrive();
+    await arrived;
+    await page.waitForTimeout(500);
+    await expect(reel(page).getByRole('alert')).toContainText(say.sure.report);
+    await expect(byline(page)).not.toContainText(say.likeness('Asha', false));
+  });
+
   test('is the teller’s to allow and to take back', async ({ page, baseURL }) => {
     const me = await teller('Kabir', baseURL, page.request);
     const mine = await me.tell({ secs: 8, voice: 'own', audience: 'everyone' });
@@ -512,6 +537,12 @@ test.describe('a voice like the teller’s', () => {
     await expect(voices(page)).toHaveCount(0);
     await expect(byline(page)).not.toContainText(say.likeness('', true));
     expect((await page.request.get(voice)).status()).toBe(404);
+
+    // Allowed again, it still begins with the real one.
+    await link(page, say.language).click();
+    await choose(page, say.allow);
+    await expect(hear(page, say.realVoice)).toHaveAttribute('aria-pressed', 'true');
+    await expect(byline(page)).not.toContainText(say.likeness('', true));
 
     // Nobody can allow it for someone else.
     await swipe(page);

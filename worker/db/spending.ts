@@ -89,10 +89,10 @@ export async function releaseStep(
     .run();
 }
 
-/** Voices that were deleted can be made again, as long as there are tries left. */
+/** Voices that were deleted can be made again, as long as there are tries left. One that is being made goes on. */
 export async function forgetVoices(db: D1Database, telling: string): Promise<void> {
   await db
-    .prepare(`UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE 'voice-%'`)
+    .prepare(`UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE 'voice-%' AND done=1`)
     .bind(telling)
     .run();
 }

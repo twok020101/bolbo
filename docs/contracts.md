@@ -34,7 +34,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
-- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, a breath at a time, each at the time of the original, so everything else about the telling holds for it too. Only while `tellings.likeness` is over 0.
+- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
 - `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
@@ -79,7 +79,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
 | `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
-| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling in their own voice |
+| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice |
 | `POST /api/tellings/:id/voices/:lang` | see | Makes that voice now if it has to be. Then it is at `/api/media/:id/voice-<lang>`. 404 when its teller hasn't allowed it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |

@@ -62,13 +62,50 @@ it('lets a clip that is too long finish, and is itself never too long to read', 
   ).toBe(40);
 });
 
-it('leaves out what is not sound: titles, and a frame that says how long the clip was', () => {
-  const xing = [...VOICE.slice(0, 36), ...new TextEncoder().encode('Xing'), ...VOICE.slice(40)];
-  const title = [...new TextEncoder().encode('ID3'), 4, 0, 0, 0, 0, 0, 5, 1, 2, 3, 4, 5];
-  const tag = [...new TextEncoder().encode('TAG'), ...new Array(125).fill(32)];
-  const file = joinMp3s([{ at: 0, mp3: joined(title, xing, hum(7), tag).buffer }], 0.048);
-  expect(new Uint8Array(file ?? new ArrayBuffer())).toEqual(joined(hum(7), VOICE));
-  expect(mp3Seconds(new Uint8Array(file ?? new ArrayBuffer()))).toBeCloseTo(0.048);
+const text = (letters: string) => [...new TextEncoder().encode(letters)];
+const bytesOf = (file: ArrayBuffer | null) => new Uint8Array(file ?? new ArrayBuffer());
+
+it('leaves out what is not sound: titles, stray bytes, half a frame, and one that says how long the clip was', () => {
+  const xing = [...VOICE.slice(0, 36), ...text('Xing'), ...VOICE.slice(40)];
+  const title = [...text('ID3'), 4, 0, 0, 0, 0, 0, 5, 1, 2, 3, 4, 5];
+  const tag = [...text('TAG'), ...new Array(125).fill(32)];
+  const half = VOICE.slice(0, 90);
+  for (const mp3 of [
+    joined(title, xing, hum(7), VOICE, tag),
+    joined([0], hum(7), VOICE, half),
+    joined(hum(7), VOICE, [1, 2]),
+  ])
+    expect(bytesOf(joinMp3s([{ at: 0, mp3: mp3.buffer }], 0.024)).subarray(0, VOICE.length)).toEqual(
+      joined(hum(7)),
+    );
+  expect(
+    mp3Seconds(bytesOf(joinMp3s([{ at: 0, mp3: joined(title, xing, hum(7), VOICE).buffer }], 0.048))),
+  ).toBeCloseTo(0.048);
+});
+
+it('does not join clips that a player can’t play as one', () => {
+  const slower = joined(PIECE, PIECE).buffer;
+  const clip = joined(VOICE, VOICE).buffer;
+  expect(
+    joinMp3s(
+      [
+        { at: 0, mp3: clip },
+        { at: 1, mp3: slower },
+      ],
+      2,
+    ),
+  ).toBeNull();
+  // Another bitrate is fine.
+  const better = joined(frame([0xff, 0xfb, 0x94, 0xc4], 384)).buffer;
+  expect(
+    joinMp3s(
+      [
+        { at: 0, mp3: clip },
+        { at: 0.048, mp3: better },
+      ],
+      0.072,
+    )?.byteLength,
+  ).toBe(2 * 192 + 384);
 });
 
 it('makes nothing from a clip that is no MP3', () => {

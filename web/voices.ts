@@ -35,11 +35,10 @@ export function useVoice({ telling, likeness }: TellingView, isNear: boolean): V
       () => setChosen(next),
     );
   };
-  useEffect(() => {
-    if (isNear) hear(AS_TOLD);
-  }, [isNear]);
-
   // The teller may take it back while someone listens.
+  useEffect(() => {
+    if (wanted !== AS_TOLD && (isNear || !likeness)) hear(AS_TOLD);
+  }, [isNear, likeness]);
   const now = likeness ? chosen : AS_TOLD;
   const spoken = useMemo(
     () =>
