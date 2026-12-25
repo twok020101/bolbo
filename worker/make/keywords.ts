@@ -12,6 +12,10 @@ export const bare = (text: string) =>
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim();
 
+/** Without the punctuation around it. */
+export const trimmed = (text: string) =>
+  text.normalize('NFC').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, '');
+
 /** The scene whose key words come up most. A sentence without any stays in the scene before it. */
 export function linesByKeywords(words: Word[], scenes: SceneWords[]): Line[] {
   const sentences = splitSentences(words);

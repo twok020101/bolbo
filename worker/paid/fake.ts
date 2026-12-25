@@ -13,6 +13,8 @@ export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
 
 /** Tests set what goes wrong here, and clear it afterwards. */
 export const trouble = new Map<Service, Trouble>();
+/** 105B is always confused by a question that holds one of these words, so that a test can spoil one of several. */
+export const confusing = new Set<string>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
@@ -87,17 +89,20 @@ const completion = (content: string, finish_reason: string) => ({
 
 async function answer(body: Chat, signal: RequestInit['signal']): Promise<Response> {
   // 105B really did this: blank lines until it ran out of tokens.
-  const wrong = await inTrouble(body.model, signal, completion('\n'.repeat(body.max_tokens), 'length'));
+  const broken = completion('\n'.repeat(body.max_tokens), 'length');
+  const wrong = await inTrouble(body.model, signal, broken);
   if (wrong) return wrong;
 
   const { properties } = body.response_format.json_schema.schema;
-  const said: Record<string, string> = JSON.parse(body.messages.at(-1)?.content ?? '{}');
+  const question = body.messages.at(-1)?.content ?? '{}';
+  if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
+  const said: Record<string, string> = JSON.parse(question);
   const reply =
     'kind' in properties
       ? findThing(said.answer ?? '')
       : 'big_brother' in properties
         ? BROTHERS
-        : scenesInOrder(properties);
+        : (inAnotherLanguage(said, Object.keys(properties)) ?? scenesInOrder(properties));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -123,6 +128,28 @@ function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
       choices[Math.floor((i / lines.length) * (choices.length - 1))],
     ]),
   );
+}
+
+const LETTERS: Record<string, string> = {
+  hindi: 'कखगचजटडतदनपबमयरलवसह',
+  english: 'abcdefghijklmnopqrstuvwxyz',
+  tamil: 'கசடதபமயரலவழளறன',
+};
+
+/** Other letters for each word, as long as it was, so that a page looks like one in that language. */
+const madeUp = (text: string, letters: string): string =>
+  text.replace(
+    /[\p{L}\p{M}]/gu,
+    (letter) => letters[(letter.codePointAt(0) ?? 0) % letters.length] ?? letter,
+  );
+
+/** For fields such as `line_3_in_tamil` and `meaning_in_hindi`. Null when the question isn't about a book. */
+function inAnotherLanguage(said: Record<string, string>, fields: string[]): Record<string, string> | null {
+  const answers = fields.map((field) => {
+    const [, what = '', language = ''] = field.match(/^(line_\d+|meaning)_in_([a-z]+)$/) ?? [];
+    return [field, madeUp(said[what] ?? said.word ?? '', LETTERS[language] ?? '')];
+  });
+  return answers.every(([, answer]) => answer) ? Object.fromEntries(answers) : null;
 }
 
 const THINGS: Record<string, [english: string, kind: string]> = {
