@@ -12,6 +12,7 @@ import { watchable } from '../worker/make/watchable.ts';
 import { ask, chances, MODELS, transcribe } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import {
+  howBigHeIs,
   howItFeels,
   type Look,
   newLookOf,
@@ -21,13 +22,14 @@ import {
   whichScenes,
 } from '../worker/prompts.ts';
 
-/** `moods`, `size` and `seen` are what a right answer has. In `seen`, `|` is "or". Without `moods`, none is strong. */
+/** `moods`, `size` and `seen` are what a right answer has. In `seen`, `|` is "or". Without `moods`, it is plain. */
 type Example = {
   id: string;
   part: number;
   text: string;
   moods: string[];
-  size?: Partial<Record<keyof Look, string>>;
+  /** Of the big brother. */
+  size?: string;
   seen?: string[];
   castOf?: string;
   speaker?: string;
@@ -43,7 +45,7 @@ mkdirSync(folder, { recursive: true });
 /** It draws nothing that could cost more than this in all, in dollars. */
 const MOST_DOLLARS = 0.2;
 const DOLLARS_A_SHEET = 0.02;
-/** Under this, no feeling is strong enough to change the stage. */
+/** Under this, no feeling is strong enough to change the stage, or anyone's size. */
 const STRONG = 0.5;
 let dollars = 0;
 
@@ -125,16 +127,26 @@ async function readAloud({ text, speaker, pace }: Example): Promise<Buffer> {
   return Buffer.from(audios[0] ?? '', 'base64');
 }
 
-type Decided = { mood: string; feelings: Record<string, number>; look: Look };
+type Chances = Record<string, number>;
+type Decided = { mood: string; size: string; feelings: Chances; sizes: Chances; look: Look };
+
+async function howLikely(text: string, questions: Record<string, string>): Promise<Chances> {
+  const found = await chances(sarvam(), { telling: text }, questions);
+  return Object.fromEntries(Object.keys(questions).map((id, i) => [id, Number((found[i] ?? 0).toFixed(2))]));
+}
+
+const likeliest = (found: Chances, otherwise: string): string => {
+  const [id = '', chance = 0] = Object.entries(found).sort(([, a], [, b]) => b - a)[0] ?? [];
+  return chance < STRONG ? otherwise : id;
+};
 
 async function decide({ text }: Example): Promise<Decided> {
-  const [found, look] = await Promise.all([
-    chances(sarvam(), { telling: text }, howItFeels),
+  const [feelings, sizes, look] = await Promise.all([
+    howLikely(text, howItFeels),
+    howLikely(text, howBigHeIs),
     askNow(whichLook(text)),
   ]);
-  const feelings = Object.fromEntries(Object.keys(howItFeels).map((mood, i) => [mood, found[i] ?? 0]));
-  const [mood = 'plain', chance = 0] = Object.entries(feelings).sort(([, a], [, b]) => b - a)[0] ?? [];
-  return { mood: chance < STRONG ? 'plain' : mood, feelings, look };
+  return { mood: likeliest(feelings, 'plain'), size: likeliest(sizes, 'usual'), feelings, sizes, look };
 }
 
 let asked = 0;
@@ -145,15 +157,14 @@ function check(what: string, isRight: boolean): void {
   else console.log(`  wrong: ${what}`);
 }
 
-function score({ moods, size, seen }: Example, { mood, look }: Decided): void {
-  const fits = moods.length ? moods.includes(mood) : mood === 'plain';
-  check(`mood ${mood}, not ${moods.join(' or ') || 'plain'}`, fits);
-  for (const [who, expected] of Object.entries(size ?? {})) {
-    const { size: given } = look[who as keyof Look];
-    check(`${who} is ${given}, not ${expected}`, given === expected);
-  }
-  const all = JSON.stringify(look).toLowerCase();
-  for (const word of seen ?? []) check(`no ${word}`, new RegExp(word).test(all));
+function score(example: Example, { mood, size, look }: Decided): void {
+  const moods = example.moods.length ? example.moods : ['plain'];
+  check(`mood ${mood}, not ${moods.join(' or ')}`, moods.includes(mood));
+  if (example.size) check(`the big brother is ${size}, not ${example.size}`, size === example.size);
+  const all = Object.values(look)
+    .map(({ heard: _, ...seen }) => JSON.stringify(seen).toLowerCase())
+    .join();
+  for (const word of example.seen ?? []) check(`no ${word}`, new RegExp(word).test(all));
 }
 
 /** Everything the stage needs to play an example: the puppets, the voice, its words and its scenes. */
@@ -196,6 +207,7 @@ for (const example of read<Example[]>('../tests/looks.json')) {
   try {
     const decided = await onceJson(`${name}.look.json`, () => decide(example));
     console.log(`  ${decided.mood} ${JSON.stringify(decided.feelings)}`);
+    console.log(`  ${decided.size} ${JSON.stringify(decided.sizes)}`);
     for (const [who, seen] of Object.entries(decided.look)) console.log(`  ${who}: ${JSON.stringify(seen)}`);
     score(example, decided);
     if (wanted.includes(example.id) || wanted.includes(example.castOf ?? '')) {

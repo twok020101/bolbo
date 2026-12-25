@@ -56,22 +56,31 @@ Never add a thing that they didn't mention. ${ONLY_SPEECH}`,
   };
 }
 
-/** How does the whole telling feel? The one that is most likely wins. Asked of Prism. */
+/** How does the whole telling feel? The likeliest one wins. Asked of Prism. */
 export const howItFeels = {
-  funny: 'Is this told as a joke, making fun of someone or of the teller, to make people laugh?',
-  scary: 'Is this told with fear, so that people feel dread or are afraid of someone?',
-  tender: 'Is this told with love and longing, like a dear memory of long ago?',
+  funny: 'Is this told to make people laugh, by joking, exaggerating or making fun of someone?',
+  scary: 'Is the teller frightened here, so that people feel dread?',
+  tender: 'Is this a dear memory, told softly and with love, without jokes, fear or excitement?',
   sad: 'Is this told with sorrow, pity or loneliness?',
   exciting: 'Is this told like an adventure or a match, fast and full of energy?',
 };
 
+/** What does the teller make of the big brother? It decides how big he is. Asked of Prism. */
+export const howBigHeIs = {
+  towering: 'Is the teller afraid of the big brother?',
+  small: 'Does the teller laugh at the big brother or feel sorry for him?',
+};
+
+/** Without “in English” in their names, some of these came back in Hindi. */
+const english = z.string().refine((text) => /^[\w\s,.;:'’()/-]+$/.test(text));
+
 /** A character of the story, as this teller sees them. */
 const Seen = z.strictObject({
-  clothes: z.string(),
-  hair: z.string(),
-  face: z.string(),
-  extra: z.string(),
-  size: z.enum(['towering', 'usual', 'small']),
+  heard: z.string(),
+  clothes_in_english: english,
+  hair_in_english: english,
+  face_in_english: english,
+  extra_in_english: english,
 });
 export type Seen = z.infer<typeof Seen>;
 
@@ -82,32 +91,38 @@ export type Look = z.infer<typeof Look>;
 export function whichLook(telling: string): Question<Look> {
   return {
     system: `Someone read a story about two brothers in a hostel, the big one 14 and the little one 9, and retold it aloud \
-in their own way. An artist will draw both brothers the way this teller sees them. Describe each brother in plain English:
-- clothes: every piece he wears on his body and feet, each with its colour, 4 to 14 words
-- hair: 2 to 6 words
-- face: eyes, eyebrows and expression, 3 to 9 words
-- extra: what he wears on his head, eyes, neck or shoulders, such as glasses, a cap or a shawl, or "nothing"
-- size: small if the teller laughs at him or pities him, towering if the teller is afraid of him, or else usual
-Take everything the teller says about how he looks, with the same colours. Where they say nothing, choose something \
-that fits their place and time: a village, a city, long ago or today. Never leave a colour out, and never give the two \
-brothers the same colours. Only things that can be seen: no feelings, no places, no names, no real people, no gods, no \
-weapons. ${ONLY_SPEECH}`,
+in their own way. The one who says “I” is the little brother. An artist will draw both brothers the way this teller sees \
+them. For each brother:
+- heard: every word of the teller about how he looks or what he wears, copied exactly, or "none"
+- clothes_in_english: what he wears on his body and feet, each piece with its colour, 4 to 14 words
+- hair_in_english: 2 to 6 words
+- face_in_english: his eyes, eyebrows and expression, 3 to 9 words
+- extra_in_english: glasses, a cap, a shawl or a scarf, with its colour, or "none"
+Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
+Then fill what is missing with something that fits the teller's place and time: a village, a city, long ago or today. \
+Give every piece of clothing a colour, and never the same colours to both brothers. Only things that can be seen. \
+No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
     said: { telling },
     answer: Look,
-    tokens: 320,
+    tokens: 480,
   };
 }
 
+/** What a character has on besides clothes. '' for “none”, and for “nothing on his head”. */
+const extraOf = (text: string) => text.replace(/(^|\W+(and|but|with)\s+)(none|nothing|no)\b.*$/i, '');
+
 /** Redraws one character's sheet of poses with another look. */
-export const newLookOf = ({ who, now }: Character, { clothes, hair, face, extra }: Seen) =>
-  `Give the boy in this picture a completely new look, the same in every pose.
-Replace his ${now.clothes} with: ${clothes}.
-Replace his ${now.hair} with: ${hair}.
-Replace his ${now.face} with: ${face}.
-${/^(nothing|none)?\W*$/i.test(extra) ? '' : `Add, clearly visible in every pose: ${extra}.\n`}\
+export const newLookOf = ({ who, now }: Character, seen: Seen) => {
+  const extra = extraOf(seen.extra_in_english);
+  return `Give the boy in this picture a completely new look, the same in every pose.
+Replace his ${now.clothes} with: ${seen.clothes_in_english}.
+Replace his ${now.hair} with: ${seen.hair_in_english}.
+Replace his ${now.face} with: ${seen.face_in_english}.
+${extra && `Add, clearly visible in every pose: ${extra}.\n`}\
 He is ${who}. Every figure is the same boy in the same new clothes and colours.
 Keep the number of figures, their places, poses and side views, and the plain light blue background. \
 Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
+};
 
 /** Asked of Prism before a telling goes to everyone. A yes to any of them holds it back. */
 export const isItHarmful = {
