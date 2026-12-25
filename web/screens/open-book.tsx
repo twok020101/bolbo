@@ -191,6 +191,8 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             )}
             {way && (
               <ArrivedSlip
+                book={book}
+                part={part}
                 way={way}
                 onGo={() => {
                   clear();

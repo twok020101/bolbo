@@ -234,7 +234,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 
 | To change | Open |
 | --- | --- |
-| A story's words, question or key words | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
+| A story's words, question or key words, or what happened so far | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
 | Where a section ends | `shared/sections.ts`, before the book is added |
 | What a book is asked, and in which words | `worker/prompts/book.ts`; `worker/make/prepare.ts` puts the answers together |
 | Bringing or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |

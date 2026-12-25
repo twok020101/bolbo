@@ -9,7 +9,7 @@ import { bringStage } from '../stage/files.ts';
  */
 
 /** A shelf book has all of it. */
-export type Lines = Pick<Cue, 'question'> & Partial<Pick<Cue, 'start' | 'last'>>;
+export type Lines = Pick<Cue, 'question'> & Partial<Pick<Cue, 'start' | 'last' | 'soFar'>>;
 
 const books = new Map<string, Book>();
 const lines = new Map<string, Lines>();

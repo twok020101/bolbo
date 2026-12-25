@@ -3,6 +3,10 @@
     "hi": "“इससे तुम क्या नतीजा निकालते हो?”",
     "en": "“What do you deduce from it?”"
   },
+  "soFar": {
+    "hi": "वॉटसन अपने पुराने दोस्त शरलॉक होम्स से मिलने आया है। होम्स के पास एक चिट्ठी है, जिस पर कोई नाम नहीं: आज रात कोई आएगा, शायद नक़ाब पहनकर।",
+    "en": "Watson is visiting his old friend Sherlock Holmes. Holmes has a letter with no name on it: someone will come tonight, perhaps in a mask."
+  },
   "start": {
     "hi": "एक रात वॉटसन अपने पुराने दोस्त के घर के सामने से गुज़र रहे थे…",
     "en": "One night Watson was passing his old friend’s house…"

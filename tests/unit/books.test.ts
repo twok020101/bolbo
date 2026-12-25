@@ -4,6 +4,7 @@ import {
   type Chapter,
   chapterOf,
   compareSpots,
+  nextSection,
   sectionsIn,
   sentencesOf,
 } from '../../shared/book.ts';
@@ -121,6 +122,18 @@ describe.each(tellable)('$id $n can be told, so it', ({ id, book, n, from }) => 
     }
     for (const line of [cue.start, cue.question].flatMap(Object.values)) expect(line).not.toMatch(/["'–—]/);
     for (const lang of langs) expect(cue.start[lang]).toMatch(/…$/);
+  });
+
+  it('says what happened so far, for whoever reads on from here', () => {
+    expect(cue.soFar !== undefined).toBe(nextSection(book, n) !== undefined);
+    if (!cue.soFar) return;
+    expect(cue.soFar.hi).toMatch(/^[^A-Za-z]+[।?]$/);
+    expect(cue.soFar.en).toMatch(/^[^\p{Script=Devanagari}"'–—]+[.?]$/u);
+    for (const line of Object.values(cue.soFar)) {
+      expect(line).toBe(line.normalize('NFC'));
+      // It lies over the page it is about.
+      expect(line.length).toBeLessThan(180);
+    }
   });
 
   it('asks for a thing', () => {

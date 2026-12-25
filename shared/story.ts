@@ -19,6 +19,8 @@ export type Part = Cue & {
 export type Cue = {
   /** The line it stops on. */
   last: Both;
+  /** The book until there, in a few words, for someone who comes from a video of it. Missing in an uploaded book. */
+  soFar?: Both;
   /** One way to begin: "So there were these two brothers…" */
   start: Both;
   /** Asked after the telling. The answer is one thing that can be drawn, never a person. */

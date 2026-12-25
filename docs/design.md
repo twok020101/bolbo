@@ -42,7 +42,7 @@ It must feel like a book. Everything that isn't the writer's words is a line abo
 - **A folded corner** is really folded: a small triangle of the page. One tap on Fold makes it, another takes it back.
 - **Letters**: four sizes, the language of the page, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
 - **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
-- Someone who comes from a video lands where it stopped. One slip says so, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
+- Someone who comes from a video lands where it stopped. One slip says so and tells the book until there in two or three sentences, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
 - An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
 - While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
