@@ -6,7 +6,7 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status, 25 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. On your own computer the captions, scenes and drawings are made-up samples, so it needs no keys and costs nothing. There is no music yet, only the script that makes it.
+> **Status, 25 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. On your own computer the captions, scenes and drawings are made-up samples, so it needs no keys and costs nothing.
 
 ## How it works
 
@@ -78,7 +78,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
-| `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04 |
+| `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
 
