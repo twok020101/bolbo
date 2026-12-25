@@ -1,4 +1,14 @@
-import { type Block, type Chapter, compareSpots, type Section, type Spot, sentencesOf } from './book.ts';
+import {
+  type Block,
+  type Book,
+  type Chapter,
+  chapterOf,
+  compareSpots,
+  type Section,
+  type Spot,
+  sectionsIn,
+  sentencesOf,
+} from './book.ts';
 import { countWords } from './sentences.ts';
 
 /**
@@ -77,6 +87,26 @@ export const sentencesBetween = (blocks: Block[], from: Spot, to: Spot): string[
   blocks
     .slice(from[0], to[0] + 1)
     .map((block, i) => sentencesOf(block).filter((_, j) => isBetween([from[0] + i, j], from, to)));
+
+/** Not a heading, a pause or a picture. */
+export const hasWords = ({ k }: Block) => k === 'p' || k === 'quote' || k === 'verse';
+
+/** The sentences of each paragraph, without headings and pauses. */
+export const paragraphsIn = (blocks: Block[], from: Spot = [0, 0], to: Spot = [blocks.length, 0]) =>
+  sentencesBetween(blocks, from, to).filter((sentences, i) => {
+    const block = blocks[from[0] + i];
+    return sentences.length > 0 && block && hasWords(block);
+  });
+
+/** The same for one section, from the blocks of its chapter. Empty when there is nothing in it to tell. */
+export function paragraphsOf(
+  book: Pick<Book, 'sections'>,
+  { n, from }: Section,
+  blocks: Block[],
+): string[][] {
+  const next = sectionsIn(book, chapterOf(n)).find((section) => section.n === n + 1);
+  return paragraphsIn(blocks, from, next?.from);
+}
 
 const wordsBetween = (blocks: Block[], from: Spot, to: Spot): number =>
   sentencesBetween(blocks, from, to)

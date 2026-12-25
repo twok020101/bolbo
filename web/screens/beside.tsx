@@ -1,5 +1,5 @@
 import type { TellingView } from '../../shared/api.ts';
-import { chapterOf, nextSection } from '../../shared/book.ts';
+import { type Book, chapterOf, nextSection } from '../../shared/book.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { OpenPage } from '../design/parts/laptop.tsx';
 import { Page } from '../design/parts/page.tsx';
@@ -21,16 +21,31 @@ type Props = {
 /** On a laptop: the words of this section beside its video, open at the end. */
 export function Beside(props: Props) {
   const book = bookOf(props.view.telling.story);
-  return book ? <Open key={book.id} book={book} {...props} /> : null;
+  if (!book) return null;
+  return book.closed ? (
+    <Closed book={book} fold={props.fold} />
+  ) : (
+    <Open key={book.id} book={book} {...props} />
+  );
 }
 
-function Open({
-  book,
-  view,
-  opened,
-  onOpen,
-  fold,
-}: Props & { book: NonNullable<ReturnType<typeof bookOf>> }) {
+/** Someone else's own book: only its name, and the way to the books that everyone can read. */
+function Closed({ book, fold }: { book: Book; fold: boolean }) {
+  const lang = useLang();
+  const { watch, open } = words[lang];
+  return (
+    <OpenPage from="start">
+      <article class="b-words b-page">
+        <h1>{book.title[lang]}</h1>
+        <p class="credit">{book.author[lang]}</p>
+        <p class="credit">{watch.closed}</p>
+      </article>
+      {fold && <Flap onClick={() => go({ at: 'books' })}>{open.read}</Flap>}
+    </OpenPage>
+  );
+}
+
+function Open({ book, view, opened, onOpen, fold }: Props & { book: Book }) {
   const lang = useLang();
   const say = words[lang];
   const { id, part: told } = view.telling;

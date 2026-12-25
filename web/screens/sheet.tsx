@@ -27,7 +27,7 @@ export function Links({ view: { telling, teller, mine, audience }, book, onNext,
   const lang = useLang();
   const say = words[lang];
   const { id, part } = telling;
-  const last = useCue(book.id, part)?.last[lang];
+  const last = useCue(book.id, part)?.last?.[lang];
   return (
     <>
       {last && (

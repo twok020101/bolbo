@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { type Book, type Chapter, chapterOf, sectionOf, sectionsIn } from '../shared/book.ts';
 import type { Both, Cue, Lang, Part } from '../shared/story.ts';
 import { isUpload } from '../shared/upload.ts';
-import { ownChapter, useOwnBooks } from './book/library.ts';
+import { ownBook, ownChapter, useOwnBooks } from './book/library.ts';
+import { closedBook, type Lines, linesOf } from './book/met.ts';
 import { chapterOfPart } from './retold.ts';
 import { loadStage } from './stage/files.ts';
 import { words } from './words.ts';
@@ -25,10 +26,11 @@ export const shortestFirst = (books: Book[]) => books.toSorted((a, b) => wordsIn
 /** The shortest first. */
 export const shelf: Book[] = shortestFirst(Object.values(books));
 
-/** A book on the shelf. The ones that people brought are only in `useBook`. */
-export const bookOf = (id: string): Book | undefined => books[`../stories/${id}/book.json`];
+/** Everything that has a name here. Only a `closed` one can't be opened. */
+export const bookOf = (id: string): Book | undefined =>
+  books[`../stories/${id}/book.json`] ?? ownBook(id) ?? closedBook(id);
 
-/** Undefined while we look for it on this phone. */
+/** One that can be opened. Undefined while we look for it on this phone. */
 export function useBook(id: string): Book | 'gone' | undefined {
   const own = useOwnBooks();
   if (!isUpload(id)) return bookOf(id) ?? 'gone';
@@ -66,8 +68,8 @@ export function useText(book: Book, chapter: number, lang: Lang): Text | 'gone' 
   return text;
 }
 
-/** What a telling of this section needs, for a screen that can do without it for a moment. */
-export function useCue(id: string, n: number): Cue | undefined {
+/** What is said around a telling of this section, for a screen that can do without it for a moment. */
+export function useCue(id: string, n: number): Lines | undefined {
   const [cue, setCue] = useState<Cue>();
   useEffect(() => {
     let left = false;
@@ -81,7 +83,7 @@ export function useCue(id: string, n: number): Cue | undefined {
       setCue(undefined);
     };
   }, [id, n]);
-  return cue;
+  return cue ?? linesOf(id, n);
 }
 
 /** '' for a story that is one chapter without a name. */

@@ -36,6 +36,16 @@ export const PRICE = {
   explain: { purse: 'sarvam', most: 2, seconds: 3 },
 } satisfies Record<string, Price>;
 
+/**
+ * A question about the text of a book, which can be long: at most one token for each letter there, at Rs 10 a million,
+ * and Rs 25 a million for what comes back.
+ */
+export const priceFor = (letters: number, tokens: number): Price => ({
+  purse: 'sarvam',
+  most: Math.ceil(letters / 1000 + tokens / 400),
+  seconds: 6,
+});
+
 export type Work = { env: Bindings; telling: TellingRow };
 /** Whatever is made from a book. When the first pot is empty, the next one pays. */
 export type BookWork = { env: Bindings; book: string; pots: (Pot | BookPot)[] };

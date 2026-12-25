@@ -1,11 +1,11 @@
+import type { Refusal } from '../shared/api.ts';
 import type { Lang } from '../shared/story.ts';
 import type { MicProblem } from './audio/recorder.ts';
 import type { Reason } from './book/refuse.ts';
-import type { Missing } from './tellings.ts';
 
 /** What happened, and then what is safe or what to do now. */
 export type Says = [what: string, now: string];
-type Trouble = { again: string } & Record<Missing, Says>;
+type Trouble = { again: string } & Record<Refusal | 'offline' | 'reported', Says>;
 
 /**
  * Every word that Bolbo itself says, in both languages. The stories' own words are in stories/.
@@ -32,6 +32,7 @@ const hi = {
     gone: ['यह अब यहाँ नहीं है।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
     day: ['आज की पाँच कहानियाँ हो गईं।', 'कल फिर सुनाइए। तब तक वीडियो देखिए।'],
     full: ['Bolbo आज के लिए भर गया।', 'कल सुनाइए। तब तक वीडियो देखिए।'],
+    books: ['Bolbo के पास आपकी तीन किताबें हैं।', 'एक हटाइए, फिर इसे सुनाइए।'],
     busy: ['अभी बहुत लोग बोल रहे हैं।', 'एक मिनट बाद फिर कोशिश कीजिए।'],
     failed: ['कुछ अटक गया।', 'एक बार फिर कोशिश कीजिए।'],
     reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
@@ -66,6 +67,8 @@ const hi = {
     sure: {
       what: (title: string) => `“${title}” हटा दें?`,
       now: 'किताब और निशान इस फ़ोन से मिट जाएँगे।',
+      /** After the line above, when they have sent it to us. */
+      sent: 'Bolbo की प्रति भी मिटेगी। वीडियो रहेंगे।',
       yes: 'हाँ, हटा दीजिए',
       no: 'रहने दीजिए',
     },
@@ -113,6 +116,19 @@ const hi = {
     light: 'रोशनी',
     day: 'दिन',
     night: 'रात',
+
+    /** Before the text of their own book leaves this phone. */
+    send: {
+      first: 'यह किताब Bolbo को भेजें?',
+      lines: [
+        'सुनाने और अनुवाद के लिए इसके शब्द चाहिए।',
+        'कोई और पाठक इसे नहीं खोल सकता।',
+        'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
+        'यह किताब नई है। जाँच के बाद वीडियो सबको दिखेगा।',
+      ],
+      yes: 'हाँ, भेजिए',
+      no: 'अभी नहीं',
+    },
   },
   tell: {
     prompt: 'ऐसे सुनाइए जैसे दोस्त को',
@@ -124,6 +140,18 @@ const hi = {
     easy: 'आराम से। रुकना भी ठीक है।',
     near: 'बात पूरी कर लीजिए',
     agree: { first: 'शुरू करने से पहले', yes: 'मंज़ूर है', no: 'अभी नहीं' },
+    /** The first time someone tells a section of their own book. */
+    ready: {
+      title: 'आपकी बारी तैयार हो रही है',
+      wait: 'पहली बार में थोड़ा समय लगता है।',
+      readOnly: {
+        part: ['यह हिस्सा आस्था से जुड़ा है।', 'इसलिए यहाँ यह सिर्फ़ पढ़ने के लिए है।'],
+        book: ['यह किताब आस्था से जुड़ी है।', 'इसलिए यहाँ यह सिर्फ़ पढ़ने के लिए है।'],
+      } satisfies Record<string, Says>,
+      onlyFamily: ['यह हिस्सा सबके लिए नहीं है।', 'इसका वीडियो सिर्फ़ आपका परिवार देख सकेगा।'] satisfies Says,
+      anyway: 'फिर भी सुनाइए',
+      forgotten: ['Bolbo अब इस किताब को नहीं पहचानता।', 'इसे हटाइए, फिर दोबारा लाइए।'] satisfies Says,
+    },
     trouble: {
       silent: ['कुछ सुनाई नहीं दिया।', 'फ़ोन पास लाकर फिर बोलिए।'],
       short: ['बात अभी शुरू ही हुई थी।', 'थोड़ा और सुनाइए, या इतना ही रखिए।'],
@@ -180,6 +208,8 @@ const hi = {
     allSeen: 'अभी के लिए बस इतना ही',
     order: 'जो सबको पसंद आए, वह पहले दिखता है।',
     first: 'यहाँ पहली आवाज़ आपकी हो सकती है।',
+    /** Beside a video of a book that someone brought. */
+    closed: 'यह किताब सिर्फ़ इसके पाठक के पास है।',
     loading: 'कहानियाँ आ रही हैं',
     typed: 'Bolbo की आवाज़ में',
     more: 'और',
@@ -271,6 +301,7 @@ const en: typeof hi = {
     gone: ['This isn’t here any more.', 'There are other tellings to hear.'],
     day: ['You’ve told five today.', 'Tell more tomorrow. Watching is always open.'],
     full: ['Bolbo is full for today.', 'Tell yours tomorrow. Watching is always open.'],
+    books: ['Bolbo has three of your books.', 'Remove one, then tell this one.'],
     busy: ['Too many people at once.', 'Try again in a minute.'],
     failed: ['Something got stuck.', 'Please try once more.'],
     reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
@@ -303,6 +334,7 @@ const en: typeof hi = {
     sure: {
       what: (title) => `Remove “${title}”?`,
       now: 'The book and your marks leave this phone.',
+      sent: 'Bolbo’s copy goes too. Your videos stay.',
       yes: 'Yes, remove it',
       no: 'Keep it',
     },
@@ -347,6 +379,18 @@ const en: typeof hi = {
     light: 'Light',
     day: 'Day',
     night: 'Night',
+
+    send: {
+      first: 'Send this book to Bolbo?',
+      lines: [
+        'Telling and translating need the book’s text.',
+        'No other reader can open it.',
+        'Sarvam’s AI reads parts of it.',
+        'This book is new. Everyone sees your video after a check.',
+      ],
+      yes: 'Yes, send it',
+      no: 'Not now',
+    },
   },
   tell: {
     prompt: 'Tell it like you’d tell a friend',
@@ -358,6 +402,17 @@ const en: typeof hi = {
     easy: 'Take your time. Pauses are fine.',
     near: 'Finish your thought',
     agree: { first: 'Before you start', yes: 'I agree', no: 'Not now' },
+    ready: {
+      title: 'Getting your turn ready',
+      wait: 'The first time takes a moment.',
+      readOnly: {
+        part: ['This part is about faith.', 'So here it’s only for reading.'],
+        book: ['This book is about faith.', 'So here it’s only for reading.'],
+      },
+      onlyFamily: ['This part isn’t for everyone.', 'Only your family can see your video.'],
+      anyway: 'Tell it anyway',
+      forgotten: ['Bolbo doesn’t know this book any more.', 'Remove it, then bring it again.'],
+    },
     trouble: {
       silent: ['We couldn’t hear anything.', 'Bring the phone closer and try again.'],
       short: ['You had only just started.', 'Tell a little more, or keep this much.'],
@@ -412,6 +467,7 @@ const en: typeof hi = {
     allSeen: 'That’s all for now',
     order: 'The most-liked telling comes first.',
     first: 'The first voice here can be yours.',
+    closed: 'Only its reader has this book.',
     loading: 'The stories are on their way',
     typed: 'Read by Bolbo’s voice',
     more: 'More',

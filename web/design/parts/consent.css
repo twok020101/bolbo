@@ -7,7 +7,8 @@
   max-height: 100%;
   margin: 0 auto;
   padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
-  border: 0;
+  border: 0 solid var(--ink);
+  border-top-width: 3px; /* what is behind it may be paper too */
   background: var(--paper);
   color: var(--ink);
   animation: b-consent var(--t-enter) var(--e-flick);
@@ -19,9 +20,12 @@
   font: 800 24px / 1.35 var(--font-ui);
 }
 .b-consent p {
-  padding: 8px 0 20px;
+  padding-top: 8px;
   font-size: 18px;
   line-height: 1.5;
+}
+.b-consent .b-pair {
+  padding-top: 20px;
 }
 @keyframes b-consent {
   from {

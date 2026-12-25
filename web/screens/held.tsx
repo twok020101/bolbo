@@ -1,13 +1,13 @@
 import { useState } from 'preact/hooks';
 import { type Block, type Book, compareSpots, type Spot, sectionAt, sentencesOf } from '../../shared/book.ts';
-import { isUpload } from '../../shared/upload.ts';
 import { api } from '../api.ts';
 import type { Held } from '../book/hold.ts';
+import { useWaiting, withBook } from '../book/sent.ts';
 import { otherThan, translate, translatedBlocks } from '../book/translated.ts';
 import { Button, Pair } from '../design/parts/buttons.tsx';
+import type { Consent } from '../design/parts/consent.tsx';
 import { PaperSlip } from '../design/parts/slip.tsx';
 import '../design/parts/held.css';
-import { asPerson } from '../person.ts';
 import { useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
 import { useWork } from '../wait.ts';
@@ -24,6 +24,8 @@ type Props = {
   /** All of it is marked already. */
   marked: boolean;
   onMark: () => void;
+  /** Before anything that our server has to do. */
+  first: Consent['first'];
   /** Where there is room, so that what is held stays in sight. */
   at: 'top' | 'bottom';
 };
@@ -31,21 +33,22 @@ type Props = {
 type Answer = { text: string; lang: string; note?: string };
 
 /** What one can do with the sentences that are held: mark them, read them in another language, ask about a word. */
-export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at }: Props) {
+export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, first: ask, at }: Props) {
   const own = useLang();
   const { read, trouble } = words[own];
   const [answer, setAnswer] = useState<Answer>();
   const asking = useWork();
   const [waiting, setWaiting] = useState('');
+  const isOffline = useWaiting();
 
   const isOriginal = lang === book.lang;
-  const isOnline = !isUpload(book.id);
   const { word } = held;
-  const ask = (wait: string, work: () => Promise<Answer>) => {
-    setAnswer(undefined);
-    setWaiting(wait);
-    void asking.run(work, setAnswer);
-  };
+  const find = (wait: string, work: () => Promise<Answer>) => () =>
+    ask(() => {
+      setAnswer(undefined);
+      setWaiting(wait);
+      void asking.run(work, setAnswer);
+    });
   const inOrder = [held.from, held.to].sort(compareSpots);
   const [first = held.from, last = held.to] = inOrder;
 
@@ -59,7 +62,7 @@ export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at
     if (!isOriginal) return { text: between(blocks, first, last), lang: book.lang };
     const to = otherThan(book.lang, own);
     const sections = [...new Set(inOrder.map((spot) => sectionAt(book, chapter, spot)?.n ?? 0))];
-    const translated = await Promise.all(sections.map((n) => translate(book.id, n, to)));
+    const translated = await Promise.all(sections.map((n) => translate(book, n, to)));
     return {
       text: between(translatedBlocks(blocks, translated), first, last),
       lang: to,
@@ -70,7 +73,7 @@ export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at
   const explain = (asked: string) => async (): Promise<Answer> => {
     const [block, sentence] = held.from;
     const n = sectionAt(book, chapter, held.from)?.n ?? 0;
-    const { meaning } = await asPerson(() =>
+    const { meaning } = await withBook(book, chapter, () =>
       api.meaning(book.id, n, { block, sentence, word: asked, lang: own }),
     );
     return { text: meaning, lang: own };
@@ -81,17 +84,15 @@ export function HeldSlip({ book, chapter, blocks, lang, held, marked, onMark, at
       <div class="b-held">
         <Pair>
           <Button onClick={onMark}>{marked ? read.unmark : read.mark}</Button>
-          {(isOnline || !book.lang) && (
-            <Button onClick={() => ask(read.translating, translateIt)}>
-              {isOriginal || !book.lang ? read.translate : read.original}
-            </Button>
-          )}
+          <Button onClick={find(read.translating, translateIt)}>
+            {isOriginal || !book.lang ? read.translate : read.original}
+          </Button>
         </Pair>
-        {word && isOriginal && isOnline && (
-          <Button onClick={() => ask(read.looking, explain(word))}>{read.meaning(word)}</Button>
+        {word && isOriginal && (
+          <Button onClick={find(read.looking, explain(word))}>{read.meaning(word)}</Button>
         )}
         <div role="status">
-          {asking.busy && <p>{waiting}</p>}
+          {asking.busy && <p>{isOffline ? trouble.offline.join(' ') : waiting}</p>}
           {asking.why && <p>{trouble[asking.why].join(' ')}</p>}
           {answer && (
             <>

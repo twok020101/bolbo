@@ -1,7 +1,10 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Book } from '../../shared/book.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { api } from '../api.ts';
 import { dropCleaner } from '../audio/clean.ts';
+import { isSent } from '../book/sent.ts';
 import { Button, Pair, TextButton } from '../design/parts/buttons.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { Foot, Prompt } from '../design/parts/prompt.tsx';
@@ -10,30 +13,55 @@ import { WriteField } from '../design/parts/write.tsx';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
-import { bookOf, isTellable } from '../stories.ts';
+import { isTellable, useBook } from '../stories.ts';
 import { type Says, words } from '../words.ts';
+import { Prepare } from './prepare.tsx';
 import { Question } from './question.tsx';
 import { afterFailing, isOnlyHere, type Step } from './steps.ts';
 import { Talk } from './talk.tsx';
 import { Video } from './video.tsx';
 
-/** Telling, the question and the finished video. They are one screen, because the recording lives only here. */
+/** A section that can't be told leads to its page, and so does a book that they haven't sent: it asks there. */
 export function Tell({ story, part }: { story: string; part: number }) {
-  const [step, setStep] = useState<Step>({ at: 'talk', fold: true });
+  const book = useBook(story);
+  // Decided once. What we learn of this section later is said here, before they go back to the page.
+  const may = useRef<boolean>(undefined);
+  if (book) may.current ??= book !== 'gone' && isTellable(book, part) && isSent(book);
+  useEffect(() => {
+    if (may.current === false) go({ at: 'read', story, part }, { replace: true });
+  }, [book]);
+  if (!may.current || !book || book === 'gone') return <section class="b-screen" />;
+  return <Telling book={book} part={part} />;
+}
+
+/** Telling, the question and the finished video. They are one screen, because the recording lives only here. */
+function Telling({ book, part }: { book: Book; part: number }) {
+  const { id: story } = book;
+  const [step, setStep] = useState<Step>(isUpload(story) ? { at: 'prepare' } : { at: 'talk', fold: true });
+  const [onlyFamily, setOnlyFamily] = useState(false);
   const text = words[useLang()];
   const toPage = () => leave({ at: 'read', story, part });
   const talk = () => setStep({ at: 'talk' });
   const write = () => setStep({ at: 'type' });
-
-  useEffect(() => {
-    if (!isTellable(bookOf(story), part)) go({ at: 'read', story, part }, { replace: true });
-  }, [story, part]);
 
   useTellingsLeft(step.at === 'talk', () => setStep({ at: 'over', why: 'day' }));
   useWarning(isOnlyHere(step));
   useEffect(() => dropCleaner, []);
 
   switch (step.at) {
+    case 'prepare':
+      return (
+        <Prepare
+          book={book}
+          part={part}
+          onReady={(onlyFamily) => {
+            setOnlyFamily(onlyFamily);
+            setStep({ at: 'talk', fold: true });
+          }}
+          onClose={toPage}
+        />
+      );
+
     case 'talk':
       return (
         <Talk
@@ -117,6 +145,7 @@ export function Tell({ story, part }: { story: string; part: number }) {
         <Video
           telling={telling}
           sending={sending}
+          onlyFamily={onlyFamily}
           onRetry={() => leaveIt({ at: 'question', said, answered })}
           onAgain={() => leaveIt({ at: 'talk' })}
         />

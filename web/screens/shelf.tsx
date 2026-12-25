@@ -3,15 +3,18 @@ import { type Book, sectionOf } from '../../shared/book.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { forgetBook, keptIn, lastBook } from '../book/kept.ts';
 import { removeBook, useOwnBooks } from '../book/library.ts';
+import { isSent, unsend } from '../book/sent.ts';
 import { Books, BookTile, OpenBookRow } from '../design/parts/books.tsx';
 import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { OtherLang } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
+import { TryAgain } from '../design/parts/trouble.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { bookOf, minutesFor, sectionName, shelf, shortestFirst, wordsIn } from '../stories.ts';
+import { useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 import { Bring } from './bring.tsx';
 
@@ -24,6 +27,7 @@ export function Shelf() {
   const text = words[lang];
   const own = useOwnBooks();
   const [removing, setRemoving] = useState<Book>();
+  const work = useWork();
 
   const all = shortestFirst([...shelf, ...(own ?? [])]);
   const last = lastBook();
@@ -32,25 +36,35 @@ export function Shelf() {
   const isLooking = !own && last !== null && isUpload(last);
   const first = reading ?? (isLooking ? undefined : bookOf(FIRST));
 
-  const remove = async ({ id }: Book) => {
-    await removeBook(id);
-    forgetBook(id);
-    setRemoving(undefined);
-  };
+  const { sure } = text.shelf;
+  const remove = (book: Book) =>
+    work.run(
+      async () => {
+        await unsend(book);
+        await removeBook(book.id);
+        forgetBook(book.id);
+      },
+      () => setRemoving(undefined),
+    );
 
   return (
     <section class="b-screen b-shelf">
       <Places now="books" />
       <Heading>{text.places.books}</Heading>
-      {removing && (
-        <Sure
-          what={text.shelf.sure.what(removing.title[lang])}
-          now={text.shelf.sure.now}
-          yes={text.shelf.sure.yes}
-          no={text.shelf.sure.no}
-          onYes={() => remove(removing)}
-          onNo={() => setRemoving(undefined)}
-        />
+      {work.why ? (
+        <TryAgain why={work.why} onAgain={work.forget} />
+      ) : (
+        removing && (
+          <Sure
+            what={sure.what(removing.title[lang])}
+            now={isSent(removing) ? `${sure.now} ${sure.sent}` : sure.now}
+            yes={sure.yes}
+            no={sure.no}
+            wait={work.busy && text.me.wait}
+            onYes={() => remove(removing)}
+            onNo={() => setRemoving(undefined)}
+          />
+        )
       )}
       {/* It stays, so that they come back to the same place in it. */}
       <div class="b-scroll" hidden={removing !== undefined}>

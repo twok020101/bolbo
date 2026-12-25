@@ -1,12 +1,14 @@
-import { type Block, type Book, type Section, type Spot, sectionsIn } from '../../shared/book.ts';
+import { type Block, type Book, type Section, sectionsIn } from '../../shared/book.ts';
 import {
   bestOf,
   findCuts,
+  hasWords,
   type Kind,
+  paragraphsIn,
+  paragraphsOf,
   type Stop,
   sectionsAt,
   sectionWords,
-  sentencesBetween,
 } from '../../shared/sections.ts';
 import { countWords } from '../../shared/sentences.ts';
 import type { Both, Cue, Person, SceneWords, Stage } from '../../shared/story.ts';
@@ -61,7 +63,7 @@ export async function sortBook(ask: AskModel, book: Book, opening: Block[]): Pro
 /** Nobody tells holy books with puppets. */
 export const canBeTold = ({ kind }: Sorted): boolean => kind !== 'religious';
 /** In other books they could be real people, and those are never drawn. */
-const hasMadeUpPeople = ({ kind }: Sorted) => kind === 'story' || kind === 'plays' || kind === 'poems';
+export const hasMadeUpPeople = ({ kind }: Sorted) => kind === 'story' || kind === 'plays' || kind === 'poems';
 
 /** How many words a section of this book has. */
 export function targetFor({ kind, readers }: Sorted, bookWords: number): number {
@@ -97,15 +99,15 @@ export async function prepareChapter(
   const sections = before.some(({ tellable }) => tellable)
     ? before
     : await cutChapter(ask, chapter, blocks, targetFor(sorted, bookWords));
-  const end: Spot = [blocks.length, 0];
   const everyone = hasMadeUpPeople(sorted)
-    ? await peopleOf(ask, chapter, textBetween(blocks, [0, 0], end), people)
+    ? await peopleOf(ask, chapter, paragraphsIn(blocks), people)
     : people;
 
   const ready: Ready[] = [];
-  for (const [i, { n, from, tellable }] of sections.entries()) {
+  for (const section of sections) {
+    const { n, tellable } = section;
     if (tellable) continue;
-    const text = textBetween(blocks, from, sections[i + 1]?.from ?? end);
+    const text = paragraphsOf({ sections }, section, blocks);
     // A heading or a picture alone has nothing to tell.
     if (text.length > 0) ready.push({ n, ...(await prepareSection(ask, n, text, everyone)) });
   }
@@ -116,15 +118,6 @@ export async function prepareChapter(
     ready,
   };
 }
-
-const hasWords = ({ k }: Block) => k === 'p' || k === 'quote' || k === 'verse';
-
-/** The sentences of each paragraph, without headings and pauses. */
-const textBetween = (blocks: Block[], from: Spot, to: Spot): string[][] =>
-  sentencesBetween(blocks, from, to).filter((sentences, i) => {
-    const block = blocks[from[0] + i];
-    return sentences.length > 0 && block && hasWords(block);
-  });
 
 /** More places in one request would cost more than what is set aside for it. */
 const MOST_CUTS = 6;

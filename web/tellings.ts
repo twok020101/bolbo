@@ -1,5 +1,7 @@
 import type { Refusal, TellingView } from '../shared/api.ts';
+import type { Film } from '../shared/telling.ts';
 import { ApiError, api } from './api.ts';
+import { meet } from './book/met.ts';
 import { asPerson } from './person.ts';
 import { newStore } from './store.ts';
 
@@ -26,11 +28,17 @@ export function reasonOf(error: unknown): Refusal | 'offline' {
 /** Here, or on their way. */
 const asked = new Set<string>();
 
-const put = (id: string, slot: Slot) => slots.set({ ...slots.get(), [id]: slot });
+const put = (id: string, slot: Slot) => {
+  if (isHere(slot)) meet(slot.telling, slot.book);
+  slots.set({ ...slots.get(), [id]: slot });
+};
 
 /** These came with something else, so nobody has to ask for them. */
 export function addTellings(views: TellingView[]): void {
-  for (const { telling } of views) asked.add(telling.id);
+  for (const { telling, book } of views) {
+    asked.add(telling.id);
+    meet(telling, book);
+  }
   slots.set({ ...slots.get(), ...Object.fromEntries(views.map((view) => [view.telling.id, view])) });
 }
 
@@ -42,6 +50,12 @@ export async function fetchTelling(id: string): Promise<void> {
   // After any other reason it is worth asking again.
   if (!isHere(slot) && slot !== 'gone') asked.delete(id);
   put(id, slot);
+}
+
+export async function familyFilm(id: string): Promise<Film> {
+  const { film, book } = await api.familyVideo(id);
+  if (film[0]) meet(film[0], book);
+  return film;
 }
 
 /* What a person does. When it can't be done, each undoes what it showed and rejects with an ApiError. */

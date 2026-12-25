@@ -27,6 +27,8 @@ export type Cue = {
   names: string[];
   /** In story order. */
   scenes: SceneWords[];
+  /** Only in an uploaded book: what this section tells is not for everyone. */
+  onlyFamily?: true;
 };
 
 export type SceneWords = {
@@ -94,6 +96,9 @@ export type Stage = {
   /** Pictures beside the text, by paragraph number. */
   art: Record<string, string>;
 };
+
+/** The teller's own words, large. */
+export const EMPTY_STAGE: Stage = { scenes: {}, answer: [], hint: '', art: {} };
 
 export type Move =
   | 'left'

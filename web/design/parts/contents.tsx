@@ -27,7 +27,8 @@ export function ContentsSlip({ book, chapter, marks, folds, onGo, onTell }: Prop
       <ol class="b-list">
         {book.chapters.map(({ words: count }, i) => {
           const each = i + 1;
-          const tellable = sectionsIn(book, each).filter((section) => section.tellable);
+          const sections = sectionsIn(book, each);
+          const tellable = sections.filter((section) => section.tellable);
           return (
             <li key={each}>
               <button
@@ -40,9 +41,12 @@ export function ContentsSlip({ book, chapter, marks, folds, onGo, onTell }: Prop
               </button>
               {tellable.map(({ n, from }) => (
                 <div key={n} class="tell">
-                  <button type="button" onClick={() => onGo(each, from)}>
-                    {sectionName(book, n, lang)}
-                  </button>
+                  {/* A chapter in one piece is named above. */}
+                  {sections.length > 1 && (
+                    <button type="button" onClick={() => onGo(each, from)}>
+                      {sectionName(book, n, lang)}
+                    </button>
+                  )}
                   <TextButton onClick={() => onTell(n)}>{read.tellNow}</TextButton>
                 </div>
               ))}
