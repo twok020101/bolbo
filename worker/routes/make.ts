@@ -29,7 +29,10 @@ import {
 import type { App } from '../env.ts';
 import { removeAll, writeOnce } from '../files.ts';
 import { json, known, refuse } from '../guard.ts';
+import { castFor } from '../make/cast.ts';
+import { lookOf } from '../make/look.ts';
 import { matchScenes, wordsOf } from '../make/scenes.ts';
+import { textOf } from '../make/sentences.ts';
 import { speak } from '../make/speak.ts';
 import { makeTelling } from '../make/telling.ts';
 import { drawThing } from '../make/thing.ts';
@@ -184,10 +187,21 @@ const Recording = z
   .refine(({ secs, answerAt = 0 }) => answerAt < secs)
   .refine(({ answerAt, answerText }) => !answerText || answerAt !== undefined);
 
-make.post('/tellings/:id/scenes', mine, json(z.object({ pieces: Pieces })), async (c) => {
+const Told = json(z.object({ pieces: Pieces }));
+
+/** Called during the question, so that `make` finds the answers ready. */
+make.post('/tellings/:id/scenes', mine, Told, async (c) => {
   const { work } = c.var;
-  await matchScenes(work, await wordsOf(work, c.req.valid('json').pieces));
+  const heard = await wordsOf(work, c.req.valid('json').pieces);
+  await Promise.all([matchScenes(work, heard), lookOf(work, textOf(heard))]);
   return c.body(null, 204);
+});
+
+/** Also called during the question: drawing the characters takes longest. */
+make.post('/tellings/:id/cast', mine, Told, async (c) => {
+  const { work } = c.var;
+  if (work.telling.reply_to) return refuse(c, 'bad');
+  return c.json(await castFor(work, textOf(await wordsOf(work, c.req.valid('json').pieces))));
 });
 
 make.post('/tellings/:id/make', mine, json(Recording), async (c) => {

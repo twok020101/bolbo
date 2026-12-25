@@ -1,6 +1,8 @@
 import type { Heard } from '../shared/api.ts';
-import type { Line, Telling, Thing } from '../shared/telling.ts';
+import type { Cast, Line, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
+import type { Brothers, Feelings } from './make/mood.ts';
+import type { BrothersSeen } from './prompts.ts';
 
 /** Everything someone said is a file in R2 under t/<telling id>/. Nothing of it is ever in D1 or in a log. */
 
@@ -13,11 +15,18 @@ type Json = {
   named: Named;
   telling: Telling;
   thing: Thing;
+  /** The chances of a yes, from Prism. */
+  feelings: Feelings;
+  brothers: Brothers;
+  /** How the teller sees the brothers, in words. */
+  seen: BrothersSeen;
+  /** The ids of the characters that were drawn for this teller. Each has a picture of its own. */
+  cast: string[];
   /** Whether Sarvam found nothing wrong with it. */
   safe: boolean;
 };
 
-type Binary = 'voice.mp3' | 'picture' | 'speech.mp3';
+type Binary = 'voice.mp3' | 'picture' | 'speech.mp3' | `cast-${string}`;
 
 export const folder = (id: string) => `t/${id}/`;
 
@@ -64,6 +73,19 @@ export async function readFile(media: R2Bucket, id: string, name: Binary): Promi
   const file = await media.get(`${folder(id)}${name}`);
   return file ? file.arrayBuffer() : null;
 }
+
+/** Copies a file from one telling to another. False when there is none. */
+export async function copyFile(media: R2Bucket, name: Binary, from: string, to: string): Promise<boolean> {
+  const file = await media.get(`${folder(from)}${name}`);
+  if (!file) return false;
+  const type = file.httpMetadata?.contentType ?? 'image/jpeg';
+  await writeOnce(media, to, name, await file.arrayBuffer(), type);
+  return true;
+}
+
+/** Where the pictures of these characters are, for the browser. */
+export const castAddresses = (id: string, characters: string[]): Cast =>
+  Object.fromEntries(characters.map((character) => [character, `/api/media/${id}/cast-${character}`]));
 
 export async function removeAll(media: R2Bucket, id: string) {
   let cursor: string | undefined;

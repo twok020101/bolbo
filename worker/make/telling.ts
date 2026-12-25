@@ -8,6 +8,7 @@ import type { Work } from '../paid/index.ts';
 import { NOTHING } from './allowed.ts';
 import { linesByKeywords } from './keywords.ts';
 import { languageOf } from './language.ts';
+import { lookOf, PLAIN } from './look.ts';
 import { matchScenes, wordsOf } from './scenes.ts';
 import { spread, textOf } from './sentences.ts';
 import { findThing } from './thing.ts';
@@ -33,8 +34,9 @@ export async function makeTelling(
   const answer = answerText
     ? spread(answerText, end, secs)
     : shiftWords((await readJson(env.MEDIA, id, `piece-${ANSWER_PIECE}`))?.words ?? [], cuts);
-  const [matched, named, speech] = await Promise.all([
+  const [matched, look, named, speech] = await Promise.all([
     inTime(matchScenes(work, heard), () => linesByKeywords(heard, part.scenes)),
+    inTime(lookOf(work, textOf(heard)), () => PLAIN),
     inTime(findThing(work, textOf(answer)), () => NOTHING),
     env.MEDIA.head(`${folder(id)}speech.mp3`),
   ]);
@@ -58,6 +60,7 @@ export async function makeTelling(
     },
     ...film,
     answerAt,
+    look: telling.reply_to ? undefined : look,
     thing: named.said ? { said: named.said, state: 'drawing' } : undefined,
   });
 }

@@ -16,13 +16,16 @@ export type Thing = { said: string; state: 'drawing' | 'ready' | 'word'; picture
 /** The feeling of a whole telling. */
 export type Mood = 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';
 
+/** The teller's own puppets, by actor id: one picture with every pose, laid out as in the story's cast.json. */
+export type Cast = Partial<Record<string, string>>;
+
 /** How this telling looks, decided from the teller's own words. */
 export type Look = {
   mood: Mood;
   /** How big the teller makes someone, by actor id. Missing means as usual. */
   size: Partial<Record<string, 'towering' | 'small'>>;
-  /** The teller's own puppets, by actor id: one picture with every pose, laid out as in the story's cast.json. */
-  cast?: Partial<Record<string, string>>;
+  /** They arrive later than the rest, or never. Without them the story's own puppets play. */
+  cast?: Cast;
 };
 
 export type Telling = {

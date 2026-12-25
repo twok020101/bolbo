@@ -3,7 +3,7 @@ import { applyD1Migrations, type D1Migration } from 'cloudflare:test';
 import { env, exports } from 'cloudflare:workers';
 import { beforeAll } from 'vitest';
 import type { Audience, Family, Me, Review } from '../../shared/api.ts';
-import type { Telling, Thing } from '../../shared/telling.ts';
+import type { Look, Telling, Thing } from '../../shared/telling.ts';
 import { folder, writeJson, writeOnce } from '../../worker/files.ts';
 
 /** Browsers, people and finished tellings for the tests. Every file that imports this gets an empty database. */
@@ -82,6 +82,7 @@ type Told = {
   /** False for one whose voice never arrived. */
   finished?: boolean;
   thing?: Thing;
+  look?: Look;
 };
 
 export const VOICE = Uint8Array.from({ length: 1000 }, (_, i) => i % 251);
@@ -89,7 +90,7 @@ export const VOICE = Uint8Array.from({ length: 1000 }, (_, i) => i % 251);
 /** A telling with its rows and files, as if it had been made and shared. */
 export async function told(teller: Browser, options: Told = {}): Promise<string> {
   const { story = 'bade-bhai-sahab', part = 1, audience = 'me', review = 'passed' } = options;
-  const { answers, at = Date.now(), finished = true, thing } = options;
+  const { answers, at = Date.now(), finished = true, thing, look } = options;
   const id = crypto.randomUUID();
   await env.DB.prepare(
     `INSERT INTO tellings (id, person_id, reply_to, space_id, story, part, consent, audience, review, ms, created_at, shared_at)
@@ -120,6 +121,7 @@ export async function told(teller: Browser, options: Told = {}): Promise<string>
     audio: { url: '', secs: 9, voice: 'own' },
     words: [{ w: 'शब्द', s: 0, e: 1 }],
     lines: [{ from: 0, to: 0, scene: 'teller' }],
+    look,
     thing: thing && { said: thing.said, state: 'drawing' },
   };
   await writeJson(env.MEDIA, id, 'telling', telling);

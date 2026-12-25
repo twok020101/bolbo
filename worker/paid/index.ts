@@ -18,6 +18,8 @@ export const PRICE = {
   ask: { purse: 'sarvam', most: 5, seconds: 3 },
   readAloud: { purse: 'sarvam', most: 60, seconds: 6 },
   draw: { purse: 'draw', most: 1, seconds: 20 },
+  /** One character in every pose. It took 9 to 19 s. */
+  sheet: { purse: 'draw', most: 1, seconds: 35 },
 } satisfies Record<string, Price>;
 
 export type Work = { env: Bindings; telling: TellingRow };

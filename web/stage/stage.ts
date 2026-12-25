@@ -3,7 +3,7 @@
 import type { Film, Mood, Thing } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { drawingOf } from './card.ts';
-import { puppetsOf } from './cast.ts';
+import { forget, puppetsOf } from './cast.ts';
 import type { Cutout } from './cutout.ts';
 import { type Family, family } from './family.ts';
 import { loadCast, loadStage } from './files.ts';
@@ -164,18 +164,23 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     sign.hidden = false;
   };
 
-  const own = async () => first.look?.cast && puppetsOf(first.look, await loadCast(first.story));
+  const cast = first.look?.cast;
+  const own = cast && loadCast(first.story).then((characters) => puppetsOf(cast, characters));
+  const inTime = <T>(wanted: Promise<T>) =>
+    Promise.race([wanted, new Promise<undefined>((done) => setTimeout(done, PATIENCE))]);
 
   const player: Player = {
-    ready: Promise.all([loadStage(first.story, first.part), own()]).then(async ([stage, puppets]) => {
-      if (gone.signal.aborted) return;
-      telling = show({ set, plate }, first, stage, o.posed ?? false, puppets);
-      const [drawing] = drawings;
-      if (drawing) telling.draw(drawing);
-      clock.seek(clock.t);
-      await Promise.race([telling.ready, new Promise((done) => setTimeout(done, PATIENCE))]);
-      built = true;
-    }),
+    ready: Promise.all([loadStage(first.story, first.part), own && inTime(own)]).then(
+      async ([stage, puppets]) => {
+        if (gone.signal.aborted) return;
+        telling = show({ set, plate }, first, stage, o.posed ?? false, puppets);
+        const [drawing] = drawings;
+        if (drawing) telling.draw(drawing);
+        clock.seek(clock.t);
+        await inTime(telling.ready);
+        built = true;
+      },
+    ),
     play() {
       wanted = true;
       // Straight away if it can: a phone gives sound to the tap itself, not to what comes after it.
@@ -201,6 +206,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
       if (clock.playing) stopMusic();
       gone.abort();
       clock.destroy();
+      void own?.then(forget);
       for (const animation of el.getAnimations({ subtree: true })) animation.cancel();
       el.replaceChildren();
     },

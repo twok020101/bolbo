@@ -89,11 +89,11 @@ const Seen = z.strictObject({
 });
 export type Seen = z.infer<typeof Seen>;
 
-const Look = z.strictObject({ big_brother: Seen, little_brother: Seen });
-export type Look = z.infer<typeof Look>;
+const BrothersSeen = z.strictObject({ big_brother: Seen, little_brother: Seen });
+export type BrothersSeen = z.infer<typeof BrothersSeen>;
 
 /** How does this teller see the two brothers? It follows their own words, so that no two tellings look the same. */
-export function whichLook(telling: string): Question<Look> {
+export function whichLook(telling: string): Question<BrothersSeen> {
   return {
     system: `Someone read a story about two brothers in a hostel, the big one 14 and the little one 9, and retold it aloud \
 in their own way. The one who says “I” is the little brother. An artist will draw both brothers the way this teller sees \
@@ -110,7 +110,7 @@ Then fill what is missing with something that fits the teller's place and time: 
 Give every piece of clothing a colour, and never the same colours to both brothers. Only things that can be seen. \
 No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
     said: { telling },
-    answer: Look,
+    answer: BrothersSeen,
     tokens: 560,
   };
 }

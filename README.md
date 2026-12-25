@@ -32,15 +32,18 @@ flowchart LR
     C --> P["Puppet video"]
     M --> P
     F --> P
+    S --> L["Prism and 105B:<br/>the feeling, and how you<br/>describe the characters"]
+    L --> D["FLUX:<br/>redraw them once"]
+    D --> P
 ```
 
-The puppets and places are drawn beforehand. Your words choose the scenes, and only your answer is drawn live.
+The places are drawn beforehand, and your words choose the scenes. The way you tell it sets the light, the weather and the music. The two brothers are drawn once the way you describe them, and look the same in all your later parts. Your answer is drawn too.
 
 | Job | Service | Model |
 | --- | --- | --- |
 | Turn speech into words with timings | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4` |
-| Match sentences to scenes, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
-| Check a telling before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
+| Match sentences to scenes, note how the characters are described, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
+| Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
 | Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
@@ -78,11 +81,13 @@ npm run dev     # opens on http://localhost:5173
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
+| `node --env-file=.env scripts/try-looks.ts <folder>` | Scores how tellings decide what a video looks like, on real Sarvam. Costs under Rs 1. With the names of tellings after the folder it also draws them, 3 cents each |
+| `node --env-file=.env scripts/try-cast.ts <folder> stories/kabuliwala/part-1.json` | Draws two characters of a story that has no puppets yet. Costs about 2 cents |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
 
-The last two commands use the real services. They need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai) in a file named `.env`, which Git ignores:
+The last four commands use the real services. They need a [Sarvam key](https://docs.sarvam.ai/api/getting-started/quickstart) and an [OpenRouter key](https://openrouter.ai) in a file named `.env`, which Git ignores:
 
 ```sh
 cp .env.example .env
@@ -116,7 +121,7 @@ If the app was online with made-up answers before, tidy up on the same page. Hid
 
 - **Keys stay on the server.** The browser never sees them.
 - **Voices are private.** Recordings never go into this repo, and nobody's voice is used without their permission.
-- **Real people are never drawn.** Only the story's puppets and objects are.
+- **Real people are never drawn.** Only the story's characters and objects are.
 - **Likes are real.** We don't make up numbers, even for a demo.
 
 ## Licence

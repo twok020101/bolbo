@@ -1,7 +1,7 @@
 import type { Heard, MakeTelling } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import { ANSWER_PIECE, TAIL } from '../../shared/limits.ts';
-import type { Telling, Thing } from '../../shared/telling.ts';
+import type { Cast, Telling, Thing } from '../../shared/telling.ts';
 import { ApiError, api } from '../api.ts';
 import { openCleaner, type Piece } from './clean.ts';
 import { newDelivery } from './deliver.ts';
@@ -68,6 +68,9 @@ function send(
   const deliver = newDelivery(stop.signal, onOffline);
   const started = deliver(() => api.join()).then(() => deliver(() => start(id)));
 
+  /** The teller's own characters. The story's puppets play when they can't be had. */
+  let cast: Promise<Cast> = Promise.resolve({});
+
   async function make() {
     const told: Told = telling === undefined ? { pieces: 0, cuts: [] } : await tell(telling);
     const said = await answer;
@@ -92,6 +95,7 @@ function send(
     const heard = await Promise.all(pieces.map((piece, n) => hear(n, piece)));
     // Only a head start for `make`, which matches the scenes itself if this fails.
     api.scenes(id, { pieces: pieces.length }).catch(() => undefined);
+    cast = deliver(() => api.cast(id, { pieces: pieces.length })).catch(() => ({}));
     const words = heard.flatMap((piece) => piece.words);
     const fillers = heard.flatMap((piece) => piece.fillers);
     const { cuts } = await cleaner.join(words, fillers);
@@ -131,7 +135,11 @@ function send(
   addEventListener('beforeunload', warn);
 
   const making = make().finally(cleaner.close);
-  const finished = making.then(({ made, mp3 }) => withOwnVoice(made, mp3));
+  const finished = making.then(async ({ made, mp3 }) => {
+    const own = await Promise.race([cast, after(CAST_PATIENCE)]);
+    const look = made.look && { ...made.look, cast: own ?? {} };
+    return withOwnVoice({ ...made, look }, mp3);
+  });
   const saved = making
     .then(({ mp3 }) => deliver(() => api.voice(id, mp3), 5))
     .finally(() => removeEventListener('beforeunload', warn));
@@ -164,6 +172,10 @@ const otherwise =
     if (error instanceof ApiError && (error.why === 'failed' || error.why === 'busy')) return instead;
     throw error;
   };
+
+/** The voice is ready, and the drawing of the characters may still take this long, in seconds. */
+const CAST_PATIENCE = 12;
+const after = (secs: number) => new Promise<void>((resolve) => setTimeout(resolve, secs * 1000));
 
 /** How long captions without a voice stay on screen, in seconds. */
 const readingTime = (text: string) => 2 + 0.4 * text.trim().split(/\s+/).length;

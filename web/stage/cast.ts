@@ -1,7 +1,7 @@
 /** A teller's own puppets: cuts every pose of a character out of the one picture they were all drawn in. */
 
 import type { Character } from '../../shared/story.ts';
-import type { Look } from '../../shared/telling.ts';
+import type { Cast } from '../../shared/telling.ts';
 import { cutout, type Pixels } from './cutout.ts';
 
 /** Addresses of a pose and its shadow, by the name of the story's own picture. */
@@ -42,7 +42,7 @@ async function cutPoses(sheet: string, { poses }: Character, puppets: Puppets): 
   }
 }
 
-export async function puppetsOf({ cast = {} }: Look, characters: Character[]): Promise<Puppets> {
+export async function puppetsOf(cast: Cast, characters: Character[]): Promise<Puppets> {
   const puppets: Puppets = new Map();
   await Promise.allSettled(
     characters.map((character) => {
@@ -51,4 +51,12 @@ export async function puppetsOf({ cast = {} }: Look, characters: Character[]): P
     }),
   );
   return puppets;
+}
+
+/** Frees the memory. A feed shows many tellings, each with its own puppets. */
+export function forget(puppets: Puppets): void {
+  for (const { picture, shadow } of puppets.values()) {
+    URL.revokeObjectURL(picture);
+    URL.revokeObjectURL(shadow);
+  }
 }

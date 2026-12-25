@@ -104,6 +104,8 @@ test('from the first word to a video that everyone can see', async ({ page }) =>
   await expect(page.locator('.b-answer .b-said')).toHaveText('cricket');
 
   await expect(page.locator('.b-cap b.now')).toBeVisible();
+  // Cut out here from the characters that were drawn for this telling.
+  await expect(page.locator('.b-actor img[src^="blob:"]').first()).toBeAttached();
   await button(page, 'Everyone').click();
   await page.getByLabel('Post as').fill('आशा');
   await button(page, 'OK').click();

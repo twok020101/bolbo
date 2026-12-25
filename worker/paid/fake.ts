@@ -21,7 +21,7 @@ export async function fakeFetch(url: string, init: RequestInit): Promise<Respons
   if (pathname.endsWith('/chat/completions')) return answer(body, init.signal);
   if (pathname.endsWith('/systemone')) return decide(body, init.signal);
   if (pathname.endsWith('/text-to-speech')) return readAloud(body, init.signal);
-  return draw(init.signal);
+  return draw(body, init.signal);
 }
 
 /** The reply that a test asked for, or null when all is well. */
@@ -92,9 +92,27 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
 
   const { properties } = body.response_format.json_schema.schema;
   const said: Record<string, string> = JSON.parse(body.messages.at(-1)?.content ?? '{}');
-  const reply = 'kind' in properties ? findThing(said.answer ?? '') : scenesInOrder(properties);
+  const reply =
+    'kind' in properties
+      ? findThing(said.answer ?? '')
+      : 'big_brother' in properties
+        ? BROTHERS
+        : scenesInOrder(properties);
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
+
+const BROTHER = {
+  heard: 'none',
+  legs_in_english: 'white pyjama',
+  feet_in_english: 'black shoes',
+  hair_in_english: 'short black hair',
+  face_in_english: 'calm eyes',
+  extra_in_english: 'none',
+};
+const BROTHERS = {
+  big_brother: { ...BROTHER, top_in_english: 'long black coat' },
+  little_brother: { ...BROTHER, top_in_english: 'yellow kurta' },
+};
 
 /** The made-up telling follows the story, so the scenes do too. The last choice is the teller's own thoughts. */
 function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
@@ -126,11 +144,24 @@ function findThing(answer: string) {
 
 /* Prism */
 
-async function decide(body: { questions: object }, signal: RequestInit['signal']): Promise<Response> {
+/** Which questions get a yes when these words are in the telling. */
+const HEARD: [words: RegExp, questions: string[]][] = [
+  [/डर|scared/, ['scary', 'afraid']],
+  [/हँस|funny/, ['funny', 'laughed_at']],
+  [/चश्म|glasses/, ['big_brother_glasses']],
+];
+
+type Decision = { state: { telling?: string }; questions: object };
+
+async function decide({ state, questions }: Decision, signal: RequestInit['signal']): Promise<Response> {
   const wrong = await inTrouble('prism', signal, { answers: {} });
   if (wrong) return wrong;
   const noul = trouble.get('prism') === 'empty' ? 0.5 : 0.02;
-  const answers = Object.keys(body.questions).map((id) => [id, { type: 'noul', noul }]);
+  const yes = HEARD.flatMap(([words, ids]) => (words.test(state.telling ?? '') ? ids : []));
+  const answers = Object.keys(questions).map((id) => [
+    id,
+    { type: 'noul', noul: yes.includes(id) ? 0.9 : noul },
+  ]);
   return Response.json({ model: 'sarvam-prism', answers: Object.fromEntries(answers) });
 }
 
@@ -153,7 +184,14 @@ async function readAloud(body: { text: string }, signal: RequestInit['signal']):
 const MANGO =
   'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAgMAAACf9p+rAAAADFBMVEX////3pyYufTJdQDdMmGnWAAAA/0lEQVR42u3VMW7DIBTG8T8ulaosZegBOvYYHCFHylEyVxk8dSbnqQcPHSqBRJfUggeWXhQlyhAGy/bPH8/YYMOjwetcHAxrV10LNp+7tcRHF/Yw7DowALyfU/xl2QjYriSeE8BvC1vi2EsYMsBPA28QgGMDHiaIeAEGyIc44gRYgDyedgpwFNH+I/E1+AVcBUbxam0FVpEwFTjN9PEl+ItmoivAXDap7XXWh73dGjwD0q2LJ00iq7qaVcWDpqtQwqxI5AqSIpEqyKuJIMbX6SrUMIubWiCJ2gtkUYKn/xPfpy/ulxzHJJKDKDq1Ix8BcmghVoFygAeI4fELv9P2B/e6M8hBE7ZhAAAAAElFTkSuQmCC';
 
-async function draw(signal: RequestInit['signal']): Promise<Response> {
+type Drawing = { input_references?: { image_url: { url: string } }[] };
+
+/** A picture that should be changed comes back as it was. */
+async function draw(body: Drawing, signal: RequestInit['signal']): Promise<Response> {
   const wrong = await inTrouble('flux', signal, { data: [] });
-  return wrong ?? Response.json({ created: 0, data: [{ b64_json: MANGO, media_type: 'image/png' }] });
+  const [, sheet] = body.input_references?.[0]?.image_url.url.split(',') ?? [];
+  const picture = sheet
+    ? { b64_json: sheet, media_type: 'image/jpeg' }
+    : { b64_json: MANGO, media_type: 'image/png' };
+  return wrong ?? Response.json({ created: 0, data: [picture] });
 }

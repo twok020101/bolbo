@@ -5,13 +5,14 @@
 import { z } from 'zod';
 import type { Part } from '../shared/story.ts';
 import { languageOf } from '../worker/make/language.ts';
+import { isLikely, moodOf, sizeOf } from '../worker/make/mood.ts';
 import { splitSentences } from '../worker/make/sentences.ts';
 import { watchable } from '../worker/make/watchable.ts';
 import { ask, chances, MODELS, transcribe } from '../worker/paid/sarvam.ts';
 import {
+  type BrothersSeen,
   howItFeels,
   howTheyAre,
-  type Look,
   newLookOf,
   type Question,
   whichLook,
@@ -39,9 +40,6 @@ const [folder = '', ...wanted] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
 const { once, onceJson } = resultsIn(folder);
 
-/** Under this, no feeling is strong enough to change the stage, or anyone's size. */
-const STRONG = 0.5;
-
 const askNow = <T>(question: Question<T>) => ask(sarvam(), MODELS[0], question);
 
 async function readAloud({ text, speaker, pace }: Example): Promise<Buffer> {
@@ -66,49 +64,36 @@ async function readAloud({ text, speaker, pace }: Example): Promise<Buffer> {
   return Buffer.from(audios[0] ?? '', 'base64');
 }
 
-type Chances = Record<string, number>;
-type Glasses = Record<keyof Look, boolean>;
 type Decided = {
   mood: string;
   size: string;
-  glasses: Glasses;
-  feelings: Chances;
-  theyAre: Chances;
-  look: Look;
+  glasses: Record<keyof BrothersSeen, boolean>;
+  feelings: Record<keyof typeof howItFeels, number>;
+  brothers: Record<keyof typeof howTheyAre, number>;
+  look: BrothersSeen;
 };
 
-async function howLikely(text: string, questions: Record<string, string>): Promise<Chances> {
+async function howLikely<K extends string>(
+  text: string,
+  questions: Record<K, string>,
+): Promise<Record<K, number>> {
   const found = await chances(sarvam(), { telling: text }, questions);
-  return Object.fromEntries(Object.keys(questions).map((id, i) => [id, Number((found[i] ?? 0).toFixed(2))]));
-}
-
-const isStrong = (chance = 0) => chance >= STRONG;
-
-function sizeOf({ afraid = 0, laughed_at = 0, pitied = 0 }: Chances): string {
-  const small = Math.max(laughed_at, pitied);
-  if (isStrong(afraid) && afraid > small) return 'towering';
-  return isStrong(small) ? 'small' : 'usual';
-}
-
-function moodOf(feelings: Chances, size: string): string {
-  // Fear makes a telling sad too, so being afraid of him settles it.
-  if (size === 'towering' && isStrong(feelings.scary)) return 'scary';
-  const [mood = '', chance] = Object.entries(feelings).sort(([, a], [, b]) => b - a)[0] ?? [];
-  return isStrong(chance) ? mood : 'plain';
+  const rounded = Object.keys(questions).map((id, i) => [id, Number((found[i] ?? 0).toFixed(2))]);
+  return Object.fromEntries(rounded);
 }
 
 async function decide({ text }: Example): Promise<Decided> {
-  const [feelings, theyAre, look] = await Promise.all([
+  const [feelings, brothers, look] = await Promise.all([
     howLikely(text, howItFeels),
     howLikely(text, howTheyAre),
     askNow(whichLook(text)),
   ]);
-  const size = sizeOf(theyAre);
+  const size = sizeOf(brothers) ?? 'usual';
   const glasses = {
-    big_brother: isStrong(theyAre.big_brother_glasses),
-    little_brother: isStrong(theyAre.little_brother_glasses),
+    big_brother: isLikely(brothers.big_brother_glasses),
+    little_brother: isLikely(brothers.little_brother_glasses),
   };
-  return { mood: moodOf(feelings, size), size, glasses, feelings, theyAre, look };
+  return { mood: moodOf(feelings, size === 'towering'), size, glasses, feelings, brothers, look };
 }
 
 let asked = 0;
@@ -177,7 +162,7 @@ for (const example of read<Example[]>('../tests/looks.json')) {
   try {
     const decided = await onceJson(`${name}.look.json`, () => decide(example));
     console.log(`  ${decided.mood} ${JSON.stringify(decided.feelings)}`);
-    console.log(`  ${decided.size} ${JSON.stringify(decided.theyAre)}`);
+    console.log(`  ${decided.size} ${JSON.stringify(decided.brothers)}`);
     for (const [who, seen] of Object.entries(decided.look)) console.log(`  ${who}: ${JSON.stringify(seen)}`);
     score(example, decided);
     if (wanted.includes(example.id) || wanted.includes(example.castOf ?? '')) {
