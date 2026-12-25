@@ -1,10 +1,11 @@
-import { render } from 'preact';
+import { type ComponentType, render } from 'preact';
 
-const app = document.getElementById('app') as HTMLElement;
+/** Pages beside the app, loaded only when opened: two test pages for phones, and the owner's page. */
+const tools: Record<string, () => Promise<ComponentType>> = {
+  '/lab/sound': async () => (await import('./lab/sound.tsx')).SoundLab,
+  '/lab/stage': async () => (await import('./lab/stage.tsx')).StageLab,
+  '/admin': async () => (await import('./screens/admin.tsx')).Admin,
+};
 
-if (location.pathname === '/lab/sound') {
-  const { SoundLab } = await import('./lab/sound.tsx');
-  render(<SoundLab />, app);
-} else {
-  render(<h1>Bolbo</h1>, app);
-}
+const Page = await tools[location.pathname]?.();
+render(Page ? <Page /> : <h1>Bolbo</h1>, document.getElementById('app') as HTMLElement);

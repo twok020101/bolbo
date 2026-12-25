@@ -1,0 +1,81 @@
+/** Soft music under the voice. It carries on from one video of a story to the next, and has its own switch. */
+
+import { musicOf } from './files.ts';
+
+const KEY = 'bolbo:music';
+/** How loud it is under a voice, and when there is only music. 0 to 1. */
+const UNDER = 0.1;
+const ALONE = 0.35;
+/** In seconds. */
+const FADE = 0.3;
+
+/** Not an <audio>: an iPhone plays only one at a time, and ignores its volume. */
+let context: AudioContext | undefined;
+let volume: GainNode | undefined;
+let loop: { story: string; source?: AudioBufferSourceNode } | undefined;
+/** The video that is playing now. */
+let playing: { story: string; alone: boolean } | undefined;
+let resting = 0;
+
+export const musicOn = (): boolean => localStorage.getItem(KEY) !== 'off';
+
+/** Call inside a tap, or an iPhone keeps the music silent. */
+export function wakeMusic(): void {
+  if (!context) {
+    context = new AudioContext();
+    volume = context.createGain();
+    volume.gain.value = 0;
+    volume.connect(context.destination);
+  }
+  // Refused outside a tap. The next tap wakes it.
+  context.resume().catch(() => {});
+}
+
+async function load(story: string, url: string): Promise<void> {
+  if (loop?.story === story || !context || !volume) return;
+  loop?.source?.stop();
+  const mine: typeof loop = { story };
+  loop = mine;
+  const file = await fetch(url);
+  const buffer = await context.decodeAudioData(await file.arrayBuffer());
+  if (loop !== mine) return;
+  mine.source = new AudioBufferSourceNode(context, { buffer, loop: true });
+  mine.source.connect(volume);
+  mine.source.start();
+}
+
+const fadeTo = (level: number) => {
+  if (context) volume?.gain.setTargetAtTime(level, context.currentTime, FADE / 3);
+};
+
+export function startMusic(story: string, alone: boolean): void {
+  playing = { story, alone };
+  const url = musicOf(story);
+  if (!url || !musicOn()) return;
+  clearTimeout(resting);
+  wakeMusic();
+  fadeTo(alone ? ALONE : UNDER);
+  load(story, url).catch(() => {
+    // The video is whole without music. The next video tries again.
+    loop = undefined;
+  });
+}
+
+function hush(): void {
+  fadeTo(0);
+  clearTimeout(resting);
+  // Resting keeps the place in the tune.
+  resting = window.setTimeout(() => void context?.suspend(), FADE * 1000);
+}
+
+export function stopMusic(): void {
+  playing = undefined;
+  hush();
+}
+
+/** Remembered on this phone. */
+export function setMusic(on: boolean): void {
+  localStorage.setItem(KEY, on ? 'on' : 'off');
+  if (!on) hush();
+  else if (playing) startMusic(playing.story, playing.alone);
+}
