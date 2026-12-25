@@ -366,6 +366,7 @@ test.describe('the words on a reel', () => {
     for (const [how, width, height] of [
       ['upright', 390, 664],
       ['at 115%', 341, 580],
+      ['at 150%, between the bars of the browser', 262, 440],
       ['on its side', 734, 330],
       ['on its side, when it is a large one', 932, 350],
     ] as const)
@@ -377,6 +378,11 @@ test.describe('the words on a reel', () => {
         expect(await covered(page)).toBe(0);
         await like(page);
         expect(await covered(page)).toBe(0);
+        // And there is still someone to see.
+        const heights = await reel(page)
+          .locator('.b-actor .body')
+          .evaluateAll((puppets) => puppets.map((puppet) => puppet.getBoundingClientRect().height));
+        expect(Math.max(...heights)).toBeGreaterThan(80);
       });
 
     test('at 200%, between the bars of the browser, following is on the page as well', async ({ page }) => {
