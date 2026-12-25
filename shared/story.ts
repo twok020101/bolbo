@@ -98,7 +98,10 @@ export type Move =
  */
 export type Actor = {
   id: string;
-  /** A file in pictures/, without its ending. */
+  /**
+   * A file in pictures/, without its ending. Another story's is `bade-bhai-sahab/boy`. Until there is a picture, whoever
+   * should be seen stays away, and a scene without anyone shows the teller's words, large.
+   */
   picture: string;
   x: number;
   /** Distance from the floor, for things that stand. */

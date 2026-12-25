@@ -8,7 +8,7 @@ import type { Cutout } from './cutout.ts';
 import { ease, still, time } from './motion.ts';
 import type { Boards, View } from './show.ts';
 import { swayOf } from './sway.ts';
-import { timeline } from './timeline.ts';
+import { CARD, timeline } from './timeline.ts';
 
 const { flick, swing } = ease;
 
@@ -83,7 +83,8 @@ export function family({ set, plate }: Boards, film: Film): Family {
     const mine = pegs[clip];
     if (!answer || !mine) return { step() {}, seek() {} };
     const { peg, paper, side } = mine;
-    const plan = timeline(answer, { scenes: {}, answer: [], hint: '', art: {} });
+    // Their card is on the stage, so the words stay below it.
+    const plan = timeline(answer, { scenes: {}, answer: [CARD], hint: '', art: {} });
     const text = captions(plate, answer.words, plan.captions);
     const sway = swayOf(answer);
     const { x, y } = spotOf(clip - first, clip - first + 1);

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import sample from '../../shared/sample-telling.json';
 import type { Stage } from '../../shared/story.ts';
 import { ANSWER, TELLER, type Telling } from '../../shared/telling.ts';
+import { pictureOf, withPictures } from '../../web/stage/files.ts';
 import { moves } from '../../web/stage/motion.ts';
 import { CARD, type Cue, level, type Timeline, timeline } from '../../web/stage/timeline.ts';
 
@@ -111,6 +112,38 @@ describe('scenes', () => {
     expect(long.scenes.map(({ id }) => id)).toEqual(['study', TELLER]);
     expect(long.captions.at(-1)?.size).toBe('alone');
   });
+});
+
+describe('a stage without pictures', () => {
+  const drawn = (...names: string[]) => withPictures(bhai, (name) => names.includes(name));
+  const told = telling([
+    ['field', 'he ran out to play football'],
+    ['scolding', 'where were you he asked'],
+    [ANSWER, 'cricket of course'],
+  ]);
+
+  it('gives the scenes that nobody can be seen in to the words', () => {
+    const plan = timeline(told, drawn('boy-run'));
+    expect(plan.scenes.map(({ id }) => id)).toEqual(['field', 'scolding', ANSWER]);
+    expect(plan.scenes[0]?.actors.map(({ picture }) => picture)).toEqual(['boy-run']);
+    const sizeAt = (from: number) => plan.captions.find((caption) => caption.from >= from)?.size;
+    expect(told.lines.map(({ from }) => sizeAt(from))).toEqual(['plain', 'alone', 'alone']);
+    expect(plan.cues.every((cue) => nameOf(plan, cue) === 'boy-run')).toBe(true);
+  });
+
+  it('has no picture that is missing anywhere else', () => {
+    expect(drawn()).toMatchObject({ answer: [], hint: '', art: {} });
+    expect(drawn('football', 'boy-run')).toMatchObject({ hint: 'football', art: { 6: 'boy-run' } });
+    expect(withPictures(bhai, () => true)).toEqual(bhai);
+  });
+});
+
+it('finds a picture by its name, also in another story', () => {
+  const boy = pictureOf('bade-bhai-sahab', 'boy');
+  expect(boy).toContain('boy');
+  expect(pictureOf('alice', 'bade-bhai-sahab/boy')).toBe(boy);
+  expect(pictureOf('alice', 'boy')).toBe('');
+  expect(pictureOf('bade-bhai-sahab', '')).toBe('');
 });
 
 describe('puppets', () => {
