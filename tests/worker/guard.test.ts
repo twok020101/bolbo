@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { env } from 'cloudflare:workers';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import staticHeaders from '../../public/_headers?raw';
 import type { Me } from '../../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../../shared/limits.ts';
@@ -113,6 +113,12 @@ describe('a write', () => {
 });
 
 describe('from one network, in a minute', () => {
+  /** The count starts again with every minute of the clock, so none may end during a test. */
+  beforeEach(async () => {
+    const left = 60_000 - (Date.now() % 60_000);
+    if (left < 3000) await new Promise((resolve) => setTimeout(resolve, left));
+  });
+
   const together = async (times: number, act: () => Promise<number>) => {
     const statuses = await Promise.all(Array.from({ length: times }, act));
     return statuses.filter((status) => status !== 429).length;
