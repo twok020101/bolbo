@@ -28,6 +28,8 @@ app.route('/api/people', people);
 app.route('/api/family', family);
 app.route('/api/media', media);
 app.route('/api/admin', admin);
+// A file of an older version must not turn into the page: phones keep what is in /assets for a year.
+app.all('/:folder{api|assets}/*', (c) => refuse(c, 'gone'));
 app.route('/', pages);
 
 app.notFound((c) => refuse(c, 'gone'));

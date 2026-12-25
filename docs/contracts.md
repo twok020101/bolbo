@@ -36,13 +36,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | Address | Who | What |
 | --- | --- | --- |
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
-| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone |
+| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
 | `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence |
 | `POST /api/tellings/:id/make` | owner | `{cuts, secs, loud, answerAt?, answerText?}`. Returns the `Telling`. The phone plays its own copy at once |
-| `PUT /api/tellings/:id/voice` | owner | The final MP3, 3 MB at most. Written once, never replaced |
+| `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}` |
@@ -87,7 +87,8 @@ Node 22.24, cf 1.4.0, @cloudflare/vite-plugin 2.2.3, vite 8.4.6, vitest 5.1.2, @
 - Keep `vitest.config.ts` separate from `vite.config.ts`.
 - Playwright should start `npx vite`, not `cf dev`, or it never exits.
 - `.npmrc` has `ignore-scripts=true`, so `npm run setup` installs the pre-commit hook.
-- The deploy that first adds the keys needs `cf deploy --secrets-file`, with only the two named keys. Without them it refuses.
+- The four keys are declared in `cloudflare.config.ts` only while `AI` is `'real'`, because Cloudflare refuses a deploy without a declared one. `cf deploy --secrets-file` uploads every line of the file, declared or not, and later deploys keep what is there. README.md has the steps.
+- `/assets/*` is kept for a year, so a missing file there has to be a 404. With `notFoundHandling: 'single-page-application'` it was the page, and a phone would have kept that instead of the script.
 
 ## Database
 

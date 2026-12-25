@@ -157,7 +157,7 @@ stories/<name>/
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
 scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts
-                          draw-pictures.ts  make-music.ts (D, with the drawing style)
+                          make-music.ts (D)
 tests/                    unit/  worker/  e2e/  ai-cases.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
@@ -240,7 +240,7 @@ If the privacy or spending tests fail, the link is not shared.
 
 ## Putting it live
 
-- `main` is what is live. Merging a pull request with passing tests deploys it, through GitHub Actions.
+- `main` is what is live. Merging a pull request with passing tests is meant to deploy it, through GitHub Actions. Until that is set up, the owner deploys by hand: README.md has the steps.
 - That needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
 - The first deploy, the web address, the keys and database changes go through the owner's computer. Such a narrow token can't create a Worker, and the cloud threads' own Cloudflare connection doesn't work with `cf`.
 - There are no separate preview sites. The live site is the test site until 28 December. Its address is not a secret, so the Sarvam and OpenRouter keys are added only in pull request 5, once the limits work.

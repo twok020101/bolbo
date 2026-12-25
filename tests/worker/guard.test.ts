@@ -52,6 +52,17 @@ it('sends the same security headers from the Worker as with the static files', a
   }
 });
 
+it('gives the page for every screen, but never in place of a file that is gone', async () => {
+  const ask = async (path: string) => {
+    const reply = await new Browser().send('GET', path);
+    return [reply.status, reply.headers.get('content-type'), reply.headers.get('cache-control')];
+  };
+  for (const path of ['/me', '/read/bade-bhai-sahab/1', '/t/nothing'])
+    expect(await ask(path)).toEqual([200, 'text/html; charset=utf-8', 'no-cache']);
+  for (const path of ['/assets/tell-of-last-week.js', '/api/nothing'])
+    expect(await ask(path)).toEqual([404, 'application/json', 'no-store']);
+});
+
 describe('a write', () => {
   it.each([
     ['another site', { origin: 'https://evil.example' }, 404],

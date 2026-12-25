@@ -20,7 +20,9 @@ export default defineConfig(({ command, isPreview }) => ({
       config: (loaded) => {
         if (command === 'build' || isPreview) return loaded;
         const { worker } = loaded;
-        return { ...loaded, worker: { ...worker, env: { ...worker.env, DB: localDatabase() } } };
+        // The limits on spending live in the real database, so nothing here may pay, even with keys in .env.
+        const env = { ...worker.env, DB: localDatabase(), AI: bindings.text('fake') };
+        return { ...loaded, worker: { ...worker, env } };
       },
     }),
   ],

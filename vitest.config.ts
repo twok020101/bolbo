@@ -9,6 +9,8 @@ export default defineConfig({
       config: true,
       miniflare: {
         bindings: {
+          // Whatever the live app uses, tests never pay.
+          AI: 'fake',
           MIGRATIONS: await readD1Migrations('./migrations'),
           ADMIN_KEY: 'test-admin',
           JUDGE_CODE: 'test-judge',

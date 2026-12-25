@@ -68,7 +68,7 @@ cd bolbo
 cp .env.example .env
 ```
 
-Then fill in `.env`. Git ignores that file, so your keys stay on your computer. You can skip the keys at first: without them the app runs on made-up answers and costs nothing.
+Then fill in `.env`. Git ignores that file, so your keys stay on your computer. You can skip the keys at first: on your computer the app always runs on made-up answers and costs nothing. Only `try-ai`, `make-music` and the live app use them.
 
 ## Run it
 
@@ -89,6 +89,28 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04 |
+
+## Put it live
+
+From the owner's computer:
+
+```sh
+npx cf d1 list --name bolbo-db    # shows the database's id
+npx cf d1 migrations apply <id>   # when there is something new in migrations/
+npx cf deploy
+```
+
+**Switch on the real AI, once**
+
+1. In Sarvam, set "No retention" and turn training off. In OpenRouter, give the key a limit of $5.
+2. Fill in all four lines of `.env`. Then `npm run try-ai` shows whether the Sarvam key works.
+3. In `cloudflare.config.ts`, change `AI` to `'real'`. Tests and `npm run dev` stay on made-up answers.
+4. Run `npx cf deploy --secrets-file .env`. Cloudflare keeps the four values, so every later deploy is `npx cf deploy` again. If one of them was never set, Cloudflare refuses the deploy and names it.
+5. Open `/admin` with your `ADMIN_KEY` and tap "Use the testing pot in this browser". Tell a story in that browser: the captions must be your own words now.
+6. Tidy up on the same page. Hide the posts from before, because their captions are made up and nothing checked them. The made-up calls were counted as money too, so raise each "In all" limit by what was used.
+7. The judges' link is the app's address with `/#judge=` and your `JUDGE_CODE` after it.
+
+"Stop all paid calls" on the admin page works at once. Watching goes on, and whoever tells a story hears that Bolbo is full for today.
 
 ## Ground rules
 
