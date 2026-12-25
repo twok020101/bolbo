@@ -1,0 +1,198 @@
+# Formats, addresses and tables
+
+The details behind [decisions.md](decisions.md). These are fixed in pull request 2 and change only in a `both:` pull request.
+
+## `Telling`: what the server makes and the stage plays
+
+It follows the shape the finished player already takes. All times are **seconds in the final voice file**, after pauses are cut.
+
+```ts
+// shared/telling.ts
+export type Word = { w: string; s: number; e: number };
+export type Telling = {
+  v: 1; id: string; story: string; part: number;
+  lang: string;                                   // 'hi-IN': caption font and screen readers
+  by: string;                                     // nickname, '' if none yet
+  audio: { url: string; secs: number; voice: 'own' | 'bolbo' | 'none'; loud?: string };
+                                                  // loud: one digit 0-9 for every 0.1 s
+  words: Word[];                                  // captions
+  lines: { from: number; to: number; scene: string }[];   // word numbers; 'teller' = big words
+  answerAt?: number;                              // when the answer starts; missing if skipped
+  thing?: { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+};
+export type Film = Telling[];                     // one entry, or a family video with the teller first
+```
+
+- The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the API adds it.
+- **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
+- If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
+- The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
+- `web/stage/` offers `mount(el, film, { onEnd, onBlocked })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. On `onBlocked`, show Play.
+
+## Addresses
+
+`me` = has the cookie. `see` = passes the `SEE` rule below. Not allowed is always 404. Every write checks the owner first.
+
+| Address | Who | What |
+| --- | --- | --- |
+| `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
+| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name |
+| `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
+| `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
+| `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
+| `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence |
+| `POST /api/tellings/:id/make` | owner | `{cuts, secs, loud, answerAt?, answerText?}`. Returns the `Telling`. The phone plays its own copy at once |
+| `PUT /api/tellings/:id/voice` | owner | The final MP3, 3 MB at most. Written once, never replaced |
+| `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
+| `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
+| `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}` |
+| `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
+| `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
+| `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
+| `GET /api/tellings/:id/answers` | see | The family video |
+| `GET /api/media/:id/voice`, `/picture` | see | Supports byte ranges: 206, or 416 past the end |
+| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings |
+| `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
+| `POST /api/family/open` | me | `{token}`, sent once by the page `/f#token` |
+| `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
+| `/api/admin/*` | admin key | Approve, hide, limits, stop all spending, judge code, the closing clean-up |
+| `GET /api/health` | anyone | Version, real or fake AI, no counts |
+
+## Limits
+
+| What | Limit |
+| --- | --- |
+| Talking | 45 s of speech, 2 minutes in all; answer 10 s |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. Check 105B's price on 1 January: its docs call today's price introductory |
+| New people, uploads, hearts, reports | Limited per IP address each minute |
+| Reports | 3 per person a day |
+| Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s |
+| Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
+
+**Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.
+
+## Recording on phones
+
+- Record `audio/webm;codecs=opus` if the browser can, otherwise `audio/mp4`. iOS 26.0 and 26.1 [lose the end of MP4 recordings](https://bugs.webkit.org/show_bug.cgi?id=299164). If the decoded sound is over 1 s shorter than the time recorded, say so and offer to tell it again.
+- Stop every microphone track, then set `navigator.audioSession.type = 'playback'`, before any sound plays. iOS 27 [crackles while the microphone is open](https://bugs.webkit.org/show_bug.cgi?id=326286).
+- Send Saaras the sound **before** noise removal. Take 69 ms off its times, because MP3 pieces start that much late (measured on a computer).
+- Time noise removal on the first 5 s. If the whole clip would take over 10 s, skip it.
+- Never point `<audio>` at a file shipped with the app: Cloudflare's static files [ignore byte ranges](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), which iPhones need. Local testing hides this.
+
+## Versions that ran together
+
+Node 22.24, cf 1.4.0, @cloudflare/vite-plugin 2.2.3, vite 8.4.6, vitest 5.1.2, @cloudflare/vitest-plugin 1.13.2, hono 5.0.5, preact 11.3.0, @preact/preset-vite 2.10.6, zod 4.6.7, typescript 7.1.2, @biomejs/biome 2.6.12, @playwright/test 1.63.0.
+
+- Run `cf build` before `tsc`, because it makes the types.
+- Keep `vitest.config.ts` separate from `vite.config.ts`.
+- Playwright should start `npx vite`, not `cf dev`, or it never exits.
+- `.npmrc` has `ignore-scripts=true`, so `npm run setup` installs the pre-commit hook.
+- The deploy that first adds the keys needs `cf deploy --secrets-file`, with only the two named keys. Without them it refuses.
+
+## Database
+
+Seven tables. Only ever add columns: rebuilding `tellings` silently erased every heart in our test.
+
+```sql
+-- Nothing anyone said is stored here. Words, timings, voices and pictures are files in R2 under t/<telling id>/.
+CREATE TABLE people (
+  id TEXT PRIMARY KEY,
+  token_hash TEXT NOT NULL UNIQUE,                     -- SHA-256 of the cookie
+  name TEXT CHECK (length(name) BETWEEN 1 AND 24),     -- NULL until they share
+  family_token TEXT UNIQUE,                            -- 128 random bits, returned only to this person
+  pot TEXT NOT NULL DEFAULT 'public' CHECK (pot IN ('public','judge','testing')),
+  day TEXT NOT NULL DEFAULT '', made INTEGER NOT NULL DEFAULT 0,   -- tellings started today; survives Delete
+  created_at INTEGER NOT NULL
+) STRICT;
+CREATE TABLE members (                                 -- who has opened whose family link
+  teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  PRIMARY KEY (teller_id, person_id), CHECK (teller_id <> person_id)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE tellings (                                -- tellings, and family answers to them
+  id TEXT PRIMARY KEY,
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,   -- whose voice
+  reply_to TEXT REFERENCES tellings(id) ON DELETE CASCADE,           -- set = a family answer
+  space_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,    -- whose family may see it
+  story TEXT NOT NULL, part INTEGER NOT NULL,
+  consent INTEGER NOT NULL CHECK (consent > 0),        -- version of the words they agreed to
+  audience TEXT NOT NULL DEFAULT 'me' CHECK (audience IN ('me','family','everyone')),
+  review TEXT NOT NULL DEFAULT 'held' CHECK (review IN ('held','passed','approved','removed')),
+  ms INTEGER,                                          -- length of the final voice; NULL = not finished
+  created_at INTEGER NOT NULL, shared_at INTEGER,
+  public INTEGER NOT NULL GENERATED ALWAYS AS (audience='everyone' AND review IN ('passed','approved')) VIRTUAL,
+  CHECK (reply_to IS NULL OR audience <> 'everyone'),  -- a family answer can never be public
+  CHECK (reply_to IS NOT NULL OR space_id = person_id),
+  CHECK (audience = 'me' OR (ms IS NOT NULL AND shared_at IS NOT NULL))
+) STRICT;
+CREATE INDEX tellings_feed ON tellings (public, part, shared_at);
+CREATE INDEX tellings_person ON tellings (person_id, story, part);
+CREATE UNIQUE INDEX tellings_reply ON tellings (reply_to, person_id);  -- one answer each
+CREATE TABLE taps (                                    -- kind: heart, ask, report
+  telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY (telling_id, kind, person_id)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE follows (
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  PRIMARY KEY (person_id, teller_id), CHECK (person_id <> teller_id)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE jobs (                                    -- one row per paid step, e.g. 'piece:0:codemix'
+  telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
+  step TEXT NOT NULL, lease INTEGER NOT NULL,
+  tries INTEGER NOT NULL DEFAULT 1, done INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (telling_id, step)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE pots (                                    -- 'sarvam:public' in paise, 'draw:judge' in cents
+  id TEXT PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 1,
+  day TEXT NOT NULL DEFAULT '', day_used INTEGER NOT NULL DEFAULT 0, day_cap INTEGER NOT NULL,
+  total_used INTEGER NOT NULL DEFAULT 0, total_cap INTEGER NOT NULL
+) STRICT;
+```
+
+## The queries that must not be reworded
+
+Each one closes a hole that a reviewer opened. 17 checks passed on SQLite, not yet on live D1.
+
+```sql
+-- SEE: may ?1 see telling t? (?1 is '' without a cookie.) Every read and write uses this.
+(t.person_id=?1 OR t.public=1 OR (t.audience='family' AND t.review<>'removed'
+  AND (t.space_id=?1 OR EXISTS (SELECT 1 FROM members m WHERE m.teller_id=t.space_id AND m.person_id=?1))
+  AND (t.reply_to IS NULL OR EXISTS (SELECT 1 FROM tellings p WHERE p.id=t.reply_to AND p.audience<>'me' AND p.review<>'removed'))))
+
+-- SHARE: ?1 person ?2 telling ?3 'family' or 'everyone' ?4 'passed' or 'held' ?5 now. Sharing again never undoes a report.
+UPDATE tellings SET audience=?3, shared_at=coalesce(shared_at,?5),
+  review=CASE WHEN review IN ('approved','removed')
+    OR EXISTS (SELECT 1 FROM taps r WHERE r.telling_id=tellings.id AND r.kind='report') THEN review ELSE ?4 END
+WHERE id=?2 AND person_id=?1 AND ms IS NOT NULL AND ?3 IN ('family','everyone')
+  AND NOT (?3='everyone' AND (audience='family' OR reply_to IS NOT NULL)) RETURNING id;
+
+-- OPEN_LINK: ?1 person ?2 family token. At most 60 people; anyone already in can always reopen it.
+INSERT INTO members SELECT id, ?1 FROM people WHERE family_token=?2 AND id<>?1
+  AND ((SELECT count(*) FROM members WHERE teller_id=people.id)<60
+    OR EXISTS (SELECT 1 FROM members WHERE teller_id=people.id AND person_id=?1))
+ON CONFLICT DO UPDATE SET person_id=person_id RETURNING teller_id;
+
+-- START: ?1 person ?2 today. 5 tellings a day, except on the testing pot.
+UPDATE people SET made=(CASE WHEN day=?2 THEN made ELSE 0 END)+1, day=?2
+WHERE id=?1 AND (pot='testing' OR (CASE WHEN day=?2 THEN made ELSE 0 END)<5) RETURNING pot;
+
+-- LEASE: ?1 telling ?2 step ?3 now ?4 most tries. No row back = don't pay, return what is saved.
+INSERT INTO jobs (telling_id,step,lease) VALUES (?1,?2,?3+40000)
+ON CONFLICT DO UPDATE SET lease=?3+40000, tries=tries+1 WHERE done=0 AND lease<?3 AND tries<?4 RETURNING tries;
+
+-- RESERVE: ?1 pot ?2 today ?3 most it can cost. No row back = the pot is empty.
+UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3, day=?2, total_used=total_used+?3
+WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
+  AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used;
+
+-- FEED: at most 200 ids, by hearts and by newest; mix() then puts the newest unseen one in every 4th slot.
+WITH c AS (SELECT t.id, t.shared_at,
+    (SELECT count(*) FROM taps h WHERE h.telling_id=t.id AND h.kind='heart') AS hearts
+  FROM tellings t WHERE t.public=1 AND t.part=1),
+r AS (SELECT id, row_number() OVER (ORDER BY hearts DESC, shared_at DESC, id) AS top,
+             row_number() OVER (ORDER BY shared_at DESC, id) AS new FROM c)
+SELECT * FROM r WHERE top<=200 OR new<=200;
+```

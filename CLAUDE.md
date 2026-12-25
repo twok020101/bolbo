@@ -1,6 +1,6 @@
 # Bolbo
 
-Read `README.md` first for what the app does and which models it uses.
+Read `README.md` first for what the app does and which models it uses. Then `docs/decisions.md` for how it is built, and `docs/contracts.md` before touching a format, an address or a table.
 
 ## Rules
 
@@ -11,6 +11,16 @@ Read `README.md` first for what the app does and which models it uses.
 - No religious stories, pictures or music.
 - Never draw a real person.
 - When the app gains a run, test or deploy command, add it to `README.md` in the same change.
+
+## Where things go
+
+- `web/` runs in the browser, `worker/` on Cloudflare, `shared/` in both, `stories/` holds one folder per story. "Where to look" in `docs/decisions.md` names the file for each kind of change.
+- `web` and `worker` never import each other. `web/stage/` imports only `shared/` and `stories/`.
+- The design thread owns `web/stage/`, `web/design/`, each story's `stage-N.json`, pictures and music. The build thread owns the rest. Only the build thread changes `package.json`, `shared/` or migrations.
+- Pull request titles start with `design:`, `build:` or `both:`.
+- Use Cloudflare's `cf` command, not `wrangler`. Only touch Cloudflare things whose names start with `bolbo`.
+- Merging to `main` puts it live. Migrations only add tables or columns.
+- Paid calls happen only in `worker/paid/`, after the cost is reserved.
 
 ## Learned from testing the real services
 

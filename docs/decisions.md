@@ -1,0 +1,240 @@
+# How Bolbo is built
+
+Decided on 25 December 2026, before any app code, in a meeting of 15 Claude agents: 11 argued it out and 4 newcomers tried to break it. The exact data formats, tables and addresses are in [contracts.md](contracts.md). If the code and this page disagree, fix one of them in the same pull request.
+
+Labels: **[tested]** ran in a throwaway lab on a computer, with a fake Sarvam and OpenRouter. **[phone]** can only be settled on a real phone. Everything else is a judgement.
+
+## The app in one picture
+
+```mermaid
+flowchart LR
+  subgraph Phone["Browser on the phone"]
+    R[Record] --> C[Clean up:<br/>noise, fillers, pauses]
+    P[Stage: plays a Telling]
+  end
+  subgraph CF["One Cloudflare Worker: bolbo"]
+    A[API] --> G[Guard:<br/>who, limits, spending]
+  end
+  R -- "pieces under 28 s" --> A
+  C -- "final MP3 + list of cuts" --> A
+  G --> S[Sarvam]
+  G --> O[OpenRouter]
+  A <--> D[(D1: ids, choices, counts)]
+  A <--> F[(R2, private:<br/>voices, words, pictures)]
+  A -- "Telling" --> P
+```
+
+## Technology
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| Hosting | One Cloudflare Worker that also serves the static files, at its own web address | One thing to deploy. A phone's microphone needs HTTPS, and permission belongs to one address |
+| Database | One D1 database, `bolbo-db` | Likes, follows and spending limits need exact counts |
+| Files | One private R2 bucket, `bolbo-media` | Every voice is checked for permission before it plays |
+| Server code | TypeScript, Hono 5, zod on the server only | Small, and zod stays out of the browser |
+| Screens | Preact 11, TypeScript, Vite 8 | 10 KB against 84 KB for React **[tested]** |
+| Puppet video | Plain TypeScript. Ordinary page elements, moved with `transform` and `opacity` only. The voice's `<audio>` is the only clock | The design thread has already built it, and it runs smoothly on a slowed-down computer. Phones are untested **[phone]** |
+| Pictures | Transparent WebP cut-outs. The live drawing is cut out in the browser, with its shadow | About a fifth of the size of JPG. The cut takes under 0.15 s **[tested]**, on made-up pictures |
+| Voice clean-up | In the browser, in a background worker: RNNoise, cuts, even loudness, MP3 | 84 s of sound took 2 to 4 s on a computer **[tested]**. Workers have no ffmpeg |
+| Music | A loop in Web Audio with its own off switch | iPhones ignore the volume setting on `<audio>` **[phone]** |
+| Tools | Cloudflare's `cf` command with `cloudflare.config.ts`, Biome, vitest 5 with `@cloudflare/vitest-plugin`, Playwright | Vite plugin 2 refuses the older `wrangler.jsonc` **[tested]** |
+
+**Not used, on purpose:** Queues, Workflows, Durable Objects, KV, Containers, React, an animation library, an ORM, MP4 export, accounts, notifications, a service worker (the app can still be added to the home screen, but doesn't work offline).
+
+## One telling, step by step
+
+| When | What happens |
+| --- | --- |
+| While they talk | The browser records and counts only speech: up to 45 s, 2 minutes in all |
+| They stop, and the question appears | The browser cuts the sound at pauses into pieces under 28 s and sends them. The Worker asks Saaras twice at once: `codemix` for captions, `verbatim` only to find fillers. Sarvam 105B then picks a scene for each sentence. The voice is cleaned meanwhile |
+| They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
+| Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
+| While it plays | FLUX draws the object for the last scene. If it is late, the card shows their word and turns over when the picture is ready |
+
+**Goal:** 6 s from the last word to the video, 12 s at most **[phone]**.
+
+**Safe to retry**
+- The browser makes the telling's id. Sending the same request twice never pays twice **[tested]**.
+- Each paid step holds a 40 s lease in D1, and stops after 3 tries.
+- If the connection drops, only the missing piece is sent again, from the phone's memory.
+- The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
+
+**Never a dead end**
+
+| What fails | What people get |
+| --- | --- |
+| Microphone | A typing box. Bulbul reads it, labelled "Read by Bolbo's voice" |
+| Noise removal is too slow for the phone | Skip it, keep the other clean-up |
+| Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
+| 105B | `sarvam-105b-conversations`, then key words |
+| Drawing | Their word on a paper card |
+| Bulbul over 6 s | Captions and music |
+| Sound refused by the phone | A big Play button |
+| Daily limit | "Bolbo is full for today". Watching always works |
+
+## Security
+
+**Must work before the link is shared**
+
+1. **Spending.** The Worker reserves the cost in D1 before every paid call. 300 calls at once never went past the limit **[tested]**.
+
+   | Pot | Per day | In total |
+   | --- | --- | --- |
+   | Our own testing | | Rs 150 |
+   | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
+   | Everyone else | Rs 50 | Rs 500 |
+   | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
+
+   About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
+2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
+3. **Who sees what.** One rule in `db.ts` decides, for every page, voice and picture. Anyone else gets "not found".
+4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
+5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
+6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
+7. **Admin page.** Hide or approve posts, stop all spending, see the day's numbers. Opened with a secret key. A missing Sarvam key is an error, never a silent switch to fake replies.
+8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn.
+9. **Browser rules.** Requests only from our own address, a strict content policy, and size limits on uploads.
+10. **Other projects** in the same Cloudflare account are never touched. Everything of ours starts with `bolbo`.
+
+**No CAPTCHA at launch.** The limits already cap the money, and a CAPTCHA could block a judge. If someone empties the public pot, add Turnstile before the first paid call.
+
+## Privacy
+
+- **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
+- Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
+- Sarvam gets the voice and words. OpenRouter gets only the name of an object.
+- The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
+- Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
+- "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.
+- On 31 January 2027, everyone's data except the owner's is deleted.
+- Never claim "completely private", "safe for children" or "DPDP compliant".
+
+## How the project is structured
+
+One package. Folders follow **where the code runs**, because "is this seen, on the server, or both?" has one answer for every file. Grouping by feature was the runner-up, but the stage, the Sarvam calls and the database serve every feature.
+
+`web → shared ← worker`. `web` and `worker` never import each other. `web/stage/` imports only `shared/` and `stories/`. Biome enforces this **[tested]**.
+
+**(D)** belongs to the design thread. Everything else belongs to the build thread.
+
+```text
+index.html  package.json  .npmrc  biome.json  vite.config.ts  vitest.config.ts
+playwright.config.ts  tsconfig.json  tsconfig.web.json  tsconfig.worker.json
+cloudflare.config.ts      Worker name, database, bucket
+.github/workflows/ci.yml  tests on every pull request, deploy on merge
+.githooks/pre-commit      refuses keys and voices
+web/                      runs in the browser
+  main.tsx  api.ts        addresses of the screens; the only fetch() to our server
+  audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
+  screens/                read  tell  answer  watch  feed  profile  family (.tsx, no colours or sizes)
+  stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts  silence.mp3
+  design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
+  lab/                    sound.tsx, and stage.ts (D): test pages for phones
+worker/                   runs on Cloudflare
+  index.ts                the app, headers, hourly clean-up
+  routes/                 tellings  feed  people  family  media  pages  admin (.ts)
+  make/                   transcribe  scenes  thing  telling  safety  speak (.ts)
+  paid/                   index.ts (limits, leases, keys)  sarvam.ts  openrouter.ts  fake.ts
+  prompts.ts  db.ts  files.ts  guard.ts  delete.ts
+shared/                   telling.ts  story.ts  cut.ts  consent.ts
+                          sample-telling.json  sample-voice.mp3 (computer voice)
+stories/<name>/
+  story.json  part-1.json   text, short version, question, names, scenes, key words
+  stage-1.json      (D)   backdrop, puppets, props, when each appears
+  pictures/  music.mp3  card-1.jpg   (D)
+public/                   _headers  manifest.webmanifest  icons/ (D)
+migrations/               0001_init.sql …
+scripts/                  check-repo.ts  try-ai.ts
+                          draw-pictures.ts  make-music.ts (D, with the drawing style)
+tests/                    unit/  worker/  e2e/  ai-cases.json
+docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
+THIRD_PARTY.md            licences: RNNoise, LAME, fonts
+```
+
+**Where to look**
+
+| To change | Open |
+| --- | --- |
+| A story's words, question or key words | `stories/<name>/part-N.json` |
+| Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
+| How puppets move | `web/stage/stage.css` |
+| Which fillers are cut, or captions that run early | `shared/cut.ts` |
+| How the timer hears speech | `web/audio/loudness.ts` |
+| Music, sound that won't start | `web/stage/player.ts` |
+| What happens after the video | `web/screens/watch.tsx` |
+| Consent words | `shared/consent.ts`, and raise its version |
+| Feed order | `worker/routes/feed.ts` |
+| The WhatsApp preview | `worker/routes/pages.ts` |
+| A prompt for a live request | `worker/prompts.ts` |
+| A limit | the admin page; `worker/paid/index.ts` for prices, retries and tellings a day |
+| Who can see a telling | `worker/db.ts` |
+| What Delete removes | `worker/delete.ts` |
+
+**Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the names of the controls in `ui.tsx`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.
+
+| Pull request | Day | What |
+| --- | --- | --- |
+| 1 `build: skeleton` | 25 | Checks, first deploy, and a test page that records, cleans and plays back. **Try it on an iPhone and an Android** |
+| 2 `both: contracts` | 25 | Formats, sample telling, Part 1's words, empty versions of every screen |
+| 3 `design: look and stage` | 25 | The finished design system and player move in, and play the sample |
+| 4 `build: read and tell` | 25 | The real recorder and screens |
+| 5 `build: first real telling` | 26 | Database, files, limits and consent first, then a real voice becomes a video |
+| 6 `build: the judge's path` | 26 | Question, drawing, typing, every failure |
+| 7 `design: part 1 finished` | 26 | Music, final pictures, every screen styled |
+| 8 `build: share` | 27 | Safety check, report, delete, admin, feed, likes, "Phir kya hua?" |
+| 9 `build: family` | 27 | Link, answers, family video |
+| 10 `both: Bade Bhai Sahab part 2` | 27 | "Phir kya hua?" needs it |
+| 11 `build: follow and profile` | 28 | Also the home-screen icon |
+| 12 `both: Bade Bhai part 3, Kabuliwala part 1` | 28 | Kabuliwala parts 2 and 3 can be read, but not told, until there is time |
+
+**Adding a story** means adding one folder. No code changes.
+
+## Testing
+
+**Automated, about 2.5 hours to write**
+
+1. `tests/worker/privacy.test.ts`: a stranger gets "not found" for everything in a family telling. Delete leaves nothing behind.
+2. `tests/worker/paid.test.ts`: nothing is paid twice, retries stop, an empty pot refuses.
+3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
+4. `tests/e2e/judge.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
+
+If time is left: how sentences are split, feed order, and whether every scene has its pictures.
+
+The fake Sarvam replaces only the network call, so our own checking and retrying are really tested. GitHub runs all of this on each pull request, with no keys.
+
+**By hand**
+- `docs/phone-test.md` on an iPhone, a cheap Android and an older phone, **starting on 25 December**. A computer can't show how an iPhone records.
+- `npm run try-ai` with real Sarvam, under Rs 5 a run. Pass: 80% of sentences get a fitting scene, no invented objects, no real word cut.
+
+**When to stop**
+
+| When | Go on if |
+| --- | --- |
+| 25 Dec | A phone records, cleans and plays back |
+| 26 Dec | A real telling becomes a video on a phone |
+| 27 Dec | A stranger can't open a family telling. Someone new finishes in about 100 s |
+| 28 Dec, 20:00 | No new features after this |
+| 29 Dec, 11:00 | No changes at all. Film, then submit |
+
+If the privacy or spending tests fail, the link is not shared.
+
+## Putting it live
+
+- `main` is what is live. Merging a pull request with passing tests deploys it, through GitHub Actions.
+- That needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
+- The first deploy, the web address, the keys and database changes go through the owner's computer. Such a narrow token can't create a Worker, and the cloud threads' own Cloudflare connection doesn't work with `cf`.
+- There are no separate preview sites. The live site is the test site until 28 December. Its address is not a secret, so the Sarvam and OpenRouter keys are added only in pull request 5, once the limits work.
+- Database changes only add. Rebuilding a table silently erased every like **[tested]**.
+- To undo a bad release: Cloudflare dashboard, `bolbo`, Deployments, previous version. Then revert the pull request.
+- Logs hold the step, time, cost and result. Never words, names or links.
+- Cloudflare's spending limit stays off: it covers the whole account and would stop the other sites.
+
+## If time runs short
+
+The meeting asked for about 77 hours of work. This version is about 40 for the build and 11 for the design, so it fits only if both threads work at the same time.
+
+**Cut first, in this order:** the voice-driven tilt, the profile grid (use a list), drawings for relatives' answers, Bulbul for typed tellings (captions and music only), Kabuliwala part 1.
+
+**Only with the owner's yes:** noise removal, which they asked for. Fillers and pauses would still be cut.
+
+**Never cut:** your own voice, captions, scenes that follow the words, the question and its drawing, typing, follow, the family video, consent, delete, report, spending limits.
