@@ -1,0 +1,79 @@
+{
+  "id": "alice",
+  "title": {
+    "hi": "आश्चर्यलोक में एलिस",
+    "en": "Alice’s Adventures in Wonderland"
+  },
+  "author": {
+    "hi": "लुईस कैरोल",
+    "en": "Lewis Carroll"
+  },
+  "lang": "en",
+  "original": {
+    "url": "https://www.gutenberg.org/ebooks/11",
+    "label": {
+      "hi": "पूरी किताब, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से",
+      "en": "The whole book, from a free library of old books"
+    }
+  },
+  "chapters": [
+    { "title": "Down the Rabbit-Hole", "words": 2141 },
+    { "title": "The Pool of Tears", "words": 2093 },
+    { "title": "A Caucus-Race and a Long Tale", "words": 1694 },
+    { "title": "The Rabbit Sends in a Little Bill", "words": 2607 },
+    { "title": "Advice from a Caterpillar", "words": 2160 },
+    { "title": "Pig and Pepper", "words": 2588 },
+    { "title": "A Mad Tea-Party", "words": 2282 },
+    { "title": "The Queen’s Croquet-Ground", "words": 2482 },
+    { "title": "The Mock Turtle’s Story", "words": 2266 },
+    { "title": "The Lobster Quadrille", "words": 2025 },
+    { "title": "Who Stole the Tarts?", "words": 1872 },
+    { "title": "Alice’s Evidence", "words": 2099 }
+  ],
+  "sections": [
+    { "n": 101, "from": [0, 0], "words": 634, "tellable": false },
+    { "n": 102, "from": [8, 0], "words": 481, "tellable": false },
+    { "n": 103, "from": [12, 0], "words": 501, "tellable": false },
+    { "n": 104, "from": [18, 0], "words": 525, "tellable": false },
+    { "n": 201, "from": [0, 0], "words": 466, "tellable": false },
+    { "n": 202, "from": [8, 0], "words": 936, "tellable": false },
+    { "n": 203, "from": [17, 0], "words": 691, "tellable": false },
+    { "n": 301, "from": [0, 0], "words": 719, "tellable": false },
+    { "n": 302, "from": [19, 0], "words": 272, "tellable": false },
+    { "n": 303, "from": [29, 0], "words": 703, "tellable": false },
+    { "n": 401, "from": [0, 0], "words": 379, "tellable": false },
+    { "n": 402, "from": [4, 0], "words": 870, "tellable": false },
+    { "n": 403, "from": [22, 0], "words": 642, "tellable": false },
+    { "n": 404, "from": [33, 0], "words": 716, "tellable": false },
+    { "n": 501, "from": [0, 0], "words": 801, "tellable": false },
+    { "n": 502, "from": [31, 0], "words": 436, "tellable": false },
+    { "n": 503, "from": [47, 0], "words": 307, "tellable": false },
+    { "n": 504, "from": [55, 0], "words": 616, "tellable": false },
+    { "n": 601, "from": [0, 0], "words": 559, "tellable": false },
+    { "n": 602, "from": [14, 0], "words": 877, "tellable": false },
+    { "n": 603, "from": [44, 0], "words": 322, "tellable": false },
+    { "n": 604, "from": [48, 0], "words": 830, "tellable": false },
+    { "n": 701, "from": [0, 0], "words": 584, "tellable": false },
+    { "n": 702, "from": [25, 0], "words": 451, "tellable": false },
+    { "n": 703, "from": [47, 0], "words": 782, "tellable": false },
+    { "n": 704, "from": [89, 0], "words": 465, "tellable": false },
+    { "n": 801, "from": [0, 0], "words": 537, "tellable": false },
+    { "n": 802, "from": [12, 0], "words": 693, "tellable": false },
+    { "n": 803, "from": [41, 0], "words": 581, "tellable": false },
+    { "n": 804, "from": [50, 0], "words": 671, "tellable": false },
+    { "n": 901, "from": [0, 0], "words": 503, "tellable": false },
+    { "n": 902, "from": [17, 0], "words": 764, "tellable": false },
+    { "n": 903, "from": [43, 0], "words": 382, "tellable": false },
+    { "n": 904, "from": [56, 0], "words": 617, "tellable": false },
+    { "n": 1001, "from": [0, 0], "words": 642, "tellable": false },
+    { "n": 1002, "from": [24, 0], "words": 534, "tellable": false },
+    { "n": 1003, "from": [50, 0], "words": 849, "tellable": false },
+    { "n": 1101, "from": [0, 0], "words": 468, "tellable": false },
+    { "n": 1102, "from": [8, 0], "words": 893, "tellable": false },
+    { "n": 1103, "from": [52, 0], "words": 511, "tellable": false },
+    { "n": 1201, "from": [0, 0], "words": 487, "tellable": false },
+    { "n": 1202, "from": [14, 0], "words": 608, "tellable": false },
+    { "n": 1203, "from": [43, 0], "words": 564, "tellable": false },
+    { "n": 1204, "from": [62, 0], "words": 440, "tellable": false }
+  ]
+}
