@@ -92,6 +92,17 @@ export type Seen = z.infer<typeof Seen>;
 const Look = z.strictObject({ big_brother: Seen, little_brother: Seen });
 export type Look = z.infer<typeof Look>;
 
+const FIELDS = `- top_in_english: the clothes on the upper body, with their colour, 2 to 8 words
+- legs_in_english: trousers, shorts, a skirt, a pyjama or a dhoti, with its colour, 2 to 5 words
+- feet_in_english: shoes or sandals with their colour, or bare feet, 2 to 4 words
+- hair_in_english: its colour, length and shape, and any beard, 2 to 6 words
+- face_in_english: eyes, eyebrows and expression, 3 to 9 words
+- extra_in_english: a cap, a turban, a shawl, a scarf or a bag, with its colour, or "none"`;
+const FILLED_IN = `Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
+Then fill what is missing with something that fits the place and time: a village, a city, long ago or today. \
+Give every piece of clothing a colour, and never the same colours to two characters. Only things that can be seen. \
+No names, no real people, no gods, no weapons.`;
+
 /** How does this teller see the two brothers? It follows their own words, so that no two tellings look the same. */
 export function whichLook(telling: string): Question<Look> {
   return {
@@ -99,16 +110,8 @@ export function whichLook(telling: string): Question<Look> {
 in their own way. The one who says “I” is the little brother. An artist will draw both brothers the way this teller sees \
 them. For each brother:
 - heard: every word of the teller about how he looks or what he wears, copied exactly, or "none"
-- top_in_english: what he wears on his upper body, with its colour, 2 to 8 words
-- legs_in_english: his trousers, shorts, pyjama or dhoti, with its colour, 2 to 5 words
-- feet_in_english: his shoes or sandals with their colour, or bare feet, 2 to 4 words
-- hair_in_english: its colour, length and shape, 2 to 6 words
-- face_in_english: his eyes, eyebrows and expression, 3 to 9 words
-- extra_in_english: a cap, a shawl or a scarf, with its colour, or "none"
-Translate everything in heard into plain English and put each thing in the field where it belongs, with the same colour. \
-Then fill what is missing with something that fits the teller's place and time: a village, a city, long ago or today. \
-Give every piece of clothing a colour, and never the same colours to both brothers. Only things that can be seen. \
-No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
+${FIELDS}
+${FILLED_IN} ${ONLY_SPEECH}`,
     said: { telling },
     answer: Look,
     tokens: 560,
@@ -116,32 +119,72 @@ No names, no real people, no gods, no weapons. ${ONLY_SPEECH}`,
 }
 
 /** Leaves out “none”, and the end of “a shawl and nothing on his head”. */
-const seenOnly = (...texts: string[]) =>
+const visible = (...texts: string[]) =>
   texts
     .map((text) => text.replace(/(^|\W+(and|but|with)\s+)(none|nothing|no)\b.*$/i, ''))
     .filter(Boolean)
     .join(', ');
 
-/** Redraws one character's sheet of poses with another look. What the teller left open stays as it is. */
-export function newLookOf({ who, now }: Character, seen: Seen, hasGlasses: boolean): string {
+/** What to change in a sheet of poses. What nobody described stays as it is. */
+function changesIn({ now }: Character, seen: Seen, hasGlasses: boolean): string {
   const changes = [
     [
       `Replace his ${now.clothes} with`,
-      seenOnly(seen.top_in_english, seen.legs_in_english, seen.feet_in_english),
+      visible(seen.top_in_english, seen.legs_in_english, seen.feet_in_english),
     ],
-    [`Replace his ${now.hair} with`, seenOnly(seen.hair_in_english)],
-    [`Replace his ${now.face} with`, seenOnly(seen.face_in_english)],
+    [`Replace his ${now.hair} with`, visible(seen.hair_in_english)],
+    [`Replace his ${now.face} with`, visible(seen.face_in_english)],
     [
       'Add, clearly visible in every pose',
-      seenOnly(seen.extra_in_english, hasGlasses ? 'big round glasses' : ''),
+      visible(seen.extra_in_english, hasGlasses ? 'big round glasses' : ''),
     ],
   ];
-  return `Give the boy in this picture a completely new look, the same in every pose.
-${changes.flatMap(([what, how]) => (how ? [`${what}: ${how}.`] : [])).join('\n')}
-He is ${who}. Every figure is the same boy in the same new clothes and colours.
-Keep the number of figures, their places, poses and side views, and the plain light blue background. \
-Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
+  return changes.flatMap(([what, how]) => (how ? [`${what}: ${how}.`] : [])).join('\n');
 }
+
+const SAME_SHEET = `Keep the number of figures, their places, poses and side views, and the plain light blue background. \
+Keep the style: a flat puppet of painted leather with dark outlines and rows of small stitched dots. No text.`;
+
+/** Redraws one character's sheet of poses the way a teller sees them. */
+export const newLookOf = (character: Character, seen: Seen, hasGlasses: boolean) =>
+  `Give the boy in this picture a completely new look, the same in every pose.
+${changesIn(character, seen, hasGlasses)}
+He is ${character.who}. Every figure is the same boy in the same new clothes and colours.
+${SAME_SHEET}`;
+
+const Someone = Seen.extend({
+  name: z.string(),
+  who_in_english: english,
+  body: z.enum(['child', 'man', 'woman']),
+  glasses: z.boolean(),
+});
+export type Someone = z.infer<typeof Someone>;
+
+/** Who should be drawn for a story that nobody prepared? */
+export function whoIsInIt(story: string): Question<{ characters: Someone[] }> {
+  return {
+    system: `This is a part of a story. An artist will make one puppet for each main character. \
+Choose the one to three who matter most, the most important one first. For each:
+- heard: every word of the story about how they look or what they wear, copied exactly, or "none"
+${FIELDS}
+- name: as the story calls them
+- who_in_english: age, build and work, 3 to 10 words, without the name
+- body: child up to 14 years, man or woman
+- glasses: true only if the story says so
+${FILLED_IN} ${ONLY_SPEECH}`,
+    said: { story },
+    answer: z.strictObject({ characters: z.array(Someone).min(1).max(3) }),
+    tokens: 900,
+  };
+}
+
+/** Turns the character of a prepared sheet into someone from another story, in the same poses. */
+export const someoneElse = (character: Character, someone: Someone) =>
+  `Turn the boy in this picture into another character, the same in every pose: ${someone.who_in_english}.
+Change the body, height, age and face to fit: ${{ child: 'a child', man: 'a grown man', woman: 'a grown woman' }[someone.body]}.
+${changesIn(character, someone, someone.glasses)}
+Every figure is the same person in the same clothes and colours.
+${SAME_SHEET}`;
 
 /** Asked of Prism before a telling goes to everyone. A yes to any of them holds it back. */
 export const isItHarmful = {

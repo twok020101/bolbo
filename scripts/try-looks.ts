@@ -2,25 +2,22 @@
 // services. Run it on the owner's computer only:
 //   node --env-file=../.env scripts/try-looks.ts <folder>              asks Sarvam only, well under Rs 1
 //   node --env-file=../.env scripts/try-looks.ts <folder> <id> <id>    also draws these and reads them aloud, 3 cents each
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { z } from 'zod';
-import type { Character, Part } from '../shared/story.ts';
+import type { Part } from '../shared/story.ts';
 import { languageOf } from '../worker/make/language.ts';
 import { splitSentences } from '../worker/make/sentences.ts';
 import { watchable } from '../worker/make/watchable.ts';
 import { ask, chances, MODELS, transcribe } from '../worker/paid/sarvam.ts';
-import type { Ticket } from '../worker/paid/ticket.ts';
 import {
   howItFeels,
   howTheyAre,
   type Look,
   newLookOf,
   type Question,
-  type Seen,
   whichLook,
   whichScenes,
 } from '../worker/prompts.ts';
+import { drawSheet, keyOf, read, resultsIn, sarvam, sheets, spent } from './looks.ts';
 
 /** `moods`, `size` and `seen` are what a right answer has. In `seen`, `|` is "or". Without `moods`, it is plain. */
 type Example = {
@@ -38,74 +35,14 @@ type Example = {
   pace?: number;
 };
 const STORY = '../stories/bade-bhai-sahab';
-const fileOf = (path: string) => readFileSync(new URL(path, import.meta.url));
-const read = <T>(path: string): T => JSON.parse(fileOf(path).toString());
 const [folder = '', ...wanted] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
-mkdirSync(folder, { recursive: true });
+const { once, onceJson } = resultsIn(folder);
 
-/** It draws nothing that could cost more than this in all, in dollars. */
-const MOST_DOLLARS = 0.2;
-const DOLLARS_A_SHEET = 0.02;
 /** Under this, no feeling is strong enough to change the stage, or anyone's size. */
 const STRONG = 0.5;
-let dollars = 0;
 
-function keyOf(name: string): string {
-  const key = process.env[name];
-  if (!key) throw new Error(`${name} is not set.`);
-  return key;
-}
-const sarvam = (): Ticket => ({
-  key: keyOf('SARVAM_API_KEY'),
-  fetch,
-  signal: AbortSignal.timeout(30_000),
-});
 const askNow = <T>(question: Question<T>) => ask(sarvam(), MODELS[0], question);
-
-/** Done once: what is in the folder already is not paid for again. */
-async function once(name: string, make: () => Promise<Buffer | string>): Promise<Buffer> {
-  const path = join(folder, name);
-  if (!existsSync(path)) {
-    const start = performance.now();
-    writeFileSync(path, await make());
-    console.log(`  ${name}: ${((performance.now() - start) / 1000).toFixed(1)} s`);
-  }
-  return readFileSync(path);
-}
-const onceJson = async <T>(name: string, make: () => Promise<T>): Promise<T> =>
-  JSON.parse((await once(name, async () => JSON.stringify(await make(), null, 2))).toString());
-
-const Drawn = z.object({
-  data: z.tuple([z.object({ b64_json: z.string().min(1) })], z.unknown()),
-  usage: z.object({ cost: z.number().optional() }).optional(),
-});
-
-async function drawSheet(character: Character, seen: Seen, hasGlasses: boolean): Promise<Buffer> {
-  if (dollars + DOLLARS_A_SHEET > MOST_DOLLARS) throw new Error(`Already spent $${dollars.toFixed(3)}.`);
-  // Set aside before the call, as in the app: two sheets are drawn at once.
-  dollars += DOLLARS_A_SHEET;
-  const sheet = fileOf(`${STORY}/${character.sheet}`).toString('base64');
-  const reply = await fetch('https://openrouter.ai/api/v1/images', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${keyOf('OPENROUTER_API_KEY')}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: 'black-forest-labs/flux-3-image-klein',
-      prompt: newLookOf(character, seen, hasGlasses),
-      input_references: [{ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${sheet}` } }],
-      resolution: '1K',
-      aspect_ratio: character.shape,
-      output_format: 'png',
-      response_format: 'b64_json',
-    }),
-    signal: AbortSignal.timeout(90_000),
-  });
-  if (!reply.ok) throw new Error(`Drawing failed: ${reply.status} ${(await reply.text()).slice(0, 400)}`);
-  const { data, usage } = Drawn.parse(await reply.json());
-  dollars += (usage?.cost ?? DOLLARS_A_SHEET) - DOLLARS_A_SHEET;
-  console.log(`  ${character.id} for $${usage?.cost ?? '? (not said)'}`);
-  return Buffer.from(data[0].b64_json, 'base64');
-}
 
 async function readAloud({ text, speaker, pace }: Example): Promise<Buffer> {
   const reply = await fetch('https://api.sarvam.ai/text-to-speech', {
@@ -202,10 +139,14 @@ async function film(example: Example, { look, glasses }: Decided, name: string):
   const drawing = async () => {
     // A later part keeps the puppets of the first one.
     if (example.castOf) return;
-    const [elder, boy] = read<[Character, Character]>(`${STORY}/cast.json`);
+    const [elder, boy] = sheets();
     await Promise.all([
-      once(`${name}.elder.png`, () => drawSheet(elder, look.big_brother, glasses.big_brother)),
-      once(`${name}.boy.png`, () => drawSheet(boy, look.little_brother, glasses.little_brother)),
+      once(`${name}.elder.png`, () =>
+        drawSheet(elder, newLookOf(elder, look.big_brother, glasses.big_brother)),
+      ),
+      once(`${name}.boy.png`, () =>
+        drawSheet(boy, newLookOf(boy, look.little_brother, glasses.little_brother)),
+      ),
     ]);
   };
   const talking = async () => {
@@ -247,4 +188,4 @@ for (const example of read<Example[]>('../tests/looks.json')) {
     console.log(`  ${error instanceof Error ? error.message : error}`);
   }
 }
-console.log(`\n${right} of ${asked} right. Pictures: $${dollars.toFixed(3)}`);
+console.log(`\n${right} of ${asked} right. ${spent()}`);
