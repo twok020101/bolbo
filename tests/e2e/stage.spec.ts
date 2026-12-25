@@ -75,6 +75,24 @@ test('when the phone refuses the sound, the play sign waits', async ({ page }) =
   await expect(state(page)).toHaveAttribute('data-state', 'paused');
 });
 
+test('when something else stops the voice, the play sign waits', async ({ page }) => {
+  await page.addInitScript(() => {
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      Object.assign(window, { stopVoice: () => this.pause() });
+      return play.call(this);
+    };
+  });
+  await open(page, 'sample');
+  await stage(page).click();
+  await expect(page.locator('.b-cap')).toContainText('तो दो भाई थे');
+  await page.evaluate('stopVoice()');
+  await expect(page.locator('.b-play')).toBeVisible();
+  await expect(state(page)).toHaveAttribute('data-state', 'paused');
+  await stage(page).click();
+  await expect(state(page)).toHaveAttribute('data-state', 'playing');
+});
+
 test('with less movement everything is still told', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, 'sample');

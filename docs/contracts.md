@@ -27,7 +27,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
-- `web/stage/` offers `mount(el, film, { onEnd, onBlocked })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. On `onBlocked`, show Play.
+- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
 
 ## Addresses
 

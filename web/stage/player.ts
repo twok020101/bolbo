@@ -11,7 +11,10 @@ type Listener = {
   frame(moment: Moment, dt: number): void;
   jump(moment: Moment): void;
   end(): void;
-  /** The phone wants a tap before it plays sound. Pause until there is one. */
+  /**
+   * The voice isn't playing, and only a tap can start it: the phone refused the sound, or something else stopped it,
+   * such as a call, headphones that came out, or the phone's own controls. Pause until there is one.
+   */
   blocked(): void;
 };
 
@@ -46,18 +49,16 @@ const sound = (audio: HTMLAudioElement): Promise<void> =>
   });
 
 /** Call inside a tap: after this the phone lets the voice start by itself. */
-export function unlock(): HTMLAudioElement {
+export function unlock(): void {
+  if (allowed || holder?.playing) return;
+  holder = undefined;
   const audio = sharedAudio();
-  if (!allowed && !holder?.playing) {
-    holder = undefined;
-    const url = URL.createObjectURL(silence(0.1));
-    audio.src = url;
-    sound(audio)
-      // Refused, or a voice took over at once. The next tap tries again.
-      .catch(() => {})
-      .finally(() => URL.revokeObjectURL(url));
-  }
-  return audio;
+  const url = URL.createObjectURL(silence(0.1));
+  audio.src = url;
+  sound(audio)
+    // Refused, or a voice took over at once. The next tap tries again.
+    .catch(() => {})
+    .finally(() => URL.revokeObjectURL(url));
 }
 
 export function clockOf(film: Film, audio: HTMLAudioElement, on: Listener): Clock {
@@ -94,11 +95,8 @@ export function clockOf(film: Film, audio: HTMLAudioElement, on: Listener): Cloc
       audio.addEventListener('loadedmetadata', place, { once: true });
     }
     place();
-    sound(audio).catch((error: unknown) => {
-      // Anything else is a pause that came first, or a broken file, which `tick` sees.
-      const refused = error instanceof DOMException && error.name === 'NotAllowedError';
-      if (refused && playing) on.blocked();
-    });
+    // A refusal, a pause that came first, or a broken file. `tick` sees which.
+    sound(audio).catch(() => {});
   };
 
   const start = () => {
@@ -114,6 +112,7 @@ export function clockOf(film: Film, audio: HTMLAudioElement, on: Listener): Cloc
     last = at;
     const was = t;
     if (loaded === clip && audio.error) broken.add(clip);
+    if (voiced() && audio.paused && !audio.ended) return on.blocked();
     if (!voiced()) t += gone;
     // Until the file is there, and while it jumps, its time means nothing.
     else if (audio.readyState > 1 && !audio.seeking) t = Math.max(t, audio.currentTime);

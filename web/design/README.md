@@ -38,8 +38,8 @@ Watch is a feed: one full-screen reel at a time, swipe for the next. So `watch` 
 - **Only three reels exist at once.** `fill` runs again when an old one comes back, so keep likes and follows outside it.
 - **Data.** `GET /api/feed` gives the order and the first 5 tellings. When a reel lands, fetch the telling two ahead. Put unheard next parts from `/api/feed/following` first. Set the order when Watch opens and keep it while the person is there.
 - **Next voice.** When a reel lands, fetch the next one's MP3 and its first scene's pictures, so the voice can start as the reel arrives.
-- **Sound on iPhone.** Safari starts sound only from a tap, and a swipe is not a tap ([WebKit](https://webkit.org/blog/6784/new-video-policies-for-ios/)). Use one `<audio>` for the whole feed, start it inside a tap, then only change its `src`. If the phone still refuses, `onBlocked` runs and the play sign shows. It works in desktop Chrome with test sounds. **[phone]**
-- **`mount()` needs two more options for this:** the shared `<audio>`, and `posed`, which puts the first puppet on stage before the reel arrives.
+- **Sound on iPhone.** Safari starts sound only from a tap, and a swipe is not a tap ([WebKit](https://webkit.org/blog/6784/new-video-policies-for-ios/)). Use one `<audio>` for the whole feed, start it inside a tap, then only change its `src`. If the phone still refuses, the play sign shows. It works in desktop Chrome with test sounds. **[phone]**
+- **`mount()` has one more option for this:** `posed`, which puts the first puppet on stage before the reel arrives.
 - **Music** carries on across reels of the same story, quieter under the voice, and stops when a reel is paused.
 - **Back button.** Use `history.replaceState` as reels change, so one press leaves the feed and coming back opens the same reel.
 - **A shared link** opens the feed at that telling, with the rest below it.
