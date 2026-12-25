@@ -11,7 +11,8 @@ export const PIECE = 28;
 /** The telling is pieces 0 to 5. The answer is always piece 6. */
 export const ANSWER_PIECE = 6;
 export const PIECE_BYTES = 1_000_000;
-export const VOICE_BYTES = 3_000_000;
+/** The longest video at 8 KB a second. Anyone can fill our storage with these, so there is little room above it. */
+export const VOICE_BYTES = 1_250_000;
 
 /** Silence after an answer, so the drawing has time on screen. */
 export const TAIL = 4;

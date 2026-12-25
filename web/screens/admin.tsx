@@ -58,7 +58,12 @@ export function Admin() {
     <main>
       <h1>Bolbo admin</h1>
       <p role="alert">{problem}</p>
-      {page ? <Everything page={page} ask={ask} change={change} /> : <AskForKey onKey={setKey} />}
+      {page ? (
+        <Everything page={page} ask={ask} change={change} />
+      ) : (
+        // The same key again: the first time, perhaps only the connection failed.
+        <AskForKey onKey={(typed) => (typed === key ? load() : setKey(typed))} />
+      )}
     </main>
   );
 }

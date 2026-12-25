@@ -27,7 +27,11 @@ media.get('/:id/:file{voice|picture}', async (c) => {
   const telling = await visible(c.env.DB, myId(c), c.req.param('id'));
   if (!telling) return refuse(c, 'gone');
   const key = folder(telling.id) + FILES[c.req.param('file') as keyof typeof FILES];
-  const file = await c.env.MEDIA.head(key);
+  const isHead = c.req.method === 'HEAD';
+  // The feed asks for whole voices, and then one trip to R2 is enough. Others need the size or the etag first.
+  const isPlain = !isHead && !c.req.header('range') && !c.req.header('if-none-match');
+  const whole = isPlain ? await c.env.MEDIA.get(key) : null;
+  const file = whole ?? (await c.env.MEDIA.head(key));
   if (!file) return refuse(c, 'gone');
 
   const headers = new Headers({
@@ -48,6 +52,6 @@ media.get('/:id/:file{voice|picture}', async (c) => {
   headers.set('content-length', String(part?.length ?? file.size));
   if (part)
     headers.set('content-range', `bytes ${part.offset}-${part.offset + part.length - 1}/${file.size}`);
-  const body = c.req.method === 'HEAD' ? null : (await c.env.MEDIA.get(key, { range: part }))?.body;
+  const body = isHead ? null : (whole ?? (await c.env.MEDIA.get(key, { range: part })))?.body;
   return new Response(body, { status: part ? 206 : 200, headers });
 });

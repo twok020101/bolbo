@@ -279,6 +279,12 @@ describe('the final voice', () => {
     expect((await owned(env.DB, me.id, id))?.ms).toBeCloseTo(28_000, -2);
   });
 
+  it('can be as long as the phone lets anyone talk', async () => {
+    const id = await startTelling(me);
+    // Two minutes of telling, 20 s of answer and 4 s of silence, each stopped a little late.
+    expect((await upload(id, silence(144.3))).status).toBe(204);
+  });
+
   it('has to be an MP3 of a sensible size', async () => {
     const id = await startTelling(me);
     const page = new TextEncoder().encode('<script>alert(1)</script>').buffer;
