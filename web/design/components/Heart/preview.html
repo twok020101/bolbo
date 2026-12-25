@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Heart</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>No number until you tap</p><div class="b-app" lang="hi" style="height:120px;background:var(--floor);display:flex;align-items:center;justify-content:center" id="h"></div></div><div class="cell"><p>For the teller: hearts travel into the button that opens the next page. Tap to send four.</p><div class="b-app" lang="hi" style="height:210px;background:var(--sky);padding-top:32px"><div class="b-row"><p>मीरा और 3 लोगों को आपका भाग 1 पसंद आया</p><button type="button" class="b-flap">भाग 2 पढ़िए</button></div></div></div></div>
+<script>
+document.getElementById('h').append(Bolbo.heart({label:'दिल',after:'आप और 3 लोग'}));const r=document.querySelector('.b-row');r.querySelector('.b-flap').onclick=()=>Bolbo.heartsHome(r,4);Bolbo.whenSeen(r,()=>Bolbo.heartsHome(r,4))
+</script></body></html>

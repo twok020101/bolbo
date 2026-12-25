@@ -6,7 +6,7 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status:** just started. The app isn't in this repo yet, so there is nothing to run. This page describes what we are building.
+> **Status:** just started. The app isn't in this repo yet. The design is, and you can tap through it: open `web/design/tap-through/index.html` in your browser. This page describes what we are building.
 
 ## How it works
 
@@ -45,7 +45,7 @@ The puppets and places are drawn beforehand. Your words choose the scenes, and o
 
 Bolbo will be a web app that you can add to your home screen (a PWA). It will run on Cloudflare.
 
-More detail: [how it is built and why](docs/decisions.md), [formats, addresses and tables](docs/contracts.md), and the [phone test](docs/phone-test.md).
+More detail: [how it is built and why](docs/decisions.md), [formats, addresses and tables](docs/contracts.md), the [design](docs/design.md), and the [phone test](docs/phone-test.md).
 
 ## The stories
 

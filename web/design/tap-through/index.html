@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tap through Bolbo</title><meta name="theme-color" content="#CDE7F8"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../bundle.js"></script><link rel="stylesheet" href="walk.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+.wrap{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,460px);gap:clamp(24px,5vw,56px);justify-content:center;align-items:center;min-height:100vh;padding:24px}
+.wrap .b-app{height:min(780px,calc(100vh - 48px));border-radius:4px}
+.side h1{font:800 40px/1.15 var(--font-ui);margin:0 0 8px;text-wrap:balance}.side p{margin:0;font-size:19px;line-height:1.5;max-width:40ch}.side .sm{font-size:15px;margin-top:8px;color:var(--ink-soft)}
+.note{margin:32px 0 24px;min-height:176px}.note h2{font:800 26px/1.3 var(--font-ui);margin:0 0 6px}.note p{font-size:19px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}.jump button{font:600 16px/1.3 var(--font-ui);color:var(--ink);background:var(--sky);border:0;border-radius:4px;min-height:44px;padding:4px 14px 0;cursor:pointer}.jump button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (max-width:859px){.side h1{font-size:28px}.side p,.note p{font-size:16px}.note{margin:20px 0 16px;min-height:200px}.note h2{font-size:21px}.jump button{font-size:15px;padding-inline:11px}}
+@media (max-width:619px){.wrap{display:block;padding:0;min-height:0}.wrap .b-app{height:100vh;height:100dvh;border-radius:0}.side{display:none}}
+</style></head><body>
+<div class="wrap"><div id="app"></div><div class="side"><h1>Tap through Bolbo</h1><p>Read two minutes of a story. Tell it your way. Get a puppet video in your voice.</p><p class="sm">This demo has no sound. The listening, the hearts and the other tellers are made up.</p><div class="note"><h2 id="nt"></h2><p id="np"></p></div><div class="jump" id="jl" role="group" aria-label="Jump to a screen"></div></div></div>
+<script src="data.js"></script>
+<script src="walk.js"></script>
+<script>
+const NOTES={
+open:['Opening','He asks, he droops. Two seconds of the story, then one tap: your language. In the app that same tap turns the sound on.'],
+read:['Read','Nothing moves beside the words. At the end the corner of the page folds up, and that is the button.'],
+fold:['The page becomes the kite','The words leave, because this is your telling now. Four corners fold in. It is the same paper in a new shape.'],
+tell:['Tell','The kite breathes and waits. The yellow button is always your voice, and the word on it is what a tap does.'],
+talk:['It hears you','The string pulls tight on your voice and sags when you pause. The kite climbs only while you speak, so a pause costs nothing. It never falls.'],
+hint:['A nudge, not a lesson','After four quiet seconds one thing from the story appears. It leaves the moment you speak.'],
+done:['Done','The string lets go and the kite flies off with your telling.'],
+ask:['One question','The big brother from the story turns to you. Your answer is the one picture nobody else has.'],
+draw:['The wait','Your own word is on the card at once. A line circles it while the picture is drawn. In our test that took 5 to 11 seconds.'],
+drawn:['The card turns over','Word on one side, picture on the other. If no picture comes, your word stays.'],
+video:['Your video','Puppets walk in on the words that name them, and the one being talked about sways with the voice. In the last scene he scolds you.'],
+post:['Posted','You chose who sees it. Nothing was chosen for you.'],
+watch:['Reels','Swipe up for the next telling. On a laptop, scroll, drag or press the down arrow. The most-liked one comes first, and the way into the book lies under every video.'],
+swipe:['The next telling','Your swipe shakes the rods, so the puppets swing, then stand still. Someone is already on stage when a reel arrives, and each teller has their own light.'],
+follow:['Following','When you open Watch again, their next part is the first reel.'],
+own:['Yours is in there too','A new telling starts last, with no hearts, and climbs as people like it.'],
+turn:['The feed ends','On purpose. The last swipe hands the story back to you.'],
+end:['The end is a page','The page rises and the video steps back. Read on, or swipe. Nothing plays next by itself.'],
+next:['Phir kya hua?','It opens words, not another video. The next part starts with its answer, large.'],
+me:['You','The video you posted shrinks into its place, so you know where it went.'],
+hearts:['Hearts are for reading on','New hearts rise from your video into the button that opens the next part.'],
+unfold:['The kite comes back as a page','The same fold, backwards.'],
+family:['Family','Each answer swings in large, says its line, then takes its place on one string. In the app, Send opens WhatsApp. Here it shows what the other person gets.'],
+invite:['The link Papa opens','Who asks and who will hear come before the microphone. Asha stands for you.'],
+joined:['Your answer joins','The others make room.']};
+const JUMP=[['open','Opening'],['read','Read'],['tell','Tell'],['ask','Question'],['mine','Your video'],['watch','Reels'],['me','You'],['family','Family'],['invite','Family link']];
+const stage=document.getElementById('app'),nt=document.getElementById('nt'),np=document.getElementById('np'),jl=document.getElementById('jl');
+const note=k=>{const n=NOTES[k];if(!n||!nt)return;nt.textContent=n[0];np.textContent=n[1];if(!Bolbo.still())nt.parentNode.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:Bolbo.ease.flick})};
+const W=BolboWalk(stage,{lang:'hi',history:true,note});window.W=W;
+JUMP.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>W.go(k);jl.append(b)});
+</script></body></html>

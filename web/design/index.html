@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bolbo design system</title>
+<link rel="icon" href="brand/bolbo-icon.svg"><link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.5 var(--font-ui)}
+main{max-width:1120px;margin:0 auto;padding:44px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1{margin:0 0 24px}h1 img{display:block;height:64px}h2{font:800 32px/1.3 var(--font-ui);margin:64px 0 16px}h3{font:800 22px/1.3 var(--font-ui);margin:32px 0 8px}h3 a{font:600 15px/1.5 var(--font-ui);margin-left:12px}
+#c{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}#c div{font-size:15px;line-height:1.4}#c i{display:block;height:72px;margin-bottom:6px;border:1px solid var(--crease);border-radius:var(--radius-paper)}
+#t{background:var(--paper);border-radius:var(--radius-paper);padding:8px 24px}#t div{padding:12px 0;overflow-wrap:anywhere}#t small{display:block;font:600 15px/1.5 var(--font-ui);color:var(--ink-soft)}
+iframe{display:block;width:100%;border:0;border-radius:var(--radius-paper);background:var(--paper)}
+</style></head><body><main>
+<h1><img src="brand/bolbo-wordmark.svg" alt="Bolbo"></h1>
+<p><a href="tap-through/index.html">Tap through the whole app</a></p>
+<p>The rules are in docs/design.md. Sample tellers and likes are made up.</p>
+<h2>Colour</h2><div id="c"></div>
+<h2>Type</h2><div id="t"></div>
+<div id="p"></div>
+</main><script>
+const el=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;if(p)p.append(e);return e},id=s=>document.getElementById(s),css=getComputedStyle(document.documentElement);
+for(const n of ['sky','paper','ink','ink-soft','rani','rani-shade','yellow','yellow-shade','crease','floor','rod','lamp-haldi','lamp-haldi-edge','lamp-guava','lamp-guava-edge','lamp-parrot','lamp-parrot-edge','lamp-monsoon','lamp-monsoon-edge']){const d=el('div','',id('c'));el('i','',d).style.background=`var(--${n})`;d.append(n);el('br','',d);d.append(css.getPropertyValue('--'+n))}
+for(const [n,x,l] of [['story-last','एक फ़ेल हो गया।','hi'],['story-hi','वे हरदम पढ़ते रहते हैं।','hi'],['story-en','He is always studying.','en'],['title','बड़े भाई साहब','hi'],['prompt','ऐसे सुनाइए जैसे दोस्त को','hi'],['caption','भैया को देखो। हर वक़्त पढ़ाई!','hi'],['flap-label','फिर क्या हुआ?','hi'],['button','दोबारा बोलिए','hi'],['body','Hold the phone a little closer and tell it again.','en'],['small','Nobody hears this until you post it.','en']]){const d=el('div','',id('t'));el('small',n,d);const s=el('span',x,d);s.className=n;s.lang=l}
+for(const [g,list] of [['Parts',[['Flap',340],['Page',800],['Kite',830],['Ask',720],['Reels',800],['Stage',770],['Byline',240],['Heart',330],['Tile',470],['Family',770],['Button',400],['TopLine',160],['Notice',560]]],['Motion',[['Fold',500],['PuppetMoves',720]]],['On a laptop',[['Laptop',700]]]]){el('h2',g,id('p'));for(const [n,h] of list){const t=el('h3',n,id('p')),a=el('a','rules',t);a.href=`components/${n}/README.md`;const f=el('iframe','',id('p'));f.loading='lazy';f.title=n;f.height=h;f.src=`components/${n}/preview.html`;f.onload=()=>{try{f.height=Math.max(h,f.contentDocument.documentElement.scrollHeight)}catch(e){/* opened from disk: keep the set height */}}}}
+</script></body></html>

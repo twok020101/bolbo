@@ -1,0 +1,29 @@
+.w-scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--sky)}
+.w-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.w-scroll::-webkit-scrollbar{display:none}
+.w-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 4px 24px}
+.w-bar .t{font-weight:800;font-size:17px;line-height:1.4}
+.w-scr .b-page{position:relative;padding-bottom:36px}
+.w-scr .sheetflap{background:var(--paper);padding-top:8px}
+.w-open .b-stage{flex:1;min-height:0}
+.w-open .foot{padding:20px 24px 24px;display:grid;gap:14px}
+.w-open .foot h1{font:800 20px/1.45 var(--font-ui)}
+.w-open .foot small{font-size:15px;line-height:1.45}
+.w-open .b-btn{min-height:64px;font-size:23px}
+.w-open .b-mark{position:absolute;left:24px;top:22px;height:34px;width:auto;color:var(--ink)}
+.w-sheet{position:absolute;left:0;top:0;background:var(--paper);transform-origin:0 0}
+.w-mine{position:absolute!important;inset:0 0 132px;transform-origin:50% 60%}
+.w-over{position:relative;z-index:2}.b-app .w-over .x{background:var(--ink);color:var(--paper);margin:10px 4px 0 auto;border-radius:var(--radius-paper);min-height:44px}
+.w-from{align-self:center;padding:4px 0 0 12px;font-size:15px;font-weight:600}
+.w-ready{position:absolute;left:0;right:0;bottom:0;min-height:132px;background:var(--sky);padding:8px 24px 18px}
+.w-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.w-head h1{font:800 18px/1.4 var(--font-ui)}
+.w-head .b-text{flex:none;margin-right:-12px}
+.w-leave{position:absolute!important;left:0;right:0;top:120px;height:300px;margin:0 24px!important}
+.w-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 24px 28px}
+.w-h{font:800 32px/1.35 var(--font-ui);padding:12px 24px 14px}
+.b-app .w-more{margin:8px 12px}
+.w-fam h1{font:800 32px/1.35 var(--font-ui);padding:8px 24px 0}.w-fam p{padding:0 24px 14px;font-size:17px;line-height:1.45}
+.w-string{flex:1;min-height:0}.w-flap{padding-top:16px}
+.b-app a.b-text{color:inherit;display:inline-block}
+.b-app .w-hear{font-family:var(--font-ui);margin:20px 0 0 -12px;text-align:left}
+.w-feed .b-top{background:var(--ink);color:var(--paper)}
+.w-feed .b-reels{flex:1;min-height:0}

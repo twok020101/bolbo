@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Tile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,196px));gap:12px}
+</style></head><body>
+<div class="row"><div class="cell" style="flex:1 1 700px"><p>A still from the video, on the teller’s lamp</p><div class="b-app" lang="hi" style="height:390px;padding:20px"><div class="g"></div></div></div></div>
+<script>
+const g=document.querySelector('.g'),T=[['haldi','बड़े भाई साहब, भाग 1',[{img:'brother-scold',x:6,y:22,h:58},{img:'boy-down',x:60,y:22,h:44}]],['monsoon','बड़े भाई साहब, भाग 2',[{img:'boy-run',x:14,y:24,h:52}]],['guava','बड़े भाई साहब, भाग 1',[{img:'timetable',x:8,top:10,h:34,hang:1},{img:'boy-tiptoe',x:44,y:22,h:44}]],['parrot','आपका परिवार',[{img:'icon-cricket',x:10,top:10,h:34,hang:1},{img:'icon-comic',x:44,top:14,h:32,hang:1}]]];
+T.forEach(([l,n,a])=>{const t=Bolbo.el(`<button type="button" class="b-tile"><div></div><span class="lbl">${n}</span></button>`);Bolbo.poster(t.firstChild,a.map((x,i)=>({id:i,...x})),l);g.append(t)})
+</script></body></html>

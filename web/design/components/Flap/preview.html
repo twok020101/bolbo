@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Flap</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>At the end of a page. Tap to see it fold in.</p><div class="b-app" lang="hi" style="height:240px;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end"><p style="font:400 34px/1.42 var(--font-story);padding:0 24px 28px">हम दोनों में से<br>एक फ़ेल हो गया।</p><button type="button" class="b-flap arrive">अब आप सुनाइए</button></div></div><div class="cell"><p>Under a video, folded down over the next page</p><div class="b-app" lang="hi" style="height:240px;background:var(--paper)"><div style="height:84px;background:var(--floor)"></div><button type="button" class="b-flap" data-fold="down">फिर क्या हुआ?</button><p style="font:400 21px/1.55 var(--font-story);padding:16px 24px 0">हम दोनों में से एक फ़ेल हो गया।</p></div></div></div>
+<script>
+document.querySelectorAll('.b-flap').forEach(f=>f.onclick=()=>{f.classList.remove('arrive');void f.offsetWidth;f.classList.add('arrive')})
+</script></body></html>

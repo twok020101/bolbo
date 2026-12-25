@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Laptop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+body{overflow-x:auto}
+</style></head><body>
+<div class="b-app" lang="hi" style="height:700px;min-width:900px"><div class="b-wide"><div class="left"><nav class="b-top" style="padding-left:16px"><button type="button">पढ़िए</button><button type="button" aria-current="page">देखिए</button><button type="button">मैं</button></nav><div class="vid"><div id="s"></div><div class="b-byline" style="top:12px"><div class="who"><b>मीरा</b>बड़े भाई साहब, भाग 1</div></div></div></div><div class="right"><div id="p"></div></div></div></div>
+<script src="../../tap-through/data.js"></script>
+<script>
+const q=s=>document.querySelector(s);const v=Bolbo.stage(q('#s'),BolboDemo.show('meera1','hi'),{lamp:'monsoon',label:'Sample telling'});Bolbo.whenSeen(q('#s'),()=>v.play(),()=>v.pause());q('.b-byline').append(Bolbo.follow(['फ़ॉलो','फ़ॉलो किया']));q('.vid').append(Bolbo.heart({label:'दिल',after:'आप और 3 लोग'}));
+const p=q('#p'),R=q('.right'),pg=BolboDemo.page('hi'),d=Bolbo.el('<div style="padding-top:36px"></div>');d.append(Bolbo.flap('फिर क्या हुआ?',{go(){p.replaceChildren(BolboDemo.page('hi',2));R.scrollTop=0;Bolbo.still()||p.animate([{transform:'translateY(60px)',opacity:0},{transform:'none',opacity:1}],{duration:Bolbo.time.enter,easing:Bolbo.ease.flick})}}));p.append(pg,d);const end=()=>R.scrollTop=99999;end();document.fonts.ready.then(end)
+</script></body></html>

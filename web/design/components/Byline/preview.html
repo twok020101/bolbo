@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><script src="../../bundle.js"></script><title>Byline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:600 15px/1.5 var(--font-ui)}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.cell{flex:0 1 360px;min-width:0}.cell>p{margin:0 0 8px;color:var(--ink-soft)}
+.b-app{width:100%}
+
+</style></head><body>
+<div class="row"><div class="cell"><p>Who is telling, what, and Follow. Tap Follow.</p><div class="b-app" lang="hi" style="height:130px;background:var(--lamp-monsoon)"><div class="b-byline" style="top:32px" id="a"><div class="who"><b>मीरा</b>बड़े भाई साहब, भाग 1</div></div></div></div><div class="cell"><p>A long name wraps. It is never cut.</p><div class="b-app" lang="en" style="height:130px;background:var(--lamp-parrot)"><div class="b-byline" style="top:20px" id="b"><div class="who"><b>Sathyanarayanan Ramasubramanian</b>Bade Bhai Sahab, Part 1</div></div></div></div></div>
+<script>
+document.getElementById('a').append(Bolbo.follow(['फ़ॉलो','फ़ॉलो किया']));document.getElementById('b').append(Bolbo.follow(['Follow','Following']))
+</script></body></html>
