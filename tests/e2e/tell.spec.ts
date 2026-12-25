@@ -7,7 +7,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const question = (page: Page) => page.getByRole('heading', { name: /What did you do when/ });
 
 /** Opens the screen as someone who has agreed before, unless `asked` is true. */
-async function open(page: Page, { asked = false } = {}) {
+async function open(page: Page, { asked = false, section = 'bade-bhai-sahab/1' } = {}) {
   // Without the fold a test starts two seconds sooner.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   if (!asked) await page.addInitScript(() => localStorage.setItem('bolbo-consent', '1'));
@@ -60,7 +60,7 @@ async function open(page: Page, { asked = false } = {}) {
       inUse: () => Object.entries(inUse).flatMap(([name, isOn]) => (isOn() ? name : [])),
     });
   });
-  await page.goto('/tell/bade-bhai-sahab/1');
+  await page.goto(`/tell/${section}`);
 }
 
 /**
@@ -130,6 +130,19 @@ test('from the first word to a video that everyone can see', async ({ page }) =>
   const me = await (await page.request.get('/api/me')).json();
   expect(me).toMatchObject({ name: 'आशा', tellings: [{ audience: 'everyone', review: 'passed' }] });
   expect(await micState(page)).toEqual(['ended', 'ended']);
+});
+
+test('a section of a whole book becomes a video too', async ({ page }) => {
+  await open(page, { section: 'alice/101' });
+  await expect(page.getByText('There was a girl called Alice')).toBeVisible();
+  await tell(page);
+  await button(page, 'Skip').click();
+  await expect(page.locator('.b-cap b.now')).toBeVisible();
+  await button(page, 'Everyone').click();
+  await page.getByLabel('Post as').fill('Asha');
+  await button(page, 'OK').click();
+  await expect(page).toHaveURL('/me');
+  await expect(page.getByText('Alice’s Adventures in Wonderland')).toBeVisible();
 });
 
 test('without a microphone they type, and Bolbo reads it', async ({ page }) => {

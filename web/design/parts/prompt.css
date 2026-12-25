@@ -31,8 +31,13 @@
   white-space: nowrap;
 }
 /* The kite needs its sky. */
+@container (max-height: 740px) {
+  .b-reminders li:nth-child(3) {
+    display: none;
+  }
+}
 @container (max-height: 620px) {
-  .b-reminders li + li {
+  .b-reminders {
     display: none;
   }
 }
