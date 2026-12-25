@@ -1,0 +1,77 @@
+{
+  "id": "time-machine",
+  "title": {
+    "hi": "टाइम मशीन",
+    "en": "The Time Machine"
+  },
+  "author": {
+    "hi": "एच. जी. वेल्स",
+    "en": "H. G. Wells"
+  },
+  "lang": "en",
+  "original": {
+    "url": "https://www.gutenberg.org/ebooks/35",
+    "label": {
+      "hi": "पूरी किताब, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से",
+      "en": "The whole book, from a free library of old books"
+    }
+  },
+  "chapters": [
+    { "title": "Introduction", "words": 1678 },
+    { "title": "The Machine", "words": 1334 },
+    { "title": "The Time Traveller Returns", "words": 1983 },
+    { "title": "Time Travelling", "words": 2086 },
+    { "title": "In the Golden Age", "words": 1653 },
+    { "title": "The Sunset of Mankind", "words": 2183 },
+    { "title": "A Sudden Shock", "words": 2321 },
+    { "title": "Explanation", "words": 4181 },
+    { "title": "The Morlocks", "words": 2155 },
+    { "title": "When Night Came", "words": 2519 },
+    { "title": "The Palace of Green Porcelain", "words": 2465 },
+    { "title": "In the Darkness", "words": 2638 },
+    { "title": "The Trap of the White Sphinx", "words": 1066 },
+    { "title": "The Further Vision", "words": 1900 },
+    { "title": "The Time Traveller’s Return", "words": 480 },
+    { "title": "After the Story", "words": 1389 },
+    { "title": "Epilogue", "words": 277 }
+  ],
+  "sections": [
+    { "n": 101, "from": [0, 0], "words": 957, "tellable": false },
+    { "n": 102, "from": [19, 0], "words": 721, "tellable": false },
+    { "n": 201, "from": [0, 0], "words": 1334, "tellable": false },
+    { "n": 301, "from": [0, 0], "words": 1080, "tellable": false },
+    { "n": 302, "from": [11, 0], "words": 903, "tellable": false },
+    { "n": 401, "from": [0, 0], "words": 1357, "tellable": false },
+    { "n": 402, "from": [7, 0], "words": 729, "tellable": false },
+    { "n": 501, "from": [0, 0], "words": 769, "tellable": false },
+    { "n": 502, "from": [6, 0], "words": 884, "tellable": false },
+    { "n": 601, "from": [0, 0], "words": 1210, "tellable": false },
+    { "n": 602, "from": [11, 0], "words": 973, "tellable": false },
+    { "n": 701, "from": [0, 0], "words": 613, "tellable": false },
+    { "n": 702, "from": [6, 0], "words": 963, "tellable": false },
+    { "n": 703, "from": [11, 0], "words": 745, "tellable": false },
+    { "n": 801, "from": [0, 0], "words": 900, "tellable": false },
+    { "n": 802, "from": [6, 0], "words": 1029, "tellable": false },
+    { "n": 803, "from": [12, 0], "words": 567, "tellable": false },
+    { "n": 804, "from": [16, 0], "words": 1045, "tellable": false },
+    { "n": 805, "from": [23, 0], "words": 640, "tellable": false },
+    { "n": 901, "from": [0, 0], "words": 1130, "tellable": false },
+    { "n": 902, "from": [7, 0], "words": 1025, "tellable": false },
+    { "n": 1001, "from": [0, 0], "words": 1136, "tellable": false },
+    { "n": 1002, "from": [7, 0], "words": 502, "tellable": false },
+    { "n": 1003, "from": [10, 0], "words": 881, "tellable": false },
+    { "n": 1101, "from": [0, 0], "words": 963, "tellable": false },
+    { "n": 1102, "from": [6, 0], "words": 788, "tellable": false },
+    { "n": 1103, "from": [10, 0], "words": 714, "tellable": false },
+    { "n": 1201, "from": [0, 0], "words": 648, "tellable": false },
+    { "n": 1202, "from": [4, 0], "words": 1226, "tellable": false },
+    { "n": 1203, "from": [11, 0], "words": 764, "tellable": false },
+    { "n": 1301, "from": [0, 0], "words": 1066, "tellable": false },
+    { "n": 1401, "from": [0, 0], "words": 1170, "tellable": false },
+    { "n": 1402, "from": [7, 0], "words": 730, "tellable": false },
+    { "n": 1501, "from": [0, 0], "words": 480, "tellable": false },
+    { "n": 1601, "from": [0, 0], "words": 639, "tellable": false },
+    { "n": 1602, "from": [16, 0], "words": 750, "tellable": false },
+    { "n": 1701, "from": [0, 0], "words": 277, "tellable": false }
+  ]
+}
