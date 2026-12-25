@@ -4,6 +4,11 @@
   gap: 12px;
   padding: 20px 24px 28px;
 }
+@container (max-width: 280px) {
+  .b-tiles {
+    grid-template-columns: 1fr;
+  }
+}
 .b-tile {
   position: relative;
   display: block;

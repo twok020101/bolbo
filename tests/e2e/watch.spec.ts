@@ -53,6 +53,20 @@ const link = (page: Page, name: string) => reel(page).getByRole('button', { name
 const lands = (page: Page, name: string) =>
   expect(reel(page).locator('.b-byline b')).toHaveText([name], { timeout: 10_000 });
 
+/**
+ * Something on the page under the video, once that page has stopped moving. Playwright tries to scroll to a button that
+ * moves, and here that would bring the next reel.
+ */
+async function choose(page: Page, name: string) {
+  await expect(link(page, name)).toBeVisible();
+  await reel(page)
+    .locator('.floorpage')
+    .evaluate((sheet) =>
+      Promise.allSettled(sheet.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+    );
+  await link(page, name).click();
+}
+
 async function swipe(page: Page, reels: 1 | -1 = 1) {
   const phone = await page.context().newCDPSession(page);
   const gesture = {
@@ -168,6 +182,15 @@ test('a shared link opens that telling, with the feed below it', async ({ page }
   await lands(page, 'Meera');
 });
 
+test('when the phone wants a tap before it plays sound, a puppet is already there', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+  });
+  await open(page, `/t/${order[2]}`);
+  await expect(reel(page).locator('.b-play')).toBeVisible();
+  await expect(reel(page).locator('.b-stage .b-actor').first()).toBeInViewport();
+});
+
 test('a shared telling that is gone says so, and the feed is below it', async ({ page }) => {
   await open(page, `/t/${crypto.randomUUID()}`);
   await expect(reel(page).getByRole('alert')).toContainText(trouble.gone[0]);
@@ -211,9 +234,9 @@ test('your own telling has no heart, and Delete asks once', async ({ page, baseU
   await lands(page, words.en.me.you);
   await expect(reel(page).locator('.b-heart, .b-follow')).toHaveCount(0);
   await link(page, say.more).click();
-  await link(page, say.remove).click();
+  await choose(page, say.remove);
   await expect(reel(page).getByRole('alert')).toContainText(say.sure.remove);
-  await link(page, say.yes.remove).click();
+  await choose(page, say.yes.remove);
   await expect(reel(page).getByRole('alert')).toContainText(trouble.gone[0]);
   expect((await me.me()).tellings).toEqual([]);
 });
@@ -238,8 +261,8 @@ test('a reported telling leaves the feed until the owner has looked', async ({ p
   await open(page, `/t/${reported}`);
   await lands(page, 'Zoya');
   await link(page, say.more).click();
-  await link(page, say.report).click();
-  await link(page, say.yes.report).click();
+  await choose(page, say.report);
+  await choose(page, say.yes.report);
   await expect(reel(page).getByRole('alert')).toContainText(words.en.trouble.reported[0]);
   expect((await page.request.get(`/api/tellings/${reported}`)).status()).toBe(404);
 });

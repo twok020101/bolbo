@@ -59,10 +59,16 @@ body {
   box-shadow: none;
 }
 
-/* One column on every screen but the feed, at reading width on a laptop. */
+/*
+ * One column on every screen but the feed, at reading width on a laptop. It scrolls only when large text needs more
+ * room than there is. Text at 200% makes a phone less than 280px wide, which is what the parts ask for.
+ */
 .b-screen {
   position: absolute;
   inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
   max-width: 440px;

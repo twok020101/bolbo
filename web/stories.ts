@@ -42,14 +42,14 @@ export function usePart(story: string, part: number): Part | undefined {
   return typeof page === 'object' ? page.text : undefined;
 }
 
-/** Plain text, or a word that opens its meaning. */
-export type Bit = string | { word: string; meaning: string };
+/** Plain text, or a word that opens its meaning. A comma `after` it belongs on the same line. */
+export type Bit = string | { word: string; meaning: string; after?: string };
 
 /** A paragraph of a part, cut at its `{word|meaning}` marks. */
 export const bitsOf = (paragraph: string): Bit[] =>
-  paragraph.split(/(\{[^{}|]+\|[^{}|]+\})/).flatMap((bit) => {
-    const [, word, meaning] = bit.match(/^\{(.+)\|(.+)\}$/) ?? [];
-    return word && meaning ? { word, meaning } : bit || [];
+  paragraph.split(/(\{[^{}|]+\|[^{}|]+\}\S*)/).flatMap((bit) => {
+    const [, word, meaning, after] = bit.match(/^\{(.+)\|(.+)\}(\S*)$/) ?? [];
+    return word && meaning ? { word, meaning, after: after || undefined } : bit || [];
   });
 
 /** "बड़े भाई साहब, भाग 1" */

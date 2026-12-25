@@ -39,7 +39,7 @@
   font-weight: 800;
 }
 /* A phone on its side: the words and the buttons share one line. */
-@container (max-height: 400px) {
+@container (max-height: 400px) and (min-width: 480px) {
   .b-watch .b-stage {
     --cap: 16px;
     --fl: 72px;
@@ -47,6 +47,23 @@
   .b-watch .b-cap {
     left: 100px;
     right: 88px;
+  }
+}
+/* Large text: who liked it goes on two lines, and leaves room for the button beside it. */
+@container (max-width: 280px) {
+  .b-watch .vid > .b-heart {
+    right: 8px;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .b-watch .vid > .b-heart span {
+    max-width: 62px;
+  }
+  .b-watch .more {
+    left: 8px;
+    padding-inline: 8px;
   }
 }
 
@@ -74,7 +91,10 @@
 .b-watch[data-page="up"] > * {
   transition: transform var(--t-enter) var(--e-flick);
 }
+/* As high as what shows of it, so that large text can be scrolled. */
 .b-watch[data-page="up"] .floorpage {
+  height: calc(var(--edge) + var(--up));
+  overflow: hidden auto;
   transform: translateY(calc(var(--up) * -1));
 }
 .b-watch[data-page="up"] .vid {
@@ -92,9 +112,9 @@
   }
 }
 
-/* The page comes all the way up, to where the next screen has it: under its two lines. */
+/* The page comes all the way up, to where the next screen has it: under the line that says which part it is. */
 .b-watch[data-page="open"] .floorpage {
-  transform: translateY(calc(var(--edge) + 60px - 100cqh));
+  transform: translateY(calc(var(--edge) + 52px - 100cqh));
   transition: transform var(--t-settle) cubic-bezier(0.5, 0, 0.2, 1);
 }
 .b-watch[data-page="open"] .b-flap {

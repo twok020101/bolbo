@@ -120,45 +120,49 @@ One package. Folders follow **where the code runs**, because "is this seen, on t
 ```text
 index.html  package.json  .npmrc  biome.json  vite.config.ts  vitest.config.ts
 playwright.config.ts  tsconfig.json  tsconfig.{base,web,worker,node}.json
-cloudflare.config.ts      Worker name, database, bucket
-.github/workflows/ci.yml  tests on every pull request, deploy on merge
+cloudflare.config.ts      Worker name, database, bucket, fake or real AI
+.github/workflows/ci.yml  tests on every pull request and on main
 .githooks/pre-commit      refuses keys and voices
 web/                      runs in the browser
   main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
   later.tsx  place.ts     a screen whose code comes when it is opened; where a reader is in the text
-  route.ts  session.ts    addresses of the screens; language and who is here
+  route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
   api.ts  store.ts        the only fetch() to our server; a value that screens share
   words.ts  stories.ts    every word on the screens, in both languages; loads the stories
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
-  audio/                  recorder.ts  loudness.ts (timer, level)  clean.worker.ts  send.ts
-                          noise.ts  pieces.ts  mp3.ts  deliver.ts (sending again)
-  screens/                read  tell  answer  watch  me  unposted  family  invite  answer-too (.tsx, no colours or sizes)
-                          tell's steps: talk  question  video (.tsx)  steps.ts (what comes next)  mic.ts
-                          the feed's: reel  video  sheet  beside  trouble
-  stage/            (D)   stage.ts  stage.css  player.ts  timeline.ts  cutout.ts
-  design/           (D)   tokens.css  motion.css  screens.css  ui.tsx  fonts/
-  lab/                    sound.tsx, and stage.ts (D): test pages for phones
+  audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
+                          send  deliver (sending again) (.ts)
+  screens/                open  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
+                          tell's steps: talk  question  answer  video (.tsx)  steps.ts (what comes next)  mic.ts
+                          the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
+  stage/            (D)   stage.ts (all that the screens use)  player.ts (the clock)  timeline.ts (who moves when)
+                          show  family  actor  captions  card  cutout  sway  motion  files (.ts)  stage.css
+                          music  loop  silence (.ts)
+  design/           (D)   tokens.css  base.css  fonts/  brand/
+                          parts/ (what the screens are made of, each .tsx with its .css)
+                          index.html  bundle.*  components/  tap-through/: the design they were made from
+  lab/                    sound.tsx, and stage.tsx (D): test pages for phones
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
-  routes/                 tellings  feed  people  family  media  pages  admin (.ts)
+  routes/                 tellings  make  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  thing  telling  safety  speak (.ts), and the parts they use:
                           sentences  keywords  watchable  allowed  language  ask (.ts)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
   db/                     every query: people  tellings  taps  lists  family  spending  owner  common (.ts)
-  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts
+  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  stories.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
-  story.json  part-1.json   text, short version, question, names, scenes, key words
+  story.json  part-1.json   text, short version, question, names, scenes, key words; which parts can be told
   stage-1.json      (D)   backdrop, puppets, props, when each appears
-  pictures/  music.mp3  card-1.jpg   (D)
+  pictures/         (D)   a story without them can only be read
+  music.mp3         (D)   none yet: scripts/make-music.ts makes it
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts
-                          make-music.ts (D)
-tests/                    unit/  worker/  e2e/  ai-cases.json
+scripts/                  check-repo.ts  try-ai.ts  draw-icons.ts  make-music.ts
+tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 ```
@@ -169,10 +173,14 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | --- | --- |
 | A story's words, question or key words | `stories/<name>/part-N.json` |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
-| How puppets move | `web/stage/stage.css` |
+| How puppets move | `web/stage/motion.ts` |
 | Which fillers are cut, or captions that run early | `shared/cut.ts` |
 | How the timer hears speech | `web/audio/loudness.ts` |
-| Music, sound that won't start | `web/stage/player.ts` |
+| Sound that won't start | `web/stage/player.ts` |
+| Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
+| What the app itself says, in both languages | `web/words.ts` |
+| How one part of a screen looks | the part of that name in `web/design/parts/` |
+| Where Close and Back lead | `leave` in `web/route.ts` |
 | When a recording is too short, and what follows each failure | `web/screens/steps.ts` |
 | How the kite flies | `web/design/parts/flight.ts` |
 | What a relative sees who opens a family link | `web/screens/invite.tsx` |
@@ -190,7 +198,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Who can see a telling | `SEE` in `worker/db/common.ts` |
 | What Delete removes | `worker/delete.ts` |
 
-**Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the names of the controls in `ui.tsx`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.
+**Two threads, no collisions.** They meet at the `Telling` format, the stage's `mount()`, the parts in `web/design/parts/`, and the scene names. Those are fixed in pull request 2. Titles start with `design:`, `build:` or `both:`. Only the build thread changes `package.json`, `shared/` and migrations. If the sample looks wrong in the stage's test page, that is Design's to fix. If the sample is right and a real telling is wrong, it is Build's.
 
 | Pull request | Day | What |
 | --- | --- | --- |
@@ -216,9 +224,9 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 1. `tests/worker/privacy.test.ts`: a stranger gets "not found" for everything in a family telling. Delete leaves nothing behind.
 2. `tests/worker/paid.test.ts`: nothing is paid twice, retries stop, an empty pot refuses.
 3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
-4. `tests/e2e/judge.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
+4. `tests/e2e/tell.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
 
-If time is left: how sentences are split, feed order, and whether every scene has its pictures.
+There are also tests for how sentences are split, the feed's order, whether every scene has its pictures, and each of the other screens in a phone-sized browser.
 
 The fake Sarvam replaces only the network call, so our own checking and retrying are really tested. GitHub runs all of this on each pull request, with no keys.
 
@@ -240,8 +248,8 @@ If the privacy or spending tests fail, the link is not shared.
 
 ## Putting it live
 
-- `main` is what is live. Merging a pull request with passing tests is meant to deploy it, through GitHub Actions. Until that is set up, the owner deploys by hand: README.md has the steps.
-- That needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
+- `main` is what is live. Merging a pull request with passing tests is meant to deploy it, through GitHub Actions. **Not set up yet:** `ci.yml` only runs the tests, so the owner's computer deploys.
+- It needs one Cloudflare token that can change only the Worker named `bolbo` and ends on 31 January. Strangers' pull requests never get it.
 - The first deploy, the web address, the keys and database changes go through the owner's computer. Such a narrow token can't create a Worker, and the cloud threads' own Cloudflare connection doesn't work with `cf`.
 - There are no separate preview sites. The live site is the test site until 28 December. Its address is not a secret, so the Sarvam and OpenRouter keys are added only in pull request 5, once the limits work.
 - Database changes only add. Rebuilding a table silently erased every like **[tested]**.

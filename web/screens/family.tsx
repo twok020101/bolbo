@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api.ts';
-import { Flap, TextButton } from '../design/parts/buttons.tsx';
+import { Button, TextButton } from '../design/parts/buttons.tsx';
 import { FamilyFilms } from '../design/parts/family.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { Notice } from '../design/parts/notice.tsx';
@@ -92,7 +92,7 @@ export function Family() {
         />
       ) : value ? (
         <Notice {...text.family.none}>
-          <Flap onClick={() => go({ at: 'read', ...next })}>{text.readPart(next.part)}</Flap>
+          <Button onClick={() => go({ at: 'read', ...next })}>{text.readPart(next.part)}</Button>
         </Notice>
       ) : (
         <NotYet why={why} onAgain={again} />

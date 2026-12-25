@@ -20,7 +20,10 @@ export function useReelVideo(
   { telling, place, quiet, onPlay, onEnd, ...look }: Video,
 ) {
   const player = useRef<Player>(undefined);
-  /** The puppets walk on in the first reel. In every other one, someone is there before the reel is. */
+  /**
+   * The puppets walk on in the first reel. In every other one, someone is there before the reel is, and also when the
+   * phone wants a tap first, as after opening a shared link.
+   */
   const [posed, setPosed] = useState(place !== 'opening');
   const on = useRef({ onPlay, onEnd });
   on.current = { onPlay, onEnd };
@@ -34,6 +37,7 @@ export function useReelVideo(
       posed,
       onPlay: () => on.current.onPlay(),
       onEnd: () => on.current.onEnd(),
+      onBlocked: () => setPosed(true),
     });
     player.current = playing;
     return () => {

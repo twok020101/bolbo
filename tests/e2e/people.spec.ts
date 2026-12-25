@@ -71,6 +71,47 @@ test('a page shows real hearts, who is waiting, and what is not posted yet', asy
   await expect(page.getByText('You haven’t told a story yet.')).toBeVisible();
 });
 
+test('a telling that is not posted can be watched first, and Close goes back', async ({ browser }) => {
+  const teller = await newcomer(browser);
+  await teller.join('Asha');
+  const id = await teller.tell({});
+  const page = await open(teller, '/me');
+  await button(page, /Not posted yet/).click();
+  await expect(page.locator('.b-stage .b-actor').first()).toBeVisible();
+
+  await button(page, 'Close').click();
+  await expect(page.getByRole('heading', { name: 'Your stories' })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(id));
+
+  // Someone who opened its address has nowhere to go back to.
+  await page.goto('about:blank');
+  await page.goto(`${HOME}/me/${id}`);
+  await button(page, 'Close').click();
+  await expect(page).toHaveURL(/\/me$/);
+});
+
+test('with large text, every button can still be read and pressed', async ({ browser }) => {
+  const teller = await newcomer(browser);
+  await teller.join('Asha');
+  await teller.tell({ audience: 'family' });
+  const id = await teller.tell({ part: 2 });
+  const page = await teller.context.newPage();
+  await page.setViewportSize({ width: 195, height: 422 }); // a phone at 200%
+  for (const [path, seen] of [
+    ['/me', 'Delete everything'],
+    [`/me/${id}`, 'Only family'],
+    ['/family', 'Send to family'],
+  ] as const) {
+    await page.goto(HOME + path);
+    await expect(button(page, seen)).toBeVisible();
+    for (const each of await page.getByRole('button').all()) {
+      await each.click({ trial: true });
+      await expect(each).toBeInViewport({ ratio: 0.99 });
+    }
+  }
+});
+
 test('a telling that is not posted asks for a name, and can be deleted', async ({ browser }) => {
   const teller = await newcomer(browser);
   await teller.join();

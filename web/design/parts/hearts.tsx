@@ -2,6 +2,7 @@ import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { ease, still, time } from '../../stage/motion.ts';
 import { Flap } from './buttons.tsx';
+import { HEART } from './heart.tsx';
 import './hearts.css';
 
 type Props = {
@@ -47,9 +48,6 @@ export function HeartsRow({ children, fold, onFold, fresh, from, onLanded }: Pro
   );
 }
 
-const HEART =
-  '<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27L4 15C0 10 2 3 9 3c3.500 0 6 2.500 7 5 1-2.500 3.500-5 7-5 7 0 9 7 5 12z"/></svg>';
-
 /** One after another they rise from the tile, and land in the fold, which gives a little. */
 async function fly(count: number, tile: HTMLElement, row: HTMLElement, flap: HTMLElement) {
   const [start, frame, end] = [tile, row, flap].map((element) => element.getBoundingClientRect());
@@ -61,7 +59,7 @@ async function fly(count: number, tile: HTMLElement, row: HTMLElement, flap: HTM
   const landed = Array.from({ length: count }, async (_, i) => {
     const heart = document.createElement('span');
     heart.className = 'fly';
-    heart.innerHTML = HEART;
+    heart.innerHTML = `<svg viewBox="0 0 32 30" aria-hidden="true"><path d="${HEART}"/></svg>`;
     heart.style.left = `${x}px`;
     heart.style.top = `${y}px`;
     row.append(heart);
