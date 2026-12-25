@@ -9,8 +9,10 @@ export const Button = ({
   children,
   submit,
   ...rest
-}: Omit<Props, 'onClick'> &
-  ({ submit: true; onClick?: never } | { submit?: false; onClick: () => void })) => (
+}: Omit<Props, 'onClick'> & { disabled?: boolean } & (
+    | { submit: true; onClick?: never }
+    | { submit?: false; onClick: () => void }
+  )) => (
   <button type={submit ? 'submit' : 'button'} class="b-btn" {...rest}>
     {children}
   </button>

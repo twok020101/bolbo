@@ -1,0 +1,16 @@
+.b-write {
+  display: grid;
+  gap: 12px;
+  padding: 16px 24px 0;
+}
+.b-write textarea {
+  width: 100%;
+  height: min(220px, 34cqh);
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  color: inherit;
+  font: 600 19px / 1.5 var(--font-ui);
+  resize: none;
+}

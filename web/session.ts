@@ -1,3 +1,4 @@
+import { CONSENT } from '../shared/consent.ts';
 import type { Lang } from '../shared/story.ts';
 import { api } from './api.ts';
 import { newStore } from './store.ts';
@@ -21,6 +22,12 @@ export function setLang(next: Lang) {
   document.documentElement.lang = next;
   lang.set(next);
 }
+
+const AGREED = 'bolbo-consent';
+
+/** They agreed to the words in shared/consent.ts, as those are now. */
+export const hasAgreed = () => localStorage.getItem(AGREED) === String(CONSENT);
+export const agree = () => localStorage.setItem(AGREED, String(CONSENT));
 
 /** Judges get a link that ends in #judge=…, so that their tellings have their own money. */
 export async function welcomeJudge() {

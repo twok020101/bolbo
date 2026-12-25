@@ -1,0 +1,49 @@
+/* The video keeps its size when what is under it grows. */
+.b-finished {
+  position: absolute;
+  inset: 0 0 132px;
+  transform-origin: 50% 60%;
+  animation: b-finished var(--t-settle);
+}
+.b-finished .b-stage {
+  position: absolute;
+  inset: 0;
+}
+@keyframes b-finished {
+  from {
+    transform: scale(0.59);
+    opacity: 0;
+    animation-timing-function: var(--e-swing);
+  }
+  70% {
+    transform: scale(1.02);
+    opacity: 1;
+    animation-timing-function: var(--e-swing);
+  }
+}
+.b-under {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  min-height: 132px;
+  padding: 8px 24px calc(18px + env(safe-area-inset-bottom));
+  background: var(--sky);
+}
+.b-under :is(.b-field, .b-notice) {
+  padding: 8px 0 0;
+}
+.b-beside {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  margin-bottom: 6px;
+}
+.b-under h1 {
+  font: 800 18px / 1.4 var(--font-ui);
+}
+.b-beside .b-text {
+  flex: none;
+  margin-right: -12px;
+}

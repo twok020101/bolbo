@@ -13,6 +13,10 @@
 .b-btn:active {
   transform: translateY(2px);
 }
+.b-btn:disabled {
+  border-color: var(--crease);
+  color: var(--ink-soft);
+}
 .b-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;

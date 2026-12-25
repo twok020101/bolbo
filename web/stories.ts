@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'preact/hooks';
 import type { Part, Story } from '../shared/story.ts';
 
 const stories = import.meta.glob<Story>('../stories/*/story.json', { eager: true, import: 'default' });
@@ -10,3 +11,16 @@ export const storyOf = (id: string): Story | undefined => stories[`../stories/${
 /** Loaded when it is opened. Undefined when there is no such part. */
 export const loadPart = async (story: string, part: number): Promise<Part | undefined> =>
   parts[`../stories/${story}/part-${part}.json`]?.();
+
+/** Undefined until it is loaded. */
+export function usePart(story: string, part: number): Part | undefined {
+  const [loaded, setLoaded] = useState<Part>();
+  useEffect(() => {
+    let left = false;
+    loadPart(story, part).then((words) => !left && setLoaded(words));
+    return () => {
+      left = true;
+    };
+  }, [story, part]);
+  return loaded;
+}

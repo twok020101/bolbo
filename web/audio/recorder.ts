@@ -24,7 +24,7 @@ export class MicError extends Error {
 }
 
 export type Take = {
-  /** Sending the take moves this away, so it can be sent only once. */
+  /** Sending the take moves this away. `file` still has it, for another try. */
   sound: Sound;
   /** Over a second at the end is missing, which some iPhones do. Offer to tell it again. */
   lostEnd: boolean;

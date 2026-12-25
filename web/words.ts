@@ -1,7 +1,10 @@
 import type { Refusal } from '../shared/api.ts';
 import type { Lang } from '../shared/story.ts';
+import type { MicProblem } from './audio/recorder.ts';
 
-type Trouble = { again: string } & Record<Refusal | 'offline', [what: string, now: string]>;
+/** What happened, and then what is safe or what to do now. */
+export type Says = [what: string, now: string];
+type Trouble = { again: string } & Record<Refusal | 'offline', Says>;
 
 /**
  * Every word that Bolbo itself says, in both languages. The stories' own words are in stories/.
@@ -42,21 +45,48 @@ const hi = {
     listening: 'सुन रहे हैं',
     easy: 'आराम से। रुकना भी ठीक है।',
     near: 'बात पूरी कर लीजिए',
+    agree: { first: 'शुरू करने से पहले', yes: 'मंज़ूर है', no: 'अभी नहीं' },
+    trouble: {
+      silent: ['कुछ सुनाई नहीं दिया।', 'फ़ोन पास लाकर फिर बोलिए।'],
+      short: ['बात अभी शुरू ही हुई थी।', 'थोड़ा और सुनाइए, या इतना ही रखिए।'],
+      interrupted: ['रिकॉर्डिंग बीच में रुक गई।', 'जो आपने कहा, वह हमारे पास है।'],
+      lostEnd: ['आख़िर का हिस्सा छूट गया।', 'बाक़ी सब हमारे पास है।'],
+    } satisfies Record<string, Says>,
+    notPrepared: 'यह फ़ोन आवाज़ तैयार नहीं कर पाया।',
+    stillHere: 'जो आपने कहा, वह अभी यहीं है।',
+    use: 'इसी से बनाइए',
+    again: 'फिर से सुनाइए',
+    write: 'लिखकर सुनाइए',
+    aloud: 'बोलकर सुनाइए',
+    readByUs: 'इसे Bolbo की आवाज़ पढ़ेगी।',
+    /** Before "type it instead". */
+    noMic: {
+      blocked: 'माइक बंद है। फ़ोन की सेटिंग में चालू कीजिए।',
+      missing: 'यहाँ माइक नहीं मिला।',
+      busy: 'माइक किसी और ऐप के पास है।',
+      unreadable: 'यह फ़ोन रिकॉर्डिंग नहीं खोल पाया।',
+    } satisfies Record<MicProblem, string>,
   },
   answer: {
     type: 'लिखकर बताइए',
     skip: 'रहने दीजिए',
-    ok: 'ठीक है',
     hint: 'एक चीज़ काफ़ी है',
     drawing: 'आपकी बात से चित्र बन रहा है',
+    making: 'आपका वीडियो बन रहा है',
+    notHeard: 'कुछ सुनाई नहीं दिया। फिर बोलिए।',
     onlyFamily: 'सिर्फ़ आपका परिवार सुनेगा',
   },
   video: {
     yours: 'आपका वीडियो',
-    who: 'किसके लिए पोस्ट करें?',
+    choosing: 'किसके लिए पोस्ट करें?',
     everyone: 'सब',
     family: 'सिर्फ़ परिवार',
     again: 'दोबारा बोलिए',
+    saving: 'सहेजा जा रहा है…',
+    posting: 'पोस्ट हो रहा है…',
+    noWords: 'शब्द समझ नहीं आए। आवाज़ आपकी ही है।',
+    onlyHere: 'वीडियो अभी सिर्फ़ इसी फ़ोन पर है।',
+    held: ['पोस्ट हो गया।', 'हम एक बार देख लें, फिर सबको दिखेगा।'] satisfies Says,
   },
   watch: {
     feed: 'सुनाई हुई कहानियाँ',
@@ -121,21 +151,47 @@ const en: typeof hi = {
     listening: 'Listening',
     easy: 'Take your time. Pauses are fine.',
     near: 'Finish your thought',
+    agree: { first: 'Before you start', yes: 'I agree', no: 'Not now' },
+    trouble: {
+      silent: ['We couldn’t hear anything.', 'Bring the phone closer and try again.'],
+      short: ['You had only just started.', 'Tell a little more, or keep this much.'],
+      interrupted: ['The recording stopped in the middle.', 'We still have what you said.'],
+      lostEnd: ['This phone missed the very end.', 'We have all the rest.'],
+    },
+    notPrepared: 'This phone couldn’t prepare your voice.',
+    stillHere: 'What you said is still here.',
+    use: 'Make it from this',
+    again: 'Tell it again',
+    write: 'Type it instead',
+    aloud: 'Say it aloud',
+    readByUs: 'Bolbo’s voice will read it.',
+    noMic: {
+      blocked: 'The microphone is off. Allow it in settings.',
+      missing: 'We found no microphone here.',
+      busy: 'Another app is using the microphone.',
+      unreadable: 'This phone couldn’t open its recording.',
+    },
   },
   answer: {
     type: 'Type it',
     skip: 'Skip',
-    ok: 'OK',
     hint: 'One thing is enough',
     drawing: 'Drawing it now',
+    making: 'Making your video',
+    notHeard: 'We couldn’t hear that. Try again.',
     onlyFamily: 'Only your family will hear this',
   },
   video: {
     yours: 'Your video',
-    who: 'Post it for',
+    choosing: 'Post it for',
     everyone: 'Everyone',
     family: 'Only family',
     again: 'Record it again',
+    saving: 'Saving it…',
+    posting: 'Posting it…',
+    noWords: 'No captions this time. The voice is yours.',
+    onlyHere: 'Your video is only on this phone.',
+    held: ['It’s posted.', 'We’ll take a look, then everyone sees it.'],
   },
   watch: {
     feed: 'Tellings',

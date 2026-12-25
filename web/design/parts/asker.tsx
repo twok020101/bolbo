@@ -8,13 +8,21 @@ import './asker.css';
 export function Asker({
   story,
   part,
+  answered,
   children,
 }: {
   story: string;
   part: number;
+  /** They lean in to see the answer. */
+  answered?: boolean;
   children?: ComponentChildren;
 }) {
   const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const puppet = box.current?.querySelector('.b-actor');
+    if (answered && puppet) move(puppet, 'lean');
+  }, [answered]);
 
   useEffect(() => {
     let wag: ReturnType<typeof setTimeout> | undefined;

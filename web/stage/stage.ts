@@ -13,6 +13,7 @@ import { type Show, show, type View } from './show.ts';
 import './stage.css';
 
 export { actor } from './actor.ts';
+export { card, drawingOf } from './card.ts';
 export { move } from './motion.ts';
 export { musicOn, setMusic } from './music.ts';
 
@@ -26,6 +27,8 @@ export type Options = {
   label?: string;
   /** Whoever opens the first scene is on stage before the voice starts. */
   posed?: boolean;
+  /** The play sign comes back at the end, when nothing else on the screen offers what is next. */
+  replay?: boolean;
   onEnd?(): void;
   /** The phone refused to start the sound. The play sign is up, and a tap on it plays. */
   onBlocked?(): void;
@@ -125,6 +128,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     end() {
       stopMusic();
       if (now.clip > 0) answers?.wave();
+      sign.hidden = !o.replay;
       o.onEnd?.();
     },
     blocked() {

@@ -1,0 +1,115 @@
+/* The page that was just read. Its words are gone, and it starts where it lay. */
+.b-sheet {
+  position: absolute;
+  inset: 100px 0 0;
+  z-index: 1;
+  background: var(--paper);
+  transform-origin: 0 0;
+}
+
+/* The string is held on the edge of the voice button. */
+.b-sky {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: -4px;
+  pointer-events: none;
+}
+.b-string {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+.b-string path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.b-string[data-near="true"] path {
+  stroke-width: 4.5;
+}
+
+.b-kite {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  perspective: 900px;
+  will-change: transform;
+}
+.b-kite .bones {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.b-kite .stick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* The square of paper. Each corner folds over the crease between the middles of two sides, and its back is coloured. */
+.b-kite:not([data-open]) :is(.base, .corner) {
+  display: none;
+}
+.b-kite .base,
+.b-kite .corner,
+.b-kite .corner i {
+  position: absolute;
+  inset: 0;
+}
+.b-kite .base {
+  background: var(--paper);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.b-kite .corner {
+  transform-style: preserve-3d;
+  transform-origin: var(--crease-at);
+}
+.b-kite .corner i {
+  backface-visibility: hidden;
+  transform-origin: var(--crease-at);
+  background: var(--paper);
+  clip-path: var(--front);
+}
+.b-kite .corner i:last-child {
+  background: var(--back-colour);
+  clip-path: var(--back);
+  transform: rotate3d(var(--axis), 180deg);
+}
+.b-kite .corner:nth-of-type(1) {
+  --axis: -1, 1, 0;
+  --crease-at: 25% 25%;
+  --back-colour: var(--yellow);
+  --front: polygon(0 0, 50% 0, 0 50%);
+  --back: polygon(50% 0, 0 50%, 50% 50%);
+}
+.b-kite .corner:nth-of-type(2) {
+  --axis: 1, 1, 0;
+  --crease-at: 75% 25%;
+  --back-colour: var(--rani);
+  --front: polygon(50% 0, 100% 0, 100% 50%);
+  --back: polygon(50% 0, 100% 50%, 50% 50%);
+}
+.b-kite .corner:nth-of-type(3) {
+  --axis: -1, 1, 0;
+  --crease-at: 75% 75%;
+  --back-colour: var(--yellow-shade);
+  --front: polygon(100% 50%, 100% 100%, 50% 100%);
+  --back: polygon(100% 50%, 50% 100%, 50% 50%);
+}
+.b-kite .corner:nth-of-type(4) {
+  --axis: 1, 1, 0;
+  --crease-at: 25% 75%;
+  --back-colour: var(--rani-shade);
+  --front: polygon(0 50%, 50% 100%, 0 100%);
+  --back: polygon(0 50%, 50% 100%, 50% 50%);
+}

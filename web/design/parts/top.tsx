@@ -26,9 +26,17 @@ export function Places({ now, reading, onInk }: { now?: Place; reading: Route; o
 }
 
 /** While someone is telling or answering, there is only the way out. */
-export function Closer({ label, onClose }: { label?: string; onClose: () => void }) {
+export function Closer({
+  label,
+  onVideo,
+  onClose,
+}: {
+  label?: string;
+  onVideo?: boolean;
+  onClose: () => void;
+}) {
   return (
-    <div class="b-top">
+    <div class="b-top" data-on={onVideo && 'video'}>
       {label && <span class="label">{label}</span>}
       <button type="button" class="close" onClick={onClose}>
         {words[useLang()].close}
