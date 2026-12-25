@@ -30,6 +30,8 @@ export type Options = {
   /** It starts, goes on after a pause, or starts over after its end. */
   onPlay?(): void;
   onEnd?(): void;
+  /** The phone wants a tap before it plays any sound. The play sign is up. */
+  onRefused?(): void;
 };
 
 export type Player = {
@@ -129,7 +131,10 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
       sign.hidden = !o.replay;
       o.onEnd?.();
     },
-    blocked: () => stop(),
+    blocked() {
+      stop();
+      if (now.t === 0) o.onRefused?.();
+    },
   });
 
   const start = () => {

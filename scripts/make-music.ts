@@ -4,7 +4,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 
 const PROMPT = [
-  'Gentle instrumental background music for an Indian shadow puppet show about two brothers at a boarding school.',
+  'Gentle instrumental background music for an Indian shadow puppet show of an old, warm and funny short story.',
   'Plucked santoor and a soft esraj, light hand percussion played with fingertips, warm and a little playful.',
   'Slow, 80 beats per minute, the same mood and loudness from start to end, so that it can loop under a voice.',
   'No singing, no speech, no hymn or devotional tune, no sudden sounds.',

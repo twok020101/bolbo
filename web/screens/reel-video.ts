@@ -37,7 +37,7 @@ export function useReelVideo(
       posed,
       onPlay: () => on.current.onPlay(),
       onEnd: () => on.current.onEnd(),
-      onBlocked: () => setPosed(true),
+      onRefused: () => setPosed(true),
     });
     player.current = playing;
     return () => {
