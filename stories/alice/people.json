@@ -1,0 +1,30 @@
+[
+  {
+    "id": "p1",
+    "latin": "Alice",
+    "hindi": "एलिस",
+    "shape": "girl",
+    "looks": "a girl of seven in a light blue frock with a white apron, long fair hair, white stockings and black shoes"
+  },
+  {
+    "id": "p2",
+    "latin": "White Rabbit",
+    "hindi": "सफ़ेद ख़रगोश",
+    "shape": "animal",
+    "looks": "a white rabbit with pink eyes that stands on its back legs, in a waistcoat with a pocket for its watch"
+  },
+  {
+    "id": "p3",
+    "latin": "sister",
+    "hindi": "बहन",
+    "shape": "girl",
+    "looks": "an older girl in a long plain dress with her hair tied back, a book in her lap"
+  },
+  {
+    "id": "p4",
+    "latin": "Dinah",
+    "hindi": "डाइना",
+    "shape": "animal",
+    "looks": "a plump house cat with soft dark fur and a white chest"
+  }
+]

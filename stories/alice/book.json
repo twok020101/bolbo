@@ -31,8 +31,8 @@
     { "title": "Alice’s Evidence", "words": 2099 }
   ],
   "sections": [
-    { "n": 101, "from": [0, 0], "words": 634, "tellable": false },
-    { "n": 102, "from": [8, 0], "words": 481, "tellable": false },
+    { "n": 101, "from": [0, 0], "words": 634, "tellable": true },
+    { "n": 102, "from": [8, 0], "words": 481, "tellable": true },
     { "n": 103, "from": [12, 0], "words": 501, "tellable": false },
     { "n": 104, "from": [18, 0], "words": 525, "tellable": false },
     { "n": 201, "from": [0, 0], "words": 466, "tellable": false },

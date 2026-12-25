@@ -1,0 +1,30 @@
+[
+  {
+    "id": "p1",
+    "latin": "Sherlock Holmes",
+    "hindi": "शरलॉक होम्स",
+    "shape": "man",
+    "looks": "a very tall, thin man with sharp eyes and a thin hooked nose, dark hair combed back, in a long dark dressing gown"
+  },
+  {
+    "id": "p2",
+    "latin": "Dr. Watson",
+    "hindi": "डॉक्टर वॉटसन",
+    "shape": "man",
+    "looks": "a sturdy, friendly man with a brown moustache, in a tweed suit and a top hat, with a doctor’s bag"
+  },
+  {
+    "id": "p3",
+    "latin": "Irene Adler",
+    "hindi": "आइरीन एडलर",
+    "shape": "woman",
+    "looks": "a graceful opera singer with dark curls pinned up, in a long elegant dress"
+  },
+  {
+    "id": "p4",
+    "latin": "King of Bohemia",
+    "hindi": "बोहेमिया का राजा",
+    "shape": "man",
+    "looks": "a giant of a man with a long straight chin, a deep blue cloak lined with flame-coloured silk, tall boots trimmed with brown fur and a black mask over his eyes"
+  }
+]

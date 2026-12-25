@@ -36,7 +36,7 @@
     { "title": "Epilogue", "words": 277 }
   ],
   "sections": [
-    { "n": 101, "from": [0, 0], "words": 957, "tellable": false },
+    { "n": 101, "from": [0, 0], "words": 957, "tellable": true },
     { "n": 102, "from": [19, 0], "words": 721, "tellable": false },
     { "n": 201, "from": [0, 0], "words": 1334, "tellable": false },
     { "n": 301, "from": [0, 0], "words": 1080, "tellable": false },

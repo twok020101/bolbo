@@ -1,0 +1,44 @@
+[
+  {
+    "id": "p1",
+    "latin": "Time Traveller",
+    "hindi": "समय यात्री",
+    "shape": "man",
+    "looks": "a clever man with bright grey eyes and a pale face, in a dark evening coat with a white shirt"
+  },
+  {
+    "id": "p2",
+    "latin": "Filby",
+    "hindi": "फ़िल्बी",
+    "shape": "man",
+    "looks": "a man with red hair who loves to argue, in a brown evening suit"
+  },
+  {
+    "id": "p3",
+    "latin": "Medical Man",
+    "hindi": "डॉक्टर",
+    "shape": "man",
+    "looks": "an older gentleman with a grey beard, in a black coat with a watch chain"
+  },
+  {
+    "id": "p4",
+    "latin": "Psychologist",
+    "hindi": "मनोवैज्ञानिक",
+    "shape": "man",
+    "looks": "a thin quiet man with round glasses, in a dark grey suit"
+  },
+  {
+    "id": "p5",
+    "latin": "Provincial Mayor",
+    "hindi": "मेयर",
+    "shape": "man",
+    "looks": "a stout country gentleman with side whiskers, in a tight waistcoat"
+  },
+  {
+    "id": "p6",
+    "latin": "Very Young Man",
+    "hindi": "नौजवान",
+    "shape": "man",
+    "looks": "a very young man with neat hair and no beard, in a new evening suit"
+  }
+]

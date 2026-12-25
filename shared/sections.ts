@@ -72,10 +72,15 @@ export function sectionsAt(chapter: number, blocks: Block[], cuts: Spot[]): Sect
   }));
 }
 
-const wordsBetween = (blocks: Block[], from: Spot, to: Spot): number =>
+/** The sentences of each block between two places in a chapter. The first block is the one that `from` is in. */
+export const sentencesBetween = (blocks: Block[], from: Spot, to: Spot): string[][] =>
   blocks
     .slice(from[0], to[0] + 1)
-    .flatMap((block, i) => sentencesOf(block).filter((_, j) => isBetween([from[0] + i, j], from, to)))
+    .map((block, i) => sentencesOf(block).filter((_, j) => isBetween([from[0] + i, j], from, to)));
+
+const wordsBetween = (blocks: Block[], from: Spot, to: Spot): number =>
+  sentencesBetween(blocks, from, to)
+    .flat()
     .reduce((sum, sentence) => sum + countWords(sentence), 0);
 
 const isBetween = (spot: Spot, from: Spot, to: Spot) =>

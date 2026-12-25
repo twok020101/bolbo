@@ -1,0 +1,44 @@
+[
+  {
+    "id": "p1",
+    "latin": "Mirza Sajjad Ali",
+    "hindi": "मिर्जा सज्जादअली",
+    "shape": "man",
+    "looks": "a nobleman of old Lucknow in a long cream angarkha with fine white embroidery, a small round cap and a short black beard"
+  },
+  {
+    "id": "p2",
+    "latin": "Meer Raushan Ali",
+    "hindi": "मीर रौशनअली",
+    "shape": "man",
+    "looks": "a nobleman of old Lucknow, a little older and taller, in a long green angarkha and a tall pointed cap, with a thin moustache"
+  },
+  {
+    "id": "p3",
+    "latin": "Begum Sahiba",
+    "hindi": "बेगम साहबा",
+    "shape": "woman",
+    "looks": "Mirza’s wife, in a wide deep red gharara with a gold border and a long veil, with many glass bangles"
+  },
+  {
+    "id": "p4",
+    "latin": "Hiriya",
+    "hindi": "हिरिया",
+    "shape": "woman",
+    "looks": "a young maid in a plain cotton skirt and a faded yellow veil"
+  },
+  {
+    "id": "p5",
+    "latin": "Meer’s Begum",
+    "hindi": "मीर साहब की बेगम",
+    "shape": "woman",
+    "looks": "Meer’s wife, in a pale blue gharara with a silver border and a thin veil"
+  },
+  {
+    "id": "p6",
+    "latin": "Horseman",
+    "hindi": "सवार",
+    "shape": "man",
+    "looks": "a rider of the royal army in a red coat with brass buttons, a turban and tall black boots"
+  }
+]

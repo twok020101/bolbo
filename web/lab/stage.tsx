@@ -1,4 +1,7 @@
-/** /lab/stage: tries the puppet stage on a phone. `?film=2/kites` opens one scene, `?bare` shows nothing else. */
+/**
+ * /lab/stage: tries the puppet stage on a phone. `?film=2/kites` opens one scene, `?bare` shows nothing else, and
+ * `?story=alice&film=101/rabbit` is a scene of another book.
+ */
 
 import { useEffect, useRef, useState } from 'preact/hooks';
 import sample from '../../shared/sample-telling.json';
@@ -11,8 +14,11 @@ import { mount, musicOn, type Player, setMusic } from '../stage/stage.ts';
 import './stage.css';
 import { familyFilm, sceneFilm } from './trial.ts';
 
-const STORY = 'bade-bhai-sahab';
-const PARTS = [1, 2, 3];
+const asked = new URLSearchParams(location.search);
+const OURS = 'bade-bhai-sahab';
+const STORY = asked.get('story') ?? OURS;
+/** The first chapter of a whole book. */
+const PARTS = STORY === OURS ? [1, 2, 3] : [101, 102, 103, 104];
 const SLOW = 0.25;
 
 /** An iPhone cannot play a file that ships with the app, so it is turned into one that lives in the page. */
@@ -25,7 +31,7 @@ async function sampleTelling(): Promise<Telling> {
 /** What the picture service sends: a thing on a plain, light background. */
 async function madeDrawing(): Promise<string> {
   const picture = new Image();
-  picture.src = pictureOf(STORY, 'icon-comic');
+  picture.src = pictureOf(OURS, 'icon-comic');
   await picture.decode();
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 768;
@@ -47,7 +53,10 @@ async function filmOf(name: string): Promise<Film> {
   const mood = asked.get('mood') as Mood | null;
   const [id = '', failed] = scene.split(':');
   const film = sceneFilm(await loadStage(STORY, Number(part)), Number(part), id, !failed);
-  if (mood) for (const telling of film) telling.look = { mood, size: {} };
+  for (const telling of film) {
+    telling.story = STORY;
+    if (mood) telling.look = { mood, size: {} };
+  }
   return film;
 }
 
@@ -79,7 +88,6 @@ function useSpeed(): string {
   return speed;
 }
 
-const asked = new URLSearchParams(location.search);
 const phoneMatchMedia = window.matchMedia.bind(window);
 
 export function StageLab() {

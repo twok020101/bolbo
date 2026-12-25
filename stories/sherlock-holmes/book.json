@@ -31,8 +31,8 @@
     { "title": "The Adventure of the Copper Beeches", "words": 9944 }
   ],
   "sections": [
-    { "n": 101, "from": [0, 0], "words": 1394, "tellable": false },
-    { "n": 102, "from": [25, 0], "words": 2040, "tellable": false },
+    { "n": 101, "from": [0, 0], "words": 1394, "tellable": true },
+    { "n": 102, "from": [25, 0], "words": 2040, "tellable": true },
     { "n": 103, "from": [121, 0], "words": 1066, "tellable": false },
     { "n": 104, "from": [136, 0], "words": 2117, "tellable": false },
     { "n": 105, "from": [195, 0], "words": 822, "tellable": false },
