@@ -14,7 +14,10 @@ function linesIn(group: object): string[] {
   );
 }
 
-it('says no more than eight words at once, on the opening and the shelf', () => {
-  const lines = [words.hi, words.en].flatMap(({ open, shelf }) => linesIn({ open, shelf }));
-  expect(lines.filter((line) => line.split(/\s+/).length > 8)).toEqual([]);
+it('says no more than eight words at once, on the opening and the shelf, and about sending a book', () => {
+  const lines = [words.hi, words.en].flatMap(({ open, shelf, read, tell }) =>
+    linesIn({ open, shelf, send: read.send, ready: tell.ready }),
+  );
+  const sentences = lines.flatMap((line) => line.split(/(?<=[.।?])\s/));
+  expect(sentences.filter((sentence) => sentence.split(/\s+/).length > 8)).toEqual([]);
 });

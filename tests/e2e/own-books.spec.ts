@@ -197,7 +197,11 @@ test('a connection that breaks off goes on where it was, and sends nothing twice
   expect(sent.filter((what) => what.startsWith('PUT'))).toHaveLength(3);
 });
 
-test('holy text is only read, and what is not for everyone stays in the family', async ({ page }) => {
+test('holy text is only read, and what is not for everyone stays in the family', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
   await bring(page);
   await tellFromContents(page, 3);
   await button(page, say.send.yes).click();
@@ -219,6 +223,26 @@ test('holy text is only read, and what is not for everyone stays in the family',
   await page.getByRole('button', { name: 'My Own Book, The Door' }).click();
   await expect(button(page, video.family)).toBeVisible();
   await expect(button(page, video.everyone)).toBeHidden();
+  await button(page, video.family).click();
+  await page.getByLabel(words.en.name.ask).fill('Asha');
+  await button(page, words.en.name.ok).click();
+  await expect(page).toHaveURL('/family');
+
+  // The family sees which book it was, and is asked the same question.
+  const link = await page.request.post('/api/family/link', {
+    headers: { origin: baseURL ?? '' },
+    data: { fresh: false },
+  });
+  const relative = await browser.newPage({ locale: 'en-IN' });
+  await relative.goto(`/f#${(await link.json()).token}`);
+  await expect(relative.getByLabel('My Own Book, Chapter 4').first()).toBeAttached();
+  await button(relative, words.en.family.join).click();
+  await relative.getByLabel(words.en.name.ask).fill('Meera');
+  await button(relative, words.en.name.ok).click();
+  await expect(
+    relative.getByRole('heading', { name: 'What would you eat after a day like this?' }),
+  ).toBeVisible();
+  await relative.close();
 });
 
 test('a book that leaves the shelf leaves our server, and its videos keep their name', async ({ page }) => {
@@ -266,4 +290,48 @@ test('after “Delete everything” they are asked again', async ({ page }) => {
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'en');
   await tellFromContents(page, 1);
   await expect(yes(page)).toBeVisible();
+});
+
+test('three books are enough, but those that this phone has lost make way', async ({ page }) => {
+  // From another network than the tests above, which have sent as many books as one may in a minute.
+  await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '192.0.2.7' });
+  await bring(page);
+  const lost = Array.from({ length: 3 }, () => `u_${crypto.randomUUID().replaceAll('-', '')}`);
+  await page.evaluate(async (ids) => {
+    const send = (path: string, data: object) =>
+      fetch(path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    await send('/api/me', {});
+    for (const id of ids)
+      await send('/api/books', {
+        id,
+        title: 'Lost',
+        author: '',
+        lang: 'en',
+        chapters: [{ title: '', words: 9 }],
+        sections: [{ n: 101, from: [0, 0], words: 9 }],
+      });
+  }, lost);
+  expect(await onServer(page)).toHaveLength(3);
+
+  // As when all three are on the shelf.
+  const theirs = (await onServer(page)).map((book) => ({ ...book, id: page.url().split('/')[4] }));
+  await page.route('**/api/books', (route) =>
+    route.request().method() === 'POST'
+      ? route.fulfill({ status: 429, json: { error: 'books' } })
+      : route.fulfill({ json: theirs }),
+  );
+  await tellFromContents(page, 1);
+  await button(page, say.send.yes).click();
+  await expect(page.getByRole('alert')).toContainText(trouble.books[0]);
+  await expect(button(page, words.en.places.books)).toBeVisible();
+  await page.unrouteAll();
+  await page.goBack();
+
+  await tellFromContents(page, 1);
+  await expect(button(page, tell.talk)).toBeVisible();
+  expect((await onServer(page)).map(({ title }) => title)).toEqual(['My Own Book']);
 });

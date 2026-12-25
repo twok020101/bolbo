@@ -9,6 +9,7 @@ import type {
   Heard,
   MakeTelling,
   Me,
+  MyBook,
   NewBook,
   PersonPage,
   Prepared,
@@ -127,6 +128,8 @@ export const api = {
     tell('PUT', `/books/${book}/chapters/${n}`, { json: chapter }),
   /** What a telling of this section needs. The first time it is made. */
   prepare: (book: string, section: number) => ask<Prepared>('POST', `/books/${book}/sections/${section}`),
+  /** The books of theirs that our server has. */
+  myBooks: () => ask<MyBook[]>('GET', '/books'),
   removeBook: (book: string) => tell('DELETE', `/books/${book}`),
 
   feed: () => ask<Feed>('GET', '/feed'),

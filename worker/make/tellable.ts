@@ -6,7 +6,7 @@ import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { type BookWork, paid, priceFor } from '../paid/index.ts';
 import { chances } from '../paid/sarvam.ts';
-import { type AskModel, isItForTelling, type Sorted } from '../prompts/book.ts';
+import { type AskModel, isItForTelling } from '../prompts/book.ts';
 import type { Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 import { askInTurn } from './ask.ts';
@@ -39,8 +39,11 @@ export async function makeTellable(
   if (text.length === 0) throw new Refused('bad', 'nothing to tell');
 
   const ask = askAbout(work);
-  const [sorted, checked] = await Promise.all([kindOf(work, ask, book, blocks), check(work, n, text)]);
-  if (!canBeTold(sorted)) return { tellable: false, all: true };
+  const [{ sorted, isSure }, checked] = await Promise.all([
+    kindOf(work, ask, book, blocks),
+    check(work, n, text),
+  ]);
+  if (!canBeTold(sorted)) return { tellable: false, all: isSure };
   if (checked?.holy) return { tellable: false, all: false };
 
   const onlyFamily = checked?.harmful === true;
@@ -77,15 +80,18 @@ function startOf(paragraphs: string[][]): string[][] {
 
 /* What we know of the book, and of this section */
 
-/** Its first page may still be on its way. Then this chapter says what kind of book it is. */
-async function kindOf(work: BookWork, ask: AskModel, book: Book, blocks: Block[]): Promise<Sorted> {
+/**
+ * Its first page may still be on its way. Then we judge by this chapter, for this once: a psalm in a novel must not
+ * close the novel.
+ */
+async function kindOf(work: BookWork, ask: AskModel, book: Book, blocks: Block[]) {
   const { MEDIA } = work.env;
   const before = await readBookFile(MEDIA, book.id, 'kind');
-  if (before) return before;
+  if (before) return { sorted: before, isSure: true };
   const first = await readBookFile(MEDIA, book.id, 'chapter-1');
   const sorted = await sortBook(ask, book, first?.blocks ?? blocks);
-  if (sorted.kind !== 'unclear') await saveBookFile(MEDIA, book.id, 'kind', sorted);
-  return sorted;
+  if (first && sorted.kind !== 'unclear') await saveBookFile(MEDIA, book.id, 'kind', sorted);
+  return { sorted, isSure: first !== null };
 }
 
 /** Nobody is asked about a chapter twice, and everyone keeps their place in the list. */

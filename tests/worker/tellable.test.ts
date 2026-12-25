@@ -220,6 +220,16 @@ describe('what is not for telling', () => {
     expect(await begin(owner, book, 201)).toBe(400);
   });
 
+  it('is only that section while the first page is on its way', async () => {
+    const owner = await person();
+    const id = newId();
+    await start(owner, { id });
+    await sendChapter(owner, id, 2, { blocks: [p('They sang a psalm.')] });
+    expect(await makeReady(owner, id, 201)).toEqual({ tellable: false, all: false });
+    await sendChapter(owner, id, 1);
+    expect(await makeReady(owner, id, 101)).toMatchObject({ tellable: true });
+  });
+
   it('is a video for everyone, of a section that everyone should not hear', async () => {
     const [owner, uncle] = [await person('मीरा'), await person('चाचा')];
     const book = await uploadWith(owner, [p('An obscene song.')]);

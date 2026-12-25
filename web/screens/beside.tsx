@@ -38,7 +38,7 @@ function Closed({ book, fold }: { book: Book; fold: boolean }) {
       <article class="b-words b-page">
         <h1>{book.title[lang]}</h1>
         <p class="credit">{book.author[lang]}</p>
-        <p>{watch.closed}</p>
+        <p class="credit">{watch.closed}</p>
       </article>
       {fold && <Flap onClick={() => go({ at: 'books' })}>{open.read}</Flap>}
     </OpenPage>

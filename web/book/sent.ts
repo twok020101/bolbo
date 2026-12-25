@@ -1,4 +1,4 @@
-import type { NewBook, Prepared } from '../../shared/api.ts';
+import type { NewBook, Prepared, Refusal } from '../../shared/api.ts';
 import { type Book, chapterOf } from '../../shared/book.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { ApiError, api } from '../api.ts';
@@ -30,7 +30,7 @@ type Sending = {
   stop(): Promise<void>;
 };
 
-/** Those of this visit, by book. */
+/** Those that are on their way, by book. */
 const sendings = new Map<string, Sending>();
 
 /** Hardly anyone watches while a chapter is sent, so it is worth more tries than usual. */
@@ -40,7 +40,12 @@ const TRIES = 5;
 function startSending(book: Book, first = 1): Sending {
   const stop = new AbortController();
   const deliver = newDelivery(stop.signal, offline.set);
-  const list = deliver(() => asPerson(() => api.sendBook(listOf(book))));
+  const sendList = () => deliver(() => asPerson(() => api.sendBook(listOf(book))));
+  const list = sendList().catch(async (error) => {
+    if (!isRefused(error, 'books')) throw error;
+    await makeRoom();
+    return sendList();
+  });
   const chapters = new Map<number, Promise<void>>();
 
   async function sendOne(n: number): Promise<void> {
@@ -75,9 +80,19 @@ function startSending(book: Book, first = 1): Sending {
     },
   };
   sendings.set(book.id, sending);
+  const isOver = () => sendings.get(book.id) === sending && sendings.delete(book.id);
   // After a refusal, the next tap or the next visit begins again.
-  sendAll().catch(() => sendings.get(book.id) === sending && sendings.delete(book.id));
+  sendAll().then(isOver, isOver);
   return sending;
+}
+
+/**
+ * A browser clears its storage now and then. Books that are gone from this phone still count on our server, and nobody
+ * can open or remove them any more, so they make way.
+ */
+async function makeRoom(): Promise<void> {
+  const here = new Set((await ownBooks()).map(({ id }) => id));
+  for (const { id } of await api.myBooks()) if (!here.has(id)) await api.removeBook(id);
 }
 
 /** As our server wants it. Which sections can be told is for the server to say. */
@@ -108,7 +123,7 @@ export async function withBook<T>(book: Book, chapter: number, act: () => Promis
     try {
       return await asPerson(act);
     } catch (error) {
-      if (!isGone(error)) throw error;
+      if (!isRefused(error, 'gone')) throw error;
       // It was cleaned up there. They said yes to this book, so it is sent once more.
       agreeToSend(book);
     }
@@ -117,7 +132,7 @@ export async function withBook<T>(book: Book, chapter: number, act: () => Promis
   return asPerson(act);
 }
 
-const isGone = (error: unknown) => error instanceof ApiError && error.why === 'gone';
+const isRefused = (error: unknown, why: Refusal) => error instanceof ApiError && error.why === why;
 
 /** By book and section. What was made once is not asked for again in this visit. */
 const preparing = new Map<string, Promise<Prepared>>();
@@ -150,7 +165,7 @@ export async function unsend(book: Book): Promise<void> {
   if (!isSent(book)) return;
   await sendings.get(book.id)?.stop();
   await asPerson(() => api.removeBook(book.id)).catch((error) => {
-    if (!isGone(error)) throw error;
+    if (!isRefused(error, 'gone')) throw error;
   });
   forgetSent(book);
 }

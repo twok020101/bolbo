@@ -43,7 +43,8 @@ It must feel like a book. Everything that isn't the writer's words is a line abo
 - **Letters**: four sizes, the language of the page, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
 - **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
-- An own book looks like every other book. Until it can be told, its sections just lead on.
+- An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
+- While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
 
 **The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
 

@@ -6,11 +6,11 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status, 26 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video. So does reading a book you bring, but you can't tell a part of it yet. On your own computer the captions, scenes, drawings and translations are made-up samples, so it needs no keys and costs nothing.
+> **Status, 26 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring. On your own computer the captions, scenes, drawings and translations are made-up samples, so it needs no keys and costs nothing.
 
 ## How it works
 
-1. **Read** one of seven books, or bring your own EPUB: it is opened on your phone and stays there. You turn pages, mark sentences, fold a corner, and hold a sentence to see it in another language or to ask what a word means. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn pages, mark sentences, fold a corner, and hold a sentence to see it in another language or to ask what a word means. A book is cut into sections, and each one ends with your turn.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -66,6 +66,8 @@ More detail: [how it is built and why](docs/decisions.md), [formats, addresses a
 | Alice's Adventures in Wonderland | Lewis Carroll | English | The first 2 of 44 |
 | The Adventures of Sherlock Holmes | Arthur Conan Doyle | English | The first 2 of 70 |
 | The Time Machine | H. G. Wells | English | The first of 37 |
+
+In a book of your own every section can be told, except holy texts, which are only for reading. Sarvam prepares a section the first time you want to tell it. Everyone can see the video once the owner of Bolbo has approved the book, and nobody else can ever open the book itself.
 
 The originals are in the public domain in India. Every page can be read in Hindi, English or Tamil: Sarvam translates it once, for everyone. [THIRD_PARTY.md](THIRD_PARTY.md) says where each text comes from.
 
