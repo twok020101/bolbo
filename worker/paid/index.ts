@@ -1,6 +1,15 @@
 import type { TellingRow } from '../db/common.ts';
 import { personById } from '../db/people.ts';
-import { finishStep, isRunning, lease, releaseStep, reserve } from '../db/spending.ts';
+import {
+  type BookPot,
+  finishStep,
+  isRunning,
+  lease,
+  type Owner,
+  type Pot,
+  releaseStep,
+  reserve,
+} from '../db/spending.ts';
 import type { Bindings } from '../env.ts';
 import { Refused } from '../refused.ts';
 import { fakeFetch } from './fake.ts';
@@ -8,7 +17,7 @@ import type { Fetch, Ticket } from './ticket.ts';
 
 /** The only door to Sarvam and OpenRouter: nothing is called before its cost is set aside, or paid for twice. */
 
-type Price = { purse: 'sarvam' | 'draw'; most: number; seconds: number };
+export type Price = { purse: 'sarvam' | 'draw'; most: number; seconds: number };
 
 /** The most a step can cost, in paise for Sarvam and in cents for pictures, and how long we wait for it. */
 export const PRICE = {
@@ -20,12 +29,21 @@ export const PRICE = {
   draw: { purse: 'draw', most: 1, seconds: 20 },
   /** One character in every pose. It took 9 to 19 s. */
   sheet: { purse: 'draw', most: 1, seconds: 35 },
+  /** One piece of a page in another language: at most 4,500 tokens there and 3,000 back, at Rs 10 and Rs 25 a million. */
+  translate: { purse: 'sarvam', most: 12, seconds: 20 },
+  /** What one word means: at most 1,500 tokens there and 100 back. */
+  explain: { purse: 'sarvam', most: 2, seconds: 3 },
 } satisfies Record<string, Price>;
 
 export type Work = { env: Bindings; telling: TellingRow };
+/** Work on a book is for everyone who reads it, so it isn't paid with the money of whoever asked first. */
+export type BookWork = { env: Bindings; book: string; pot: BookPot };
+
+const ownerOf = (work: Work | BookWork): Owner =>
+  'book' in work ? { kind: 'book', id: work.book } : { kind: 'telling', id: work.telling.id };
 
 export type Step<T> = {
-  /** Such as 'piece:0'. Each one is paid for once in a telling. */
+  /** Such as 'piece:0'. Each one is paid for once in a telling or a book. It is logged, so it never holds words. */
   name: string;
   price: Price;
   /** The result of an earlier request, or null. */
@@ -34,26 +52,30 @@ export type Step<T> = {
   run: (ticket: Ticket) => Promise<T>;
 };
 
-export async function paid<T>({ env, telling }: Work, step: Step<T>): Promise<T> {
+export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> {
+  const { env } = work;
+  const owner = ownerOf(work);
   const before = await step.saved();
   if (before !== null) return before;
 
   const service = serviceFor(env, step.price);
-  const tries = await lease(env.DB, telling.id, step.name);
-  if (tries === null) return resultOfOther(env.DB, telling.id, step);
+  const tries = await lease(env.DB, owner, step.name);
+  if (tries === null) return resultOfOther(env.DB, owner, step);
 
   const start = Date.now();
   const log = (result: string) =>
     console.log(JSON.stringify({ step: step.name, ms: Date.now() - start, most: step.price.most, result }));
+  let isPaid = false;
   try {
-    if (!(await setAside(env.DB, telling.person_id, step.price))) throw new Refused('full');
+    isPaid = await setAside(work, step.price);
+    if (!isPaid) throw new Refused('full');
     const result = await step.run({ ...service, signal: AbortSignal.timeout(step.price.seconds * 1000) });
-    await finishStep(env.DB, telling.id, step.name);
+    await finishStep(env.DB, owner, step.name);
     log('done');
     return result;
   } catch (error) {
     log(error instanceof Refused ? error.message : 'broke');
-    await releaseStep(env.DB, telling.id, step.name, tries);
+    await releaseStep(env.DB, owner, step.name, tries, isPaid);
     throw error;
   }
 }
@@ -66,21 +88,31 @@ function serviceFor(env: Bindings, { purse }: Price): { key: string; fetch: Fetc
   return { key, fetch: (url, init) => fetch(url, init) };
 }
 
+/** False when every pot that may pay for it is empty. */
+async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<boolean> {
+  for (const pot of await potsFor(work)) {
+    if (await reserve(work.env.DB, `${purse}:${pot}`, most)) return true;
+  }
+  return false;
+}
+
 /** When the judges' pot is empty, they use the public one. */
-async function setAside(db: D1Database, personId: string, { purse, most }: Price): Promise<boolean> {
-  const person = await personById(db, personId);
-  if (!person) return false;
-  if (await reserve(db, `${purse}:${person.pot}`, most)) return true;
-  return person.pot === 'judge' && reserve(db, `${purse}:public`, most);
+async function potsFor(work: Work | BookWork): Promise<(Pot | BookPot)[]> {
+  if ('book' in work) return [work.pot];
+  const person = await personById(work.env.DB, work.telling.person_id);
+  if (!person) return [];
+  return person.pot === 'judge' ? ['judge', 'public'] : [person.pot];
 }
 
 /** A phone may send a request again while the first one is still running. Both get the same answer. */
-async function resultOfOther<T>(db: D1Database, telling: string, step: Step<T>): Promise<T> {
+async function resultOfOther<T>(db: D1Database, owner: Owner, step: Step<T>): Promise<T> {
   const until = Date.now() + step.price.seconds * 1000;
-  let running = await isRunning(db, telling, step.name);
+  // Every look is a question to the database, so a long step is looked at less often.
+  const pause = Math.max(200, step.price.seconds * 30);
+  let running = await isRunning(db, owner, step.name);
   while (running && Date.now() < until) {
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    running = await isRunning(db, telling, step.name);
+    await new Promise((resolve) => setTimeout(resolve, pause));
+    running = await isRunning(db, owner, step.name);
   }
   const result = await step.saved();
   if (result !== null) return result;

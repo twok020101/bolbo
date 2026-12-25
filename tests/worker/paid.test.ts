@@ -1,16 +1,17 @@
 import { env } from 'cloudflare:workers';
-import { beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TellingRow } from '../../worker/db/common.ts';
-import { finishStep, lease, type Pot } from '../../worker/db/spending.ts';
+import { finishStep, lease, type Owner, type Pot } from '../../worker/db/spending.ts';
 import { owned } from '../../worker/db/tellings.ts';
 import type { Bindings } from '../../worker/env.ts';
-import { paid, type Step } from '../../worker/paid/index.ts';
+import { type BookWork, paid, type Step } from '../../worker/paid/index.ts';
 import { Refused } from '../../worker/refused.ts';
 import { newPerson, spent, startTelling } from './teller.ts';
 
 beforeEach(async () => {
   await env.DB.prepare(`UPDATE pots SET day_used=0, total_used=0, enabled=1`).run();
 });
+afterEach(() => void vi.useRealTimers());
 
 async function newTelling(pot: Pot = 'public'): Promise<TellingRow> {
   const me = await newPerson(pot);
@@ -41,6 +42,7 @@ const why = (attempt: Promise<unknown>) =>
     () => 'worked',
     (error) => (error instanceof Refused ? error.why : String(error)),
   );
+const ownerOf = ({ id }: TellingRow): Owner => ({ kind: 'telling', id });
 const fails = () => Promise.reject(new Refused('failed'));
 const leaseRunsOut = (telling: TellingRow) =>
   env.DB.prepare('UPDATE jobs SET lease=1 WHERE telling_id=?1').bind(telling.id).run();
@@ -87,6 +89,14 @@ it('calls nothing once the owner has stopped all spending', async () => {
   }
 });
 
+it('does not count it as a try when there was no money', async () => {
+  const telling = await newTelling();
+  await env.DB.prepare('UPDATE pots SET enabled=0').run();
+  for (let i = 0; i < 5; i++) expect(await why(paid({ env, telling }, newStep()))).toBe('full');
+  await env.DB.prepare('UPDATE pots SET enabled=1').run();
+  expect(await paid({ env, telling }, newStep())).toBe('words');
+});
+
 it('lets judges use the public pot when their own is empty', async () => {
   await paid({ env, telling: await newTelling('judge') }, newStep());
   expect([await spent('sarvam:judge'), await spent('sarvam:public')]).toEqual([10, 0]);
@@ -98,7 +108,7 @@ it('lets judges use the public pot when their own is empty', async () => {
 it('finds the result when the server stopped before the step was marked done', async () => {
   const telling = await newTelling();
   const step = newStep();
-  await lease(env.DB, telling.id, step.name);
+  await lease(env.DB, ownerOf(telling), step.name);
   step.result = 'words from the first try';
   await leaseRunsOut(telling);
   expect(await paid({ env, telling }, step)).toBe('words from the first try');
@@ -108,7 +118,7 @@ it('finds the result when the server stopped before the step was marked done', a
 it('waits for the lease when the server stopped before the result was saved, then pays again', async () => {
   const telling = await newTelling();
   const step = newStep();
-  await lease(env.DB, telling.id, step.name);
+  await lease(env.DB, ownerOf(telling), step.name);
   expect(await why(paid({ env, telling }, step))).toBe('busy');
   expect(step.calls).toBe(0);
   await leaseRunsOut(telling);
@@ -119,8 +129,8 @@ it('waits for the lease when the server stopped before the result was saved, the
 it('does not pay again for a finished step whose result is gone', async () => {
   const telling = await newTelling();
   const step = newStep();
-  await lease(env.DB, telling.id, step.name);
-  await finishStep(env.DB, telling.id, step.name);
+  await lease(env.DB, ownerOf(telling), step.name);
+  await finishStep(env.DB, ownerOf(telling), step.name);
   await leaseRunsOut(telling);
   expect(await why(paid({ env, telling }, step))).toBe('failed');
   expect(step.calls).toBe(0);
@@ -144,4 +154,46 @@ it('refuses to run for real without a key, instead of making things up', async (
   );
   expect(step.calls).toBe(0);
   expect(await spent('sarvam:public')).toBe(0);
+});
+
+describe('a step of a book', () => {
+  const newBook = (): BookWork => ({ env, book: crypto.randomUUID(), pot: 'translation' });
+
+  it('is paid for once, from a pot of its own', async () => {
+    const work = newBook();
+    const step = newStep();
+    const results = await Promise.all(Array.from({ length: 20 }, () => paid(work, step)));
+    expect(new Set(results)).toEqual(new Set(['words']));
+    expect(step.calls).toBe(1);
+    expect([await spent('sarvam:translation'), await spent('sarvam:public')]).toEqual([10, 0]);
+    // The same step of another book is another step.
+    await paid(newBook(), newStep());
+    expect(await spent('sarvam:translation')).toBe(20);
+  });
+
+  it('gets 3 new tries each day, until it is done', async () => {
+    const work = newBook();
+    const step = newStep(fails);
+    const tomorrow = () => vi.setSystemTime(Date.now() + 24 * 3600_000);
+    for (let i = 0; i < 5; i++) expect(await why(paid(work, step))).toBe('failed');
+    expect(step.calls).toBe(3);
+    tomorrow();
+    for (let i = 0; i < 5; i++) expect(await why(paid(work, step))).toBe('failed');
+    expect(step.calls).toBe(6);
+    tomorrow();
+    await paid(work, newStep());
+    tomorrow();
+    // Even if its result were lost, nobody pays for it again.
+    expect(await why(paid(work, step))).toBe('failed');
+    expect(step.calls).toBe(6);
+  });
+
+  it('does not give a telling new tries', async () => {
+    const telling = await newTelling();
+    const step = newStep(fails);
+    for (let i = 0; i < 4; i++) await why(paid({ env, telling }, step));
+    vi.setSystemTime(Date.now() + 24 * 3600_000);
+    expect(await why(paid({ env, telling }, step))).toBe('failed');
+    expect(step.calls).toBe(3);
+  });
 });
