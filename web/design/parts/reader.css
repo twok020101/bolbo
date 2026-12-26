@@ -110,7 +110,7 @@
 .b-leaves > .b-words > * {
   padding-inline: 4px;
 }
-.b-leaves h1 {
+.b-leaves > .b-words h1 {
   padding-top: 6px;
 }
 @media (hover: hover) {
