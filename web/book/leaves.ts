@@ -51,6 +51,13 @@ export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, snaps: HTML
 
   const now = () => Math.min(count - 1, Math.max(0, Math.round(scroller.scrollLeft / width)));
 
+  /** Every page can hold a scroll, or only this one and those beside it. */
+  const snapAt = (page?: number) => {
+    for (const [i, snap] of [...snaps.children].entries())
+      (snap as HTMLElement).style.scrollSnapAlign =
+        page === undefined || Math.abs(i - page) <= 1 ? '' : 'none';
+  };
+
   /** The page that this place is on. */
   const pageOf = (spot: Spot): number =>
     starts.findLast((start) => compareSpots(start.spot, spot) <= 0)?.page ?? 0;
@@ -89,7 +96,16 @@ export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, snaps: HTML
       });
     },
 
+    /**
+     * A finger is on the page: one swipe turns one page. When a phone is busy, Chrome's first step after a fast swipe
+     * can already be past the next page, and then it goes on to the one after that.
+     */
+    hold: () => snapAt(now()),
+    /** Its swipe has ended. */
+    letGo: () => snapAt(),
+
     show(page: number, how: ScrollBehavior = 'instant') {
+      snapAt();
       scroller.scrollTo({ left: page * width, behavior: how });
     },
 

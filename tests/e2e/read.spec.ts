@@ -54,6 +54,21 @@ for (const viewport of [
       await onPage(page, 2);
     });
 
+    test('a finger can’t get past the next page, but the keys go on from there', async ({ page }) => {
+      await open(page, 'alice/101');
+      const finger = await Finger.on(page);
+      await onPage(page, 1);
+      await finger.down(viewport.width / 2);
+      // Chrome sometimes goes this far by itself after one fast swipe, when the phone is busy.
+      await page.locator('.b-leaves').evaluate((box) => box.scrollTo({ left: 2 * box.clientWidth }));
+      await onPage(page, 2);
+      await finger.up();
+      for (const n of [3, 4]) {
+        await page.keyboard.press('ArrowRight');
+        await onPage(page, n);
+      }
+    });
+
     for (const lang of ['hi', 'en'] as const) {
       test(`every page can be reached in ${lang}, whatever the letters`, async ({ page }) => {
         test.slow();
