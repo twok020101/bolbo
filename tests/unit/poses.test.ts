@@ -7,15 +7,16 @@ const RED: Color = [190, 30, 40];
 const GREEN: Color = [30, 120, 50];
 const FLOOR = 180;
 
-/** A made-up figure on the floor: a red block, green along its front, which is on the left when it faces left. */
-type Block = { from: number; wide: number; tall: number; left?: true };
+/** A made-up figure: a red block, green along its front, which is on the left when it faces left. */
+type Block = { from: number; wide: number; tall: number; left?: true; off?: number };
 
 function sheet(blocks: Block[], width = 600, height = 200): Pixels {
   const data = new Uint8ClampedArray(width * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const at = blocks.find(
-        ({ from, wide, tall }) => x >= from && x < from + wide && y >= FLOOR - tall && y < FLOOR,
+        ({ from, wide, tall, off = 0 }) =>
+          x >= from && x < from + wide && y >= FLOOR - tall && y < FLOOR - off,
       );
       const isFront = at && (at.left ? x < at.from + 10 : x >= at.from + at.wide - 10);
       // The real model's background is not quite even.
@@ -50,6 +51,21 @@ describe('a sheet of poses', () => {
       // The shadow has the shape of the whole picture, or it would slip off a figure that sits.
       expect((shadow.width - 36) / (shadow.height - 36)).toBeCloseTo(picture.width / picture.height, 1);
     }
+  });
+
+  it('may have one figure reach over the next, and what hangs loose stays with whom it is next to', () => {
+    // The arm of the first is above the head of the last, and a bag hangs beside it.
+    const arm = { from: 80, wide: 90, tall: 150, off: 130 };
+    const bag = { from: 20, wide: 14, tall: 60, off: 30 };
+    const low = { from: 110, wide: 80, tall: 90 };
+    const far = { from: 300, wide: 60, tall: 140 };
+    const poses = posesOf(sheet([{ ...stands, wide: 45 }, arm, bag, low, far]), THREE);
+    for (const [i, wide] of [150, 80, 60].entries()) {
+      expect(Math.abs((poses[i]?.picture.width ?? 0) - wide)).toBeLessThanOrEqual(2);
+    }
+    // Nothing of the arm is left above the head.
+    const second = poses[1]?.picture;
+    expect(second && colorAt(second, 20, 140)[3]).toBe(0);
   });
 
   it('leaves out the little brother’s third pose, and turns the last to the right', () => {
