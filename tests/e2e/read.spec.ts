@@ -469,6 +469,7 @@ test('whoever brought them here can be heard telling this part', async ({ page }
     followed: false,
     hearted: false,
     readable: true,
+    likeness: false,
     asked: false,
     next: 't2',
     audience: 'everyone',

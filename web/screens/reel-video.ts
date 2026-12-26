@@ -79,10 +79,10 @@ export function useReelVideo(
 }
 
 /** Fetches a voice before its reel arrives, so that it starts at once. Until it is here, it comes from the server. */
-function voiceAhead({ id, audio }: Telling) {
+function voiceAhead({ audio }: Telling) {
   const left = new AbortController();
   let copy: string | undefined;
-  api.voiceFile(id, left.signal).then(
+  api.voiceFile(audio.url, left.signal).then(
     (file) => {
       copy = URL.createObjectURL(file);
     },

@@ -5,10 +5,13 @@ import { today } from './common.ts';
 
 /** Whose money a telling spends. */
 export type Pot = 'public' | 'judge' | 'testing';
-/** What is made from a book has pots of its own: one for the shelf, where it serves everyone, and one for uploads. */
-export type BookPot = 'translation' | 'uploads';
+/**
+ * What serves everyone has pots of its own: one for translations, of the shelf and of what people say, and one for
+ * voices in other languages. A third is for uploads.
+ */
+export type SharedPot = 'translation' | 'voices' | 'uploads';
 
-export type Purse = `${'sarvam' | 'draw'}:${Pot | BookPot}`;
+export type Purse = `${'sarvam' | 'draw'}:${Pot | SharedPot}`;
 
 /** What a paid step belongs to. The steps of a telling go when it is deleted. */
 export type Owner = { kind: 'telling' | 'book'; id: string };
@@ -83,6 +86,14 @@ export async function releaseStep(
       `UPDATE ${TABLE[kind]} SET lease=0, tries=tries-?4 WHERE ${THIS_STEP[kind]} AND tries=?3 AND done=0`,
     )
     .bind(id, step, tries, Number(!paid))
+    .run();
+}
+
+/** Voices that were deleted can be made again, as long as there are tries left. One that is being made goes on. */
+export async function forgetVoices(db: D1Database, telling: string): Promise<void> {
+  await db
+    .prepare(`UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE 'voice-%' AND done=1`)
+    .bind(telling)
     .run();
 }
 

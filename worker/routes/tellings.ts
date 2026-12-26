@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
 import type { FamilyVideo, Watched } from '../../shared/api.ts';
+import { LIKENESS } from '../../shared/consent.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import type { TellingRow } from '../db/common.ts';
 import { filmRows, isFamily } from '../db/family.ts';
@@ -10,6 +11,7 @@ import { deletable, owned, share, visible } from '../db/tellings.ts';
 import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, myId, refuse, toTheEnd } from '../guard.ts';
+import { makeVoice, setLikeness } from '../make/likeness.ts';
 import { isSafe } from '../make/safety.ts';
 import { makeCommonSubtitles, makeSubtitles, savedSubtitles } from '../make/subtitles.ts';
 import { bookOf, film, views } from '../views.ts';
@@ -59,6 +61,25 @@ tellings.post('/:id/subtitles/:lang', toTheEnd, async (c) => {
   const { id, lang } = c.req.param();
   const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
   return telling ? c.json(await makeSubtitles(c.env, telling, lang)) : refuse(c, 'gone');
+});
+
+const Allowed = z.object({ version: z.union([z.literal(0), z.literal(LIKENESS)]) });
+
+/** Lets it speak other languages in a voice like theirs, or takes that back. */
+tellings.put('/:id/likeness', toTheEnd, known, json(Allowed), async (c) => {
+  const telling = await owned(c.env.DB, c.var.me.id, c.req.param('id'));
+  if (!telling) return refuse(c, 'gone');
+  const isSet = await setLikeness(c.env, telling, c.req.valid('json').version === LIKENESS);
+  return isSet ? c.body(null, 204) : refuse(c, 'bad');
+});
+
+/** Makes that voice now if it has to be. It is at /api/media/:id/voice-<lang>. */
+tellings.post('/:id/voices/:lang', toTheEnd, async (c) => {
+  const { id, lang } = c.req.param();
+  const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
+  if (!telling) return refuse(c, 'gone');
+  await makeVoice(c.env, telling, lang);
+  return c.body(null, 204);
 });
 
 tellings.delete('/:id', toTheEnd, known, async (c) => {

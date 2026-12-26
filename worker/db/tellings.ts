@@ -20,6 +20,10 @@ export async function owned(db: D1Database, me: string, id: string): Promise<Tel
   return db.prepare('SELECT * FROM tellings WHERE id=?2 AND person_id=?1').bind(me, id).first<TellingRow>();
 }
 
+/** As it is now, for a step that takes a while. */
+export const rowOf = (db: D1Database, id: string) =>
+  db.prepare('SELECT * FROM tellings WHERE id=?1').bind(id).first<TellingRow>();
+
 export type NewTelling = Pick<
   TellingRow,
   'id' | 'person_id' | 'reply_to' | 'space_id' | 'story' | 'part' | 'consent'
@@ -83,6 +87,11 @@ export async function share(
   review: 'passed' | 'held',
 ): Promise<void> {
   await db.batch([db.prepare(SHARE).bind(me, id, audience, review, Date.now()), holdForBook(db, id)]);
+}
+
+/** `version` of the words they agreed to, or 0 when they take it back. */
+export async function allowLikeness(db: D1Database, id: string, version: number): Promise<void> {
+  await db.prepare('UPDATE tellings SET likeness=?2 WHERE id=?1').bind(id, version).run();
 }
 
 /** What a preview outside the app may say. Null unless everyone may see the telling. `title` is of an uploaded book. */

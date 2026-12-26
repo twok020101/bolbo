@@ -34,6 +34,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
+- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
 - `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
@@ -78,12 +79,14 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
 | `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
+| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice |
+| `POST /api/tellings/:id/voices/:lang` | see | Makes that voice now if it has to be. Then it is at `/api/media/:id/voice-<lang>`. 404 when its teller hasn't allowed it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
 | `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
 | `GET /api/tellings/:id/answers` | see | The family video, and what is known of its book when someone uploaded that |
-| `GET /api/media/:id/voice`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
+| `GET /api/media/:id/voice`, `/voice-<lang>`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
 | `PUT /api/tellings/:id/watched` | anyone | `{heard, followed}`: the furthest they got, in milliseconds. Sent when a video leaves the screen. Not counted for their own, for a family's, or without a cookie |
 | `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
@@ -97,13 +100,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
-| Translations of books and tellings, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
+| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, its voice 35 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.
@@ -217,6 +220,7 @@ CREATE TABLE books (                                   -- uploaded. The text is 
 ) STRICT;
 CREATE INDEX books_person ON books (person_id);
 ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only until the owner approves its book
+ALTER TABLE tellings ADD COLUMN likeness INTEGER NOT NULL DEFAULT 0;  -- version of the words with which its teller allowed a voice like theirs
 ```
 
 In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.

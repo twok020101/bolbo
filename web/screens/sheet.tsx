@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
 import { type Book, chapterOf } from '../../shared/book.ts';
-import type { Telling } from '../../shared/telling.ts';
+import { hasOwnVoice, likenessWords } from '../../shared/consent.ts';
 import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { Choices } from '../design/parts/slip.tsx';
@@ -12,6 +12,7 @@ import { musicOf } from '../stage/files.ts';
 import { musicOn, setMusic } from '../stage/stage.ts';
 import { titleOf, useCue, useText } from '../stories.ts';
 import { AS_TOLD, type Choice, choicesFor } from '../subtitles.ts';
+import type { useVoice } from '../voices.ts';
 import { languageName, words } from '../words.ts';
 
 /** What can be on the page under a video, below its fold. */
@@ -77,21 +78,57 @@ export function Links({
   );
 }
 
-type LanguagesProps = { telling: Telling; now: Choice; onChoose: (choice: Choice) => void };
+type LanguagesProps = {
+  view: TellingView;
+  /** What they read. */
+  now: Choice;
+  /** What they hear. */
+  voice: Pick<ReturnType<typeof useVoice>, 'now' | 'making' | 'failed'>;
+  onRead: (choice: Choice) => void;
+  onHear: (choice: Choice) => void;
+  /** Only its teller can allow it, or take it back. */
+  onAllow: (on: boolean) => void;
+};
 
-/** What language the words on the video are in. The voice stays the teller's own. */
-export function Languages({ telling, now, onChoose }: LanguagesProps) {
-  const { readIn, asTold } = words[useLang()].watch;
+/** What language the words on the video are in, and the voice, if its teller allows that. */
+export function Languages({ view, now, voice, onRead, onHear, onAllow }: LanguagesProps) {
+  const lang = useLang();
+  const { watch: say } = words[lang];
+  const { telling, teller, mine, likeness } = view;
+  const named = choicesFor(telling)
+    .filter((is) => is !== AS_TOLD)
+    .map((is) => ({ is, name: languageName(is), lang: is }));
   return (
     <div class="languages">
       <Choices
-        label={readIn}
+        label={say.readIn}
         now={now}
-        onChoose={onChoose}
-        options={choicesFor(telling).map((is) =>
-          is === AS_TOLD ? { is, name: asTold } : { is, name: languageName(is), lang: is },
-        )}
+        onChoose={onRead}
+        options={[{ is: AS_TOLD, name: say.asTold }, ...named]}
       />
+      {likeness && (
+        <>
+          <Choices
+            label={say.hearIn}
+            now={voice.making ?? voice.now}
+            onChoose={onHear}
+            options={[{ is: AS_TOLD, name: say.realVoice }, ...named]}
+          />
+          <p role="status">
+            {voice.making && voice.making !== AS_TOLD
+              ? say.speaking
+              : voice.failed
+                ? say.noVoice
+                : say.byAI(teller.name, mine)}
+          </p>
+        </>
+      )}
+      {mine && view.readable && hasOwnVoice(telling) && (
+        <>
+          {!likeness && <p>{likenessWords[lang]}</p>}
+          <TextButton onClick={() => onAllow(!likeness)}>{likeness ? say.forbid : say.allow}</TextButton>
+        </>
+      )}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Refusal, TellingView } from '../shared/api.ts';
+import { LIKENESS } from '../shared/consent.ts';
 import type { Film } from '../shared/telling.ts';
 import { ApiError, api } from './api.ts';
 import { meet } from './book/met.ts';
@@ -110,6 +111,12 @@ export function watched({ telling: { id }, mine }: TellingView, secs: number, fo
   const send = () => api.watched(id, { heard: Math.round(secs * 1000), followed });
   // Whoever leaves at once stays unknown, if they are.
   (secs < REALLY ? send() : asPerson(send)).catch(() => undefined);
+}
+
+/** Lets it speak other languages in a voice like theirs, or takes that back. */
+export async function allowLikeness({ telling: { id } }: TellingView, on: boolean): Promise<void> {
+  await api.allowLikeness(id, on ? LIKENESS : 0);
+  change(({ telling }) => telling.id === id, { likeness: on });
 }
 
 export async function report({ telling: { id } }: TellingView): Promise<void> {

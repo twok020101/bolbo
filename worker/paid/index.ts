@@ -2,7 +2,6 @@ import { isUpload } from '../../shared/upload.ts';
 import type { TellingRow } from '../db/common.ts';
 import { personById } from '../db/people.ts';
 import {
-  type BookPot,
   finishStep,
   isRunning,
   lease,
@@ -10,6 +9,7 @@ import {
   type Pot,
   releaseStep,
   reserve,
+  type SharedPot,
 } from '../db/spending.ts';
 import type { Bindings, Person } from '../env.ts';
 import { Refused } from '../refused.ts';
@@ -46,10 +46,17 @@ export const priceFor = (letters: number, tokens: number): Price => ({
   seconds: 6,
 });
 
+/** A voice in another language, at Rs 2 for 1,000 letters, with tax. The calls run side by side. */
+export const priceOfVoice = (letters: number): Price => ({
+  purse: 'sarvam',
+  most: Math.ceil(letters / 4),
+  seconds: 35,
+});
+
 /** The teller's own pot pays for a telling, unless `pots` says who does. */
-export type Work = { env: Bindings; telling: TellingRow; pots?: (Pot | BookPot)[] };
+export type Work = { env: Bindings; telling: TellingRow; pots?: (Pot | SharedPot)[] };
 /** Whatever is made from a book. When the first pot is empty, the next one pays. */
-export type BookWork = { env: Bindings; book: string; pots: (Pot | BookPot)[] };
+export type BookWork = { env: Bindings; book: string; pots: (Pot | SharedPot)[] };
 
 /**
  * A page of the shelf serves everyone, so it isn't paid with the money of whoever asked first. An uploaded book has only
@@ -118,7 +125,7 @@ async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<
 }
 
 /** When the judges' pot is empty, they use the public one. */
-async function potsFor(work: Work | BookWork): Promise<(Pot | BookPot)[]> {
+async function potsFor(work: Work | BookWork): Promise<(Pot | SharedPot)[]> {
   if ('book' in work) return work.pots;
   if (work.pots) return work.pots;
   const person = await personById(work.env.DB, work.telling.person_id);

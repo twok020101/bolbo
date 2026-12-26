@@ -10,6 +10,7 @@ const [addPot = '', lowerPublic = ''] = lastOf('0003_books.sql', 2);
 const [addUploads = ''] = lastOf('0004_uploads.sql', 1);
 
 const [countHearts = ''] = lastOf('0005_watched.sql', 1);
+const [addVoices = '', lowerAgain = ''] = lastOf('0006_likeness.sql', 2);
 
 const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
 async function moved(used: number, cap: number) {
@@ -21,18 +22,21 @@ async function moved(used: number, cap: number) {
 }
 
 it('adds pots for translation and uploads, and lowers the public one', async () => {
-  expect(await pot('sarvam:public')).toMatchObject({ dayCap: 5000, totalCap: 35_000 });
+  expect(await pot('sarvam:public')).toMatchObject({ dayCap: 5000, totalCap: 30_000 });
   for (const id of ['sarvam:translation', 'sarvam:uploads'])
     expect(await pot(id)).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
+  expect(await pot('sarvam:voices')).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 5000 });
 });
 
 it('opens no new pot while the owner has stopped all spending', async () => {
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:translation'`).run();
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:uploads'`).run();
+  await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:voices'`).run();
   await env.DB.prepare('UPDATE pots SET enabled=0').run();
-  await env.DB.batch([env.DB.prepare(addPot), env.DB.prepare(addUploads)]);
+  await env.DB.batch([env.DB.prepare(addPot), env.DB.prepare(addUploads), env.DB.prepare(addVoices)]);
   expect(await pot('sarvam:translation')).toMatchObject({ enabled: 0 });
   expect(await pot('sarvam:uploads')).toMatchObject({ enabled: 0 });
+  expect(await pot('sarvam:voices')).toMatchObject({ enabled: 0 });
   await env.DB.prepare('UPDATE pots SET enabled=1').run();
 });
 
@@ -44,6 +48,17 @@ it.each([
   ['closed', 0, 0],
 ])('takes Rs 150 from the public pot, at most: %s', async (_, before, after) => {
   expect(await moved(0, before)).toMatchObject({ totalCap: after });
+});
+
+it('takes another Rs 50 for voices, but never leaves the public pot under Rs 300 by that', async () => {
+  const lowered = async (cap: number) => {
+    await moved(0, cap);
+    await env.DB.prepare(lowerAgain).run();
+    return (await pot('sarvam:public'))?.totalCap;
+  };
+  expect(await lowered(50_000)).toBe(30_000);
+  expect(await lowered(60_000)).toBe(40_000);
+  expect(await lowered(10_000)).toBe(10_000);
 });
 
 it('leaves a pot that has already used more than its new limit empty, until the owner raises it', async () => {

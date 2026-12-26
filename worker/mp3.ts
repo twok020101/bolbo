@@ -5,17 +5,105 @@ const BITRATES = {
 };
 const RATES = [44_100, 48_000, 32_000];
 
+type Frame = { at: number; bytes: number; secs: number };
+
+/** Every frame of a file, or null when there is anything else in it. */
+function framesOf(file: Uint8Array): Frame[] | null {
+  const frames: Frame[] = [];
+  for (let at = 0; at < file.length; ) {
+    const frame = readFrame(file, at);
+    if (!frame) return null;
+    frames.push({ at, ...frame });
+    at += frame.bytes;
+  }
+  return frames;
+}
+
 /** How long an MP3 plays, in seconds. Null unless the whole file is MP3 frames, so nothing else can be uploaded as one. */
 export function mp3Seconds(file: Uint8Array): number | null {
-  let secs = 0;
+  const frames = framesOf(file);
+  return frames?.length ? frames.reduce((sum, { secs }) => sum + secs, 0) : null;
+}
+
+/** About `secs` seconds from `from` on, or what there is. Null when it isn't an MP3. */
+export function cutMp3(file: Uint8Array, from: number, secs: number): ArrayBuffer | null {
+  const frames = framesOf(file);
+  if (!frames) return null;
+  let time = 0;
+  const inside = frames.filter((frame) => {
+    const starts = time;
+    time += frame.secs;
+    return starts >= from && time <= from + secs;
+  });
+  const [first, last] = [inside[0], inside.at(-1)];
+  return first && last ? file.slice(first.at, last.at + last.bytes).buffer : new ArrayBuffer(0);
+}
+
+/**
+ * One MP3 that lasts `secs`, where each clip starts at its time, or as soon as the one before it is over. Null when there
+ * is no sound in a clip, or another kind of sound than in the first one.
+ */
+export function joinMp3s(clips: { at: number; mp3: ArrayBuffer }[], secs: number): ArrayBuffer | null {
+  const frames: { bytes: Uint8Array; secs: number }[] = [];
+  let time = 0;
+  const add = (frame: { bytes: Uint8Array; secs: number }) => {
+    frames.push(frame);
+    time += frame.secs;
+  };
+  let silent: { bytes: Uint8Array; secs: number } | undefined;
+  const waitUntil = (then: number) => {
+    while (silent && time + silent.secs / 2 < then) add(silent);
+  };
+  for (const { at, mp3 } of clips) {
+    const sound = soundIn(new Uint8Array(mp3));
+    const first = sound[0];
+    if (!first) return null;
+    silent ??= { ...first, bytes: silenceLike(first.bytes) };
+    if (kindOf(first.bytes) !== kindOf(silent.bytes)) return null;
+    waitUntil(at);
+    sound.forEach(add);
+  }
+  waitUntil(secs);
+
+  const joined = new Uint8Array(frames.reduce((sum, { bytes }) => sum + bytes.length, 0));
+  let at = 0;
+  for (const { bytes } of frames) {
+    joined.set(bytes, at);
+    at += bytes.length;
+  }
+  return joined.buffer;
+}
+
+/**
+ * The frames with sound, whatever stands before, between or after them, such as a title. One counts when another follows
+ * it, or the end. Encoders put a first frame with the length of the file in front, which would be wrong once joined.
+ */
+function soundIn(file: Uint8Array): { bytes: Uint8Array; secs: number }[] {
+  const frames: { bytes: Uint8Array; secs: number }[] = [];
   let at = 0;
   while (at < file.length) {
     const frame = readFrame(file, at);
-    if (!frame) return null;
-    secs += frame.secs;
-    at += frame.bytes;
+    const end = at + (frame?.bytes ?? 0);
+    if (frame && (end === file.length || readFrame(file, end))) {
+      frames.push({ bytes: file.subarray(at, end), secs: frame.secs });
+      at = end;
+    } else at++;
   }
-  return at ? secs : null;
+  return frames[0] && hasLength(frames[0].bytes) ? frames.slice(1) : frames;
+}
+
+const hasLength = (frame: Uint8Array) => /Xing|Info|VBRI/.test(String.fromCharCode(...frame.subarray(4, 44)));
+
+/** The version, the rate and whether it is stereo. A player can't change those halfway. */
+const kindOf = ([, kind = 0, sizes = 0, channels = 0]: Uint8Array) =>
+  `${kind & 0x18} ${sizes & 0x0c} ${channels >> 6 === 3}`;
+
+/** A frame with this one's settings and nothing in it. All the same size, so that players know how long the file is. */
+function silenceLike([sync = 0, kind = 0, sizes = 0, channels = 0]: Uint8Array): Uint8Array {
+  const header = Uint8Array.of(sync, kind | 1, sizes & ~2, channels); // without a checksum, and without padding
+  const silent = new Uint8Array(readFrame(header, 0)?.bytes ?? 0);
+  silent.set(header);
+  return silent;
 }
 
 function readFrame(file: Uint8Array, at: number): { bytes: number; secs: number } | null {

@@ -6,7 +6,7 @@ People who like your telling can follow you for the next part, and your family c
 
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
-> **Status, 26 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring. On your own computer the captions, scenes, drawings and translations are made-up samples, so it needs no keys and costs nothing.
+> **Status, 26 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring. On your own computer the captions, scenes, drawings, translations and copied voices are made-up samples, so it needs no keys and costs nothing.
 
 ## How it works
 
@@ -14,7 +14,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
-5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet. The voice stays the teller's own, and the words under it are in the language of whoever watches.
+5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet. The voice is the teller's own, and the words under it are in the language of whoever watches. If the teller allows it, a video can also speak another language in a voice like theirs, always labelled as an AI voice.
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
@@ -50,6 +50,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
+| Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
 

@@ -15,8 +15,9 @@ import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { titleOf } from '../stories.ts';
-import { readIn, useSubtitles } from '../subtitles.ts';
-import { askNext, follow, heart, reasonOf, remove, report, watched } from '../tellings.ts';
+import { AS_TOLD, readIn, useSubtitles } from '../subtitles.ts';
+import { allowLikeness, askNext, follow, heart, reasonOf, remove, report, watched } from '../tellings.ts';
+import { useVoice } from '../voices.ts';
 import { words } from '../words.ts';
 import { useReelVideo } from './reel-video.ts';
 import { Languages, Links, NextPage } from './sheet.tsx';
@@ -41,8 +42,8 @@ type Props = {
 export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
-  const { telling, teller, mine } = view;
-  const { id, part } = telling;
+  const { teller, mine } = view;
+  const { id, part } = view.telling;
   const name = mine ? say.me.you : teller.name;
   const what = titleOf(book.id, part, lang);
 
@@ -51,8 +52,9 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
   /** They followed the teller because of this one. */
   const won = useRef(false);
   const { now, subtitles, state } = useSubtitles(view);
+  const voice = useVoice(view, place === 'near');
   const player = useReelVideo(cloth, {
-    telling,
+    telling: voice.telling,
     subtitles,
     place,
     quiet,
@@ -89,6 +91,8 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
   };
   /** Brings this up on the page. The same button again puts it down. */
   const open = (what: 'links' | 'language') => () => {
+    // A voice that arrives now would close the page and play.
+    if (what === 'links') voice.hear(voice.now);
     if (sheet === what) return player.current?.play();
     player.current?.pause();
     setSheet(what);
@@ -116,7 +120,9 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
             name={name}
             what={what}
             notes={[
-              ...(telling.audio.voice === 'bolbo' ? [say.watch.typed] : []),
+              // First, because the smallest screens have room for one.
+              ...(voice.now === AS_TOLD ? [] : [say.watch.likeness(name, mine)]),
+              ...(view.telling.audio.voice === 'bolbo' ? [say.watch.typed] : []),
               ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),
               ...(subtitles ? [say.watch.translated] : state ? [say.watch[state]] : []),
             ]}
@@ -172,12 +178,19 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
         />
       ) : sheet === 'language' ? (
         <Languages
-          telling={telling}
+          view={view}
           now={now}
-          onChoose={(choice) => {
+          voice={voice}
+          onRead={(choice) => {
             readIn(choice);
             player.current?.play();
           }}
+          onHear={(choice) => {
+            voice.hear(choice);
+            // Another voice starts by itself, once it is there.
+            if (choice === voice.now) player.current?.play();
+          }}
+          onAllow={(on) => attempt(allowLikeness(view, on))}
         />
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />

@@ -1,7 +1,7 @@
 import { TRANSLATED_SINCE } from '../../shared/consent.ts';
 import type { Language } from '../../shared/languages.ts';
 import type { Subtitles, Telling, Word } from '../../shared/telling.ts';
-import type { TellingRow } from '../db/common.ts';
+import { type TellingRow, today } from '../db/common.ts';
 import { removeIfGone } from '../delete.ts';
 import type { Bindings } from '../env.ts';
 import { readJson, writeJsonOnce } from '../files.ts';
@@ -20,7 +20,7 @@ const MOST_WORDS = 24;
 /** Most people read one of these, so they are ready before anyone watches. */
 const AT_ONCE: Language[] = ['hi', 'en'];
 
-const isToldIn = (telling: Telling, lang: Language) => telling.lang.startsWith(`${lang}-`);
+export const isToldIn = (telling: Telling, lang: Language) => telling.lang.startsWith(`${lang}-`);
 
 export const savedSubtitles = (env: Bindings, id: string, lang: Language) =>
   readJson(env.MEDIA, id, `subtitles-${lang}`);
@@ -39,7 +39,8 @@ export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Langua
   const name = `subtitles-${lang}` as const;
   const made = await askInTurn(
     { env, telling: row, pots: ['translation'] },
-    name,
+    // It is for everyone, so three failures only stop it for today.
+    `${name}:${today()}`,
     howToCaption(spoken, lang, names),
     () => savedSubtitles(env, row.id, lang),
     (answer) => writeJsonOnce(env.MEDIA, row.id, name, { lang, ...timed(telling, lines, answer) }),
