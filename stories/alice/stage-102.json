@@ -65,9 +65,9 @@
       {
         "id": "p4",
         "picture": "animal-stand",
-        "x": 66,
+        "x": 70,
         "y": 18,
-        "h": 30,
+        "h": 14,
         "rod": true,
         "flip": true,
         "enter": "right",
