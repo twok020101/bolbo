@@ -1,0 +1,265 @@
+{
+  "scenes": {
+    "grumbling": [
+      {
+        "id": "p5",
+        "picture": "woman-act",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Meer", "Raushan", "रौशनअली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-hookah",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["hookah", "हुक्क", "hukka"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "kingdom": [
+      {
+        "id": "thing",
+        "picture": "thing-money-bag",
+        "x": 30,
+        "y": 18,
+        "h": 36,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "quarrels": [
+      {
+        "id": "p1",
+        "picture": "man-act",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Meer", "Raushan", "रौशनअली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-chessboard",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["chess", "game", "board", "शतरंज", "बाज़ी", "shatranj", "bazi"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "horseman": [
+      {
+        "id": "p2",
+        "picture": "man-low",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "creep",
+            "by": 2
+          },
+          {
+            "move": "droop",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p6",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Horseman", "सवार"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-horse",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["horse", "घोड़", "ghod"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "plan": [
+      {
+        "id": "p5",
+        "picture": "woman-act",
+        "x": 4,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "jump",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p6",
+        "picture": "man-stand",
+        "x": 62,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Horseman", "सवार"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "p5",
+      "picture": "woman-stand",
+      "x": 4,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-hookah",
+  "art": {}
+}

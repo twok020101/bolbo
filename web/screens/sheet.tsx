@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
-import type { Story } from '../../shared/story.ts';
+import { type Book, chapterOf } from '../../shared/book.ts';
 import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { sendLink } from '../link.ts';
@@ -8,14 +8,14 @@ import { toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import { musicOf } from '../stage/files.ts';
 import { musicOn, setMusic } from '../stage/stage.ts';
-import { usePage, usePart } from '../stories.ts';
+import { titleOf, useCue, useText } from '../stories.ts';
 import { words } from '../words.ts';
 
 /** What can be on the page under a video, below its fold. */
 
 type LinksProps = {
   view: TellingView;
-  story: Story;
+  book: Book;
   /** Missing when the fold does the same. */
   onNext?: () => void;
   /** They want to report it, or to delete their own. Both ask once more. */
@@ -23,11 +23,11 @@ type LinksProps = {
 };
 
 /** The line this part stops on, and the smaller choices. */
-export function Links({ view: { telling, teller, mine, audience }, story, onNext, onAsk }: LinksProps) {
+export function Links({ view: { telling, teller, mine, audience }, book, onNext, onAsk }: LinksProps) {
   const lang = useLang();
   const say = words[lang];
   const { id, part } = telling;
-  const last = usePart(story.id, part)?.last[lang];
+  const last = useCue(book.id, part)?.last[lang];
   return (
     <>
       {last && (
@@ -38,9 +38,9 @@ export function Links({ view: { telling, teller, mine, audience }, story, onNext
       <div class="links">
         {onNext && <TextButton onClick={onNext}>{say.watch.nextVideo}</TextButton>}
         {audience === 'everyone' && (
-          <Send id={id} title={`${story.title[lang]}, ${say.part(part)}: ${teller.name}`} />
+          <Send id={id} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
         )}
-        {musicOf(story.id) && <Music />}
+        {musicOf(book.id) && <Music />}
         <TextButton onClick={() => onAsk(mine ? 'remove' : 'report')}>
           {mine ? say.watch.remove : say.watch.report}
         </TextButton>
@@ -50,10 +50,10 @@ export function Links({ view: { telling, teller, mine, audience }, story, onNext
 }
 
 /** The page that comes up over the video, before the screen it belongs to. */
-export function NextPage({ story, part }: { story: Story; part: number }) {
+export function NextPage({ book, n }: { book: Book; n: number }) {
   const lang = useLang();
-  const page = usePage(story.id, part);
-  return typeof page === 'object' ? <Page story={story} part={part} lang={lang} {...page} /> : null;
+  const text = useText(book, chapterOf(n), lang);
+  return typeof text === 'object' ? <Page book={book} n={n} lang={lang} text={text} /> : null;
 }
 
 function Send({ id, title }: { id: string; title: string }) {

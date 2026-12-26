@@ -1,9 +1,15 @@
 /** The stage's files in stories/. Only their addresses are in the app: each is fetched when a video needs it. */
 
-import type { Character, Stage } from '../../shared/story.ts';
+import type { Actor, Character, Stage } from '../../shared/story.ts';
 
 const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { import: 'default' });
 const pictures = import.meta.glob<string>('../../stories/*/pictures/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url&no-inline',
+});
+/** Plain puppets by shape, such as girl-stand, for every book that has none of its own. */
+const puppets = import.meta.glob<string>(['./puppets/*.webp', '!./puppets/thing-*'], {
   eager: true,
   import: 'default',
   query: '?url&no-inline',
@@ -16,19 +22,59 @@ const music = import.meta.glob<string>('../../stories/*/music.mp3', {
 
 const casts = import.meta.glob<Character[]>('../../stories/*/cast.json', { import: 'default' });
 
+/** Knows nothing until a stage needs a thing that any book can use. Their addresses are not in the app itself. */
+let thingOf = (_: string): string => '';
+const findThings = () =>
+  import('./things.ts').then(
+    (things) => {
+      thingOf = things.thingOf;
+    },
+    // The puppets play without them.
+    () => {},
+  );
+
 const EMPTY: Stage = { scenes: {}, answer: [], hint: '', art: {} };
 
 /** Without its stage file, or when that cannot be fetched, a part still plays: the teller's words, large. */
 export const loadStage = async (story: string, part: number): Promise<Stage> => {
-  const stage = stages[`../../stories/${story}/stage-${part}.json`]?.().catch(() => EMPTY);
-  return (await stage) ?? EMPTY;
+  const stage = (await stages[`../../stories/${story}/stage-${part}.json`]?.().catch(() => EMPTY)) ?? EMPTY;
+  if (JSON.stringify(stage).includes('"thing-')) await findThings();
+  return withPictures(stage, (name) => pictureOf(story, name) !== '');
 };
+
+/** The shape in the name of a person's picture, such as girl-stand. */
+const SHAPE = /^[a-z_]+(?=-(stand|act|low)$)/;
+/** A book's own person is drawn under their id, as p1-stand. Until then the plain girl-stand plays them. */
+const namesOf = ({ id, picture }: Actor) => [picture.replace(SHAPE, id), picture];
+
+/** Only what can be seen. A puppet that nobody has drawn yet would leave a hole, with its rod and its moves. */
+export function withPictures(stage: Stage, isDrawn: (picture: string) => boolean): Stage {
+  const drawn = (actors: Actor[]) =>
+    actors.flatMap((actor) => {
+      const picture = namesOf(actor).find((name) => isDrawn(name));
+      return picture ? [{ ...actor, picture }] : [];
+    });
+  const scenes = Object.entries(stage.scenes).map(([id, actors]) => [id, drawn(actors)]);
+  return {
+    scenes: Object.fromEntries(scenes),
+    answer: drawn(stage.answer),
+    hint: isDrawn(stage.hint) ? stage.hint : '',
+    art: Object.fromEntries(Object.entries(stage.art).filter(([, picture]) => isDrawn(picture))),
+  };
+}
 
 /** Empty for a story whose puppets are the same for everyone. */
 export const loadCast = async (story: string): Promise<Character[]> =>
   (await casts[`../../stories/${story}/cast.json`]?.()) ?? [];
 
-export const pictureOf = (story: string, name: string): string =>
-  pictures[`../../stories/${story}/pictures/${name}.webp`] ?? '';
+/** '' when nobody has drawn it. A name can say whose it is, as in `bade-bhai-sahab/boy`. */
+export function pictureOf(story: string, name: string): string {
+  const [file = '', owner = story] = name.split('/').reverse();
+  return (
+    pictures[`../../stories/${owner}/pictures/${file}.webp`] ??
+    puppets[`./puppets/${file}.webp`] ??
+    thingOf(file)
+  );
+}
 
 export const musicOf = (story: string): string | undefined => music[`../../stories/${story}/music.mp3`];

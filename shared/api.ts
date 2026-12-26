@@ -1,6 +1,9 @@
 /** What travels between web/api.ts and worker/routes/. The addresses are in docs/contracts.md. */
 
+import type { ChapterInfo, Section, Spot, Translated } from './book.ts';
 import type { Cut } from './cut.ts';
+import type { Language } from './languages.ts';
+import type { Both, Character, Stage } from './story.ts';
 import type { Film, Telling, Word } from './telling.ts';
 
 /** 'me' until its teller chooses who may see it. */
@@ -15,6 +18,8 @@ export type MyTelling = {
   id: string;
   story: string;
   part: number;
+  /** Only when someone uploaded the book. It stays when the book is deleted. */
+  title?: string;
   audience: Audience;
   review: Review;
   hearts: number;
@@ -53,8 +58,20 @@ export type MakeTelling = {
   text?: string;
 };
 
+/** All that anyone gets to know of an uploaded book from a video of it. Never the book's own lines. */
+export type BookOfTelling = {
+  title: string;
+  author: string;
+  question: Both;
+  /** What stands on stage, when it has been made: the same as stage-N.json and cast.json of a book on the shelf. */
+  stage?: Stage;
+  cast?: Character[];
+};
+
 export type TellingView = {
   telling: Telling;
+  /** Only when someone uploaded the book. `opens` is false for everyone but its owner, and once it is deleted. */
+  book?: BookOfTelling & { opens: boolean };
   teller: Teller;
   mine: boolean;
   followed: boolean;
@@ -72,6 +89,51 @@ export type Feed = { ids: string[]; first: TellingView[] };
 export type PersonPage = { teller: Teller; followed: boolean; tellings: TellingView[] };
 export type Family = { teller: Teller; ids: string[] };
 export type FamilyVideo = { film: Film };
+
+/** A section of a book in another language. */
+export type TranslatedSection = {
+  /** Where the first sentence is in its chapter. */
+  from: Spot;
+  /** The sentences of each block from there on, with the same spaces after them as in the original. */
+  blocks: Translated;
+  /**
+   * The numbers, in the chapter, of the blocks where something couldn't be translated and is still in the original.
+   * Asking again tries only that. Empty when all is well.
+   */
+  left: number[];
+  /** Why something is left. */
+  why?: Refusal;
+};
+
+/** A word that a reader tapped. The numbers of its block and sentence are those in the chapter. */
+export type AskWord = { block: number; sentence: number; word: string; lang: Language };
+/** One line of at most 8 words, in the language that was asked for. */
+export type WordMeaning = { meaning: string };
+
+/** What starts an upload. The title and the author are in the language of the book. */
+export type NewBook = {
+  title: string;
+  /** '' if nobody knows. */
+  author: string;
+  /** Two or three letters, such as 'hi'. */
+  lang: string;
+  chapters: ChapterInfo[];
+  sections: Omit<Section, 'tellable'>[];
+};
+
+/** 'sending' until every chapter has arrived. 'waiting' until the owner of Bolbo has looked at it. */
+export type BookState = 'sending' | 'waiting' | 'approved' | 'refused';
+
+/** A book that this person uploaded. Its videos can be shown to everyone only while it is 'approved'. */
+export type MyBook = {
+  id: string;
+  title: string;
+  author: string;
+  lang: string;
+  words: number;
+  state: BookState;
+  at: number;
+};
 
 /** Every refusal has one of these. The screens turn it into words. */
 export type Refusal =

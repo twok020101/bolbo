@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 138 202" width="138" height="202" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Door</title>
+  <path d="M4 200V4H136V200Z" fill="#5c2c14"/>
+  <path d="M20 200V20H120V200Z" fill="#1f7f7c"/>
+  <path d="M34 36H64V96H34ZM76 36H106V96H76ZM34 112H64V184H34ZM76 112H106V184H76Z" fill="#125250" stroke-width="4"/>
+  <circle cx="108" cy="104" r="8" fill="#f6c445" stroke-width="5"/>
+</svg>

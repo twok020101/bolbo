@@ -1,0 +1,250 @@
+{
+  "scenes": {
+    "through": [
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 10,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-globe",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "enter": "drop",
+        "on": ["earth", "धरती", "पृथ्वी", "dharti", "prithvi"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "cat": [
+      {
+        "id": "p1",
+        "picture": "girl-low",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "droop",
+            "by": 2
+          },
+          {
+            "move": "sob",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p4",
+        "picture": "animal-stand",
+        "x": 66,
+        "y": 18,
+        "h": 30,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Dinah", "डाइना"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-bowl-of-milk",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["milk", "दूध", "doodh"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "thump": [
+      {
+        "id": "p1",
+        "picture": "girl-act",
+        "x": 10,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "jump",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-heap-of-leaves",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "enter": "drop",
+        "on": ["leaves", "sticks", "heap", "पत्तों", "पत्ते", "ढेर", "patte", "patton", "dher"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "passage": [
+      {
+        "id": "p2",
+        "picture": "animal-act",
+        "x": 4,
+        "y": 18,
+        "h": 30,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "creep",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 62,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Alice", "एलिस"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "hall": [
+      {
+        "id": "p1",
+        "picture": "girl-low",
+        "x": 10,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "droop",
+            "by": 2
+          },
+          {
+            "move": "sob",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-locked-door",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "enter": "drop",
+        "on": ["door", "lock", "दरवाज़", "दरवाज", "ताला", "darwaz", "tala"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 4,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-globe",
+  "art": {}
+}

@@ -1,10 +1,12 @@
 import type { MakeTelling } from '../../shared/api.ts';
 import { shiftWords } from '../../shared/cut.ts';
 import { ANSWER_PIECE } from '../../shared/limits.ts';
-import type { Part } from '../../shared/story.ts';
+import type { Cue } from '../../shared/story.ts';
 import { ANSWER, type Line, type Telling, type Word } from '../../shared/telling.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { folder, readJson, writeJsonOnce } from '../files.ts';
 import type { Work } from '../paid/index.ts';
+import { copyBook } from '../uploads.ts';
 import { NOTHING } from './allowed.ts';
 import { linesByKeywords } from './keywords.ts';
 import { languageOf } from './language.ts';
@@ -19,15 +21,17 @@ const PATIENCE = 3;
 
 /** Puts the finished telling together. It is written once: the same request again returns the same telling. */
 export async function makeTelling(
-  work: Work & { part: Part },
+  work: Work & { cue: Cue },
   by: string,
   made: MakeTelling,
 ): Promise<Telling> {
-  const { env, telling, part } = work;
+  const { env, telling, cue } = work;
   const { id, story } = telling;
   const saved = await readJson(env.MEDIA, id, 'telling');
   if (saved) return saved;
 
+  // Before the telling itself, so that nobody ever gets one without the other.
+  if (isUpload(story)) await copyBook(env, telling, cue);
   const { cuts, secs, loud, answerAt, answerText, text } = made;
   const end = answerAt ?? secs;
   const heard = text ? spread(text, 0, end) : await wordsOf(work, made.pieces);
@@ -35,7 +39,7 @@ export async function makeTelling(
     ? spread(answerText, end, secs)
     : shiftWords((await readJson(env.MEDIA, id, `piece-${ANSWER_PIECE}`))?.words ?? [], cuts);
   const [matched, look, named, speech] = await Promise.all([
-    inTime(matchScenes(work, heard), () => linesByKeywords(heard, part.scenes)),
+    inTime(matchScenes(work, heard), () => linesByKeywords(heard, cue.scenes)),
     inTime(lookOf(work, textOf(heard)), () => PLAIN),
     inTime(findThing(work, textOf(answer)), () => NOTHING),
     env.MEDIA.head(`${folder(id)}speech.mp3`),
@@ -43,7 +47,7 @@ export async function makeTelling(
 
   // Typed words already have their final times. A family answer has no telling in front of it.
   const words = text ? heard : shiftWords(heard, cuts);
-  const told = telling.reply_to ? { words: [], lines: [] } : tell(words, matched, part, end);
+  const told = telling.reply_to ? { words: [], lines: [] } : tell(words, matched, cue, end);
   const film = addAnswer(told, answer, answerAt, secs);
   return writeJsonOnce(env.MEDIA, id, 'telling', {
     v: 1,
@@ -74,8 +78,8 @@ const inTime = <T>(result: Promise<T>, otherwise: () => T): Promise<T> =>
 
 type Film = Pick<Telling, 'words' | 'lines'>;
 
-function tell(words: Word[], matched: Line[], part: Part, end: number): Film {
-  const scenes = part.scenes.map(({ id }) => id);
+function tell(words: Word[], matched: Line[], cue: Cue, end: number): Film {
+  const scenes = cue.scenes.map(({ id }) => id);
   if (!words.length) return withoutWords(scenes, end);
   const kept = between(words, 0, end);
   return { words: kept, lines: watchable(matched, kept, scenes, end) };

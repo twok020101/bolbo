@@ -13,6 +13,10 @@ body {
   margin: 0;
   background: var(--sky);
 }
+/* Watch, whose top line is ink. ground.ts says which screen it is. */
+body[data-ground="ink"] {
+  background: var(--ink);
+}
 .b-app {
   position: relative;
   height: 100%;
@@ -21,27 +25,33 @@ body {
   background: var(--sky);
   color: var(--ink);
   font: 600 17px / 1.55 var(--font-ui);
+  /* Too little to see. Without it, Safari draws the spaces of the story's typeface wider than the room it made for them. */
+  word-spacing: 0.01px;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* No weight, so that any class wins over these. */
-:where(h1, h2, p, ul, figure, form) {
+/* No weight, so that any class wins over these. Only in the app: the owner's page keeps the browser's own buttons. */
+:where(.b-app) :where(h1, h2, p, ul, figure, form) {
   margin: 0;
   padding: 0;
 }
-:where(button, input) {
+:where(.b-app) :where(button, input) {
   font: inherit;
   color: inherit;
 }
-:where(button) {
+:where(.b-app) :where(button) {
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   touch-action: manipulation;
+  /* A finger that rests on a button isn't choosing its words. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
-:where(img, svg) {
+:where(.b-app) :where(img, svg) {
   display: block;
 }
 [hidden] {

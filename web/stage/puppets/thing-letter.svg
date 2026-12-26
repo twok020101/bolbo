@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -35 198 198" width="198" height="198" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Letter</title>
+  <path d="M4 12H196V160H4Z" fill="#f7e6bf"/>
+  <path d="M7 157 78 84H122L193 157Z" fill="#e0c08a" stroke="none"/>
+  <path d="M6 158 78 86M194 158 122 86" stroke-width="5"/>
+  <path d="M4 12H196L112 98Q100 108 88 98Z" fill="#fffaf0"/>
+  <circle cx="100" cy="96" r="26" fill="#c62a1e"/>
+  <circle cx="100" cy="96" r="13" fill="#8e1a17" stroke-width="4"/>
+</svg>

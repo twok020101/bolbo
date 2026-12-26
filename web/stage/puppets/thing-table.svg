@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -19 218 218" width="218" height="218" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Table</title>
+  <path d="M50 66H64V164H54ZM156 66H170L166 164H156Z" fill="#5c2c14"/>
+  <path d="M22 66H44L38 196H26ZM176 66H198L194 196H182Z" fill="#95501f"/>
+  <path d="M22 62H198V94H22Z" fill="#95501f"/>
+  <path d="M94 68H126V88H94Z" fill="#cf9350" stroke-width="4"/>
+  <circle cx="110" cy="78" r="3.5" fill="#24100a" stroke="none"/>
+  <path d="M20 26H200L216 62H4Z" fill="#cf9350"/>
+  <path d="M15 46H205L210 59H9Z" fill="#95501f" stroke="none"/>
+</svg>

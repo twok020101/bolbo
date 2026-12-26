@@ -7,7 +7,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const question = (page: Page) => page.getByRole('heading', { name: /What did you do when/ });
 
 /** Opens the screen as someone who has agreed before, unless `asked` is true. */
-async function open(page: Page, { asked = false } = {}) {
+async function open(page: Page, { asked = false, section = 'bade-bhai-sahab/1' } = {}) {
   // Without the fold a test starts two seconds sooner.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   if (!asked) await page.addInitScript(() => localStorage.setItem('bolbo-consent', '1'));
@@ -60,8 +60,23 @@ async function open(page: Page, { asked = false } = {}) {
       inUse: () => Object.entries(inUse).flatMap(([name, isOn]) => (isOn() ? name : [])),
     });
   });
-  await page.goto('/tell/bade-bhai-sahab/1');
+  await page.goto(`/tell/${section}`);
 }
+
+/**
+ * What had the focus while the last tap was still being handled. An iPhone brings its keyboard only for that, and not
+ * for a box that takes the focus a moment later.
+ */
+async function seeTaps(page: Page) {
+  await page.evaluate(() => {
+    // After the app's own listeners, and after what they changed is on the page.
+    addEventListener('click', () => {
+      document.body.dataset.focused = document.activeElement?.localName;
+    });
+  });
+  return (box: string) => expect(page.locator('body')).toHaveAttribute('data-focused', box);
+}
+
 const micState = (page: Page) => page.evaluate<string[]>('micState()');
 const isPlaying = (page: Page) => page.evaluate<boolean>('isPlaying()');
 /** What is on now: 'microphone', 'sound', 'cleaner' and 'player'. */
@@ -106,13 +121,28 @@ test('from the first word to a video that everyone can see', async ({ page }) =>
   await expect(page.locator('.b-cap b.now')).toBeVisible();
   // Cut out here from the characters that were drawn for this telling.
   await expect(page.locator('.b-actor img[src^="blob:"]').first()).toBeAttached();
+  const focusedInTap = await seeTaps(page);
   await button(page, 'Everyone').click();
+  await focusedInTap('input');
   await page.getByLabel('Post as').fill('आशा');
   await button(page, 'OK').click();
   await expect(page).toHaveURL('/me');
   const me = await (await page.request.get('/api/me')).json();
   expect(me).toMatchObject({ name: 'आशा', tellings: [{ audience: 'everyone', review: 'passed' }] });
   expect(await micState(page)).toEqual(['ended', 'ended']);
+});
+
+test('a section of a whole book becomes a video too', async ({ page }) => {
+  await open(page, { section: 'alice/101' });
+  await expect(page.getByText('There was a girl called Alice')).toBeVisible();
+  await tell(page);
+  await button(page, 'Skip').click();
+  await expect(page.locator('.b-cap b.now')).toBeVisible();
+  await button(page, 'Everyone').click();
+  await page.getByLabel('Post as').fill('Asha');
+  await button(page, 'OK').click();
+  await expect(page).toHaveURL('/me');
+  await expect(page.getByText('Alice’s Adventures in Wonderland')).toBeVisible();
 });
 
 test('without a microphone they type, and Bolbo reads it', async ({ page }) => {
@@ -125,10 +155,14 @@ test('without a microphone they type, and Bolbo reads it', async ({ page }) => {
   await button(page, 'Talk').click();
   await expect(page.getByText('The microphone is off.')).toBeVisible();
   await expect(page.getByText('Bolbo’s voice will read it.')).toBeVisible();
+  // No tap led here, so no keyboard comes and the box doesn't pretend that it will.
+  await expect(page.getByPlaceholder('Tap here to type')).not.toBeFocused();
   await page.getByLabel('Type it instead').fill('Do bhai the. Chhota hamesha football khelta tha.');
   await button(page, 'Done').click();
 
+  const focusedInTap = await seeTaps(page);
   await button(page, 'Type it').click();
+  await focusedInTap('input');
   await page.getByLabel(/What did you do when/).fill('kite');
   await button(page, 'OK').click();
   await expect(page.locator('.b-answer .b-said')).toHaveText('kite');
@@ -137,6 +171,36 @@ test('without a microphone they type, and Bolbo reads it', async ({ page }) => {
   await page.getByLabel('Post as').fill('Asha');
   await button(page, 'OK').click();
   await expect(page).toHaveURL('/family');
+});
+
+test('whoever says no to the microphone is asked again, and can type meanwhile', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException('', 'NotAllowedError');
+    };
+    // As in Safari, where a no counts only once.
+    navigator.permissions.query = async () => ({ state: 'prompt' }) as PermissionStatus;
+  });
+  await button(page, 'Talk').click();
+  await expect(page.getByText('The microphone is off for now.')).toBeVisible();
+  await button(page, 'Say it aloud').click();
+  await expect(button(page, 'Talk')).toBeVisible();
+});
+
+test('nobody is heard, and a tap on “Type it instead” brings the keyboard', async ({ page }) => {
+  await open(page);
+  await button(page, 'Talk').click();
+  await expect(page.getByRole('heading', { name: 'Listening' })).toBeVisible();
+  await page.evaluate(() => {
+    // Nothing that was said counts.
+    Object.defineProperty(AnalyserNode.prototype, 'getFloatTimeDomainData', { value() {} });
+  });
+  await page.waitForTimeout(1500);
+  await button(page, 'Done').click();
+  const focusedInTap = await seeTaps(page);
+  await button(page, 'Type it instead').click();
+  await focusedInTap('textarea');
 });
 
 test('a lost connection is waited out, and nothing has to be told again', async ({ page, context }) => {

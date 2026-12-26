@@ -1,5 +1,5 @@
 import type { NamedThing } from '../prompts.ts';
-import { bare } from './keywords.ts';
+import { bare, trimmed } from './keywords.ts';
 
 /** Decides what may be drawn. The model has the first word on it, and this has the last. */
 
@@ -23,20 +23,26 @@ const GODS_AND_WEAPONS = anyOf(
   'gods?|goddess(es)?|lord|idols?|deit(y|ies)|prophet|angels?|devil|temples?|mosques?|church(es)?|gurdwara|shrine|cross',
   'krishna|rama?|sita|shiva?|ganesha?|hanuman|durga|lakshmi|saraswati|kali|vishnu|buddha|jesus|christ|allah',
   'bible|quran|koran|gita|rosary',
-  'weapons?|guns?|rifles?|pistols?|revolvers?|bullets?|bombs?|grenades?|swords?|daggers?|kni(fe|ves)|spears?|missiles?|axes?',
+  'weapons?|guns?|cannons?|rifles?|pistols?|revolvers?|bullets?|bombs?|grenades?|swords?|daggers?|kni(fe|ves)|spears?|missiles?|axes?',
 );
 
 /** For how the teller describes a character. */
 export const isDrawable = (description: string): boolean => !GODS_AND_WEAPONS.test(description);
 
+/** One object in plain English: a few words, and no person, god or weapon. */
+export const isThing = (english: string): boolean =>
+  /^[a-z][a-z -]{1,38}$/i.test(english) &&
+  isShort(english) &&
+  !PEOPLE.test(english) &&
+  !GODS_AND_WEAPONS.test(english);
+
+const isShort = (text: string) => text !== '' && text.split(/\s+/).length <= MOST_WORDS;
+
 /** Keeps the model's thing only if the teller really said those words and it may be drawn. */
 export function allowedThing(answer: string, { said, english, kind }: NamedThing): Named {
   const quote = bare(said);
-  const isShort = (text: string) => text !== '' && text.split(/\s+/).length <= MOST_WORDS;
   const wasSaid = ` ${bare(answer)} `.includes(` ${quote} `);
-  const isPlain = /^[a-z][a-z -]{1,38}$/i.test(english);
-  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isPlain || !isShort(english)) return NOTHING;
-  // In case the model called one of them a thing.
-  if (PEOPLE.test(english) || GODS_AND_WEAPONS.test(english)) return NOTHING;
-  return { said: said.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''), name: english.toLowerCase() };
+  // The model sometimes calls a person a thing.
+  if (kind !== 'thing' || !wasSaid || !isShort(quote) || !isThing(english)) return NOTHING;
+  return { said: trimmed(said), name: english.toLowerCase() };
 }

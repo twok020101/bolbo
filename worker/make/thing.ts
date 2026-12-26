@@ -1,5 +1,6 @@
-import type { Part } from '../../shared/story.ts';
+import type { Cue } from '../../shared/story.ts';
 import type { Thing } from '../../shared/telling.ts';
+import { isUpload } from '../../shared/upload.ts';
 import { readJson, writeJson, writeOnce } from '../files.ts';
 import { PRICE, paid, type Work } from '../paid/index.ts';
 import { draw } from '../paid/openrouter.ts';
@@ -9,13 +10,13 @@ import { allowedThing, type Named, NOTHING } from './allowed.ts';
 import { askEither } from './ask.ts';
 
 /** Finds the one thing in an answer that can be drawn, and saves it. */
-export async function findThing(work: Work & { part: Part }, answer: string): Promise<Named> {
+export async function findThing(work: Work & { cue: Cue }, answer: string): Promise<Named> {
   if (!answer) return NOTHING;
-  const { env, telling, part } = work;
+  const { env, telling, cue } = work;
   const named = await askEither(
     work,
     'thing',
-    whichThing(part.question.en, answer),
+    whichThing(cue.question.en, answer, isUpload(telling.story)),
     () => readJson(env.MEDIA, telling.id, 'named'),
     async (reply) => {
       const allowed = allowedThing(answer, reply);

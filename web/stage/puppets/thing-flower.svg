@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 4 112 198" width="112" height="198" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Flower</title>
+  <path d="M80 90V194" stroke-width="15"/>
+  <path d="M80 90V192" stroke="#6b9a34" stroke-width="6"/>
+  <path d="M80 176C60 176 38 160 32 136 58 134 78 150 80 176ZM80 156C82 132 104 118 128 120 124 144 104 158 80 156Z" fill="#6b9a34"/>
+  <ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(0 80 66)"/><ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(60 80 66)"/><ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(120 80 66)"/><ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(180 80 66)"/><ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(240 80 66)"/><ellipse cx="80" cy="34" rx="19" ry="27" fill="#c62a1e" transform="rotate(300 80 66)"/>
+  <circle cx="80" cy="66" r="18" fill="#f6c445"/>
+</svg>

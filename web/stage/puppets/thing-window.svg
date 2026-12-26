@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 182 198" width="182" height="198" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Lit window</title>
+  <path d="M4 4H180V196H4Z" fill="#1c2c5b"/>
+  <path d="M18 22H34M152 22H166M10 44H24M160 44H174M18 88H28M158 88H168M10 122H24M160 122H174M16 180H46M66 188H96M118 180H150" stroke="#4b66a8" stroke-width="5"/>
+  <path d="M36 26H148V160H36Z" fill="#f6c445"/>
+  <path d="M60 60H124V132H60Z" fill="#ffe9a3" stroke="none"/>
+  <path d="M39 29H70C68 80 58 120 39 146ZM145 29H114C116 80 126 120 145 146Z" fill="#c62a1e" stroke="none"/>
+  <path d="M70 29C68 80 58 120 39 146M114 29C116 80 126 120 145 146" stroke-width="4"/>
+  <path d="M92 26V160M36 92H148" stroke-width="8"/>
+  <path d="M36 26H148V160H36Z" stroke-width="12"/>
+  <path d="M36 26H148V160H36Z" stroke="#f7e6bf" stroke-width="4"/>
+  <path d="M24 158H160V174H24Z" fill="#f7e6bf"/>
+</svg>

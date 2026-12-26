@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -92 271 271" width="271" height="271" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Muddy shoe</title>
+  <path d="M10 14H84C86 44 104 62 140 74 184 86 226 92 230 134V148H10Z" fill="#8e1a17"/>
+  <path d="M82 34 116 26 128 66 104 62Z" fill="#c62a1e" stroke-width="5"/>
+  <path d="M14 30H84" stroke="#b9731a" stroke-width="5"/>
+  <path d="M76 52 116 42M88 66 126 56M108 80 142 66" stroke-width="9"/>
+  <path d="M76 52 116 42M88 66 126 56M108 80 142 66" stroke="#f7e6bf" stroke-width="4"/>
+  <path d="M6 116C16 102 26 112 34 108 46 96 60 104 66 116 76 124 88 110 100 116 114 98 132 108 140 120 152 128 160 112 176 114 192 104 206 116 214 112 230 116 236 132 238 146 256 156 262 170 250 176H-4C-12 168-6 158 4 152Z" fill="#7a5230"/>
+  <path d="M4 156C40 164 90 148 130 158 170 166 210 152 240 158 256 164 256 172 248 173H-2C-8 168-4 160 4 156Z" fill="#553619" stroke="none"/>
+  <g fill="#7a5230" stroke-width="4"><circle cx="48" cy="76" r="7"/><circle cx="166" cy="88" r="6"/><circle cx="26" cy="62" r="5"/><circle cx="200" cy="92" r="5"/></g>
+  <path d="M48 128Q56 134 66 130M150 138Q160 142 170 136" stroke="#b98a58" stroke-width="5"/>
+</svg>

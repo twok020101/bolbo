@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 -10 226 226" width="226" height="226" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Hookah</title>
+  <path d="M88 98C150 84 196 100 196 136S150 176 134 192C124 204 160 214 210 200" stroke-width="18"/>
+  <path d="M88 98C150 84 196 100 196 136S150 176 134 192C124 204 160 214 210 200" stroke="#c62a1e" stroke-width="9"/>
+  <path d="M206 201 236 186" stroke-width="15"/>
+  <path d="M206 201 234 187" stroke="#f6c445" stroke-width="6"/>
+  <path d="M36 206C10 186 22 142 56 136V122H94V136C128 142 140 186 114 206Z" fill="#1f7f7c"/>
+  <path d="M96 139C124 146 134 184 112 203H92C112 186 112 156 96 139Z" fill="#125250" stroke="none"/>
+  <path d="M30 172H120" stroke="#f6c445" stroke-width="7"/>
+  <path d="M42 156Q48 148 56 146" stroke="#fffaf0" stroke-width="6"/>
+  <path d="M56 122V110H94V122Z" fill="#f6c445"/>
+  <path d="M66 110V52H84V110Z" fill="#f6c445"/>
+  <path d="M58 88H92V98H58ZM60 66H90V76H60Z" fill="#b9731a"/>
+  <path d="M50 26H100L88 52H62Z" fill="#e2701c"/>
+  <path d="M52 26C52 14 62 8 70 14 76 4 90 8 90 16 98 16 100 22 98 26Z" fill="#c62a1e"/>
+  <path d="M66 22H68M80 20H82" stroke="#f6c445" stroke-width="7"/>
+</svg>

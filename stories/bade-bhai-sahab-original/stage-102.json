@@ -1,0 +1,407 @@
+{
+  "scenes": {
+    "passed": [
+      {
+        "id": "elder",
+        "picture": "bade-bhai-sahab/brother",
+        "x": 4,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["फ़ेल", "fail"],
+            "by": 2.8
+          }
+        ],
+        "idle": ["nod", "lean", "droop"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy-run",
+        "x": 42,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "left",
+        "by": 0.6,
+        "voice": true,
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["पास", "pass", "अव्वल", "प्रथम", "फ़र्स्ट", "first", "top", "awwal", "avval", "pratham"],
+            "by": 2
+          }
+        ],
+        "idle": ["hop", "wag"]
+      },
+      {
+        "id": "board",
+        "picture": "bade-bhai-sahab/noticeboard",
+        "x": 34,
+        "top": 12,
+        "h": 16,
+        "enter": "drop",
+        "on": ["नतीज", "रिज़ल्ट", "नोटिस", "result", "notice", "natij"],
+        "by": 3.8,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.2
+          },
+          {
+            "move": "lift",
+            "by": 7.2
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "press",
+        "on": ["सिर", "ऊँच", "दो", "head", "higher", "two", "sir", "oonch", "unch", "do"],
+        "by": 6.4,
+        "voice": true,
+        "acts": [
+          {
+            "move": "look",
+            "by": 8
+          }
+        ],
+        "idle": ["look", "hop", "nod"]
+      }
+    ],
+    "proud": [
+      {
+        "id": "elder",
+        "picture": "bade-bhai-sahab/brother-scold",
+        "x": 6,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["घमंड", "मत", "proud", "pride", "ghamand", "mat", "don't", "dont"],
+            "by": 1.8
+          },
+          {
+            "move": "lean",
+            "on": ["दुनिया", "समझ", "तजुर", "world", "sense", "experience", "duniya", "samajh", "tajurb"],
+            "by": 4.8
+          }
+        ],
+        "idle": ["wag", "nod", "lean"]
+      },
+      {
+        "id": "books",
+        "picture": "bade-bhai-sahab/books",
+        "x": 44,
+        "y": 18,
+        "h": 15,
+        "enter": "drop",
+        "on": ["किताब", "कॉपी", "book", "kitab", "copy", "पढ़", "study", "studi", "read", "padh"],
+        "by": 3.2,
+        "acts": [
+          {
+            "move": "slip",
+            "on": ["दुनिया", "समझ", "तजुर", "world", "sense", "experience", "duniya", "samajh", "tajurb"],
+            "by": 5.4
+          },
+          {
+            "move": "lift",
+            "by": 7
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy",
+        "x": 68,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.5,
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["सुन", "listen", "sun"],
+            "by": 2.6
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "hard": [
+      {
+        "id": "elder",
+        "picture": "bade-bhai-sahab/brother-scold",
+        "x": 6,
+        "y": 18,
+        "h": 57.8,
+        "rod": true,
+        "enter": "left",
+        "voice": true,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 1.8
+          },
+          {
+            "move": "lean",
+            "on": [
+              "पन्ने",
+              "निबंध",
+              "निबन्ध",
+              "रट",
+              "नंबर",
+              "नम्बर",
+              "pages",
+              "essay",
+              "marks",
+              "memor",
+              "panne",
+              "nibandh",
+              "rat"
+            ],
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "nod", "lean"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy",
+        "x": 70,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "right",
+        "by": 0.5,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.4
+          }
+        ],
+        "idle": ["look", "nod"],
+        "flip": true
+      },
+      {
+        "id": "books",
+        "picture": "bade-bhai-sahab/books",
+        "x": 40,
+        "y": 18,
+        "h": 17,
+        "enter": "drop",
+        "on": [
+          "किताब",
+          "पुस्तक",
+          "जामेट्री",
+          "अलजबरा",
+          "इतिहास",
+          "हेनरी",
+          "book",
+          "geometry",
+          "algebra",
+          "history",
+          "henry",
+          "kitab",
+          "itihas",
+          "jametri"
+        ],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "on": [
+              "पन्ने",
+              "निबंध",
+              "निबन्ध",
+              "रट",
+              "नंबर",
+              "नम्बर",
+              "pages",
+              "essay",
+              "marks",
+              "memor",
+              "panne",
+              "nibandh",
+              "rat"
+            ],
+            "by": 6.4
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy-down",
+        "x": 69,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "press",
+        "on": [
+          "डर",
+          "भयभीत",
+          "घबरा",
+          "scared",
+          "afraid",
+          "fear",
+          "dar",
+          "ghabra",
+          "पन्ने",
+          "निबंध",
+          "निबन्ध",
+          "रट",
+          "नंबर",
+          "नम्बर",
+          "pages",
+          "essay",
+          "marks",
+          "memor",
+          "panne",
+          "nibandh",
+          "rat"
+        ],
+        "by": 7.8,
+        "acts": [
+          {
+            "move": "droop",
+            "by": 9.2
+          }
+        ],
+        "idle": ["droop", "nod"]
+      }
+    ],
+    "scared": [
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy-down",
+        "x": 30,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["डर", "भयभीत", "घबरा", "scared", "afraid", "fear", "dar", "ghabra"],
+            "by": 1.8
+          }
+        ],
+        "idle": ["droop", "nod"],
+        "flip": true,
+        "voice": true
+      },
+      {
+        "id": "books",
+        "picture": "bade-bhai-sahab/books",
+        "x": 60,
+        "y": 18,
+        "h": 20,
+        "enter": "drop",
+        "on": [
+          "किताब",
+          "पुस्तक",
+          "जामेट्री",
+          "अलजबरा",
+          "इतिहास",
+          "हेनरी",
+          "book",
+          "geometry",
+          "algebra",
+          "history",
+          "henry",
+          "kitab",
+          "itihas",
+          "jametri",
+          "पढ़",
+          "study",
+          "padh"
+        ],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "slip",
+            "on": ["खेल", "मैदान", "बाहर", "play", "game", "field", "outside", "khel", "maidan", "bahar"],
+            "by": 5.2
+          },
+          {
+            "move": "lift",
+            "by": 7
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "boy",
+        "picture": "bade-bhai-sahab/boy-run",
+        "x": 26,
+        "y": 18,
+        "h": 42.5,
+        "rod": true,
+        "enter": "press",
+        "on": ["खेल", "मैदान", "बाहर", "play", "game", "field", "outside", "khel", "maidan", "bahar"],
+        "by": 5.4,
+        "acts": [
+          {
+            "move": "hop",
+            "by": 6.8
+          }
+        ],
+        "idle": ["hop", "wag"],
+        "voice": true
+      },
+      {
+        "id": "ball",
+        "picture": "bade-bhai-sahab/football",
+        "x": 68,
+        "y": 18,
+        "h": 12.2,
+        "enter": "right",
+        "on": ["फ़ुटबॉल", "फुटबॉल", "गेंद", "football", "ball", "gend"],
+        "by": 7.4,
+        "acts": [
+          {
+            "move": "hop",
+            "by": 9
+          }
+        ],
+        "idle": ["hop", "wag"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "elder",
+      "picture": "bade-bhai-sahab/brother-scold",
+      "x": 4,
+      "y": 18,
+      "h": 57.8,
+      "rod": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "wag",
+          "by": 1.7
+        }
+      ],
+      "idle": ["nod", "wag", "lean"]
+    }
+  ],
+  "hint": "bade-bhai-sahab/books",
+  "art": {}
+}

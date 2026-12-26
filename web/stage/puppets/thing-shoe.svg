@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 -55 230 230" width="230" height="230" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Shoe</title>
+  <path d="M10 14H84C86 44 104 62 140 74 184 86 226 92 230 134V148H10Z" fill="#95501f"/>
+  <path d="M142 78C184 88 222 96 227 134H176C176 108 162 90 142 78Z" fill="#5c2c14" stroke="none"/>
+  <path d="M8 146H232V166H96V172H8Z" fill="#24100a"/>
+  <path d="M14 30H84" stroke="#b9731a" stroke-width="5"/>
+  <path d="M82 34 116 26 128 66 104 62Z" fill="#c62a1e" stroke-width="5"/>
+  <path d="M76 52 116 42M88 66 126 56M108 80 142 66" stroke-width="9"/>
+  <path d="M76 52 116 42M88 66 126 56M108 80 142 66" stroke="#f7e6bf" stroke-width="4"/>
+</svg>

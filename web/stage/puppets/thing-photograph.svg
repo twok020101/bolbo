@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -2 174 210" width="174" height="210" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Old photograph</title>
+  <g transform="rotate(-5 82 103)">
+    <path d="M6 8H158V198H6Z" fill="#f7e6bf"/>
+    <path d="M22 24H142V156H22Z" fill="#c99a5e" stroke-width="5"/>
+    <path d="M24.5 120H139.5V153.5H24.5Z" fill="#a8743c" stroke="none"/>
+    <path d="M38 153C38 112 44 96 62 96S86 112 86 153Z" fill="#4a2a16" stroke="none"/>
+    <circle cx="62" cy="76" r="15" fill="#4a2a16" stroke="none"/>
+    <path d="M46 66H78V60H71V48H53V60H46Z" fill="#4a2a16" stroke="none"/>
+    <path d="M82 153C86 118 92 102 106 102S126 118 130 153Z" fill="#6d4021" stroke="none"/>
+    <circle cx="106" cy="84" r="14" fill="#6d4021" stroke="none"/>
+    <circle cx="106" cy="68" r="9" fill="#6d4021" stroke="none"/>
+    <path d="M52 178H112" stroke="#b9731a" stroke-width="6"/>
+  </g>
+</svg>

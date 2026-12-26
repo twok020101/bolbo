@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -23 228 228" width="228" height="228" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bag of gold</title>
+  <path d="M34 72C6 104 4 152 20 178 30 196 60 196 100 196S170 196 180 178C196 152 194 104 166 72Z" fill="#95501f"/>
+  <path d="M160 74C191 106 193 150 177 176 168 193 142 193 112 193 156 176 160 118 136 74Z" fill="#5c2c14" stroke="none"/>
+  <circle cx="56" cy="54" r="17" fill="#f6c445" stroke-width="5"/>
+  <circle cx="144" cy="54" r="17" fill="#f6c445" stroke-width="5"/>
+  <circle cx="84" cy="32" r="17" fill="#eaa42a" stroke-width="5"/>
+  <circle cx="118" cy="32" r="17" fill="#f6c445" stroke-width="5"/>
+  <circle cx="100" cy="50" r="17" fill="#f6c445" stroke-width="5"/>
+  <circle cx="76" cy="62" r="17" fill="#eaa42a" stroke-width="5"/>
+  <circle cx="126" cy="64" r="17" fill="#eaa42a" stroke-width="5"/>
+  <path d="M22 72C30 58 46 66 58 64 74 76 92 62 108 74 124 62 144 74 152 62 166 58 178 64 178 76 176 92 156 90 146 88 130 98 112 88 100 92 84 90 66 98 52 88 38 92 20 86 22 72Z" fill="#cf9350"/>
+  <path d="M184 182V190A20 8 0 0 0 224 190V182A20 8 0 0 0 184 182A20 8 0 0 0 224 182" fill="#f6c445" stroke-width="5"/>
+  <path d="M180 170V178A20 8 0 0 0 220 178V170A20 8 0 0 0 180 170A20 8 0 0 0 220 170" fill="#f6c445" stroke-width="5"/>
+  <path d="M2 186V194A18 8 0 0 0 38 194V186A18 8 0 0 0 2 186A18 8 0 0 0 38 186" fill="#f6c445" stroke-width="5"/>
+</svg>

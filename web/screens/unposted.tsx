@@ -75,7 +75,7 @@ export function Unposted({ id }: { id: string }) {
         {work.busy ? (
           <p role="status">{text.me.wait}</p>
         ) : audience ? (
-          <NameField onName={(name) => post(audience, name)} />
+          <NameField tapped onName={(name) => post(audience, name)} />
         ) : isAnswer ? (
           <Button onClick={() => choose('family')}>{text.family.send}</Button>
         ) : (

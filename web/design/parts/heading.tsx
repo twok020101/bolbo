@@ -1,11 +1,11 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import './heading.css';
 
-/** Takes the focus when its screen opens, so that a screen reader starts here. */
+/** Takes the focus when its screen opens, so that a screen reader starts here. A box to type in may take it over. */
 export function Title({ children }: { children: ComponentChildren }) {
   const h1 = useRef<HTMLHeadingElement>(null);
-  useEffect(() => h1.current?.focus({ preventScroll: true }), []);
+  useLayoutEffect(() => h1.current?.focus({ preventScroll: true }), []);
   return (
     <h1 tabIndex={-1} ref={h1}>
       {children}

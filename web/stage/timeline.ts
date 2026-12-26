@@ -265,7 +265,8 @@ export function timeline(told: Telling, stage: Stage): Timeline {
       }
     }
     for (const line of lines.filter((line) => line.from >= from && line.to <= to)) {
-      const size = scene.id === TELLER ? 'alone' : line.scene === TELLER ? 'big' : 'plain';
+      // With nobody to look at, the words have the stage.
+      const size = scene.actors.length === 0 ? 'alone' : line.scene === TELLER ? 'big' : 'plain';
       captions.push(...captionsOf(words, line, size));
     }
   });

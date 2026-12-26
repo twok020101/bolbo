@@ -1,3 +1,12 @@
+import { LANGUAGES, type Language } from '../../shared/languages.ts';
+
+/** Whether most of its letters are the ones that this language is written in. Never true without any letters. */
+export function isWrittenIn(lang: Language, text: string): boolean {
+  const own = text.match(new RegExp(`\\p{Script=${LANGUAGES[lang].script}}`, 'gu'))?.length ?? 0;
+  const all = text.match(/[\p{L}\p{M}]/gu)?.length ?? 0;
+  return own * 2 > all;
+}
+
 /** The languages Bulbul reads, by their letters. Marathi shares its letters with Hindi. */
 const SCRIPTS: [language: string, letters: RegExp][] = [
   ['hi-IN', /\p{Script=Devanagari}/gu],

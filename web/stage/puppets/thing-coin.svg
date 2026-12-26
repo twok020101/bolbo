@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 186 186" width="186" height="186" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Coin</title>
+  <circle cx="96" cy="96" r="88" fill="#b9731a"/>
+  <circle cx="88" cy="92" r="84" fill="#f6c445"/>
+  <circle cx="88" cy="92" r="62" fill="#eaa42a" stroke-width="5"/>
+  <path d="M62 62H116M62 82H116M70 62C116 58 116 104 70 102L104 130" stroke-width="11"/>
+  <path d="M30 66Q40 40 62 28" stroke="#fffaf0" stroke-width="6"/>
+</svg>

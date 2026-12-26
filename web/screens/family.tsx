@@ -12,6 +12,7 @@ import { useFamilyLink } from '../link.ts';
 import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
+import { partName } from '../stories.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { words } from '../words.ts';
 
@@ -30,7 +31,8 @@ async function loadFamily() {
 
 /** The teller's own family: one video at a time, and the link. */
 export function Family() {
-  const text = words[useLang()];
+  const lang = useLang();
+  const text = words[lang];
   const { value, why, again } = useLoad(loadFamily);
   const [shown, setShown] = useState(0);
   const [asking, setAsking] = useState(false);
@@ -92,7 +94,9 @@ export function Family() {
         />
       ) : value ? (
         <Notice {...text.family.none}>
-          <Button onClick={() => go({ at: 'read', ...next })}>{text.readPart(next.part)}</Button>
+          <Button onClick={() => go({ at: 'read', ...next })}>
+            {text.readIt(partName(next.story, next.part, lang))}
+          </Button>
         </Notice>
       ) : (
         <NotYet why={why} onAgain={again} />

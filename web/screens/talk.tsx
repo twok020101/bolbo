@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { TALK, TALK_IN_ALL } from '../../shared/limits.ts';
 import { prepareCleaner } from '../audio/clean.ts';
 import type { MicProblem, Recorder } from '../audio/recorder.ts';
+import { marksIn } from '../book/kept.ts';
 import { useConsent } from '../design/parts/consent.tsx';
 import { Kite } from '../design/parts/kite.tsx';
-import { Foot, Prompt } from '../design/parts/prompt.tsx';
+import { Foot, Prompt, Reminders } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { Hint, VoiceButton } from '../design/parts/voice.tsx';
 import { useLang } from '../session.ts';
-import { usePart } from '../stories.ts';
+import { bookOf, useCue } from '../stories.ts';
 import { words } from '../words.ts';
 import { useMic } from './mic.ts';
 import { afterTalking, NO_HELP, newHelper, type Step } from './steps.ts';
@@ -27,7 +28,8 @@ type Props = {
 export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
   const lang = useLang();
   const text = words[lang].tell;
-  const start = usePart(story, part)?.start[lang];
+  const start = useCue(story, part)?.start[lang];
+  const book = bookOf(story);
   const consent = useConsent();
   const [next, setNext] = useState<Step>();
   const [kiteGone, setKiteGone] = useState(false);
@@ -50,6 +52,7 @@ export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
       <Prompt sub={talking ? (near ? text.near : text.easy) : start && text.startWith(start)}>
         {talking ? text.listening : text.prompt}
       </Prompt>
+      {book && <Reminders marks={marksIn(book, part)} />}
       <Kite
         voice={recorder}
         near={near}

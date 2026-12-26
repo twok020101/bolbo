@@ -1,26 +1,22 @@
-/** The files in stories/<id>/. Adding a story means adding a folder, with no code changes. */
+/**
+ * The files in stories/<id>/, beside book.json, which is in book.ts. Adding a book means adding a folder, with no code
+ * changes. What we retold has part-N.json for each section. A whole book has chapter-N.json, and cue-N.json for each
+ * section that can be told.
+ */
 
 export type Lang = 'hi' | 'en';
 export type Both = Record<Lang, string>;
 
-/** story.json */
-export type Story = {
-  id: string;
-  title: Both;
-  author: Both;
-  /** The whole story in the writer's own words. */
-  original: { url: string; label: Both };
-  parts: number;
-  /** Parts that have scenes and puppets. The others can only be read. */
-  tellable: number[];
-};
-
-/** part-N.json: the words. */
-export type Part = {
+/** part-N.json: a section that we retold, with its words. */
+export type Part = Cue & {
   /** Under the title: the writer, that it is retold, and how long it takes. */
   credit: Both;
   /** Paragraphs. `{word|meaning}` marks a word that opens its meaning when tapped. */
   text: Record<Lang, string[]>;
+};
+
+/** What a telling of one section needs. */
+export type Cue = {
   /** The line it stops on. */
   last: Both;
   /** One way to begin: "So there were these two brothers…" */
@@ -42,6 +38,33 @@ export type SceneWords = {
    * case, and may hold a space. Hindi, English and Hindi in Latin letters. Compare in NFC, as these files are.
    */
   keywords: string[];
+};
+
+/** What a puppet of someone would be. */
+export const SHAPES = [
+  'boy',
+  'girl',
+  'man',
+  'woman',
+  'old_man',
+  'old_woman',
+  'animal',
+  'bird',
+  'being',
+] as const;
+export type Shape = (typeof SHAPES)[number];
+
+/** people.json: who is in a whole book. Everyone keeps their id in every chapter. Real people are not in it. */
+export type Person = {
+  /** 'p1', 'p2' and so on. */
+  id: string;
+  /** Their name in Latin letters. */
+  latin: string;
+  /** What a Hindi book calls them. In a book that is in Hindi, copied from the text. */
+  hindi: string;
+  shape: Shape;
+  /** For the artist, in English: clothes and hair, or fur and size. */
+  looks: string;
 };
 
 /** cast.json: the characters that are redrawn the way each teller sees them. */
@@ -102,7 +125,10 @@ export type Move =
  */
 export type Actor = {
   id: string;
-  /** A file in pictures/, without its ending. */
+  /**
+   * A file in pictures/, without its ending. Another story's is `bade-bhai-sahab/boy`. Until there is a picture, whoever
+   * should be seen stays away, and a scene without anyone shows the teller's words, large.
+   */
   picture: string;
   x: number;
   /** Distance from the floor, for things that stand. */

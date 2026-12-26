@@ -44,12 +44,15 @@ export function actor(story: string, a: Actor, own?: Puppets): HTMLElement {
   const picture = image(drawn?.picture ?? pictureOf(story, a.picture));
   const shadow = image(drawn?.shadow ?? pictureOf(story, `${a.picture}.shadow`), 'sh');
   const puppet = stand(a, ...(a.rod ? [make('i', 'rod')] : []), shadow, picture);
+  // Until there is a picture, neither its rod nor its shadow may show.
+  puppet.style.visibility = 'hidden';
   picture.onload = () => {
+    puppet.style.visibility = '';
     puppet.style.aspectRatio = `${picture.naturalWidth} / ${picture.naturalHeight}`;
   };
   return puppet;
 }
 
-/** When the pictures of these actors can be shown. One that cannot be fetched only leaves its place empty. */
+/** When the pictures of these actors can be shown. One that cannot be fetched stays away, with its rod. */
 export const loaded = (puppets: HTMLElement[]): Promise<unknown> =>
   Promise.allSettled(puppets.flatMap((p) => [...p.querySelectorAll('img')]).map((img) => img.decode()));

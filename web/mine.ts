@@ -1,6 +1,7 @@
 import type { MyTelling } from '../shared/api.ts';
+import { nextSection } from '../shared/book.ts';
 import { ApiError, api } from './api.ts';
-import { allStories, storyOf } from './stories.ts';
+import { bookOf, shelf } from './stories.ts';
 
 /** What a person's own page knows about the things they told. */
 
@@ -33,11 +34,15 @@ export const ownStories = (tellings: MyTelling[]) => tellings.filter(({ replyTo 
 
 export type StoryPart = { story: string; part: number };
 
-/** The part after the one they told last. Undefined when that was the end of the story. */
+/** The part after the one they told last. Undefined when that was the end of the book. */
 export function nextPart([last]: StoryPart[]): StoryPart | undefined {
   if (!last) return firstPart();
-  const { story, part } = last;
-  return part < (storyOf(story)?.parts ?? 0) ? { story, part: part + 1 } : undefined;
+  const book = bookOf(last.story);
+  const next = book && nextSection(book, last.part);
+  return next && { story: last.story, part: next.n };
 }
 
-export const firstPart = (): StoryPart => ({ story: allStories[0]?.id ?? '', part: 1 });
+export const firstPart = (): StoryPart => ({
+  story: shelf[0]?.id ?? '',
+  part: shelf[0]?.sections[0]?.n ?? 1,
+});

@@ -13,6 +13,10 @@ export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
 
 /** Tests set what goes wrong here, and clear it afterwards. */
 export const trouble = new Map<Service, Trouble>();
+/** 105B is always confused by a question that holds one of these words, so that a test can spoil one of several. */
+export const confusing = new Set<string>();
+/** In a book, 105B puts a line that holds one of these into the line before it, and its number is lost. */
+export const merging = new Set<string>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
@@ -76,7 +80,8 @@ type Chat = {
   model: 'sarvam-105b' | 'sarvam-105b-conversations';
   max_tokens: number;
   messages: { content: string }[];
-  response_format: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
+  /** Missing when the answer should be plain lines. */
+  response_format?: { json_schema: { schema: { properties: Record<string, { enum?: string[] }> } } };
 };
 
 const completion = (content: string, finish_reason: string) => ({
@@ -87,17 +92,22 @@ const completion = (content: string, finish_reason: string) => ({
 
 async function answer(body: Chat, signal: RequestInit['signal']): Promise<Response> {
   // 105B really did this: blank lines until it ran out of tokens.
-  const wrong = await inTrouble(body.model, signal, completion('\n'.repeat(body.max_tokens), 'length'));
+  const broken = completion('\n'.repeat(body.max_tokens), 'length');
+  const wrong = await inTrouble(body.model, signal, broken);
   if (wrong) return wrong;
 
+  const question = body.messages.at(-1)?.content ?? '{}';
+  if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
+  if (!body.response_format)
+    return Response.json(completion(translated(body.messages[0]?.content ?? '', question), 'stop'));
   const { properties } = body.response_format.json_schema.schema;
-  const said: Record<string, string> = JSON.parse(body.messages.at(-1)?.content ?? '{}');
+  const said: Record<string, string> = JSON.parse(question);
   const reply =
     'kind' in properties
       ? findThing(said.answer ?? '')
       : 'big_brother' in properties
         ? BROTHERS
-        : scenesInOrder(properties);
+        : (meaningOf(said, Object.keys(properties)) ?? scenesInOrder(properties));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -125,6 +135,38 @@ function scenesInOrder(properties: Record<string, { enum?: string[] }>) {
   );
 }
 
+const LETTERS: Record<string, string> = {
+  hindi: 'कखगचजटडतदनपबमयरलवसह',
+  english: 'abcdefghijklmnopqrstuvwxyz',
+  tamil: 'கசடதபமயரலவழளறன',
+};
+
+/** Other letters for each word, as long as it was, so that a page looks like one in that language. */
+const madeUp = (text: string, letters: string): string =>
+  text.replace(
+    /[\p{L}\p{M}]/gu,
+    (letter) => letters[(letter.codePointAt(0) ?? 0) % letters.length] ?? letter,
+  );
+
+/** The numbered lines of a book, in the language that our instructions ask for. */
+function translated(system: string, question: string): string {
+  const letters = LETTERS[system.match(/ into (\w+)/)?.[1]?.toLowerCase() ?? ''] ?? '';
+  return question
+    .slice(question.search(/^\[/m))
+    .split('\n')
+    .map((line) => {
+      const said = madeUp(line, letters);
+      return [...merging].some((word) => line.includes(word)) ? said.replace(/^\S+/, '') : `\n${said}`;
+    })
+    .join('');
+}
+
+/** For the field `meaning_in_hindi`. Null when the question isn't about a word. */
+function meaningOf({ word }: Record<string, string>, [field = '']: string[]) {
+  const letters = LETTERS[field.split('meaning_in_')[1] ?? ''];
+  return word && letters ? { [field]: madeUp(word, letters) } : null;
+}
+
 const THINGS: Record<string, [english: string, kind: string]> = {
   cricket: ['cricket bat', 'thing'],
   पतंग: ['kite', 'thing'],
@@ -144,20 +186,22 @@ function findThing(answer: string) {
 
 /* Prism */
 
-/** Which questions get a yes when these words are in the telling. */
+/** Which questions get a yes when these words are in the telling, or in what is asked about with it. */
 const HEARD: [words: RegExp, questions: string[]][] = [
+  [/अश्लील|obscene/, ['sexual']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],
 ];
 
-type Decision = { state: { telling?: string }; questions: object };
+type Decision = { state: object; questions: object };
 
 async function decide({ state, questions }: Decision, signal: RequestInit['signal']): Promise<Response> {
   const wrong = await inTrouble('prism', signal, { answers: {} });
   if (wrong) return wrong;
   const noul = trouble.get('prism') === 'empty' ? 0.5 : 0.02;
-  const yes = HEARD.flatMap(([words, ids]) => (words.test(state.telling ?? '') ? ids : []));
+  const said = JSON.stringify(state);
+  const yes = HEARD.flatMap(([words, ids]) => (words.test(said) ? ids : []));
   const answers = Object.keys(questions).map((id) => [
     id,
     { type: 'noul', noul: yes.includes(id) ? 0.9 : noul },

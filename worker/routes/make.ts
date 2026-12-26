@@ -15,7 +15,7 @@ import {
   TYPED_LETTERS,
   VOICE_BYTES,
 } from '../../shared/limits.ts';
-import type { Part } from '../../shared/story.ts';
+import type { Cue } from '../../shared/story.ts';
 import { countTelling } from '../db/spending.ts';
 import {
   addTelling,
@@ -40,19 +40,19 @@ import { hear } from '../make/transcribe.ts';
 import { mp3Seconds } from '../mp3.ts';
 import type { Work } from '../paid/index.ts';
 import { Refused } from '../refused.ts';
-import { tellablePart } from '../stories.ts';
+import { bookFor, cueOf } from '../stories.ts';
 
 /** From speech to a finished telling: the addresses that a phone calls, in the order it calls them. */
 export const make = new Hono<App>();
 
 /** Lets only the person whose voice it is through. Everyone else gets "not found". */
-const mine = createMiddleware<App & { Variables: { work: Work & { part: Part } } }>(async (c, next) => {
+const mine = createMiddleware<App & { Variables: { work: Work & { cue: Cue } } }>(async (c, next) => {
   const { env } = c;
   const [me, id] = [c.var.me?.id ?? '', c.req.param('id') ?? ''];
   const telling = await owned(env.DB, me, id);
-  const part = telling && tellablePart(telling.story, telling.part);
-  if (!part) return refuse(c, 'gone');
-  c.set('work', { env, telling, part });
+  const cue = telling && (await cueOf(env, telling.story, telling.part));
+  if (!cue) return refuse(c, 'gone');
+  c.set('work', { env, telling, cue });
 
   const answer = next();
   // This goes on even if the phone loses its connection, so what was paid for is saved.
@@ -75,7 +75,8 @@ const StartAnswer = z.object({ id: Id, consent: Consent });
 make.post('/tellings', known, json(Start), async (c) => {
   const { id, story, part, consent } = c.req.valid('json');
   const me = c.var.me.id;
-  if (!tellablePart(story, part)) return refuse(c, 'bad');
+  const canTell = (await bookFor(c.env, me, story)) && (await cueOf(c.env, story, part));
+  if (!canTell) return refuse(c, 'bad');
   const refusal = await begin(c.env.DB, {
     id,
     person_id: me,
@@ -96,10 +97,12 @@ make.post('/tellings/:id/answers', known, json(StartAnswer), async (c) => {
   const telling = await visible(DB, me, c.req.param('id'));
   if (telling?.audience !== 'family' || telling.reply_to) return refuse(c, 'gone');
   if (telling.person_id === me) return refuse(c, 'bad');
+  const { space_id, story, part } = telling;
+  // The book has been deleted since, and its question with it.
+  if (!(await cueOf(c.env, story, part))) return refuse(c, 'gone');
 
   const leftHalfway = await dropUnfinishedAnswer(DB, me, telling.id, id);
   if (leftHalfway) await removeAll(MEDIA, leftHalfway);
-  const { space_id, story, part } = telling;
   const refusal = await begin(DB, {
     id,
     person_id: me,

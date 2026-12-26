@@ -1,5 +1,6 @@
 import type { Lang } from '../shared/story.ts';
 import type { MicProblem } from './audio/recorder.ts';
+import type { Reason } from './book/refuse.ts';
 import type { Missing } from './tellings.ts';
 
 /** What happened, and then what is safe or what to do now. */
@@ -12,13 +13,18 @@ type Trouble = { again: string } & Record<Missing, Says>;
  */
 const hi = {
   close: 'बंद कीजिए',
-  places: { read: 'पढ़िए', watch: 'देखिए', me: 'मैं' },
+  places: { books: 'किताबें', watch: 'देखिए', me: 'आप' },
   /** The other language, in its own letters. */
   otherLang: 'English',
   part: (n: number) => `भाग ${n}`,
-  readPart: (n: number) => `भाग ${n} पढ़िए`,
+  chapter: (n: number) => `अध्याय ${n}`,
+  minutes: (n: number) => `${n} मिनट`,
+  /** `what` is a part, a section or a book. */
+  readIt: (what: string) => `${what} पढ़िए`,
 
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
+  /** In an empty box that has no keyboard yet. */
+  tapToType: 'लिखने के लिए यहाँ छुइए',
   trouble: {
     again: 'फिर कोशिश कीजिए',
     offline: ['इंटरनेट नहीं चल रहा।', 'आते ही यहीं से आगे बढ़ेंगे।'],
@@ -31,13 +37,82 @@ const hi = {
     reported: ['शुक्रिया। हम इसे देखेंगे।', 'बाक़ी कहानियाँ आपका इंतज़ार कर रही हैं।'],
   } satisfies Trouble,
 
-  read: {
+  open: {
     chooseLang: 'अपनी भाषा चुनिए',
+    ask: 'कहानी पढ़ें या देखें?',
+    read: 'किताब पढ़िए',
+    watch: 'वीडियो देखिए',
+  },
+  shelf: {
+    start: 'यहाँ से शुरू कीजिए',
+    all: 'सब किताबें',
+    /** What we retold. */
+    short: 'छोटी, 2 मिनट के भाग',
+    hours: (n: number) => `${n} घंटे`,
+    /** When we have also retold it. */
+    ownWords: (writer: string) => `${writer} के अपने शब्दों में`,
+    bring: 'अपनी किताब लाइए',
+    stays: 'EPUB फ़ाइल। किताब इसी फ़ोन पर रहती है।',
+    opening: 'आपकी किताब खुल रही है…',
+    refused: {
+      'not-epub': 'यह EPUB नहीं है। दूसरी फ़ाइल चुनिए।',
+      locked: 'इस पर ताला है। बिना ताले वाली लाइए।',
+      'no-words': 'इसमें पढ़ने को शब्द नहीं मिले।',
+      'too-big': 'यह किताब बहुत बड़ी है। छोटी वाली लाइए।',
+      broken: 'यह फ़ाइल ख़राब है। दूसरी फ़ाइल चुनिए।',
+      'not-kept': 'यह फ़ोन किताब रख नहीं पाया।',
+    } satisfies Record<Reason | 'not-kept', string>,
+    remove: 'हटाइए',
+    sure: {
+      what: (title: string) => `“${title}” हटा दें?`,
+      now: 'किताब और निशान इस फ़ोन से मिट जाएँगे।',
+      yes: 'हाँ, हटा दीजिए',
+      no: 'रहने दीजिए',
+    },
+  },
+  read: {
     tellIt: 'अब आप सुनाइए',
-    hear: (name: string, n: number) => `${name} से भाग ${n} सुनिए`,
+    hear: (name: string, part: string) => `${name} से ${part} सुनिए`,
     startOver: 'शुरू से पढ़िए',
-    other: (title: string) => `${title} पढ़िए`,
+    goOn: 'आगे पढ़िए',
     noPage: 'यह पन्ना यहाँ नहीं है।',
+
+    contents: 'सूची',
+    letters: 'अक्षर',
+    fold: 'मोड़िए',
+    page: (n: number, of: number) => `पन्ना ${n}, कुल ${of}`,
+    back: 'पिछला पन्ना',
+    on: 'अगला पन्ना',
+    /** At the foot of the page. */
+    turnIn: (minutes: number) => `आपकी बारी ${minutes} मिनट में`,
+    chapterEndsIn: (minutes: number) => `अध्याय के ${minutes} मिनट बाक़ी`,
+    yourTurn: 'आपकी बारी',
+    chapterEnd: 'अध्याय पूरा हुआ',
+    bookEnd: 'किताब पूरी हुई',
+
+    /** For a sentence that is held. */
+    mark: 'निशान लगाइए',
+    unmark: 'निशान हटाइए',
+    translate: 'अनुवाद',
+    original: 'मूल में',
+    meaning: (word: string) => `“${word}” का मतलब`,
+    translated: 'Bolbo का अनुवाद',
+    translating: 'अनुवाद हो रहा है…',
+    looking: 'देख रहे हैं…',
+
+    /** On the slip that opens from the line above. */
+    chapters: 'अध्याय',
+    marks: 'निशान',
+    noMarks: 'किसी वाक्य को दबाकर रखिए। निशान यहाँ मिलेंगे।',
+    folded: 'मुड़ा हुआ पन्ना',
+    tellNow: 'अभी सुनाइए',
+    size: 'अक्षरों का आकार',
+    sizes: ['छोटे', 'सामान्य', 'बड़े', 'सबसे बड़े'],
+    letter: 'अ',
+    pageLang: 'पढ़ने की भाषा',
+    light: 'रोशनी',
+    day: 'दिन',
+    night: 'रात',
   },
   tell: {
     prompt: 'ऐसे सुनाइए जैसे दोस्त को',
@@ -64,6 +139,7 @@ const hi = {
     readByUs: 'इसे Bolbo की आवाज़ पढ़ेगी।',
     /** Before "type it instead". */
     noMic: {
+      refused: 'माइक अभी बंद है।',
       blocked: 'माइक बंद है। फ़ोन की सेटिंग में चालू कीजिए।',
       missing: 'यहाँ माइक नहीं मिला।',
       busy: 'माइक किसी और ऐप के पास है।',
@@ -122,19 +198,19 @@ const hi = {
     none: 'अभी आपकी कोई कहानी नहीं है।',
     /** What became of the part they told last. */
     news: {
-      told: (n: number) => `भाग ${n} सुना दिया।`,
-      notPosted: (n: number) => `भाग ${n} अभी पोस्ट नहीं हुआ।`,
-      checking: (n: number) => `भाग ${n} जाँच के बाद सबको दिखेगा।`,
-      hidden: (n: number) => `भाग ${n} अब सिर्फ़ आपको दिखता है।`,
+      told: (part: string) => `${part} सुना दिया।`,
+      notPosted: (part: string) => `${part} अभी पोस्ट नहीं हुआ।`,
+      checking: (part: string) => `${part} जाँच के बाद सबको दिखेगा।`,
+      hidden: (part: string) => `${part} अब सिर्फ़ आपको दिखता है।`,
     },
     /** `fan` is the newest person with a name who liked it. `others` leaves them out. */
-    liked: (n: number, others: number, fan?: string) => {
+    liked: (part: string, others: number, fan?: string) => {
       const people = others > 1 ? `${others} लोगों` : 'किसी';
       const who = fan ? `${fan}${others ? ` और ${others > 1 ? people : '1 और'}` : ''}` : people;
-      return `${who} को आपका भाग ${n} पसंद आया`;
+      return `${who} को आपका ${part} पसंद आया`;
     },
-    waiting: (people: number, n: number) =>
-      `${people > 1 ? `${people} लोगों` : 'किसी'} को भाग ${n} का इंतज़ार है`,
+    waiting: (people: number, part: string) =>
+      `${people > 1 ? `${people} लोगों` : 'किसी'} को ${part} का इंतज़ार है`,
     /** The same, on a tile. */
     short: {
       notPosted: 'अभी पोस्ट नहीं हुआ',
@@ -152,7 +228,7 @@ const hi = {
     sure: { what: 'यह कहानी मिटा दें?', now: 'आवाज़, शब्द और चित्र तुरंत मिट जाएँगे।' },
     sureAll: {
       what: 'सब कुछ मिटा दें?',
-      now: 'आपकी कहानियाँ, आवाज़, चित्र और उन पर घरवालों के जवाब तुरंत मिट जाएँगे। नाम और दिल हमारे बैकअप से 30 दिन में हटेंगे।',
+      now: 'आपकी कहानियाँ, आवाज़, चित्र, घरवालों के जवाब और हमें भेजी हुई किताबें तुरंत मिट जाएँगी। नाम और दिल हमारे बैकअप से 30 दिन में हटेंगे।',
     },
   },
   family: {
@@ -179,12 +255,15 @@ const hi = {
 
 const en: typeof hi = {
   close: 'Close',
-  places: { read: 'Read', watch: 'Watch', me: 'You' },
+  places: { books: 'Books', watch: 'Watch', me: 'You' },
   otherLang: 'हिन्दी',
   part: (n) => `Part ${n}`,
-  readPart: (n) => `Read Part ${n}`,
+  chapter: (n) => `Chapter ${n}`,
+  minutes: (n) => `${n} min`,
+  readIt: (what) => `Read ${what}`,
 
   name: { ask: 'Post as', ok: 'OK' },
+  tapToType: 'Tap here to type',
   trouble: {
     again: 'Try again',
     offline: ['You’re offline.', 'We’ll carry on from here once you’re back.'],
@@ -197,13 +276,77 @@ const en: typeof hi = {
     reported: ['Thank you. We’ll look at it.', 'There are other tellings to hear.'],
   },
 
-  read: {
+  open: {
     chooseLang: 'Choose your language',
+    ask: 'Read a story, or watch one?',
+    read: 'Read a book',
+    watch: 'Watch',
+  },
+  shelf: {
+    start: 'Start here',
+    all: 'All books',
+    short: 'Short, in 2-minute parts',
+    hours: (n) => `${n} hours`,
+    ownWords: (writer) => `In ${writer}’s own words`,
+    bring: 'Bring your own book',
+    stays: 'An EPUB file. It stays on this phone.',
+    opening: 'Opening your book…',
+    refused: {
+      'not-epub': 'This isn’t an EPUB. Choose another file.',
+      locked: 'This one is locked. Bring an unlocked one.',
+      'no-words': 'We found no words to read in it.',
+      'too-big': 'It’s too big. Bring a smaller one.',
+      broken: 'This file is damaged. Choose another one.',
+      'not-kept': 'This phone couldn’t keep the book.',
+    },
+    remove: 'Remove',
+    sure: {
+      what: (title) => `Remove “${title}”?`,
+      now: 'The book and your marks leave this phone.',
+      yes: 'Yes, remove it',
+      no: 'Keep it',
+    },
+  },
+  read: {
     tellIt: 'Now you tell it',
-    hear: (name, n) => `Hear ${name} tell Part ${n}`,
+    hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',
-    other: (title) => `Read ${title}`,
+    goOn: 'Read on',
     noPage: 'There is no such page.',
+
+    contents: 'Contents',
+    letters: 'Letters',
+    fold: 'Fold',
+    page: (n, of) => `Page ${n} of ${of}`,
+    back: 'Page back',
+    on: 'Next page',
+    turnIn: (minutes) => `Your turn in ${minutes} min`,
+    chapterEndsIn: (minutes) => `${minutes} min left in this chapter`,
+    yourTurn: 'Your turn',
+    chapterEnd: 'End of the chapter',
+    bookEnd: 'The end',
+
+    mark: 'Mark',
+    unmark: 'Remove mark',
+    translate: 'Translate',
+    original: 'In the original',
+    meaning: (word) => `What is “${word}”?`,
+    translated: 'Translated by Bolbo',
+    translating: 'Translating…',
+    looking: 'Looking…',
+
+    chapters: 'Chapters',
+    marks: 'Marks',
+    noMarks: 'Hold a sentence to mark it. Your marks wait here.',
+    folded: 'Folded page',
+    tellNow: 'Tell it now',
+    size: 'Letter size',
+    sizes: ['Small', 'Normal', 'Large', 'Largest'],
+    letter: 'A',
+    pageLang: 'Read in',
+    light: 'Light',
+    day: 'Day',
+    night: 'Night',
   },
   tell: {
     prompt: 'Tell it like you’d tell a friend',
@@ -229,6 +372,7 @@ const en: typeof hi = {
     aloud: 'Say it aloud',
     readByUs: 'Bolbo’s voice will read it.',
     noMic: {
+      refused: 'The microphone is off for now.',
       blocked: 'The microphone is off. Allow it in settings.',
       missing: 'We found no microphone here.',
       busy: 'Another app is using the microphone.',
@@ -285,18 +429,18 @@ const en: typeof hi = {
     title: 'Your stories',
     none: 'You haven’t told a story yet.',
     news: {
-      told: (n) => `Part ${n} is told.`,
-      notPosted: (n) => `Part ${n} isn’t posted yet.`,
-      checking: (n) => `Part ${n} goes up after a check.`,
-      hidden: (n) => `Only you can see Part ${n} now.`,
+      told: (part) => `${part} is told.`,
+      notPosted: (part) => `${part} isn’t posted yet.`,
+      checking: (part) => `${part} goes up after a check.`,
+      hidden: (part) => `Only you can see ${part} now.`,
     },
-    liked: (n, others, fan) => {
+    liked: (part, others, fan) => {
       const people = others > 1 ? `${others} people` : 'Someone';
       const who = fan ? `${fan}${others ? ` and ${others} other${others > 1 ? 's' : ''}` : ''}` : people;
-      return `${who} liked your Part ${n}`;
+      return `${who} liked your ${part}`;
     },
-    waiting: (people, n) =>
-      people > 1 ? `${people} people are waiting for Part ${n}` : `Someone is waiting for Part ${n}`,
+    waiting: (people, part) =>
+      people > 1 ? `${people} people are waiting for ${part}` : `Someone is waiting for ${part}`,
     short: {
       notPosted: 'Not posted yet',
       checking: 'Being checked',
@@ -313,7 +457,7 @@ const en: typeof hi = {
     sure: { what: 'Delete this telling?', now: 'The voice, words and drawing go at once.' },
     sureAll: {
       what: 'Delete everything you told?',
-      now: 'Your tellings, voice, drawings and your family’s answers to them go at once. Your name and hearts leave our backups within 30 days.',
+      now: 'Your tellings, voice, drawings, your family’s answers and any books you sent us go at once. Your name and hearts leave our backups within 30 days.',
     },
   },
   family: {

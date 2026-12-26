@@ -45,11 +45,14 @@ describe('the next part to read', () => {
 
 it('names whoever liked it, and never counts them twice', () => {
   const { liked } = words.en.me;
-  expect([liked(1, 0, 'Meera'), liked(1, 1, 'Meera'), liked(1, 3, 'Meera')]).toEqual([
+  expect([liked('Part 1', 0, 'Meera'), liked('Part 1', 1, 'Meera'), liked('Part 1', 3, 'Meera')]).toEqual([
     'Meera liked your Part 1',
     'Meera and 1 other liked your Part 1',
     'Meera and 3 others liked your Part 1',
   ]);
-  expect([liked(2, 1), liked(2, 4)]).toEqual(['Someone liked your Part 2', '4 people liked your Part 2']);
-  expect(words.hi.me.liked(1, 3, 'मीरा')).toBe('मीरा और 3 लोगों को आपका भाग 1 पसंद आया');
+  expect([liked('Part 2', 1), liked('Part 2', 4)]).toEqual([
+    'Someone liked your Part 2',
+    '4 people liked your Part 2',
+  ]);
+  expect(words.hi.me.liked('भाग 1', 3, 'मीरा')).toBe('मीरा और 3 लोगों को आपका भाग 1 पसंद आया');
 });

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 2 183 197" width="183" height="197" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Tree</title>
+  <path d="M84 196C94 170 92 146 90 116H118C116 146 116 170 128 196Z" fill="#95501f"/>
+  <path d="M104 6C130 2 148 16 152 32 180 32 196 54 188 78 194 104 170 124 146 118 132 134 100 138 84 122 58 134 26 120 24 94 6 78 14 48 38 42 44 18 74 2 104 6Z" fill="#6b9a34"/>
+  <path d="M189 78C192 104 168 120 146 115 132 131 101 134 85 119 60 130 30 118 27 95 60 112 84 98 92 86 112 108 150 104 156 82 172 84 184 74 189 78Z" fill="#3c6a24" stroke="none"/>
+  <circle cx="58" cy="64" r="8" fill="#c62a1e" stroke-width="4"/>
+  <circle cx="102" cy="46" r="8" fill="#c62a1e" stroke-width="4"/>
+  <circle cx="142" cy="64" r="8" fill="#c62a1e" stroke-width="4"/>
+  <circle cx="82" cy="94" r="8" fill="#c62a1e" stroke-width="4"/>
+  <circle cx="124" cy="100" r="8" fill="#c62a1e" stroke-width="4"/>
+  <circle cx="44" cy="92" r="8" fill="#c62a1e" stroke-width="4"/>
+</svg>

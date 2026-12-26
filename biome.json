@@ -14,6 +14,7 @@
       "!web/design/components",
       "!web/design/tap-through",
       "!web/design/tokens.css",
+      "!stories/*/chapter-*.json",
       "!**/*.md",
       "!package-lock.json"
     ]

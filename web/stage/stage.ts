@@ -245,7 +245,7 @@ export function poster(el: HTMLElement, story: string, part: number, lamp?: Lamp
   light(el, lamp);
   el.ariaHidden = 'true';
   void loadStage(story, part).then(async ({ scenes }) => {
-    const [cast = []] = Object.values(scenes);
+    const cast = Object.values(scenes).find((actors) => actors.length > 0) ?? [];
     const opening = cast.filter(({ id }, i) => cast.findIndex((other) => other.id === id) === i);
     const puppets = opening.map((a) => actor(story, a));
     await loaded(puppets);

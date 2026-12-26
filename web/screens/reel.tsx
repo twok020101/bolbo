@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Refusal, TellingView } from '../../shared/api.ts';
-import type { Story } from '../../shared/story.ts';
+import { type Book, nextSection } from '../../shared/book.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { Byline } from '../design/parts/byline.tsx';
 import { Follow } from '../design/parts/follow.tsx';
@@ -13,6 +13,7 @@ import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
+import { titleOf } from '../stories.ts';
 import { askNext, follow, heart, reasonOf, remove, report } from '../tellings.ts';
 import { words } from '../words.ts';
 import { useReelVideo } from './reel-video.ts';
@@ -23,7 +24,7 @@ type Sheet = 'edge' | 'links' | 'report' | 'remove' | 'next' | { why: Refusal | 
 
 type Props = {
   view: TellingView;
-  story: Story;
+  book: Book;
   lamp: Lamp;
   place: Place;
   /** On a laptop they are reading the next part beside it, so it is quiet. */
@@ -33,13 +34,13 @@ type Props = {
 };
 
 /** One telling in the feed. */
-export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) {
+export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
   const { telling, teller, mine } = view;
   const { id, part } = telling;
   const name = mine ? say.me.you : teller.name;
-  const what = `${story.title[lang]}, ${say.part(part)}`;
+  const what = titleOf(book.id, part, lang);
 
   const [sheet, setSheet] = useState<Sheet>('edge');
   const cloth = useRef<HTMLDivElement>(null);
@@ -58,19 +59,19 @@ export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) 
     if (place === 'near') setSheet('edge');
   }, [place]);
 
-  const isLast = part === story.parts;
+  const next = nextSection(book, part);
   // The page rises with its words already on it, and then the next screen has them in the same place.
   useEffect(() => {
-    if (sheet !== 'next') return;
+    if (sheet !== 'next' || !next) return;
     const risen = setTimeout(
-      () => go({ at: 'read', story: story.id, part: part + 1, from: id }),
+      () => go({ at: 'read', story: book.id, part: next.n, from: id }),
       still() ? 0 : time.settle,
     );
     return () => clearTimeout(risen);
   }, [sheet]);
 
   const onFold = () => {
-    if (isLast) return onNext();
+    if (!next) return onNext();
     askNext(view);
     player.current?.pause();
     setSheet('next');
@@ -122,12 +123,12 @@ export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) 
       }
       fold={
         <Flap down onClick={onFold}>
-          {isLast ? say.watch.nextVideo : say.watch.next}
+          {next ? say.watch.next : say.watch.nextVideo}
         </Flap>
       }
     >
-      {sheet === 'next' ? (
-        <NextPage story={story} part={part + 1} />
+      {sheet === 'next' && next ? (
+        <NextPage book={book} n={next.n} />
       ) : sheet === 'report' || sheet === 'remove' ? (
         <Sure
           what={say.watch.sure[sheet]}
@@ -139,7 +140,7 @@ export function TellingReel({ view, story, lamp, place, quiet, onNext }: Props) 
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />
       ) : (
-        <Links view={view} story={story} onNext={isLast ? undefined : onNext} onAsk={setSheet} />
+        <Links view={view} book={book} onNext={next && onNext} onAsk={setSheet} />
       )}
     </Reel>
   );

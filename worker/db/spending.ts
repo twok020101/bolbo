@@ -3,15 +3,30 @@ import { today } from './common.ts';
 
 /** What keeps the costs down: five tellings a day, one payment for each step, and pots of money. */
 
+/** Whose money a telling spends. */
 export type Pot = 'public' | 'judge' | 'testing';
+/** What is made from a book has pots of its own: one for the shelf, where it serves everyone, and one for uploads. */
+export type BookPot = 'translation' | 'uploads';
 
-export type Purse = `${'sarvam' | 'draw'}:${Pot}`;
+export type Purse = `${'sarvam' | 'draw'}:${Pot | BookPot}`;
+
+/** What a paid step belongs to. The steps of a telling go when it is deleted. */
+export type Owner = { kind: 'telling' | 'book'; id: string };
 
 const START = `UPDATE people SET made=(CASE WHEN day=?2 THEN made ELSE 0 END)+1, day=?2
 WHERE id=?1 AND (pot='testing' OR (CASE WHEN day=?2 THEN made ELSE 0 END)<5) RETURNING pot`;
 
 const LEASE = `INSERT INTO jobs (telling_id,step,lease) VALUES (?1,?2,?3+40000)
 ON CONFLICT DO UPDATE SET lease=?3+40000, tries=tries+1 WHERE done=0 AND lease<?3 AND tries<?4 RETURNING tries`;
+
+/** The same for a book, where the tries start again each day (?5): a failure must not last for ever, for everyone. */
+const LEASE_FOR_BOOK = `INSERT INTO book_jobs (book_id,step,lease,day) VALUES (?1,?2,?3+40000,?5)
+ON CONFLICT DO UPDATE SET lease=?3+40000, tries=(CASE WHEN day=?5 THEN tries ELSE 0 END)+1, day=?5
+WHERE done=0 AND lease<?3 AND (CASE WHEN day=?5 THEN tries ELSE 0 END)<?4 RETURNING tries`;
+
+const TABLE = { telling: 'jobs', book: 'book_jobs' };
+/** One step: ?1 is the id of its owner, ?2 its name. */
+const THIS_STEP = { telling: 'telling_id=?1 AND step=?2', book: 'book_id=?1 AND step=?2' };
 
 const RESERVE = `UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3, day=?2, total_used=total_used+?3
 WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
@@ -37,34 +52,44 @@ export async function tellingsLeft(db: D1Database, me: string): Promise<number> 
 /** Takes a paid step for 40 s. Null when it is done, already running, or out of tries. */
 export async function lease(
   db: D1Database,
-  telling: string,
+  { kind, id }: Owner,
   step: string,
   tries = 3,
 ): Promise<number | null> {
-  return db.prepare(LEASE).bind(telling, step, Date.now(), tries).first<number>('tries');
+  const taken =
+    kind === 'telling'
+      ? db.prepare(LEASE).bind(id, step, Date.now(), tries)
+      : db.prepare(LEASE_FOR_BOOK).bind(id, step, Date.now(), tries, today());
+  return taken.first<number>('tries');
 }
 
-export async function finishStep(db: D1Database, telling: string, step: string): Promise<void> {
-  await db.prepare('UPDATE jobs SET done=1 WHERE telling_id=?1 AND step=?2').bind(telling, step).run();
+export async function finishStep(db: D1Database, { kind, id }: Owner, step: string): Promise<void> {
+  await db.prepare(`UPDATE ${TABLE[kind]} SET done=1 WHERE ${THIS_STEP[kind]}`).bind(id, step).run();
 }
 
-/** Lets go of a step that failed, so that it can be tried again at once. `tries` is what lease() returned. */
+/**
+ * Lets go of a step that failed, so that it can be tried again at once. `tries` is what lease() returned.
+ * One that was never `paid`, because the pot was empty, doesn't count as a try.
+ */
 export async function releaseStep(
   db: D1Database,
-  telling: string,
+  { kind, id }: Owner,
   step: string,
   tries: number,
+  paid: boolean,
 ): Promise<void> {
   await db
-    .prepare('UPDATE jobs SET lease=0 WHERE telling_id=?1 AND step=?2 AND tries=?3 AND done=0')
-    .bind(telling, step, tries)
+    .prepare(
+      `UPDATE ${TABLE[kind]} SET lease=0, tries=tries-?4 WHERE ${THIS_STEP[kind]} AND tries=?3 AND done=0`,
+    )
+    .bind(id, step, tries, Number(!paid))
     .run();
 }
 
-export async function isRunning(db: D1Database, telling: string, step: string): Promise<boolean> {
+export async function isRunning(db: D1Database, { kind, id }: Owner, step: string): Promise<boolean> {
   const running = await db
-    .prepare('SELECT 1 FROM jobs WHERE telling_id=?1 AND step=?2 AND done=0 AND lease>=?3')
-    .bind(telling, step, Date.now())
+    .prepare(`SELECT 1 FROM ${TABLE[kind]} WHERE ${THIS_STEP[kind]} AND done=0 AND lease>=?3`)
+    .bind(id, step, Date.now())
     .first();
   return running !== null;
 }

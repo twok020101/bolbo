@@ -1,6 +1,7 @@
 /** The only place that talks to our server. What travels is described in shared/api.ts. */
 
 import type {
+  AskWord,
   Audience,
   Family,
   FamilyVideo,
@@ -14,7 +15,10 @@ import type {
   StartTelling,
   TellingView,
   Told,
+  TranslatedSection,
+  WordMeaning,
 } from '../shared/api.ts';
+import type { Language } from '../shared/languages.ts';
 import type { Cast, Telling, Thing } from '../shared/telling.ts';
 
 export class ApiError extends Error {
@@ -80,6 +84,8 @@ export const api = {
   join: (judge?: string) => ask<Me>('POST', '/me', { json: { judge } }),
   me: () => ask<Me>('GET', '/me'),
   rename: (name: string) => ask<Me>('PATCH', '/me', { json: { name } }),
+  /** Every telling of theirs with its answers, and every book they sent. */
+  removeAll: () => tell('DELETE', '/me'),
 
   start: (telling: StartTelling) => tell('POST', '/tellings', { json: telling }),
   /** `at` is where the piece starts in the recording, in seconds. */
@@ -105,6 +111,11 @@ export const api = {
   /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
   askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`, { keepalive: true }),
   report: (id: string) => tell('PUT', `/tellings/${id}/report`, { keepalive: true }),
+
+  translate: (book: string, section: number, lang: Language) =>
+    ask<TranslatedSection>('POST', `/books/${book}/sections/${section}/${lang}`),
+  meaning: (book: string, section: number, word: AskWord) =>
+    ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
 
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */

@@ -1,14 +1,18 @@
 import { type Context, Hono } from 'hono';
 import { z } from 'zod';
-import type { AdminPage, Decision, PotSize, Spending } from '../../shared/admin.ts';
+import type { AdminPage, BookDecision, Decision, PotSize, Spending } from '../../shared/admin.ts';
+import { booksToJudge, decideBook } from '../db/books.ts';
 import { countToday, decide, mayLook, posts } from '../db/owner.ts';
 import { moveToPot } from '../db/people.ts';
 import { allowSpending, pots, resizePot } from '../db/spending.ts';
 import type { App } from '../env.ts';
-import { folder, readJson } from '../files.ts';
+import { folder, readBookFile, readJson } from '../files.ts';
 import { isSecret, json, known, refuse } from '../guard.ts';
 
 const Deciding = z.object({ review: z.enum(['approved', 'removed']) }) satisfies z.ZodType<Decision>;
+const DecidingBook = z.object({
+  state: z.enum(['approved', 'refused']),
+}) satisfies z.ZodType<BookDecision>;
 const Allowing = z.object({ allowed: z.boolean() }) satisfies z.ZodType<Spending>;
 const Amount = z.int().min(0).max(1_000_000);
 const Resizing = z.object({ dayCap: Amount, totalCap: Amount }) satisfies z.ZodType<PotSize>;
@@ -23,14 +27,39 @@ admin.use(async (c, next) => {
 });
 
 admin.get('/', async (c) => {
-  const [rows, purses, today] = await Promise.all([posts(c.env.DB), pots(c.env.DB), countToday(c.env.DB)]);
+  const { DB, MEDIA } = c.env;
+  const [rows, uploads, purses, today] = await Promise.all([
+    posts(DB),
+    booksToJudge(DB),
+    pots(DB),
+    countToday(DB),
+  ]);
   const withWords = rows.map(async (row) => {
-    const telling = await readJson(c.env.MEDIA, row.id, 'telling');
+    const telling = await readJson(MEDIA, row.id, 'telling');
     return { ...row, words: telling?.words.map(({ w }) => w).join(' ') ?? '' };
   });
-  const page: AdminPage = { posts: await Promise.all(withWords), pots: purses, today };
+  const withStart = uploads.map(async (book) => ({ ...book, start: await startOf(MEDIA, book.id) }));
+  const page: AdminPage = {
+    posts: await Promise.all(withWords),
+    books: await Promise.all(withStart),
+    pots: purses,
+    today,
+  };
   return c.json(page);
 });
+
+/** In letters. Enough to see what kind of book it is. */
+const START = 600;
+
+async function startOf(media: R2Bucket, book: string): Promise<string> {
+  const chapter = await readBookFile(media, book, 'chapter-1');
+  const lines = chapter?.blocks.map(({ t }) => t).filter(Boolean) ?? [];
+  return lines.join('\n').slice(0, START);
+}
+
+admin.put('/books/:id', json(DecidingBook), async (c) =>
+  done(c, await decideBook(c.env.DB, c.req.param('id'), c.req.valid('json').state)),
+);
 
 admin.put('/tellings/:id', json(Deciding), async (c) =>
   done(c, await decide(c.env.DB, c.req.param('id'), c.req.valid('json').review)),

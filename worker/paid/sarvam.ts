@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Question } from '../prompts.ts';
+import type { LinesQuestion, Question } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { asJson, fromBase64, readAs, send, type Ticket } from './ticket.ts';
 
@@ -36,7 +36,7 @@ export async function transcribe(
   return reply.words;
 }
 
-/* 105B: questions with an answer of a fixed shape */
+/* 105B */
 
 /** The second is the fallback for the first. */
 export const MODELS = ['sarvam-105b', 'sarvam-105b-conversations'] as const;
@@ -49,23 +49,44 @@ const Reply = z.object({
   ),
 });
 
+/** A question with an answer of a fixed shape. */
 export async function ask<T>(ticket: Ticket, model: Model, question: Question<T>): Promise<T> {
   const { $schema: _, ...schema } = z.toJSONSchema(question.answer);
+  const text = await chat(ticket, model, question, JSON.stringify(question.said), {
+    response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } },
+  });
+  return readAs(question.answer, parsed(text));
+}
+
+/** A question with an answer in plain lines. */
+export async function askInLines<T>(ticket: Ticket, model: Model, question: LinesQuestion<T>): Promise<T> {
+  const answer = question.read(await chat(ticket, model, question, question.said));
+  if (answer === null) throw new Refused('failed', 'no line in its place');
+  return answer;
+}
+
+async function chat(
+  ticket: Ticket,
+  model: Model,
+  { system, tokens }: { system: string; tokens: number },
+  said: string,
+  shape?: object,
+): Promise<string> {
   const body = asJson(headers(ticket), {
     model,
     reasoning_effort: 'none',
     temperature: 0,
-    max_tokens: question.tokens,
+    max_tokens: tokens,
     messages: [
-      { role: 'system', content: question.system },
-      { role: 'user', content: JSON.stringify(question.said) },
+      { role: 'system', content: system },
+      { role: 'user', content: said },
     ],
-    response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } },
+    ...shape,
   });
   const { choices } = await send(ticket, `${HOST}/v2/chat/completions`, body, Reply);
   const [{ finish_reason, message }] = choices;
   if (finish_reason !== 'stop') throw new Refused('failed', `stopped by ${finish_reason}`);
-  return readAs(question.answer, parsed(message.content ?? ''));
+  return message.content ?? '';
 }
 
 function parsed(text: string): unknown {

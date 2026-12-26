@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -24 224 224" width="224" height="224" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Quail</title>
+  <path d="M94 164 90 190M90 190H110M90 190 78 194M124 164 124 190M124 190H144M124 190 112 194" stroke-width="11"/>
+  <path d="M94 164 90 190M90 190H110M90 190 78 194M124 164 124 190M124 190H144M124 190 112 194" stroke="#e2701c" stroke-width="5"/>
+  <path d="M20 126 2 100 34 94C44 58 86 42 126 52 134 46 138 36 148 28 168 12 198 24 198 52 210 96 192 134 160 154 126 172 76 170 46 150 34 142 26 134 20 126Z" fill="#cf9350"/>
+  <path d="M196 60C206 98 188 132 158 151 140 161 120 165 100 164 142 150 158 108 146 70 156 56 176 62 196 60Z" fill="#f7e6bf" stroke="none"/>
+  <path d="M36 98C60 66 104 66 130 82 138 116 104 142 56 136 68 126 56 110 36 98Z" fill="#95501f"/>
+  <path d="M70 98 92 102M74 116 98 118M100 92 116 98M108 110 120 108M84 84 98 84" stroke="#f7e6bf" stroke-width="6"/>
+  <path d="M142 42C150 20 186 16 195 42 180 34 160 34 142 42Z" fill="#5c2c14" stroke="none"/>
+  <path d="M144 52Q160 40 178 44" stroke="#fffaf0" stroke-width="6"/>
+  <path d="M152 64Q164 74 184 66" stroke="#5c2c14" stroke-width="6"/>
+  <path d="M197 46 220 56 197 64Z" fill="#eaa42a" stroke-width="5"/>
+  <circle cx="177" cy="53" r="6" fill="#24100a" stroke="none"/>
+  <path d="M164 88 168 94M178 96 180 102M160 108 164 114M176 118 172 124M156 128 160 134M144 144 150 148M186 82 188 88" stroke="#95501f" stroke-width="6"/>
+</svg>

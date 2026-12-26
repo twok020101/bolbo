@@ -2,53 +2,80 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Lang } from '../../shared/story.ts';
 import { Brothers } from '../design/parts/brothers.tsx';
 import { Button, Pair } from '../design/parts/buttons.tsx';
+import { Title } from '../design/parts/heading.tsx';
 import { Mark } from '../design/parts/mark.tsx';
 import '../design/parts/opening.css';
 import { go } from '../route.ts';
-import { readingNow, setLang } from '../session.ts';
+import { setLang } from '../session.ts';
 import { still } from '../stage/motion.ts';
 import { unlock } from '../stage/stage.ts';
 import { words } from '../words.ts';
 
-/** The puppets lift off and the name is said before the story opens. In milliseconds. */
+/** The puppets lift off and the name is said before the next screen. In milliseconds. */
 const FAREWELL = 700;
 const CALM_FAREWELL = 150;
 
-/** The first visit: one tap chooses the language, and lets sound start later without another one. */
+/** The first visit: which language, and then books or videos. */
 export function Open() {
-  const [chosen, setChosen] = useState(false);
+  const [lang, choose] = useState<Lang>();
+  const [to, leaveFor] = useState<'books' | 'watch'>();
 
   useEffect(() => {
-    if (!chosen) return;
-    const id = setTimeout(() => go(readingNow(), { replace: true }), still() ? CALM_FAREWELL : FAREWELL);
+    if (!to) return;
+    const id = setTimeout(() => go({ at: to }, { replace: true }), still() ? CALM_FAREWELL : FAREWELL);
     return () => clearTimeout(id);
-  }, [chosen]);
-
-  const choose = (lang: Lang) => {
-    if (chosen) return;
-    unlock();
-    setLang(lang);
-    setChosen(true);
-  };
+  }, [to]);
 
   return (
     <section class="b-screen b-open">
-      <Brothers leaving={chosen} />
-      <Mark talking={chosen} />
-      <div class="foot">
-        <h1>
-          <span lang="hi">{words.hi.read.chooseLang}</span>
-          <span lang="en">{words.en.read.chooseLang}</span>
-        </h1>
-        <Pair>
-          <Button lang="hi" onClick={() => choose('hi')}>
-            {words.en.otherLang}
-          </Button>
-          <Button lang="en" onClick={() => choose('en')}>
-            {words.hi.otherLang}
-          </Button>
-        </Pair>
-      </div>
+      <Brothers leaving={to !== undefined} />
+      <Mark talking={to !== undefined} />
+      {lang ? (
+        <WhereTo key="where" lang={lang} onChoose={(place) => to ?? leaveFor(place)} />
+      ) : (
+        <WhichLang key="lang" onChoose={choose} />
+      )}
     </section>
+  );
+}
+
+function WhichLang({ onChoose }: { onChoose: (lang: Lang) => void }) {
+  const choose = (lang: Lang) => {
+    setLang(lang);
+    onChoose(lang);
+  };
+  return (
+    <div class="foot">
+      <h1>
+        <span lang="hi">{words.hi.open.chooseLang}</span>
+        <span lang="en">{words.en.open.chooseLang}</span>
+      </h1>
+      <Pair>
+        <Button lang="hi" onClick={() => choose('hi')}>
+          {words.en.otherLang}
+        </Button>
+        <Button lang="en" onClick={() => choose('en')}>
+          {words.hi.otherLang}
+        </Button>
+      </Pair>
+    </div>
+  );
+}
+
+/** Two equal choices. A phone lets sound start later only when it was allowed inside a tap, and this is that tap. */
+function WhereTo({ lang, onChoose }: { lang: Lang; onChoose: (to: 'books' | 'watch') => void }) {
+  const { open } = words[lang];
+  const choose = (to: 'books' | 'watch') => {
+    unlock();
+    onChoose(to);
+  };
+  return (
+    <div class="foot">
+      <Title>{open.ask}</Title>
+      <Pair>
+        <Button onClick={() => choose('books')}>{open.read}</Button>
+        <Button onClick={() => choose('watch')}>{open.watch}</Button>
+      </Pair>
+    </div>
   );
 }

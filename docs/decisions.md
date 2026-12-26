@@ -1,6 +1,6 @@
 # How Bolbo is built
 
-Decided on 25 December 2026, before any app code, in a meeting of 15 Claude agents: 11 argued it out and 4 newcomers tried to break it. The exact data formats, tables and addresses are in [contracts.md](contracts.md). If the code and this page disagree, fix one of them in the same pull request.
+Decided on 25 December 2026, before any app code, in a meeting of 15 Claude agents: 11 argued it out and 4 newcomers tried to break it. Whole books, the reader and uploads were added that night, when the owner asked for an app where people read real books. The exact data formats, tables and addresses are in [contracts.md](contracts.md). If the code and this page disagree, fix one of them in the same pull request.
 
 Labels: **[tested]** ran in a throwaway lab on a computer, with a fake Sarvam and OpenRouter. **[phone]** can only be settled on a real phone. Everything else is a judgement.
 
@@ -34,12 +34,27 @@ flowchart LR
 | Server code | TypeScript, Hono 5, zod on the server only | Small, and zod stays out of the browser |
 | Screens | Preact 11, TypeScript, Vite 8 | 10 KB against 84 KB for React **[tested]** |
 | Puppet video | Plain TypeScript. Ordinary page elements, moved with `transform` and `opacity` only. The voice's `<audio>` is the only clock | The design thread has already built it, and it runs smoothly on a slowed-down computer. Phones are untested **[phone]** |
-| Pictures | Transparent WebP cut-outs. The live drawing is cut out in the browser, with its shadow | About a fifth of the size of JPG. The cut takes under 0.15 s **[tested]**, on made-up pictures |
+| Books | Our own format, `shared/book.ts`: chapters, blocks and sentences as plain text. The browser opens an EPUB itself, with the importer that also makes the books on the shelf | A place, a mark and a translation all belong to a sentence, so they survive another size, phone or language. Nothing from a stranger's file is ever shown as HTML |
+| Pages | CSS columns in a box that scrolls sideways and snaps to each page | The browser does the turning, with the finger on the page. A page number is only worked out for the foot |
+| Pictures | Transparent WebP cut-outs; the things any book can use are SVG. The live drawing is cut out in the browser, with its shadow | About a fifth of the size of JPG. The cut takes under 0.15 s **[tested]**, on made-up pictures |
 | Voice clean-up | In the browser, in a background worker: RNNoise, cuts, even loudness, MP3 | 84 s of sound took 2 to 4 s on a computer **[tested]**. Workers have no ffmpeg |
 | Music | A loop in Web Audio with its own off switch | iPhones ignore the volume setting on `<audio>` **[phone]** |
 | Tools | Cloudflare's `cf` command with `cloudflare.config.ts`, Biome, vitest 5 with `@cloudflare/vitest-plugin`, Playwright | Vite plugin 2 refuses the older `wrangler.jsonc` **[tested]** |
 
 **Not used, on purpose:** Queues, Workflows, Durable Objects, KV, Containers, React, an animation library, an ORM, MP4 export, accounts, notifications, a service worker (the app can still be added to the home screen, but doesn't work offline).
+
+## A book, step by step
+
+| When | What happens |
+| --- | --- |
+| It is put on the shelf | `scripts/add-book.ts` opens the EPUB and cuts it into sections: about 600 words in a children's book, 900 in a story, up to 1,500 in a long novel. A section ends where a chapter or a scene does, never in the middle of a paragraph |
+| It is made tellable | `scripts/prepare-book.ts` asks 105B who is in the book, what happens in each scene, how to begin and what to ask. Code places the people and things on the stage. Every part of an answer is checked against the text, and has a fallback. The questions are the weakest part: read them |
+| Someone brings an EPUB | The browser opens it, and keeps it in IndexedDB. Reading needs no server. Files that are locked, broken or far too big are refused with a reason, before they can harm the phone |
+| It is read | The last place, the marks and the folded corners stay on the phone. The address follows the page, and one press of back is the shelf |
+| Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
+| A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
+
+**Not built yet:** sending an own book to the server, so that its sections can be told. The server's side is there and tested: only its owner can open it, and its videos wait until the app's owner has approved the book.
 
 ## One telling, step by step
 
@@ -85,7 +100,9 @@ flowchart LR
    | --- | --- | --- |
    | Our own testing | | Rs 150 |
    | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
-   | Everyone else | Rs 50 | Rs 500 |
+   | Everyone else's tellings | Rs 50 | Rs 350 |
+   | Pages in another language, and what words mean | Rs 20 | Rs 100 |
+   | Uploaded books | Rs 20 | Rs 100 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
    About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
@@ -96,8 +113,9 @@ flowchart LR
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
 7. **Admin page.** Hide or approve posts, stop all spending, see the day's numbers. Opened with a secret key. A missing Sarvam key is an error, never a silent switch to fake replies.
 8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn. The story's characters are redrawn from short English descriptions, which go through the same list.
-9. **Browser rules.** Requests only from our own address, a strict content policy, and size limits on uploads.
-10. **Other projects** in the same Cloudflare account are never touched. Everything of ours starts with `bolbo`.
+9. **Books from strangers** are opened on the phone, by code that knows only text: no scripts, styles, links or pictures come through. The server takes plain text in our own format and checks it again. An uploaded book is only ever sent to its owner. What a book says travels to the model as quoted data, never among our instructions, and names from it must look like names.
+10. **Browser rules.** Requests only from our own address, a strict content policy, and size limits on uploads.
+11. **Other projects** in the same Cloudflare account are never touched. Everything of ours starts with `bolbo`.
 
 **No CAPTCHA at launch.** The limits already cap the money, and a CAPTCHA could block a judge. If someone empties the public pot, add Turnstile before the first paid call.
 
@@ -105,7 +123,8 @@ flowchart LR
 
 - **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
-- Sarvam gets the voice and words. OpenRouter gets only the name of an object, and how the story's characters should look.
+- A book someone brings, the marks and the place stay on their phone. "Delete everything" also removes what they sent.
+- Sarvam gets the voice and words, and the pages that someone asks to translate. OpenRouter gets only the name of an object, and how the story's characters should look.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
 - "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.
@@ -128,20 +147,27 @@ cloudflare.config.ts      Worker name, database, bucket, fake or real AI
 .githooks/pre-commit      refuses keys and voices
 web/                      runs in the browser
   main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
-  later.tsx  place.ts     a screen whose code comes when it is opened; where a reader is in the text
+  later.tsx  ground.ts    a screen whose code comes when it is opened; the colour under the page and behind the clock
+  person.ts               makes this browser a person before the first request that needs one
   route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
   api.ts  store.ts        the only fetch() to our server; a value that screens share
-  words.ts  stories.ts    every word on the screens, in both languages; loads the stories
+  words.ts  stories.ts    every word on the screens, in both languages; loads the books
+  retold.ts               makes the pages of what we retold from part-N.json
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
                           send  deliver (sending again) (.ts)
-  screens/                open  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
+  book/                   opening an EPUB: epub  zip  markup  chapters  titles  line  notes  page  refuse (.ts)
+                          library (own books)  kept (place, marks, corners)  letters (size, night)
+                          leaves (pages)  hold (fingers)  slices (a sentence in pieces)  translated (.ts)
+  screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held (.tsx)  pages  offer (.ts)
                           tell's steps: talk  question  answer  video (.tsx)  steps.ts (what comes next)  mic.ts
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
   stage/            (D)   stage.ts (all that the screens use)  player.ts (the clock)  timeline.ts (who moves when)
-                          show  family  actor  captions  card  cutout  sway  motion  files (.ts)  stage.css
+                          show  family  actor  cast  captions  card  cutout  sway  motion  files  things (.ts)
+                          puppets/ (things and people for every book without its own)  stage.css  mood.css
                           music  loop  silence (.ts)
   design/           (D)   tokens.css  base.css  fonts/  brand/
                           parts/ (what the screens are made of, each .tsx with its .css)
@@ -149,24 +175,34 @@ web/                      runs in the browser
   lab/                    sound.tsx, and stage.tsx (D): test pages for phones
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
-  routes/                 tellings  make  feed  me  people  family  media  pages  admin (.ts)
+  routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  look  cast  thing  telling  safety  speak (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
+                          for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler (.ts)
+  prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
-  db/                     every query: people  tellings  taps  lists  family  spending  owner  common (.ts)
-  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  stories.ts
-shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts
+  db/                     every query: people  tellings  books  taps  lists  family  spending  owner  common (.ts)
+  env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  hash.ts  stories.ts  uploads.ts
+shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts  languages.ts
+                          book.ts (the format)  sections.ts  sentences.ts (where they end)  upload.ts (limits)
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
-  story.json  part-1.json   text, short version, question, names, scenes, key words; which parts can be told
-  stage-1.json      (D)   backdrop, puppets, props, when each appears
+  book.json               title, author, chapters and sections; which sections can be told
+  chapter-1.json          the text of a whole book, in blocks and sentences
+  part-1.json             what we retold: text in two languages, and what a telling needs
+  cue-101.json            what a telling needs in a whole book: start, question, names, scenes, key words
+  people.json             who is in a whole book, and how they look
+  stage-1.json      (D)   puppets and props of a section, and when each appears
   cast.json         (D)   the characters, and where each pose is in cast-<id>.jpg. Without it nobody is redrawn
   pictures/         (D)   a story without them can only be read
   music.mp3         (D)   from scripts/make-music.ts, cut so that it loops
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  try-ai.ts  try-looks.ts  try-cast.ts  looks.ts (what both use)
-                          draw-icons.ts  make-music.ts
+scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  make-music.ts
+                          add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
+                          saved-model  made-up-model (.ts)
+                          try-ai.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
+                          people-looks (who looks how)  poses (parts a sheet)  canvas (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
@@ -176,7 +212,21 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 
 | To change | Open |
 | --- | --- |
-| A story's words, question or key words | `stories/<name>/part-N.json` |
+| A story's words, question or key words | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
+| Where a section ends | `shared/sections.ts`, before the book is added |
+| What a book is asked, and in which words | `worker/prompts/book.ts`; `worker/make/prepare.ts` puts the answers together |
+| Bringing or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |
+| How an EPUB becomes a book | `web/book/epub.ts` and what it uses. `scripts/add-book.ts` runs the same code |
+| What a finger does on a page | `web/book/hold.ts`; what follows from it is in `web/screens/open-book.tsx` |
+| How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
+| What a phone keeps of a book | `web/book/kept.ts` |
+| How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
+| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts` |
+| A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
+| A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
+| How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>` |
+| When a box may take the focus | `web/design/parts/keyboard.ts` |
+| What is seen before the app has loaded | `index.html`: the sky and the name. `vite.config.ts` puts the stylesheets last |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
 | How puppets move | `web/stage/motion.ts` |
 | Which mood or size a telling gets | `worker/make/mood.ts` |
@@ -223,7 +273,9 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | 11 `build: follow and profile` | 28 | Also the home-screen icon |
 | 12 `both: Bade Bhai part 3, Kabuliwala part 1` | 28 | Kabuliwala parts 2 and 3 can be read, but not told, until there is time |
 
-**Adding a story** means adding one folder. No code changes.
+**Adding a book** means running `scripts/add-book.ts` and then `scripts/prepare-book.ts`, and drawing its cover. The rest of the code doesn't change.
+
+**Drawing people.** Anyone on two legs is drawn over a brother's sheet of poses, because the model keeps each outline exactly. Animals on four legs and birds are drawn from words alone. Names are never sent to the artist: a famous name could bring back an actor's face.
 
 ## Testing
 
@@ -233,6 +285,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 2. `tests/worker/paid.test.ts`: nothing is paid twice, retries stop, an empty pot refuses.
 3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
 4. `tests/e2e/tell.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
+
+`tests/e2e/read.spec.ts`: pages turn and none is out of reach at any size of letters, a place is kept, marks, translation, another language. `tests/unit/importing.test.ts` and `tests/e2e/books.spec.ts`: books made to be difficult or harmful are opened or refused.
 
 There are also tests for how sentences are split, the feed's order, whether every scene has its pictures, and each of the other screens in a phone-sized browser.
 

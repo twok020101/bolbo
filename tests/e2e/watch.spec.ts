@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-const { watch: say, trouble, part, readPart } = words.en;
+const { watch: say, trouble, part, readIt } = words.en;
 
 let meera: Person;
 let rohan: Person;
@@ -212,7 +212,7 @@ test('the feed ends with the story, not with another video', async ({ page }) =>
   await expect(reel(page).locator('.b-asker .b-actor')).toBeVisible();
   await expect(page.locator('.b-reel')).toHaveCount(2);
   await reel(page)
-    .getByRole('button', { name: readPart(1) })
+    .getByRole('button', { name: readIt(part(1)) })
     .click();
   await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/1/);
 });
@@ -221,10 +221,16 @@ test('an empty feed invites the first voice', async ({ page }) => {
   await open(page, '/watch', []);
   await expect(page.getByRole('heading', { name: say.yourTurn })).toBeVisible();
   await expect(page.getByText(say.first)).toBeVisible();
+  // His rod ends behind the fold that he stands on.
+  const bottomOf = (part: string) =>
+    page.locator(part).evaluate((element) => element.getBoundingClientRect().bottom);
+  await expect(page.locator('.b-turn .b-actor')).toBeVisible();
+  expect(await bottomOf('.b-turn .rod')).toBeLessThan(await bottomOf('.b-turn .b-flap'));
 });
 
 test('without a connection it says so, and tries again', async ({ page }) => {
   await open(page, '/watch', order);
+  await lands(page, 'Meera'); // or its own question would be the one that is lost
   await page.route('**/api/feed', (route) => route.abort(), { times: 1 });
   await page.reload();
   await expect(page.getByRole('alert')).toContainText(trouble.offline[0]);

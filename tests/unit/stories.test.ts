@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Both, Lang, Part, Stage, Story } from '../../shared/story.ts';
+import type { Book } from '../../shared/book.ts';
+import type { Both, Lang, Part, Stage } from '../../shared/story.ts';
 import { ANSWER, TELLER } from '../../shared/telling.ts';
 import { sceneByKeywords } from '../../worker/make/keywords.ts';
 
-const stories = import.meta.glob<Story>('../../stories/*/story.json', { eager: true, import: 'default' });
+/** What we retold, in Hindi and in English. Whole books are checked in books.test.ts. */
+const books = import.meta.glob<Book>('../../stories/*/book.json', { eager: true, import: 'default' });
 const parts = import.meta.glob<Part>('../../stories/*/part-*.json', { eager: true, import: 'default' });
 const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { eager: true, import: 'default' });
 /** Only the names are used, so no picture is loaded. */
@@ -18,15 +20,17 @@ function mustHave<T>(files: Record<string, T>, path: string): T {
   return file;
 }
 
-const allFiles = Object.keys({ ...stories, ...parts, ...stages, ...pictures });
-const ids = [...new Set(allFiles.map((path) => path.split('/')[3] ?? ''))];
+const allFiles = Object.keys({ ...parts, ...stages, ...pictures });
+const ids = Object.values(books).flatMap(({ id, lang }) => (lang ? [] : id));
 
 const everyPart = ids.flatMap((id) => {
-  const story = mustHave(stories, at(id, 'story.json'));
-  return Array.from({ length: story.parts }, (_, i) => {
-    const n = i + 1;
-    return { id, n, tellable: story.tellable.includes(n), part: mustHave(parts, at(id, `part-${n}.json`)) };
-  });
+  const { sections } = mustHave(books, at(id, 'book.json'));
+  return sections.map(({ n, tellable }) => ({
+    id,
+    n,
+    tellable,
+    part: mustHave(parts, at(id, `part-${n}.json`)),
+  }));
 });
 
 const MARKED = /\{([^{}|]+)\|([^{}|]+)\}/g;
@@ -39,15 +43,16 @@ const wordsOf = ({ credit, text, last, start, question }: Part, lang: Lang) =>
 const filled = (both: Both) => langs.every((lang) => both[lang].trim() !== '');
 
 describe.each(ids)('%s', (id) => {
-  const story = mustHave(stories, at(id, 'story.json'));
+  const book = mustHave(books, at(id, 'book.json'));
 
   it('says what it is, and has exactly the parts it promises', () => {
-    expect(story.id).toBe(id);
-    expect([story.title, story.author, story.original.label].every(filled)).toBe(true);
-    expect(story.original.url).toMatch(/^https:\/\//);
-    const promised = everyPart.filter((each) => each.id === id).map(({ n }) => n);
-    expect(allFiles.filter((path) => path.startsWith(at(id, 'part-')))).toHaveLength(promised.length);
-    expect(promised).toEqual(expect.arrayContaining(story.tellable));
+    const { title, author, original, chapters, sections } = book;
+    expect(book.id).toBe(id);
+    expect([title, author, original?.label].every((both) => both && filled(both))).toBe(true);
+    expect(original?.url).toMatch(/^https:\/\//);
+    // Each part is a chapter with one section, so that all three have the same number.
+    expect(sections.map(({ n }) => n)).toEqual(chapters.map((_, i) => i + 1));
+    expect(allFiles.filter((path) => path.startsWith(at(id, 'part-')))).toHaveLength(sections.length);
   });
 });
 

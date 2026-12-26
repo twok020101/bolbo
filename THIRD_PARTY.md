@@ -8,3 +8,13 @@
 | [wasm-media-encoders](https://github.com/arseneyr/wasm-media-encoders) and [LAME](https://lame.sourceforge.io), which it contains | Installed from npm, used unchanged in `web/audio/mp3.ts` | MIT, LGPL |
 
 The font files are cut down to the letters Bolbo needs.
+
+## Books
+
+The writers died long ago, and their works are in the public domain in India. Each book in the app links to the page it comes from.
+
+| Book | Text from |
+| --- | --- |
+| Alice's Adventures in Wonderland, The Adventures of Sherlock Holmes, The Time Machine | [Project Gutenberg](https://www.gutenberg.org), without its name and notes, as [its licence](https://www.gutenberg.org/policy/license.html) asks of changed copies |
+| Bade Bhai Sahab and Shatranj ke Khiladi, the whole stories | [Hindi Wikisource](https://hi.wikisource.org), which offers its pages under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We corrected 119 misprints: `scripts/misprints.ts` lists them |
+| Bade Bhai Sahab and Kabuliwala, retold | Written for Bolbo, under this repo's licence |

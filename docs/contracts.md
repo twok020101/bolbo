@@ -1,6 +1,6 @@
 # Formats, addresses and tables
 
-The details behind [decisions.md](decisions.md). They change only in a `both:` pull request. The formats themselves are in `shared/`: `telling.ts`, `story.ts` (the files in `stories/`) and `api.ts` (what the addresses below take and return).
+The details behind [decisions.md](decisions.md). They change only in a `both:` pull request. The formats themselves are in `shared/`: `telling.ts`, `book.ts` and `story.ts` (the files in `stories/`) and `api.ts` (what the addresses below take and return).
 
 ## `Telling`: what the server makes and the stage plays
 
@@ -35,6 +35,18 @@ export type Film = Telling[];                     // one entry, or a family vide
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
 - `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
 
+## A book
+
+`shared/book.ts` has the types. What other code relies on:
+
+- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a mark, a folded corner and a translation are tied to. Page numbers are never kept.
+- **A section's number is chapter x 100 + 1, 2, 3.** What we retold has 1, 2, 3. It is `part` in addresses and in D1. A section that someone has told is never given another number or another end.
+- **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
+- A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
+- **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody.
+- An uploaded book's id is `u_` and 32 hexadecimal digits. Books on the shelf have short names.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners; `bolbo-letters` the size and night; `bolbo-reading` the last book. Own books are in IndexedDB, `bolbo`.
+
 ## Addresses
 
 `me` = has the cookie. `see` = passes the `SEE` rule below. Not allowed is always 404. Every write checks the owner first.
@@ -43,6 +55,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | --- | --- | --- |
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
 | `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
+| `DELETE /api/me` | me | Everything: every telling with its answers, and every book |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
@@ -51,6 +64,12 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/make` | owner | `{cuts, secs, loud, answerAt?, answerText?}`. Returns the `Telling`. The phone plays its own copy at once |
 | `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
+| `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
+| `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang}`. What the word means there, in a few words. Kept like a translation |
+| `POST /api/books` | me | Starts an upload: title, author, language, chapters and sections, 300 KB at most. Returns the book with its id |
+| `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
+| `GET /api/books`, `/api/books/:id`, `/api/books/:id/chapters/:n` | me, book's owner | My uploads, and what is in one |
+| `DELETE /api/books/:id` | book's owner | Removes the text. Its title stays while there are videos of it |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
@@ -62,7 +81,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
-| `/api/admin/*` | admin key, in the header `x-admin-key` | Approve, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
+| `/api/admin/*` | admin key, in the header `x-admin-key` | Approve or refuse a book or a telling, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
 ## Limits
@@ -70,10 +89,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 1 cent a picture. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page in another language, 2 for what a word means, 1 cent a picture. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
+| Translations and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
+| A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
+| Time limits | Saaras 6 s, 105B 3 s, a piece of a page 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.
@@ -99,7 +121,7 @@ Node 22.24, cf 1.4.0, @cloudflare/vite-plugin 2.2.3, vite 8.4.6, vitest 5.1.2, @
 
 ## Database
 
-Seven tables. Only ever add columns: rebuilding `tellings` silently erased every heart in our test.
+Nine tables. Only ever add columns: rebuilding `tellings` silently erased every heart in our test.
 
 ```sql
 -- Nothing anyone said is stored here. Words, timings, voices and pictures are files in R2 under t/<telling id>/.
@@ -159,7 +181,28 @@ CREATE TABLE pots (                                    -- 'sarvam:public' in pai
   day TEXT NOT NULL DEFAULT '', day_used INTEGER NOT NULL DEFAULT 0, day_cap INTEGER NOT NULL,
   total_used INTEGER NOT NULL DEFAULT 0, total_cap INTEGER NOT NULL
 ) STRICT;
+CREATE TABLE book_jobs (                               -- one row per paid step of a book, such as one piece in Tamil
+  book_id TEXT NOT NULL,                               -- a book on the shelf is a file, so there is no table to refer to
+  step TEXT NOT NULL, lease INTEGER NOT NULL,
+  tries INTEGER NOT NULL DEFAULT 1, done INTEGER NOT NULL DEFAULT 0,
+  day TEXT NOT NULL,                                   -- of the tries: they start again each day
+  PRIMARY KEY (book_id, step)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE books (                                   -- uploaded. The text is in R2, and only its owner can open it
+  id TEXT PRIMARY KEY,                                 -- 'u_' and 128 random bits
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  title TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 200),
+  author TEXT NOT NULL CHECK (length(author) <= 200),
+  lang TEXT NOT NULL, words INTEGER NOT NULL,
+  state TEXT NOT NULL DEFAULT 'sending' CHECK (state IN ('sending','waiting','approved','refused')),
+  gone INTEGER NOT NULL DEFAULT 0,                     -- deleted. The title stays while there are videos of it
+  created_at INTEGER NOT NULL
+) STRICT;
+CREATE INDEX books_person ON books (person_id);
+ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only until the owner approves its book
 ```
+
+In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`, where an uploaded book also has its text.
 
 ## The queries that must not be reworded
 

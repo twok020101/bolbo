@@ -5,7 +5,8 @@
 }
 .b-write textarea {
   width: 100%;
-  height: min(220px, 34cqh);
+  /* An iPhone puts the box in the middle of what its keyboard leaves free. Taller than this, it would push Done under. */
+  height: min(220px, 30cqh);
   padding: 12px 14px;
   border: 2px solid var(--ink);
   border-radius: var(--radius-paper);

@@ -15,6 +15,38 @@
       "en": "The whole story, in Premchand’s words (Hindi)"
     }
   },
-  "parts": 3,
-  "tellable": [1, 2, 3]
+  "chapters": [
+    {
+      "title": "",
+      "words": 183
+    },
+    {
+      "title": "",
+      "words": 182
+    },
+    {
+      "title": "",
+      "words": 188
+    }
+  ],
+  "sections": [
+    {
+      "n": 1,
+      "from": [0, 0],
+      "words": 183,
+      "tellable": true
+    },
+    {
+      "n": 2,
+      "from": [0, 0],
+      "words": 182,
+      "tellable": true
+    },
+    {
+      "n": 3,
+      "from": [0, 0],
+      "words": 188,
+      "tellable": true
+    }
+  ]
 }

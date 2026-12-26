@@ -1,8 +1,11 @@
-import type { TellingView } from '../shared/api.ts';
+import type { BookOfTelling, TellingView } from '../shared/api.ts';
+import { nextSection } from '../shared/book.ts';
 import type { Telling } from '../shared/telling.ts';
+import { isUpload } from '../shared/upload.ts';
 import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
 import { castAddresses, readJson } from './files.ts';
+import { bookFor } from './stories.ts';
 
 /** Puts tellings together for the screens: the saved film, with what may have changed since it was made. */
 
@@ -24,17 +27,35 @@ export async function film(media: R2Bucket, id: string, name: string): Promise<T
   };
 }
 
-const viewOf = (card: Card, telling: Telling, me: string): TellingView => ({
-  telling,
-  teller: { id: card.person_id, name: card.name },
-  mine: card.person_id === me,
-  followed: card.followed === 1,
-  hearted: card.hearted === 1,
-  hearts: card.hearted ? card.hearts : undefined,
-  asked: card.asked === 1,
-  next: card.next ?? undefined,
-  audience: card.audience,
-  review: card.review,
+async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): Promise<TellingView> {
+  const { id, story, part } = telling;
+  // Few of those who watch may open an uploaded book, so what they need of it is beside the telling.
+  const copy = isUpload(story) ? await readJson(env.MEDIA, id, 'book') : null;
+  const book = copy ? null : await bookFor(env, me, story);
+  const nextPart = copy ? copy.next : book && nextSection(book, part)?.n;
+  return {
+    telling,
+    book: copy ? bookOf(copy, card.opens === 1) : undefined,
+    teller: { id: card.person_id, name: card.name },
+    mine: card.person_id === me,
+    followed: card.followed === 1,
+    hearted: card.hearted === 1,
+    hearts: card.hearted ? card.hearts : undefined,
+    asked: card.asked === 1,
+    // Only a telling of the very next section carries on from this one.
+    next: card.next && card.next_part === nextPart ? card.next : undefined,
+    audience: card.audience,
+    review: card.review,
+  };
+}
+
+const bookOf = ({ title, author, question, stage, cast }: BookOfTelling, opens: boolean) => ({
+  title,
+  author,
+  question,
+  stage,
+  cast,
+  opens,
 });
 
 /** In the order of `ids`, without those that `me` may not see or that aren't finished. */
@@ -44,7 +65,7 @@ export async function views(env: Bindings, me: string, ids: string[]): Promise<T
     ids.map(async (id) => {
       const card = found.get(id);
       const telling = card && (await film(env.MEDIA, id, card.name));
-      return telling ? [viewOf(card, telling, me)] : [];
+      return telling ? [await viewOf(env, card, telling, me)] : [];
     }),
   );
   return built.flat();
