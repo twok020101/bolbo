@@ -32,7 +32,7 @@ export const PRICE = {
   sheet: { purse: 'draw', most: 1, seconds: 35 },
   /** One piece of a page, or all that a telling says, in another language: at most 4,500 tokens there and 3,000 back, at Rs 10 and Rs 25 a million. */
   translate: { purse: 'sarvam', most: 12, seconds: 20 },
-  /** What one word means: at most 1,500 tokens there and 100 back. */
+  /** What one word means: at most 1,600 tokens there and 140 back. */
   explain: { purse: 'sarvam', most: 2, seconds: 3 },
 } satisfies Record<string, Price>;
 

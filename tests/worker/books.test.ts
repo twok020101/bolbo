@@ -180,7 +180,7 @@ describe('a section in another language', () => {
     await meaning(reader, [1, 0], 'hole');
     const { results } = await env.DB.prepare('SELECT book_id, step FROM book_jobs').all<{ step: string }>();
     expect(results).toHaveLength(2);
-    for (const { step } of results) expect(step).toMatch(/^(page|word)-hi-[0-9a-f]{64}:sarvam-105b$/);
+    for (const { step } of results) expect(step).toMatch(/^(page|word)-hi-\d-[0-9a-f]{64}:sarvam-105b$/);
   });
 
   it('is "gone" for what is not there, and for someone without the cookie', async () => {
