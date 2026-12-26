@@ -4,6 +4,7 @@ import { ANSWER_PIECE } from '../../shared/limits.ts';
 import type { Cue } from '../../shared/story.ts';
 import { ANSWER, type Line, type Telling, type Word } from '../../shared/telling.ts';
 import { isUpload } from '../../shared/upload.ts';
+import type { Person } from '../env.ts';
 import { folder, readJson, writeJsonOnce } from '../files.ts';
 import type { Work } from '../paid/index.ts';
 import { copyBook } from '../uploads.ts';
@@ -22,7 +23,7 @@ const PATIENCE = 3;
 /** Puts the finished telling together. It is written once: the same request again returns the same telling. */
 export async function makeTelling(
   work: Work & { cue: Cue },
-  by: string,
+  by: Pick<Person, 'name' | 'ai'>,
   made: MakeTelling,
 ): Promise<Telling> {
   const { env, telling, cue } = work;
@@ -55,11 +56,11 @@ export async function makeTelling(
     story,
     part: telling.part,
     lang: languageOf(textOf(film.words)),
-    by,
+    by: by.name,
     audio: {
       url: `/api/media/${id}/voice`,
       secs,
-      voice: text ? 'none' : speech ? 'bolbo' : 'own',
+      voice: text ? 'none' : speech || by.ai ? 'bolbo' : 'own',
       loud,
     },
     ...film,

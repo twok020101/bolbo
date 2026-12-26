@@ -51,6 +51,8 @@ export type Card = {
   id: string;
   person_id: string;
   name: string;
+  /** 1 for one of our AI storytellers. */
+  ai: number;
   audience: Audience;
   review: Review;
   followed: number;
@@ -73,7 +75,7 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
   const { results } = await db
     .prepare(
       `WITH o AS (SELECT t.* FROM tellings t WHERE t.id IN (SELECT value FROM json_each(?2)) AND ${SEE})
-       SELECT o.id, o.person_id, coalesce(p.name,'') AS name, o.audience, o.review, o.consent, o.likeness,
+       SELECT o.id, o.person_id, coalesce(p.name,'') AS name, p.ai IS NOT NULL AS ai, o.audience, o.review, o.consent, o.likeness,
          EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=o.person_id) AS followed,
          (SELECT count(*) FROM taps x WHERE x.telling_id=o.id AND x.kind='heart') AS hearts,
          ${tapped('heart')} AS hearted, ${tapped('ask')} AS asked,

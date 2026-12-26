@@ -11,7 +11,8 @@ export type Audience = 'me' | 'family' | 'everyone';
 /** 'held' waits for the owner. 'removed' is hidden from everyone but its teller. */
 export type Review = 'held' | 'passed' | 'approved' | 'removed';
 
-export type Teller = { id: string; name: string };
+/** `ai` for a storyteller of ours who is a computer. Every screen says so beside their name. */
+export type Teller = { id: string; name: string; ai?: true };
 
 /** One row on a person's own page. */
 export type MyTelling = {
