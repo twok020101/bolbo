@@ -65,7 +65,7 @@
 
 /* A laptop: the words on the left, and the kite or whoever asks on the right, above the voice button. */
 @media (min-width: 900px) and (min-height: 500px) {
-  .b-say {
+  .b-screen.b-say {
     display: grid;
     grid-template: var(--top-line) minmax(0, 1fr) auto auto / minmax(0, 1fr) repeat(2, minmax(0, 500px)) minmax(
         0,
