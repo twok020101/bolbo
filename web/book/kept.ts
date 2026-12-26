@@ -1,12 +1,22 @@
 import { type Book, compareSpots, type Spot, sectionAt } from '../../shared/book.ts';
 import { newStore } from '../store.ts';
+import { type Point, type Stretch, touches, wholeSentences } from './taken.ts';
 
-/** What this phone keeps of each book that someone reads: how far they are, their marks and their folded pages. */
+/** What this phone keeps of each book that someone reads: how far they are, their highlights and their bookmarks. */
 
-/** A marked sentence, or the first one on a folded page. */
+/** The cloths of the lamp have the same names. The first one is what a highlight has until someone chooses. */
+export const COLOURS = ['haldi', 'guava', 'parrot', 'monsoon'] as const;
+export type Colour = (typeof COLOURS)[number];
+
+/** A highlight, or the first sentence of a page with a bookmark. */
 export type Mark = {
   chapter: number;
+  /** The sentence it begins in. */
   at: Spot;
+  /** Where it begins in that sentence, and where it ends. Without them it is the whole sentence. */
+  letter?: number;
+  to?: Point;
+  colour?: Colour;
   /** The language the page was in. What we retold has other sentences in each. */
   lang: string;
   /** How it begins, for the list. */
@@ -72,14 +82,26 @@ export function forgetBook(id: string): void {
   if (lastBook() === id) localStorage.removeItem(LAST);
 }
 
-const isSame = (a: Mark, b: Mark) =>
-  a.chapter === b.chapter && a.lang === b.lang && compareSpots(a.at, b.at) === 0;
+/** Where it stands on a page in `lang`. In a translation the letters are others, but the sentences are the same. */
+export function stretchOf({ at, letter = 0, to, lang }: Mark, page: string = lang): Stretch {
+  const stretch: Stretch = { from: [...at, letter], to: to ?? [...at, Number.MAX_SAFE_INTEGER] };
+  return page === lang ? stretch : wholeSentences(stretch);
+}
 
-/** In the order they stand in the book. */
-export const withMarks = (marks: Mark[], added: Mark[]): Mark[] =>
-  [...marks.filter((mark) => !added.some((other) => isSame(mark, other))), ...added].sort(
-    (a, b) => a.chapter - b.chapter || compareSpots(a.at, b.at),
-  );
+const isSame = (a: Mark, b: Mark) =>
+  a.chapter === b.chapter && a.lang === b.lang && a.letter === b.letter && compareSpots(a.at, b.at) === 0;
+
+/** In the order they stand in the book. A new one takes the place of those that it touches. */
+export const withMark = (marks: Mark[], added: Mark): Mark[] =>
+  [
+    ...marks.filter(
+      (mark) =>
+        mark.chapter !== added.chapter ||
+        mark.lang !== added.lang ||
+        !touches(stretchOf(mark), stretchOf(added)),
+    ),
+    added,
+  ].sort((a, b) => a.chapter - b.chapter || compareSpots(a.at, b.at) || (a.letter ?? 0) - (b.letter ?? 0));
 
 export const withoutMarks = (marks: Mark[], gone: Mark[]): Mark[] =>
   marks.filter((mark) => !gone.some((other) => isSame(mark, other)));

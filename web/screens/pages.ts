@@ -1,4 +1,3 @@
-import type { RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import {
   type Block,
@@ -10,16 +9,15 @@ import {
   sectionOf,
   sectionsIn,
 } from '../../shared/book.ts';
-import type { Held } from '../book/hold.ts';
-import { keepPlace, keptIn, type Mark } from '../book/kept.ts';
+import { type Flip, newFlip } from '../book/flip.ts';
+import { keepPlace, keptIn } from '../book/kept.ts';
 import { type Leaf, type Leaves, newLeaves, THE_END } from '../book/leaves.ts';
 import { go, toPath } from '../route.ts';
 import { still } from '../stage/motion.ts';
 
 /** What the screen of an open book does with its pages. */
 
-/** We never saw it turn two pages with one swipe, so nothing about its scrolling changes under a finger. */
-const IS_IOS = CSS.supports('-webkit-touch-callout', 'none');
+type By = 1 | -1;
 
 type Opened = {
   book: Book;
@@ -34,69 +32,124 @@ type Opened = {
   visit?: string;
 };
 
+/** A leaf that a finger holds: the view it came from and the one it leads to. Without `to`, the chapter ends there. */
+type InHand = { by: By; from: number; to?: number; flip?: Flip };
+
+/** A leaf that far over falls to the other side by itself, and a slower finger lets it fall back. */
+const HALF = 0.32;
+/** Of a leaf, in a millisecond. */
+const FAST = 0.0009;
+/** How far a leaf lifts when there is nothing under it in this chapter. */
+const HARDLY = 0.22;
+
+/** The last pages of the chapter they just left. The next chapter lets them turn over to its own. */
+let left: { by: By; copy: HTMLElement; at: number } | undefined;
+/** In milliseconds. A chapter that took longer to come just stands there. */
+const SOON = 1200;
+
 /** Lays out a chapter, turns its pages, and keeps the reader's place. `onTurned` is called when they left a page. */
 export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTurned: () => void) {
   const chapter = chapterOf(part);
+  const paper = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLElement>(null);
-  const snaps = useRef<HTMLDivElement>(null);
+  const behind = useRef<HTMLDivElement>(null);
   const leaves = useRef<Leaves>(undefined);
-  const page = useRef(0);
+  const view = useRef(0);
   const place = useRef<Spot>(startIn(book, part));
-  /** Where a page is turning to, until it is there. */
-  const ahead = useRef<Spot>(undefined);
+  /** The leaf that turns now, and the one in someone's hand. */
+  const turning = useRef<Flip>(undefined);
+  const hand = useRef<InHand>(undefined);
   const [leaf, setLeaf] = useState<Leaf>();
+  /** Counts how often the words were laid out, for what is painted behind them. */
+  const [laid, setLaid] = useState(0);
   const turned = useRef(onTurned);
   turned.current = onTurned;
 
   const save = (at: Spot) => {
     place.current = at;
-    ahead.current = undefined;
     const n = sectionAt(book, chapter, at)?.n ?? part;
     const from = n === part ? visit : undefined;
     if (!from) keepPlace(book.id, n, at);
     history.replaceState(history.state, '', toPath({ at: 'read', story: book.id, part: n, from }));
   };
-  const show = (now: number) => {
-    page.current = now;
+  /** This view is where they are now. */
+  const show = (now: number): Spot => {
+    view.current = now;
+    leaves.current?.show(now);
     const next = leaves.current?.leaf(now);
     setLeaf(next);
     return next?.spot ?? place.current;
   };
+  const arrive = (now: number) => {
+    save(show(now));
+    turned.current();
+  };
+
   /** Whatever moved the words, the reader stays with theirs. */
   const lay = () => {
     const here = leaves.current;
     // The book may be closed already: what listens here is only taken away a moment later.
     if (!here || !scroller.current?.isConnected) return;
+    turning.current?.over();
     here.measure();
-    place.current = ahead.current ?? place.current;
-    const now = here.pageOf(place.current);
-    here.show(now);
-    const spot = show(now);
+    const spot = show(here.viewWith(place.current));
     save(place.current === THE_END ? spot : place.current);
+    setLaid((count) => count + 1);
   };
 
+  /** Lays a leaf over two views, as if it had not been turned yet. The book under it is already on the other one. */
+  const lift = (by: By, before: HTMLElement, after?: HTMLElement, corner?: number): Flip | undefined => {
+    if (!paper.current) return;
+    const isSpread = leaves.current?.isSpread() ?? false;
+    const nothing = document.createElement('div');
+    // A bookmark hangs in the page they leave, and goes with it.
+    const ribbon = paper.current.querySelector('.b-ribbon')?.cloneNode();
+    if (ribbon) before.append(ribbon);
+    const [front, back] = by > 0 ? [before, after ?? nothing] : [after ?? nothing, before];
+    const flip = newFlip(
+      paper.current,
+      {
+        // Going back, the leaf falls on what they see now, and the book itself is already a page further back.
+        under: by < 0 ? copyOf(before) : after ? undefined : copyOf(nothing),
+        front,
+        back: isSpread ? back : copyOf(front),
+      },
+      { isSpread, corner },
+    );
+    flip.at(by > 0 ? 0 : 1);
+    turning.current = flip;
+    return flip;
+  };
+  const liftBetween = (here: Leaves, by: By, from: number, to: number, corner?: number) =>
+    lift(by, here.copy(from), here.copy(to), corner);
+
   useLayoutEffect(() => {
-    if (!scroller.current || !sheet.current || !snaps.current) return;
-    leaves.current ??= newLeaves(scroller.current, sheet.current, snaps.current);
+    if (!scroller.current || !sheet.current || !behind.current) return;
+    leaves.current ??= newLeaves(scroller.current, sheet.current, behind.current);
     lay();
+    const before = left;
+    left = undefined;
+    if (before && performance.now() - before.at < SOON && !still())
+      lift(before.by, before.copy, leaves.current.copy(view.current))?.to(before.by > 0 ? 1 : 0);
   }, [blocks, lang, size]);
 
   useEffect(() => {
     const [box, here] = [scroller.current, leaves.current];
     if (!box || !here) return;
     sheet.current?.querySelector('h1')?.focus({ preventScroll: true });
+    // Nobody scrolls here, but the browser does, to show what gets the focus or what someone searched for.
     const onScroll = () => {
+      if (!box.isConnected || here.isStale() || hand.current) return;
       const now = here.now();
-      if (!box.isConnected || here.isStale() || now === page.current) return;
-      save(show(now));
-      turned.current();
+      if (now === view.current) return here.show(now);
+      turning.current?.over();
+      arrive(now);
     };
     box.addEventListener('scroll', onScroll, { passive: true });
-    const noMoreFingers = IS_IOS ? undefined : holdUnderFinger(box, here);
     return () => {
       box.removeEventListener('scroll', onScroll);
-      noMoreFingers?.();
+      turning.current?.over();
     };
   }, []);
 
@@ -111,9 +164,8 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
   /** Any place in the book. */
   const open = (to: number, at: Spot) => {
     if (to === chapter) {
-      const now = leaves.current?.pageOf(at) ?? 0;
-      leaves.current?.show(now);
-      show(now);
+      turning.current?.over();
+      show(leaves.current?.viewWith(at) ?? 0);
       return save(at);
     }
     const inIt = sectionsIn(book, to);
@@ -123,56 +175,93 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     // One press of back leaves the book, however far they read.
     go({ at: 'read', story: book.id, part: n }, { replace: true });
   };
-  const turn = (by: 1 | -1) => {
+
+  const openBeside = (by: By) => {
+    const here = leaves.current;
+    if (!here || sectionsIn(book, chapter + by).length === 0) return;
+    left = { by, copy: here.copy(view.current), at: performance.now() };
+    open(chapter + by, by > 0 ? [0, 0] : THE_END);
+  };
+
+  /** Where one leads to from this view. Undefined when it is in another chapter. */
+  const beside = (here: Leaves, by: By): number | undefined => {
+    const to = view.current + by;
+    return to < 0 || to >= here.count() ? undefined : to;
+  };
+
+  /** `isQuick` when a key is held down: then there is no time for a leaf. */
+  const turn = (by: By, isQuick = false) => {
     const here = leaves.current;
     if (!here) return;
-    const to = here.now() + by;
-    if (to < 0) open(chapter - 1, THE_END);
-    else if (to >= here.count()) open(chapter + 1, [0, 0]);
-    else {
-      ahead.current = here.leaf(to).spot;
-      here.show(to, still() ? 'instant' : 'smooth');
-    }
+    turning.current?.over();
+    const from = view.current;
+    const to = beside(here, by);
+    if (to === undefined) return openBeside(by);
+    const flip = isQuick || still() ? undefined : liftBetween(here, by, from, to);
+    arrive(to);
+    flip?.to(by > 0 ? 1 : 0);
+  };
+
+  const drag = {
+    /** `corner`: -1 for a finger at the top, 1 at the bottom. */
+    start(by: By, corner: number) {
+      const here = leaves.current;
+      if (!here) return;
+      turning.current?.over();
+      const from = view.current;
+      const to = beside(here, by);
+      hand.current = { by, from, to };
+      if (still()) return;
+      if (to !== undefined) {
+        hand.current.flip = liftBetween(here, by, from, to, corner);
+        here.show(to);
+      } else if (by > 0) hand.current.flip = lift(by, here.copy(from), undefined, corner);
+    },
+    /** `part` of a leaf's width. */
+    move(part: number) {
+      const { by, to, flip } = hand.current ?? {};
+      const over = to === undefined ? HARDLY * (1 - Math.exp(-2 * part)) : part;
+      flip?.at(by === 1 ? over : 1 - over);
+    },
+    /** `speed` is parts in a millisecond, below 0 when the finger went back at the end. */
+    end(part: number, speed: number) {
+      const held = hand.current;
+      hand.current = undefined;
+      if (!held) return;
+      const { by, from, to, flip } = held;
+      const goes = speed > FAST || (part > HALF && speed > -FAST);
+      if (to === undefined) {
+        flip?.over();
+        if (goes) openBeside(by);
+        return;
+      }
+      if (goes) arrive(to);
+      else leaves.current?.show(from);
+      flip?.to(goes === by > 0 ? 1 : 0);
+    },
   };
 
   return {
+    paper,
     scroller,
     sheet,
-    snaps,
+    behind,
     leaf,
+    laid,
     open,
     turn,
-    /** This place begins on the page that is open. */
+    drag,
+    leafWidth: () => (paper.current?.clientWidth ?? 1) / (leaves.current?.isSpread() ? 2 : 1),
+    /** The sentences that begin on the pages that are open. */
+    spots: (): Spot[] => leaves.current?.spotsIn(view.current) ?? [],
+    /** This place begins on the pages that are open. */
     isHere: (spot: Spot): boolean =>
       leaf !== undefined &&
-      (compareSpots(leaf.spot, spot) === 0 || (leaves.current?.isOn(page.current, spot) ?? false)),
+      (compareSpots(leaf.spot, spot) === 0 || (leaves.current?.isIn(view.current, spot) ?? false)),
   };
 }
 
-/** Until a swipe has ended. The end of the one before can come when the finger is down again. */
-function holdUnderFinger(box: HTMLElement, leaves: Leaves): () => void {
-  let isDown = false;
-  const listeners = {
-    touchstart() {
-      isDown = true;
-      leaves.hold();
-    },
-    touchend() {
-      isDown = false;
-    },
-    touchcancel() {
-      isDown = false;
-    },
-    scrollend() {
-      if (!isDown) leaves.letGo();
-    },
-  };
-  const each = Object.entries(listeners);
-  for (const [name, listener] of each) box.addEventListener(name, listener, { passive: true });
-  return () => {
-    for (const [name, listener] of each) box.removeEventListener(name, listener);
-  };
-}
+const copyOf = (element: HTMLElement) => element.cloneNode(true) as HTMLElement;
 
 /** Where they left this section, or its beginning. */
 function startIn(book: Book, part: number): Spot {
@@ -181,37 +270,25 @@ function startIn(book: Book, part: number): Spot {
   return compareSpots(at, THE_END) === 0 ? THE_END : at;
 }
 
-/** Shows which sentences are marked and which are held, without building the page again. */
-export function usePaint(
-  sheet: RefObject<HTMLElement | null>,
-  marks: Mark[],
-  held: Held | undefined,
-  blocks: Block[],
-): void {
-  useLayoutEffect(() => {
-    const marked = new Set(marks.map(({ at }) => String(at)));
-    const [from, to] = held ? [held.from, held.to].sort(compareSpots) : [];
-    for (const sentence of sheet.current?.querySelectorAll<HTMLElement>('[data-s]') ?? []) {
-      const at: Spot = [Number(sentence.parentElement?.dataset.b), Number(sentence.dataset.s)];
-      const isHeld = from && to && compareSpots(at, from) >= 0 && compareSpots(at, to) <= 0;
-      sentence.toggleAttribute('data-marked', marked.has(String(at)));
-      sentence.toggleAttribute('data-held', isHeld ?? false);
-    }
-  }, [marks, held, blocks]);
-}
+/** A key that is held down turns a page this often. In milliseconds. */
+const REPEAT = 150;
 
 /** Keys that work wherever the focus is, except where a key already does something, and under a question. */
-export function useKeys(keys: Record<string, () => void>): void {
+export function useKeys(keys: Record<string, (isHeld: boolean) => void>): void {
   const latest = useRef(keys);
   latest.current = keys;
   useEffect(() => {
+    let last = 0;
     const onKey = (event: KeyboardEvent) => {
-      const act = latest.current[event.key];
+      const name = event.key === ' ' && event.shiftKey ? 'Shift+ ' : event.key;
+      const act = latest.current[name];
       const isOnButton = event.target instanceof Element && event.target.closest('button, a') !== null;
       if (!act || event.metaKey || event.ctrlKey || event.altKey || (isOnButton && event.key === ' ')) return;
       if (document.querySelector('dialog[open]')) return;
       event.preventDefault();
-      act();
+      if (event.repeat && event.timeStamp - last < REPEAT) return;
+      last = event.timeStamp;
+      act(event.repeat);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);

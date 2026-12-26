@@ -6,10 +6,8 @@ import { Choices, PaperSlip } from './slip.tsx';
 /** In px, on the four buttons. */
 const SIZES = [16, 20, 25, 30];
 
-type Props = Letters & { lang: string; langs: string[]; onLang: (lang: string) => void };
-
-/** How the page looks, and in which language it is. */
-export function LettersSlip({ size, night, lang, langs, onLang }: Props) {
+/** How the page looks. */
+export function LettersSlip({ size, night }: Letters) {
   const { read } = words[useLang()];
   return (
     <PaperSlip at="top" label={read.letters}>
@@ -23,14 +21,6 @@ export function LettersSlip({ size, night, lang, langs, onLang }: Props) {
           text: <span style={{ fontSize: `${px}px` }}>{read.letter}</span>,
         }))}
       />
-      {langs.length > 1 && (
-        <Choices
-          label={read.pageLang}
-          now={lang}
-          onChoose={onLang}
-          options={langs.map((is) => ({ is, name: languageName(is), lang: is }))}
-        />
-      )}
       <Choices
         label={read.light}
         now={night ? 'night' : 'day'}
@@ -39,6 +29,23 @@ export function LettersSlip({ size, night, lang, langs, onLang }: Props) {
           { is: 'day', name: read.day },
           { is: 'night', name: read.night },
         ]}
+      />
+    </PaperSlip>
+  );
+}
+
+type TranslateProps = { lang: string; langs: string[]; onLang: (lang: string) => void };
+
+/** The whole book in another language, and back. */
+export function TranslateSlip({ lang, langs, onLang }: TranslateProps) {
+  const { read } = words[useLang()];
+  return (
+    <PaperSlip at="top" label={read.pageLang}>
+      <Choices
+        label={read.pageLang}
+        now={lang}
+        onChoose={onLang}
+        options={langs.map((is) => ({ is, name: languageName(is), lang: is }))}
       />
     </PaperSlip>
   );

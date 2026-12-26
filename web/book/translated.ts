@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { TranslatedSection } from '../../shared/api.ts';
-import { type Block, type Book, chapterOf, nextSection, sentencesOf } from '../../shared/book.ts';
+import { type Block, type Book, chapterOf, nextSection, sectionsIn, sentencesOf } from '../../shared/book.ts';
 import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
 import type { Lang } from '../../shared/story.ts';
 import { api } from '../api.ts';
@@ -19,16 +19,22 @@ export function languagesOf(book: Book): string[] {
 export const otherThan = (lang: string, own: Lang): Lang => (lang !== own ? own : own === 'hi' ? 'en' : 'hi');
 
 const asked = new Map<string, Promise<TranslatedSection>>();
+/** Those that have come, so that a page that turns has its words at once. */
+const come = new Map<string, TranslatedSection>();
+const nameOf = (book: Book, n: number, lang: string) => `${book.id}/${n}/${lang}`;
 
 /** Asks once. What failed, or came back incomplete, is asked again the next time. */
 export function translate(book: Book, n: number, lang: Language): Promise<TranslatedSection> {
-  const name = `${book.id}/${n}/${lang}`;
+  const name = nameOf(book, n, lang);
   const known = asked.get(name);
   if (known) return known;
   const asking = withBook(book, chapterOf(n), () => api.translate(book.id, n, lang));
   asked.set(name, asking);
   asking.then(
-    ({ left }) => left.length > 0 && asked.delete(name),
+    (section) => {
+      come.set(name, section);
+      if (section.left.length > 0) asked.delete(name);
+    },
     () => asked.delete(name),
   );
   return asking;
@@ -73,7 +79,13 @@ export type Translation = {
 /** The chapter of `blocks` in `lang`: the section `n` that is being read, and then the next one. */
 export function useTranslated(book: Book, blocks: Block[] | undefined, lang: string, n: number): Translation {
   /** By language, and then by section. */
-  const [sections, setSections] = useState<Record<string, Record<number, TranslatedSection>>>({});
+  const [sections, setSections] = useState<Record<string, Record<number, TranslatedSection>>>(() => {
+    const known = sectionsIn(book, chapterOf(n)).flatMap((section) => {
+      const found = come.get(nameOf(book, section.n, lang));
+      return found ? [[section.n, found] as const] : [];
+    });
+    return known.length ? { [lang]: Object.fromEntries(known) } : {};
+  });
   const [state, setState] = useState<Translation['state']>();
   const [tries, setTries] = useState(0);
   const waiting = useWaiting();

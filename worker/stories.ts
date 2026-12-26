@@ -1,5 +1,5 @@
 import { type Book, type Chapter, sectionOf } from '../shared/book.ts';
-import type { Character, Cue } from '../shared/story.ts';
+import type { Character, Cue, Part } from '../shared/story.ts';
 import { isUpload } from '../shared/upload.ts';
 import { ownsBook } from './db/books.ts';
 import type { Bindings } from './env.ts';
@@ -46,6 +46,10 @@ export async function loadChapter(env: Bindings, id: string, chapter: number): P
   if (isUpload(id)) return (await readBookFile(env.MEDIA, id, `chapter-${chapter}`)) ?? undefined;
   return chapters[`../stories/${id}/chapter-${chapter}.json`]?.();
 }
+
+/** Only what we retold, which has its own words in each language. */
+export const retoldOf = (id: string, n: number): Part | undefined =>
+  cues[`../stories/${id}/part-${n}.json`] as Part | undefined;
 
 /**
  * What a telling of this section needs. Undefined when it can only be read. This doesn't ask who wants to know, because

@@ -1,0 +1,13 @@
+.b-arrived {
+  display: grid;
+  gap: 12px;
+}
+.b-arrived .so-far {
+  font: 400 18px / 1.5 var(--font-story);
+}
+/* On a short screen the slip scrolls. The button comes first there, so it is never out of sight. */
+@container (max-height: 440px) {
+  .b-arrived .so-far {
+    order: 1;
+  }
+}

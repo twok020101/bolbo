@@ -1,11 +1,13 @@
 /* A book's own words, the calmest thing in the app. Only they are in the story's typeface. */
 .b-words {
-  /* What the reader chooses with Letters. Everything else on the page grows with it. */
+  /* What the reader chooses under Text. Everything else on the page grows with it. */
   --letter: 20px;
   --line: 31px;
   background: var(--paper);
   color: var(--ink);
-  font: 400 var(--letter) / var(--line) var(--font-story);
+  /* `--grow` is what the open book adds on a large screen. */
+  font:
+    400 calc(var(--letter) + var(--grow, 0px)) / calc(var(--line) + 1.5 * var(--grow, 0px)) var(--font-story);
   overflow-wrap: break-word;
   orphans: 2;
   widows: 2;

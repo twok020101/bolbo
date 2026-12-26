@@ -1,6 +1,8 @@
 import { type Book, chapterOf, type Spot, sectionOf, sectionsIn, sentencesOf } from '../../shared/book.ts';
+import { chapterOfPart } from '../../shared/retold.ts';
+import type { Lang } from '../../shared/story.ts';
 import type { Bindings } from '../env.ts';
-import { bookFor, loadChapter } from '../stories.ts';
+import { bookFor, loadChapter, retoldOf } from '../stories.ts';
 
 /** A section with its text: the sentences of each block, the first of which is at `from` in its chapter. */
 export type SectionText = { book: Book; n: number; from: Spot; blocks: string[][] };
@@ -29,6 +31,20 @@ export async function sectionText(
     return sentencesOf(block).slice(i ? 0 : from[1], at === toBlock ? toSentence : undefined);
   });
   return { book, n, from, blocks };
+}
+
+/** The same for a page of what we retold, as it stands there in `lang`. */
+export async function retoldText(
+  env: Bindings,
+  me: string,
+  id: string,
+  n: number,
+  lang: Lang,
+): Promise<SectionText | undefined> {
+  const book = await bookFor(env, me, id);
+  const part = book && sectionOf(book, n) && retoldOf(id, n);
+  if (!part) return;
+  return { book, n, from: [0, 0], blocks: chapterOfPart(part, {}, lang).blocks.map(sentencesOf) };
 }
 
 /** Undefined when that sentence isn't in this section. */

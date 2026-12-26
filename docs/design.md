@@ -34,13 +34,16 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 Left out on purpose: tab bar, splash screen, sign-up wall, settings, pop-up messages, badges, streaks, follower counts, comments, confetti, praise, progress bar, visible countdown, transcript.
 
 ## An open book
-It must feel like a book. Everything that isn't the writer's words is a line above them and a line below.
-- **The page.** `paper` from edge to edge, the words in `font-story`, nothing beside them. Pages turn with a swipe that stays under the finger, a tap on the outer quarter of either side, or the keys. There is no scrolling down.
-- **The line above** has five words: Books, Watch, Contents, Letters, Fold. **The line below** says how far your turn is, in minutes, and the page of this section. Never a percentage of the book.
-- **A sentence is the smallest thing you can take.** Hold it for a moment and it turns to `ink`; drag, and the ones you pass come along. A slip of paper then offers three things: mark it, see it in another language, and what the word under your finger means. The slip comes from the edge that is further from the sentence, so it never covers it.
-- **A mark** is `mark` with a line under it, so that it can be seen without colour. Marks are in Contents, and the first three stand on the Tell screen as a reminder.
-- **A folded corner** is really folded: a small triangle of the page. One tap on Fold makes it, another takes it back.
-- **Letters**: four sizes, the language of the page, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
+It must feel like a book, and everything that a reading app can do must be in sight. Nothing may need a gesture that nobody told you about.
+- **The page.** `paper`, the words in `font-story`, nothing beside them. There is no scrolling down.
+- **A page is a leaf of paper.** It folds over along a slanting line, with its own shadow, and what is printed on it shines through its back. It follows the finger, and falls back when you let go too early. A swipe, a tap on the outer fifth of either side, the arrows beside the book, the wheel or the keys all turn the same leaf, also into the next chapter. With reduced motion the next page is simply there.
+- **On a laptop two pages lie open** on a `board`, with a gutter, and the leaf turns between them. From 960 x 620, or later when the letters are larger: a line needs 33 of them. On a large screen the letters grow by 2 or 4 px. A section always ends on the right page.
+- **The line above** has a sign and a name for each: Books, Watch, Contents, Translate, Text, Bookmark. **The line below** says how far your turn is, in minutes, and the page of this section. Never a percentage of the book.
+- **The first time**, three lines say how: tap a word, hold and drag, swipe. With a mouse they speak of clicking. The first tap takes them away for good.
+- **Tap a word** and a card stands at it with its meaning, asked for by itself. **Hold and drag**, or drag with a mouse, and the words you pass are taken, one by one. The same card then highlights them, translates their sentence, or takes the whole sentence. It points at the words and never covers them.
+- **A highlight** is a stroke behind the words in one of four colours: haldi, guava, parrot, monsoon. A tap on it opens the card, to change or remove it. All of them are in Contents, under My highlights, and the first three stand on the Tell screen as a reminder.
+- **A bookmark** is a `ribbon` that drops out of the top of the page and turns with its leaf. One tap on Bookmark brings it, another takes it back.
+- **Translate** chooses the language of the page. **Text** has four sizes, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
 - **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
 - Someone who comes from a video lands where it stopped. One slip says so and tells the book until there in two or three sentences, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
@@ -55,11 +58,12 @@ It must feel like a book. Everything that isn't the writer's words is a line abo
 - `rani` with `paper` text for the fold. `rani-shade`, `yellow-shade` and `crease` exist only as the shaded side of a fold.
 - Inside a video: one lamp per teller (`lamp-haldi`, `lamp-guava`, `lamp-parrot`, `lamp-monsoon`, each with its `-edge`), `floor` below, `rod` for sticks and string. Families use parrot.
 - Words over a video always sit on a solid `ink` plate. Never put text straight on a lamp.
-- No other gradient, shadow, blur, glass or transparency anywhere. The lamp is the only gradient, and the only shadows are the ones baked into the puppets.
+- No other gradient, shadow, blur, glass or transparency anywhere, with one exception: the bend of a leaf that turns, and the gutter of the open book. Otherwise the lamp is the only gradient, and the only shadows are the ones baked into the puppets.
+- The marker colours (`marker-*`) are only for highlights, `taken` for words under the finger, `ribbon` for a bookmark.
 
 ## Type
 - `font-story` (Tiro Devanagari Hindi) carries only the book's words. `font-ui` (Anek Devanagari) carries everything Bolbo or a teller says. The change of letter tells you who is speaking.
-- Hindi story text is `story-hi`, 21 on 36. English is `story-en`, 20 on 31. Both grow and shrink with the reader's choice of letters. The last line of a part is `story-last`. Nothing is smaller than 15.
+- Hindi story text is `story-hi`, 21 on 36. English is `story-en`, 20 on 31. Both grow and shrink with the reader's choice of letters. The last line of a part is `story-last`. Nothing is smaller than 15, except the names above the page on a phone narrower than 350: 13.
 - Set `lang` on every block. Split text only at spaces. Never cut, animate or colour single Devanagari letters. Give Hindi headings a line height of at least 1.3, so no matra is clipped.
 - Line lengths stay under 38 Hindi or 60 English characters on a phone. On a laptop a column of words is at most `column` wide, 440 px.
 
@@ -133,4 +137,4 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 
 ## Not tested yet
 
-No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping and holding a sentence were tested only with simulated touches. Check the pages of a book at every size of letters, the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone. The laptop screens were tested in Chromium only, from 900 by 600 to 2560 by 1300. Safari, Firefox and a trackpad are still to be tried.
+No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping, turning a leaf and dragging over words were tested only with simulated touches. Check the pages of a book at every size of letters, the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone. The laptop screens were tested in Chromium only, from 900 by 600 to 2560 by 1300. Safari, Firefox and a trackpad are still to be tried.

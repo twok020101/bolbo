@@ -10,23 +10,26 @@ const { read: say, places, trouble, part } = words.en;
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
 const slip = (page: Page) => page.locator('.b-paper');
+const card = (page: Page) => page.locator('.b-card-word');
+const bands = (page: Page, colour: string) =>
+  page.locator(`.b-book > .b-leaves > .b-behind [data-colour="${colour}"]`);
+const tool = (page: Page, name: string) => page.locator('.b-reader-bar').getByRole('button', { name });
 
-/** Opens a book as someone who has chosen a language and nothing else. */
+/** Opens a book as someone who has chosen a language and has seen how a page works. */
 async function open(page: Page, path: string, lang: 'hi' | 'en' = 'en') {
   await page.addInitScript((lang) => {
     if (!localStorage.getItem('bolbo-lang')) localStorage.setItem('bolbo-lang', lang);
+    localStorage.setItem('bolbo-hint', 'seen');
   }, lang);
   await page.goto(`/read/${path}`);
   await expect(page.getByRole('heading').first()).toBeFocused();
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** This page of the section is open, and has come to rest. The browser takes no tap in the moment a finger leaves. */
+/** This page of the section is open, and no leaf is turning any more. */
 async function onPage(page: Page, n: number) {
   await expect(page.getByRole('img', { name: new RegExp(`^Page ${n} of`) })).toBeVisible();
-  await expect
-    .poll(() => page.locator('.b-leaves').evaluate((box) => box.scrollLeft % box.clientWidth))
-    .toBe(0);
+  await expect(page.locator('.b-flip')).toHaveCount(0);
 }
 
 for (const viewport of [
@@ -54,19 +57,25 @@ for (const viewport of [
       await onPage(page, 2);
     });
 
-    test('a finger can’t get past the next page, but the keys go on from there', async ({ page }) => {
+    test('a leaf follows the finger, and falls back when it is let go too early', async ({ page }) => {
       await open(page, 'alice/101');
       const finger = await Finger.on(page);
       await onPage(page, 1);
-      await finger.down(viewport.width / 2);
-      // Chrome sometimes goes this far by itself after one fast swipe, when the phone is busy.
-      await page.locator('.b-leaves').evaluate((box) => box.scrollTo({ left: 2 * box.clientWidth }));
-      await onPage(page, 2);
+      const leaf = page.locator('.b-flip [data-back]');
+      const shine = () => leaf.evaluate((back) => back.getBoundingClientRect().left);
+      await finger.down(viewport.width - 30);
+      await finger.move(viewport.width - 90);
+      await expect(leaf).toBeVisible();
+      const first = await shine();
+      await finger.move(viewport.width - 130);
+      await expect.poll(shine).toBeLessThan(first);
+      await expect(page.getByRole('img', { name: /^Page 1 of/ })).toBeVisible();
+      // It rests, so it isn't a fast swipe.
+      await page.waitForTimeout(120);
+      await finger.move(viewport.width - 131);
       await finger.up();
-      for (const n of [3, 4]) {
-        await page.keyboard.press('ArrowRight');
-        await onPage(page, n);
-      }
+      await onPage(page, 1);
+      await expect(page).toHaveURL('/read/alice/101');
     });
 
     for (const lang of ['hi', 'en'] as const) {
@@ -75,17 +84,20 @@ for (const viewport of [
         await open(page, 'bade-bhai-sahab/1', lang);
         const text = words[lang].read;
         for (const size of text.sizes) {
-          await button(page, text.letters).click();
+          await tool(page, text.letters).click();
           await button(page, size).click();
           await page.keyboard.press('Escape');
-          // Nothing lies behind the last place where the browser stops.
-          const [sheet, stops] = await page.evaluate(() => {
+          // Nothing lies behind the last page.
+          const [sheet, room] = await page.evaluate(() => {
             const width = document.querySelector('.b-leaves')?.clientWidth ?? 1;
             const sheet = document.querySelector('.b-leaves .b-words')?.scrollWidth ?? 0;
-            return [Math.round(sheet / width), document.querySelectorAll('.b-snaps i').length];
+            const room = document.querySelector('.b-behind')?.clientWidth ?? 0;
+            return [Math.round(sheet / width), Math.round(room / width)];
           });
-          expect(stops).toBe(sheet);
+          expect(room).toBe(sheet);
         }
+        // Without a width, Safari puts all of a chapter on one page. Chrome doesn't mind.
+        await expect(page.locator('.b-book > .b-leaves > .b-words')).not.toHaveCSS('column-width', 'auto');
         await turnTo(page, button(page, text.tellIt));
         await expect(button(page, text.tellIt)).toBeInViewport({ ratio: 1 });
         await expect(button(page, text.goOn)).toBeInViewport({ ratio: 1 });
@@ -117,7 +129,7 @@ test('the end of a section: tell it, or read on', async ({ page }) => {
   await expect(page.locator('.b-foot')).toContainText(say.turnIn(1));
   await turnTo(page, button(page, say.tellIt));
   await expect(page.locator('.b-foot')).toContainText(say.yourTurn);
-  await expect(button(page, say.fold)).toBeDisabled();
+  await expect(tool(page, say.bookmark)).toBeDisabled();
   await button(page, say.tellIt).click();
   await expect(page).toHaveURL('/tell/bade-bhai-sahab/1');
   await page.goBack();
@@ -136,18 +148,28 @@ test('the end of a section: tell it, or read on', async ({ page }) => {
 
 test('a place is kept, whatever moves the words', async ({ page }) => {
   await open(page, 'bade-bhai-sahab/1');
-  const place = page.getByText('Every subject has its hour.');
+  await turnTo(page, page.getByText('Every subject has its hour.'));
+  // The first sentence of a page is what is kept.
+  const [block, sentence] = await page.evaluate(() => {
+    const first = [...document.querySelectorAll<HTMLElement>('.b-book > .b-leaves [data-s]')].find(
+      (sentence) => (sentence.getClientRects()[0]?.left ?? -1) >= 0,
+    );
+    return [first?.closest<HTMLElement>('[data-b]')?.dataset.b, first?.dataset.s];
+  });
+  const place = page.locator(`.b-book > .b-leaves [data-b="${block}"] [data-s="${sentence}"]`);
   const here = () => expect.poll(() => isSeen(place)).toBe(true);
-  await turnTo(page, place);
 
-  await button(page, say.letters).click();
+  await tool(page, say.letters).click();
   await button(page, 'Largest').click();
   await here();
   await page.setViewportSize({ width: 360, height: 640 });
   await here();
 
+  await tool(page, say.translate).click();
   await button(page, 'हिन्दी').click();
-  await expect(page.getByText('हर विषय का अपना घंटा।')).toBeInViewport();
+  await expect(place).toHaveText(/\p{Script=Devanagari}/u);
+  await here();
+  await tool(page, say.translate).click();
   await button(page, 'English').click();
   await here();
 
@@ -181,16 +203,22 @@ test('every page can be reached when the typeface comes after the words', async 
     document.fonts.addEventListener('loadingdone', (event) => event.stopImmediatePropagation());
   });
   await page.goto('/read/alice/101');
-  const stops = page.locator('.b-snaps i');
-  const pages = () => page.locator('.b-words').evaluate((text) => Math.round(text.scrollWidth / innerWidth));
-  await expect.poll(async () => (await stops.count()) === (await pages())).toBe(true);
+  const room = () =>
+    page
+      .locator('.b-book > .b-leaves > .b-behind')
+      .evaluate((room) => Math.round(room.clientWidth / innerWidth));
+  const pages = () =>
+    page
+      .locator('.b-book > .b-leaves > .b-words')
+      .evaluate((text) => Math.round(text.scrollWidth / innerWidth));
+  await expect.poll(async () => (await room()) === (await pages())).toBe(true);
   const before = await pages();
   const place = page.getByText('There was nothing so very remarkable in that');
   await turnTo(page, place);
 
   arrive();
   await expect.poll(pages).not.toBe(before);
-  await expect.poll(async () => (await stops.count()) === (await pages())).toBe(true);
+  await expect.poll(async () => (await room()) === (await pages())).toBe(true);
   await expect.poll(() => isSeen(place)).toBe(true);
 });
 
@@ -251,91 +279,132 @@ test('a page that is turning when the words move still turns', async ({ page }) 
   await onPage(page, 2);
 });
 
-test('a sentence is held, marked, found again and unmarked', async ({ page }) => {
+test('words are highlighted, found again and set free', async ({ page }) => {
   await open(page, 'alice/101');
   const finger = await Finger.on(page);
   const first = page.getByText('Alice was beginning to get very tired');
   const second = page.getByText('So she was considering in her own mind');
   await finger.hold(first, second);
-  await button(page, say.mark).click();
-  await expect(slip(page)).toBeHidden();
-  await expect(page.locator('[data-marked]')).toHaveCount(2);
+  await expect(bands(page, 'taken')).not.toHaveCount(0);
+  await button(page, `${say.highlight}: ${say.colours.guava}`).click();
+  await expect(card(page)).toBeHidden();
+  await expect(bands(page, 'taken')).toHaveCount(0);
+  const lines = await bands(page, 'guava').count();
+  expect(lines).toBeGreaterThan(5);
   await onPage(page, 1);
 
   await page.reload();
-  await expect(page.locator('[data-marked]')).toHaveCount(2);
-  await button(page, say.contents).click();
+  await expect(bands(page, 'guava')).toHaveCount(lines);
+  await tool(page, say.contents).click();
   await slip(page).getByRole('button', { name: 'Advice from a Caterpillar' }).click();
   await expect(page).toHaveURL('/read/alice/501');
   await expect(heading(page, 'Advice from a Caterpillar')).toBeFocused();
 
-  await button(page, say.contents).click();
-  await slip(page).getByRole('button', { name: 'So she was considering' }).click();
+  await tool(page, say.contents).click();
+  await slip(page)
+    .getByRole('button', { name: `${say.marks} (1)` })
+    .click();
+  await slip(page).getByRole('button', { name: 'Alice was beginning' }).click();
   await expect(page).toHaveURL('/read/alice/101');
-  await expect(second).toBeInViewport();
-  await second.tap({ position: { x: 60, y: 8 } });
-  await button(page, say.unmark).click();
-  await expect(page.locator('[data-marked]')).toHaveCount(1);
+  await expect(first).toBeInViewport();
 
-  // While they tell it, the other one is there to help them remember.
+  // While they tell it, it is there to help them remember.
   await page.goto('/tell/alice/101');
   await expect(page.getByRole('listitem').filter({ hasText: 'Alice was beginning' })).toBeVisible();
+
+  await page.goto('/read/alice/101');
+  await first.tap({ position: { x: 60, y: 8 } });
+  await expect(button(page, `${say.highlight}: ${say.colours.guava}`)).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await button(page, say.unmark).click();
+  await expect(bands(page, 'guava')).toHaveCount(0);
 });
 
-test('a corner is folded, and the page is found again', async ({ page }) => {
+test('a sentence that was marked before highlights had colours is still marked', async ({ page }) => {
+  await page.addInitScript(() => {
+    const mark = { chapter: 1, at: [1, 0], lang: 'en', t: 'So she was considering' };
+    localStorage.setItem('bolbo-book-alice', JSON.stringify({ marks: [mark], folds: [] }));
+  });
+  await open(page, 'alice/101');
+  await expect(bands(page, 'haldi')).not.toHaveCount(0);
+});
+
+test('a page gets a bookmark, and is found again', async ({ page }) => {
   await open(page, 'alice/101');
   await page.keyboard.press('ArrowRight');
   await onPage(page, 2);
-  await button(page, say.fold).click();
-  await expect(page.locator('.b-corner')).toBeVisible();
+  await tool(page, say.bookmark).click();
+  await expect(page.locator('.b-ribbon')).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await onPage(page, 3);
-  await expect(page.locator('.b-corner')).toBeHidden();
+  await expect(page.locator('.b-ribbon')).toBeHidden();
 
-  await button(page, say.contents).click();
-  await slip(page).getByRole('button', { name: say.folded }).click();
+  await tool(page, say.contents).click();
+  await slip(page)
+    .getByRole('button', { name: `${say.marks} (1)` })
+    .click();
+  await slip(page).getByRole('button', { name: say.bookmark }).click();
   await onPage(page, 2);
-  await button(page, say.fold).click();
-  await expect(page.locator('.b-corner')).toBeHidden();
+  await tool(page, say.bookmark).click();
+  await expect(page.locator('.b-ribbon')).toBeHidden();
 });
 
-test('a sentence in another language, and what a word means', async ({ page }) => {
+test('a tap on a word says what it means, and its sentence can be read in another language', async ({
+  page,
+}) => {
   await open(page, 'alice/101');
-  const finger = await Finger.on(page);
-  const sentence = page.getByText('Alice was beginning to get very tired');
-  await finger.hold(sentence);
-  await button(page, say.translate).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/\p{Script=Devanagari}/u);
-  await expect(slip(page)).toContainText(say.translated);
-  await button(page, say.meaning('Alice')).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/[a-z]/i);
-  // A tap on the page only takes the slip away.
+  const word = page.getByText('Alice was beginning to get very tired');
+  await word.tap({ position: { x: 120, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('beginning');
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+  await expect(card(page).locator('.waits')).toHaveCount(0);
+  await button(page, say.translateIt).click();
+  await expect(card(page).locator('.answer')).toHaveText(/\p{Script=Devanagari}/u);
+  await expect(card(page)).toContainText(say.translated);
+  // A tap on the page only takes the card away.
   await page.touchscreen.tap(380, 200);
-  await expect(slip(page)).toBeHidden();
+  await expect(card(page)).toBeHidden();
   await onPage(page, 1);
+
+  // The answer is paid for once.
+  await page.route('**/sections/*/word', (route) => route.abort());
+  await word.tap({ position: { x: 120, y: 8 } });
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+});
+
+test('the first page that someone opens says how it works, once', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'en'));
+  await page.goto('/read/alice/101');
+  await expect(slip(page)).toContainText('Tap a word');
+  await (await Finger.on(page)).swipe(370, 40, 200);
+  await onPage(page, 2);
+  await expect(slip(page)).toBeHidden();
+  await page.reload();
+  await onPage(page, 2);
+  await expect(slip(page)).toBeHidden();
 });
 
 test('a whole book in another language, and one sentence of it in the original', async ({ page }) => {
   await open(page, 'alice/101');
-  await button(page, say.letters).click();
+  await tool(page, say.translate).click();
   await button(page, 'हिन्दी').click();
-  await page.keyboard.press('Escape');
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'hi');
   await expect(page.getByText(say.translated)).toBeVisible();
   await expect(page.getByText('Alice was beginning to get very tired')).toBeHidden();
 
   await (await Finger.on(page)).hold(page.locator('[data-b="0"] [data-s="0"]'));
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
   await button(page, say.original).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/^Alice was beginning to get very tired/);
-  await expect(button(page, /^What is/)).toBeHidden();
+  await expect(card(page).locator('.answer')).toHaveText(/^Alice was beginning to get very tired/);
 });
 
 test('a translation that fails can be tried again', async ({ page }) => {
   await open(page, 'alice/101');
   await page.route('**/sections/*/hi', (route) => route.abort());
-  await button(page, say.letters).click();
+  await tool(page, say.translate).click();
   await button(page, 'हिन्दी').click();
-  await page.keyboard.press('Escape');
   await expect(page.locator('.b-foot')).toContainText(trouble.offline[0]);
   await expect(page.getByText('Alice was beginning to get very tired')).toBeVisible();
   await page.unrouteAll();
@@ -345,7 +414,7 @@ test('a translation that fails can be tried again', async ({ page }) => {
 
 test('a translation only stands in its own chapter', async ({ page }) => {
   await open(page, 'alice/301');
-  await button(page, say.letters).click();
+  await tool(page, say.translate).click();
   await button(page, 'हिन्दी').click();
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'hi');
   await page.route('**/api/books/**', () => {}); // no answer
@@ -361,29 +430,31 @@ test('a translation only stands in its own chapter', async ({ page }) => {
 test('without money for translations the page says so, and asks nobody to try again', async ({ page }) => {
   await open(page, 'alice/101');
   await page.route('**/sections/*/hi', (route) => route.fulfill({ status: 429, json: { error: 'full' } }));
-  await button(page, say.letters).click();
+  await tool(page, say.translate).click();
   await button(page, 'हिन्दी').click();
-  await page.keyboard.press('Escape');
   await expect(page.locator('.b-foot')).toContainText(trouble.full[0]);
   await expect(button(page, trouble.again)).toBeHidden();
 });
 
-test('only what they asked last is answered', async ({ page }) => {
+test('only the word they tapped last is answered', async ({ page }) => {
   await open(page, 'alice/101');
   const { promise: wait, resolve: answer } = Promise.withResolvers<void>();
-  await page.route('**/sections/*/hi', async (route) => {
+  await page.route('**/sections/*/word', async (route) => {
+    if (route.request().postDataJSON().word !== 'beginning') return route.continue();
     await wait;
-    await route.continue();
+    await route.fulfill({ json: { meaning: 'too late' } });
   });
-  await (await Finger.on(page)).hold(page.getByText('Alice was beginning to get very tired'));
-  await button(page, say.translate).click();
-  await button(page, say.meaning('Alice')).click();
-  await expect(slip(page).locator('.answer')).toHaveAttribute('lang', 'en');
-  const late = page.waitForResponse('**/sections/*/hi');
+  const sentence = page.getByText('Alice was beginning to get very tired');
+  const asked = page.waitForRequest('**/sections/*/word');
+  await sentence.tap({ position: { x: 120, y: 8 } });
+  await asked;
+  await page.keyboard.press('Escape');
+  await sentence.tap({ position: { x: 190, y: 8 } });
+  await expect(card(page).locator('.meaning p:not(.waits)')).toBeVisible();
+  const late = page.waitForResponse('**/sections/*/word');
   answer();
   await late;
-  await page.waitForTimeout(200);
-  await expect(slip(page).locator('.answer')).toHaveAttribute('lang', 'en');
+  await expect(card(page)).not.toContainText('too late');
 });
 
 test('a book that is open in two tabs keeps the marks of both', async ({ page, context }) => {
@@ -391,14 +462,15 @@ test('a book that is open in two tabs keeps the marks of both', async ({ page, c
   for (const each of [page, other]) await open(each, 'alice/101');
   await page.bringToFront();
   await (await Finger.on(page)).hold(page.getByText('Alice was beginning to get very tired'));
-  await button(page, say.mark).click();
+  await button(page, `${say.highlight}: ${say.colours.haldi}`).click();
   await other.bringToFront();
   await other.keyboard.press('ArrowRight');
   await onPage(other, 2);
   await (await Finger.on(other)).hold(other.locator('[data-b="2"] [data-s="0"]'));
-  await button(other, say.mark).click();
+  await button(other, `${say.highlight}: ${say.colours.haldi}`).click();
   await page.reload();
-  await expect(page.locator('[data-marked]')).toHaveCount(2);
+  await tool(page, say.contents).click();
+  await expect(button(page, `${say.marks} (2)`)).toBeVisible();
 });
 
 test('a book that was removed in another tab is not opened again', async ({ page, context }) => {
@@ -430,28 +502,36 @@ test('a book that was removed in another tab is not opened again', async ({ page
 test('what we retold has its other language at once, and its own meanings', async ({ page }) => {
   await open(page, 'bade-bhai-sahab/1', 'hi');
   await page.route('/api/books/**', (route) => route.abort());
-  const { translate, tellIt } = words.hi.read;
+  const { translateIt, tellIt } = words.hi.read;
   const word = page.getByRole('button', { name: 'हाशियों' });
-  const meaning = page.getByText('पन्ने के किनारे');
+  const meaning = card(page).getByText('पन्ने के किनारे');
   await word.click();
   await expect(meaning).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(meaning).toBeHidden();
-  await word.click();
+  await word.press('Enter');
+  await expect(meaning).toBeInViewport({ ratio: 1 });
   await page.touchscreen.tap(20, 200);
   await expect(meaning).toBeHidden();
   await expect(button(page, tellIt)).not.toBeInViewport();
 
   await (await Finger.on(page)).hold(page.getByText('भाई साहब मुझसे पाँच साल बड़े हैं'));
-  await button(page, translate).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/^My brother is five years older than me/);
+  await button(page, translateIt).click();
+  await expect(card(page).locator('.answer')).toHaveText(/^My brother is five years older than me/);
+});
+
+test('any other word of what we retold can be asked about too', async ({ page }) => {
+  await open(page, 'bade-bhai-sahab/1', 'hi');
+  await (await Finger.on(page)).hold(page.getByText('भाई साहब मुझसे पाँच साल बड़े हैं'));
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[\p{Script=Devanagari} ]+$/u);
+  await expect(card(page).locator('.waits')).toHaveCount(0);
 });
 
 test('at night only the book is dark', async ({ page }) => {
   await open(page, 'alice/101');
-  await button(page, say.letters).click();
+  await tool(page, say.letters).click();
   await button(page, say.night).click();
-  await expect(page.locator('.b-words')).toHaveCSS('background-color', 'rgb(26, 31, 92)');
+  await expect(page.locator('.b-book')).toHaveCSS('background-color', 'rgb(26, 31, 92)');
   await button(page, places.books).click();
   await expect(heading(page, places.books)).toBeVisible();
   await expect(page.locator('.b-app')).toHaveCSS('background-color', 'rgb(205, 231, 248)');
@@ -471,7 +551,7 @@ test('the address follows the pages, and stays behind when the book is closed', 
 
 test('a section can be told without reading to its end', async ({ page }) => {
   await open(page, 'shatranj-ke-khiladi/101');
-  await button(page, say.contents).click();
+  await tool(page, say.contents).click();
   await slip(page).getByRole('button', { name: say.tellNow }).nth(1).click();
   await expect(page).toHaveURL('/tell/shatranj-ke-khiladi/102');
 });

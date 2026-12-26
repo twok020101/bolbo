@@ -10,7 +10,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 ## How it works
 
-1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn pages, mark sentences, fold a corner, and hold a sentence to see it in another language or to ask what a word means. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn leaves of paper, two pages at a time on a laptop. Tap a word to see what it means, drag over words to highlight or translate them, leave a bookmark, or read the whole page in another language. A book is cut into sections, and each one ends with your turn.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.

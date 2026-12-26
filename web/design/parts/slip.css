@@ -34,6 +34,19 @@
   }
 }
 
+/* On a laptop the book stays in sight: a slip is a sheet on one of its pages, below the word that opened it. */
+@container (min-width: 900px) and (min-height: 500px) {
+  .b-paper[data-at="top"] {
+    top: 16px;
+    right: 16px;
+    left: auto;
+    width: 400px;
+    max-height: calc(100% - 32px);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+}
+
 .b-choices {
   margin: 0;
   padding: 0;
