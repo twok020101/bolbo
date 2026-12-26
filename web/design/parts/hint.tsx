@@ -24,7 +24,7 @@ export function HintSlip({ onDone }: { onDone: () => void }) {
   const hasMouse = matchMedia('(hover: hover)').matches;
   return (
     <PaperSlip at="bottom" label={hint.title}>
-      <div class="b-hint">
+      <div class="b-how">
         <h2>{hint.title}</h2>
         <dl>
           {(hasMouse ? hint.mouse : hint.touch).map(([what, why]) => (
