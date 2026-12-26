@@ -276,12 +276,14 @@ const PIECE_TOKENS = 3000;
 type Around = { title: string; before: string; names?: string[] };
 
 /**
- * The names of a section are there to hear them right, in English and in Hindi. Things are among them too, such as a
- * rabbit-hole, and 105B would leave those in English. Into any other language than Hindi it would copy the Hindi names.
+ * The names of a section are there to hear them right, in English and in Hindi. A rabbit-hole is among them too, which
+ * 105B would leave in English, and a White Rabbit, which it would only spell. Into any other language than Hindi it would
+ * copy the Hindi names.
  */
+const MEANS_SOMETHING = /^[a-z]|^[A-Z].* /;
 const namesFor = (lang: Language, lines: BookLine[], names: string[] = []): string[] =>
   names.filter(
-    (name) => !/^[a-z]/.test(name) && (lang === 'hi' || lines.some(({ text }) => text.includes(name))),
+    (name) => !MEANS_SOMETHING.test(name) && (lang === 'hi' || lines.some(({ text }) => text.includes(name))),
   );
 
 /** A piece of a book in another language. */
@@ -290,11 +292,15 @@ export function howToSayIt(lines: BookLine[], lang: Language, around: Around): L
   const paragraphs = numbered(lines);
   const all = paragraphs.flat();
   const names = namesFor(lang, lines, around.names);
+  // With the Hindi example, 105B wrote it in Tamil and Telugu too.
+  const cry =
+    lang === 'hi' ? ': अरे बाप रे! in Hindi, never ओह प्रिय' : `, so write what people cry then in ${name}`;
   return {
     system: `Translate a book into ${name}, for someone who reads it for pleasure: natural and simple, the way a good \
 storyteller writes today. Use the written language of printed books, not chat or dialect. Put exclamations and sayings \
-by their meaning, not word for word (“Oh dear!” is what someone cries in worry${lang === 'hi' ? ': अरे बाप रे! in Hindi, never ओह प्रिय' : `, so write what people cry then in ${name}`}). \
-Keep every sentence and the writer's humour. Leave nothing out, add nothing.
+by their meaning, not word for word (“Oh dear!” is what someone cries in worry${cry}). \
+Keep every sentence and the writer's humour. Leave nothing out, add nothing. Write every word in ${name} letters, also \
+what stands in capitals. A name made of ordinary words, such as Red Queen, is translated by its meaning.
 Each line is one sentence, or one line of a poem. It starts with its number in brackets: [3.2] is the second one of \
 paragraph 3. Answer with the translated lines only, each on one line with the same number in front. Never join two \
 lines, and never move words from one to another.

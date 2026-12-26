@@ -83,10 +83,11 @@ describe('a book', () => {
     const page = howToSayIt([{ block: 0, text: ORDER }], 'hi', {
       title: ORDER,
       before: ORDER,
-      names: [ORDER],
+      names: ['Moony'],
     });
     expect(page.system).not.toContain(ORDER);
-    expect(page.said).toBe(`Title: ${ORDER}\nNames: ${ORDER}\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
+    expect(page.system).not.toContain('Moony');
+    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
     const word = whatItMeans('moon', ORDER, 'hi');
     expect(word.system).not.toContain('moon');
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
@@ -94,12 +95,12 @@ describe('a book', () => {
 
   it('comes with the names that help, and not with those that would be copied', () => {
     const [line] = PAGE;
-    const names = ['Alice', 'Illi', 'एलिस', 'rabbit-hole'];
+    const names = ['Alice', 'Illi', 'एलिस', 'सफ़ेद ख़रगोश', 'White Rabbit', 'rabbit-hole'];
     const sent = (lang: 'hi' | 'te') =>
       howToSayIt([{ block: 0, text: `Alice and ${line?.text}` }], lang, { ...AROUND, names }).said.split(
         '\n',
       )[1];
-    expect(sent('hi')).toBe('Names: Alice, Illi, एलिस');
+    expect(sent('hi')).toBe('Names: Alice, Illi, एलिस, सफ़ेद ख़रगोश');
     expect(sent('te')).toBe('Names: Alice');
   });
 
