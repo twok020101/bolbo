@@ -39,6 +39,10 @@ export function cutMp3(file: Uint8Array, from: number, secs: number): ArrayBuffe
   return first && last ? file.slice(first.at, last.at + last.bytes).buffer : new ArrayBuffer(0);
 }
 
+/** How long a clip from a service sounds, whatever stands around it. */
+export const secondsOfSound = (mp3: ArrayBuffer): number =>
+  soundIn(new Uint8Array(mp3)).reduce((sum, { secs }) => sum + secs, 0);
+
 /**
  * One MP3 that lasts `secs`, where each clip starts at its time, or as soon as the one before it is over. Null when there
  * is no sound in a clip, or another kind of sound than in the first one.

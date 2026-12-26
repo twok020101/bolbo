@@ -3,22 +3,23 @@ import type { Language } from '../../shared/languages.ts';
 import { SAMPLE } from '../../shared/limits.ts';
 import type { Subtitles, Telling, Word } from '../../shared/telling.ts';
 import { type TellingRow, today } from '../db/common.ts';
+import { aiVoiceOf } from '../db/people.ts';
 import { forgetVoices } from '../db/spending.ts';
 import { allowLikeness, rowOf } from '../db/tellings.ts';
 import type { Bindings } from '../env.ts';
 import { folder, readFile, readJson, removeVoices, writeOnce } from '../files.ts';
-import { cutMp3, joinMp3s } from '../mp3.ts';
+import { cutMp3, joinMp3s, secondsOfSound } from '../mp3.ts';
 import { paid, priceOfVoice } from '../paid/index.ts';
-import { speakLike } from '../paid/sarvam.ts';
+import { readAloud, speakLike } from '../paid/sarvam.ts';
 import type { Ticket } from '../paid/ticket.ts';
 import { Refused } from '../refused.ts';
-import { languageOf } from './language.ts';
+import { languageIn } from './language.ts';
 import { splitSentences, textOf } from './sentences.ts';
 import { isReadable, isToldIn, makeSubtitles } from './subtitles.ts';
 
 /**
  * A telling in another language, in a voice like its teller's. It says the captions, each at the time of the original,
- * so the puppets, the words and the music stay as they are.
+ * so the puppets, the words and the music stay as they are. An AI storyteller has the same Sarvam voice in every language.
  */
 
 /** In seconds. Single sentences sound worse, and get a shorter sample. Longer ones drift away from the puppets. */
@@ -30,16 +31,17 @@ const REST = 0.15;
 /** A Worker may wait for six replies at once. */
 const AT_ONCE = 6;
 
-/** Only their own voice, and only if they said so. A typed telling has Bolbo's voice. */
+/** Only if they said so, which `setLikeness` lets them do only for a voice of their own. */
 export const hasLikeness = (
   telling: Telling,
   { consent, likeness }: Pick<TellingRow, 'consent' | 'likeness'>,
-) => likeness > 0 && hasOwnVoice(telling) && isReadable(telling, consent);
+) => likeness > 0 && isReadable(telling, consent);
 
-/** False when it can't have one. Taking it back deletes the voices that were made. */
+/** False when it can't have one, such as a typed telling, which has Bolbo's voice. Taking it back deletes the voices that were made. */
 export async function setLikeness(env: Bindings, row: TellingRow, isAllowed: boolean): Promise<boolean> {
   const telling = await readJson(env.MEDIA, row.id, 'telling');
   if (!telling || !row.ms || !hasLikeness(telling, { ...row, likeness: LIKENESS })) return false;
+  if (!hasOwnVoice(telling) && !(await aiVoiceOf(env.DB, row.person_id))) return false;
   await allowLikeness(env.DB, row.id, isAllowed ? LIKENESS : 0);
   if (!isAllowed) await dropVoices(env, row.id);
   return true;
@@ -55,6 +57,8 @@ export async function makeVoice(env: Bindings, row: TellingRow, lang: Language):
   const telling = await readJson(env.MEDIA, row.id, 'telling');
   if (!telling || !hasLikeness(telling, row) || isToldIn(telling, lang)) throw new Refused('gone');
   const breaths = breathsOf(await makeSubtitles(env, row, lang), telling.audio.secs);
+  const letters = breaths.reduce((sum, { text }) => sum + text.length, 0);
+  const speaker = await aiVoiceOf(env.DB, row.person_id);
   const file = `voice-${lang}.mp3` as const;
   // Making the captions takes a while. Nothing of their voice goes out once they have taken it back.
   if (!(await isAllowed(env, row.id))) throw new Refused('gone');
@@ -64,12 +68,12 @@ export async function makeVoice(env: Bindings, row: TellingRow, lang: Language):
     {
       // It is for everyone, so three failures only stop it for today.
       name: `voice-${lang}:${today()}`,
-      price: priceOfVoice(breaths.reduce((sum, { text }) => sum + text.length, 0)),
+      // What an AI storyteller says too slowly is said once more.
+      price: priceOfVoice(letters, speaker ? 2 : 1),
       saved: async () => (await env.MEDIA.head(folder(row.id) + file)) && true,
       run: async (ticket) => {
-        const voice = await readFile(env.MEDIA, row.id, 'voice.mp3');
-        if (!voice) throw new Refused('gone');
-        const mp3 = await sayAll(ticket, breaths, new Uint8Array(voice), telling);
+        const say = speaker ? sayAs(ticket, speaker) : await sayLike(ticket, env, telling);
+        const mp3 = await sayAll(breaths, lang, telling.audio.secs, say);
         await writeOnce(env.MEDIA, row.id, file, mp3, 'audio/mpeg');
         return true;
       },
@@ -102,21 +106,46 @@ export function breathsOf({ words }: Pick<Subtitles, 'words'>, secs: number): Br
   }));
 }
 
-async function sayAll(ticket: Ticket, breaths: Breath[], voice: Uint8Array, { words, audio }: Telling) {
+/** One breath aloud. It has `most` seconds until the next one. */
+type Say = (text: string, language: string, most: number) => Promise<ArrayBuffer>;
+
+/** In a voice like the teller's. */
+async function sayLike(ticket: Ticket, env: Bindings, { id, words }: Telling): Promise<Say> {
+  const voice = await readFile(env.MEDIA, id, 'voice.mp3');
+  if (!voice) throw new Refused('gone');
+  return (text, language, time) => {
+    const most = Math.max(SAMPLE.least, time);
+    // From their first word on. Sarvam lets a clip be as long as its sample, whatever `most` says.
+    const sample = cutMp3(new Uint8Array(voice), words[0]?.s ?? 0, Math.min(SAMPLE.most, most));
+    if (!sample) throw new Refused('failed', 'their voice is not an MP3');
+    return speakLike(ticket, sample, { text, language, most });
+  };
+}
+
+/** Faster than this is hard to follow. */
+const FASTEST = 1.5;
+
+/** In the voice of an AI storyteller: once more, and faster, when it takes too long. */
+const sayAs =
+  (ticket: Ticket, speaker: string): Say =>
+  async (text, language, most) => {
+    const mp3 = await readAloud(ticket, text, language, { speaker });
+    const pace = secondsOfSound(mp3) / most;
+    if (pace <= 1) return mp3;
+    return readAloud(ticket, text, language, { speaker, pace: Math.min(FASTEST, Math.ceil(pace * 20) / 20) });
+  };
+
+async function sayAll(breaths: Breath[], lang: Language, secs: number, say: Say) {
   const clips: { at: number; mp3: ArrayBuffer }[] = [];
   const left = breaths.entries();
   const work = async () => {
     for (const [i, { text, at, until }] of left) {
-      const most = Math.max(SAMPLE.least, until - at - REST);
-      // From their first word on. Sarvam lets a clip be as long as its sample, whatever `most` says.
-      const sample = cutMp3(voice, words[0]?.s ?? 0, Math.min(SAMPLE.most, most));
-      if (!sample) throw new Refused('failed', 'their voice is not an MP3');
       // A sentence without a translation is said as it was.
-      clips[i] = { at, mp3: await speakLike(ticket, sample, { text, language: languageOf(text), most }) };
+      clips[i] = { at, mp3: await say(text, languageIn(lang, text), until - at - REST) };
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, work));
-  const mp3 = joinMp3s(clips, audio.secs);
+  const mp3 = joinMp3s(clips, secs);
   if (!mp3) throw new Refused('failed', 'no sound came back');
   return mp3;
 }

@@ -81,7 +81,7 @@ export type TellingView = {
   hearted: boolean;
   /** Its words can be shown in another language. */
   readable: boolean;
-  /** It can speak another language in a voice like its teller's, because they allowed it. */
+  /** It can speak another language: in a voice like its teller's, because they allowed it, or in that of an AI storyteller. */
   likeness: boolean;
   /** Only after this person has tapped the heart. */
   hearts?: number;

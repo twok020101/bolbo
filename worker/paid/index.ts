@@ -46,10 +46,10 @@ export const priceFor = (letters: number, tokens: number): Price => ({
   seconds: 6,
 });
 
-/** A voice in another language, at Rs 2 for 1,000 letters, with tax. The calls run side by side. */
-export const priceOfVoice = (letters: number): Price => ({
+/** A voice in another language, at Rs 2 for 1,000 letters, with tax. The calls run side by side, `times` at most. */
+export const priceOfVoice = (letters: number, times = 1): Price => ({
   purse: 'sarvam',
-  most: Math.ceil(letters / 4),
+  most: Math.ceil((letters * times) / 4),
   seconds: 35,
 });
 

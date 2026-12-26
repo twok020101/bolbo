@@ -19,7 +19,11 @@ const Allowing = z.object({ allowed: z.boolean() }) satisfies z.ZodType<Spending
 const Amount = z.int().min(0).max(1_000_000);
 const Resizing = z.object({ dayCap: Amount, totalCap: Amount }) satisfies z.ZodType<PotSize>;
 
-const AiTeller = z.object({ name: oneLine(NAME_LETTERS).min(1) });
+const AiTeller = z.object({
+  name: oneLine(NAME_LETTERS).min(1),
+  /** One of Sarvam's. */
+  voice: z.string().regex(/^[a-z_]{1,60}$/),
+});
 
 const done = (c: Context, ok: boolean) => (ok ? c.body(null, 204) : refuse(c, 'gone'));
 
@@ -93,8 +97,8 @@ admin.put('/testing', known, async (c) => {
 /** Whoever asks speaks as this AI storyteller from now on. For scripts/ai-tellers.ts, never for a browser someone uses. */
 admin.put('/tellers/:ai{[a-z-]{1,40}}', json(AiTeller), async (c) => {
   const token = randomToken(32);
-  const { name } = c.req.valid('json');
-  await becomeAiTeller(c.env.DB, { ai: c.req.param('ai'), name, tokenHash: await hashed(token) });
+  const { name, voice } = c.req.valid('json');
+  await becomeAiTeller(c.env.DB, { ai: c.req.param('ai'), name, voice, tokenHash: await hashed(token) });
   giveCookie(c, token);
   return c.body(null, 204);
 });

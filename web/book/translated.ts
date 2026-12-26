@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { TranslatedSection } from '../../shared/api.ts';
 import { type Block, type Book, chapterOf, nextSection, sentencesOf } from '../../shared/book.ts';
-import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
+import { isLanguage, type Language, PAGE_LANGUAGES } from '../../shared/languages.ts';
 import type { Lang } from '../../shared/story.ts';
 import { api } from '../api.ts';
 import { type Why, whyOf } from '../wait.ts';
@@ -12,7 +12,7 @@ import { useWaiting, withBook } from './sent.ts';
 /** The languages a book can be read in, its own first. */
 export function languagesOf(book: Book): string[] {
   if (!book.lang) return ['hi', 'en'];
-  return [book.lang, ...Object.keys(LANGUAGES).filter((lang) => lang !== book.lang)];
+  return [book.lang, ...PAGE_LANGUAGES.filter((lang) => lang !== book.lang)];
 }
 
 /** What someone who asks for a translation wants: their own language, or else the other one of the two. */
