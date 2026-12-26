@@ -96,6 +96,8 @@ for (const viewport of [
           });
           expect(room).toBe(sheet);
         }
+        // Without a width, Safari puts all of a chapter on one page. Chrome doesn't mind.
+        await expect(page.locator('.b-book > .b-leaves > .b-words')).not.toHaveCSS('column-width', 'auto');
         await turnTo(page, button(page, text.tellIt));
         await expect(button(page, text.tellIt)).toBeInViewport({ ratio: 1 });
         await expect(button(page, text.goOn)).toBeInViewport({ ratio: 1 });

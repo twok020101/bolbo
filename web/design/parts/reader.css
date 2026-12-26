@@ -101,7 +101,8 @@
   position: relative;
   height: 100%;
   padding: 0 var(--margin) 6px;
-  column-count: var(--pages);
+  /* The count decides. But Safari makes pages out of a single column only when it is told a width too. */
+  columns: 1px var(--pages);
   column-gap: calc(2 * var(--margin));
   column-fill: auto;
   background: none;
@@ -110,7 +111,7 @@
 .b-leaves > .b-words > * {
   padding-inline: 4px;
 }
-.b-leaves h1 {
+.b-leaves > .b-words h1 {
   padding-top: 6px;
 }
 @media (hover: hover) {

@@ -29,7 +29,7 @@
   .b-screen:has(> .b-family) {
     grid-template-rows: var(--top-line) auto auto minmax(0, 1fr);
   }
-  .b-screen > .b-family {
+  .b-screen:has(> .b-family) > .b-family {
     grid-row: 2 / -1;
     height: calc(100% - 40px);
   }
@@ -74,5 +74,10 @@
     grid-row: -2;
     align-content: end;
     justify-items: center;
+  }
+}
+@media (min-width: 1800px) and (min-height: 500px) {
+  .b-screen:has(> .b-family) > :is(.b-heading, .b-which, .b-fold) {
+    padding-right: var(--gutter);
   }
 }

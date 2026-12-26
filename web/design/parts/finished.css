@@ -58,7 +58,10 @@
 @media (min-width: 900px) and (min-height: 500px) {
   .b-screen:has(> :is(.b-finished, .b-family)) {
     display: grid;
-    grid-template: var(--top-line) minmax(0, 1fr) / minmax(0, 1fr) var(--page-side);
+    grid-template-columns: minmax(0, 1fr) var(--page-side);
+  }
+  .b-screen:has(> .b-finished) {
+    grid-template-rows: var(--top-line) minmax(0, 1fr);
   }
   .b-screen:has(> :is(.b-finished, .b-family)) > .b-top:not(.b-which) {
     grid-area: 1 / 1 / 2 / -1;
@@ -105,8 +108,7 @@
     width: min(100% - var(--from) - 32px, 768px);
     margin-left: var(--from);
   }
-  .b-screen:has(> .b-finished) > .b-under,
-  .b-screen:has(> .b-family) > :is(.b-heading, .b-which, .b-fold) {
+  .b-screen:has(> .b-finished) > .b-under {
     padding-right: var(--gutter);
   }
 }
