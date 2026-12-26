@@ -140,6 +140,20 @@ describe('a book', () => {
     expect(read(answer(lines, numbers))).toEqual(kept);
   });
 
+  it('is asked for again when a short English sentence was forgotten, but not a French one', () => {
+    const lines = ['Presently she began again.', 'Où est ma chatte?', 'ORANGE MARMALADE', LONG];
+    const page = howToSayIt(
+      lines.map((text, block) => ({ block, text })),
+      'hi',
+      AROUND,
+    );
+    const said = ['"Presently she began again."', lines[1], lines[2], HINDI[0]];
+    expect(page.read(said.map((line, i) => `[${i + 1}] ${line}`).join('\n'))).toEqual([
+      null,
+      ...said.slice(1),
+    ]);
+  });
+
   it('is not accepted when nothing of it is right', () => {
     expect(read('')).toBeNull();
     expect(read(HINDI.join('\n'))).toBeNull();
