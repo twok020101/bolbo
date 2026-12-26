@@ -17,7 +17,7 @@ import type { SectionText } from './section.ts';
  */
 
 /** Raised when the question changes, so that a page is translated again. */
-const EDITION = 3;
+const EDITION = 4;
 /** With more in one request, 105B begins to leave lines out. */
 const MOST_WORDS = 350;
 const MOST_BLOCKS = 12;

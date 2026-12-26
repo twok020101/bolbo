@@ -261,6 +261,10 @@ export type InTurn = (string | null)[];
 
 /** A cry, a sign or a few words of French may stay as they are. A longer line that does was forgotten. */
 const MAY_STAY = 6;
+/** So was a short sentence in plain English that came back as it was, such as “Presently she began again.” */
+const isForgotten = (line: string, said: string) =>
+  countWords(line) > 2 && /^[ -~“”‘’—]+$/.test(line) && lettersOf(said) === lettersOf(line);
+const lettersOf = (text: string) => text.replace(/\P{L}/gu, '');
 
 const saysIt = (line: string, said: string, lang: Language): boolean =>
   /\p{L}/u.test(said) &&
@@ -268,7 +272,7 @@ const saysIt = (line: string, said: string, lang: Language): boolean =>
   said.length <= line.length * 3 + 60 &&
   // Much shorter, and some of it went to another line.
   said.length * 4 >= line.length &&
-  (countWords(line) <= MAY_STAY || isWrittenIn(lang, said));
+  ((countWords(line) <= MAY_STAY && !isForgotten(line, said)) || isWrittenIn(lang, said));
 
 /** The most that `PRICE.translate` pays for. */
 const PIECE_TOKENS = 3000;
