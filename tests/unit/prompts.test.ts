@@ -57,7 +57,7 @@ it.each([true, false])('accepts one scene for every sentence, and nothing else (
 });
 
 describe('a book', () => {
-  const AROUND = { title: 'Alice', before: 'She fell.', names: ['ऐलिस'] };
+  const AROUND = { title: 'Alice', before: ['She fell.'], names: ['ऐलिस'] };
   const LONG = 'Alice was beginning to get very tired of sitting by her sister on the bank.';
 
   const PAGE = [
@@ -82,12 +82,12 @@ describe('a book', () => {
   it('is kept out of our instructions', () => {
     const page = howToSayIt([{ block: 0, text: ORDER }], 'hi', {
       title: ORDER,
-      before: ORDER,
+      before: [ORDER],
       names: ['Moony'],
     });
     expect(page.system).not.toContain(ORDER);
     expect(page.system).not.toContain('Moony');
-    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
+    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\n[0.1] ${ORDER}\n[1.1] ${ORDER}`);
     const word = whatItMeans('moon', ORDER, 'hi');
     expect(word.system).not.toContain('moon');
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
@@ -106,13 +106,18 @@ describe('a book', () => {
 
   it('is sent with a number for every sentence of every paragraph', () => {
     expect(system).toContain('Translate a book into Hindi');
-    expect(said.split('\n').slice(3)).toEqual(PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text}`));
+    expect(said.split('\n').slice(2)).toEqual([
+      '[0.1] She fell.',
+      ...PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text.replace('ORANGE MARMALADE', 'Orange Marmalade')}`),
+    ]);
     expect(tokens).toBeLessThan(450);
   });
 
   it('is read back line by line', () => {
     expect(read(answer())).toEqual(HINDI);
     expect(read(`Here it is:\n\n${answer().replaceAll('\n', '\n\n')}\n`)).toEqual(HINDI);
+    // What stands before the page is translated too, and left out.
+    expect(read(`[0.1] वह गिर गई।\n${answer()}`)).toEqual(HINDI);
     // All on one line, and a paragraph of one line by its own number.
     expect(read(answer().replaceAll('\n', ' ').replace('[2.1]', '[2]'))).toEqual(HINDI);
   });

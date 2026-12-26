@@ -284,7 +284,7 @@ function isAroundQuote(line: string, said: string, lang: Language): boolean {
 /** The most that `PRICE.translate` pays for. */
 const PIECE_TOKENS = 3000;
 
-type Around = { title: string; before: string; names?: string[] };
+type Around = { title: string; before: string[]; names?: string[] };
 
 /**
  * The names of a section are there to hear them right, in English and in Hindi. A rabbit-hole is among them too, which
@@ -299,15 +299,23 @@ const namesFor = (lang: Language, lines: BookLine[], names: string[] = []): stri
 
 /** When a piece began with this word, 105B gave the whole page back in English, in 5 of 10 tries. With the other, never. */
 const COPIED = /(?<=^\P{L}*)Presently\b/u;
+/** What stands in capitals, such as “DRINK ME”, often stayed in English. */
+const inSmallLetters = (text: string) =>
+  text.replace(/\b[A-Z]{2,}(?:[ -][A-Z]{2,})+\b/g, (words) =>
+    words.replace(/\B[A-Z]+/g, (letters) => letters.toLowerCase()),
+  );
 
 /**
- * A piece of a book in another language. Don't ask for every word in the letters of that language: then 105B only spells
- * short lines of talk, as in “फाइव अटेम्प्ट्स हैव बीन मेड”, and no check can see it.
+ * A piece of a book in another language. Don't ask for words or names in the letters of that language: then 105B only
+ * spells short lines of talk, as in “फाइव अटेम्प्ट्स हैव बीन मेड”, and no check here can see it.
  */
 export function howToSayIt(lines: BookLine[], lang: Language, around: Around): LinesQuestion<InTurn> {
   const { name } = LANGUAGES[lang];
   const paragraphs = numbered(lines);
-  const all = paragraphs.flat();
+  const [first, ...others] = paragraphs.flat();
+  // They are translated too, and nobody reads that. As words that only help, they came back in place of the first line.
+  const before = around.before.map((text, i) => ({ number: `0.${i + 1}`, text }));
+  const sent = first ? [...before, { ...first, text: first.text.replace(COPIED, 'Soon') }, ...others] : [];
   const names = namesFor(lang, lines, around.names);
   // With the Hindi example, 105B wrote it in Tamil and Telugu too.
   const cry =
@@ -321,14 +329,13 @@ Red Queen, is translated by its meaning.
 Each line is one sentence, or one line of a poem. It starts with its number in brackets: [3.2] is the second one of \
 paragraph 3. Answer with the translated lines only, each on one line with the same number in front. Never join two \
 lines, and never move words from one to another.
-What stands before the first number only helps you, so don't translate it: the title, the words just before these \
-lines, and names. Write those names and all others as they sound, in ${name} letters, the same every time.
+What stands before the first number only helps you, so don't translate it: the title and names. Write those names and \
+all others as they sound, the same every time.
 ${ONLY_A_BOOK}`,
     said: [
       `Title: ${around.title}`,
       names.length ? `Names: ${names.join(', ')}` : '',
-      around.before && `Before: ${around.before}`,
-      ...all.map(({ number, text }, i) => `[${number}] ${i ? text : text.replace(COPIED, 'Soon')}`),
+      ...sent.map(({ number, text }) => `[${number}] ${inSmallLetters(text)}`),
     ]
       .filter(Boolean)
       .join('\n'),
@@ -338,7 +345,7 @@ ${ONLY_A_BOOK}`,
       );
       return isWrittenIn(lang, said.join(' ')) ? said : null;
     },
-    tokens: tokensFor(lines.map(({ text }) => text)),
+    tokens: tokensFor(sent.map(({ text }) => text)),
   };
 }
 
