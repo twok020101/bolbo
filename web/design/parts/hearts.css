@@ -24,7 +24,7 @@
 
 /* On a laptop the paper reaches across the window, and the fold stands on its lower edge. */
 @media (min-width: 900px) and (min-height: 500px) {
-  .b-me > .b-heading {
+  .b-screen.b-me > .b-heading {
     padding: 32px var(--gutter) 0;
     background: var(--paper);
   }
@@ -64,7 +64,7 @@
     margin-left: 100px;
     margin-bottom: 40px;
   }
-  .b-me > .b-scroll:has(.b-asker) {
+  .b-screen.b-me > .b-scroll:has(.b-asker) {
     display: flex;
     flex: 1;
     flex-direction: column;

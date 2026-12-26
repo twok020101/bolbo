@@ -109,7 +109,8 @@ body[data-ground="ink"] {
 }
 
 /*
- * A laptop or a desktop. The whole window belongs to the screen, so that the wheel works everywhere, and what is on it is
+ * A laptop or a desktop. In the built app this file comes after the parts, in development before them: a part that says
+ * something else about a screen needs a stronger selector, such as `.b-screen.b-me`. The whole window belongs to the screen, so that the wheel works everywhere, and what is on it is
  * held to a grid. A screen that says nothing gets one column. `b-full` is for one that lays out the whole width itself.
  */
 @media (min-width: 900px) and (min-height: 500px) {
