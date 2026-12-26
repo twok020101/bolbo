@@ -232,8 +232,8 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-p
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-languages.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
-                          people-looks (who looks how)  poses (parts a sheet)  canvas (.ts)
+                          try-ai.ts  try-languages.ts  try-pages.ts  try-looks.ts  try-cast.ts  draw-people.ts,
+                          and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
@@ -256,7 +256,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
-| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. `PAGE_LANGUAGES` there says which ones a book offers |
+| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts` and `scripts/try-pages.ts` |
 | The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |

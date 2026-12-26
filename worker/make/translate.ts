@@ -17,7 +17,7 @@ import type { SectionText } from './section.ts';
  */
 
 /** Raised when the question changes, so that a page is translated again. */
-const EDITION = 2;
+const EDITION = 3;
 /** With more in one request, 105B begins to leave lines out. */
 const MOST_WORDS = 350;
 const MOST_BLOCKS = 12;
@@ -31,7 +31,9 @@ const AT_ONCE = 5;
 /** What stands on one line of a sentence, without the spaces around it. Only in a verse there are several. */
 const LINE = /\S(?:.*\S)?/g;
 /** The others, such as a row of stars, are the same in every language. So is what no writer would call a sentence. */
-const hasWords = (line: string) => /\p{L}/u.test(line) && line.length <= MOST_LETTERS;
+const hasWords = (line: string) => /\p{L}/u.test(line) && !NUMBER.test(line) && line.length <= MOST_LETTERS;
+/** Of a chapter, such as II. Alone on its line, 105B sometimes leaves it out. */
+const NUMBER = /^[IVXLC]+\.?$/;
 
 const linesOf = (blocks: string[][]): BookLine[] =>
   blocks.flatMap((sentences, block) =>
@@ -39,9 +41,6 @@ const linesOf = (blocks: string[][]): BookLine[] =>
       (sentence.match(LINE) ?? []).filter(hasWords).map((text) => ({ text, block })),
     ),
   );
-
-/** Among the names of a section are things such as a rabbit-hole, to hear them right. 105B would leave those in English. */
-const isName = (name: string) => !/^[a-z]/.test(name);
 
 function piecesOf(lines: BookLine[]): BookLine[][] {
   const pieces: BookLine[][] = [];
@@ -121,7 +120,7 @@ async function translatePiece(
   const question = howToSayIt(piece, lang, {
     title: book.title.en,
     before,
-    names: (await cueOf(work.env, book.id, n))?.names.filter(isName),
+    names: (await cueOf(work.env, book.id, n))?.names,
   });
   const name = `page-${lang}-${EDITION}-${await hashed(piece.map(({ text }) => text).join('\n'))}` as const;
   return askInTurn(

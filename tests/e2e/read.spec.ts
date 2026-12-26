@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import type { TellingView } from '../../shared/api.ts';
+import { LANGUAGES } from '../../shared/languages.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
 import { Finger, isSeen, turnTo } from './hands.ts';
@@ -475,6 +476,20 @@ test('a whole book in another language, and one sentence of it in the original',
   await expect(card(page).locator('.answer')).toHaveText(/^Alice was beginning to get very tired/);
 });
 
+test('a book can be read in every language', async ({ page }) => {
+  await open(page, 'alice/101');
+  await tool(page, say.translate).click();
+  await expect(slip(page).getByRole('button')).toHaveCount(Object.keys(LANGUAGES).length);
+  // On its side, a phone still shows all of them, also where the letters are wide and take three rows.
+  const upright = page.viewportSize() ?? { width: 390, height: 844 };
+  await page.setViewportSize({ width: 734, height: 290 });
+  await expect(slip(page).getByRole('button').last()).toBeInViewport({ ratio: 0.6 });
+  await page.setViewportSize(upright);
+  await button(page, 'ଓଡ଼ିଆ').click();
+  await expect(page.locator('.b-words')).toHaveAttribute('lang', 'od');
+  await expect(page.locator('[data-b="0"] [data-s="0"]')).toHaveText(/^\P{L}*\p{Script=Oriya}/u);
+});
+
 test('a translation that fails can be tried again', async ({ page }) => {
   await open(page, 'alice/101');
   await page.route('**/sections/*/hi', (route) => route.abort());
@@ -509,6 +524,17 @@ test('without money for translations the page says so, and asks nobody to try ag
   await button(page, 'हिन्दी').click();
   await expect(page.locator('.b-foot')).toContainText(trouble.full[0]);
   await expect(button(page, trouble.again)).toBeHidden();
+});
+
+test('a word at the side of a page can be tapped too', async ({ page }) => {
+  await open(page, 'alice/101');
+  const line = page.getByText('Alice was beginning to get very tired');
+  await line.tap({ position: { x: 30, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
+  await page.keyboard.press('Escape');
+  // Nothing comes before the first page, so its left edge has nothing to turn.
+  await line.tap({ position: { x: 4, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
 });
 
 test('only the word they tapped last is answered', async ({ page }) => {

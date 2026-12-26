@@ -83,13 +83,25 @@ describe('a book', () => {
     const page = howToSayIt([{ block: 0, text: ORDER }], 'hi', {
       title: ORDER,
       before: ORDER,
-      names: [ORDER],
+      names: ['Moony'],
     });
     expect(page.system).not.toContain(ORDER);
-    expect(page.said).toBe(`Title: ${ORDER}\nNames: ${ORDER}\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
+    expect(page.system).not.toContain('Moony');
+    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
     const word = whatItMeans('moon', ORDER, 'hi');
     expect(word.system).not.toContain('moon');
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
+  });
+
+  it('comes with the names that help, and not with those that would be copied', () => {
+    const [line] = PAGE;
+    const names = ['Alice', 'Illi', 'एलिस', 'सफ़ेद ख़रगोश', 'White Rabbit', 'rabbit-hole'];
+    const sent = (lang: 'hi' | 'te') =>
+      howToSayIt([{ block: 0, text: `Alice and ${line?.text}` }], lang, { ...AROUND, names }).said.split(
+        '\n',
+      )[1];
+    expect(sent('hi')).toBe('Names: Alice, Illi, एलिस, सफ़ेद ख़रगोश');
+    expect(sent('te')).toBe('Names: Alice');
   });
 
   it('is sent with a number for every sentence of every paragraph', () => {
@@ -139,6 +151,18 @@ describe('a book', () => {
     expect(short.read('[1.1] ஐயோ!\n[1.2] திரும்பி வா!')).toEqual(['ஐயோ!', 'திரும்பி வா!']);
     // Each may stay as it is, but not all of them.
     expect(short.read('[1.1] Oh dear!\n[1.2] Come back!')).toBeNull();
+  });
+
+  it('is read without English words in brackets, unless the writer has some', () => {
+    const cube = howToSayIt(
+      ['He drew a cube.', 'He drew a cube (a large one).'].map((text) => ({ block: 0, text })),
+      'pa',
+      AROUND,
+    );
+    expect(cube.read('[1.1] ਉਸਨੇ ਇੱਕ ਘਣ (cube) ਬਣਾਇਆ।\n[1.2] ਉਸਨੇ ਇੱਕ ਘਣ (ਵੱਡਾ) ਬਣਾਇਆ।')).toEqual([
+      'ਉਸਨੇ ਇੱਕ ਘਣ ਬਣਾਇਆ।',
+      'ਉਸਨੇ ਇੱਕ ਘਣ (ਵੱਡਾ) ਬਣਾਇਆ।',
+    ]);
   });
 
   it('never costs more than was set aside', () => {
