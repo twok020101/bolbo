@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Block, Book, Chapter } from '../shared/book.ts';
-import type { Person } from '../shared/story.ts';
+import type { Cue, Person } from '../shared/story.ts';
 import type { Ready } from '../worker/make/prepare.ts';
 
 const folderOf = (id: string) => `stories/${id}`;
@@ -11,6 +11,7 @@ const read = <T>(path: string): T | undefined =>
 
 export const readBook = (id: string) => read<Book>(`${folderOf(id)}/book.json`);
 export const readPeople = (id: string) => read<Person[]>(`${folderOf(id)}/people.json`) ?? [];
+export const readCue = (id: string, n: number) => read<Cue>(`${folderOf(id)}/cue-${n}.json`);
 export const readBlocks = (id: string, chapter: number): Block[] =>
   read<Chapter>(`${folderOf(id)}/chapter-${chapter}.json`)?.blocks ?? [];
 
