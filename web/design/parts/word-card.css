@@ -104,3 +104,46 @@
   font-size: 15px;
   color: var(--ink-soft);
 }
+
+/* Text at twice its size leaves half the width. */
+@container (max-width: 300px) {
+  .b-card-word .inside {
+    padding-inline: 8px;
+  }
+  .b-card-word .colours {
+    flex-wrap: wrap;
+  }
+  .b-card-word .colours > span {
+    flex: 1 0 100%;
+  }
+  .b-card-word .colours [data-colour] {
+    flex: 1 0 22%;
+    width: auto;
+  }
+  .b-card-word .b-pair {
+    flex-direction: column;
+  }
+  .b-card-word .b-pair > * {
+    flex: none;
+  }
+}
+
+/* A phone on its side is wide and low. */
+@container (max-height: 440px) {
+  .b-card-word {
+    width: min(440px, 100% - 16px);
+  }
+  .b-card-word .inside {
+    gap: 4px;
+    padding-block: 8px;
+  }
+  .b-card-word .meaning {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+  }
+  .b-card-word .meaning strong {
+    font-size: 21px;
+  }
+}

@@ -31,7 +31,6 @@
 }
 .b-flip .b-ribbon {
   top: calc(-1 * var(--air));
-  animation: none;
 }
 .b-flip .cut {
   position: absolute;

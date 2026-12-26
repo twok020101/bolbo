@@ -9,6 +9,8 @@ import { bare, trimmed } from './keywords.ts';
 import { withQuotes } from './quotes.ts';
 import { type SectionText, sentenceAt } from './section.ts';
 
+/** Raised when the question changes, so that a word is asked about again. */
+const EDITION = 2;
 /** A sentence that is longer than this is cut around the word. In letters. */
 const MOST_LETTERS = 1000;
 
@@ -31,7 +33,7 @@ export async function meaningOf(
 
   const { MEDIA } = work.env;
   const { id } = section.book;
-  const name = `word-${lang}-${await hashed(`${text}\n${asked}`)}` as const;
+  const name = `word-${lang}-${EDITION}-${await hashed(`${text}\n${asked}`)}` as const;
   const meaning = await askInTurn(
     work,
     name,

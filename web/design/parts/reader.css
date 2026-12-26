@@ -169,9 +169,11 @@
   width: 15px;
   height: 46px;
   background: var(--ribbon);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+  clip-path: polygon(0 var(--tucked, 0px), 100% var(--tucked, 0px), 100% 100%, 50% calc(100% - 8px), 0 100%);
   pointer-events: none;
   transform-origin: 50% 0;
+}
+.b-ribbon[data-new="true"] {
   animation: b-ribbon var(--t-enter) var(--e-flick);
 }
 @keyframes b-ribbon {
@@ -362,6 +364,11 @@
     right: 9px;
     width: 20px;
     height: 78px;
+  }
+  /* While a leaf turns over it, the ribbon doesn't show on the cover either. */
+  .b-flip ~ .b-ribbon,
+  .b-ribbon:has(~ .b-flip) {
+    --tucked: 9px;
   }
   .b-foot {
     width: 100%;

@@ -16,6 +16,8 @@ import type { SectionText } from './section.ts';
  * What 105B mixed up is a smaller piece of its own the next time, so asking again repeats only what failed.
  */
 
+/** Raised when the question changes, so that a page is translated again. */
+const EDITION = 2;
 /** With more in one request, 105B begins to leave lines out. */
 const MOST_WORDS = 350;
 const MOST_BLOCKS = 12;
@@ -37,6 +39,9 @@ const linesOf = (blocks: string[][]): BookLine[] =>
       (sentence.match(LINE) ?? []).filter(hasWords).map((text) => ({ text, block })),
     ),
   );
+
+/** Among the names of a section are things such as a rabbit-hole, to hear them right. 105B would leave those in English. */
+const isName = (name: string) => !/^[a-z]/.test(name);
 
 function piecesOf(lines: BookLine[]): BookLine[][] {
   const pieces: BookLine[][] = [];
@@ -116,9 +121,9 @@ async function translatePiece(
   const question = howToSayIt(piece, lang, {
     title: book.title.en,
     before,
-    names: (await cueOf(work.env, book.id, n))?.names,
+    names: (await cueOf(work.env, book.id, n))?.names.filter(isName),
   });
-  const name = `page-${lang}-${await hashed(piece.map(({ text }) => text).join('\n'))}` as const;
+  const name = `page-${lang}-${EDITION}-${await hashed(piece.map(({ text }) => text).join('\n'))}` as const;
   return askInTurn(
     work,
     name,

@@ -25,6 +25,8 @@ type Opened = {
   blocks: Block[];
   lang: string;
   size: number;
+  /** Where the bookmarks of this chapter are. */
+  bookmarks: Spot[];
   /**
    * The telling that brought someone here who has a page of their own in this book. That stays their place until they
    * read on past this section.
@@ -48,7 +50,7 @@ let left: { by: By; copy: HTMLElement; at: number } | undefined;
 const SOON = 1200;
 
 /** Lays out a chapter, turns its pages, and keeps the reader's place. `onTurned` is called when they left a page. */
-export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTurned: () => void) {
+export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: Opened, onTurned: () => void) {
   const chapter = chapterOf(part);
   const paper = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -61,6 +63,8 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
   const turning = useRef<Flip>(undefined);
   const hand = useRef<InHand>(undefined);
   const [leaf, setLeaf] = useState<Leaf>();
+  /** What can be seen under a leaf that a finger holds. */
+  const [under, setUnder] = useState<number>();
   /** Counts how often the words were laid out, for what is painted behind them. */
   const [laid, setLaid] = useState(0);
   const turned = useRef(onTurned);
@@ -79,6 +83,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     leaves.current?.show(now);
     const next = leaves.current?.leaf(now);
     setLeaf(next);
+    setUnder(undefined);
     return next?.spot ?? place.current;
   };
   const arrive = (now: number) => {
@@ -98,14 +103,26 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     setLaid((count) => count + 1);
   };
 
+  /** This place begins on the pages of this view, or they begin in the middle of it. */
+  const isAt = (here: Leaves, view: number, spot: Spot): boolean =>
+    here.isIn(view, spot) || compareSpots(here.leaf(view).spot, spot) === 0;
+
+  /** A view once more, with the bookmark that hangs in it. */
+  const copyOfView = (here: Leaves, view: number): HTMLElement => {
+    const copy = here.copy(view);
+    if (bookmarks.some((spot) => isAt(here, view, spot))) {
+      const ribbon = document.createElement('div');
+      ribbon.className = 'b-ribbon';
+      copy.append(ribbon);
+    }
+    return copy;
+  };
+
   /** Lays a leaf over two views, as if it had not been turned yet. The book under it is already on the other one. */
   const lift = (by: By, before: HTMLElement, after?: HTMLElement, corner?: number): Flip | undefined => {
     if (!paper.current) return;
     const isSpread = leaves.current?.isSpread() ?? false;
     const nothing = document.createElement('div');
-    // A bookmark hangs in the page they leave, and goes with it.
-    const ribbon = paper.current.querySelector('.b-ribbon')?.cloneNode();
-    if (ribbon) before.append(ribbon);
     const [front, back] = by > 0 ? [before, after ?? nothing] : [after ?? nothing, before];
     const flip = newFlip(
       paper.current,
@@ -122,7 +139,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     return flip;
   };
   const liftBetween = (here: Leaves, by: By, from: number, to: number, corner?: number) =>
-    lift(by, here.copy(from), here.copy(to), corner);
+    lift(by, copyOfView(here, from), copyOfView(here, to), corner);
 
   useLayoutEffect(() => {
     if (!scroller.current || !sheet.current || !behind.current) return;
@@ -131,7 +148,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     const before = left;
     left = undefined;
     if (before && performance.now() - before.at < SOON && !still())
-      lift(before.by, before.copy, leaves.current.copy(view.current))?.to(before.by > 0 ? 1 : 0);
+      lift(before.by, before.copy, copyOfView(leaves.current, view.current))?.to(before.by > 0 ? 1 : 0);
   }, [blocks, lang, size]);
 
   useEffect(() => {
@@ -179,7 +196,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
   const openBeside = (by: By) => {
     const here = leaves.current;
     if (!here || sectionsIn(book, chapter + by).length === 0) return;
-    left = { by, copy: here.copy(view.current), at: performance.now() };
+    left = { by, copy: copyOfView(here, view.current), at: performance.now() };
     open(chapter + by, by > 0 ? [0, 0] : THE_END);
   };
 
@@ -215,7 +232,8 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
       if (to !== undefined) {
         hand.current.flip = liftBetween(here, by, from, to, corner);
         here.show(to);
-      } else if (by > 0) hand.current.flip = lift(by, here.copy(from), undefined, corner);
+        setUnder(to);
+      } else if (by > 0) hand.current.flip = lift(by, copyOfView(here, from), undefined, corner);
     },
     /** `part` of a leaf's width. */
     move(part: number) {
@@ -236,7 +254,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
         return;
       }
       if (goes) arrive(to);
-      else leaves.current?.show(from);
+      else show(from);
       flip?.to(goes === by > 0 ? 1 : 0);
     },
   };
@@ -252,12 +270,14 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     turn,
     drag,
     leafWidth: () => (paper.current?.clientWidth ?? 1) / (leaves.current?.isSpread() ? 2 : 1),
-    /** The sentences that begin on the pages that are open. */
-    spots: (): Spot[] => leaves.current?.spotsIn(view.current) ?? [],
-    /** This place begins on the pages that are open. */
+    /** The sentences that begin on the pages that are open, or the one that is longer than they are. */
+    spots: (): Spot[] => {
+      const spots = leaves.current?.spotsIn(view.current) ?? [];
+      return spots.length === 0 && leaf?.page ? [leaf.spot] : spots;
+    },
+    /** This place is on the pages that can be seen. */
     isHere: (spot: Spot): boolean =>
-      leaf !== undefined &&
-      (compareSpots(leaf.spot, spot) === 0 || (leaves.current?.isIn(view.current, spot) ?? false)),
+      leaf !== undefined && leaves.current !== undefined && isAt(leaves.current, under ?? view.current, spot),
   };
 }
 

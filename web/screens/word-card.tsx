@@ -34,10 +34,14 @@ type Props = {
   onHighlight: (colour: Colour) => void;
   onRemove: () => void;
   onTake: (stretch: Stretch) => void;
+  /** The words have moved, and what was taken is on another page now. */
+  onLost: () => void;
   /** Before anything that our server has to do. */
   first: Consent['first'];
   paper: RefObject<HTMLElement | null>;
   sheet: RefObject<HTMLElement | null>;
+  /** Changes whenever the words were laid out again. */
+  laid: number;
 };
 
 /** What one can do with a word or with more: read what it means, highlight it, see its sentence in another language. */
@@ -46,7 +50,7 @@ export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove,
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
   return (
-    <Card label={word?.word ?? read.highlight} taken={taken} paper={rest.paper} sheet={rest.sheet}>
+    <Card {...rest} label={word?.word ?? read.highlight} taken={taken}>
       {word && <Meaning key={String(word.from)} {...rest} word={word} />}
       <div class="colours">
         <span>{read.highlight}</span>
@@ -73,15 +77,20 @@ export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove,
   );
 }
 
-/** Between the card and what it is about, and the least room it needs. In pixels. */
+/** Between the card and what it is about, and the room it likes to have. In pixels. */
 const [AWAY, ENOUGH] = [12, 250];
+/** Of the words, at most. */
+const LINE = 50;
 /** Between the card and the side of the page. */
 const SIDE = 8;
 
-type CardProps = Pick<Props, 'taken' | 'paper' | 'sheet'> & { label: string; children: ComponentChildren };
+type CardProps = Pick<Props, 'taken' | 'paper' | 'sheet' | 'laid' | 'onLost'> & {
+  label: string;
+  children: ComponentChildren;
+};
 
 /** Stands below what was taken, or above it where there is more room, so that it never covers it. */
-function Card({ label, taken, paper, sheet, children }: CardProps) {
+function Card({ label, taken, paper, sheet, laid, onLost, children }: CardProps) {
   const card = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!card.current || !paper.current || !sheet.current) return;
@@ -95,23 +104,26 @@ function Card({ label, taken, paper, sheet, children }: CardProps) {
         bottom: box.bottom + top - page.top,
       }))
       .filter((line) => line.right > 0 && line.left < page.width); // it may begin on the page before
+    if (lines.length === 0) return onLost();
     const highest = Math.min(...lines.map((line) => line.top));
     const lowest = Math.max(...lines.map((line) => line.bottom));
     const [above, below] = [highest - AWAY, page.height - lowest - AWAY];
-    const isBelow = below >= Math.min(ENOUGH, above);
+    // On a phone that lies on its side, one of the two is at least this high.
+    const enough = Math.min(ENOUGH, (page.height - LINE) / 2 - AWAY);
+    const isBelow = below >= Math.min(enough, above);
     // Most of the page is taken: the card lies over its end.
-    const room = Math.max(isBelow ? below : above, ENOUGH);
+    const room = Math.max(isBelow ? below : above, enough);
     const near = lines.find((line) => (isBelow ? line.bottom === lowest : line.top === highest));
     const middle = near ? (near.left + near.right) / 2 : page.width / 2;
     const { offsetWidth: width, style } = card.current;
     const from = Math.max(SIDE, Math.min(page.width - width - SIDE, middle - width / 2));
     style.left = `${from}px`;
     style.maxHeight = `${room - SIDE}px`;
-    style.top = isBelow ? `${page.height - Math.max(below, ENOUGH)}px` : 'auto';
-    style.bottom = isBelow ? 'auto' : `${page.height - Math.max(above, ENOUGH)}px`;
-    style.setProperty('--tip', `${Math.max(16, Math.min(width - 16, middle - from))}px`);
+    style.top = isBelow ? `${page.height - room}px` : 'auto';
+    style.bottom = isBelow ? 'auto' : `${page.height - room}px`;
     card.current.dataset.at = isBelow ? 'below' : 'above';
-  }, [taken]);
+    style.setProperty('--tip', `${Math.max(16, Math.min(width - 16, middle - from))}px`);
+  }, [taken, laid]);
   return (
     <aside class="b-card-word" ref={card} aria-label={label}>
       <div class="inside">{children}</div>

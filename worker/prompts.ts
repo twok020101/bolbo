@@ -383,7 +383,10 @@ export const meaningIn = (lang: Language) => `meaning_in_${LANGUAGES[lang].name.
 
 const MEANING_WORDS = 8;
 
-/** What does this word mean here? For a reader who has tapped it. */
+/**
+ * What does this word mean here? For a reader who has tapped it. Of five wordings that were tried on 18 hard words, this
+ * one did best with old Hindi: a word that could stand in its place makes 105B read the sentence before it answers.
+ */
 export function whatItMeans(
   word: string,
   sentence: string,
@@ -393,14 +396,18 @@ export function whatItMeans(
   return {
     system: `Someone who is reading a book doesn't know one word of a sentence. Say in ${name} what the word means in \
 this sentence, as a friend would whisper it: one to six easy words, never more than ${MEANING_WORDS}, on one line. \
+Many words have several meanings: say the one that makes sense with the rest of this sentence. The book can be a \
+hundred years old, so the word may be from old English, or from Urdu or Persian in a Hindi book: say what it meant \
+then. First find another word that could stand in its place in this sentence without changing what it says. \
 If the word is a name, say what kind of name it is. ${ONLY_A_BOOK}`,
     said: { sentence, word },
     answer: z.strictObject({
+      another_word_in_its_place: z.string().max(60),
       [meaningIn(lang)]: z
         .string()
         .refine((text) => isWrittenIn(lang, text) && countWords(text) <= MEANING_WORDS && text.length <= 120),
     }),
-    tokens: 100,
+    tokens: 140,
   };
 }
 
