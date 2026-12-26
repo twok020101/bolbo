@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 1 194 194" width="194" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Basket</title>
+  <path d="M34 92C34 -20 166 -20 166 92" stroke-width="22"/>
+  <path d="M34 92C34 -20 166 -20 166 92" stroke="#b77a42" stroke-width="11"/>
+  <path d="M20 100H180L162 188H38Z" fill="#cf9350"/>
+  <path d="M28 128H172M34 158H166M58 104 66 186M100 104V186M142 104 134 186" stroke="#7a4a25" stroke-width="7"/>
+  <path d="M20 100H180L162 188H38Z"/>
+  <path d="M10 86H190V110H10Z" fill="#b77a42"/>
+  <path d="M34 86 26 110M66 86 58 110M98 86 90 110M130 86 122 110M162 86 154 110" stroke-width="5"/>
+</svg>

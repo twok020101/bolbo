@@ -78,6 +78,8 @@ export function pictureOf(story: string, name: string): string {
   return (
     pictures[`../../stories/${owner}/pictures/${file}.webp`] ??
     puppets[`./puppets/${file}.webp`] ??
+    // In other clothes, someone still has the same shadow.
+    puppets[`./puppets/${file.replace(/_[bc](?=-)/, '')}.webp`] ??
     thingOf(file)
   );
 }

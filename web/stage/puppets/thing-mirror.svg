@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 134 214" width="134" height="214" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Mirror</title>
+  <path d="M56 138H84L80 200Q70 218 60 200Z" fill="#b8791f"/>
+  <ellipse cx="70" cy="76" rx="62" ry="70" fill="#efb43a"/>
+  <ellipse cx="70" cy="76" rx="44" ry="52" fill="#bcdde0"/>
+  <path d="M44 84 82 38M56 104 98 54" stroke="#fffaf0" stroke-width="9"/>
+  <circle cx="70" cy="15" r="7" fill="#c62a1e" stroke-width="4"/>
+  <path d="M62 160H78M62 176H78" stroke-width="5"/>
+</svg>

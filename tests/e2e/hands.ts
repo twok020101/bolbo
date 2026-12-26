@@ -30,6 +30,9 @@ export class Finger {
       touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
     });
 
+  down = (x: number, y = 400) => this.touch('touchStart', x, y);
+  up = () => this.touch('touchEnd');
+
   /** Rests on something, moves on to something else if there is that, and lets go. */
   async hold(from: Locator, to?: Locator) {
     const at = async (what: Locator): Promise<[number, number]> => {

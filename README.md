@@ -94,6 +94,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
+| `node scripts/dress-people.ts` | Gives every plain puppet its two other sets of clothes again, after one was drawn or changed. Free |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 | `node --env-file=.env scripts/try-looks.ts <folder>` | Scores how tellings decide what a video looks like, on real Sarvam. Costs under Rs 1. With the names of tellings after the folder it also draws them, 3 cents each |
 | `node --env-file=.env scripts/try-cast.ts <folder> stories/kabuliwala/part-1.json` | Draws two characters of a story that has no puppets yet. Costs about 2 cents |

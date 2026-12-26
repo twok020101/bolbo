@@ -10,6 +10,7 @@ import { howToCaption, type InTurn } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
+import { withQuotes } from './quotes.ts';
 import { between, splitSentences, spread, textOf } from './sentences.ts';
 
 /** A telling's captions in another language. 105B translates them once, for everyone who watches it. */
@@ -74,7 +75,7 @@ function timed(telling: Telling, sentences: Word[][][], answer: InTurn): Pick<Su
     for (const sentence of sentences[i] ?? []) {
       const said = hasWords(textOf(sentence)) && answers.next().value;
       const [start, end] = [sentence[0]?.s ?? 0, sentence.at(-1)?.e ?? 0];
-      words.push(...(said ? between(spread(said, start, end), start, end) : sentence));
+      words.push(...(said ? between(spread(withQuotes(said), start, end), start, end) : sentence));
     }
     return { from, to: words.length - 1, scene };
   });

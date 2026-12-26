@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -21 194 194" width="194" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bread</title>
+  <path d="M12 74C4 30 40 8 100 8S196 30 188 74C186 92 176 96 176 96V160H24V96S14 92 12 74Z" fill="#b5702c"/>
+  <path d="M12 74C4 30 40 8 100 8S196 30 188 74C186 86 180 90 176 94 150 76 50 76 24 94 20 90 14 86 12 74Z" fill="#cf9350"/>
+  <path d="M54 26 70 62M94 20 104 58M134 26 142 62" stroke="#f7e6bf" stroke-width="10"/>
+  <path d="M40 118Q100 106 160 118" stroke="#8a4f1c" stroke-width="6"/>
+</svg>

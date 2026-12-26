@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { type Actor, type Person, SHAPES, type Shape, type Stage } from '../../shared/story.ts';
-import { stageOf } from '../../worker/make/puppets.ts';
+import { pictureOf } from '../../web/stage/files.ts';
+import { CLOTHES, stageOf } from '../../worker/make/puppets.ts';
 
 const puppets = import.meta.glob<string>(
   ['../../web/stage/puppets/*.webp', '../../stories/*/pictures/p*.webp', '!../../**/*.shadow.webp'],
@@ -35,7 +36,10 @@ it.each(pairs)('$first and $second fit on the stage together', ({ first, second 
     doing: 'waits' as const,
   };
   const thing = { name: 'watch', words: ['watch'] };
-  const { scenes } = stageOf([casting, { ...casting, scene: 'there', thing }], ({ id }) => [id]);
+  const { scenes } = stageOf([casting, { ...casting, scene: 'there', thing }], ({ id }) => [id], [
+    casting.first,
+    casting.second,
+  ]);
   for (const actors of Object.values(scenes)) {
     const [a, b] = ['a', 'b'].map((id) => actors.find((actor) => actor.id === id));
     if (!a || !b) throw new Error('Someone is missing');
@@ -52,3 +56,37 @@ it.each(Object.entries(stages))('nobody in %s stands half off the stage', (file,
   for (const actor of people)
     expect(endOf(actor, story), `${actor.id} as ${actor.picture}`).toBeLessThanOrEqual(100);
 });
+
+const leaders = (stage: Stage) => Object.values(stage.scenes).map(([first]) => first?.picture);
+
+it('gives three men of a book different clothes, which each keeps', () => {
+  const men = ['a', 'b', 'c', 'd'].map((id) => person(id, 'man'));
+  const castings = ['c', 'b', 'a', 'd', 'b'].map((who, i) => ({
+    scene: `${i}`,
+    first: men.find(({ id }) => id === who) as Person,
+    doing: 'waits' as const,
+  }));
+  expect(leaders(stageOf(castings, ({ id }) => [id], men))).toEqual([
+    'man_c-stand',
+    'man_b-stand',
+    'man-stand',
+    'man-stand',
+    'man_b-stand',
+  ]);
+});
+
+it('changes the pose of someone who does the same again', () => {
+  const a = person('a', 'woman');
+  const castings = ['1', '2', '3'].map((scene) => ({ scene, first: a, doing: 'works' as const }));
+  expect(leaders(stageOf(castings, () => [], [a]))).toEqual(['woman-low', 'woman-stand', 'woman-low']);
+});
+
+it.each(SHAPES.flatMap((shape) => CLOTHES.map((clothes) => shape + clothes)))(
+  '%s is drawn in every pose',
+  (who) => {
+    for (const pose of ['stand', 'act', 'low']) {
+      expect(puppets).toHaveProperty([`../../web/stage/puppets/${who}-${pose}.webp`]);
+      expect(pictureOf('no-story', `${who}-${pose}.shadow`)).toContain(`-${pose}.shadow`);
+    }
+  },
+);

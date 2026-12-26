@@ -161,6 +161,28 @@ test('a section of a whole book becomes a video too', async ({ page }) => {
   await expect(page.getByText('Alice’s Adventures in Wonderland')).toBeVisible();
 });
 
+test('OK works at once, also when a slow connection answers late', async ({ page }) => {
+  await open(page, { section: 'alice/101' });
+  await tell(page);
+  // What the video asks first, whether they have a name, comes back only when they are typing it.
+  const isTyping = Promise.withResolvers<void>();
+  let asked = 0;
+  await page.route('/api/me', async (route) => {
+    if (route.request().method() === 'GET') asked++;
+    if (asked === 1) await isTyping.promise;
+    await route.continue();
+  });
+  await button(page, 'Skip').click();
+  await button(page, 'Everyone').click();
+  await page.getByLabel('Post as').fill('Asha');
+  const late = page.waitForResponse('/api/me');
+  isTyping.resolve();
+  await (await late).finished();
+  await page.evaluate(() => new Promise(requestAnimationFrame)); // the page has read it
+  await button(page, 'OK').click();
+  await expect(page).toHaveURL('/me');
+});
+
 test('without a microphone they type, and Bolbo reads it', async ({ page }) => {
   await open(page);
   await page.evaluate(() => {

@@ -212,7 +212,8 @@ it('reads loudness from one digit for every 0.1 s', () => {
 
 /** Puppets and things that worker/make/puppets.ts names. Until someone draws them, the words have the stage. */
 const isShared = (name: string) =>
-  name.startsWith('thing-') || SHAPES.some((shape) => new RegExp(`^${shape}-(stand|act|low)$`).test(name));
+  name.startsWith('thing-') ||
+  SHAPES.some((shape) => new RegExp(`^${shape}(_[bc])?-(stand|act|low)$`).test(name));
 
 describe.each(files)('%s', (file, stage) => {
   const folder = file.slice(0, file.lastIndexOf('/'));

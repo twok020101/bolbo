@@ -8,6 +8,7 @@ import { type BookLine, howToSayIt, type InTurn } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
+import { withQuotes } from './quotes.ts';
 import type { SectionText } from './section.ts';
 
 /**
@@ -86,7 +87,8 @@ export async function translateSection(
   const inOrder = lines.values();
   const put = (text: string) => {
     const line = hasWords(text) && inOrder.next().value;
-    return (line && said.get(line)) || text;
+    const translated = line && said.get(line);
+    return translated ? withQuotes(translated) : text;
   };
   const left = lines.filter((line) => !said.has(line)).map(({ block }) => section.from[0] + block);
   return {

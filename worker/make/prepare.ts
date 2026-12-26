@@ -206,7 +206,7 @@ export async function prepareSection(
     names: namesFor(here, text, people),
     scenes: scenes.map(({ id, when }, i): SceneWords => ({ id, when, keywords: keywords[i] ?? [] })),
   };
-  return { cue, stage: stageOf(castings, (person) => wordsFor(person, here)) };
+  return { cue, stage: stageOf(castings, (person) => wordsFor(person, here), people) };
 }
 
 type Scene = { id: string; when: string; casting: Casting };

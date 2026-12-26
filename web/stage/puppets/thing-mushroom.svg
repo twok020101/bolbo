@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 194 194" width="194" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Mushroom</title>
+  <path d="M78 96C82 130 74 160 66 178 78 194 122 194 134 178 126 160 118 130 122 96Z" fill="#f7e6bf"/>
+  <path d="M88 120Q90 150 84 172" stroke="#d8bb85" stroke-width="7"/>
+  <path d="M8 104C8 44 50 8 100 8S192 44 192 104C160 120 40 120 8 104Z" fill="#c62a1e"/>
+  <path d="M30 110C60 122 140 122 170 110 150 130 50 130 30 110Z" fill="#e0c08a" stroke-width="5"/>
+  <circle cx="98" cy="42" r="17" fill="#fffaf0" stroke-width="5"/>
+  <circle cx="52" cy="76" r="14" fill="#fffaf0" stroke-width="5"/>
+  <circle cx="146" cy="74" r="15" fill="#fffaf0" stroke-width="5"/>
+  <circle cx="100" cy="90" r="9" fill="#fffaf0" stroke-width="5"/>
+</svg>

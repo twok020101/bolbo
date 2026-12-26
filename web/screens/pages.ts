@@ -18,6 +18,9 @@ import { still } from '../stage/motion.ts';
 
 /** What the screen of an open book does with its pages. */
 
+/** We never saw it turn two pages with one swipe, so nothing about its scrolling changes under a finger. */
+const IS_IOS = CSS.supports('-webkit-touch-callout', 'none');
+
 type Opened = {
   book: Book;
   part: number;
@@ -90,7 +93,11 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
       turned.current();
     };
     box.addEventListener('scroll', onScroll, { passive: true });
-    return () => box.removeEventListener('scroll', onScroll);
+    const noMoreFingers = IS_IOS ? undefined : holdUnderFinger(box, here);
+    return () => {
+      box.removeEventListener('scroll', onScroll);
+      noMoreFingers?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -139,6 +146,31 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     isHere: (spot: Spot): boolean =>
       leaf !== undefined &&
       (compareSpots(leaf.spot, spot) === 0 || (leaves.current?.isOn(page.current, spot) ?? false)),
+  };
+}
+
+/** Until a swipe has ended. The end of the one before can come when the finger is down again. */
+function holdUnderFinger(box: HTMLElement, leaves: Leaves): () => void {
+  let isDown = false;
+  const listeners = {
+    touchstart() {
+      isDown = true;
+      leaves.hold();
+    },
+    touchend() {
+      isDown = false;
+    },
+    touchcancel() {
+      isDown = false;
+    },
+    scrollend() {
+      if (!isDown) leaves.letGo();
+    },
+  };
+  const each = Object.entries(listeners);
+  for (const [name, listener] of each) box.addEventListener(name, listener, { passive: true });
+  return () => {
+    for (const [name, listener] of each) box.removeEventListener(name, listener);
   };
 }
 

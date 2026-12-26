@@ -51,7 +51,7 @@ flowchart LR
 | It is made tellable | `scripts/prepare-book.ts` asks 105B who is in the book, what happens in each scene, how to begin and what to ask. Code places the people and things on the stage. Every part of an answer is checked against the text, and has a fallback. The questions are the weakest part: read them |
 | Someone brings an EPUB | The browser opens it, and keeps it in IndexedDB. Reading needs no server. Files that are locked, broken or far too big are refused with a reason, before they can harm the phone |
 | They want to tell or translate it | One question, once for each book: may Bolbo have its text? After a no they are still on their page. After a yes the phone sends the list of chapters, then the chapter they need, then the others behind their back |
-| A section of it is told for the first time | The server prepares only that section, in about 5 s: 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. No picture is paid for |
+| A section of it is told for the first time | The server prepares only that section, in 7 to 8 s (26 December, before people were asked for at the same time as the kind): 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. The second and third man of a book wear other colours than the first, and someone who leads two scenes in a row changes their pose, or at least how they move. No picture is paid for |
 | It is read | The last place, the marks and the folded corners stay on the phone. The address follows the page, and one press of back is the shelf |
 | Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
 | A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
@@ -220,7 +220,7 @@ stories/<name>/
   music.mp3         (D)   from scripts/make-music.ts, cut so that it loops
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  make-music.ts
+scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-people.ts  make-music.ts
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
                           try-ai.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
@@ -249,6 +249,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
+| The clothes of the plain puppets | `scripts/dress-people.ts` |
 | How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>` |
 | When a box may take the focus | `web/design/parts/keyboard.ts` |
 | What is seen before the app has loaded | `index.html`: the sky and the name. `vite.config.ts` puts the stylesheets last |
