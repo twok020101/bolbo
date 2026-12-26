@@ -14,7 +14,7 @@ import { keyOf, resultsIn } from './looks.ts';
 import { likeness, type Script, type Teller, withoutMarks } from './tellers.ts';
 
 const FLASH = 'bulbul:v4-flash';
-/** Another model of Sarvam's for the voices can be named in .env. All but Flash act what the marks say. */
+/** Another voice model of Sarvam's can be named in front of the command. Not in .env, which is uploaded. All but Flash act what the marks say. */
 const MODEL = process.env.STORY_VOICE_MODEL || FLASH;
 
 /** A line is said again when less than this of it was heard, three times at most. The best one stays. */

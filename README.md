@@ -103,7 +103,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/draw-people.ts <folder>` | Draws the people of the whole books and a plain puppet for every shape, 30 sheets. Costs about 27 cents and stops at 40. With names after the folder, such as `alice-p1`, it draws only those again. Then look at `<folder>/people.png` |
 | `node scripts/add-book.ts <file.epub> <id>` | Puts a whole book on the shelf, to be read. Describe the book in the script first. Free |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
-| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL` in `.env` chooses another voice model |
+| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
