@@ -106,7 +106,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
 | `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
-| `node --env-file=.env scripts/try-pages.ts <folder> [language]` | Tries every language on the first page of three books, with the real Sarvam. Costs about Re 1 |
+| `node --env-file=.env scripts/try-pages.ts <folder> [language] [section] [x10]` | Translates five sections of the books with the real Sarvam, as the app does, and counts what went wrong. Costs about Rs 6 for every language, or name a few, a section such as `alice-102`, or how many times |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys

@@ -261,10 +261,6 @@ export type InTurn = (string | null)[];
 
 /** A cry, a sign or a few words of French may stay as they are. A longer line that does was forgotten. */
 const MAY_STAY = 6;
-/** So was a short sentence in plain English that came back as it was, such as “Presently she began again.” */
-const isForgotten = (line: string, said: string) =>
-  countWords(line) > 2 && /^[ -~“”‘’—]+$/.test(line) && lettersOf(said) === lettersOf(line);
-const lettersOf = (text: string) => text.replace(/\P{L}/gu, '');
 
 const saysIt = (line: string, said: string, lang: Language): boolean =>
   /\p{L}/u.test(said) &&
@@ -272,12 +268,23 @@ const saysIt = (line: string, said: string, lang: Language): boolean =>
   said.length <= line.length * 3 + 60 &&
   // Much shorter, and some of it went to another line.
   said.length * 4 >= line.length &&
-  ((countWords(line) <= MAY_STAY && !isForgotten(line, said)) || isWrittenIn(lang, said));
+  (countWords(line) <= MAY_STAY || isWrittenIn(lang, said) || isAroundQuote(line, said, lang));
+
+const QUOTE = /[“‘]((?:[^“”‘’]|’(?=\p{L}))+)[”’]/gu;
+/**
+ * Holmes looks at the grammar of an English sentence, so that one stays. What somebody says has fewer words around it,
+ * and has to be translated.
+ */
+function isAroundQuote(line: string, said: string, lang: Language): boolean {
+  const quotes = [...line.matchAll(QUOTE)].map(([, quote = '']) => quote.replace(/[.,!?]$/, ''));
+  const around = (text: string) => quotes.reduce((rest, quote) => rest.replace(quote, ''), text);
+  return countWords(around(line)) > MAY_STAY && isWrittenIn(lang, around(said));
+}
 
 /** The most that `PRICE.translate` pays for. */
 const PIECE_TOKENS = 3000;
 
-type Around = { title: string; before: string; names?: string[] };
+type Around = { title: string; before: string[]; names?: string[] };
 
 /**
  * The names of a section are there to hear them right, in English and in Hindi. A rabbit-hole is among them too, which
@@ -290,11 +297,25 @@ const namesFor = (lang: Language, lines: BookLine[], names: string[] = []): stri
     (name) => !MEANS_SOMETHING.test(name) && (lang === 'hi' || lines.some(({ text }) => text.includes(name))),
   );
 
-/** A piece of a book in another language. */
+/** When a piece began with this word, 105B gave the whole page back in English, in 5 of 10 tries. With the other, never. */
+const COPIED = /(?<=^\P{L}*)Presently\b/u;
+/** What stands in capitals, such as “DRINK ME”, often stayed in English. */
+const inSmallLetters = (text: string) =>
+  text.replace(/\b[A-Z]{2,}(?:[ -][A-Z]{2,})+\b/g, (words) =>
+    words.replace(/\B[A-Z]+/g, (letters) => letters.toLowerCase()),
+  );
+
+/**
+ * A piece of a book in another language. Don't ask for words or names in the letters of that language: then 105B only
+ * spells short lines of talk, as in “फाइव अटेम्प्ट्स हैव बीन मेड”, and no check here can see it.
+ */
 export function howToSayIt(lines: BookLine[], lang: Language, around: Around): LinesQuestion<InTurn> {
   const { name } = LANGUAGES[lang];
   const paragraphs = numbered(lines);
-  const all = paragraphs.flat();
+  const [first, ...others] = paragraphs.flat();
+  // They are translated too, and nobody reads that. As words that only help, they came back in place of the first line.
+  const before = around.before.map((text, i) => ({ number: `0.${i + 1}`, text }));
+  const sent = first ? [...before, { ...first, text: first.text.replace(COPIED, 'Soon') }, ...others] : [];
   const names = namesFor(lang, lines, around.names);
   // With the Hindi example, 105B wrote it in Tamil and Telugu too.
   const cry =
@@ -303,19 +324,18 @@ export function howToSayIt(lines: BookLine[], lang: Language, around: Around): L
     system: `Translate a book into ${name}, for someone who reads it for pleasure: natural and simple, the way a good \
 storyteller writes today. Use the written language of printed books, not chat or dialect. Put exclamations and sayings \
 by their meaning, not word for word (“Oh dear!” is what someone cries in worry${cry}). \
-Keep every sentence and the writer's humour. Leave nothing out, add nothing. Write every word in ${name} letters, also \
-what stands in capitals. A name made of ordinary words, such as Red Queen, is translated by its meaning.
+Keep every sentence and the writer's humour. Leave nothing out, add nothing. A name made of ordinary words, such as \
+Red Queen, is translated by its meaning.
 Each line is one sentence, or one line of a poem. It starts with its number in brackets: [3.2] is the second one of \
 paragraph 3. Answer with the translated lines only, each on one line with the same number in front. Never join two \
 lines, and never move words from one to another.
-What stands before the first number only helps you, so don't translate it: the title, the words just before these \
-lines, and names. Write those names and all others as they sound, in ${name} letters, the same every time.
+What stands before the first number only helps you, so don't translate it: the title and names. Write those names and \
+all others as they sound, the same every time.
 ${ONLY_A_BOOK}`,
     said: [
       `Title: ${around.title}`,
       names.length ? `Names: ${names.join(', ')}` : '',
-      around.before && `Before: ${around.before}`,
-      ...all.map(({ number, text }) => `[${number}] ${text}`),
+      ...sent.map(({ number, text }) => `[${number}] ${inSmallLetters(text)}`),
     ]
       .filter(Boolean)
       .join('\n'),
@@ -325,7 +345,7 @@ ${ONLY_A_BOOK}`,
       );
       return isWrittenIn(lang, said.join(' ')) ? said : null;
     },
-    tokens: tokensFor(lines.map(({ text }) => text)),
+    tokens: tokensFor(sent.map(({ text }) => text)),
   };
 }
 
