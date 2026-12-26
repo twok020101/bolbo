@@ -33,10 +33,12 @@ export const choicesFor = (telling: Telling): Choice[] => [
     .filter((lang) => !isToldIn(telling, lang)),
 ];
 
-export function choiceFor(telling: Telling, app: Lang, chosen?: Choice): Choice {
-  const wanted = chosen ?? app;
-  return wanted !== AS_TOLD && isToldIn(telling, wanted) ? AS_TOLD : wanted;
-}
+/** A telling isn't translated into its own language. */
+export const choiceIn = (telling: Telling, wanted: Choice): Choice =>
+  wanted !== AS_TOLD && isToldIn(telling, wanted) ? AS_TOLD : wanted;
+
+export const choiceFor = (telling: Telling, app: Lang, chosen?: Choice): Choice =>
+  choiceIn(telling, chosen ?? app);
 
 const asked = new Map<string, Promise<Subtitles>>();
 

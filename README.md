@@ -14,7 +14,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
-5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet. The voice is the teller's own, and the words under it are in the language of whoever watches. If the teller allows it, a video can also speak another language in a voice like theirs, always labelled as an AI voice.
+5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet. The voice is the teller's own, and the words under it are in the language of whoever watches. If the teller allows it, a video can also speak another language in a voice like theirs, always labelled as an AI voice. Every video can be read in 11 languages: Hindi, English, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi and Odia. The AI storytellers also speak all of them.
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
@@ -52,6 +52,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
+| Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
@@ -104,6 +105,7 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/add-book.ts <file.epub> <id>` | Puts a whole book on the shelf, to be read. Describe the book in the script first. Free |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
 | `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
+| `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys

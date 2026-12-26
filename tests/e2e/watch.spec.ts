@@ -1,6 +1,7 @@
 import { type APIRequestContext, expect, type Locator, type Page, request, test } from '@playwright/test';
 import type { Feed } from '../../shared/api.ts';
 import { likenessWords } from '../../shared/consent.ts';
+import { LANGUAGES } from '../../shared/languages.ts';
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
 
@@ -551,6 +552,43 @@ test.describe('a voice like the teller’s', () => {
     await link(page, say.language).click();
     await expect(link(page, say.asTold)).toBeVisible();
     await expect(link(page, say.allow)).toHaveCount(0);
+  });
+});
+
+test.describe('an AI storyteller', () => {
+  let ids: string[] = [];
+  test.beforeAll(async ({ baseURL }, { project }) => {
+    const browser = await request.newContext();
+    const kabir = await new Person(browser, baseURL ?? '').joinAsAi(`e-two-e-${project.name}`, 'Kabir AI');
+    const told = { secs: 8, voice: 'own', audience: 'everyone' } as const;
+    ids = [await kabir.tell(told), await kabir.tell({ ...told, part: 2 })];
+    await kabir.allowVoice(...ids);
+  });
+
+  test('speaks every language, and goes on in the one that was chosen', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (sent) => asked.push(`${sent.method()} ${new URL(sent.url()).pathname}`));
+    await open(page, `/t/${ids[0]}`, ids.slice(1));
+    await lands(page, 'Kabir AI');
+    await link(page, say.language).click();
+    const languages = reel(page).getByRole('group', { name: say.watchIn }).getByRole('button');
+    // It was told in Hindi, so that is the first one.
+    await expect(languages).toHaveCount(Object.keys(LANGUAGES).length);
+    await expect(languages.first()).toHaveAttribute('aria-pressed', 'true');
+    await choose(page, 'বাংলা');
+    await expect.poll(() => asked).toContain(`GET /api/media/${ids[0]}/voice-bn`);
+    await expect(reel(page).locator('.b-cap')).toHaveAttribute('lang', 'bn');
+    await expect(reel(page).locator('.b-byline')).toContainText(say.ai);
+    // The next one is made before it arrives.
+    await expect.poll(() => asked).toContain(`GET /api/media/${ids[1]}/voice-bn`);
+
+    // Only the voice goes back. The words stay in Bengali.
+    await link(page, say.language).click();
+    await choose(page, say.firstVoice);
+    await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
+    await expect(reel(page).locator('.b-cap')).toHaveAttribute('lang', 'bn');
+    await link(page, say.language).click();
+    await expect(languages.first()).toHaveAttribute('aria-pressed', 'true');
   });
 });
 

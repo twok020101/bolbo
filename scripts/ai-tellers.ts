@@ -14,7 +14,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { MakeTelling, TellingView } from '../shared/api.ts';
-import { CONSENT } from '../shared/consent.ts';
+import { CONSENT, LIKENESS } from '../shared/consent.ts';
 import { ANSWER_PIECE } from '../shared/limits.ts';
 import type { Telling, Thing } from '../shared/telling.ts';
 import { keyOf } from './looks.ts';
@@ -76,9 +76,9 @@ async function send(cookie: string, method: string, path: string, { json, mp3, h
 }
 
 /** The cookie with which the app knows this storyteller. */
-async function become({ ai, name }: Teller): Promise<string> {
+async function become({ ai, name, voice }: Teller): Promise<string> {
   const headers = { 'x-admin-key': keyOf('ADMIN_KEY') };
-  const reply = await send('', 'PUT', `/admin/tellers/${ai}`, { json: { name }, headers });
+  const reply = await send('', 'PUT', `/admin/tellers/${ai}`, { json: { name, voice }, headers });
   return reply.headers.getSetCookie()[0]?.split(';', 1)[0] ?? '';
 }
 
@@ -101,6 +101,7 @@ async function post(
   const telling: Telling = await (await send(cookie, 'POST', `${to}/make`, { json: made })).json();
   if (!telling.thing) console.log('  The answer has no thing to draw');
   await send(cookie, 'PUT', `${to}/voice`, { mp3: voice });
+  await send(cookie, 'PUT', `${to}/likeness`, { json: { version: LIKENESS } });
   return (await send(cookie, 'PATCH', to, { json: { audience: 'everyone' } })).json();
 }
 
