@@ -93,7 +93,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm run build` | Builds the app and makes the types that `check` needs |
 | `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
-| `npm run e2e` | The whole app in a phone-sized browser with a made-up microphone. The first time, run `npx playwright install chromium` |
+| `npm run e2e` | The whole app in a phone-sized browser, and what is different on a laptop, with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
 | `node scripts/dress-people.ts` | Gives every plain puppet its two other sets of clothes again, after one was drawn or changed. Free |

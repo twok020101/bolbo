@@ -1,15 +1,17 @@
 import { useRef, useState } from 'preact/hooks';
 import type { MyTelling } from '../../shared/api.ts';
 import { removeAll } from '../book/sent.ts';
+import { Asker } from '../design/parts/asker.tsx';
 import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { HeartsRow } from '../design/parts/hearts.tsx';
-import { OtherLang } from '../design/parts/lang.tsx';
+import { OtherLangBelow } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Tile, Tiles } from '../design/parts/tile.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
-import { myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
+import { useWide } from '../design/parts/wide.ts';
+import { firstPart, myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { newHearts, sawHearts, useLang } from '../session.ts';
 import { partName, titleOf } from '../stories.ts';
@@ -38,7 +40,7 @@ export function Me() {
   };
 
   return (
-    <section class="b-screen">
+    <section class="b-screen b-full b-me">
       <Places now="me" />
       <Heading>{text.title}</Heading>
       <div class="b-scroll">
@@ -65,6 +67,7 @@ export function Me() {
 
 function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAll: () => void }) {
   const lang = useLang();
+  const wide = useWide();
   const text = words[lang];
   const [last] = ownStories(tellings);
   const next = nextPart(ownStories(tellings));
@@ -102,6 +105,7 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
           <p>{text.me.waiting(last.asks, partName(next.story, next.part, lang))}</p>
         )}
       </HeartsRow>
+      {wide && !tellings.length && <Asker {...firstPart()} />}
       <Tiles>
         {family[0] && (
           <Tile
@@ -134,7 +138,7 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
         {last && !family[0] && (
           <TextButton onClick={() => go({ at: 'family' })}>{text.family.title}</TextButton>
         )}
-        <OtherLang />
+        <OtherLangBelow />
         {tellings.length > 0 && <TextButton onClick={onDeleteAll}>{text.me.deleteAll}</TextButton>}
       </Quiet>
     </>

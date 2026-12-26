@@ -244,7 +244,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | A story's words, question or key words, or what happened so far | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
 | Where a section ends | `shared/sections.ts`, before the book is added |
 | What a book is asked, and in which words | `worker/prompts/book.ts`; `worker/make/prepare.ts` puts the answers together |
-| Bringing or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |
+| Bringing, dropping or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |
 | When and how an own book is sent, and removed again | `web/book/sent.ts`; the question before it is in `web/design/parts/consent.tsx`, its words in `web/words.ts` |
 | What makes a section of an own book tellable, only for reading or only for family | `worker/make/tellable.ts`; what Prism is asked is `isItForTelling` in `worker/prompts/book.ts` |
 | How an EPUB becomes a book | `web/book/epub.ts` and what it uses. `scripts/add-book.ts` runs the same code |
@@ -272,6 +272,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
 | What the app itself says, in both languages | `web/words.ts` |
 | How one part of a screen looks | the part of that name in `web/design/parts/` |
+| How it looks on a laptop | the end of the same stylesheet; sizes in `web/design/tokens.css`. `web/design/parts/wide.ts` says whether the window is wide, for what is another element there |
+| What the space bar does while telling | `useSpace` in `web/design/parts/voice.tsx` |
 | Where Close and Back lead | `leave` in `web/route.ts` |
 | When a recording is too short, and what follows each failure | `web/screens/steps.ts` |
 | How the kite flies | `web/design/parts/flight.ts` |

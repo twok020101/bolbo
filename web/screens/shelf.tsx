@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { type Book, sectionOf } from '../../shared/book.ts';
+import { type Book, chapterOf, sectionOf, sentencesOf } from '../../shared/book.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { forgetBook, keptIn, lastBook } from '../book/kept.ts';
 import { removeBook, useOwnBooks } from '../book/library.ts';
@@ -7,13 +7,14 @@ import { isSent, unsend } from '../book/sent.ts';
 import { Books, BookTile, OpenBookRow } from '../design/parts/books.tsx';
 import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
-import { OtherLang } from '../design/parts/lang.tsx';
+import { OtherLangBelow } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { TryAgain } from '../design/parts/trouble.tsx';
+import { useWide } from '../design/parts/wide.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { bookOf, minutesFor, sectionName, shelf, shortestFirst, wordsIn } from '../stories.ts';
+import { bookOf, minutesFor, sectionName, shelf, shortestFirst, useText, wordsIn } from '../stories.ts';
 import { useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 import { Bring } from './bring.tsx';
@@ -28,6 +29,7 @@ export function Shelf() {
   const own = useOwnBooks();
   const [removing, setRemoving] = useState<Book>();
   const work = useWork();
+  const wide = useWide();
 
   const all = shortestFirst([...shelf, ...(own ?? [])]);
   const last = lastBook();
@@ -48,7 +50,7 @@ export function Shelf() {
     );
 
   return (
-    <section class="b-screen b-shelf">
+    <section class="b-screen b-full b-shelf">
       <Places now="books" />
       <Heading>{text.places.books}</Heading>
       {work.why ? (
@@ -75,7 +77,9 @@ export function Shelf() {
             place={reading ? sectionName(reading, placeIn(reading), lang) : timeFor(first, text)}
             fold={reading ? text.read.goOn : text.shelf.start}
             onOpen={() => open(first)}
-          />
+          >
+            {wide && <Peek key={first.id} book={first} />}
+          </OpenBookRow>
         )}
         <h2>{text.shelf.all}</h2>
         <Books>
@@ -93,12 +97,34 @@ export function Shelf() {
             </BookTile>
           ))}
         </Books>
-        <Bring onBrought={open} />
+        <Bring off={removing !== undefined} onBrought={open} />
         <Quiet>
-          <OtherLang />
+          <OtherLangBelow />
         </Quiet>
       </div>
     </section>
+  );
+}
+
+/** The sentence they stopped at, on the other page of the open book. For someone new it is the first one. */
+function Peek({ book }: { book: Book }) {
+  const lang = useLang();
+  const n = placeIn(book);
+  const text = useText(book, chapterOf(n), lang);
+  if (typeof text !== 'object') return null;
+  const [from, sentence] = keptIn(book.id).at ?? sectionOf(book, n)?.from ?? [0, 0];
+  // A place can be a heading. Then the words after it.
+  const at = text.blocks.findIndex((block, i) => i >= from && block.k === 'p');
+  const block = text.blocks[at];
+  if (!block) return null;
+  const said = sentencesOf(block)
+    .slice(at === from ? sentence : 0)
+    .join('')
+    .trim();
+  return (
+    <p class="peek" lang={book.lang ?? lang}>
+      {said}
+    </p>
   );
 }
 

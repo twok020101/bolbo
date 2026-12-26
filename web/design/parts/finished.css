@@ -53,3 +53,60 @@
   flex: none;
   margin-inline: -12px;
 }
+
+/* A laptop: the video on the left, and the paper with what may be done on the right. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-screen:has(> :is(.b-finished, .b-family)) {
+    display: grid;
+    grid-template: var(--top-line) minmax(0, 1fr) / minmax(0, 1fr) var(--page-side);
+  }
+  .b-screen:has(> :is(.b-finished, .b-family)) > .b-top:not(.b-which) {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .b-screen > :is(.b-finished, .b-family) {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    justify-self: center;
+    width: min(100% - 80px, (100vh - var(--top-line) - 56px) * 0.8);
+    height: calc(100% - 56px);
+    margin: 16px 0 0;
+    overflow: hidden;
+    border-radius: var(--radius-paper);
+  }
+  .b-screen:has(> .b-finished) > .b-under {
+    position: static;
+    grid-area: 2 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    padding: 0 48px 12vh;
+    background: var(--paper);
+  }
+  .b-under h1 {
+    font: var(--w-title);
+  }
+  .b-under .b-beside {
+    margin-bottom: 20px;
+  }
+  .b-under .b-beside h1 {
+    flex-basis: 100%;
+  }
+  .b-under .b-btn {
+    min-height: 64px;
+    padding-inline: 8px;
+    font-size: 20px;
+  }
+}
+@media (min-width: 1800px) and (min-height: 500px) {
+  .b-screen > :is(.b-finished, .b-family) {
+    width: min(100% - var(--from) - 32px, 768px);
+    margin-left: var(--from);
+  }
+  .b-screen:has(> .b-finished) > .b-under,
+  .b-screen:has(> .b-family) > :is(.b-heading, .b-which, .b-fold) {
+    padding-right: var(--gutter);
+  }
+}

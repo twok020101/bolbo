@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api.ts';
+import { Asker } from '../design/parts/asker.tsx';
 import { Button, TextButton } from '../design/parts/buttons.tsx';
 import { FamilyFilms } from '../design/parts/family.tsx';
 import { Heading } from '../design/parts/heading.tsx';
+import { HeartsRow } from '../design/parts/hearts.tsx';
 import { Notice } from '../design/parts/notice.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
+import { useWide } from '../design/parts/wide.ts';
 import { withYou } from '../film.ts';
 import { useFamilyLink } from '../link.ts';
 import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
@@ -39,6 +42,7 @@ export function Family() {
   const [asking, setAsking] = useState(false);
   const renewing = useWork();
   const link = useFamilyLink();
+  const wide = useWide();
 
   // They come back from WhatsApp, and someone may have answered.
   useEffect(() => {
@@ -64,9 +68,27 @@ export function Family() {
   const note = link.note ?? (sent[shown]?.review === 'removed' ? text.me.short.hidden : who);
   const calm = films.length > 0 && !asking;
 
+  // On a laptop it looks like You before anything was told.
+  if (wide && value && !films.length) {
+    return (
+      <section class="b-screen b-full b-me">
+        <Places inside="me" />
+        <Heading>{text.family.title}</Heading>
+        <HeartsRow
+          fold={text.readIt(partName(next.story, next.part, lang))}
+          onFold={() => go({ at: 'read', ...next })}
+        >
+          <p>{text.family.none.what}</p>
+          <p>{text.family.none.now}</p>
+        </HeartsRow>
+        <Asker {...next} />
+      </section>
+    );
+  }
+
   return (
     <section class="b-screen">
-      <Places />
+      <Places inside="me" />
       <Heading
         note={calm ? note : undefined}
         aside={calm && <TextButton onClick={() => setAsking(true)}>{text.family.newLink}</TextButton>}

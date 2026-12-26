@@ -35,3 +35,23 @@
   display: block;
   font-weight: 800;
 }
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-tiles {
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+    gap: var(--gap);
+    padding: 40px var(--gutter);
+  }
+  .b-tile .lbl {
+    font-size: 17px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-tile .lbl {
+    text-underline-offset: 4px;
+  }
+  .b-tile:hover .lbl {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}

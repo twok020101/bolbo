@@ -16,29 +16,81 @@
   align-content: center;
   background: var(--sky);
 }
-.b-wide .right {
-  overflow-y: auto;
-  background: var(--paper);
-}
-/* A column that is laid from the bottom also starts at the bottom, whatever loads later. */
-.b-wide .right[data-from="end"] {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.b-wide .right[data-from="start"] > div {
-  animation: b-page-in var(--t-enter) var(--e-flick);
+
+/* On a laptop the line stays above both, and the book lies beside the reels. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-wide {
+    grid-template: var(--top-line) minmax(0, 1fr) / minmax(0, 1fr) auto;
+  }
+  .b-wide .left {
+    display: contents;
+  }
+  .b-wide .b-top {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .b-wide .left > :not(.b-top) {
+    grid-area: 2 / 1;
+  }
+  .b-wide .right {
+    display: flex;
+    grid-area: 2 / 2;
+    flex-direction: column;
+    align-items: center;
+    width: var(--page-side);
+    padding-right: var(--from);
+    min-height: 0;
+    background: var(--paper);
+  }
+  .b-wide .right > .b-flap {
+    flex: none;
+  }
+  .b-wide .open {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--crease) transparent;
+  }
+  .b-wide .open:focus-visible {
+    outline: 0;
+    box-shadow: none;
+  }
+  /* The words go on under this line. */
+  .b-wide .open:not(:has(.closed)) {
+    border-bottom: 2px solid var(--crease);
+    margin-bottom: 20px;
+  }
+  .b-wide .open > div {
+    padding: 8px max(0px, (100% - 480px) / 2) 24px;
+  }
+  /* A column that is laid from the bottom also starts at the bottom, whatever loads later. */
+  .b-wide .open[data-from="end"] {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .b-wide .open > div {
+    animation: b-page-in var(--t-enter) var(--e-flick);
+  }
+  /* It tells nothing yet. */
+  .b-wide .closed {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    padding: max(32px, 14vh) 40px 32px;
+    font: 800 20px / 1.4 var(--font-ui);
+    text-align: center;
+  }
+  .b-wide .closed .b-cover {
+    width: min(240px, 30vh);
+  }
+  .b-wide .closed .plate {
+    display: none;
+  }
 }
 @keyframes b-page-in {
   from {
-    transform: translateY(60px);
+    transform: translateY(24px);
     opacity: 0;
-  }
-}
-.b-wide .right .b-flap {
-  margin-top: 36px;
-}
-@media (min-width: 900px) and (min-height: 500px) {
-  .b-wide:has(> .right) {
-    grid-template-columns: minmax(0, 1fr) 440px;
   }
 }

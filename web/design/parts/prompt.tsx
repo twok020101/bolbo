@@ -11,6 +11,9 @@ export const Prompt = ({ children, sub }: { children: ComponentChildren; sub?: C
   </div>
 );
 
+/** All that is asked. On a laptop it stands beside what listens, and on a phone above it. */
+export const Ask = ({ children }: { children: ComponentChildren }) => <div class="b-ask">{children}</div>;
+
 /** More than this would be reading, not telling. */
 const MOST = 3;
 

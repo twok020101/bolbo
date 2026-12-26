@@ -7,7 +7,7 @@ import { TextButton } from '../design/parts/buttons.tsx';
 import { AnswerCard } from '../design/parts/card.tsx';
 import { useConsent } from '../design/parts/consent.tsx';
 import { LineField } from '../design/parts/line.tsx';
-import { Foot, Prompt } from '../design/parts/prompt.tsx';
+import { Ask, Foot, Prompt } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { VoiceButton } from '../design/parts/voice.tsx';
 import { useLang } from '../session.ts';
@@ -72,12 +72,14 @@ export function Answer({ story, part, forFamily, thing, answered, offline, onSai
   const showCard = answer?.said !== undefined && thing !== null;
 
   return (
-    <section class="b-screen">
+    <section class="b-screen b-full b-say">
       <Closer onClose={onClose} />
-      <Prompt sub={note ?? (forFamily && text.onlyFamily)}>{question}</Prompt>
-      {typing && !answer && question && (
-        <LineField label={question} hint={text.hint} letters={ANSWER_LETTERS} {...typing} onLine={inTap} />
-      )}
+      <Ask>
+        <Prompt sub={note ?? (forFamily && text.onlyFamily)}>{question}</Prompt>
+        {typing && !answer && question && (
+          <LineField label={question} hint={text.hint} letters={ANSWER_LETTERS} {...typing} onLine={inTap} />
+        )}
+      </Ask>
       <Asker story={story} part={part} answered={answer !== undefined}>
         {showCard && <AnswerCard said={typed ?? '…'} thing={thing} />}
       </Asker>

@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { Closer } from './top.tsx';
 import './finished.css';
 
-/** The finished video, edge to edge, and under it what may be done with it. */
+/** The finished video, edge to edge, and under it what may be done with it. On a laptop that is beside it. */
 export const Finished = ({
   video,
   children,

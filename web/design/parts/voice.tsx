@@ -33,6 +33,9 @@ export function VoiceButton({ children, onClick, disabled, away, voice, hint }: 
     };
   }, [voice]);
 
+  const canPress = !disabled && !away;
+  useSpace(canPress ? onClick : undefined);
+
   return (
     <div class="b-spot" data-away={away}>
       <button type="button" class="b-voice" ref={button} disabled={disabled} onClick={onClick}>
@@ -41,6 +44,29 @@ export function VoiceButton({ children, onClick, disabled, away, voice, hint }: 
       {hint}
     </div>
   );
+}
+
+/** In milliseconds. A second press sooner than this was not meant to end what the first one began. */
+const APART = 1000;
+
+/** The space bar does the same, wherever the focus is, unless it means something there. */
+function useSpace(act?: () => void) {
+  const latest = useRef(act);
+  latest.current = act;
+  useEffect(() => {
+    let last = Number.NEGATIVE_INFINITY;
+    const press = (event: KeyboardEvent) => {
+      const isBusy =
+        event.target instanceof Element && event.target.closest('button, input, textarea, dialog');
+      if (event.key !== ' ' || isBusy || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      if (event.repeat || event.timeStamp - last < APART || !latest.current) return;
+      last = event.timeStamp;
+      latest.current();
+    };
+    addEventListener('keydown', press);
+    return () => removeEventListener('keydown', press);
+  }, []);
 }
 
 /** One thing from the story, for someone who has stopped talking. `gone`: the voice is back. Not every part has one. */

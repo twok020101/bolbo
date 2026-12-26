@@ -14,14 +14,15 @@ type Props = {
   onOpen: () => void;
 };
 
-/** The book they are in, on a sheet of paper that is folded where it goes on. */
+/** The book they are in, on a sheet of paper that is folded where it goes on. `children` is what its other page says. */
 export function OpenBookRow({
   book,
   writer,
   place,
   fold,
   onOpen,
-}: Omit<Props, 'time'> & { place: string; fold: string }) {
+  children,
+}: Omit<Props, 'time'> & { place: string; fold: string; children?: ComponentChildren }) {
   return (
     <div class="b-now">
       <button type="button" onClick={onOpen}>
@@ -32,6 +33,7 @@ export function OpenBookRow({
           <small>{place}</small>
         </span>
       </button>
+      {children}
       <Flap onClick={onOpen}>{fold}</Flap>
     </div>
   );
@@ -50,7 +52,9 @@ export const BookTile = ({
 }: Props & { children?: ComponentChildren }) => (
   <li>
     <button type="button" onClick={onOpen}>
-      <Cover book={book} />
+      <span class="hinge">
+        <Cover book={book} />
+      </span>
       {writer && !isPlain(book) && <small>{writer}</small>}
       <small>{time}</small>
     </button>
