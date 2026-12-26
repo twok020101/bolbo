@@ -35,6 +35,7 @@ async function bring(page: Page, lang = 'en') {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript((consent) => {
     localStorage.setItem('bolbo-lang', 'en');
+    localStorage.setItem('bolbo-hint', 'seen');
     localStorage.setItem('bolbo-consent', consent);
   }, String(CONSENT));
   await page.goto('/books');
@@ -162,7 +163,7 @@ test('whoever says no goes on reading, and nothing leaves the phone', async ({ p
   await expect(yes(page)).toBeHidden();
   await expect(page).toHaveURL(`/read/${id}/101`);
 
-  await button(page, say.letters).click();
+  await button(page, say.translate).click();
   await button(page, 'हिन्दी').click();
   await expect(yes(page)).toBeVisible();
   await page.keyboard.press('Escape');
@@ -172,10 +173,13 @@ test('whoever says no goes on reading, and nothing leaves the phone', async ({ p
   await expect(slip(page)).toBeHidden();
 
   const line = page.getByText('Asha took the lamp and left the house.').first();
-  await (await Finger.on(page)).hold(line);
-  await button(page, say.translate).click();
+  const asha = async () => (await Finger.on(page)).hold(line);
+  const card = page.getByRole('complementary', { name: 'Asha' });
+  await asha();
+  await button(page, say.translateIt).click();
   await button(page, say.send.no).click();
-  await expect(slip(page).locator('.answer')).toBeHidden();
+  await expect(card.locator('.answer')).toBeHidden();
+  await expect(button(page, say.meaning('Asha'))).toBeVisible();
 
   // The address of the screen for telling is no way around it.
   await page.goto(`/tell/${id}/101`);
@@ -184,12 +188,12 @@ test('whoever says no goes on reading, and nothing leaves the phone', async ({ p
   expect(sent).toEqual([]);
 
   // One yes is for all of it.
-  await (await Finger.on(page)).hold(line);
+  await asha();
   await button(page, say.meaning('Asha')).click();
   await button(page, say.send.yes).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/[a-z]/i);
-  await button(page, say.translate).click();
-  await expect(slip(page).locator('.answer')).toHaveText(/\p{Script=Devanagari}/u);
+  await expect(card.locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+  await button(page, say.translateIt).click();
+  await expect(card.locator('.answer')).toHaveText(/\p{Script=Devanagari}/u);
 });
 
 test('a connection that breaks off goes on where it was, and sends nothing twice', async ({ page }) => {
@@ -301,7 +305,7 @@ test('a book that leaves the shelf leaves our server, and its videos keep their 
 
 test('after “Delete everything” they are asked again', async ({ page }) => {
   await bring(page);
-  await button(page, say.letters).click();
+  await button(page, say.translate).click();
   await button(page, 'हिन्दी').click();
   await button(page, say.send.yes).click();
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'hi');

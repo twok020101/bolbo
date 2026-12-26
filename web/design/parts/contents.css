@@ -1,8 +1,5 @@
-.b-paper h2 {
-  font: 800 19px / 1.4 var(--font-ui);
-}
-.b-list + h2 {
-  margin-top: 20px;
+.b-choices + :is(.b-list, .b-none) {
+  margin-top: 10px;
 }
 .b-list {
   margin: 0;
@@ -35,6 +32,21 @@
   quotes: none;
   font: 400 18px / 1.5 var(--font-story);
 }
+.b-list li > .kept {
+  align-items: center;
+  justify-content: flex-start;
+}
+.b-list .kept .b-icon {
+  flex: none;
+  align-self: flex-start;
+}
+.b-list .kept > i {
+  flex: none;
+  align-self: stretch;
+  width: 8px;
+  margin: 2px 8px;
+  border-radius: var(--radius-round);
+}
 .b-list b {
   font-weight: 800;
   margin-right: 6px;
@@ -56,4 +68,8 @@
 .b-list .tell .b-text {
   flex: none;
   margin-left: auto;
+}
+.b-list .kept > i {
+  background: var(--marker);
+  border: 1px solid var(--ink);
 }

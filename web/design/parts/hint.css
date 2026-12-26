@@ -1,0 +1,34 @@
+.b-hint {
+  display: grid;
+  gap: 12px;
+}
+.b-hint h2 {
+  font: 800 19px / 1.4 var(--font-ui);
+}
+.b-hint dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.b-hint dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.b-hint dt {
+  font-weight: 800;
+}
+.b-hint dd {
+  margin: 0;
+}
+/* On a laptop it is a note on the right page, not half of the book. */
+@container (min-width: 900px) and (min-height: 500px) {
+  .b-paper:has(> .b-hint) {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    width: 380px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+}

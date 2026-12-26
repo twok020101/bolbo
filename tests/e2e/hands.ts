@@ -31,6 +31,7 @@ export class Finger {
     });
 
   down = (x: number, y = 400) => this.touch('touchStart', x, y);
+  move = (x: number, y = 400) => this.touch('touchMove', x, y);
   up = () => this.touch('touchEnd');
 
   /** Rests on something, moves on to something else if there is that, and lets go. */

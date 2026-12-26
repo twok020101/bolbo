@@ -116,7 +116,14 @@ export type TranslatedSection = {
 };
 
 /** A word that a reader tapped. The numbers of its block and sentence are those in the chapter. */
-export type AskWord = { block: number; sentence: number; word: string; lang: Language };
+export type AskWord = {
+  block: number;
+  sentence: number;
+  word: string;
+  lang: Language;
+  /** The language of the page they read. Without it, the book's own. */
+  page?: string;
+};
 /** One line of at most 8 words, in the language that was asked for. */
 export type WordMeaning = { meaning: string };
 

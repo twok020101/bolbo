@@ -58,3 +58,9 @@ export function bitsOf({ t, s = [0], em = [], words = [] }: Block, sentence: num
   }
   return bits;
 }
+
+/** What we have written about the word at this letter of a sentence. */
+export function meaningAt(block: Block | undefined, sentence: number, letter: number): string | undefined {
+  const at = (block?.s?.[sentence] ?? 0) + letter;
+  return block?.words?.find(([from, to]) => from <= at && at < to)?.[2];
+}

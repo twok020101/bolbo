@@ -232,6 +232,33 @@ describe('what a word means', () => {
     expect((await meaning(two, [1, 0], 'coat', 'en')).meaning).toMatch(/^[a-z]+$/);
   });
 
+  it('can be asked of a translated page, for one more question', async () => {
+    const reader = await person();
+    const page = await translated(reader, 101);
+    const sentence = page.blocks[1]?.[0] ?? '';
+    const [word = ''] = sentence.match(/[\p{L}\p{M}]+/u) ?? [];
+    expect(word).toMatch(HINDI);
+    const paid = (await spentOnBooks()) ?? 0;
+    const asked = { block: 1, sentence: 0, word, lang: 'en', page: 'hi' };
+    const reply = await askWord(reader, asked);
+    expect((await reply.json<WordMeaning>()).meaning).toMatch(/^[a-z]+$/);
+    expect(await spentOnBooks()).toBe(paid + PRICE.explain.most);
+    // It isn't in the original, nor on a page in another language.
+    for (const page of [undefined, 'en', 'ta'])
+      expect(await why(await askWord(reader, { ...asked, page }))).toEqual([400, 'bad']);
+  });
+
+  it('can be asked of what we retold, in the language of the page', async () => {
+    const reader = await person();
+    const ask = (asked: object) =>
+      reader.send('POST', '/api/books/bade-bhai-sahab/sections/1/word', { json: { sentence: 0, ...asked } });
+    const brother = { block: 0, word: 'भाई', lang: 'hi' };
+    expect((await ask({ ...brother, page: 'hi' })).status).toBe(200);
+    expect((await ask({ block: 0, word: 'brother', lang: 'hi', page: 'en' })).status).toBe(200);
+    expect(await why(await ask({ ...brother, page: 'en' }))).toEqual([400, 'bad']);
+    expect(await why(await ask(brother))).toEqual([404, 'gone']);
+  });
+
   it('is only told for a word that is in that sentence', async () => {
     const reader = await person();
     const COAT = { block: 1, sentence: 0, word: 'coat', lang: 'hi' };

@@ -5,7 +5,7 @@ import { isLanguage } from '../../shared/languages.ts';
 import type { App } from '../env.ts';
 import { json, known, refuse, toTheEnd } from '../guard.ts';
 import { meaningOf } from '../make/meaning.ts';
-import { sectionText } from '../make/section.ts';
+import { retoldText, sectionText } from '../make/section.ts';
 import { translateSection } from '../make/translate.ts';
 import { workOn } from '../paid/index.ts';
 
@@ -18,6 +18,7 @@ const Asked = z.object({
   sentence: Place,
   word: z.string().trim().max(60).regex(/^\S+$/),
   lang: z.string().refine(isLanguage),
+  page: z.string().max(3).optional(),
 }) satisfies z.ZodType<AskWord>;
 
 books.post('/:id/sections/:n/word', toTheEnd, known, json(Asked), async (c) => {
@@ -25,10 +26,17 @@ books.post('/:id/sections/:n/word', toTheEnd, known, json(Asked), async (c) => {
     env,
     var: { me },
   } = c;
-  const section = await sectionText(env, me.id, c.req.param('id'), Number(c.req.param('n')));
+  const asked = c.req.valid('json');
+  const { page } = asked;
+  const where = [env, me.id, c.req.param('id'), Number(c.req.param('n'))] as const;
+  const retold = page === 'hi' || page === 'en' ? await retoldText(...where, page) : undefined;
+  const section = retold ?? (await sectionText(...where));
   if (!section) return refuse(c, 'gone');
   const work = workOn(env, me, section.book.id);
-  const answer: WordMeaning = { meaning: await meaningOf(work, section, c.req.valid('json')) };
+  const isTranslated = !retold && page !== undefined && isLanguage(page) && page !== section.book.lang;
+  // They have that page, so it is saved, and costs nothing now. Only what failed then is tried again.
+  const shown = isTranslated ? { ...section, ...(await translateSection(work, section, page)) } : section;
+  const answer: WordMeaning = { meaning: await meaningOf(work, shown, asked) };
   return c.json(answer);
 });
 

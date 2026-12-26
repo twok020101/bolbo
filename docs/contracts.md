@@ -43,13 +43,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 
 `shared/book.ts` has the types. What other code relies on:
 
-- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a mark, a folded corner and a translation are tied to. Page numbers are never kept.
+- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a highlight, a bookmark and a translation are tied to. A highlight can begin and end at a letter: it also has `letter` and `to`, which is `[block, sentence, letter]`, and a `colour`. Without them it is the whole sentence, in the first colour. Page numbers are never kept.
 - **A section's number is chapter x 100 + 1, 2, 3.** What we retold has 1, 2, 3. It is `part` in addresses and in D1. A section that someone has told is never given another number or another end.
 - **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
 - **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody. A second and third girl of a book are `girl_b-stand` and `girl_c-stand`, with the shadow of the first.
 - An uploaded book's id is `u_` and 32 hexadecimal digits. The phone makes it when the book is brought, and the server keeps the book under the same one. Books on the shelf have short names.
-- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners, and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, `marks` (highlights) and `folds` (bookmarks), and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-hint` is there once they have seen how a page works; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
 - **`closed`** marks a book that is known only from a video: the title, the author, and the sections up to the one that was told. `nextSection` finds nothing in it.
 
 ## Addresses
@@ -70,7 +70,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
-| `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang}`. What the word means there, in a few words. Kept like a translation |
+| `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang, page?}`. What the word means there, in a few words of `lang`. `page` is the language of the page it was tapped on, needed when that isn't the book's own. Kept like a translation |
 | `POST /api/books` | me | Starts an upload, or goes on with it: id, title, author, language, chapters and sections, 300 KB at most. Returns the book and `has`, the chapters that are there. `books` when they have three already |
 | `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
 | `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |

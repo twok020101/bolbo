@@ -52,7 +52,7 @@ flowchart LR
 | Someone brings an EPUB | The browser opens it, and keeps it in IndexedDB. Reading needs no server. Files that are locked, broken or far too big are refused with a reason, before they can harm the phone |
 | They want to tell or translate it | One question, once for each book: may Bolbo have its text? After a no they are still on their page. After a yes the phone sends the list of chapters, then the chapter they need, then the others behind their back |
 | A section of it is told for the first time | The server prepares only that section, in 7 to 8 s (26 December, before people were asked for at the same time as the kind): 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. The second and third man of a book wear other colours than the first, and someone who leads two scenes in a row changes their pose, or at least how they move. No picture is paid for |
-| It is read | The last place, the marks and the folded corners stay on the phone. The address follows the page, and one press of back is the shelf |
+| It is read | The last place, the highlights and the bookmarks stay on the phone. The address follows the page, and one press of back is the shelf |
 | Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
 | A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
 
@@ -138,7 +138,7 @@ flowchart LR
 
 - **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
-- A book someone brings stays on their phone until they say yes to sending it, once for each book. The marks and the place never leave it. "Delete everything" also removes what they sent.
+- A book someone brings stays on their phone until they say yes to sending it, once for each book. The highlights, the bookmarks and the place never leave it. "Delete everything" also removes what they sent.
 - Sarvam gets the voice and words, the pages that someone asks to translate, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
 - **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once, stops one that is still being made, and is never refused for doing too much. Phones ask again each time before they play one.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
@@ -168,7 +168,6 @@ web/                      runs in the browser
   route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
   api.ts  store.ts        the only fetch() to our server; a value that screens share
   words.ts  stories.ts    every word on the screens, in both languages; loads the books
-  retold.ts               makes the pages of what we retold from part-N.json
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
   subtitles.ts            the words of a reel in another language, and which one they chose
   voices.ts               a reel that speaks another language
@@ -178,10 +177,11 @@ web/                      runs in the browser
                           send  deliver (sending again) (.ts)
   book/                   opening an EPUB: epub  zip  markup  chapters  titles  line  notes  page  refuse (.ts)
                           library (own books)  sent (to our server, after a yes)  met (books of others)
-                          kept (place, marks, corners)  letters (size, night)
-                          leaves (pages)  hold (fingers)  slices (a sentence in pieces)  translated (.ts)
+                          kept (place, highlights, bookmarks)  letters (size, night)
+                          leaves (pages)  flip (a leaf that turns)  hands (finger, mouse)  taken (words)  bands (highlights)
+                          slices (a sentence in pieces)  translated (.ts)
   screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
-                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held  arrived (.tsx)  pages  offer (.ts)
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
                           steps.ts (what comes next)  mic.ts
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
@@ -206,6 +206,7 @@ worker/                   runs on Cloudflare
   trending.ts             the order of the feed
   env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  hash.ts  stories.ts  uploads.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts  languages.ts
+                          retold.ts (makes the pages of what we retold from part-N.json)
                           book.ts (the format)  sections.ts  sentences.ts (where they end)  upload.ts (limits)
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
@@ -241,7 +242,9 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | When and how an own book is sent, and removed again | `web/book/sent.ts`; the question before it is in `web/design/parts/consent.tsx`, its words in `web/words.ts` |
 | What makes a section of an own book tellable, only for reading or only for family | `worker/make/tellable.ts`; what Prism is asked is `isItForTelling` in `worker/prompts/book.ts` |
 | How an EPUB becomes a book | `web/book/epub.ts` and what it uses. `scripts/add-book.ts` runs the same code |
-| What a finger does on a page | `web/book/hold.ts`; what follows from it is in `web/screens/open-book.tsx` |
+| What a finger or a mouse does on a page | `web/book/hands.ts`; what follows from it is in `web/screens/open-book.tsx` |
+| How a leaf turns | `web/book/flip.ts` folds it, `web/design/parts/flip.css` has its light and shadow, `web/screens/pages.ts` says when |
+| The card at a word, and highlights | `web/screens/word-card.tsx`; `web/book/bands.ts` paints them |
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
@@ -313,7 +316,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
 4. `tests/e2e/tell.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
 
-`tests/e2e/read.spec.ts`: pages turn and none is out of reach at any size of letters, a place is kept, marks, translation, another language. `tests/unit/importing.test.ts` and `tests/e2e/books.spec.ts`: books made to be difficult or harmful are opened or refused.
+`tests/e2e/read.spec.ts`: pages turn and none is out of reach at any size of letters, a place is kept, highlights, bookmarks, meanings, translation, another language. `tests/e2e/read-laptop.spec.ts`: two pages, the mouse and the keys. `tests/unit/importing.test.ts` and `tests/e2e/books.spec.ts`: books made to be difficult or harmful are opened or refused.
 
 There are also tests for how sentences are split, the feed's order, whether every scene has its pictures, and each of the other screens in a phone-sized browser.
 

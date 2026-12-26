@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Block } from '../../shared/book.ts';
+import { blockOf } from '../../shared/retold.ts';
 import { bitsOf, slicesOf } from '../../web/book/slices.ts';
-import { blockOf } from '../../web/retold.ts';
 
 /** What is in each sentence of a paragraph that we retold. */
 const inEach = (paragraph: string, lang: 'hi' | 'en' = 'hi') => {

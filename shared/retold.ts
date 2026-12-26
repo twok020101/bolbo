@@ -1,6 +1,6 @@
-import type { Block, Chapter } from '../shared/book.ts';
-import { sentenceStarts } from '../shared/sentences.ts';
-import type { Lang, Part, Stage } from '../shared/story.ts';
+import type { Block, Chapter } from './book.ts';
+import { sentenceStarts } from './sentences.ts';
+import type { Lang, Part, Stage } from './story.ts';
 
 /** A section that we retold, in the form every book has. */
 export const chapterOfPart = ({ text, last }: Part, art: Stage['art'], lang: Lang): Chapter => ({

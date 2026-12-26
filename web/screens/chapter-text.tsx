@@ -49,7 +49,7 @@ export function ChapterText({ book, chapter, blocks, credit, translated, ...rest
         const shown = stops && last?.block.k === 'gap' ? slices.slice(0, -1) : slices;
         return (
           <Fragment key={section.n}>
-            <Text story={book.id} slices={shown} />
+            <Text story={book.id} slices={shown} hasCards />
             {stops && last && (
               <End
                 book={book}

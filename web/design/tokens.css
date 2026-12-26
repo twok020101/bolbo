@@ -10,7 +10,13 @@
   --yellow-shade: #F0AE00;  /* The shaded yellow panel of the kite. */
   --on-rani: #FFFFFF;  /* The label of the Flap, by day and by night. */
   --on-yellow: #1A1F5C;  /* Words on yellow, by day and by night. */
-  --mark: #CDE7F8;  /* Behind a sentence that a reader marked, always with a line under it. */
+  --marker-haldi: #FFE69A;  /* The four highlighters of a reader. Behind words only, light enough for ink. */
+  --marker-guava: #FFD0CA;
+  --marker-parrot: #DCEFB0;
+  --marker-monsoon: #BFE6F5;
+  --taken: #C9CDE8;  /* Behind words that were tapped or dragged over, while the card is open. */
+  --ribbon: #B80F52;  /* The bookmark. */
+  --board: #1A1F5C;  /* The cover of the open book on a laptop. */
   --crease: #D3DDEA;  /* The paper edge seen beside a Flap. Decoration only, no text on it. */
   --floor: #4A1A10;  /* The floor inside a video. */
   --rod: #3A1207;  /* The puppets' rods and the family string, inside a video only. */
@@ -29,7 +35,13 @@
   --paper: #1A1F5C;
   --ink: #FFFFFF;
   --ink-soft: #C3C9E8;
-  --mark: #33479A;
+  --marker-haldi: #7A5A10;
+  --marker-guava: #8A3340;
+  --marker-parrot: #3F6B24;
+  --marker-monsoon: #1F6E92;
+  --taken: #5560A8;
+  --ribbon: #E8447F;
+  --board: #3B4283;
   --crease: #3B4283;
 }
 :root {

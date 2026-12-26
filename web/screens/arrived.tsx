@@ -3,6 +3,7 @@ import { keptIn } from '../book/kept.ts';
 import { Button } from '../design/parts/buttons.tsx';
 import { PaperSlip } from '../design/parts/slip.tsx';
 import { useLang } from '../session.ts';
+import '../design/parts/arrived.css';
 import { useCue } from '../stories.ts';
 import { words } from '../words.ts';
 
@@ -27,7 +28,7 @@ export function ArrivedSlip({ book, part, way: { isOwn }, onGo }: Props) {
   const soFar = useCue(book.id, sectionBefore(book, part)?.n ?? 0)?.soFar?.[lang];
   return (
     <PaperSlip at="bottom" label={read.arrived}>
-      <div class="b-held">
+      <div class="b-arrived">
         <p>{read.arrived}</p>
         {soFar && <p class="so-far">{soFar}</p>}
         <Button onClick={onGo}>{isOwn ? read.yourPage : read.startOver}</Button>

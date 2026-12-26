@@ -4,22 +4,24 @@ import { go } from '../../route.ts';
 import { useLang } from '../../session.ts';
 import { unlock } from '../../stage/stage.ts';
 import { words } from '../../words.ts';
+import { Icon, type IconName } from './icons.tsx';
 import { KitePicture } from './kite-picture.tsx';
 import './reader.css';
 
-export type Slip = 'contents' | 'letters';
+export type Slip = 'contents' | 'translate' | 'letters';
+const SLIPS: Slip[] = ['contents', 'translate', 'letters'];
 
 type BarProps = {
   /** The slip that hangs from this line now. */
   open?: Slip;
   onOpen: (slip: Slip) => void;
-  /** This page's corner is folded. Undefined where there is no page to fold. */
-  folded?: boolean;
-  onFold: () => void;
+  /** This page has a bookmark. Undefined where there is no page to put one on. */
+  marked?: boolean;
+  onBookmark: () => void;
 };
 
-/** The line above an open book: the ways out, and what helps to read. */
-export function ReaderBar({ open, onOpen, folded, onFold }: BarProps) {
+/** The line above an open book: the ways out, and what helps to read. Every tool has its name under its sign. */
+export function ReaderBar({ open, onOpen, marked, onBookmark }: BarProps) {
   const { places, read } = words[useLang()];
   const watch = () => {
     // A phone lets a video start its sound only after a tap, and this is the last one before the feed.
@@ -28,54 +30,107 @@ export function ReaderBar({ open, onOpen, folded, onFold }: BarProps) {
   };
   return (
     <nav class="b-reader-bar">
-      <button type="button" onClick={() => go({ at: 'books' })}>
-        {places.books}
-      </button>
-      <button type="button" onClick={watch}>
-        {places.watch}
-      </button>
-      <button type="button" aria-expanded={open === 'contents'} onClick={() => onOpen('contents')}>
-        {read.contents}
-      </button>
-      <button type="button" aria-expanded={open === 'letters'} onClick={() => onOpen('letters')}>
-        {read.letters}
-      </button>
-      <button type="button" aria-pressed={folded ?? false} disabled={folded === undefined} onClick={onFold}>
-        {read.fold}
-      </button>
+      <Tool is="books" name={places.books} onClick={() => go({ at: 'books' })} />
+      <Tool is="watch" name={places.watch} onClick={watch} />
+      <span class="gap" />
+      {SLIPS.map((slip) => (
+        <Tool
+          key={slip}
+          is={slip}
+          name={read[slip]}
+          aria-expanded={open === slip}
+          onClick={() => onOpen(slip)}
+        />
+      ))}
+      <Tool
+        is="bookmark"
+        isFull={marked}
+        name={read.bookmark}
+        aria-pressed={marked ?? false}
+        disabled={marked === undefined}
+        onClick={onBookmark}
+      />
     </nav>
   );
 }
 
+type ToolProps = {
+  is: IconName;
+  isFull?: boolean;
+  name: string;
+  onClick: () => void;
+  disabled?: boolean;
+  'aria-expanded'?: boolean;
+  'aria-pressed'?: boolean;
+};
+
+const Tool = ({ is, isFull, name, ...rest }: ToolProps) => (
+  <button type="button" {...rest}>
+    <Icon is={is} isFull={isFull} />
+    {name}
+  </button>
+);
+
 type PagesProps = {
+  paper: Ref<HTMLDivElement>;
   scroller: Ref<HTMLDivElement>;
   sheet: Ref<HTMLElement>;
-  snaps: Ref<HTMLDivElement>;
+  behind: Ref<HTMLDivElement>;
   /** Of what is on the page. */
   lang: string;
   size: number;
   retold: boolean;
-  folded: boolean;
+  /** This page has a bookmark. */
+  marked: boolean;
+  onTurn: (by: 1 | -1) => void;
   /** Paper that lies over the page. */
   slip?: ComponentChildren;
   children: ComponentChildren;
 };
 
-/** A chapter in columns, one for each page. web/book/leaves.ts measures it. */
-export const Pages = ({ scroller, sheet, snaps, lang, size, retold, folded, slip, children }: PagesProps) => (
-  <div class="b-book">
-    <div class="b-leaves" ref={scroller}>
-      <article class="b-words" ref={sheet} lang={lang} data-size={size} data-retold={retold}>
-        {children}
-      </article>
-      <div class="b-snaps" ref={snaps} />
+/** A chapter in columns, one for each page. web/book/leaves.ts measures it, and web/book/flip.ts turns it. */
+export function Pages(props: PagesProps) {
+  const { paper, scroller, sheet, behind, lang, size, retold, marked, onTurn, slip, children } = props;
+  const { read } = words[useLang()];
+  return (
+    <div class="b-desk">
+      <Arrow name={read.back} onClick={() => onTurn(-1)}>
+        ‹
+      </Arrow>
+      <div class="b-book" ref={paper} data-size={size}>
+        <div class="b-leaves" ref={scroller}>
+          <div class="b-behind" ref={behind} />
+          <article class="b-words" ref={sheet} lang={lang} data-size={size} data-retold={retold}>
+            {children}
+          </article>
+        </div>
+        {marked && <div class="b-ribbon" />}
+        {slip}
+      </div>
+      <Arrow name={read.on} onClick={() => onTurn(1)}>
+        ›
+      </Arrow>
     </div>
-    {folded && <div class="b-corner" />}
-    {slip}
-  </div>
+  );
+}
+
+/** Beside the book, where there is a mouse. It doesn't take the focus, or Shift and the space bar would press it again. */
+const Arrow = ({ name, onClick, children }: { name: string; onClick: () => void; children: string }) => (
+  <button
+    type="button"
+    class="b-arrow"
+    aria-label={name}
+    onMouseDown={(event) => event.preventDefault()}
+    onClick={onClick}
+  >
+    {children}
+  </button>
 );
 
-/** The page after the last sentence of a section: the kite waits, and nobody has to. */
+/**
+ * The page after the last sentence of a section: the kite waits, and nobody has to. Where two pages lie open it is
+ * always the right one, and then the left one may be blank but for a kite.
+ */
 export const SectionEnd = ({
   after: [block, sentence],
   what,
@@ -85,11 +140,16 @@ export const SectionEnd = ({
   what: string;
   children: ComponentChildren;
 }) => (
-  <section class="b-end" data-end={`${block}.${sentence}`} lang={useLang()}>
-    <KitePicture />
-    <p>{what}</p>
-    {children}
-  </section>
+  <>
+    <div class="b-blank" data-end={`${block}.${sentence}`} hidden>
+      <KitePicture />
+    </div>
+    <section class="b-end" data-end={`${block}.${sentence}`} lang={useLang()}>
+      <KitePicture />
+      <p>{what}</p>
+      {children}
+    </section>
+  </>
 );
 
 type FootProps = {
@@ -98,12 +158,13 @@ type FootProps = {
   /** Tries that again. */
   again?: () => void;
   page: number;
+  /** The page on the right, when two lie open. */
+  beside?: number;
   of: number;
-  onTurn: (by: 1 | -1) => void;
 };
 
-/** Below the page. The arrows are for a mouse, which can't swipe. */
-export function Foot({ left, again, page, of, onTurn }: FootProps) {
+/** Below the page. */
+export function Foot({ left, again, page, beside, of }: FootProps) {
   const { read, trouble } = words[useLang()];
   return (
     <footer class="b-foot">
@@ -115,19 +176,11 @@ export function Foot({ left, again, page, of, onTurn }: FootProps) {
           </button>
         )}
       </span>
-      <span class="turn">
-        <button type="button" aria-label={read.back} onClick={() => onTurn(-1)}>
-          ‹
-        </button>
-        {page > 0 && (
-          <span role="img" aria-label={read.page(page, of)}>
-            {page} / {of}
-          </span>
-        )}
-        <button type="button" aria-label={read.on} onClick={() => onTurn(1)}>
-          ›
-        </button>
-      </span>
+      {page > 0 && (
+        <span class="page" role="img" aria-label={read.page(page, of)}>
+          {beside ? `${page}–${beside}` : page} / {of}
+        </span>
+      )}
     </footer>
   );
 }
