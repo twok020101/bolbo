@@ -1,5 +1,5 @@
 import type { RefObject } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   type Block,
   type Book,
@@ -10,28 +10,50 @@ import {
   type Spot,
   sectionAt,
   sectionsIn,
-  sentencesOf,
 } from '../../shared/book.ts';
 import type { Both } from '../../shared/story.ts';
-import { type Held, watchHands } from '../book/hold.ts';
-import { keep, keptIn, MARK_LETTERS, type Mark, useKept, withMarks, withoutMarks } from '../book/kept.ts';
+import { paint } from '../book/bands.ts';
+import { type Hands, watchHands } from '../book/hands.ts';
+import {
+  COLOURS,
+  type Colour,
+  keep,
+  keptIn,
+  MARK_LETTERS,
+  type Mark,
+  stretchOf,
+  useKept,
+  withMark,
+  withoutMarks,
+} from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
+import {
+  isSame,
+  type Stretch,
+  spotOf,
+  textOf,
+  touches,
+  upTo,
+  type Word,
+  wholeSentences,
+} from '../book/taken.ts';
 import { languagesOf, type Translation } from '../book/translated.ts';
 import { useSendConsent } from '../design/parts/consent.tsx';
 import { ContentsSlip } from '../design/parts/contents.tsx';
-import { LettersSlip } from '../design/parts/letters.tsx';
+import { HintSlip, useHint } from '../design/parts/hint.tsx';
+import { LettersSlip, TranslateSlip } from '../design/parts/letters.tsx';
 import { Foot, Pages, ReaderBar, type Slip } from '../design/parts/reader.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
-import { minutesFor } from '../stories.ts';
+import { loadBeside, minutesFor, textLang } from '../stories.ts';
 import { type Words, words } from '../words.ts';
 import { ArrivedSlip, wayFrom } from './arrived.tsx';
 import { ChapterText } from './chapter-text.tsx';
-import { HeldSlip } from './held.tsx';
 import { useOffer } from './offer.ts';
-import { useKeys, usePages, usePaint } from './pages.ts';
+import { useKeys, usePages } from './pages.ts';
+import { WordCard } from './word-card.tsx';
 
 type Props = {
   book: Book;
@@ -48,8 +70,20 @@ type Props = {
   page: Translation;
 };
 
-/** A tap this near an edge turns the page. As a part of its width. */
-const EDGE = 0.25;
+/** A tap of a finger this near an edge turns the page. As a part of its width. */
+const EDGE = 0.2;
+
+/** Nobody turns to the next chapter before this. In milliseconds. */
+const SETTLED = 600;
+
+/** What they put a finger or the mouse on. */
+type Taken = {
+  stretch: Stretch;
+  /** When it is only one. */
+  word?: Word;
+  /** They have let go. */
+  isDone: boolean;
+};
 
 /** An open book: one chapter of it, a page at a time. */
 export function OpenBook({ book, part, from, lang: wanted, letters, credit, original, blocks, page }: Props) {
@@ -59,10 +93,9 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const { marks, folds } = useKept(book.id);
   const offer = useOffer(book, from);
   const consent = useSendConsent(book);
+  const hint = useHint();
   const [slip, setSlip] = useState<Slip>();
-  const [held, setHeld] = useState<Held>();
-  /** The finger is up, and what it held stays taken. */
-  const [taken, setTaken] = useState(false);
+  const [taken, setTaken] = useState<Taken>();
   /** Looked up before this page becomes their place in the book. */
   const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
   const [way, setWay] = useState(other);
@@ -70,9 +103,9 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   /** Only the page is left. */
   const clear = () => {
     setSlip(undefined);
-    setHeld(undefined);
-    setTaken(false);
+    setTaken(undefined);
     setWay(undefined);
+    if (!way) hint.done();
   };
   const pages = usePages(
     { book, part, blocks, lang, size: letters.size, visit: other?.isOwn ? from : undefined },
@@ -86,46 +119,90 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       go({ at: 'tell', story: book.id, part: n });
     });
 
-  const markOf = (at: Spot): Mark => ({ chapter, at, lang, t: beginningOf(blocks, at) });
-  // What we retold has other sentences in each language, so a mark belongs to one of them.
+  // What we retold has other sentences in each language, so a highlight belongs to one of them.
   const here = useMemo(
     () => marks.filter((mark) => mark.chapter === chapter && (book.lang || mark.lang === lang)),
     [marks, lang],
   );
-  const heldMarks = held ? spotsBetween(blocks, held).map(markOf) : [];
-  const isMark = (at: Spot) => here.some((mark) => compareSpots(mark.at, at) === 0);
-  const isMarked = heldMarks.every(({ at }) => isMark(at));
-  usePaint(pages.sheet, here, held, blocks);
+  const markAt = (what: Stretch) => here.find((mark) => touches(stretchOf(mark, lang), what));
+  const touched = taken ? here.filter((mark) => touches(stretchOf(mark, lang), taken.stretch)) : [];
+  const [mark] = touched;
+  usePaint(pages, here, lang, taken?.stretch);
 
-  const foldsHere = folds.filter((fold) => fold.chapter === chapter && pages.isHere(fold.at));
-  const onFold = () => {
-    if (!leaf) return;
-    const { folds } = keptIn(book.id);
-    keep(book.id, {
-      folds: foldsHere.length ? withoutMarks(folds, foldsHere) : withMarks(folds, [markOf(leaf.spot)]),
-    });
+  const markOf = ({ from, to }: Stretch): Mark => ({
+    chapter,
+    at: spotOf(from),
+    letter: from[2],
+    to,
+    lang,
+    t: textOf(blocks, { from, to }).slice(0, MARK_LETTERS),
+  });
+  const highlight = (colour?: Colour) => {
+    if (!taken) return;
+    const rest = withoutMarks(keptIn(book.id).marks, touched);
+    keep(book.id, { marks: colour ? withMark(rest, { ...markOf(taken.stretch), colour }) : rest });
+    clear();
   };
 
-  useHands(pages.scroller, {
-    onHold(now) {
-      clear();
-      setHeld(now);
+  const foldsHere = folds.filter((fold) => fold.chapter === chapter && pages.isHere(fold.at));
+  const onBookmark = () => {
+    if (!leaf) return;
+    const { folds } = keptIn(book.id);
+    const first = markOf(wholeSentence(leaf.spot));
+    keep(book.id, { folds: foldsHere.length ? withoutMarks(folds, foldsHere) : withMark(folds, first) });
+  };
+
+  useHands(pages.scroller, pages.leafWidth, {
+    onTake(first, last, isDone) {
+      setSlip(undefined);
+      setWay(undefined);
+      setTaken({ stretch: upTo(first, last), word: isSame(first, last) ? first : undefined, isDone });
     },
-    onHeld: () => setTaken(true),
-    onTap(target, across, at) {
-      if (slip || held || way) return clear();
-      // The word's own slip closes by itself.
-      if (target.closest('button, a') || pages.sheet.current?.querySelector('.b-slip')) return;
-      if (at && isMark(at)) {
-        setHeld({ from: at, to: at });
-        setTaken(true);
-      } else if (across > 1 - EDGE) turn(1);
-      else if (across < EDGE) turn(-1);
+    onTap({ target, across, isMouse, word }) {
+      if (slip || taken || way) return clear();
+      hint.done();
+      if (target.closest('.b-end button, a')) return;
+      const isAtEdge = across < EDGE || across > 1 - EDGE;
+      const marked = word && markAt(word);
+      if (word && (isMouse || marked || !isAtEdge || target.closest('.b-word')))
+        setTaken({ stretch: marked ? stretchOf(marked, lang) : word, word, isDone: true });
+      else if (isAtEdge) turn(across < EDGE ? -1 : 1);
     },
-    onPast: turn,
+    onTurn: turn,
+    drag: pages.drag,
   });
-  const [on, back] = [() => turn(1), () => turn(-1)];
-  useKeys({ ArrowRight: on, PageDown: on, ' ': on, ArrowLeft: back, PageUp: back, Escape: clear });
+  /** Everything a finger can do with a sentence, for someone who has only keys. */
+  const takeBeside = (by: 1 | -1) => {
+    const spots = pages.spots();
+    const at = taken ? spots.findIndex((spot) => compareSpots(spot, spotOf(taken.stretch.from)) === 0) : -1;
+    const spot = spots[at < 0 && by < 0 ? spots.length - 1 : at + by];
+    clear();
+    if (spot) setTaken({ stretch: wholeSentence(spot), isDone: true });
+  };
+  const toggle = (which: Slip) => {
+    clear();
+    if (slip !== which) setSlip(which);
+  };
+  const [on, back] = [(isHeld: boolean) => turn(1, isHeld), (isHeld: boolean) => turn(-1, isHeld)];
+  useKeys({
+    ArrowDown: () => takeBeside(1),
+    ArrowUp: () => takeBeside(-1),
+    b: onBookmark,
+    c: () => toggle('contents'),
+    t: () => toggle('translate'),
+    ArrowRight: on,
+    PageDown: on,
+    ' ': on,
+    ArrowLeft: back,
+    PageUp: back,
+    'Shift+ ': back,
+    Escape: clear,
+  });
+
+  useEffect(() => {
+    const timer = setTimeout(() => loadBeside(book, chapter, textLang(wanted, own)), SETTLED);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Built once: turning a page changes nothing in it.
   const text = useMemo(
@@ -146,22 +223,20 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   );
 
   return (
-    <section class="b-screen b-reader">
+    <section class="b-screen b-full b-reader">
       <ReaderBar
         open={slip}
-        onOpen={(which) => {
-          clear();
-          if (slip !== which) setSlip(which);
-        }}
-        folded={leaf?.page ? foldsHere.length > 0 : undefined}
-        onFold={onFold}
+        onOpen={toggle}
+        marked={leaf?.page ? foldsHere.length > 0 : undefined}
+        onBookmark={onBookmark}
       />
       <Pages
         {...pages}
         lang={lang}
         size={letters.size}
         retold={!book.lang}
-        folded={foldsHere.length > 0}
+        marked={foldsHere.length > 0}
+        onTurn={turn}
         slip={
           <>
             {slip === 'contents' && (
@@ -177,13 +252,16 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 }}
               />
             )}
-            {slip === 'letters' && (
-              <LettersSlip
-                {...letters}
+            {slip === 'letters' && <LettersSlip {...letters} />}
+            {slip === 'translate' && (
+              <TranslateSlip
                 lang={wanted}
                 langs={languagesOf(book)}
                 onLang={(next) => {
-                  const change = () => keep(book.id, { lang: next });
+                  const change = () => {
+                    keep(book.id, { lang: next });
+                    clear();
+                  };
                   if (next === book.lang) change();
                   else consent.first(change);
                 }}
@@ -200,23 +278,24 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 }}
               />
             )}
-            {held && taken && (
-              <HeldSlip
+            {hint.isOn && !way && !slip && !taken && <HintSlip onDone={hint.done} />}
+            {taken?.isDone && (
+              <WordCard
                 book={book}
                 chapter={chapter}
-                blocks={original}
+                original={original}
+                blocks={blocks}
                 lang={lang}
-                held={held}
-                marked={isMarked}
-                at={isLow(pages.sheet) ? 'top' : 'bottom'}
+                taken={taken.stretch}
+                word={taken.word}
+                colour={mark && (mark.colour ?? COLOURS[0])}
+                isMarked={mark !== undefined}
+                onHighlight={highlight}
+                onRemove={() => highlight()}
+                onTake={(stretch) => setTaken({ stretch, isDone: true })}
                 first={consent.first}
-                onMark={() => {
-                  const { marks } = keptIn(book.id);
-                  keep(book.id, {
-                    marks: isMarked ? withoutMarks(marks, heldMarks) : withMarks(marks, heldMarks),
-                  });
-                  clear();
-                }}
+                paper={pages.paper}
+                sheet={pages.sheet}
               />
             )}
           </>
@@ -228,50 +307,50 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         left={footLine(words[own], page, leaf, leaf && stopAfter(book, chapter, leaf.spot), book)}
         again={canAskAgain(page) ? page.again : undefined}
         page={leaf?.page ?? 0}
+        beside={leaf?.beside}
         of={leaf?.of ?? 0}
-        onTurn={turn}
       />
       {consent.sheet}
     </section>
   );
 }
 
+const wholeSentence = ([block, sentence]: Spot): Stretch =>
+  wholeSentences({ from: [block, sentence, 0], to: [block, sentence, 0] });
+
 /** Listens once, and always does what the newest screen says. */
-function useHands(scroller: RefObject<HTMLElement | null>, hands: Parameters<typeof watchHands>[1]): void {
+function useHands(scroller: RefObject<HTMLElement | null>, leafWidth: () => number, hands: Hands): void {
   const latest = useRef(hands);
   latest.current = hands;
   useEffect(() => {
     if (!scroller.current) return;
-    return watchHands(scroller.current, {
-      onHold: (held) => latest.current.onHold(held),
-      onHeld: () => latest.current.onHeld(),
-      onTap: (...tap) => latest.current.onTap(...tap),
-      onPast: (by) => latest.current.onPast(by),
+    return watchHands(scroller.current, leafWidth, {
+      onTake: (...taken) => latest.current.onTake(...taken),
+      onTap: (tap) => latest.current.onTap(tap),
+      onTurn: (by) => latest.current.onTurn(by),
+      drag: {
+        start: (...how) => latest.current.drag.start(...how),
+        move: (part) => latest.current.drag.move(part),
+        end: (...how) => latest.current.drag.end(...how),
+      },
     });
   }, []);
 }
 
-/** The sentences from one to another, in the order they are read. */
-function spotsBetween(blocks: Block[], { from, to }: Held): Spot[] {
-  const [first = from, last = to] = [from, to].sort(compareSpots);
-  return blocks
-    .slice(first[0], last[0] + 1)
-    .flatMap(({ s = [0] }, i) =>
-      s
-        .map((_, sentence): Spot => [first[0] + i, sentence])
-        .filter((spot) => compareSpots(spot, first) >= 0 && compareSpots(spot, last) <= 0),
-    );
-}
-
-function beginningOf(blocks: Block[], [block, sentence]: Spot): string {
-  const at = blocks[block];
-  return (at && sentencesOf(at)[sentence]?.trim().slice(0, MARK_LETTERS)) ?? '';
-}
-
-/** What is held is in the lower half of the page, where a slip from below would hide it. */
-function isLow(sheet: RefObject<HTMLElement | null>): boolean {
-  const box = sheet.current?.querySelector('[data-held]')?.getClientRects()[0];
-  return (box?.top ?? 0) > innerHeight / 2;
+/** Paints the highlights and what is taken, again whenever the words have moved. */
+function usePaint(
+  { sheet, behind, laid }: Pick<ReturnType<typeof usePages>, 'sheet' | 'behind' | 'laid'>,
+  marks: Mark[],
+  lang: string,
+  taken: Stretch | undefined,
+): void {
+  useLayoutEffect(() => {
+    if (!sheet.current || !behind.current) return;
+    paint(behind.current, sheet.current, [
+      ...marks.map((mark) => ({ ...stretchOf(mark, lang), colour: mark.colour ?? COLOURS[0] })),
+      ...(taken ? [{ ...taken, colour: 'taken' as const }] : []),
+    ]);
+  }, [marks, lang, taken, laid]);
 }
 
 /** The section whose end comes next: one that can be told, or the last of the chapter. */

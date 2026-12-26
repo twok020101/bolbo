@@ -9,7 +9,7 @@ import { Places } from '../design/parts/top.tsx';
 import { NotLoaded } from '../design/parts/trouble.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { useBook, useText } from '../stories.ts';
+import { textLang, useBook, useText } from '../stories.ts';
 import { words } from '../words.ts';
 import { OpenBook } from './open-book.tsx';
 
@@ -41,7 +41,7 @@ function Chapter({ book, part, from }: { book: Book; part: number; from?: string
   const kept = useKept(book.id);
   const letters = useLetters();
   const lang = pageLang(book, kept, own);
-  const text = useText(book, chapterOf(part), lang === 'hi' || lang === 'en' ? lang : own);
+  const text = useText(book, chapterOf(part), textLang(lang, own));
   const original = typeof text === 'object' ? text.blocks : undefined;
   // They may have read another chapter last, and turn pages in this one since.
   const now = kept.n && chapterOf(kept.n) === chapterOf(part) ? kept.n : part;

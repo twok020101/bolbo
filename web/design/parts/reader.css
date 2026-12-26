@@ -3,118 +3,183 @@
   background: var(--paper);
   color: var(--ink);
 }
+
+/* The tools of the book, each with its name: a sign alone would have to be guessed. */
 .b-reader-bar {
   display: flex;
   flex: none;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 0 8px;
+  min-height: 56px;
+  padding: 0 6px;
   background: var(--sky);
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.b-reader-bar .gap {
+  display: none;
 }
 .b-reader-bar button {
-  min-width: 48px;
-  min-height: 48px;
-  padding: 4px 6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 4px 3px 2px;
 }
-.b-reader-bar :is([aria-expanded="true"], [aria-pressed="true"]) {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+.b-reader-bar [aria-expanded="true"] {
+  background: var(--paper);
 }
 .b-reader-bar button:disabled {
   color: var(--ink-soft);
+}
+.b-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.b-icon[data-full="true"] {
+  fill: currentColor;
+}
+/* The narrowest phones. */
+@container (max-width: 350px) {
+  .b-reader-bar {
+    padding: 0 2px;
+    font-size: 13px;
+  }
 }
 /* Large text puts the line on two lines. */
 @container (max-width: 300px) {
   .b-reader-bar {
     flex-wrap: wrap;
     justify-content: flex-start;
+    font-size: 15px;
   }
 }
 
-.b-book {
-  position: relative;
+/* What the book lies on. A phone is all page. */
+.b-desk {
+  display: flex;
   flex: 1;
   min-height: 0;
 }
+.b-arrow {
+  display: none;
+}
+
+.b-book {
+  /* Pages beside each other. web/book/leaves.ts asks for it. */
+  --pages: 1;
+  /* A large screen stands further away, so the letters grow. */
+  --grow: 0px;
+  /* Between the words and the side of their page. */
+  --margin: 20px;
+  /* Above the first line. */
+  --air: 16px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+}
 .b-leaves {
   position: absolute;
-  inset: 0;
-  overflow: scroll hidden;
-  overscroll-behavior: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  /* Fingers that don't turn the page hold its words. */
-  touch-action: pan-x pinch-zoom;
+  inset: var(--air) 0 0;
+  /* Only our own hands turn the pages, so that a leaf of paper can be seen turning. */
+  overflow: hidden;
+  touch-action: pinch-zoom;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
-.b-leaves::-webkit-scrollbar {
-  display: none;
-}
 .b-leaves > .b-words {
+  position: relative;
   height: 100%;
-  padding: 0 20px 6px;
-  column-gap: 40px;
+  padding: 0 var(--margin) 6px;
+  /* The count decides. But Safari makes pages out of a single column only when it is told a width too. */
+  columns: 1px var(--pages);
+  column-gap: calc(2 * var(--margin));
   column-fill: auto;
+  background: none;
 }
 /* Safari cuts a column off at its left edge, and with it the tail of a "j" that starts a line. */
 .b-leaves > .b-words > * {
   padding-inline: 4px;
 }
-/* A page after the first starts at its first line. This is the air above it. */
-.b-leaves {
-  top: 16px;
-}
-.b-leaves h1 {
+.b-leaves > .b-words h1 {
   padding-top: 6px;
-}
-.b-snaps {
-  position: absolute;
-  inset: 0 auto auto 0;
-  height: 1px;
-}
-.b-snaps i {
-  position: absolute;
-  height: 1px;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 @media (hover: hover) {
   .b-leaves {
     cursor: pointer;
   }
+  .b-leaves .b-sentence {
+    cursor: text;
+  }
 }
 
-.b-sentence[data-marked] {
-  background: var(--mark);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-}
-.b-sentence[data-held] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* The bookmark: the page's own corner, turned down. */
-.b-corner {
+/* A highlight, like a stroke of a marker behind the words. */
+.b-behind {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 28px;
-  height: 28px;
-  background: linear-gradient(45deg, var(--ink) 50%, var(--sky) 50%);
-  transform-origin: 100% 0;
+  inset: 0 auto 0 0;
   pointer-events: none;
-  animation: b-corner var(--t-swap) var(--e-flick);
 }
-@keyframes b-corner {
+.b-behind i {
+  position: absolute;
+  border-radius: 3px;
+  background: var(--marker);
+  box-shadow: 0 0 0 1px var(--marker);
+}
+.b-behind i[data-new] {
+  transform-origin: 0 50%;
+  animation: b-stroke 180ms linear backwards;
+}
+@keyframes b-stroke {
   from {
-    transform: scale(0);
+    transform: scaleX(0);
+  }
+}
+[data-colour="haldi"] {
+  --marker: var(--marker-haldi);
+}
+[data-colour="guava"] {
+  --marker: var(--marker-guava);
+}
+[data-colour="parrot"] {
+  --marker: var(--marker-parrot);
+}
+[data-colour="monsoon"] {
+  --marker: var(--marker-monsoon);
+}
+[data-colour="taken"] {
+  --marker: var(--taken);
+}
+
+/* A bookmark: a ribbon that hangs out of the book. */
+.b-ribbon {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 5px;
+  width: 15px;
+  height: 46px;
+  background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: b-ribbon var(--t-enter) var(--e-flick);
+}
+@keyframes b-ribbon {
+  from {
+    transform: translateY(-100%);
+  }
+  60% {
+    transform: scaleY(1.12);
   }
 }
 
@@ -192,12 +257,6 @@
   font-size: 15px;
   color: var(--ink-soft);
 }
-.b-foot .turn {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
 .b-foot button {
   min-height: 40px;
   color: var(--ink);
@@ -208,15 +267,13 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.b-foot .turn button {
-  min-width: 48px;
-  font-size: 26px;
-  line-height: 1;
+.b-foot .page {
+  white-space: nowrap;
 }
 /* Large text: what it says fits on one line without the numbers. On two, it would make the page itself smaller, which
    changes what it says, and so on. */
 @container (max-width: 240px) {
-  .b-foot .turn [role="img"] {
+  .b-foot .page {
     display: none;
   }
   .b-foot > span:first-child:not(:has(.again)) {
@@ -225,14 +282,147 @@
     text-overflow: ellipsis;
   }
 }
-/* Fingers swipe. The arrows are for a mouse and for keys. */
-@media (hover: none) {
-  .b-foot .turn button:not(:focus-visible) {
-    display: none;
+
+/* Where two pages lie open, a section may end on the left one. The page beside it is blank then. */
+.b-blank {
+  height: 100%;
+  break-before: column;
+}
+.b-blank .bones {
+  height: 100%;
+  margin: 0 auto;
+  opacity: 0.25;
+}
+
+/*
+ * On a laptop the book is a thing on a desk. Its height comes first, then its pages, and two of them are open as soon as
+ * each has 33 letters on a line.
+ */
+@container (min-width: 900px) and (min-height: 500px) {
+  .b-screen.b-reader {
+    max-width: none;
+    background: var(--sky);
+  }
+  .b-reader-bar {
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 64px;
+    padding: 0 40px;
+    font-size: 17px;
+  }
+  .b-reader-bar .gap {
+    display: block;
+    flex: 1;
+  }
+  .b-reader-bar button {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+    padding: 4px 12px 0;
+    align-self: center;
+    border-radius: var(--radius-paper);
+  }
+  .b-reader-bar .b-icon {
+    margin-top: -4px;
+  }
+  .b-desk {
+    --high: min(100cqh - 124px, 940px);
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .b-arrow {
+    display: block;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    font-size: 40px;
+    line-height: 1;
+  }
+  .b-book {
+    --margin: 36px;
+    --air: 36px;
+    --one: min((100cqw - 176px) / 2, 0.8 * var(--high), 700px);
+    flex: none;
+    width: min(100cqw - 176px, 620px);
+    height: calc(var(--high) - 10px);
+    /* The other pages of the book, and its cover. */
+    border-radius: 3px;
+    box-shadow:
+      -3px 1px 0 var(--crease),
+      3px 1px 0 var(--crease),
+      0 3px 0 var(--crease),
+      0 0 0 9px var(--board);
+  }
+  .b-book .b-leaves {
+    bottom: 28px;
+  }
+  .b-ribbon {
+    top: -9px;
+    right: 9px;
+    width: 20px;
+    height: 78px;
+  }
+  .b-foot {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 48px;
+    margin: 0 auto;
+    padding: 0 104px 8px;
+    font-size: 17px;
   }
 }
-@media (hover: hover) {
-  .b-foot .turn {
-    margin-right: -16px;
+/* The gutter, where both pages go down to the spine. A leaf that turns has it too. */
+@container (min-width: 960px) and (min-height: 620px) {
+  .b-book::after,
+  .b-flip[data-spread] .b-side::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0 calc(50% - 26px);
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(18 22 66 / 0.07) 38%,
+      rgb(18 22 66 / 0.2) 50%,
+      rgb(18 22 66 / 0.07) 62%,
+      transparent
+    );
+    opacity: calc(var(--pages) - 1);
+    pointer-events: none;
+  }
+  .b-flip[data-spread] [data-back]::after {
+    inset: 0 -26px 0 auto;
+    width: 52px;
+  }
+}
+@container (min-width: 1400px) and (min-height: 800px) {
+  .b-book {
+    --grow: 2px;
+    --margin: 68px;
+    --air: 52px;
+  }
+}
+@container (min-width: 1800px) and (min-height: 960px) {
+  .b-book {
+    --grow: 4px;
+  }
+}
+@container (min-width: 960px) and (min-height: 620px) {
+  .b-book:is([data-size="0"], [data-size="1"]) {
+    --pages: 2;
+    width: round(down, 2 * var(--one), 2px);
+  }
+}
+@container (min-width: 1150px) and (min-height: 740px) {
+  .b-book[data-size="2"] {
+    --pages: 2;
+    width: round(down, 2 * var(--one), 2px);
+  }
+}
+@container (min-width: 1330px) and (min-height: 850px) {
+  .b-book[data-size="3"] {
+    --pages: 2;
+    width: round(down, 2 * var(--one), 2px);
   }
 }

@@ -25,7 +25,7 @@ export type Telling = {
     cast?: { [character: string]: string };       // the teller's own puppets: one picture with every pose
   };
 };
-export type Subtitles = { lang: 'hi' | 'en' | 'ta'; words: Word[]; lines: Telling['lines'] };
+export type Subtitles = { lang: Language; words: Word[]; lines: Telling['lines'] };
                                                   // the same lines in another language, at the same times
 export type Film = Telling[];                     // one entry, or a family video with the teller first
 ```
@@ -34,7 +34,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
-- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0.
+- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0. An AI storyteller says them with the Sarvam voice in `people.voice`, and once more and faster when a stretch takes longer than its time.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
 - `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
@@ -43,13 +43,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 
 `shared/book.ts` has the types. What other code relies on:
 
-- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a mark, a folded corner and a translation are tied to. Page numbers are never kept.
+- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a highlight, a bookmark and a translation are tied to. A highlight can begin and end at a letter: it also has `letter` and `to`, which is `[block, sentence, letter]`, and a `colour`. Without them it is the whole sentence, in the first colour. Page numbers are never kept.
 - **A section's number is chapter x 100 + 1, 2, 3.** What we retold has 1, 2, 3. It is `part` in addresses and in D1. A section that someone has told is never given another number or another end.
 - **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
 - **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody. A second and third girl of a book are `girl_b-stand` and `girl_c-stand`, with the shadow of the first.
 - An uploaded book's id is `u_` and 32 hexadecimal digits. The phone makes it when the book is brought, and the server keeps the book under the same one. Books on the shelf have short names.
-- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners, and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, `marks` (highlights) and `folds` (bookmarks), and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-hint` is there once they have seen how a page works; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
 - **`closed`** marks a book that is known only from a video: the title, the author, and the sections up to the one that was told. `nextSection` finds nothing in it.
 
 ## Addresses
@@ -70,7 +70,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `PUT /api/tellings/:id/voice` | owner | The final MP3, 1.25 MB at most. Written once, never replaced |
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
-| `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang}`. What the word means there, in a few words. Kept like a translation |
+| `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang, page?}`. What the word means there, in a few words of `lang`. `page` is the language of the page it was tapped on, needed when that isn't the book's own. Kept like a translation |
 | `POST /api/books` | me | Starts an upload, or goes on with it: id, title, author, language, chapters and sections, 300 KB at most. Returns the book and `has`, the chapters that are there. `books` when they have three already |
 | `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
 | `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |
@@ -79,7 +79,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
 | `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
-| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice |
+| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice, or one of an AI storyteller |
 | `POST /api/tellings/:id/voices/:lang` | see | Makes that voice now if it has to be. Then it is at `/api/media/:id/voice-<lang>`. 404 when its teller hasn't allowed it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
@@ -101,7 +101,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, twice that for an AI storyteller, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
@@ -224,6 +224,7 @@ ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only
 ALTER TABLE tellings ADD COLUMN likeness INTEGER NOT NULL DEFAULT 0;  -- version of the words with which its teller allowed a voice like theirs
 ALTER TABLE people ADD COLUMN ai TEXT CHECK (length(ai) BETWEEN 1 AND 40);   -- one of our AI storytellers. NULL for people
 CREATE UNIQUE INDEX people_ai ON people (ai) WHERE ai IS NOT NULL;
+ALTER TABLE people ADD COLUMN voice TEXT CHECK (length(voice) BETWEEN 1 AND 60);   -- the Sarvam voice of an AI storyteller
 ```
 
 In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.

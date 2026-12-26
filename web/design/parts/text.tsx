@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Bit, bitsOf, type Slice } from '../../book/slices.ts';
 import { pictureOf } from '../../stage/files.ts';
@@ -8,17 +7,23 @@ import './text.css';
  * The words of a book. Each block has its number in the chapter as `data-b`, and each sentence its number in the block
  * as `data-s`, so that a place in the text can be found again on any page.
  */
-export const Text = ({ story, slices }: { story: string; slices: Slice[] }) => (
+export const Text = ({ slices, ...rest }: { slices: Slice[] } & Where) => (
   <>
     {slices.map((slice) => (
-      <BlockOf key={slice.at} story={story} {...slice} />
+      <BlockOf key={slice.at} {...rest} {...slice} />
     ))}
   </>
 );
 
-const BlockOf = ({ story, ...slice }: Slice & { story: string }) => (
+type Where = {
+  story: string;
+  /** The page has a card for every word, also for the harder ones. Otherwise those open a slip of their own. */
+  hasCards?: boolean;
+};
+
+const BlockOf = ({ story, hasCards, ...slice }: Slice & Where) => (
   <>
-    <WordsOf story={story} {...slice} />
+    <WordsOf story={story} hasCards={hasCards} {...slice} />
     {slice.block.notes?.map(([mark, text]) => (
       <p key={mark} class="note">
         {mark} {text}
@@ -27,7 +32,7 @@ const BlockOf = ({ story, ...slice }: Slice & { story: string }) => (
   </>
 );
 
-function WordsOf({ story, block, at, sentences }: Slice & { story: string }) {
+function WordsOf({ story, hasCards, block, at, sentences }: Slice & Where) {
   const inside = (
     <>
       {block.art && (
@@ -42,7 +47,9 @@ function WordsOf({ story, block, at, sentences }: Slice & { story: string }) {
       )}
       {sentences.map((s) => (
         <span key={s} class="b-sentence" data-s={s}>
-          {bitsOf(block, s).map(bitOf)}
+          {bitsOf(block, s).map((bit, i) => (
+            <BitOf key={i} hasCards={hasCards} {...bit} />
+          ))}
         </span>
       ))}
     </>
@@ -67,9 +74,17 @@ function WordsOf({ story, block, at, sentences }: Slice & { story: string }) {
   }
 }
 
-function bitOf({ t, em, meaning, after }: Bit, i: number): ComponentChildren {
-  if (meaning) return <Word key={i} word={t} meaning={meaning} after={after} />;
-  return em ? <em key={i}>{t}</em> : t;
+function BitOf({ t, em, meaning, after, hasCards }: Bit & Pick<Where, 'hasCards'>) {
+  if (meaning && hasCards) {
+    return (
+      <span class="b-word">
+        <button type="button">{t}</button>
+        {after}
+      </span>
+    );
+  }
+  if (meaning) return <Word word={t} meaning={meaning} after={after} />;
+  return em ? <em>{t}</em> : t;
 }
 
 /** A harder word. It opens a slip with an easier one, and any tap closes that again. */

@@ -1,0 +1,233 @@
+import type { ComponentChildren, RefObject } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { type Block, type Book, type Section, sectionAt } from '../../shared/book.ts';
+import { api } from '../api.ts';
+import { boxesOf } from '../book/bands.ts';
+import { COLOURS, type Colour } from '../book/kept.ts';
+import { isSent, useWaiting, withBook } from '../book/sent.ts';
+import { meaningAt } from '../book/slices.ts';
+import { isSame, type Stretch, spotOf, textOf, type Word, wholeSentences } from '../book/taken.ts';
+import { otherThan, translate, translatedBlocks } from '../book/translated.ts';
+import { Button, Pair } from '../design/parts/buttons.tsx';
+import type { Consent } from '../design/parts/consent.tsx';
+import '../design/parts/word-card.css';
+import { useLang } from '../session.ts';
+import { loadText } from '../stories.ts';
+import { useWork } from '../wait.ts';
+import { words } from '../words.ts';
+
+type Props = {
+  book: Book;
+  chapter: number;
+  /** The chapter in the writer's own words, or as we retold it in the page's language. */
+  original: Block[];
+  /** What is on the page. */
+  blocks: Block[];
+  /** Of the page. */
+  lang: string;
+  taken: Stretch;
+  /** The word that was tapped, when it was only one. */
+  word?: Word;
+  /** What it is highlighted in, if it is. */
+  colour?: Colour;
+  isMarked: boolean;
+  onHighlight: (colour: Colour) => void;
+  onRemove: () => void;
+  onTake: (stretch: Stretch) => void;
+  /** Before anything that our server has to do. */
+  first: Consent['first'];
+  paper: RefObject<HTMLElement | null>;
+  sheet: RefObject<HTMLElement | null>;
+};
+
+/** What one can do with a word or with more: read what it means, highlight it, see its sentence in another language. */
+export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove, onTake, ...rest }: Props) {
+  const { read } = words[useLang()];
+  const whole = wholeSentences(taken);
+  const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
+  return (
+    <Card label={word?.word ?? read.highlight} taken={taken} paper={rest.paper} sheet={rest.sheet}>
+      {word && <Meaning key={String(word.from)} {...rest} word={word} />}
+      <div class="colours">
+        <span>{read.highlight}</span>
+        {COLOURS.map((each) => (
+          <button
+            key={each}
+            type="button"
+            data-colour={each}
+            aria-label={`${read.highlight}: ${read.colours[each]}`}
+            aria-pressed={each === colour}
+            onClick={() => onHighlight(each)}
+          />
+        ))}
+        {isMarked && (
+          <button type="button" class="b-text" onClick={onRemove}>
+            {read.unmark}
+          </button>
+        )}
+      </div>
+      <Translated key={`${whole.from} ${whole.to}`} {...rest} taken={whole}>
+        {!isWhole && <Button onClick={() => onTake(whole)}>{read.whole}</Button>}
+      </Translated>
+    </Card>
+  );
+}
+
+/** Between the card and what it is about, and the least room it needs. In pixels. */
+const [AWAY, ENOUGH] = [12, 250];
+/** Between the card and the side of the page. */
+const SIDE = 8;
+
+type CardProps = Pick<Props, 'taken' | 'paper' | 'sheet'> & { label: string; children: ComponentChildren };
+
+/** Stands below what was taken, or above it where there is more room, so that it never covers it. */
+function Card({ label, taken, paper, sheet, children }: CardProps) {
+  const card = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!card.current || !paper.current || !sheet.current) return;
+    const page = paper.current.getBoundingClientRect();
+    const { left, top } = sheet.current.getBoundingClientRect();
+    const lines = boxesOf(sheet.current, taken)
+      .map((box) => ({
+        left: box.left + left - page.left,
+        right: box.right + left - page.left,
+        top: box.top + top - page.top,
+        bottom: box.bottom + top - page.top,
+      }))
+      .filter((line) => line.right > 0 && line.left < page.width); // it may begin on the page before
+    const highest = Math.min(...lines.map((line) => line.top));
+    const lowest = Math.max(...lines.map((line) => line.bottom));
+    const [above, below] = [highest - AWAY, page.height - lowest - AWAY];
+    const isBelow = below >= Math.min(ENOUGH, above);
+    // Most of the page is taken: the card lies over its end.
+    const room = Math.max(isBelow ? below : above, ENOUGH);
+    const near = lines.find((line) => (isBelow ? line.bottom === lowest : line.top === highest));
+    const middle = near ? (near.left + near.right) / 2 : page.width / 2;
+    const { offsetWidth: width, style } = card.current;
+    const from = Math.max(SIDE, Math.min(page.width - width - SIDE, middle - width / 2));
+    style.left = `${from}px`;
+    style.maxHeight = `${room - SIDE}px`;
+    style.top = isBelow ? `${page.height - Math.max(below, ENOUGH)}px` : 'auto';
+    style.bottom = isBelow ? 'auto' : `${page.height - Math.max(above, ENOUGH)}px`;
+    style.setProperty('--tip', `${Math.max(16, Math.min(width - 16, middle - from))}px`);
+    card.current.dataset.at = isBelow ? 'below' : 'above';
+  }, [taken]);
+  return (
+    <aside class="b-card-word" ref={card} aria-label={label}>
+      <div class="inside">{children}</div>
+    </aside>
+  );
+}
+
+type Asked = Pick<Props, 'book' | 'chapter' | 'original' | 'blocks' | 'lang' | 'first'>;
+
+const sectionWith = ({ book, chapter }: Asked, { from }: Stretch): Section['n'] =>
+  sectionAt(book, chapter, spotOf(from))?.n ?? 0;
+
+/** Someone who taps the next word at once, or only wanted to tap, asks for nothing. In milliseconds. */
+const MEANT = 250;
+/** Every answer costs money, and the same word may be tapped again. */
+const meanings = new Map<string, string>();
+
+function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word: Word }) {
+  const own = useLang();
+  const { read, trouble } = words[own];
+  const { book, chapter, blocks, lang, first } = asked;
+  const n = sectionWith(asked, { from, to });
+  const name = [book.id, n, lang, from, own].join(' ');
+  // What we retold brings the meaning of its harder words.
+  const known = meaningAt(blocks[from[0]], from[1], letter) ?? meanings.get(name);
+  const [meaning, setMeaning] = useState(known);
+  const asking = useWork();
+  const isOffline = useWaiting();
+  const find = () =>
+    asking.run(async () => {
+      const [block, sentence] = from;
+      const answer = await withBook(book, chapter, () =>
+        api.meaning(book.id, n, { block, sentence, word, lang: own, page: lang }),
+      );
+      meanings.set(name, answer.meaning);
+      return answer.meaning;
+    }, setMeaning);
+
+  const isFree = isSent(book);
+  useEffect(() => {
+    if (known || !isFree) return;
+    const timer = setTimeout(find, MEANT);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div class="meaning">
+      <strong lang={lang}>{word}</strong>
+      <div role="status">
+        {meaning ? (
+          <p lang={own}>{meaning}</p>
+        ) : asking.why ? (
+          <p>{trouble[asking.why].join(' ')}</p>
+        ) : isOffline ? (
+          <p>{trouble.offline.join(' ')}</p>
+        ) : (
+          (isFree || asking.busy) && <p class="waits">{read.looking}</p>
+        )}
+      </div>
+      {!meaning && !isFree && !asking.busy && (
+        <Button onClick={() => first(() => void find())}>{read.meaning(word)}</Button>
+      )}
+    </div>
+  );
+}
+
+type Answer = { text: string; lang: string; note?: string };
+
+function Translated({ taken, children, ...asked }: Asked & { taken: Stretch; children: ComponentChildren }) {
+  const own = useLang();
+  const { read, trouble } = words[own];
+  const { book, chapter, original, lang, first } = asked;
+  const [answer, setAnswer] = useState<Answer>();
+  const asking = useWork();
+  const isOffline = useWaiting();
+  const isOriginal = lang === book.lang;
+
+  const find = async (): Promise<Answer> => {
+    if (!book.lang) {
+      const to = lang === 'hi' ? 'en' : 'hi';
+      const other = await loadText(book, chapter, to);
+      // The two are told differently, so a sentence has no twin, but a paragraph has.
+      const { from, to: end } = taken;
+      const paragraphs: Stretch = {
+        from: [from[0], 0, 0],
+        to: [end[0], Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
+      };
+      return { text: textOf(other?.blocks ?? [], paragraphs), lang: to };
+    }
+    if (!isOriginal) return { text: textOf(original, taken), lang: book.lang };
+    const to = otherThan(book.lang, own);
+    const ends = [taken, { from: taken.to, to: taken.to }].map((end) => sectionWith(asked, end));
+    const translated = await Promise.all([...new Set(ends)].map((n) => translate(book, n, to)));
+    return { text: textOf(translatedBlocks(original, translated), taken), lang: to, note: read.translated };
+  };
+
+  return (
+    <>
+      <Pair>
+        <Button onClick={() => first(() => void asking.run(find, setAnswer))}>
+          {isOriginal || !book.lang ? read.translateIt : read.original}
+        </Button>
+        {children}
+      </Pair>
+      <div role="status">
+        {asking.busy && <p>{isOffline ? trouble.offline.join(' ') : read.translating}</p>}
+        {asking.why && <p>{trouble[asking.why].join(' ')}</p>}
+        {answer && (
+          <>
+            <p class="answer" lang={answer.lang}>
+              {answer.text}
+            </p>
+            {answer.note && <small>{answer.note}</small>}
+          </>
+        )}
+      </div>
+    </>
+  );
+}

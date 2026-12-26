@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { type Book, type Chapter, chapterOf, sectionOf, sectionsIn } from '../shared/book.ts';
+import { chapterOfPart } from '../shared/retold.ts';
 import type { Both, Cue, Lang, Part } from '../shared/story.ts';
 import { isUpload } from '../shared/upload.ts';
 import { ownBook, ownChapter, useOwnBooks } from './book/library.ts';
 import { closedBook, type Lines, linesOf } from './book/met.ts';
-import { chapterOfPart } from './retold.ts';
 import { loadStage } from './stage/files.ts';
 import { words } from './words.ts';
 
@@ -50,14 +50,40 @@ export async function loadText({ id }: Book, chapter: number, lang: Lang): Promi
   return { ...chapterOfPart(text, art, lang), credit: text.credit };
 }
 
+/** The language in which we ask for a text that is read in `lang`: what we retold is there in two of them. */
+export const textLang = (lang: string, own: Lang): Lang => (lang === 'hi' || lang === 'en' ? lang : own);
+
+/** The chapters that were opened last and those beside them, so that a page can turn into the next one at once. */
+const near = new Map<string, Text>();
+const NEAR = 6;
+const nameIn = ({ id }: Book, chapter: number, lang: Lang) => `${id}/${chapter}/${lang}`;
+
+async function loadNear(book: Book, chapter: number, lang: Lang): Promise<Text | undefined> {
+  const name = nameIn(book, chapter, lang);
+  // The very same blocks, or a page that is just turning would be laid out again.
+  const text = near.get(name) ?? (await loadText(book, chapter, lang));
+  if (!text) return;
+  near.delete(name);
+  near.set(name, text);
+  for (const oldest of [...near.keys()].slice(0, -NEAR)) near.delete(oldest);
+  return text;
+}
+
+/** Fetches the chapters before and after this one. If that fails, they are fetched when they are opened. */
+export async function loadBeside(book: Book, chapter: number, lang: Lang): Promise<void> {
+  for (const beside of [chapter + 1, chapter - 1])
+    if (book.chapters[beside - 1]) await loadNear(book, beside, lang).catch(() => undefined);
+}
+
 /** Undefined while it loads. 'gone' when there is no such chapter, 'offline' when it can't be fetched. */
 export function useText(book: Book, chapter: number, lang: Lang): Text | 'gone' | 'offline' | undefined {
-  const [text, setText] = useState<Text | 'gone' | 'offline'>();
-  useEffect(() => setText(undefined), [book, chapter]);
+  const known = near.get(nameIn(book, chapter, lang));
+  const [text, setText] = useState<Text | 'gone' | 'offline' | undefined>(known);
+  useEffect(() => setText(known), [book, chapter]);
   useEffect(() => {
     let left = false;
     const show = (next: typeof text) => left || setText(next);
-    loadText(book, chapter, lang).then(
+    loadNear(book, chapter, lang).then(
       (found) => show(found ?? 'gone'),
       () => show('offline'),
     );

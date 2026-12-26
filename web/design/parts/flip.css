@@ -1,0 +1,84 @@
+/* A leaf that turns, over the open book. web/book/flip.ts moves it. The only shadows outside a video are here. */
+.b-flip {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+/* One page is as wide as the screen, or lies on it like a card. Nothing of it is ever beside it. */
+.b-flip:not([data-spread]) {
+  overflow: hidden;
+}
+.b-flip .floor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.b-flip .b-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  transform-origin: 0 0;
+}
+/* What turns is cut off at the side of the paper, and a bookmark hangs from above the words. */
+.b-flip .b-leaves {
+  overflow: visible;
+}
+.b-flip .b-ribbon {
+  top: calc(-1 * var(--air));
+  animation: none;
+}
+.b-flip .cut {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.b-flip :is(.cut, .b-side, .bend, .shade) {
+  will-change: transform;
+}
+/* The words of the page shine through its back. */
+.b-flip:not([data-spread]) [data-back] > :first-child {
+  opacity: 0.09;
+}
+/* Paper isn't flat where it bends: a line of light, and dark on both sides of it. `--lift` is 0 when the leaf is flat. */
+.b-flip .bend {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 100%;
+  background: linear-gradient(to left, rgb(18 22 66 / 0.34), rgb(18 22 66 / 0.1) 30%, transparent);
+  opacity: var(--lift);
+}
+.b-flip [data-back] {
+  box-shadow: 0 0 26px rgb(18 22 66 / 0.35);
+}
+.b-flip [data-back] .bend {
+  right: auto;
+  left: 0;
+  background: linear-gradient(
+    to left,
+    rgb(18 22 66 / 0.3),
+    rgb(18 22 66 / 0.06) 14%,
+    rgb(255 255 255 / 0.5) 34%,
+    rgb(18 22 66 / 0.1) 70%,
+    transparent
+  );
+  transform-origin: 0 0;
+}
+.b-flip .shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 70px;
+  background: linear-gradient(to right, rgb(18 22 66 / 0.32), transparent);
+  opacity: var(--lift);
+  transform-origin: 0 0;
+}
