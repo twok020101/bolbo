@@ -299,7 +299,9 @@ ${ONLY_A_BOOK}`,
       .filter(Boolean)
       .join('\n'),
     read(text) {
-      const said = lineUp(text, paragraphs, lang);
+      const said = lineUp(text, paragraphs, lang).map(
+        (line, i) => line && withoutAsides(line, lines[i]?.text ?? ''),
+      );
       return isWrittenIn(lang, said.join(' ')) ? said : null;
     },
     tokens: tokensFor(lines.map(({ text }) => text)),
@@ -312,7 +314,7 @@ const tokensFor = (lines: string[]) =>
 /** With fewer lines than this in the other language, the captions would be a mix of two. */
 const ENOUGH = 0.75;
 
-/** 105B likes to add the English word, as in “ਘਣ (cube)”, and a voice would say both. */
+/** 105B likes to add the English word, as in “ਘਣ (cube)”. */
 const withoutAsides = (said: string, line: string) =>
   line.includes('(') ? said : said.replace(/\s*\([^()]*\)/g, '');
 

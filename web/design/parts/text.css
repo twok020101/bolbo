@@ -24,19 +24,20 @@
   --letter: 29px;
   --line: 44px;
 }
-.b-words:lang(hi) {
+/* The letters of India are finer than Latin ones, and reach further up and down. */
+.b-words:not(:lang(en)) {
   --letter: 21px;
   --line: 36px;
 }
-.b-words[data-size="0"]:lang(hi) {
+.b-words[data-size="0"]:not(:lang(en)) {
   --letter: 18px;
   --line: 31px;
 }
-.b-words[data-size="2"]:lang(hi) {
+.b-words[data-size="2"]:not(:lang(en)) {
   --letter: 25px;
   --line: 43px;
 }
-.b-words[data-size="3"]:lang(hi) {
+.b-words[data-size="3"]:not(:lang(en)) {
   --letter: 30px;
   --line: 51px;
 }

@@ -19,6 +19,3 @@ export const LANGUAGES = {
 export type Language = keyof typeof LANGUAGES;
 
 export const isLanguage = (lang: string): lang is Language => Object.hasOwn(LANGUAGES, lang);
-
-/** Those that the page of a book is offered in. */
-export const PAGE_LANGUAGES: Language[] = ['hi', 'en', 'ta'];

@@ -75,7 +75,7 @@ More detail: [how it is built and why](docs/decisions.md), [formats, addresses a
 
 In a book of your own every section can be told, except holy texts, which are only for reading. Sarvam prepares a section the first time you want to tell it. Everyone can see the video once the owner of Bolbo has approved the book, and nobody else can ever open the book itself.
 
-The originals are in the public domain in India. Every page can be read in Hindi, English or Tamil: Sarvam translates it once, for everyone. [THIRD_PARTY.md](THIRD_PARTY.md) says where each text comes from.
+The originals are in the public domain in India. Every page can be read in the same 11 languages: Sarvam translates it once, for everyone. [THIRD_PARTY.md](THIRD_PARTY.md) says where each text comes from.
 
 ## Run it
 
@@ -106,6 +106,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
 | `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
+| `node --env-file=.env scripts/try-pages.ts <folder> [language]` | Tries every language on the first page of three books, with the real Sarvam. Costs about Re 1 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys

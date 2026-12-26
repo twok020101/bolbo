@@ -141,6 +141,18 @@ describe('a book', () => {
     expect(short.read('[1.1] Oh dear!\n[1.2] Come back!')).toBeNull();
   });
 
+  it('is read without English words in brackets, unless the writer has some', () => {
+    const cube = howToSayIt(
+      ['He drew a cube.', 'He drew a cube (a large one).'].map((text) => ({ block: 0, text })),
+      'pa',
+      AROUND,
+    );
+    expect(cube.read('[1.1] ਉਸਨੇ ਇੱਕ ਘਣ (cube) ਬਣਾਇਆ।\n[1.2] ਉਸਨੇ ਇੱਕ ਘਣ (ਵੱਡਾ) ਬਣਾਇਆ।')).toEqual([
+      'ਉਸਨੇ ਇੱਕ ਘਣ ਬਣਾਇਆ।',
+      'ਉਸਨੇ ਇੱਕ ਘਣ (ਵੱਡਾ) ਬਣਾਇਆ।',
+    ]);
+  });
+
   it('never costs more than was set aside', () => {
     const text = 'It was a very long and rather quiet afternoon by the river.';
     const lines = Array.from({ length: 60 }, (_, block) => ({ block, text }));

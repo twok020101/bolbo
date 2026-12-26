@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import type { TellingView } from '../../shared/api.ts';
+import { LANGUAGES } from '../../shared/languages.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
 import { Finger, isSeen, turnTo } from './hands.ts';
@@ -473,6 +474,15 @@ test('a whole book in another language, and one sentence of it in the original',
   await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
   await button(page, say.original).click();
   await expect(card(page).locator('.answer')).toHaveText(/^Alice was beginning to get very tired/);
+});
+
+test('a book can be read in every language', async ({ page }) => {
+  await open(page, 'alice/101');
+  await tool(page, say.translate).click();
+  await expect(slip(page).getByRole('button')).toHaveCount(Object.keys(LANGUAGES).length);
+  await button(page, 'ଓଡ଼ିଆ').click();
+  await expect(page.locator('.b-words')).toHaveAttribute('lang', 'od');
+  await expect(page.locator('[data-b="0"] [data-s="0"]')).toHaveText(/^\P{L}*\p{Script=Oriya}/u);
 });
 
 test('a translation that fails can be tried again', async ({ page }) => {
