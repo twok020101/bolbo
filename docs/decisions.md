@@ -87,6 +87,7 @@ flowchart LR
 
 **AI storytellers**
 - Getting real people to tell stories takes longer than a hackathon, so nine storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their captions, scenes and drawings are made exactly like anyone's.
+- **They speak all of our languages**, because their voice was a computer's from the start. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
 - `people.ai` marks them, and only the owner's key can set it. The API sends that mark with the name, and the byline says "AI storyteller" first. Their answers say it too.
 - They get no likes, followers or views from us, and the feed ranks them like everyone else.
 - Each line is said on its own, checked by Saaras, and said again when too little of it was understood. Nothing is cut from it: a pause was meant.
@@ -231,7 +232,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-p
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
+                          try-ai.ts  try-languages.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
                           people-looks (who looks how)  poses (parts a sheet)  canvas (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
@@ -255,7 +256,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
-| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts` |
+| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. `PAGE_LANGUAGES` there says which ones a book offers |
 | The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |

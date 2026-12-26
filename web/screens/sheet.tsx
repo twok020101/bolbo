@@ -98,6 +98,28 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
   const named = choicesFor(telling)
     .filter((is) => is !== AS_TOLD)
     .map((is) => ({ is, name: languageName(is), lang: is }));
+  const status =
+    voice.making && voice.making !== AS_TOLD ? say.speaking : voice.failed ? say.noVoice : undefined;
+  if (teller.ai && likeness) {
+    const [told = ''] = telling.lang.split('-');
+    return (
+      <div class="languages">
+        <Choices
+          label={say.watchIn}
+          now={voice.making ?? voice.now}
+          onChoose={(choice) => {
+            onRead(choice);
+            onHear(choice);
+          }}
+          options={[{ is: AS_TOLD, name: languageName(told), lang: told }, ...named]}
+        />
+        <p role="status">{status}</p>
+        {voice.now !== AS_TOLD && now !== AS_TOLD && (
+          <TextButton onClick={() => onHear(AS_TOLD)}>{say.firstVoice}</TextButton>
+        )}
+      </div>
+    );
+  }
   return (
     <div class="languages">
       <Choices
@@ -114,13 +136,7 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
             onChoose={onHear}
             options={[{ is: AS_TOLD, name: say.realVoice }, ...named]}
           />
-          <p role="status">
-            {voice.making && voice.making !== AS_TOLD
-              ? say.speaking
-              : voice.failed
-                ? say.noVoice
-                : say.byAI(teller.name, mine)}
-          </p>
+          <p role="status">{status ?? say.byAI(teller.name, mine)}</p>
         </>
       )}
       {mine && view.readable && hasOwnVoice(telling) && (

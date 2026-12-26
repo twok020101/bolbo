@@ -33,16 +33,20 @@ export async function addPerson(db: D1Database, tokenHash: string, pot: Pot): Pr
  */
 export async function becomeAiTeller(
   db: D1Database,
-  { ai, name, tokenHash }: { ai: string; name: string; tokenHash: string },
+  { ai, name, voice, tokenHash }: { ai: string; name: string; voice: string; tokenHash: string },
 ): Promise<void> {
   await db
     .prepare(
-      `INSERT INTO people (id, token_hash, name, pot, ai, created_at) VALUES (?1,?2,?3,'testing',?4,?5)
-       ON CONFLICT (ai) WHERE ai IS NOT NULL DO UPDATE SET token_hash=excluded.token_hash`,
+      `INSERT INTO people (id, token_hash, name, pot, ai, voice, created_at) VALUES (?1,?2,?3,'testing',?4,?5,?6)
+       ON CONFLICT (ai) WHERE ai IS NOT NULL DO UPDATE SET token_hash=excluded.token_hash, voice=excluded.voice`,
     )
-    .bind(crypto.randomUUID(), tokenHash, name, ai, Date.now())
+    .bind(crypto.randomUUID(), tokenHash, name, ai, voice, Date.now())
     .run();
 }
+
+/** The voice of an AI storyteller. Null for people: theirs is their own. */
+export const aiVoiceOf = (db: D1Database, id: string) =>
+  db.prepare('SELECT voice FROM people WHERE id=?1 AND ai IS NOT NULL').bind(id).first<string>('voice');
 
 /** False once a telling of theirs is for everyone, or is being checked for that: the name is checked with it. */
 export async function rename(db: D1Database, me: string, name: string): Promise<boolean> {

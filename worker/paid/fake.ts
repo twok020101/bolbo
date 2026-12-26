@@ -182,6 +182,14 @@ const LETTERS: Record<string, string> = {
   hindi: 'कखगचजटडतदनपबमयरलवसह',
   english: 'abcdefghijklmnopqrstuvwxyz',
   tamil: 'கசடதபமயரலவழளறன',
+  bengali: 'কখগচজটডতদনপবমযরলশসহ',
+  marathi: 'कखगचजटडतदनपबमयरलवसहळ',
+  telugu: 'కగచజటడతదనపబమయరలవసహ',
+  gujarati: 'કખગચજટડતદનપબમયરલવસહ',
+  kannada: 'ಕಗಚಜಟಡತದನಪಬಮಯರಲವಸಹ',
+  malayalam: 'കഗചജടഡതദനപബമയരലവസഹ',
+  punjabi: 'ਕਖਗਚਜਟਡਤਦਨਪਬਮਯਰਲਵਸਹ',
+  odia: 'କଖଗଚଜଟଡତଦନପବମଯରଲସହ',
 };
 
 /** Other letters for each word, as long as it was, so that a page looks like one in that language. */
@@ -260,11 +268,14 @@ async function decide({ state, questions }: Decision, signal: RequestInit['signa
 const HUM =
   '/+MYxAAMkII8AVkAAc6enlcbjcrQnmamdUhtEDgJqynbeds5vpg494iz5ZtFNl7/xuN09PSUlJYwAAAPDw9+lWkr9MAiAOTA/+MYxAgPKHI0AZ8AAPwLApS57emCpjVFcQABLNzCKROcx5oZuBQUYsM8Ji6xLKYGcCMY4GzighZhpII//xXVN3yq//29IOAV/+MYxAYNaFpIAd4AADAgAxMCQB8wLgETAkBbMG4M8xsioTI04XOY0mYyFRLAUFcKgEmA8A2YBIBDQ4BabefdpyEADMAgALTA/+MYxAsPsFowAV8AAAEAgMAcADQaAjGA6gAhgIQFaYKWCsGPwJIJnQohgYJQCimCKgGYNAPQgBTEYAeRAC5fdvnSOq1zBDKh/+MYxAcO2LJEAZ4QAIIRnBAEBhcDJ5SmPZGCAgoYBINK1Jsx1hhwUMoYAwA7SPiUqv9/+tfnpbTY7/3+BKGDX8JKUhK5XXYV/+MYxAYMKJFUoc8AAGqGK3F9FtITEOYnSFQzlIMQouUcvpOVTInla9rqz62YIFOg08Fv///LPK30kLjngQCgGKgYB5HO+ibn';
 
-async function readAloud(body: { text: string }, signal: RequestInit['signal']): Promise<Response> {
+async function readAloud(
+  body: { text: string; pace?: number },
+  signal: RequestInit['signal'],
+): Promise<Response> {
   const wrong = await inTrouble('bulbul', signal, { audios: [] });
   if (wrong) return wrong;
-  const words = body.text.split(/\s+/).length;
-  return Response.json({ request_id: 'fake', audios: [HUM.repeat(words)] });
+  const words = body.text.split(/\s+/).length / (body.pace ?? 1);
+  return Response.json({ request_id: 'fake', audios: [HUM.repeat(Math.max(1, Math.floor(words)))] });
 }
 
 /** Refuses what the real one would refuse. */

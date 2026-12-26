@@ -7,7 +7,7 @@ export function isWrittenIn(lang: Language, text: string): boolean {
   return own * 2 > all;
 }
 
-/** The languages Bulbul reads, by their letters. Marathi shares its letters with Hindi. */
+/** The languages Bulbul reads, by their letters. Marathi shares its letters with Hindi, so it is never guessed. */
 const SCRIPTS: [language: string, letters: RegExp][] = [
   ['hi-IN', /\p{Script=Devanagari}/gu],
   ['bn-IN', /\p{Script=Bengali}/gu],
@@ -19,6 +19,10 @@ const SCRIPTS: [language: string, letters: RegExp][] = [
   ['kn-IN', /\p{Script=Kannada}/gu],
   ['ml-IN', /\p{Script=Malayalam}/gu],
 ];
+
+/** What to call it when it should be in `lang`: a sentence that has no translation is still in another language. */
+export const languageIn = (lang: Language, text: string): string =>
+  isWrittenIn(lang, text) ? `${lang}-IN` : languageOf(text);
 
 /** By the Indian letters it has most of. English words inside such a text don't count. */
 export function languageOf(text: string): string {

@@ -1,4 +1,5 @@
 import type { APIRequestContext } from '@playwright/test';
+import { ADMIN_KEY } from '../../playwright.config.ts';
 import type { Audience, Me } from '../../shared/api.ts';
 import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import { silence } from '../silence.ts';
@@ -33,6 +34,15 @@ export class Person {
   async join(name?: string): Promise<this> {
     await this.send('POST', '/me');
     if (name) await this.send('PATCH', '/me', { name });
+    return this;
+  }
+
+  /** Makes them one of our AI storytellers. `ai` is a short name that no other test uses. */
+  async joinAsAi(ai: string, name: string): Promise<this> {
+    const headers = { origin: this.home, 'x-admin-key': ADMIN_KEY };
+    const data = { name, voice: 'someone_hi_test' };
+    const reply = await this.browser.put(`${this.home}/api/admin/tellers/${ai}`, { headers, data });
+    if (!reply.ok()) throw new Error(`Nobody may be an AI storyteller: ${reply.status()}`);
     return this;
   }
 

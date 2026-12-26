@@ -1,4 +1,5 @@
 import type { Refusal } from '../shared/api.ts';
+import { isLanguage, LANGUAGES } from '../shared/languages.ts';
 import type { Lang } from '../shared/story.ts';
 import type { MicProblem } from './audio/recorder.ts';
 import type { Reason } from './book/refuse.ts';
@@ -256,6 +257,10 @@ const hi = {
     missing: 'अनुवाद अभी नहीं है',
     hearIn: 'किस भाषा में सुनेंगे?',
     realVoice: 'असली आवाज़',
+    /** Of an AI storyteller: the voice and the words together. */
+    watchIn: 'किस भाषा में देखेंगे?',
+    /** The captions stay in the other language. */
+    firstVoice: 'सिर्फ़ आवाज़ पहले वाली भाषा में',
     /** On the video, all the time that a made voice speaks. */
     likeness: (name: string, mine: boolean) => `AI की आवाज़, ${mine ? 'आप' : name} जैसी`,
     byAI: (name: string, mine: boolean) => `बाक़ी आवाज़ें AI बनाता है, ${mine ? 'आप' : name} जैसी।`,
@@ -555,6 +560,8 @@ const en: typeof hi = {
     missing: 'No translation yet',
     hearIn: 'Hear it in',
     realVoice: 'The real voice',
+    watchIn: 'Watch it in',
+    firstVoice: 'Only the voice as it was told',
     likeness: (name, mine) => `AI voice, like ${mine ? 'yours' : `${name}’s`}`,
     byAI: (name, mine) => `AI makes the other voices, to sound like ${mine ? 'you' : name}.`,
     speaking: 'Making the voice. It takes a few seconds.',
@@ -652,4 +659,6 @@ export const words: Record<Lang, Words> = isComputer ? onComputer({ hi, en }) : 
 
 /** What a language calls itself. */
 export const languageName = (lang: string): string =>
-  new Intl.DisplayNames([lang], { type: 'language' }).of(lang) ?? lang;
+  isLanguage(lang)
+    ? LANGUAGES[lang].own
+    : (new Intl.DisplayNames([lang], { type: 'language' }).of(lang) ?? lang);

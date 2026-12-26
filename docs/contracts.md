@@ -25,7 +25,7 @@ export type Telling = {
     cast?: { [character: string]: string };       // the teller's own puppets: one picture with every pose
   };
 };
-export type Subtitles = { lang: 'hi' | 'en' | 'ta'; words: Word[]; lines: Telling['lines'] };
+export type Subtitles = { lang: Language; words: Word[]; lines: Telling['lines'] };
                                                   // the same lines in another language, at the same times
 export type Film = Telling[];                     // one entry, or a family video with the teller first
 ```
@@ -34,7 +34,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
 - **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
-- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0.
+- **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0. An AI storyteller says them with the Sarvam voice in `people.voice`, and once more and faster when a stretch takes longer than its time.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
 - `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
@@ -79,7 +79,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
 | `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
-| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice |
+| `PUT /api/tellings/:id/likeness` | owner | `{version}`: that of `LIKENESS` in `shared/consent.ts` when they allow a voice like theirs, 0 when they take it back, which deletes those voices. Only for a `readable` telling with at least 5.5 s of their own voice, or one of an AI storyteller |
 | `POST /api/tellings/:id/voices/:lang` | see | Makes that voice now if it has to be. Then it is at `/api/media/:id/voice-<lang>`. 404 when its teller hasn't allowed it |
 | `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
@@ -92,7 +92,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
-| `PUT /api/admin/tellers/:ai` | admin key | `{name}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |
+| `PUT /api/admin/tellers/:ai` | admin key | `{name, voice}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |
 | `/api/admin/*` | admin key, in the header `x-admin-key` | Approve or refuse a book or a telling, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
@@ -101,7 +101,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, twice that for an AI storyteller, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
@@ -224,6 +224,7 @@ ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only
 ALTER TABLE tellings ADD COLUMN likeness INTEGER NOT NULL DEFAULT 0;  -- version of the words with which its teller allowed a voice like theirs
 ALTER TABLE people ADD COLUMN ai TEXT CHECK (length(ai) BETWEEN 1 AND 40);   -- one of our AI storytellers. NULL for people
 CREATE UNIQUE INDEX people_ai ON people (ai) WHERE ai IS NOT NULL;
+ALTER TABLE people ADD COLUMN voice TEXT CHECK (length(voice) BETWEEN 1 AND 60);   -- the Sarvam voice of an AI storyteller
 ```
 
 In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.

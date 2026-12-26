@@ -125,13 +125,22 @@ export async function chances(
 
 const Speech = z.object({ audios: z.tuple([z.string().min(1)], z.unknown()) });
 
-/** Reads up to 2,500 letters aloud, as an MP3. */
-export async function readAloud(ticket: Ticket, text: string, language: string): Promise<ArrayBuffer> {
+/** Bolbo's own voice, for what someone typed. */
+const BOLBO = 'roopa_hi_companion';
+
+/** Reads up to 2,500 letters aloud, as an MP3. `pace` is 0.5 to 2. */
+export async function readAloud(
+  ticket: Ticket,
+  text: string,
+  language: string,
+  { speaker = BOLBO, pace = 1 } = {},
+): Promise<ArrayBuffer> {
   const body = asJson(headers(ticket), {
     text,
     language_code: language,
     model: 'bulbul:v4-flash',
-    speaker: 'roopa_hi_companion',
+    speaker,
+    pace,
     output_audio_codec: 'mp3',
     speech_sample_rate: 24_000,
   });

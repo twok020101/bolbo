@@ -142,7 +142,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
             notes={[
               // First, because the smallest screens have room for one.
               ...(teller.ai ? [say.watch.ai] : []),
-              ...(voice.now === AS_TOLD ? [] : [say.watch.likeness(name, mine)]),
+              ...(voice.now === AS_TOLD || teller.ai ? [] : [say.watch.likeness(name, mine)]),
               ...(view.telling.audio.voice === 'bolbo' && !teller.ai ? [say.watch.typed] : []),
               ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),
               ...(subtitles ? [say.watch.translated] : state ? [say.watch[state]] : []),
