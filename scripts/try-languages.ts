@@ -1,6 +1,6 @@
 // Tries every language of shared/languages.ts on real Sarvam: one telling of an AI storyteller is translated the way the
 // captions are, said in the storyteller's voice, and written down again by speech to text. Costs about Rs 25 for all.
-//   node --env-file=.env scripts/try-languages.ts <folder> [zoya]
+//   node --env-file=.env scripts/try-languages.ts <folder> [zoya [pa od]]
 // Listen to <folder>/<storyteller>-<language>.mp3, and read what is beside it.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +12,7 @@ import { howToCaption } from '../worker/prompts.ts';
 import { keyOf } from './looks.ts';
 import { likeness, tellers, withoutMarks } from './tellers.ts';
 
-const [folder = '', name = 'tara-nani'] = process.argv.slice(2);
+const [folder = '', name = 'tara-nani', ...only] = process.argv.slice(2);
 const teller = tellers.find(({ ai }) => ai === name);
 const script = teller?.tellings[0];
 if (!folder || !script) throw new Error('Name a folder for the results, and one of the storytellers.');
@@ -23,7 +23,7 @@ const ticket = () => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal
 const lines = [...script.lines, ...script.answer].map(withoutMarks);
 
 for (const lang of Object.keys(LANGUAGES).filter(isLanguage)) {
-  if (teller.lang.startsWith(`${lang}-`)) continue;
+  if (teller.lang.startsWith(`${lang}-`) || (only.length && !only.includes(lang))) continue;
   try {
     const answer = await askInLines(ticket(), MODELS[0], howToCaption(lines, lang, []));
     const said = answer.map((line, i) => line ?? lines[i] ?? '');

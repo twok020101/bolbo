@@ -219,5 +219,13 @@ describe('what someone tells', () => {
     expect(read(`[1] ${first} ${second} ${third} ${fourth}`)).toBeNull();
   });
 
+  it('loses a word that was added in brackets, because a voice would say it twice', () => {
+    const { read } = howToCaption(['A cube is real, isn’t it?', 'Yes (no).'], 'pa', []);
+    expect(read('[1] ਇੱਕ ਘਣ (cube) ਅਸਲੀ ਹੁੰਦਾ ਹੈ, ਹੈ ਨਾ?\n[2] ਹਾਂ (ਨਹੀਂ)।')).toEqual([
+      'ਇੱਕ ਘਣ ਅਸਲੀ ਹੁੰਦਾ ਹੈ, ਹੈ ਨਾ?',
+      'ਹਾਂ (ਨਹੀਂ)।',
+    ]);
+  });
+
   it('has to come back in the other language', () => expect(read(answer(SAID))).toBeNull());
 });
