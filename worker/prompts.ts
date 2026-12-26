@@ -326,7 +326,7 @@ export function howToCaption(lines: string[], lang: Language, names: string[]): 
 under their video. Keep it spoken and lively, in short, simple words that people use when they talk today, with the \
 teller's own humour and feelings. Say what they mean, not word for word. Leave nothing out, add nothing, and never \
 correct their story. The other lines tell you who does something when a line doesn't say it. A greeting stays an \
-everyday one, without religion.
+everyday one, without religion: “Good evening” is ਗੁੱਡ ਈਵਨਿੰਗ in Punjabi, never ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ.
 Each line starts with its number in brackets, such as [3]. Answer with the translated lines only, each on one line with \
 the same number in front. Never join two lines, and never move words from one to another.
 A computer wrote down what it heard, so a word may be spelled wrong: translate what was meant.
