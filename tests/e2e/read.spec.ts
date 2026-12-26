@@ -322,6 +322,44 @@ test('words are highlighted, found again and set free', async ({ page }) => {
   await expect(bands(page, 'guava')).toHaveCount(0);
 });
 
+test('the card stays beside its word when the phone is turned, and with large text', async ({ page }) => {
+  const look = () =>
+    page.evaluate(() => {
+      const boxOf = (one?: Element | null) => one?.getBoundingClientRect() ?? new DOMRect();
+      const [it, word, paper] = ['.b-card-word', '.b-book > .b-leaves [data-colour="taken"]', '.b-book'].map(
+        (name) => boxOf(document.querySelector(name)),
+      ) as [DOMRect, DOMRect, DOMRect];
+      const covers =
+        it.left < word.right && it.right > word.left && it.top < word.bottom && it.bottom > word.top;
+      const isInside =
+        it.left >= paper.left &&
+        it.right <= paper.right &&
+        it.top >= paper.top - 1 &&
+        it.bottom <= paper.bottom + 1;
+      return { covers, isInside };
+    });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'alice/101');
+  await page.getByText('Alice was beginning to get very tired').tap({ position: { x: 120, y: 8 } });
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+  await expect.poll(look).toEqual({ covers: false, isInside: true });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect.poll(look).toEqual({ covers: false, isInside: true });
+
+  // Twice the zoom is half the width.
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 195, height: 422 });
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await expect(card(page)).toBeVisible();
+  const wide = await card(page).evaluate((card) => {
+    const { right } = card.getBoundingClientRect();
+    return [...card.querySelectorAll('button')].filter((each) => each.getBoundingClientRect().right > right)
+      .length;
+  });
+  expect(wide).toBe(0);
+});
+
 test('a sentence that was marked before highlights had colours is still marked', async ({ page }) => {
   await page.addInitScript(() => {
     const mark = { chapter: 1, at: [1, 0], lang: 'en', t: 'So she was considering' };
@@ -329,6 +367,24 @@ test('a sentence that was marked before highlights had colours is still marked',
   });
   await open(page, 'alice/101');
   await expect(bands(page, 'haldi')).not.toHaveCount(0);
+});
+
+test('a ribbon goes with its page, and none hangs on the page under it', async ({ page }) => {
+  await open(page, 'alice/101');
+  await tool(page, say.bookmark).click();
+  const ribbon = page.locator('.b-book > .b-ribbon');
+  await expect(ribbon).toBeVisible();
+  const finger = await Finger.on(page);
+  await finger.down(360);
+  await finger.move(300);
+  await finger.move(200);
+  await expect(page.locator('.b-flip .b-ribbon')).not.toHaveCount(0);
+  await expect(ribbon).toBeHidden();
+  await page.waitForTimeout(120);
+  await finger.move(330);
+  await finger.up();
+  await onPage(page, 1);
+  await expect(ribbon).toBeVisible();
 });
 
 test('a page gets a bookmark, and is found again', async ({ page }) => {

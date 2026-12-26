@@ -61,6 +61,8 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
   const turning = useRef<Flip>(undefined);
   const hand = useRef<InHand>(undefined);
   const [leaf, setLeaf] = useState<Leaf>();
+  /** What can be seen under a leaf that a finger holds. */
+  const [under, setUnder] = useState<{ view: number; spot: Spot }>();
   /** Counts how often the words were laid out, for what is painted behind them. */
   const [laid, setLaid] = useState(0);
   const turned = useRef(onTurned);
@@ -79,6 +81,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     leaves.current?.show(now);
     const next = leaves.current?.leaf(now);
     setLeaf(next);
+    setUnder(undefined);
     return next?.spot ?? place.current;
   };
   const arrive = (now: number) => {
@@ -215,6 +218,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
       if (to !== undefined) {
         hand.current.flip = liftBetween(here, by, from, to, corner);
         here.show(to);
+        setUnder({ view: to, spot: here.leaf(to).spot });
       } else if (by > 0) hand.current.flip = lift(by, here.copy(from), undefined, corner);
     },
     /** `part` of a leaf's width. */
@@ -236,7 +240,7 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
         return;
       }
       if (goes) arrive(to);
-      else leaves.current?.show(from);
+      else show(from);
       flip?.to(goes === by > 0 ? 1 : 0);
     },
   };
@@ -254,10 +258,13 @@ export function usePages({ book, part, blocks, lang, size, visit }: Opened, onTu
     leafWidth: () => (paper.current?.clientWidth ?? 1) / (leaves.current?.isSpread() ? 2 : 1),
     /** The sentences that begin on the pages that are open. */
     spots: (): Spot[] => leaves.current?.spotsIn(view.current) ?? [],
-    /** This place begins on the pages that are open. */
-    isHere: (spot: Spot): boolean =>
-      leaf !== undefined &&
-      (compareSpots(leaf.spot, spot) === 0 || (leaves.current?.isIn(view.current, spot) ?? false)),
+    /** This place begins on the pages that can be seen. */
+    isHere: (spot: Spot): boolean => {
+      const first = under?.spot ?? leaf?.spot;
+      if (!first) return false;
+      const isIn = leaves.current?.isIn(under?.view ?? view.current, spot) ?? false;
+      return isIn || compareSpots(first, spot) === 0;
+    },
   };
 }
 

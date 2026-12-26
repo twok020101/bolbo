@@ -294,8 +294,10 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 onRemove={() => highlight()}
                 onTake={(stretch) => setTaken({ stretch, isDone: true })}
                 first={consent.first}
+                onLost={() => setTaken(undefined)}
                 paper={pages.paper}
                 sheet={pages.sheet}
+                laid={pages.laid}
               />
             )}
           </>
