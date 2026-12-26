@@ -10,41 +10,85 @@ export const LITTLE_BROTHER: Figure[] = [{ pose: 'stand' }, { pose: 'act' }, {},
 
 /** From here on a colour is not the background's any more, 0 to 255. */
 const OTHER = 40;
-/** Anything narrower than this part of the sheet is a speck. */
-const SPECK = 0.02;
+/** Whatever is drawn with less than this part of the biggest figure's pixels is no figure, but belongs to one. */
+const LEAST = 0.25;
+/** Background left beside a figure, as a part of the sheet's width. */
+const MARGIN = 0.03;
 
-/** The columns where something is drawn. The top of each column is background, also where that gets darker sideways. */
-function drawnColumns({ data, width, height }: Pixels): boolean[] {
-  return Array.from({ length: width }, (_, x) => {
-    for (let y = 1; y < height; y++) {
-      for (let channel = 0; channel < 3; channel++) {
-        const [top = 0, here = 0] = [data[x * 4 + channel], data[(y * width + x) * 4 + channel]];
-        if (Math.abs(here - top) > OTHER) return true;
-      }
+/** Where something is drawn. The top of each column is background, also where that gets darker sideways. */
+function drawn({ data, width, height }: Pixels): Uint8Array {
+  const is = new Uint8Array(width * height);
+  for (let i = width; i < is.length; i++) {
+    for (let channel = 0; channel < 3; channel++) {
+      const [top = 0, here = 0] = [data[(i % width) * 4 + channel], data[i * 4 + channel]];
+      if (Math.abs(here - top) > OTHER) is[i] = 1;
     }
-    return false;
-  });
+  }
+  return is;
 }
 
-/** Where each figure begins and ends. */
-function spansOf(sheet: Pixels): { from: number; to: number }[] {
-  const drawn = drawnColumns(sheet);
-  const spans: { from: number; to: number }[] = [];
-  drawn.forEach((is, x) => {
-    if (is && !drawn[x - 1]) spans.push({ from: x, to: x });
-    const last = spans.at(-1);
-    if (is && last) last.to = x;
-  });
-  return spans.filter(({ from, to }) => to - from >= sheet.width * SPECK);
+/** Walks from these pixels to all that `enters` lets in, the nearest first. Never from one end of a row to another. */
+function spread(
+  from: number[],
+  width: number,
+  height: number,
+  enters: (to: number, from: number) => boolean,
+) {
+  const reached = [...from];
+  for (let k = 0; k < reached.length; k++) {
+    const i = reached[k] ?? 0;
+    const x = i % width;
+    if (x > 0 && enters(i - 1, i)) reached.push(i - 1);
+    if (x < width - 1 && enters(i + 1, i)) reached.push(i + 1);
+    if (i >= width && enters(i - width, i)) reached.push(i - width);
+    if (i < width * (height - 1) && enters(i + width, i)) reached.push(i + width);
+  }
+  return reached;
 }
 
-/** Some columns of a picture, in their order or from the last to the first. */
-function columns({ data, width, height }: Pixels, from: number, to: number, turn?: true): Pixels {
+/** The pixels of each figure, from the left. Two may reach over each other, as long as they don't touch. */
+function figuresOf({ width, height, ...sheet }: Pixels): number[][] {
+  const left = drawn({ width, height, ...sheet });
+  const pieces: number[][] = [];
+  left.forEach((_, i) => {
+    const take = (to: number) => {
+      const isNew = left[to] === 1;
+      left[to] = 0;
+      return isNew;
+    };
+    if (take(i)) pieces.push(spread([i], width, height, take));
+  });
+  const biggest = Math.max(...pieces.map(({ length }) => length));
+  const middle = (piece: number[]) => piece.reduce((sum, i) => sum + (i % width), 0) / piece.length;
+  return pieces.filter(({ length }) => length >= biggest * LEAST).sort((a, b) => middle(a) - middle(b));
+}
+
+/** Which figure is nearest to each pixel, so that whatever hangs loose goes with the figure it is next to. */
+function nearestOf(figures: number[][], { width, height }: Pixels): Int8Array {
+  const nearest = new Int8Array(width * height).fill(-1);
+  figures.forEach((pixels, n) => {
+    for (const i of pixels) nearest[i] = n;
+  });
+  spread(figures.flat(), width, height, (to, from) => {
+    if (nearest[to] !== -1) return false;
+    nearest[to] = nearest[from] ?? -1;
+    return true;
+  });
+  return nearest;
+}
+
+/** The part of the sheet around one figure, with background in the place of the others. */
+function alone(sheet: Pixels, nearest: Int8Array, n: number, pixels: number[], turn?: true): Pixels {
+  const { data, width, height } = sheet;
+  const [margin, columns] = [Math.round(width * MARGIN), pixels.map((i) => i % width)];
+  const from = Math.max(0, columns.reduce((a, b) => Math.min(a, b)) - margin);
+  const to = Math.min(width, columns.reduce((a, b) => Math.max(a, b)) + 1 + margin);
   const wide = to - from;
   const part = new Uint8ClampedArray(wide * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < wide; x++) {
-      const at = (y * width + (turn ? to - 1 - x : from + x)) * 4;
+      const column = turn ? to - 1 - x : from + x;
+      const at = (nearest[y * width + column] === n ? y * width + column : column) * 4;
       part.set(data.subarray(at, at + 4), (y * wide + x) * 4);
     }
   }
@@ -60,15 +104,14 @@ function asTallAs(tallest: number, { data, width, height }: Pixels): Pixels {
 
 /** Every pose cut out, all of them with their feet on the same floor and equally high. Throws when one is missing. */
 export function posesOf(sheet: Pixels, figures: Figure[]): (Cutout & { pose: Pose })[] {
-  const spans = spansOf(sheet);
-  if (spans.length !== figures.length) {
-    throw new Error(`It has ${spans.length} figures with room between them instead of ${figures.length}`);
+  const found = figuresOf(sheet);
+  if (found.length !== figures.length) {
+    throw new Error(`It has ${found.length} figures that don’t touch instead of ${figures.length}`);
   }
-  /** Where to cut: at the left end of the sheet, and halfway between two figures. */
-  const edges = spans.map(({ from }, i) => (i ? Math.round((from + (spans[i - 1]?.to ?? 0)) / 2) : 0));
-  const cut = figures.flatMap(({ pose, turn }, i) => {
+  const nearest = nearestOf(found, sheet);
+  const cut = figures.flatMap(({ pose, turn }, n) => {
     if (!pose) return [];
-    const picture = cutout(columns(sheet, edges[i] ?? 0, edges[i + 1] ?? sheet.width, turn), true)?.picture;
+    const picture = cutout(alone(sheet, nearest, n, found[n] ?? [], turn), true)?.picture;
     if (!picture) throw new Error(`“${pose}” does not come off the background`);
     return [{ pose, picture }];
   });

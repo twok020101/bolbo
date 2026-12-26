@@ -22,8 +22,8 @@ const TALL: Record<Shape, number> = {
   woman: 53,
   old_man: 52,
   old_woman: 49,
-  animal: 30,
-  bird: 22,
+  animal: 15,
+  bird: 18,
   being: 40,
 };
 
@@ -45,10 +45,16 @@ const DO: Record<Doing, { pose: Pose; moves: [Move, Move] }> = {
 /** On the floor, in percent of the stage. */
 const FLOOR = 18;
 
-/** How far from the left each of them stands, and how tall the thing is. On a phone, one as wide as tall just fits. */
+/**
+ * How far from the left each of them stands, and how tall the thing is. On a phone, one as wide as tall just fits. An
+ * animal on four legs takes as much room as two people.
+ */
 function placesFor({ first, second, thing }: Casting) {
-  if (first && second)
+  if (first && second) {
+    if (second.shape === 'animal') return { first: 2, second: 55, thing: 29, tall: 13 };
+    if (first.shape === 'animal') return { first: 2, second: 66, thing: 44, tall: 12 };
     return thing ? { first: 2, second: 66, thing: 40, tall: 16 } : { first: 4, second: 62 };
+  }
   if (first) return thing ? { first: 10, thing: 52, tall: 24 } : { first: 30 };
   return { thing: 30, tall: 36 };
 }
@@ -94,26 +100,26 @@ export function stageOf(castings: Casting[], namesOf: (person: Person) => string
   const actorsIn = (casting: Casting): Actor[] => {
     const { first, second, thing, doing } = casting;
     const places = placesFor(casting);
-    return [
+    const people = [
       ...(first ? [lead(first, places.first ?? 30, doing)] : []),
       ...(first && second ? [other(second, places.second ?? 62, namesOf(second))] : []),
-      ...(thing
-        ? [
-            {
-              id: 'thing',
-              picture: pictureOfThing(thing.name),
-              x: places.thing ?? 32,
-              y: FLOOR,
-              h: places.tall ?? 24,
-              enter: 'drop' as const,
-              // Alone on the stage, it is there from the start.
-              ...(first && { on: thing.words, by: 2.4 }),
-              acts: [{ move: 'wag' as const, by: first ? 5 : 2 }],
-              idle: ['wag' as const, 'hop' as const],
-            },
-          ]
-        : []),
     ];
+    if (!thing) return people;
+    const prop: Actor = {
+      id: 'thing',
+      picture: pictureOfThing(thing.name),
+      x: places.thing ?? 32,
+      y: FLOOR,
+      h: places.tall ?? 24,
+      enter: 'drop',
+      // Alone on the stage, it is there from the start.
+      ...(first && { on: thing.words, by: 2.4 }),
+      acts: [{ move: 'wag', by: first ? 5 : 2 }],
+      idle: ['wag', 'hop'],
+    };
+    // Whoever comes later is in front. An animal is so low that the thing would hide its face.
+    const isLow = first?.shape === 'animal' || second?.shape === 'animal';
+    return isLow ? [prop, ...people] : [...people, prop];
   };
   const listener = castings.find(({ first }) => first)?.first;
   const hint = castings.find(({ thing }) => thing)?.thing;

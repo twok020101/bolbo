@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { CONSENT } from '../../shared/consent.ts';
+import { TYPED_LETTERS } from '../../shared/limits.ts';
 import { words } from '../../web/words.ts';
 import { speaking } from './made-up-voice.ts';
 
@@ -201,6 +202,28 @@ test('whoever says no to the microphone is asked again, and can type meanwhile',
   await expect(page.getByText('The microphone is off for now.')).toBeVisible();
   await button(page, 'Say it aloud').click();
   await expect(button(page, 'Talk')).toBeVisible();
+});
+
+test('a typed story that is too long is not cut off in secret', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException('', 'NotAllowedError');
+    };
+  });
+  await button(page, 'Talk').click();
+  const box = page.getByLabel(words.en.tell.write);
+  const says = page.getByRole('status');
+  await box.fill('a'.repeat(TYPED_LETTERS - 61));
+  await expect(says).toHaveText(words.en.tell.readByUs);
+  await box.fill('a'.repeat(TYPED_LETTERS + 24));
+  await expect(says).toHaveText(words.en.room(-24));
+  await expect(box).toHaveValue('a'.repeat(TYPED_LETTERS + 24));
+  await expect(button(page, 'Done')).toBeDisabled();
+  await box.fill(`${'a'.repeat(TYPED_LETTERS)} `);
+  await expect(says).toHaveText(words.en.room(0));
+  await button(page, 'Done').click();
+  await expect(question(page)).toBeVisible();
 });
 
 test('nobody is heard, and a tap on “Type it instead” brings the keyboard', async ({ page }) => {

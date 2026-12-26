@@ -6,6 +6,9 @@ import { Button } from './buttons.tsx';
 import { useKeyboard } from './keyboard.ts';
 import './write.css';
 
+/** From here on they see how much room is left. */
+const NEARLY_FULL = 60;
+
 /** Room for a whole telling, for someone who can't or won't talk. */
 export function WriteField({
   label,
@@ -24,25 +27,29 @@ export function WriteField({
 }) {
   const [text, setText] = useState('');
   const box = useKeyboard<HTMLTextAreaElement>(tapped);
-  const { tapToType } = words[useLang()];
+  const { tapToType, room } = words[useLang()];
+  // The box takes more than fits. If it stopped by itself, the end of a pasted story would be lost without a word.
+  const left = TYPED_LETTERS - text.trim().length;
   return (
     <form
       class="b-write"
       onSubmit={(event) => {
         event.preventDefault();
-        if (text.trim()) onText(text.trim());
+        if (text.trim() && left >= 0) onText(text.trim());
       }}
     >
-      <p>{note}</p>
+      <p role="status">{left > NEARLY_FULL ? note : room(left)}</p>
       <textarea
         ref={box}
         aria-label={label}
         placeholder={tapped ? undefined : tapToType}
-        maxLength={TYPED_LETTERS}
+        aria-invalid={left < 0}
         value={text}
         onInput={(event) => setText(event.currentTarget.value)}
       />
-      <Button submit>{ok}</Button>
+      <Button submit disabled={left < 0}>
+        {ok}
+      </Button>
     </form>
   );
 }

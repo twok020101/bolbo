@@ -135,13 +135,13 @@ export const BOOKS: Record<string, Record<string, Look>> = {
   'sherlock-holmes': {
     // Sherlock Holmes
     p1: {
-      who: 'an English gentleman of 1890, about thirty-five, very tall and thin',
+      who: 'an English gentleman of 1890, a grown man of about forty, very tall and thin',
       body: 'man',
       top: 'a long dark plum dressing gown over a white shirt',
       legs: 'dark grey trousers',
       feet: 'black slippers',
-      hair: 'dark hair combed straight back',
-      face: 'sharp grey eyes and a thin hooked nose',
+      hair: 'black hair combed straight back from a very high forehead',
+      face: 'a long bony grown-up face with hollow cheeks, a big hooked nose and sharp grey eyes',
     },
     // Dr. Watson
     p2: {
@@ -180,13 +180,13 @@ export const BOOKS: Record<string, Record<string, Look>> = {
   'time-machine': {
     // The Time Traveller
     p1: {
-      who: 'an English inventor of 1895, about forty, slim',
+      who: 'an English inventor of 1895, a grown man of about forty-five, slim',
       body: 'man',
       top: 'a long black evening coat, a white shirt and a white bow tie',
       legs: 'black trousers',
       feet: 'black shoes',
-      hair: 'untidy light brown hair',
-      face: 'a pale face with bright grey eyes',
+      hair: 'untidy light brown hair and a short light brown beard',
+      face: 'a pale grown-up face with lines on the forehead and bright grey eyes',
     },
     // Filby
     p2: {
@@ -279,7 +279,7 @@ export const PLAIN: Record<Shape, Look> = {
     top: 'a plain maroon shirt with long sleeves',
     legs: 'dark grey trousers',
     feet: 'brown shoes',
-    hair: 'short black hair and a short moustache',
+    hair: 'short black hair',
     face: 'a calm open face',
   },
   woman: {
@@ -297,8 +297,9 @@ export const PLAIN: Record<Shape, Look> = {
     top: 'a plain brown jacket over a cream shirt',
     legs: 'grey trousers',
     feet: 'black shoes',
-    hair: 'thin white hair and a short white beard',
-    face: 'a kind face full of wrinkles',
+    // Not with a white beard as well: that came out like someone real.
+    hair: 'a bald head with a little white hair above the ears, and a thick white moustache',
+    face: 'a kind face full of wrinkles, with a clean-shaven chin',
   },
   old_woman: {
     who: 'a woman of seventy-five with a bent back',

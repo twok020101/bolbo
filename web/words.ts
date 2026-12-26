@@ -25,6 +25,9 @@ const hi = {
   name: { ask: 'किस नाम से पोस्ट करें?', ok: 'ठीक है' },
   /** In an empty box that has no keyboard yet. */
   tapToType: 'लिखने के लिए यहाँ छुइए',
+  /** How many more letters fit. Below zero, how many are too many. */
+  room: (left: number) =>
+    left < 0 ? `हद से ${-left} अक्षर ज़्यादा। थोड़ा छोटा कीजिए।` : `${left} अक्षर की जगह बाक़ी है।`,
   trouble: {
     again: 'फिर कोशिश कीजिए',
     offline: ['इंटरनेट नहीं चल रहा।', 'आते ही यहीं से आगे बढ़ेंगे।'],
@@ -315,6 +318,7 @@ const en: typeof hi = {
 
   name: { ask: 'Post as', ok: 'OK' },
   tapToType: 'Tap here to type',
+  room: (left) => (left < 0 ? `Too long by ${-left}. Make it a little shorter.` : `Letters left: ${left}.`),
   trouble: {
     again: 'Try again',
     offline: ['You’re offline.', 'We’ll carry on from here once you’re back.'],
