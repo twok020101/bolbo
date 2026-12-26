@@ -78,3 +78,17 @@
   background: var(--ink);
   color: var(--paper);
 }
+
+/* A phone on its side is only a few lines high, and all the choices should be in sight. */
+@container (max-height: 440px) {
+  .b-paper {
+    padding: 8px 16px 12px;
+  }
+  .b-choices div {
+    gap: 6px;
+  }
+  .b-choices button {
+    min-height: 48px;
+    padding: 4px 8px;
+  }
+}

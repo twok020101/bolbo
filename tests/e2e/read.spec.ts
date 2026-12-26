@@ -480,6 +480,13 @@ test('a book can be read in every language', async ({ page }) => {
   await open(page, 'alice/101');
   await tool(page, say.translate).click();
   await expect(slip(page).getByRole('button')).toHaveCount(Object.keys(LANGUAGES).length);
+  // On its side, a phone still shows all of them.
+  const upright = page.viewportSize() ?? { width: 390, height: 844 };
+  await page.setViewportSize({ width: 734, height: 290 });
+  await expect
+    .poll(() => slip(page).evaluate((slip) => slip.scrollHeight - slip.clientHeight))
+    .toBeLessThanOrEqual(0);
+  await page.setViewportSize(upright);
   await button(page, 'ଓଡ଼ିଆ').click();
   await expect(page.locator('.b-words')).toHaveAttribute('lang', 'od');
   await expect(page.locator('[data-b="0"] [data-s="0"]')).toHaveText(/^\P{L}*\p{Script=Oriya}/u);
