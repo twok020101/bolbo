@@ -5,6 +5,7 @@ import part from '../../stories/bade-bhai-sahab/part-1.json';
 import {
   howToCaption,
   howToSayIt,
+  isForgotten,
   newLookOf,
   type Seen,
   whatItMeans,
@@ -140,18 +141,12 @@ describe('a book', () => {
     expect(read(answer(lines, numbers))).toEqual(kept);
   });
 
-  it('is asked for again when a short English sentence was forgotten, but not a French one', () => {
-    const lines = ['Presently she began again.', 'Où est ma chatte?', 'ORANGE MARMALADE', LONG];
-    const page = howToSayIt(
-      lines.map((text, block) => ({ block, text })),
-      'hi',
-      AROUND,
-    );
-    const said = ['"Presently she began again."', lines[1], lines[2], HINDI[0]];
-    expect(page.read(said.map((line, i) => `[${i + 1}] ${line}`).join('\n'))).toEqual([
-      null,
-      ...said.slice(1),
-    ]);
+  it('has a sentence that was forgotten when it is still in English, but not when it is French or a sign', () => {
+    expect(isForgotten('“Presently she began again.', '"Presently she began again.', 'bn')).toBe(true);
+    expect(isForgotten('Presently she began again.', 'একটু পরে সে আবার শুরু করল।', 'bn')).toBe(false);
+    for (const line of ['Où est ma chatte?', 'ORANGE MARMALADE', '1865.'])
+      expect(isForgotten(line, line, 'bn')).toBe(false);
+    expect(isForgotten('He said it in English.', 'He said it in English.', 'en')).toBe(false);
   });
 
   it('is not accepted when nothing of it is right', () => {

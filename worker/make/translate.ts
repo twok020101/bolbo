@@ -4,8 +4,8 @@ import { countWords } from '../../shared/sentences.ts';
 import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { type BookWork, PRICE } from '../paid/index.ts';
-import { type BookLine, howToSayIt, type InTurn } from '../prompts.ts';
-import { Refused } from '../refused.ts';
+import { type BookLine, howToSayIt, type InTurn, isForgotten } from '../prompts.ts';
+import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { withQuotes } from './quotes.ts';
@@ -84,6 +84,13 @@ export async function translateSection(
       if (!(error instanceof Refused)) throw error;
       refusals.push(error);
     }
+    // One more try, with the lines beside it, because alone it would be left out again. After that it stays as it is.
+    const wasForgotten = (line?: BookLine) => line && isForgotten(line.text, said.get(line) ?? '', lang);
+    const again = piece.filter((_, i) => [i - 1, i, i + 1].some((at) => wasForgotten(piece[at])));
+    if (again.length === 0) return;
+    const answers = await translatePiece(work, section, lang, lines, again).catch(orNull);
+    for (const [i, line] of again.entries())
+      if (answers?.[i] && wasForgotten(line)) said.set(line, answers[i]);
   });
   const refusal = refusals.find(({ why }) => why === 'full') ?? refusals[0];
   if (refusal && said.size === 0) throw refusal;

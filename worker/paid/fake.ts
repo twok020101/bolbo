@@ -24,6 +24,8 @@ export const trouble = new Map<Service, Trouble>();
 export const confusing = new Set<string>();
 /** In a book, 105B puts a line that holds one of these into the line before it, and its number is lost. */
 export const merging = new Set<string>();
+/** In a book, 105B leaves a line that holds one of these in English, so many more times. */
+export const forgetting = new Map<string, number>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
@@ -206,6 +208,11 @@ function translated(system: string, question: string): string {
     .slice(question.search(/^\[/m))
     .split('\n')
     .map((line) => {
+      const [word, times] = [...forgetting].find(([word]) => line.includes(word)) ?? [];
+      if (word && times) {
+        forgetting.set(word, times - 1);
+        return `\n${line}`;
+      }
       const said = madeUp(line, letters);
       return [...merging].some((word) => line.includes(word)) ? said.replace(/^\S+/, '') : `\n${said}`;
     })
