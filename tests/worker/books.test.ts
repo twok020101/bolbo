@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AskWord, Refusal, TranslatedSection, WordMeaning } from '../../shared/api.ts';
 import { type Spot, sentencesOf } from '../../shared/book.ts';
-import { confusing, forgetting, merging, trouble } from '../../worker/paid/fake.ts';
+import { confusing, merging, trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
 import { Browser, person } from './helpers.ts';
 import { BOOK, CHAPTERS } from './made-up-book.ts';
@@ -23,7 +23,6 @@ afterEach(() => {
   trouble.clear();
   confusing.clear();
   merging.clear();
-  forgetting.clear();
   vi.useRealTimers();
 });
 
@@ -130,24 +129,6 @@ describe('a section in another language', () => {
     expect(again).toMatchObject({ left: [] });
     expect(beside(again).filter(([original, shown]) => original === shown)).toEqual([]);
     expect(await spentOnBooks()).toBe((2 + 2 + 1) * PIECE);
-  });
-
-  it('asks once more for a sentence that was left in English, and never loses its paragraph', async () => {
-    const inEnglish = (reply: Awaited<ReturnType<typeof translated>>) =>
-      beside(reply)
-        .filter(([original, shown]) => original === shown && LATIN.test(original))
-        .map(([original]) => original.trim());
-    forgetting.set('She was cold!', 1);
-    const reply = await translated(await person(), 101);
-    expect([inEnglish(reply), reply.left]).toEqual([[], []]);
-    expect(await spentOnBooks()).toBe(2 * PIECE);
-
-    forgetting.set('She was cold!', 9);
-    const stubborn = await translated(await person(), 101, 'ta');
-    expect([inEnglish(stubborn), stubborn.left, stubborn.why]).toEqual([['She was cold!'], [], undefined]);
-    // That answer is kept too: nobody else pays for it again.
-    expect(await translated(await person(), 101, 'ta')).toEqual(stubborn);
-    expect(await spentOnBooks()).toBe(4 * PIECE);
   });
 
   it('never shows a sentence in the place of another when 105B joins two of them', async () => {

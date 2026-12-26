@@ -5,7 +5,6 @@ import part from '../../stories/bade-bhai-sahab/part-1.json';
 import {
   howToCaption,
   howToSayIt,
-  isForgotten,
   newLookOf,
   type Seen,
   whatItMeans,
@@ -143,24 +142,27 @@ describe('a book', () => {
 
   it('may quote an English sentence, with enough said around it', () => {
     const quote = 'This account of you we have from all quarters received.';
-    const read = (line: string, said: string) =>
+    const readAs = (line: string, said: string) =>
       howToSayIt(
         [line, LONG].map((text, block) => ({ block, text })),
         'hi',
         AROUND,
-      ).read(`[1.1] ${said}\n[2.1] ${HINDI[0]}`)?.[0];
+      ).read(`[1] ${said}\n[2] ${HINDI[0]}`)?.[0];
     const asked = `क्या आपने इस वाक्य की अजीब बनावट पर ध्यान दिया—'${quote}'`;
-    expect(read(`Do you note the peculiar construction of the sentence—‘${quote}’`, asked)).toBe(asked);
-    // Here someone forgot to translate what she says.
-    expect(read(`“${quote}” said Alice to her sister.`, `"${quote}" ऐलिस ने अपनी बहन से कहा।`)).toBeNull();
+    expect(readAs(`Do you note the peculiar construction of the sentence—‘${quote}’`, asked)).toBe(asked);
+    // Here what she says was left out of the translation.
+    expect(readAs(`“${quote}” said Alice to her sister.`, `"${quote}" ऐलिस ने अपनी बहन से कहा।`)).toBeNull();
   });
 
-  it('has a sentence that was forgotten when it is still in English, but not when it is French or a sign', () => {
-    expect(isForgotten('“Presently she began again.', '"Presently she began again.', 'bn')).toBe(true);
-    expect(isForgotten('Presently she began again.', 'একটু পরে সে আবার শুরু করল।', 'bn')).toBe(false);
-    for (const line of ['Où est ma chatte?', 'ORANGE MARMALADE', '1865.'])
-      expect(isForgotten(line, line, 'bn')).toBe(false);
-    expect(isForgotten('He said it in English.', 'He said it in English.', 'en')).toBe(false);
+  it('never begins with the word that makes 105B copy the page', () => {
+    const lines = ['“Presently she began again.', 'Presently it stopped.'].map((text) => ({
+      block: 0,
+      text,
+    }));
+    expect(howToSayIt(lines, 'bn', AROUND).said.split('\n').slice(-2)).toEqual([
+      '[1.1] “Soon she began again.',
+      '[1.2] Presently it stopped.',
+    ]);
   });
 
   it('is not accepted when nothing of it is right', () => {

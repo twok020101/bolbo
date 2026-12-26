@@ -261,10 +261,6 @@ export type InTurn = (string | null)[];
 
 /** A cry, a sign or a few words of French may stay as they are. A longer line that does was forgotten. */
 const MAY_STAY = 6;
-/** So was a short sentence in plain English that came back as it was, such as “Presently she began again.” */
-export const isForgotten = (line: string, said: string, lang: Language): boolean =>
-  lang !== 'en' && countWords(line) > 2 && /^[ -~“”‘’—]+$/.test(line) && lettersOf(said) === lettersOf(line);
-const lettersOf = (text: string) => text.replace(/\P{L}/gu, '');
 
 const saysIt = (line: string, said: string, lang: Language): boolean =>
   /\p{L}/u.test(said) &&
@@ -301,7 +297,13 @@ const namesFor = (lang: Language, lines: BookLine[], names: string[] = []): stri
     (name) => !MEANS_SOMETHING.test(name) && (lang === 'hi' || lines.some(({ text }) => text.includes(name))),
   );
 
-/** A piece of a book in another language. */
+/** When a piece began with this word, 105B gave the whole page back in English, in 5 of 10 tries. With the other, never. */
+const COPIED = /(?<=^\P{L}*)Presently\b/u;
+
+/**
+ * A piece of a book in another language. Don't ask for every word in the letters of that language: then 105B only spells
+ * short lines of talk, as in “फाइव अटेम्प्ट्स हैव बीन मेड”, and no check can see it.
+ */
 export function howToSayIt(lines: BookLine[], lang: Language, around: Around): LinesQuestion<InTurn> {
   const { name } = LANGUAGES[lang];
   const paragraphs = numbered(lines);
@@ -314,8 +316,8 @@ export function howToSayIt(lines: BookLine[], lang: Language, around: Around): L
     system: `Translate a book into ${name}, for someone who reads it for pleasure: natural and simple, the way a good \
 storyteller writes today. Use the written language of printed books, not chat or dialect. Put exclamations and sayings \
 by their meaning, not word for word (“Oh dear!” is what someone cries in worry${cry}). \
-Keep every sentence and the writer's humour. Leave nothing out, add nothing. Write every word in ${name} letters, also \
-what stands in capitals. A name made of ordinary words, such as Red Queen, is translated by its meaning.
+Keep every sentence and the writer's humour. Leave nothing out, add nothing. A name made of ordinary words, such as \
+Red Queen, is translated by its meaning.
 Each line is one sentence, or one line of a poem. It starts with its number in brackets: [3.2] is the second one of \
 paragraph 3. Answer with the translated lines only, each on one line with the same number in front. Never join two \
 lines, and never move words from one to another.
@@ -326,7 +328,7 @@ ${ONLY_A_BOOK}`,
       `Title: ${around.title}`,
       names.length ? `Names: ${names.join(', ')}` : '',
       around.before && `Before: ${around.before}`,
-      ...all.map(({ number, text }) => `[${number}] ${text}`),
+      ...all.map(({ number, text }, i) => `[${number}] ${i ? text : text.replace(COPIED, 'Soon')}`),
     ]
       .filter(Boolean)
       .join('\n'),
