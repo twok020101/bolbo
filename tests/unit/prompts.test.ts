@@ -149,7 +149,8 @@ describe('a book', () => {
 
   it('has its words explained in at most 8 words', () => {
     const { answer } = whatItMeans('bank', LONG, 'hi');
-    const accepts = (meaning_in_hindi: string) => answer.safeParse({ meaning_in_hindi }).success;
+    const accepts = (meaning_in_hindi: string) =>
+      answer.safeParse({ another_word_in_its_place: 'shore', meaning_in_hindi }).success;
     expect(accepts('नदी का किनारा')).toBe(true);
     for (const wrong of ['', 'the side of a river', 'नदी के पास की वह जगह जहाँ लोग बैठ जाते हैं'])
       expect(accepts(wrong)).toBe(false);
