@@ -101,6 +101,7 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
   const status =
     voice.making && voice.making !== AS_TOLD ? say.speaking : voice.failed ? say.noVoice : undefined;
   if (teller.ai && likeness) {
+    const [told = ''] = telling.lang.split('-');
     return (
       <div class="languages">
         <Choices
@@ -110,7 +111,7 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
             onRead(choice);
             onHear(choice);
           }}
-          options={[{ is: AS_TOLD, name: say.asTold }, ...named]}
+          options={[{ is: AS_TOLD, name: languageName(told), lang: told }, ...named]}
         />
         <p role="status">{status}</p>
         {voice.now !== AS_TOLD && now !== AS_TOLD && (

@@ -135,6 +135,14 @@
 .b-watch .languages {
   padding: 16px 24px;
 }
+/* Eleven names in as many letters: columns, so that nobody has to search for theirs. */
+.b-watch .languages .b-choices div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+.b-watch .languages .b-choices button {
+  padding-inline: 4px;
+}
 .b-watch .languages > p {
   margin-top: 10px;
 }

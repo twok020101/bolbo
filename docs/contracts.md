@@ -92,7 +92,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
-| `PUT /api/admin/tellers/:ai` | admin key | `{name}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |
+| `PUT /api/admin/tellers/:ai` | admin key | `{name, voice}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |
 | `/api/admin/*` | admin key, in the header `x-admin-key` | Approve or refuse a book or a telling, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
