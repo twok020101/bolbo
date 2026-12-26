@@ -2,6 +2,7 @@ import type { ComponentChild } from 'preact';
 import { useLetters } from './book/letters.ts';
 import { useOwnBooks } from './book/library.ts';
 import { resumeSending } from './book/sent.ts';
+import { useWide } from './design/parts/wide.ts';
 import { useGround } from './ground.ts';
 import { later } from './later.tsx';
 import { go, type Route, routeNow, useRoute } from './route.ts';
@@ -34,8 +35,9 @@ export function App() {
   const route = useRoute();
   const { night } = useLetters();
   useOwnBooks(); // their names are on many screens
-  // Only an open book has a night, and only the feed has ink at the top.
-  useGround(route.at === 'watch' ? 'ink' : route.at === 'read' && night ? 'night' : 'sky');
+  const wide = useWide();
+  // Only an open book has a night, and only a phone's feed has ink at the top.
+  useGround(route.at === 'watch' && !wide ? 'ink' : route.at === 'read' && night ? 'night' : 'sky');
   return <main class="b-app">{screen(route)}</main>;
 }
 

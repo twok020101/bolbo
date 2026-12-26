@@ -586,11 +586,14 @@ test.describe('on a laptop', () => {
     await open(page);
     await lands(page, 'Meera');
     const beside = page.locator('.right');
-    await expect(beside.locator('.last')).toBeInViewport();
     await expect(page.locator('.b-flap:visible')).toHaveCount(1);
-    const before = await beside.locator('p').first().textContent();
+    // Closed while the video tells what is in it, then open at the end of what was told.
+    const closed = beside.getByText(part(1), { exact: false });
+    await expect(closed).toBeVisible();
+    await expect(beside.locator('.last')).toHaveCount(0);
+    await expect(beside.locator('.last')).toBeInViewport({ timeout: 20_000 });
     await beside.getByRole('button', { name: say.next }).click();
-    await expect(beside.locator('p').first()).not.toHaveText(before ?? '');
+    await expect(beside.locator('.open')).toBeFocused();
     await expect(beside.getByRole('button', { name: words.en.read.tellIt })).toBeAttached();
 
     await page.mouse.move(300, 500);
@@ -598,7 +601,52 @@ test.describe('on a laptop', () => {
     await page.mouse.move(300, 300);
     await page.mouse.up();
     await lands(page, 'Rohan');
-    await expect(beside.locator('p').first()).toHaveText(before ?? '');
+    await expect(closed).toBeVisible();
+  });
+
+  test('buttons, keys, wheel and the edge of the next reel all lead on', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    const way = (name: string) => page.locator('.b-ways').getByRole('button', { name });
+    await expect(way(say.ways.back)).toBeDisabled();
+    await way(say.ways.on).click();
+    await lands(page, 'Rohan');
+    // The button was pressed, and the keys still belong to the feed.
+    await page.keyboard.press('ArrowDown');
+    await lands(page, 'Zoya');
+    await way(say.ways.back).click();
+    await lands(page, 'Rohan');
+    await page.mouse.move(400, 400);
+    await page.mouse.wheel(0, -300);
+    await lands(page, 'Meera');
+    const { x, bottom } = await reel(page).evaluate((el) => {
+      const { x, width, bottom } = el.getBoundingClientRect();
+      return { x: x + width / 2, bottom };
+    });
+    await page.mouse.click(x, bottom + 20);
+    await lands(page, 'Rohan');
+  });
+
+  test('Escape puts the page under the video away', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await link(page, say.language).click();
+    const languages = reel(page).locator('.languages');
+    await expect(languages).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(languages).not.toBeInViewport();
+  });
+
+  test('a window that changes its size keeps the reel', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await page.keyboard.press('ArrowDown');
+    await page.setViewportSize({ width: 1000, height: 640 });
+    await lands(page, 'Rohan');
+    await expect(reel(page).locator('.vid')).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width: 390, height: 664 });
+    await lands(page, 'Rohan');
+    await expect(fold(page)).toBeInViewport();
   });
 });
 

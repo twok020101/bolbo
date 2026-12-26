@@ -26,3 +26,80 @@
   padding-inline: 10px;
   font-size: 23px;
 }
+
+/* The lamp fills the window. The question is a sheet of paper that stands on the floor, and the brothers are beside it. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-open {
+    --sheet: min(560px, 54vw);
+  }
+  .b-open .b-stage {
+    position: absolute;
+    inset: 0;
+    --fl: max(26cqh, 236px);
+    --tl: 0px;
+  }
+  .b-open .b-stage .b-actor {
+    --u: min(1cqh, 9.6px, (100cqh - var(--fl)) / 66);
+  }
+  .b-open .b-stage .b-actor:nth-last-child(2) {
+    left: auto;
+    right: calc(50cqw + var(--sheet) / 2 + 2cqw);
+  }
+  .b-open .b-stage .b-actor:last-child {
+    left: calc(50cqw + var(--sheet) / 2 + 3cqw);
+  }
+  .b-open .b-mark {
+    left: 50%;
+    top: 5vh;
+    height: 52px;
+    translate: -50%;
+  }
+  .b-open .what {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    display: grid;
+    gap: 12px;
+    width: var(--sheet);
+    padding: 20px 28px 16px;
+    border-radius: var(--radius-paper);
+    background: var(--ink);
+    color: var(--paper);
+    font: 800 clamp(24px, 2.4vw, 34px) / 1.36 var(--font-ui);
+    text-align: center;
+    text-wrap: balance;
+    translate: -50% -50%;
+    transition: opacity var(--t-swap);
+  }
+  .b-open .what p + p {
+    font-size: 0.72em;
+  }
+  .b-open .what[data-gone="true"] {
+    opacity: 0;
+  }
+  .b-open .foot {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--sheet);
+    padding: 28px 40px 36px;
+    border-radius: var(--radius-paper) var(--radius-paper) 0 0;
+    background: var(--paper);
+    translate: -50%;
+  }
+  .b-open h1 {
+    font: var(--w-heading);
+    font-size: 24px;
+  }
+}
+@media (min-width: 1800px) and (min-height: 500px) {
+  .b-open {
+    --sheet: min(34vw, 760px);
+  }
+  .b-open .b-stage .b-actor {
+    --u: min(1cqh, 11px, (100cqh - var(--fl)) / 66);
+  }
+  .b-open .what {
+    font-size: clamp(34px, 2vw, 46px);
+  }
+}

@@ -34,3 +34,19 @@
 .b-turn .b-flap {
   flex: none;
 }
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-turn {
+    inset: 0 auto 0 0;
+    align-items: center;
+    width: var(--video);
+    /* Where the videos before it stood. */
+    margin: 8px 0 16px calc((100% - var(--video) - 16px - var(--rail)) / 2);
+    border-radius: var(--radius-paper);
+    background: var(--paper);
+    text-align: center;
+  }
+  .b-turn .b-asker {
+    align-self: stretch;
+  }
+}

@@ -10,6 +10,7 @@ import { Reel } from '../design/parts/reel.tsx';
 import type { Place } from '../design/parts/reels.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Trouble } from '../design/parts/trouble.tsx';
+import { useWide } from '../design/parts/wide.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
@@ -32,6 +33,8 @@ type Props = {
   place: Place;
   /** On a laptop they are reading the next part beside it, so it is quiet. */
   quiet: boolean;
+  /** It played to its end, or it plays again. */
+  onHeard: (all: boolean) => void;
   /** What the next reel is, once we know. */
   after?: string;
   /** Brings the next reel. */
@@ -39,7 +42,7 @@ type Props = {
 };
 
 /** One telling in the feed. */
-export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: Props) {
+export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
   const { teller, mine } = view;
@@ -49,6 +52,7 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
 
   const [sheet, setSheet] = useState<Sheet>('edge');
   const cloth = useRef<HTMLDivElement>(null);
+  const wide = useWide();
   /** They followed the teller because of this one. */
   const won = useRef(false);
   const { now, subtitles, state } = useSubtitles(view);
@@ -60,8 +64,15 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
     quiet,
     lamp,
     label: `${name}, ${what}`,
-    onPlay: () => setSheet('edge'),
-    onEnd: () => setSheet('links'),
+    onPlay: () => {
+      setSheet('edge');
+      onHeard(false);
+    },
+    onEnd: () => {
+      // On a laptop the next one and the page already stand beside it.
+      if (!wide) setSheet('links');
+      onHeard(true);
+    },
     onLeft: (secs) => watched(view, secs, won.current),
   });
 
@@ -97,6 +108,15 @@ export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: P
     player.current?.pause();
     setSheet(what);
   };
+  // Escape puts it down again.
+  const isUp = place === 'on' || place === 'opening' ? sheet === 'links' || sheet === 'language' : false;
+  useEffect(() => {
+    if (!isUp) return;
+    const onKey = ({ key }: KeyboardEvent) => key === 'Escape' && player.current?.play();
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [isUp]);
+
   /** What went wrong is said on the page. */
   const attempt = (act: Promise<void>) => {
     act.catch((error) => {

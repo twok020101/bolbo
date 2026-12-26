@@ -28,3 +28,53 @@
   align-content: center;
   background: var(--sky);
 }
+
+/* A laptop: the feed stands on the sky, and the next reel always looks in from below. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-wide {
+    /* As high as there is room for, and two thirds as wide. */
+    --video: min(
+      (100vh - var(--top-line) - 56px) *
+      2 / 3,
+      100vw -
+      var(--page-side) -
+      var(--rail) -
+      96px,
+      640px
+    );
+  }
+  .b-reels {
+    padding-bottom: 32px;
+    padding-left: var(--from);
+    cursor: pointer; /* the edge of the next one */
+    background: var(--sky);
+  }
+  .b-reel {
+    height: 100%;
+  }
+  .b-ways {
+    display: grid;
+    z-index: 1;
+    gap: 8px;
+    align-self: end;
+    width: var(--rail);
+    margin-bottom: 48px;
+    margin-left: calc((100% + var(--from) + var(--video) + 16px - var(--rail)) / 2);
+  }
+  .b-ways button {
+    min-height: 48px;
+    padding: 2px 8px 0;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-paper);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .b-ways button:disabled {
+    border-color: var(--ink-soft);
+    color: var(--ink-soft);
+    cursor: default;
+  }
+  .b-ways button:hover:not(:disabled) {
+    background: var(--paper);
+  }
+}

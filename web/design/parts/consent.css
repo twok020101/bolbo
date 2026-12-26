@@ -32,3 +32,27 @@
     transform: translateY(100%);
   }
 }
+/* A laptop has no lower edge to reach for. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-consent {
+    inset: 0;
+    width: 520px;
+    max-width: none;
+    height: fit-content;
+    margin: auto;
+    padding: 32px 36px 36px;
+    border-width: 3px;
+    border-radius: var(--radius-paper);
+    animation-name: b-consent-wide;
+  }
+  /* Nothing is seen through, and it asks something serious. */
+  .b-consent::backdrop {
+    background: var(--sky);
+  }
+}
+@keyframes b-consent-wide {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}

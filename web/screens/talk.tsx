@@ -5,9 +5,10 @@ import type { MicProblem, Recorder } from '../audio/recorder.ts';
 import { marksIn } from '../book/kept.ts';
 import { useConsent } from '../design/parts/consent.tsx';
 import { Kite } from '../design/parts/kite.tsx';
-import { Foot, Prompt, Reminders } from '../design/parts/prompt.tsx';
+import { Ask, Foot, Prompt, Reminders } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { Hint, VoiceButton } from '../design/parts/voice.tsx';
+import { useWide } from '../design/parts/wide.ts';
 import { useLang } from '../session.ts';
 import { bookOf, useCue } from '../stories.ts';
 import { words } from '../words.ts';
@@ -31,6 +32,7 @@ export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
   const start = useCue(story, part)?.start?.[lang];
   const book = bookOf(story);
   const consent = useConsent();
+  const wide = useWide();
   const [next, setNext] = useState<Step>();
   const [kiteGone, setKiteGone] = useState(false);
   const { mic, open, finish } = useMic(
@@ -47,12 +49,14 @@ export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
   }, [next, kiteGone]);
 
   return (
-    <section class="b-screen">
+    <section class="b-screen b-full b-say">
       <Closer onClose={onClose} />
-      <Prompt sub={talking ? (near ? text.near : text.easy) : start && text.startWith(start)}>
-        {talking ? text.listening : text.prompt}
-      </Prompt>
-      {book && <Reminders marks={marksIn(book, part)} />}
+      <Ask>
+        <Prompt sub={talking ? (near ? text.near : text.easy) : start && text.startWith(start)}>
+          {talking ? text.listening : text.prompt}
+        </Prompt>
+        {book && <Reminders marks={marksIn(book, part)} />}
+      </Ask>
       <Kite
         voice={recorder}
         near={near}
@@ -67,7 +71,10 @@ export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
       >
         {talking ? text.done : text.talk}
       </VoiceButton>
-      <Foot>{!talking && text.safe}</Foot>
+      <Foot>
+        {!talking && text.safe}
+        {!talking && wide && <span>{text.space}</span>}
+      </Foot>
       {consent.sheet}
     </section>
   );

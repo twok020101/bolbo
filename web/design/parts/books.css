@@ -78,3 +78,202 @@
 .b-bring [role="alert"] {
   font-weight: 800;
 }
+.b-books .hinge {
+  display: block;
+}
+
+/*
+ * A laptop: the book they are in lies open across the window, with the words they stopped at on its other page. The
+ * others stand below it.
+ */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-shelf .b-heading {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .b-shelf > .b-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .b-shelf > .b-scroll > * {
+    grid-column: 1 / -1;
+  }
+  .b-now {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 80px;
+    min-height: 324px;
+    padding: 32px var(--gutter) 0;
+  }
+  /* The crease in the middle. */
+  .b-now::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 1px);
+    background: var(--crease);
+  }
+  .b-now > button:first-child {
+    grid-row: 1 / 3;
+    grid-template-columns: 195px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    align-self: start;
+    padding-bottom: 32px;
+  }
+  .b-now .about b {
+    font: var(--w-title);
+  }
+  .b-now small {
+    font-size: 18px;
+  }
+  .b-now .peek {
+    display: -webkit-box;
+    align-self: start;
+    overflow: hidden;
+    font: var(--w-peek);
+    text-wrap: pretty;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+  .b-now .b-flap {
+    grid-area: 2 / 2;
+    width: var(--fold-width);
+    margin: 20px 0 0;
+  }
+  .b-shelf .b-scroll > h2 {
+    grid-column: 1;
+    padding: 28px 0 0 var(--gutter);
+    font: var(--w-heading);
+  }
+  .b-shelf .b-scroll > .b-bring {
+    display: flex;
+    grid-area: 2 / 2;
+    align-items: center;
+    gap: 16px;
+    padding: 24px var(--gutter) 0 0;
+  }
+  .b-bring :is(small, [role]) {
+    order: -1;
+    min-height: 0;
+  }
+  .b-books {
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+    gap: 36px var(--gap);
+    padding: 24px var(--gutter) 64px;
+  }
+  .b-books .b-cover {
+    margin-bottom: 0;
+  }
+  .b-books small {
+    font-size: 16px;
+  }
+  .b-books .hinge {
+    position: relative;
+    margin-bottom: 10px;
+    perspective: 1800px;
+    perspective-origin: 0 50%;
+  }
+  /* What is under the cover: a page. */
+  .b-books .hinge::before {
+    content: "";
+    position: absolute;
+    inset: 3px 0;
+    border-right: 4px solid var(--crease);
+    border-radius: var(--radius-paper);
+    background: var(--paper);
+  }
+  .b-books .b-cover .plate {
+    font-size: 17px;
+  }
+  .hinge .b-cover {
+    transform-origin: 0 50%;
+    transition: transform var(--t-hover) var(--e-flick);
+  }
+  button:focus-visible .hinge .b-cover {
+    transform: rotateY(-26deg);
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) and (pointer: fine) {
+  button:hover .hinge .b-cover {
+    transform: rotateY(-26deg);
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) and (prefers-reduced-motion: reduce) {
+  button:is(:hover, :focus-visible) .hinge .b-cover {
+    transform: none;
+  }
+  button:is(:hover, :focus-visible) .hinge b {
+    text-decoration: underline;
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) and (max-height: 799px) {
+  .b-now {
+    min-height: 288px;
+  }
+  .b-now > button:first-child {
+    grid-template-columns: 168px minmax(0, 1fr);
+  }
+  .b-now .peek {
+    font-size: 24px;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* A book from the computer, held over the window. */
+.b-drop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.b-drop::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 3px dashed var(--ink);
+  border-radius: var(--radius-paper);
+}
+.b-drop b {
+  padding: 24px 40px 20px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  font: 800 28px / 1.4 var(--font-ui);
+}
+
+@media (min-width: 900px) and (min-height: 500px) {
+  /* A question or bad news instead of the books. */
+  .b-shelf > .b-notice {
+    width: var(--column);
+    margin: 12vh auto 0;
+    padding: 0;
+  }
+}
+/* The titles stay in view. */
+@media (min-width: 900px) and (max-width: 1100px) and (min-height: 500px) {
+  .b-now {
+    column-gap: 56px;
+    min-height: 236px;
+    padding-top: 24px;
+  }
+  .b-now > button:first-child {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+  .b-now .about b {
+    font-size: 30px;
+  }
+  .b-books {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  .b-books .b-cover .plate {
+    font-size: 15px;
+  }
+}

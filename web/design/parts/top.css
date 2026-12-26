@@ -53,3 +53,41 @@
   background: var(--ink);
   color: var(--paper);
 }
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--top-line);
+    padding: 0 var(--gutter);
+    background: var(--sky);
+    font: var(--w-body);
+  }
+  .b-top .b-mark {
+    height: 28px;
+    margin-right: 24px;
+  }
+  .b-top button {
+    min-height: 48px;
+  }
+  .b-top > button:hover:not([aria-current])::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 5px;
+    height: 2px;
+    background: currentColor;
+  }
+  .b-top .end,
+  .b-top .close {
+    margin: 0 -12px 0 auto;
+  }
+  .b-top[data-on="video"] .close {
+    height: auto;
+    margin: 0 -12px 0 auto;
+    background: none;
+    color: inherit;
+  }
+}

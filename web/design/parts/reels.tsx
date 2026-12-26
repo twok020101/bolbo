@@ -4,6 +4,7 @@ import { ease, still } from '../../stage/motion.ts';
 import { swings } from './swing.ts';
 import { exists, middleOf, type Swipe, swipe } from './swipe.ts';
 import './reels.css';
+import { useWide } from './wide.ts';
 
 /**
  * Where a reel is: on screen when the feed opens, on screen after a swipe, on its way out while the scrolling hasn't
@@ -13,6 +14,8 @@ export type Place = 'opening' | 'on' | 'leaving' | 'near';
 
 type Props = {
   label: string;
+  /** Beside the feed on a laptop, where nobody has a thumb to swipe with. */
+  ways: { back: string; on: string };
   count: number;
   start: number;
   /** For someone who has never swiped: after a while the next reel looks in from below. */
@@ -25,7 +28,8 @@ type Props = {
 };
 
 /** Tellings to swipe through, one full screen at a time. It never moves on by itself. */
-export function Reels({ label, count, start, hint, onAt, onRest, children }: Props) {
+export function Reels({ label, ways, count, start, hint, onAt, onRest, children }: Props) {
+  const wide = useWide();
   const box = useRef<HTMLDivElement>(null);
   const swiping = useRef<Swipe>(undefined);
   const [at, setAt] = useState(start);
@@ -53,7 +57,8 @@ export function Reels({ label, count, start, hint, onAt, onRest, children }: Pro
     });
     swiping.current = swiper;
     const puppets = swings(el);
-    const stopHint = hint ? lookIn(el, start, puppets.shake) : undefined;
+    // On a laptop its edge is always there.
+    const stopHint = hint && !wide ? lookIn(el, start, puppets.shake) : undefined;
     return () => {
       stopHint?.();
       puppets.destroy();
@@ -68,6 +73,37 @@ export function Reels({ label, count, start, hint, onAt, onRest, children }: Pro
     reel.querySelector<HTMLElement>('[role=button], h1')?.focus({ preventScroll: true });
   }, [middle]);
 
+  // The browser would scroll to the next reel. A video is paused with this key everywhere else.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== ' ' || (event.target !== box.current && event.target !== document.body)) return;
+      event.preventDefault();
+      box.current?.children[at]?.querySelector<HTMLElement>('[role=button]')?.click();
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [at]);
+
+  // The edge of the next reel looks in from below on a laptop. For a mouse only: the keys have their own way there.
+  useEffect(() => {
+    const onEdge = ({ target, clientY }: MouseEvent) => {
+      const reel = box.current?.children[at];
+      if (target === box.current && reel && clientY > reel.getBoundingClientRect().bottom) next();
+    };
+    box.current?.addEventListener('click', onEdge);
+    return () => box.current?.removeEventListener('click', onEdge);
+  }, [at]);
+
+  /** What a mouse has pressed keeps the focus, but its keys are for the feed. */
+  const step = (by: number) => (event: MouseEvent) => {
+    swiping.current?.go(by);
+    if (event.detail) box.current?.focus({ preventScroll: true });
+  };
+  const onWheel = (event: WheelEvent) => {
+    event.preventDefault();
+    box.current?.dispatchEvent(new WheelEvent('wheel', event));
+  };
+
   const next = () => swiping.current?.go(1);
   const placeOf = (i: number): Place => {
     if (i === at) return middle === undefined ? 'opening' : 'on';
@@ -75,19 +111,31 @@ export function Reels({ label, count, start, hint, onAt, onRest, children }: Pro
   };
 
   return (
-    <div class="b-reels" role="feed" aria-label={label} tabIndex={-1} ref={box}>
-      {Array.from({ length: count }, (_, i) => (
-        <article
-          key={i}
-          class="b-reel"
-          aria-posinset={i + 1}
-          aria-setsize={count}
-          inert={i !== at && i !== middle}
-        >
-          {exists(i, at, middle) && children(i, placeOf(i), next)}
-        </article>
-      ))}
-    </div>
+    <>
+      <div class="b-reels" role="feed" aria-label={label} tabIndex={-1} ref={box}>
+        {Array.from({ length: count }, (_, i) => (
+          <article
+            key={i}
+            class="b-reel"
+            aria-posinset={i + 1}
+            aria-setsize={count}
+            inert={i !== at && i !== middle}
+          >
+            {exists(i, at, middle) && children(i, placeOf(i), next)}
+          </article>
+        ))}
+      </div>
+      {wide && count > 1 && (
+        <nav class="b-ways" onWheel={onWheel}>
+          <button type="button" disabled={at === 0} onClick={step(-1)}>
+            <span aria-hidden="true">↑</span> {ways.back}
+          </button>
+          <button type="button" disabled={at === count - 1} onClick={step(1)}>
+            <span aria-hidden="true">↓</span> {ways.on}
+          </button>
+        </nav>
+      )}
+    </>
   );
 }
 

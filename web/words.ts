@@ -42,6 +42,8 @@ const hi = {
   } satisfies Trouble,
 
   open: {
+    /** Only where there is room for it. */
+    what: 'किताब पढ़िए, अपने ढंग से सुनाइए। आपकी आवाज़ कठपुतली वीडियो बन जाएगी।',
     chooseLang: 'अपनी भाषा चुनिए',
     ask: 'कहानी पढ़ें या देखें?',
     read: 'किताब पढ़िए',
@@ -56,6 +58,8 @@ const hi = {
     /** When we have also retold it. */
     ownWords: (writer: string) => `${writer} के अपने शब्दों में`,
     bring: 'अपनी किताब लाइए',
+    /** While they hold a file over the window. */
+    drop: 'किताब यहाँ छोड़िए',
     stays: 'EPUB फ़ाइल। किताब इसी फ़ोन पर रहती है।',
     opening: 'आपकी किताब खुल रही है…',
     refused: {
@@ -157,6 +161,8 @@ const hi = {
     prompt: 'ऐसे सुनाइए जैसे दोस्त को',
     startWith: (line: string) => `शुरू ऐसे कीजिए: “${line}”`,
     safe: 'आपके पोस्ट करने तक इसे कोई नहीं सुनेगा। भाषा कोई भी, मिली-जुली भी।',
+    /** Where there is a keyboard. */
+    space: 'स्पेस बार दबाकर भी बोल सकते हैं।',
     talk: 'बोलिए',
     done: 'हो गया',
     listening: 'सुन रहे हैं',
@@ -221,6 +227,8 @@ const hi = {
   watch: {
     feed: 'सुनाई हुई कहानियाँ',
     next: 'फिर क्या हुआ?',
+    /** Beside the feed on a laptop. */
+    ways: { back: 'पिछला', on: 'अगला' },
     nextVideo: 'अगला वीडियो',
     /** Whose video is next, and of which book. */
     nextIs: (name: string, book: string) => `आगे: ${name}, ${book}`,
@@ -352,6 +360,7 @@ const en: typeof hi = {
   },
 
   open: {
+    what: 'Read a book, tell it your way. Your voice becomes a puppet video.',
     chooseLang: 'Choose your language',
     ask: 'Read a story, or watch one?',
     read: 'Read a book',
@@ -364,6 +373,7 @@ const en: typeof hi = {
     hours: (n) => `${n} hours`,
     ownWords: (writer) => `In ${writer}’s own words`,
     bring: 'Bring your own book',
+    drop: 'Drop your book here',
     stays: 'An EPUB file. It stays on this phone.',
     opening: 'Opening your book…',
     refused: {
@@ -458,6 +468,7 @@ const en: typeof hi = {
     prompt: 'Tell it like you’d tell a friend',
     startWith: (line) => `Start with: “${line}”`,
     safe: 'Nobody hears this until you post it. Mix any languages.',
+    space: 'You can also press the space bar.',
     talk: 'Talk',
     done: 'Done',
     listening: 'Listening',
@@ -520,6 +531,7 @@ const en: typeof hi = {
   watch: {
     feed: 'Tellings',
     next: 'Phir kya hua?',
+    ways: { back: 'Previous', on: 'Next' },
     nextVideo: 'Next video',
     nextIs: (name, book) => `Next: ${name}, ${book}`,
     past: 'This goes past your page.',
@@ -616,8 +628,27 @@ const en: typeof hi = {
   },
 };
 
-export const words: Record<Lang, typeof hi> = { hi, en };
 export type Words = typeof hi;
+
+/** What is a phone in the words above is a computer for whoever has a mouse. */
+const ON_COMPUTER: [RegExp, string][] = [
+  [/फ़ोन पास लाकर/g, 'माइक के पास आकर'],
+  [/फ़ोन/g, 'कंप्यूटर'],
+  [/Bring the phone closer/g, 'Come closer to the microphone'],
+  [/\bphone\b/g, 'computer'],
+];
+const isComputer =
+  typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+function onComputer<T>(said: T): T {
+  if (typeof said === 'string')
+    return ON_COMPUTER.reduce((line, [from, to]) => line.replace(from, to), said as string) as T;
+  if (Array.isArray(said)) return said.map(onComputer) as T;
+  if (said === null || typeof said !== 'object') return said;
+  return Object.fromEntries(Object.entries(said).map(([name, part]) => [name, onComputer(part)])) as T;
+}
+
+export const words: Record<Lang, Words> = isComputer ? onComputer({ hi, en }) : { hi, en };
 
 /** What a language calls itself. */
 export const languageName = (lang: string): string =>

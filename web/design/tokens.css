@@ -66,6 +66,29 @@
   --font-story: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
   --font-ui: "Anek Devanagari", "Noto Sans Devanagari", sans-serif;
 }
+/* A laptop or a desktop. Everything below 900 px wide or 500 px high is the phone's. */
+@media (min-width: 900px) and (min-height: 500px) {
+  :root {
+    --gutter: max(clamp(40px, 4.45vw, 64px), 50vw - 656px);  /* Beside everything, on both sides. What is on a screen never gets wider than 1312px. */
+    --gap: 32px;  /* Between covers, tiles and columns. */
+    --top-line: 64px;  /* The line with the name and the places. It never moves between screens. */
+    --column: 440px;  /* A column of words, a question, a notice. */
+    --from: 0px;  /* Where a video's half begins. On a very wide window it keeps to the grid. */
+    --page-side: 400px;  /* The paper beside a video. */
+    --fold-width: 360px;  /* The Flap never gets wider: stretched, it is a banner. */
+    --flap-height: 72px;
+    --rail: 112px;  /* The buttons beside a video. */
+    --t-hover: 160ms;  /* Something under the pointer that can be opened or pressed. */
+    --w-hero: 800 56px / 1.25 var(--font-ui);  /* What Bolbo is, on the opening. */
+    --w-title: 800 40px / 1.35 var(--font-ui);
+    --w-prompt: 800 46px / 1.36 var(--font-ui);  /* Tell and Ask. */
+    --w-heading: 800 28px / 1.4 var(--font-ui);
+    --w-peek: 400 28px / 1.6 var(--font-story);  /* The book's words, outside the book. */
+    --w-body: 600 18px / 1.55 var(--font-ui);
+  }
+}
+@media (min-width: 1280px) and (min-height: 500px) { :root { --page-side: 480px; } }
+@media (min-width: 1800px) and (min-height: 500px) { :root { --from: var(--gutter); --page-side: calc(480px + var(--gutter)); } }
 .story-last { font-family: var(--font-story); font-size: 44px; line-height: 62px; font-weight: 400; }  /* The cliffhanger, once per part. English 42/50. */
 .story-hi { font-family: var(--font-story); font-size: 21px; line-height: 36px; font-weight: 400; }  /* Story text in Hindi, or any line with Hindi in it. */
 .story-en { font-family: var(--font-story); font-size: 20px; line-height: 31px; font-weight: 400; }  /* Story text in English. */

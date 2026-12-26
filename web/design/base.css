@@ -107,3 +107,29 @@ body[data-ground="ink"] {
     transition-duration: 1ms !important;
   }
 }
+
+/*
+ * A laptop or a desktop. The whole window belongs to the screen, so that the wheel works everywhere, and what is on it is
+ * held to a grid. A screen that says nothing gets one column. `b-full` is for one that lays out the whole width itself.
+ */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-screen:not(.b-reader) {
+    max-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) transparent;
+  }
+  .b-screen.b-full {
+    max-width: none;
+  }
+  .b-screen:not(.b-full, .b-reader, :has(> :is(.b-finished, .b-family))) > :not(.b-top, dialog) {
+    width: var(--column);
+    margin-inline: auto;
+  }
+  .b-screen:not(.b-full, .b-reader, :has(> :is(.b-finished, .b-family))) > .b-top + * {
+    margin-top: 12vh;
+  }
+  .b-screen:not(.b-reader) > .b-scroll {
+    flex: none;
+    overflow: visible;
+  }
+}
