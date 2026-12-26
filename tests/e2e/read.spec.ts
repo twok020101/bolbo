@@ -521,6 +521,17 @@ test('without money for translations the page says so, and asks nobody to try ag
   await expect(button(page, trouble.again)).toBeHidden();
 });
 
+test('a word at the side of a page can be tapped too', async ({ page }) => {
+  await open(page, 'alice/101');
+  const line = page.getByText('Alice was beginning to get very tired');
+  await line.tap({ position: { x: 30, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
+  await page.keyboard.press('Escape');
+  // Nothing comes before the first page, so its left edge has nothing to turn.
+  await line.tap({ position: { x: 4, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
+});
+
 test('only the word they tapped last is answered', async ({ page }) => {
   await open(page, 'alice/101');
   const { promise: wait, resolve: answer } = Promise.withResolvers<void>();

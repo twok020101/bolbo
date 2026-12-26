@@ -71,7 +71,7 @@ type Props = {
 };
 
 /** A tap of a finger this near an edge turns the page. As a part of its width. */
-const EDGE = 0.2;
+const EDGE = 0.12;
 
 /** Nobody turns to the next chapter before this. In milliseconds. */
 const SETTLED = 600;
@@ -175,11 +175,11 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       if (slip || taken || way) return clear();
       hint.done();
       if (target.closest('.b-end button, a')) return;
-      const isAtEdge = across < EDGE || across > 1 - EDGE;
+      const by = across < EDGE ? -1 : across > 1 - EDGE ? 1 : undefined;
       const marked = word && markAt(word);
-      if (word && (isMouse || marked || !isAtEdge || target.closest('.b-word')))
+      if (word && (isMouse || marked || !by || !pages.leadsOn(by) || target.closest('.b-word')))
         setTaken({ stretch: marked ? stretchOf(marked, lang) : word, word, isDone: true });
-      else if (isAtEdge) turn(across < EDGE ? -1 : 1);
+      else if (by) turn(by);
     },
     onTurn: turn,
     drag: pages.drag,

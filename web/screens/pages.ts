@@ -275,6 +275,10 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
       const spots = leaves.current?.spotsIn(view.current) ?? [];
       return spots.length === 0 && leaf?.page ? [leaf.spot] : spots;
     },
+    /** There is another page on that side. */
+    leadsOn: (by: By): boolean =>
+      (leaves.current !== undefined && beside(leaves.current, by) !== undefined) ||
+      sectionsIn(book, chapter + by).length > 0,
     /** This place is on the pages that can be seen. */
     isHere: (spot: Spot): boolean =>
       leaf !== undefined && leaves.current !== undefined && isAt(leaves.current, under ?? view.current, spot),

@@ -4,6 +4,7 @@ import { countWords } from '../shared/sentences.ts';
 import type { Character, Cue } from '../shared/story.ts';
 import { TELLER } from '../shared/telling.ts';
 import { isWrittenIn } from './make/language.ts';
+import { inOwnLetters } from './make/letters.ts';
 
 /** Everything we ask a model, with the only answers it may give. */
 
@@ -282,7 +283,7 @@ export function howToSayIt(lines: BookLine[], lang: Language, around: Around): L
   return {
     system: `Translate a book into ${name}, for someone who reads it for pleasure: natural and simple, the way a good \
 storyteller writes today. Use the written language of printed books, not chat or dialect. Put exclamations and sayings \
-by their meaning, not word for word (“Oh dear!” is what someone cries in worry: अरे बाप रे! in Hindi, never ओह प्रिय). \
+by their meaning, not word for word (“Oh dear!” is what someone cries in worry${lang === 'hi' ? ': अरे बाप रे! in Hindi, never ओह प्रिय' : `, so write what people cry then in ${name}`}). \
 Keep every sentence and the writer's humour. Leave nothing out, add nothing.
 Each line is one sentence, or one line of a poem. It starts with its number in brackets: [3.2] is the second one of \
 paragraph 3. Answer with the translated lines only, each on one line with the same number in front. Never join two \
@@ -381,7 +382,7 @@ function lineUp(answer: string, paragraphs: Numbered[][], lang: Language): InTur
         return isInPlace && saysIt(text, texts[start + j] ?? '', lang);
       });
     if (fits) next = start + lines.length;
-    return lines.map((_, j) => (fits ? (texts[start + j] ?? null) : null));
+    return lines.map((_, j) => (fits ? inOwnLetters(lang, texts[start + j] ?? '') : null));
   });
 }
 
