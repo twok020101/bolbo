@@ -41,7 +41,7 @@ for (const [id, n] of BOOKS) {
   const book = readBook(id);
   if (!book) throw new Error(`There is no book ${id}.`);
   const lines = firstPiece(id);
-  const names = read<Cue>(`../stories/${id}/cue-${n}.json`).names.filter((name) => !/^[a-z]/.test(name));
+  const { names } = read<Cue>(`../stories/${id}/cue-${n}.json`);
   for (const lang of Object.keys(LANGUAGES).filter(isLanguage)) {
     if (lang === book.lang || (only.length && !only.includes(lang))) continue;
     const { name } = LANGUAGES[lang];

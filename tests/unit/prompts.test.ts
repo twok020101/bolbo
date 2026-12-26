@@ -92,6 +92,17 @@ describe('a book', () => {
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
   });
 
+  it('comes with the names that help, and not with those that would be copied', () => {
+    const [line] = PAGE;
+    const names = ['Alice', 'Illi', 'एलिस', 'rabbit-hole'];
+    const sent = (lang: 'hi' | 'te') =>
+      howToSayIt([{ block: 0, text: `Alice and ${line?.text}` }], lang, { ...AROUND, names }).said.split(
+        '\n',
+      )[1];
+    expect(sent('hi')).toBe('Names: Alice, Illi, एलिस');
+    expect(sent('te')).toBe('Names: Alice');
+  });
+
   it('is sent with a number for every sentence of every paragraph', () => {
     expect(system).toContain('Translate a book into Hindi');
     expect(said.split('\n').slice(3)).toEqual(PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text}`));

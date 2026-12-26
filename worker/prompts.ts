@@ -275,11 +275,21 @@ const PIECE_TOKENS = 3000;
 
 type Around = { title: string; before: string; names?: string[] };
 
+/**
+ * The names of a section are there to hear them right, in English and in Hindi. Things are among them too, such as a
+ * rabbit-hole, and 105B would leave those in English. Into any other language than Hindi it would copy the Hindi names.
+ */
+const namesFor = (lang: Language, lines: BookLine[], names: string[] = []): string[] =>
+  names.filter(
+    (name) => !/^[a-z]/.test(name) && (lang === 'hi' || lines.some(({ text }) => text.includes(name))),
+  );
+
 /** A piece of a book in another language. */
 export function howToSayIt(lines: BookLine[], lang: Language, around: Around): LinesQuestion<InTurn> {
   const { name } = LANGUAGES[lang];
   const paragraphs = numbered(lines);
   const all = paragraphs.flat();
+  const names = namesFor(lang, lines, around.names);
   return {
     system: `Translate a book into ${name}, for someone who reads it for pleasure: natural and simple, the way a good \
 storyteller writes today. Use the written language of printed books, not chat or dialect. Put exclamations and sayings \
@@ -293,7 +303,7 @@ lines, and names. Write those names and all others as they sound, in ${name} let
 ${ONLY_A_BOOK}`,
     said: [
       `Title: ${around.title}`,
-      around.names?.length ? `Names: ${around.names.join(', ')}` : '',
+      names.length ? `Names: ${names.join(', ')}` : '',
       around.before && `Before: ${around.before}`,
       ...all.map(({ number, text }) => `[${number}] ${text}`),
     ]

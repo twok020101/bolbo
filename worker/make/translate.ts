@@ -40,15 +40,6 @@ const linesOf = (blocks: string[][]): BookLine[] =>
     ),
   );
 
-/**
- * The names of a section are there to hear them right, in English and in Hindi. Things are among them too, such as a
- * rabbit-hole, and 105B would leave those in English. In other languages than Hindi it would copy the Hindi names.
- */
-const namesFor = (lang: Language, names: string[], piece: BookLine[]) =>
-  names.filter(
-    (name) => !/^[a-z]/.test(name) && (lang === 'hi' || piece.some(({ text }) => text.includes(name))),
-  );
-
 function piecesOf(lines: BookLine[]): BookLine[][] {
   const pieces: BookLine[][] = [];
   let words = 0;
@@ -127,7 +118,7 @@ async function translatePiece(
   const question = howToSayIt(piece, lang, {
     title: book.title.en,
     before,
-    names: namesFor(lang, (await cueOf(work.env, book.id, n))?.names ?? [], piece),
+    names: (await cueOf(work.env, book.id, n))?.names,
   });
   const name = `page-${lang}-${EDITION}-${await hashed(piece.map(({ text }) => text).join('\n'))}` as const;
   return askInTurn(
