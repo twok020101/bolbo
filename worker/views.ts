@@ -1,4 +1,4 @@
-import type { BookOfTelling, TellingView } from '../shared/api.ts';
+import type { BookOfTelling, Teller, TellingView } from '../shared/api.ts';
 import { nextSection } from '../shared/book.ts';
 import type { Telling } from '../shared/telling.ts';
 import { isUpload } from '../shared/upload.ts';
@@ -29,6 +29,13 @@ export async function film(media: R2Bucket, id: string, name: string): Promise<T
   };
 }
 
+/** Whoever is a computer is always called one. */
+export const tellerOf = ({ id, name, ai }: { id: string; name: string; ai: number }): Teller => ({
+  id,
+  name,
+  ai: ai ? true : undefined,
+});
+
 async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): Promise<TellingView> {
   const { story, part } = telling;
   // Few of those who watch may open an uploaded book, so what they need of it is beside the telling.
@@ -38,7 +45,7 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
   return {
     telling,
     book: copy && { ...copy.book, opens: card.opens === 1 },
-    teller: { id: card.person_id, name: card.name },
+    teller: tellerOf({ id: card.person_id, name: card.name, ai: card.ai }),
     mine: card.person_id === me,
     followed: card.followed === 1,
     hearted: card.hearted === 1,

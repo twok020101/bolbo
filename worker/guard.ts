@@ -142,6 +142,11 @@ export const COOKIE_LIFE = 30 * 24 * 3600_000;
 export async function join(c: Context<App>, pot: Pot): Promise<Person> {
   const token = randomToken(32);
   const person = await addPerson(c.env.DB, await hashed(token), pot);
+  giveCookie(c, token);
+  return person;
+}
+
+export function giveCookie(c: Context, token: string) {
   setCookie(c, cookieName(c), token, {
     path: '/',
     httpOnly: true,
@@ -149,7 +154,6 @@ export async function join(c: Context<App>, pot: Pot): Promise<Person> {
     sameSite: 'Lax',
     maxAge: COOKIE_LIFE / 1000,
   });
-  return person;
 }
 
 export const who = createMiddleware<App>(async (c, next) => {

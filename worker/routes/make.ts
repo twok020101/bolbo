@@ -214,7 +214,7 @@ make.post('/tellings/:id/make', mine, json(Recording), async (c) => {
   const isAnswer = work.telling.reply_to !== null;
   const hasTelling = made.pieces > 0 || made.text !== undefined;
   if (isAnswer ? hasTelling || made.answerAt === undefined : !hasTelling) return refuse(c, 'bad');
-  return c.json(await makeTelling(work, me?.name ?? '', made));
+  return c.json(await makeTelling(work, me ?? { name: '', ai: null }, made));
 });
 
 make.post('/tellings/:id/draw', mine, async (c) => c.json(await drawThing(c.var.work)));

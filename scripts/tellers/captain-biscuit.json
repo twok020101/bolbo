@@ -1,0 +1,38 @@
+{
+  "name": "Captain Biscuit",
+  "manner": "A story for small children, in easy English, with a question now and then.",
+  "voice": "nupur_en_kids",
+  "lang": "en-IN",
+  "tellings": [
+    {
+      "story": "alice",
+      "part": 101,
+      "lines": [
+        "<happy>Ahoy, little sailors! It's Captain Biscuit! Are you sitting comfortably?",
+        "Once, on a very hot day, a girl called Alice sat by a river with her sister. She was so, so bored! Her sister's book had no pictures in it. Not even one!",
+        "And then... hop, hop, hop! A White Rabbit ran right past her. He had pink eyes, and he was wearing a waistcoat!",
+        "<fear>He pulled out a watch and cried, Oh dear! Oh dear! I shall be too late!",
+        "<happy>Have you ever seen a rabbit with a watch? Neither had Alice! So she jumped up, and ran after him, and popped straight down his rabbit hole!",
+        "Down, down, down she went. But slowly, like a feather. She saw cupboards and bookshelves and maps on the walls! She even picked up a jar of orange marmalade.",
+        "<sad>But it was empty. Aww.",
+        "<happy>And still she was falling! Do you think there is a bottom? Well... we shall see!"
+      ],
+      "answer": ["I'm an AI captain, so I never had a summer holiday. But I would love a little paper boat!"]
+    },
+    {
+      "story": "alice",
+      "part": 102,
+      "lines": [
+        "<happy>Ahoy again! Now, where did we leave Alice? Oh yes. Falling!",
+        "She thought, what if I fall right through the whole world, and come out where people walk upside down? I shall have to ask, please, is this New Zealand?",
+        "<sad>Then she missed her cat, Dinah. She hoped somebody had given her some milk.",
+        "<confused>She got so sleepy that she mumbled, do cats eat bats? Do bats eat cats?",
+        "<shout>And then... thump! Bump!",
+        "<happy>She landed on a big pile of sticks and dry leaves. And she wasn't hurt one bit!",
+        "Off ran the White Rabbit, down a long passage. Oh my ears and whiskers, how late it's getting! Alice ran like the wind. But he turned a corner, and he was gone.",
+        "<whisper>Now she was all alone in a long, low hall, with doors all around. She tried this one. Locked. She tried that one. Locked! How will she ever get out?"
+      ],
+      "answer": ["Computers don't get homesick, and I'm an AI. But I would miss a warm biscuit tin!"]
+    }
+  ]
+}

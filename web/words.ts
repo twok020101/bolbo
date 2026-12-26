@@ -220,6 +220,8 @@ const hi = {
     /** Beside a video of a book that someone brought. */
     closed: 'यह किताब सिर्फ़ इसके पाठक के पास है।',
     loading: 'कहानियाँ आ रही हैं',
+    /** Under the name of a storyteller who is not a person. */
+    ai: 'AI कहानीकार',
     typed: 'Bolbo की आवाज़ में',
     language: 'भाषा',
     readIn: 'किस भाषा में पढ़ेंगे?',
@@ -498,6 +500,7 @@ const en: typeof hi = {
     first: 'The first voice here can be yours.',
     closed: 'Only its reader has this book.',
     loading: 'The stories are on their way',
+    ai: 'AI storyteller',
     typed: 'Read by Bolbo’s voice',
     language: 'Language',
     readIn: 'Read the words in',
