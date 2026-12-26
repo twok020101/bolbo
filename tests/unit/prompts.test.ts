@@ -141,6 +141,20 @@ describe('a book', () => {
     expect(read(answer(lines, numbers))).toEqual(kept);
   });
 
+  it('may quote an English sentence, with enough said around it', () => {
+    const quote = 'This account of you we have from all quarters received.';
+    const read = (line: string, said: string) =>
+      howToSayIt(
+        [line, LONG].map((text, block) => ({ block, text })),
+        'hi',
+        AROUND,
+      ).read(`[1.1] ${said}\n[2.1] ${HINDI[0]}`)?.[0];
+    const asked = `क्या आपने इस वाक्य की अजीब बनावट पर ध्यान दिया—'${quote}'`;
+    expect(read(`Do you note the peculiar construction of the sentence—‘${quote}’`, asked)).toBe(asked);
+    // Here someone forgot to translate what she says.
+    expect(read(`“${quote}” said Alice to her sister.`, `"${quote}" ऐलिस ने अपनी बहन से कहा।`)).toBeNull();
+  });
+
   it('has a sentence that was forgotten when it is still in English, but not when it is French or a sign', () => {
     expect(isForgotten('“Presently she began again.', '"Presently she began again.', 'bn')).toBe(true);
     expect(isForgotten('Presently she began again.', 'একটু পরে সে আবার শুরু করল।', 'bn')).toBe(false);

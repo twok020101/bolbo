@@ -272,7 +272,18 @@ const saysIt = (line: string, said: string, lang: Language): boolean =>
   said.length <= line.length * 3 + 60 &&
   // Much shorter, and some of it went to another line.
   said.length * 4 >= line.length &&
-  (countWords(line) <= MAY_STAY || isWrittenIn(lang, said));
+  (countWords(line) <= MAY_STAY || isWrittenIn(lang, said) || isAroundQuote(line, said, lang));
+
+const QUOTE = /[“‘]((?:[^“”‘’]|’(?=\p{L}))+)[”’]/gu;
+/**
+ * Holmes looks at the grammar of an English sentence, so that one stays. What somebody says has fewer words around it,
+ * and has to be translated.
+ */
+function isAroundQuote(line: string, said: string, lang: Language): boolean {
+  const quotes = [...line.matchAll(QUOTE)].map(([, quote = '']) => quote.replace(/[.,!?]$/, ''));
+  const around = (text: string) => quotes.reduce((rest, quote) => rest.replace(quote, ''), text);
+  return countWords(around(line)) > MAY_STAY && isWrittenIn(lang, around(said));
+}
 
 /** The most that `PRICE.translate` pays for. */
 const PIECE_TOKENS = 3000;
