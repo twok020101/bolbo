@@ -104,7 +104,8 @@ export function Video({ telling, sending, onlyFamily, onRetry, onAgain }: Props)
 
   async function share(who: For, name?: string) {
     player.current?.pause();
-    if (nameless.current) {
+    // The first answer about their name may come only when they have typed one.
+    if (nameless.current && !name) {
       nameless.current = false; // asked now, and from here on sharing finds out by itself
       return setPost({ at: 'naming', who, tapped: true });
     }
