@@ -1,6 +1,7 @@
 // Compares other wordings of the questions for a page in another language and for the meaning of a word, on the real
-// Sarvam. Costs about Rs 3 and stops at Rs 5. Run it on the owner's computer only:
-//   node --env-file=../.env scripts/try-words.ts <folder>
+// Sarvam. Costs about Rs 1 and stops at Rs 2. Run it on the owner's computer only:
+//   node --env-file=../.env scripts/try-words.ts <folder>          both
+//   node --env-file=../.env scripts/try-words.ts <folder> words    only one of them: pages or words
 // Then read <folder>/pages.txt and <folder>/words.txt: under each original stand the answers, one for each wording.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,14 +14,16 @@ import type { Ticket } from '../worker/paid/ticket.ts';
 import { type BookLine, howToSayIt, meaningIn, whatItMeans } from '../worker/prompts.ts';
 import { readBlocks, readBook, readCue } from './book-files.ts';
 
-const MOST_RUPEES = 5;
+const MOST_RUPEES = 2;
 /** Far more than one of these questions costs. */
 const RUPEES_AT_MOST = 0.12;
 const AT_ONCE = 3;
+/** Sarvam takes 60 requests a minute from us. In milliseconds. */
+const BETWEEN = 1100;
 /** Sarvam's price for a million tokens until the end of 2026, in rupees. */
 const PRICE = { in: 10, out: 25 };
 
-const [folder = ''] = process.argv.slice(2);
+const [folder = '', only] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
 const key = process.env.SARVAM_API_KEY;
 if (!key) throw new Error('SARVAM_API_KEY is not set.');
@@ -54,33 +57,44 @@ const withRules = (system: string, rules: string[] = []) =>
     ` ${rules.filter(Boolean).join(' ')}\nEach line is one sentence`,
   );
 
+type Meaning = ReturnType<typeof whatItMeans>;
+
+/** The same question with something said before its last rules. */
+const saying =
+  (rule: string) =>
+  (...asked: Parameters<typeof whatItMeans>): Meaning => {
+    const question = whatItMeans(...asked);
+    return {
+      ...question,
+      system: question.system.replace('If the word is a name', `${rule} If the word is a name`),
+    };
+  };
+
+const FITS = 'Many words have several meanings: say the one that makes sense with the rest of this sentence.';
+const OLD =
+  'The book can be a hundred years old, so the word may be from old English, or from Urdu or Persian in a Hindi book: say what it meant then.';
+
+/** `thinks` lets the model think first, which costs more and takes longer. */
 const MEANINGS: Record<
   string,
-  (word: string, sentence: string, lang: Language) => ReturnType<typeof whatItMeans>
+  { question: (...asked: Parameters<typeof whatItMeans>) => Meaning; thinks?: boolean }
 > = {
-  now: whatItMeans,
-  fits: (...asked) => {
-    const question = whatItMeans(...asked);
-    const system = question.system.replace(
-      'If the word is a name',
-      'Many words have several meanings: say the one that makes sense with the rest of this sentence. If the word is a name',
-    );
-    return { ...question, system };
+  now: { question: whatItMeans },
+  fits: { question: saying(FITS) },
+  old: { question: saying(`${FITS} ${OLD}`) },
+  other: {
+    question: (word, sentence, lang) => {
+      const question = saying(
+        `${FITS} ${OLD} First find another word that could stand in its place in this sentence without changing what it says.`,
+      )(word, sentence, lang);
+      const answer = z.strictObject({
+        another_word_in_its_place: z.string().max(60),
+        [meaningIn(lang)]: z.string().max(120),
+      }) as unknown as Meaning['answer'];
+      return { ...question, answer, tokens: 160 };
+    },
   },
-  english: (...asked) => {
-    const question = whatItMeans(...asked);
-    const [, , lang] = asked;
-    const system = question.system.replace(
-      'If the word is a name',
-      'First say in English what the whole sentence means, then the word there. If the word is a name',
-    );
-    const answer = z.strictObject({
-      sentence_in_english: z.string(),
-      word_there_in_english: z.string(),
-      [meaningIn(lang)]: z.string(),
-    }) as unknown as typeof question.answer;
-    return { ...question, system, answer, tokens: 400 };
-  },
+  thinks: { question: saying(`${FITS} ${OLD}`), thinks: true },
 };
 
 /* What is asked */
@@ -148,6 +162,14 @@ const Usage = z.object({ usage: z.object({ prompt_tokens: z.number(), completion
 let rupees = 0;
 let waiting = 0;
 
+let next = 0;
+/** Until it may ask again. */
+async function turn(): Promise<void> {
+  const wait = Math.max(0, next - performance.now());
+  next = performance.now() + wait + BETWEEN;
+  await new Promise((resolve) => setTimeout(resolve, wait));
+}
+
 async function measured(url: string, init: RequestInit): Promise<Response> {
   const reply = await fetch(url, init);
   if (reply.ok) {
@@ -161,6 +183,7 @@ async function measured(url: string, init: RequestInit): Promise<Response> {
 async function once<T>(run: (ticket: Ticket) => Promise<T>): Promise<{ answer: T | null; secs: number }> {
   if (rupees + (waiting + 1) * RUPEES_AT_MOST > MOST_RUPEES) return { answer: null, secs: 0 };
   waiting++;
+  await turn();
   const start = performance.now();
   try {
     const answer = await run({ key: key ?? '', fetch: measured, signal: AbortSignal.timeout(60_000) });
@@ -187,7 +210,7 @@ const inLatin = (text: string) => text.match(/[A-Za-z][A-Za-z'’-]+/g) ?? [];
 const timesIn = (text: string, words: RegExp) => text.match(words)?.length ?? 0;
 
 const pages = await eachOf(
-  PAGES.flatMap(([book, chapter, block, lang]) =>
+  (only === 'words' ? [] : PAGES).flatMap(([book, chapter, block, lang]) =>
     Object.keys(WORDINGS).map((wording) => ({ book, chapter, block, lang, wording })),
   ),
   async ({ book, chapter, block, lang, wording }) => {
@@ -203,12 +226,20 @@ const pages = await eachOf(
   },
 );
 
+/** As the app asks, but the model may think before it answers. */
+const thinking: Ticket['fetch'] = (url, { body, ...init }) => {
+  const asked = { ...JSON.parse(String(body)), reasoning_effort: 'low', max_tokens: 1200 };
+  return measured(url, { ...init, body: JSON.stringify(asked) });
+};
+
 const words = await eachOf(
-  asked.flatMap((one) =>
-    Object.entries(MEANINGS).map(([wording, question]) => ({ ...one, wording, question })),
+  (only === 'pages' ? [] : asked).flatMap((one) =>
+    Object.entries(MEANINGS).map(([wording, how]) => ({ ...one, ...how, wording })),
   ),
-  async ({ word, sentence, lang, wording, question }) => {
-    const { answer, secs } = await once((ticket) => ask(ticket, MODELS[0], question(word, sentence, lang)));
+  async ({ word, sentence, lang, wording, question, thinks }) => {
+    const { answer, secs } = await once((ticket) =>
+      ask(thinks ? { ...ticket, fetch: thinking } : ticket, MODELS[0], question(word, sentence, lang)),
+    );
     return { word: `${word} (${lang}): ${sentence}`, wording, answer, secs };
   },
 );
@@ -216,7 +247,7 @@ const words = await eachOf(
 /* What came back */
 
 const report: string[] = [];
-for (const wording of Object.keys(WORDINGS)) {
+for (const wording of only === 'words' ? [] : Object.keys(WORDINGS)) {
   const own = pages.filter((page) => page.wording === wording);
   const text = own.flatMap(({ answer }) => answer ?? []).join(' ');
   const missing = own.reduce(
