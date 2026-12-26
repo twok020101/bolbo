@@ -85,6 +85,15 @@ describe('a section in another language', () => {
     expect(gap).toEqual(['* * *']);
   });
 
+  it('keeps the number of a chapter', async () => {
+    confusing.add('[1.1] I.');
+    const reply = await ask(await person(), 101, 'mr', 'sherlock-holmes');
+    const { blocks, left } = await reply.json<TranslatedSection>();
+    expect(blocks[0]).toEqual(['I.']);
+    expect(blocks[1]?.[0]).toMatch(HINDI);
+    expect(left).toEqual([]);
+  });
+
   it('is paid for once, and is there for everyone', async () => {
     const [one, two, later] = await Promise.all([person(), person(), person()]);
     const [first, second] = await Promise.all([translated(one, 102), translated(two, 102)]);

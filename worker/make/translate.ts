@@ -31,7 +31,9 @@ const AT_ONCE = 5;
 /** What stands on one line of a sentence, without the spaces around it. Only in a verse there are several. */
 const LINE = /\S(?:.*\S)?/g;
 /** The others, such as a row of stars, are the same in every language. So is what no writer would call a sentence. */
-const hasWords = (line: string) => /\p{L}/u.test(line) && line.length <= MOST_LETTERS;
+const hasWords = (line: string) => /\p{L}/u.test(line) && !NUMBER.test(line) && line.length <= MOST_LETTERS;
+/** Of a chapter, such as II. Alone on its line, 105B sometimes leaves it out. */
+const NUMBER = /^[IVXLC]+\.?$/;
 
 const linesOf = (blocks: string[][]): BookLine[] =>
   blocks.flatMap((sentences, block) =>
