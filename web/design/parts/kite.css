@@ -15,6 +15,13 @@
   min-height: 0;
   margin-bottom: -4px;
   pointer-events: none;
+  container-type: size;
+}
+/* With large text there is no sky left, and it would lie on the words. */
+@container (max-height: 140px) {
+  .b-sky > * {
+    opacity: 0;
+  }
 }
 .b-string {
   position: absolute;

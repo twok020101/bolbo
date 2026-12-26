@@ -1,6 +1,8 @@
 /* The video, then the edge of the page it was told from. The page comes up when the telling ends. */
 .b-watch {
   --edge: calc(80px + env(safe-area-inset-bottom));
+  /* What lies on the video stays clear of its sides, and of the camera when the phone is on its side. */
+  --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
   position: absolute;
   inset: 0;
   background: var(--ink);
@@ -14,22 +16,30 @@
   position: absolute;
   inset: 0;
   --cap: 84px;
-  --fl: max(28cqh, 184px);
+  /* The puppets stand above the words. With less room for them than 160px, their feet go behind the words. */
+  --fl: max(28cqh, min(184px, max(84px, 100cqh - 256px)));
   /* Things that hang stay clear of the teller's name. */
   --tl: 76px;
 }
 .b-watch .vid:has(small) .b-stage {
   --tl: 96px;
 }
-.b-watch .vid > .b-heart {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+.b-watch .b-byline {
+  inset-inline: var(--side);
 }
-.b-watch .more {
+/* One line of buttons. Between them, a tap reaches the video. */
+.b-watch .tools {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  inset: auto var(--side) 16px;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+.b-watch .tools > * {
+  pointer-events: auto;
+}
+.b-watch .tool {
+  flex: none;
   min-width: 56px;
   height: 56px;
   padding: 2px 16px 0;
@@ -38,32 +48,75 @@
   border-radius: var(--radius-paper);
   font-weight: 800;
 }
-/* A phone on its side: the words and the buttons share one line. */
+/* Who liked it goes on two lines when the other buttons leave no room for one. */
+.b-watch .b-heart {
+  gap: 8px;
+  margin-left: auto;
+  font-size: 15px;
+  line-height: 1.2;
+}
+/* A phone on its side: the words and the buttons share one line, and the puppets play between the plates. */
 @container (max-height: 400px) and (min-width: 480px) {
-  .b-watch .b-stage {
+  .b-watch .vid .b-stage,
+  .b-watch .vid:has(small) .b-stage {
     --cap: 16px;
     --fl: 72px;
+    --tl: 0px;
   }
   .b-watch .b-cap {
-    left: 100px;
-    right: 88px;
+    left: calc(var(--side) + 196px);
+    right: calc(var(--side) + 72px);
+    text-wrap: wrap; /* Safari balances words over two lines that fit on one */
+  }
+  /* The words need its room. The full heart says enough. */
+  .b-watch .b-heart span {
+    display: none;
   }
 }
-/* Large text: who liked it goes on two lines, and leaves room for the button beside it. */
+/* A very small phone, or large text: the language is on the page instead. */
+@container (max-width: 320px) {
+  .b-watch .tool + .tool {
+    display: none;
+  }
+}
+@container (min-width: 321px) {
+  .b-watch .links .narrow {
+    display: none;
+  }
+}
 @container (max-width: 280px) {
-  .b-watch .vid > .b-heart {
-    right: 8px;
+  .b-watch {
+    --side: 8px;
+  }
+  .b-watch .tool {
+    padding-inline: 8px;
+  }
+  .b-watch .b-heart {
     gap: 6px;
     padding: 0 8px;
-    font-size: 15px;
-    line-height: 1.2;
   }
-  .b-watch .vid > .b-heart span {
-    max-width: 62px;
+}
+/* Large text, and the browser's own bars: only the name, the words and two buttons fit, and a head between them. */
+@container (max-width: 280px) and (max-height: 380px) {
+  .b-watch .vid .b-stage,
+  .b-watch .vid:has(small) .b-stage {
+    --cap: 68px;
+    --fl: 68px;
+    --tl: 0px;
   }
-  .b-watch .more {
-    left: 8px;
-    padding-inline: 8px;
+  .b-watch .b-cap {
+    font-size: 16px;
+  }
+  .b-watch .tools {
+    bottom: 6px;
+  }
+  .b-watch .b-byline :is(span, small + small, .b-follow) {
+    display: none;
+  }
+}
+@container (min-width: 281px) or (min-height: 381px) {
+  .b-watch .links .tiny {
+    display: none;
   }
 }
 
@@ -79,6 +132,9 @@
   font: 400 25px / 1.45 var(--font-story);
   text-wrap: balance;
 }
+.b-watch .languages {
+  padding: 16px 24px;
+}
 .b-watch .links {
   display: flex;
   flex-wrap: wrap;
@@ -86,6 +142,9 @@
 }
 .b-watch .floorpage .b-notice {
   padding: 16px 24px;
+}
+.b-watch .floorpage :is(.peek, .links, .languages, .b-notice) {
+  margin-inline: calc(var(--side) - 16px);
 }
 
 .b-watch[data-page="up"] > * {
@@ -126,7 +185,7 @@
 }
 
 /* On a laptop the page lies open beside the video, so only the smaller choices come up from below. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 500px) {
   .b-watch {
     --edge: 0px;
     width: min(100%, 80cqh);

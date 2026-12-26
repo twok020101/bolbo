@@ -28,7 +28,7 @@ type Props = {
 export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
   const lang = useLang();
   const text = words[lang].tell;
-  const start = useCue(story, part)?.start[lang];
+  const start = useCue(story, part)?.start?.[lang];
   const book = bookOf(story);
   const consent = useConsent();
   const [next, setNext] = useState<Step>();

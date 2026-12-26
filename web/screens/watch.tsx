@@ -13,7 +13,7 @@ import { go, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { bookOf, partName } from '../stories.ts';
-import { isHere, useSlots } from '../tellings.ts';
+import { isHere, type Slot, useSlots } from '../tellings.ts';
 import { words } from '../words.ts';
 import { Beside } from './beside.tsx';
 import { TellingReel } from './reel.tsx';
@@ -57,6 +57,14 @@ export function Watch({ id }: { id?: string }) {
     if (here) history.replaceState(null, '', toPath({ at: 'watch', id: here }));
   };
 
+  const nameOf = (slot?: Slot) =>
+    isHere(slot)
+      ? say.watch.nextIs(
+          slot.mine ? say.me.you : slot.teller.name,
+          bookOf(slot.telling.story)?.title[lang] ?? '',
+        )
+      : undefined;
+
   const reel = (i: number, place: Place, onNext: () => void) => {
     const id = ids[i];
     if (id === undefined) {
@@ -97,6 +105,7 @@ export function Watch({ id }: { id?: string }) {
         lamp={lampOf(i)}
         place={place}
         quiet={opened === id}
+        after={nameOf(slots[ids[i + 1] ?? ''])}
         onNext={onNext}
       />
     );

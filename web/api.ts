@@ -9,17 +9,23 @@ import type {
   Heard,
   MakeTelling,
   Me,
+  MyBook,
+  NewBook,
   PersonPage,
+  Prepared,
   Refusal,
+  SentBook,
   StartAnswer,
   StartTelling,
   TellingView,
   Told,
   TranslatedSection,
+  Watched,
   WordMeaning,
 } from '../shared/api.ts';
+import type { Chapter } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
-import type { Cast, Telling, Thing } from '../shared/telling.ts';
+import type { Cast, Subtitles, Telling, Thing } from '../shared/telling.ts';
 
 export class ApiError extends Error {
   constructor(readonly why: Refusal | 'offline') {
@@ -103,6 +109,9 @@ export const api = {
   /** The whole voice file, to have it on this phone before it plays. */
   voiceFile: async (id: string, signal: AbortSignal) =>
     read((await send('GET', `/media/${id}/voice`, { signal })).blob(), signal),
+  /** What it says in another language. 'gone' when nobody has asked for that yet. */
+  subtitles: (id: string, lang: Language) => ask<Subtitles>('GET', `/tellings/${id}/subtitles/${lang}`),
+  makeSubtitles: (id: string, lang: Language) => ask<Subtitles>('POST', `/tellings/${id}/subtitles/${lang}`),
   share: (id: string, audience: Exclude<Audience, 'me'>) =>
     ask<TellingView>('PATCH', `/tellings/${id}`, { json: { audience } }),
   remove: (id: string) => tell('DELETE', `/tellings/${id}`),
@@ -110,12 +119,24 @@ export const api = {
     ask<{ hearts?: number }>(on ? 'PUT' : 'DELETE', `/tellings/${id}/heart`, { keepalive: true }),
   /** "Phir kya hua?": lets the teller know someone is waiting for the next part. */
   askNext: (id: string) => tell('PUT', `/tellings/${id}/ask`, { keepalive: true }),
+  watched: (id: string, how: Watched) =>
+    tell('PUT', `/tellings/${id}/watched`, { json: how, keepalive: true }),
   report: (id: string) => tell('PUT', `/tellings/${id}/report`, { keepalive: true }),
 
   translate: (book: string, section: number, lang: Language) =>
     ask<TranslatedSection>('POST', `/books/${book}/sections/${section}/${lang}`),
   meaning: (book: string, section: number, word: AskWord) =>
     ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
+
+  /** A book of their own. The same one again says which chapters are there already. */
+  sendBook: (book: NewBook) => ask<SentBook>('POST', '/books', { json: book }),
+  sendChapter: (book: string, n: number, chapter: Chapter) =>
+    tell('PUT', `/books/${book}/chapters/${n}`, { json: chapter }),
+  /** What a telling of this section needs. The first time it is made. */
+  prepare: (book: string, section: number) => ask<Prepared>('POST', `/books/${book}/sections/${section}`),
+  /** The books of theirs that our server has. */
+  myBooks: () => ask<MyBook[]>('GET', '/books'),
+  removeBook: (book: string) => tell('DELETE', `/books/${book}`),
 
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */

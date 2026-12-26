@@ -159,6 +159,11 @@
   text-decoration-thickness: 3px;
   text-underline-offset: 0.22em;
 }
+/* A translation has other words in another order, so none of them is the one being spoken. */
+.b-cap[data-translated] b.now {
+  color: inherit;
+  text-decoration: none;
+}
 .b-cap[data-size="big"] {
   font-size: max(22px, min(8.5cqw, 5.6cqh));
 }

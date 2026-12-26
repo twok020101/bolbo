@@ -12,6 +12,8 @@ export type TellingRow = {
   space_id: string;
   story: string;
   part: number;
+  /** Which version of the words in shared/consent.ts its teller agreed to. */
+  consent: number;
   audience: Audience;
   review: Review;
   /** 1 when anyone may see it. */

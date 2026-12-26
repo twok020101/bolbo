@@ -66,6 +66,8 @@ export type BookOfTelling = {
   /** What stands on stage, when it has been made: the same as stage-N.json and cast.json of a book on the shelf. */
   stage?: Stage;
   cast?: Character[];
+  /** What it tells is not for everyone. */
+  onlyFamily?: true;
 };
 
 export type TellingView = {
@@ -76,6 +78,8 @@ export type TellingView = {
   mine: boolean;
   followed: boolean;
   hearted: boolean;
+  /** Its words can be shown in another language. */
+  readable: boolean;
   /** Only after this person has tapped the heart. */
   hearts?: number;
   asked: boolean;
@@ -85,10 +89,14 @@ export type TellingView = {
   review: Review;
 };
 
+/** How far someone got in a telling, in milliseconds, and whether they followed its teller from there. */
+export type Watched = { heard: number; followed: boolean };
+
 export type Feed = { ids: string[]; first: TellingView[] };
 export type PersonPage = { teller: Teller; followed: boolean; tellings: TellingView[] };
 export type Family = { teller: Teller; ids: string[] };
-export type FamilyVideo = { film: Film };
+/** `book` only when someone uploaded it. */
+export type FamilyVideo = { film: Film; book?: BookOfTelling };
 
 /** A section of a book in another language. */
 export type TranslatedSection = {
@@ -110,8 +118,10 @@ export type AskWord = { block: number; sentence: number; word: string; lang: Lan
 /** One line of at most 8 words, in the language that was asked for. */
 export type WordMeaning = { meaning: string };
 
-/** What starts an upload. The title and the author are in the language of the book. */
+/** What starts an upload, or goes on with it. The title and the author are in the language of the book. */
 export type NewBook = {
+  /** Made by the phone, which knows the book by it too. */
+  id: string;
   title: string;
   /** '' if nobody knows. */
   author: string;
@@ -135,11 +145,29 @@ export type MyBook = {
   at: number;
 };
 
+/** `has` are the chapters that have arrived. */
+export type SentBook = MyBook & { has: number[] };
+
+/** What a section of an uploaded book needs so that its owner can tell it. */
+export type Prepared =
+  | {
+      tellable: true;
+      start: Both;
+      question: Both;
+      /** Empty when nothing of it should be drawn. */
+      stage: Stage;
+      /** What it tells is not for everyone, and neither is a video of it. */
+      onlyFamily: boolean;
+    }
+  /** Holy texts are only for reading: this section, or `all` of the book. */
+  | { tellable: false; all: boolean };
+
 /** Every refusal has one of these. The screens turn it into words. */
 export type Refusal =
   | 'bad' // the request made no sense
   | 'gone' // not found, or not theirs to see
   | 'day' // this person's tellings for today are used up
   | 'full' // Bolbo's spending for today is used up
+  | 'books' // this person has uploaded as many books as one may
   | 'busy' // too many requests, or the same step is already running
   | 'failed'; // a service did not answer

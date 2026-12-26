@@ -42,8 +42,10 @@ It must feel like a book. Everything that isn't the writer's words is a line abo
 - **A folded corner** is really folded: a small triangle of the page. One tap on Fold makes it, another takes it back.
 - **Letters**: four sizes, the language of the page, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
 - **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
+- Someone who comes from a video lands where it stopped. One slip says so and tells the book until there in two or three sentences, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
-- An own book looks like every other book. Until it can be told, its sections just lead on.
+- An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
+- While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
 
 **The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
 
@@ -94,13 +96,17 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 ## Honesty
 - Show only hearts that exist. With none, say "भाग 1 सुना दिया।" and nothing about hearts.
 - The number of hearts stays off the video until you have tapped the heart yourself.
+- The feed says how it is ordered, in one line at its end. No views, ranks or badges.
+- A video that tells more than you have read of that book says so on its plate: This goes past your page. It isn't hidden.
+- The voice on a video is always the teller's. If it speaks another language than the app, the words are translated by themselves, and the plate says who did that: Translated by computer. In a translation no word is yellow, because that means: this is being said now. One tap on Language gives the teller's own words back, for this video and all that follow.
+- A video never leads into the next one by itself. Its last page names who is next.
 - Nothing is posted, sent or shared until the person taps who may see it. Neither choice is marked for them. A family answer can never be posted to everyone.
 
 ## Every phone
 - Budget: 300 KB for the first screen, the first scene's pictures before the first word, the rest while it plays. In the feed only three reels exist at a time, the one on screen and its neighbours. Test at 4x CPU slowdown and on one real cheap Android phone.
 - A box takes the focus only inside a tap, or an iPhone shows a ring and no keyboard. Otherwise it says: Tap here to type.
 - Focus is a 3 px `ink` ring with a `paper` gap. On each new screen, move focus to its heading. Say nothing through a screen reader while the microphone is open.
-- Text at 200% must still show every word and reach every button.
+- Text at 200% must still show every word and reach every button. Between the bars of a phone's browser that leaves 197 by 330 pixels. What has no room on a video there, Follow and Language, is on its page.
 
 ## Not tested yet
 

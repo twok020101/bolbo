@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { env } from 'cloudflare:workers';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import staticHeaders from '../../public/_headers?raw';
 import type { Me } from '../../shared/api.ts';
 import { PIECE_BYTES, VOICE_BYTES } from '../../shared/limits.ts';
@@ -113,6 +113,12 @@ describe('a write', () => {
 });
 
 describe('from one network, in a minute', () => {
+  /** The count starts again with every minute of the clock, so none may end during a test. */
+  beforeEach(async () => {
+    const left = 60_000 - (Date.now() % 60_000);
+    if (left < 3000) await new Promise((resolve) => setTimeout(resolve, left));
+  });
+
   const together = async (times: number, act: () => Promise<number>) => {
     const statuses = await Promise.all(Array.from({ length: times }, act));
     return statuses.filter((status) => status !== 429).length;
@@ -132,7 +138,19 @@ describe('from one network, in a minute', () => {
     const id = await told(teller, { audience: 'everyone' });
     expect(await together(65, () => viewer.status('PUT', `/api/tellings/${id}/heart`))).toBe(60);
     expect(await viewer.status('PUT', `/api/tellings/${id}/report`)).toBe(429);
+    // Reels that leave a screen are counted on their own: a whole room may be watching.
+    expect(
+      await viewer.status('PUT', `/api/tellings/${id}/watched`, { json: { heard: 1, followed: false } }),
+    ).toBe(204);
     expect(await viewer.status('GET', `/api/tellings/${id}`)).toBe(200);
+  });
+
+  it('any heart, however many reels were watched', async () => {
+    const [teller, viewer] = await Promise.all([person('मीरा'), person()]);
+    const id = await told(teller, { audience: 'everyone' });
+    const seen = { json: { heard: 9000, followed: false } };
+    expect(await together(100, () => viewer.status('PUT', `/api/tellings/${id}/watched`, seen))).toBe(100);
+    expect(await viewer.status('PUT', `/api/tellings/${id}/heart`)).toBe(200);
   });
 
   it('120 uploads', async () => {

@@ -402,9 +402,16 @@ describe('starting', () => {
     expect((await start(teller, first)).status).toBe(204);
   });
 
-  it('refuses an old consent, a part without scenes and an id that is not one', async () => {
+  it('keeps what they agreed to, on a page that was open when the words changed', async () => {
     const id = crypto.randomUUID();
-    expect(await why(await start(me, id, { consent: CONSENT - 1 }))).toEqual([400, 'bad']);
+    expect((await start(me, id, { consent: CONSENT - 1 })).status).toBe(204);
+    expect((await owned(env.DB, me.id, id))?.consent).toBe(CONSENT - 1);
+  });
+
+  it('refuses a consent that is not one, a part without scenes and an id that is not one', async () => {
+    const id = crypto.randomUUID();
+    for (const consent of [0, CONSENT + 1])
+      expect(await why(await start(me, id, { consent }))).toEqual([400, 'bad']);
     expect(await why(await start(me, id, { part: 9 }))).toEqual([400, 'bad']);
     expect(await why(await start(me, '../someone'))).toEqual([400, 'bad']);
   });

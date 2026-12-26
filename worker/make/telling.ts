@@ -12,7 +12,7 @@ import { linesByKeywords } from './keywords.ts';
 import { languageOf } from './language.ts';
 import { lookOf, PLAIN } from './look.ts';
 import { matchScenes, wordsOf } from './scenes.ts';
-import { spread, textOf } from './sentences.ts';
+import { between, spread, textOf } from './sentences.ts';
 import { findThing } from './thing.ts';
 import { watchable, withoutWords } from './watchable.ts';
 
@@ -94,10 +94,4 @@ function addAnswer({ words, lines }: Film, answer: Word[], answerAt: number | un
     words: [...words, ...said],
     lines: [...lines, { from, to: from + said.length - 1, scene: ANSWER }],
   };
-}
-
-/** Speech to text can be a little off, and no word may reach into the next part. Rounded to milliseconds. */
-function between(words: Word[], from: number, to: number): Word[] {
-  const tidy = (time: number) => Math.round(Math.min(Math.max(time, from), to) * 1000) / 1000;
-  return words.map(({ w, s, e }) => ({ w, s: tidy(s), e: tidy(e) }));
 }

@@ -7,7 +7,7 @@ import { useLang } from '../session.ts';
 import { useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 
-/** The way in for a book of their own. It is opened here, and never leaves this phone. */
+/** The way in for a book of their own. It is opened here, and stays on this phone until they say yes to sending it. */
 export function Bring({ onBrought }: { onBrought: (book: Book) => void }) {
   const text = words[useLang()];
   const input = useRef<HTMLInputElement>(null);

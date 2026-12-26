@@ -1,7 +1,7 @@
 /** Plays one telling: brings the puppets on and off, and turns the card. */
 
 import type { Actor, Move, Stage } from '../../shared/story.ts';
-import type { Look, Telling } from '../../shared/telling.ts';
+import type { Look, Subtitles, Telling } from '../../shared/telling.ts';
 import { actor, loaded, make, stand } from './actor.ts';
 import { captions } from './captions.ts';
 import { card } from './card.ts';
@@ -27,6 +27,8 @@ export type Show = View & {
   ready: Promise<unknown>;
   /** Puts the drawing on the back of the card. */
   draw(drawing: Cutout): void;
+  /** Puts these on the plate instead of the teller's own words, or those again. */
+  write(subtitles: Subtitles | undefined): void;
   /** Everyone goes. */
   clear(): void;
 };
@@ -60,7 +62,8 @@ export function show(
   const opens = ({ scene, actor, move: name }: Cue) =>
     scene === 0 && moves[name].kind === 'in' && !scenes[0]?.actors[actor]?.on;
   const cues = posed ? planned.map((cue) => (opens(cue) ? { ...cue, t: DONE } : cue)) : planned;
-  const text = captions(plate, telling.words, chunks);
+  let text = captions(plate, telling.words, chunks);
+  plate.lang = telling.lang;
   const sway = swayOf(telling);
 
   const own = telling.thing && card(telling.thing.said);
@@ -155,6 +158,12 @@ export function show(
     draw(drawing) {
       own?.draw(drawing);
       drawn = true;
+    },
+    write(subtitles) {
+      const { words, lang } = subtitles ?? telling;
+      text = captions(plate, words, subtitles ? timeline(telling, stage, subtitles).captions : chunks);
+      plate.lang = lang;
+      plate.toggleAttribute('data-translated', subtitles !== undefined);
     },
     clear() {
       for (const puppet of casts.flat()) if (!puppet.hidden) go(puppet, 'lift');

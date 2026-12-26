@@ -31,6 +31,10 @@
     "hi": "हम दोनों में से एक फ़ेल हो गया।",
     "en": "One of us has failed."
   },
+  "soFar": {
+    "hi": "दो भाई हॉस्टल में रहते हैं। बड़ा दिन-रात पढ़ता है। छोटा खेलने भाग जाता है और डाँट खाता है। अब साल का नतीजा आया है।",
+    "en": "Two brothers live in a hostel. The big one studies day and night. The little one runs out to play and gets scolded. Now the year’s results are out."
+  },
   "start": {
     "hi": "तो दो भाई थे…",
     "en": "So there were these two brothers…"

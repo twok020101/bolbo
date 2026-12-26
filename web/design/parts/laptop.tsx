@@ -2,8 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import './laptop.css';
 
-/** The same width as in laptop.css and reel.css. */
-const wide = matchMedia('(min-width: 900px)');
+/** The same as in laptop.css and reel.css. A large phone on its side is wide too, but not high. */
+const wide = matchMedia('(min-width: 900px) and (min-height: 500px)');
 
 export function useWide(): boolean {
   const [is, setIs] = useState(wide.matches);

@@ -17,7 +17,7 @@ import { Refused } from './refused.ts';
 
 /** What every request passes before a route sees it: who is asking, from where, how much and how often. */
 
-const STATUS = { bad: 400, gone: 404, day: 429, full: 429, busy: 429, failed: 502 } as const;
+const STATUS = { bad: 400, gone: 404, day: 429, full: 429, books: 429, busy: 429, failed: 502 } as const;
 
 export const refuse = (c: Context, why: Refusal) => c.json({ error: why }, STATUS[why]);
 
@@ -108,7 +108,7 @@ export const oneLine = (letters: number) =>
 
 /* How often */
 
-type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS';
+type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS' | 'WATCHED';
 
 /** An IPv6 home has billions of addresses, so it is counted by the first half, which is the home. */
 function network(c: Context): string {

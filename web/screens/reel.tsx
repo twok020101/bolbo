@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Refusal, TellingView } from '../../shared/api.ts';
 import { type Book, nextSection } from '../../shared/book.ts';
+import { keptIn } from '../book/kept.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { Byline } from '../design/parts/byline.tsx';
 import { Follow } from '../design/parts/follow.tsx';
@@ -14,13 +15,14 @@ import { useLang } from '../session.ts';
 import { still, time } from '../stage/motion.ts';
 import type { Lamp } from '../stage/stage.ts';
 import { titleOf } from '../stories.ts';
-import { askNext, follow, heart, reasonOf, remove, report } from '../tellings.ts';
+import { readIn, useSubtitles } from '../subtitles.ts';
+import { askNext, follow, heart, reasonOf, remove, report, watched } from '../tellings.ts';
 import { words } from '../words.ts';
 import { useReelVideo } from './reel-video.ts';
-import { Links, NextPage } from './sheet.tsx';
+import { Languages, Links, NextPage } from './sheet.tsx';
 
 /** What the page under the video shows. */
-type Sheet = 'edge' | 'links' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
+type Sheet = 'edge' | 'links' | 'language' | 'report' | 'remove' | 'next' | { why: Refusal | 'offline' };
 
 type Props = {
   view: TellingView;
@@ -29,12 +31,14 @@ type Props = {
   place: Place;
   /** On a laptop they are reading the next part beside it, so it is quiet. */
   quiet: boolean;
+  /** What the next reel is, once we know. */
+  after?: string;
   /** Brings the next reel. */
   onNext: () => void;
 };
 
 /** One telling in the feed. */
-export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
+export function TellingReel({ view, book, lamp, place, quiet, after, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
   const { telling, teller, mine } = view;
@@ -44,14 +48,19 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
 
   const [sheet, setSheet] = useState<Sheet>('edge');
   const cloth = useRef<HTMLDivElement>(null);
+  /** They followed the teller because of this one. */
+  const won = useRef(false);
+  const { now, subtitles, state } = useSubtitles(view);
   const player = useReelVideo(cloth, {
     telling,
+    subtitles,
     place,
     quiet,
     lamp,
     label: `${name}, ${what}`,
     onPlay: () => setSheet('edge'),
     onEnd: () => setSheet('links'),
+    onLeft: (secs) => watched(view, secs, won.current),
   });
 
   // Going back to it starts it again.
@@ -59,6 +68,8 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
     if (place === 'near') setSheet('edge');
   }, [place]);
 
+  /** Where they are in this book, if they read it. */
+  const page = keptIn(book.id).n;
   const next = nextSection(book, part);
   // The page rises with its words already on it, and then the next screen has them in the same place.
   useEffect(() => {
@@ -76,10 +87,11 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
     player.current?.pause();
     setSheet('next');
   };
-  const onMore = () => {
-    if (sheet !== 'edge') return player.current?.play(); // which puts the page down again
+  /** Brings this up on the page. The same button again puts it down. */
+  const open = (what: 'links' | 'language') => () => {
+    if (sheet === what) return player.current?.play();
     player.current?.pause();
-    setSheet('links');
+    setSheet(what);
   };
   /** What went wrong is said on the page. */
   const attempt = (act: Promise<void>) => {
@@ -87,6 +99,11 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
       player.current?.pause();
       setSheet({ why: reasonOf(error) });
     });
+  };
+
+  const onFollow = (on: boolean) => {
+    won.current = on;
+    attempt(follow(view, on));
   };
 
   return (
@@ -98,27 +115,43 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
           <Byline
             name={name}
             what={what}
-            voice={telling.audio.voice === 'bolbo' ? say.watch.typed : undefined}
+            notes={[
+              ...(telling.audio.voice === 'bolbo' ? [say.watch.typed] : []),
+              ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),
+              ...(subtitles ? [say.watch.translated] : state ? [say.watch[state]] : []),
+            ]}
           >
             {!mine && (
               <Follow
                 labels={{ off: say.watch.follow, on: say.watch.following }}
                 on={view.followed}
-                onTap={(on) => attempt(follow(view, on))}
+                onTap={onFollow}
               />
             )}
           </Byline>
-          <button type="button" class="more" aria-expanded={sheet !== 'edge'} onClick={onMore}>
-            {say.watch.more}
-          </button>
-          {!mine && (
-            <Heart
-              label={say.watch.heart}
-              on={view.hearted}
-              liked={view.hearts ? say.watch.liked(view.hearts - 1) : undefined}
-              onTap={(on) => attempt(heart(view, on))}
-            />
-          )}
+          <div class="tools">
+            <button type="button" class="tool" aria-expanded={sheet === 'links'} onClick={open('links')}>
+              {say.watch.more}
+            </button>
+            {view.readable && (
+              <button
+                type="button"
+                class="tool"
+                aria-expanded={sheet === 'language'}
+                onClick={open('language')}
+              >
+                {say.watch.language}
+              </button>
+            )}
+            {!mine && (
+              <Heart
+                label={say.watch.heart}
+                on={view.hearted}
+                liked={view.hearts ? say.watch.liked(view.hearts - 1) : undefined}
+                onTap={(on) => attempt(heart(view, on))}
+              />
+            )}
+          </div>
         </>
       }
       fold={
@@ -137,10 +170,27 @@ export function TellingReel({ view, book, lamp, place, quiet, onNext }: Props) {
           onYes={() => attempt(sheet === 'report' ? report(view) : remove(view))}
           onNo={() => setSheet('links')}
         />
+      ) : sheet === 'language' ? (
+        <Languages
+          telling={telling}
+          now={now}
+          onChoose={(choice) => {
+            readIn(choice);
+            player.current?.play();
+          }}
+        />
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />
       ) : (
-        <Links view={view} book={book} onNext={next && onNext} onAsk={setSheet} />
+        <Links
+          view={view}
+          book={book}
+          after={after}
+          onNext={next && onNext}
+          onLanguage={view.readable ? open('language') : undefined}
+          onFollow={mine ? undefined : onFollow}
+          onAsk={setSheet}
+        />
       )}
     </Reel>
   );

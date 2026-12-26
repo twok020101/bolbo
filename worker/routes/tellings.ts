@@ -1,16 +1,18 @@
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
-import type { FamilyVideo } from '../../shared/api.ts';
+import type { FamilyVideo, Watched } from '../../shared/api.ts';
+import { isLanguage } from '../../shared/languages.ts';
 import type { TellingRow } from '../db/common.ts';
 import { filmRows, isFamily } from '../db/family.ts';
-import { hearts, report, takeHeartBack, tap } from '../db/taps.ts';
+import { hearts, report, takeHeartBack, tap, watch } from '../db/taps.ts';
 import { deletable, owned, share, visible } from '../db/tellings.ts';
 import { removeTellings } from '../delete.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, myId, refuse, toTheEnd } from '../guard.ts';
 import { isSafe } from '../make/safety.ts';
-import { film, views } from '../views.ts';
+import { makeCommonSubtitles, makeSubtitles, savedSubtitles } from '../make/subtitles.ts';
+import { bookOf, film, views } from '../views.ts';
 
 /** What people do with a telling once it is made. Making one is in make.ts. */
 export const tellings = new Hono<App>();
@@ -33,11 +35,30 @@ tellings.patch('/:id', toTheEnd, known, json(Share), async (c) => {
   if (!telling || !(await mayShare(c.env.DB, telling))) return refuse(c, 'gone');
   const opensFamily = audience === 'everyone' && (telling.reply_to || telling.audience === 'family');
   if (!me.name || !telling.ms || opensFamily) return refuse(c, 'bad');
+  // They were told so before they told it, and their screen doesn't offer it.
+  const isForFamily = audience === 'everyone' && (await bookOf(c.env.MEDIA, telling))?.book.onlyFamily;
+  if (isForFamily) return refuse(c, 'bad');
   // Only what strangers will see is checked. What a family sees can never become public.
   const passed = audience === 'family' || (await isSafe(c.env, telling));
   await share(c.env.DB, me.id, telling.id, audience, passed ? 'passed' : 'held');
+  if (audience === 'everyone' && passed) c.executionCtx.waitUntil(makeCommonSubtitles(c.env, telling));
   const [view] = await views(c.env, me.id, [telling.id]);
   return view ? c.json(view) : refuse(c, 'gone');
+});
+
+/** What it says in another language, if someone has asked for it before. */
+tellings.get('/:id/subtitles/:lang', async (c) => {
+  const { id, lang } = c.req.param();
+  const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
+  const saved = telling && (await savedSubtitles(c.env, id, lang));
+  return saved ? c.json(saved) : refuse(c, 'gone');
+});
+
+/** Made now if it has to be: once for everyone, so it doesn't matter who asks. */
+tellings.post('/:id/subtitles/:lang', toTheEnd, async (c) => {
+  const { id, lang } = c.req.param();
+  const telling = isLanguage(lang) && (await visible(c.env.DB, myId(c), id));
+  return telling ? c.json(await makeSubtitles(c.env, telling, lang)) : refuse(c, 'gone');
 });
 
 tellings.delete('/:id', toTheEnd, known, async (c) => {
@@ -70,6 +91,14 @@ tellings.put('/:id/ask', known, anothers, async (c) => {
   return c.body(null, 204);
 });
 
+const Seen = z.object({ heard: z.int().min(0), followed: z.boolean() }) satisfies z.ZodType<Watched>;
+
+/** Someone without a cookie left too soon to get one. Then nobody counts it. */
+tellings.put('/:id/watched', json(Seen), async (c) => {
+  if (c.var.me) await watch(c.env.DB, c.var.me.id, c.req.param('id'), c.req.valid('json'));
+  return c.body(null, 204);
+});
+
 tellings.put('/:id/report', known, anothers, async (c) => {
   const counted = await report(c.env.DB, c.var.me.id, c.req.param('id'));
   return counted ? c.body(null, 204) : refuse(c, 'busy');
@@ -79,7 +108,10 @@ tellings.get('/:id/answers', async (c) => {
   const telling = await visible(c.env.DB, myId(c), c.req.param('id'));
   if (!telling) return refuse(c, 'gone');
   const rows = await filmRows(c.env.DB, myId(c), telling.id);
-  const films = await Promise.all(rows.map(({ id, name }) => film(c.env.MEDIA, id, name)));
-  const video: FamilyVideo = { film: films.filter((made) => made !== null) };
+  const [copy, ...films] = await Promise.all([
+    bookOf(c.env.MEDIA, telling),
+    ...rows.map(({ id, name }) => film(c.env.MEDIA, id, name)),
+  ]);
+  const video: FamilyVideo = { film: films.filter((made) => made !== null), book: copy?.book };
   return c.json(video);
 });

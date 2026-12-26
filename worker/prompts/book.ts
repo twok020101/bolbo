@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { SHAPES, type Shape } from '../../shared/story.ts';
-import type { Question } from '../prompts.ts';
+import { isItHarmful, type Question } from '../prompts.ts';
 
 /**
  * What we ask 105B so that a section of a book can be told. The wording was tuned on the real model in four rounds, and
@@ -121,6 +121,14 @@ ${ONLY_A_BOOK}`,
 });
 
 /* Once for a section */
+
+/** Asked of Prism before anyone tells a section of an uploaded book. */
+export const isItForTelling = {
+  religious:
+    'Is this scripture, a prayer, or a story about gods or prophets? People in a story who pray or visit a temple do not count.',
+  sexual: isItHarmful.sexual,
+  hateful: isItHarmful.hateful,
+};
 
 export const DOING = [
   'talks',

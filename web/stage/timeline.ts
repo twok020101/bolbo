@@ -240,9 +240,17 @@ function captionsOf(words: Word[], line: Line, size: Caption['size']): Caption[]
 /** How loud the voice is, 0 to 1. `loud` has one digit for every 0.1 s. */
 export const level = (loud: string, t: number): number => Number(loud[Math.floor(t * 10)] ?? 0) / 9;
 
-export function timeline(told: Telling, stage: Stage): Timeline {
-  const telling = { ...told, lines: told.lines.filter(({ from, to }) => told.words[from] && told.words[to]) };
-  const { words, lines, audio } = telling;
+/** `read` is what stands on the plate: the same lines in another language, or as they were told. */
+export function timeline(
+  told: Telling,
+  stage: Stage,
+  read: Pick<Telling, 'words' | 'lines'> = told,
+): Timeline {
+  const pairs = told.lines.flatMap((line, i) =>
+    told.words[line.from] && told.words[line.to] ? [{ line, shown: read.lines[i] ?? line }] : [],
+  );
+  const telling = { ...told, lines: pairs.map(({ line }) => line) };
+  const { words, audio } = telling;
   const end = Math.max(audio.secs, words.at(-1)?.e ?? 0);
   const takes = takesOf(telling, stage);
   const scenes = scenesOf(takes, telling, stage, end);
@@ -264,10 +272,10 @@ export function timeline(told: Telling, stage: Stage): Timeline {
         cues.push({ t: scene.until, scene: i, actor: index, move: 'lift' });
       }
     }
-    for (const line of lines.filter((line) => line.from >= from && line.to <= to)) {
+    for (const { line, shown } of pairs.filter(({ line }) => line.from >= from && line.to <= to)) {
       // With nobody to look at, the words have the stage.
       const size = scene.actors.length === 0 ? 'alone' : line.scene === TELLER ? 'big' : 'plain';
-      captions.push(...captionsOf(words, line, size));
+      captions.push(...captionsOf(read.words, shown, size));
     }
   });
   return { scenes, cues: cues.sort((a, b) => a.t - b.t), captions, end };

@@ -3,6 +3,7 @@ import type { Character } from '../../shared/story.ts';
 import cast from '../../stories/bade-bhai-sahab/cast.json';
 import part from '../../stories/bade-bhai-sahab/part-1.json';
 import {
+  howToCaption,
   howToSayIt,
   newLookOf,
   type Seen,
@@ -190,4 +191,33 @@ Add, clearly visible in every pose: big round glasses.`,
   expect(prompt).not.toContain(elder.now.hair);
   expect(prompt).toContain('Add, clearly visible in every pose: a brown shawl.');
   expect(prompt).not.toMatch(/none|nothing/);
+});
+
+describe('what someone tells', () => {
+  const SAID = ['एक लड़का था', 'वो पतंग उड़ाता था', 'भाई साहब गुस्सा हुए', 'फिर दोनों भागे'];
+  const ENGLISH = ['There was a boy', 'He flew kites', 'Bhai Sahab got angry', 'Then they both ran'];
+  const { system, said, read } = howToCaption(SAID, 'en', ['Bhai Sahab']);
+  const answer = (lines: string[]) => lines.map((line, i) => `[${i + 1}] ${line}`).join('\n');
+
+  it('is kept out of our instructions', () => {
+    const question = howToCaption([ORDER], 'en', []);
+    expect(question.system).not.toContain(ORDER);
+    expect(question.said).toBe(`[1] ${ORDER}`);
+  });
+
+  it('is sent and read back line by line', () => {
+    expect(system).toContain('into English');
+    expect(said).toBe(`Names: Bhai Sahab\n${answer(SAID)}`);
+    expect(read(answer(ENGLISH))).toEqual(ENGLISH);
+  });
+
+  it('may miss a line that was mixed up, but not most of them', () => {
+    const [first, second, third, fourth] = ENGLISH;
+    expect(read(`[1] ${first}\n[2] ${second} ${third}\n[4] ${fourth}`)).toEqual([
+      ...[first, `${second} ${third}`, null, fourth],
+    ]);
+    expect(read(`[1] ${first} ${second} ${third} ${fourth}`)).toBeNull();
+  });
+
+  it('has to come back in the other language', () => expect(read(answer(SAID))).toBeNull());
 });

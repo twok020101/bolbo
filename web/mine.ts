@@ -1,6 +1,7 @@
 import type { MyTelling } from '../shared/api.ts';
 import { nextSection } from '../shared/book.ts';
 import { ApiError, api } from './api.ts';
+import { meetBook } from './book/met.ts';
 import { bookOf, shelf } from './stories.ts';
 
 /** What a person's own page knows about the things they told. */
@@ -8,7 +9,9 @@ import { bookOf, shelf } from './stories.ts';
 /** Everything they finished, newest first. Someone without the cookie has told nothing. */
 export async function myTellings(): Promise<MyTelling[]> {
   try {
-    return (await api.me()).tellings;
+    const { tellings } = await api.me();
+    for (const { story, part, title } of tellings) if (title) meetBook(story, part, { title });
+    return tellings;
   } catch (error) {
     if (error instanceof ApiError && error.why === 'gone') return [];
     throw error;

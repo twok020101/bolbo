@@ -18,6 +18,7 @@ import { keep, keptIn, MARK_LETTERS, type Mark, useKept, withMarks, withoutMarks
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
 import { languagesOf, type Translation } from '../book/translated.ts';
+import { useSendConsent } from '../design/parts/consent.tsx';
 import { ContentsSlip } from '../design/parts/contents.tsx';
 import { LettersSlip } from '../design/parts/letters.tsx';
 import { Foot, Pages, ReaderBar, type Slip } from '../design/parts/reader.tsx';
@@ -26,6 +27,7 @@ import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
 import { minutesFor } from '../stories.ts';
 import { type Words, words } from '../words.ts';
+import { ArrivedSlip, wayFrom } from './arrived.tsx';
 import { ChapterText } from './chapter-text.tsx';
 import { HeldSlip } from './held.tsx';
 import { useOffer } from './offer.ts';
@@ -56,24 +58,33 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const chapter = chapterOf(part);
   const { marks, folds } = useKept(book.id);
   const offer = useOffer(book, from);
+  const consent = useSendConsent(book);
   const [slip, setSlip] = useState<Slip>();
   const [held, setHeld] = useState<Held>();
   /** The finger is up, and what it held stays taken. */
   const [taken, setTaken] = useState(false);
+  /** Looked up before this page becomes their place in the book. */
+  const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
+  const [way, setWay] = useState(other);
 
   /** Only the page is left. */
   const clear = () => {
     setSlip(undefined);
     setHeld(undefined);
     setTaken(false);
+    setWay(undefined);
   };
-  const pages = usePages({ book, part, blocks, lang, size: letters.size }, clear);
+  const pages = usePages(
+    { book, part, blocks, lang, size: letters.size, visit: other?.isOwn ? from : undefined },
+    clear,
+  );
   const { leaf, turn, open } = pages;
 
-  const tell = (n: number) => {
-    unlock(); // when both recordings end by themselves, no later tap would do it
-    go({ at: 'tell', story: book.id, part: n });
-  };
+  const tell = (n: number) =>
+    consent.first(() => {
+      unlock(); // when both recordings end by themselves, no later tap would do it
+      go({ at: 'tell', story: book.id, part: n });
+    });
 
   const markOf = (at: Spot): Mark => ({ chapter, at, lang, t: beginningOf(blocks, at) });
   // What we retold has other sentences in each language, so a mark belongs to one of them.
@@ -102,7 +113,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     },
     onHeld: () => setTaken(true),
     onTap(target, across, at) {
-      if (slip || held) return clear();
+      if (slip || held || way) return clear();
       // The word's own slip closes by itself.
       if (target.closest('button, a') || pages.sheet.current?.querySelector('.b-slip')) return;
       if (at && isMark(at)) {
@@ -171,7 +182,22 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 {...letters}
                 lang={wanted}
                 langs={languagesOf(book)}
-                onLang={(next) => keep(book.id, { lang: next })}
+                onLang={(next) => {
+                  const change = () => keep(book.id, { lang: next });
+                  if (next === book.lang) change();
+                  else consent.first(change);
+                }}
+              />
+            )}
+            {way && (
+              <ArrivedSlip
+                book={book}
+                part={part}
+                way={way}
+                onGo={() => {
+                  clear();
+                  open(chapterOf(way.n), way.at);
+                }}
               />
             )}
             {held && taken && (
@@ -183,6 +209,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 held={held}
                 marked={isMarked}
                 at={isLow(pages.sheet) ? 'top' : 'bottom'}
+                first={consent.first}
                 onMark={() => {
                   const { marks } = keptIn(book.id);
                   keep(book.id, {
@@ -204,6 +231,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         of={leaf?.of ?? 0}
         onTurn={turn}
       />
+      {consent.sheet}
     </section>
   );
 }

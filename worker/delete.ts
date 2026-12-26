@@ -14,6 +14,12 @@ export async function removeTellings(env: Bindings, ids: string[]): Promise<void
   await dropTellings(env.DB, ids);
 }
 
+/** For what was written while its teller may have tapped Delete. Then nothing of it may stay. */
+export async function removeIfGone(env: Bindings, id: string): Promise<void> {
+  const [gone] = await withoutRow(env.DB, [id]);
+  if (gone) await removeAll(env.MEDIA, gone);
+}
+
 /** The same for uploaded books. Videos of them stay, with a copy of what they need. */
 export async function removeBooks(env: Bindings, ids: string[]): Promise<void> {
   if (!ids.length) return;

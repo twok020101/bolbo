@@ -19,6 +19,8 @@ export type Kept = {
   at?: Spot;
   /** The language they read it in. Missing until they choose one. */
   lang?: string;
+  /** Only for a book of their own: they said yes to sending it, and how much of it our server has. */
+  sent?: 'some' | 'all';
   marks: Mark[];
   folds: Mark[];
 };

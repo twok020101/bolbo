@@ -15,7 +15,7 @@ const { watch: say, trouble, part, readIt } = words.en;
 let meera: Person;
 let rohan: Person;
 let zoya: Person;
-/** Their Part 1, most liked first. */
+/** Their Part 1. */
 let order: string[] = [];
 let meeraNext = '';
 
@@ -29,7 +29,6 @@ test.beforeAll(async ({ baseURL }) => {
     teller('Rohan', baseURL),
     teller('Zoya', baseURL),
   ]);
-  // The least liked is told first, because a new telling gets a good place too.
   const last = await zoya.tell({ voice: 'bolbo', audience: 'everyone' });
   const second = await rohan.tell({ voice: 'own', audience: 'everyone' });
   const first = await meera.tell({ secs: 4, audience: 'everyone' });
@@ -38,13 +37,19 @@ test.beforeAll(async ({ baseURL }) => {
   await Promise.all([rohan.tap('heart', first), zoya.tap('heart', first, second)]);
 });
 
-/** Everyone's tests share one database, so the feed is cut down to what this file told. */
+/**
+ * Everyone's tests share one database, so the feed is cut down to what this file told, in this order. How the server
+ * orders it is tested in tests/worker/feed.test.ts.
+ */
 async function open(page: Page, path = '/watch', ids = order) {
   await page.route('**/api/feed', async (route) => {
     const feed: Feed = await (await route.fetch()).json();
     const ours = (id: string) => ids.includes(id);
     await route.fulfill({
-      json: { ids: feed.ids.filter(ours), first: feed.first.filter(({ telling }) => ours(telling.id)) },
+      json: {
+        ids: ids.filter((id) => feed.ids.includes(id)),
+        first: feed.first.filter(({ telling }) => ours(telling.id)),
+      },
     });
   });
   await page.goto(path);
@@ -83,7 +88,7 @@ async function swipe(page: Page, reels: 1 | -1 = 1) {
   await phone.send('Input.synthesizeScrollGesture', gesture);
 }
 
-test('a swipe brings the next most liked, and only the reel on screen plays', async ({ page }) => {
+test('a swipe brings the next one, and only the reel on screen plays', async ({ page }) => {
   await page.addInitScript(() => {
     window.sounds = new Set();
     const play = HTMLMediaElement.prototype.play;
@@ -164,6 +169,29 @@ test('after Follow, their next part is the first reel', async ({ page }) => {
   await expect(page).toHaveURL(`/t/${meeraNext}`);
   await lands(page, 'Meera');
   await expect(reel(page).locator('.b-byline')).toContainText(part(2));
+});
+
+test('what they watched comes last the next time, and at its end they read who is next', async ({ page }) => {
+  await open(page);
+  await lands(page, 'Meera');
+  await expect(link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'))).toBeVisible({ timeout: 10_000 });
+  await page.keyboard.press('ArrowDown');
+  await lands(page, 'Rohan');
+  const placeOf = async (id = '') =>
+    ((await (await page.request.get('/api/feed')).json()) as Feed).ids.indexOf(id);
+  await expect.poll(async () => (await placeOf(order[0])) > (await placeOf(order[2]))).toBe(true);
+});
+
+test('someone who reads the book is told when a video goes past their page', async ({ page }) => {
+  await page.goto('/read/bade-bhai-sahab/1');
+  await expect(page).toHaveURL('/read/bade-bhai-sahab/1');
+  await expect(page.locator('.b-foot')).toBeVisible();
+  await open(page, `/t/${meeraNext}`);
+  await lands(page, 'Meera');
+  await expect(reel(page).locator('.b-byline')).toContainText(say.past);
+  await page.keyboard.press('ArrowDown');
+  await expect(page).toHaveURL(`/t/${order[0]}`);
+  await expect(reel(page).locator('.b-byline')).not.toContainText(say.past);
 });
 
 test('the fold comes up at the end, opens the next page, and back returns to the same reel', async ({
@@ -257,7 +285,7 @@ test('a tap on More before the first reel has landed is not undone', async ({ pa
     new MutationObserver((_, watching) => {
       if (!document.querySelector('.b-watch .b-play')) return; // the stage isn't built yet
       watching.disconnect();
-      document.querySelector<HTMLElement>('.more')?.click();
+      document.querySelector<HTMLElement>('.b-watch .tools button')?.click();
     }).observe(document, { childList: true, subtree: true });
   });
   await open(page);
@@ -265,6 +293,159 @@ test('a tap on More before the first reel has landed is not undone', async ({ pa
   await page.waitForTimeout(300);
   // Looks only once, because the page also comes up when the video ends.
   expect(await reel(page).locator('.b-watch').getAttribute('data-page')).toBe('up');
+});
+
+test.describe('the words on a reel', () => {
+  const plate = (page: Page) => reel(page).locator('.b-cap');
+  const choice = (page: Page, name: string) => reel(page).getByRole('button', { name, exact: true });
+  const LATIN = /^[a-z\s,.।]+$/;
+
+  test('are in the language of the app, and say who translated them', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await expect(plate(page)).toHaveText(LATIN);
+    await expect(plate(page)).toHaveAttribute('lang', 'en');
+    await expect(reel(page).locator('.b-byline')).toContainText(say.translated);
+  });
+
+  test('can be the teller’s own, on this reel and every one after it', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await link(page, say.language).click();
+    await expect(choice(page, 'English')).toHaveAttribute('aria-pressed', 'true');
+    await expect(choice(page, 'हिन्दी')).toHaveCount(0); // it was told in Hindi
+    await choice(page, say.asTold).click();
+    await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
+    await expect(plate(page)).toContainText(/[क-ह]/);
+    await expect(reel(page).locator('.b-byline')).not.toContainText(say.translated);
+    await swipe(page);
+    await lands(page, 'Rohan');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    await page.reload();
+    await lands(page, 'Rohan');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+  });
+
+  test('are made for the first person who wants that language', async ({ page }) => {
+    await open(page);
+    await lands(page, 'Meera');
+    await link(page, say.language).click();
+    const made = page.waitForRequest(
+      (request) => request.method() === 'POST' && request.url().endsWith('/ta'),
+    );
+    await choice(page, 'தமிழ்').click();
+    await made;
+    await expect(plate(page)).toHaveAttribute('lang', 'ta');
+    await expect(plate(page)).toContainText(/[அ-ஹ]/);
+  });
+
+  test.describe('where there is little room', () => {
+    /** Nothing that lies on the video covers its words, or a button. */
+    const covered = (page: Page) =>
+      reel(page)
+        .locator('.vid')
+        .evaluate((video) => {
+          const plates = [...video.querySelectorAll('.b-cap, .who, .b-follow, .tools button')]
+            .map((plate) => plate.getBoundingClientRect())
+            .filter(({ width }) => width > 0);
+          return plates.filter((a, i) =>
+            plates.some(
+              (b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom,
+            ),
+          ).length;
+        });
+
+    /** Only on this screen: other tests count the hearts. */
+    const like = async (page: Page) => {
+      await page.route('**/heart', (route) => route.fulfill({ json: { hearts: 3 } }));
+      await reel(page).locator('.b-heart').click();
+      await expect(reel(page).locator('.b-heart span')).toHaveText(say.liked(2));
+    };
+
+    for (const [how, width, height] of [
+      ['upright', 390, 664],
+      ['at 115%', 341, 580],
+      ['at 150%, between the bars of the browser', 262, 440],
+      ['on its side', 734, 330],
+      ['on its side, when it is a large one', 932, 350],
+    ] as const)
+      test(`they are clear of the buttons on a phone ${how}, and of who liked it`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await open(page);
+        await lands(page, 'Meera');
+        await expect(plate(page)).toHaveText(LATIN);
+        expect(await covered(page)).toBe(0);
+        await like(page);
+        expect(await covered(page)).toBe(0);
+        // And there is still someone to see.
+        const heights = await reel(page)
+          .locator('.b-actor .body')
+          .evaluateAll((puppets) => puppets.map((puppet) => puppet.getBoundingClientRect().height));
+        expect(Math.max(...heights)).toBeGreaterThan(80);
+      });
+
+    test('at 200%, between the bars of the browser, following is on the page as well', async ({ page }) => {
+      await page.setViewportSize({ width: 197, height: 330 });
+      await open(page);
+      await lands(page, 'Meera');
+      await expect(plate(page)).toHaveText(LATIN);
+      expect(await covered(page)).toBe(0);
+      await like(page);
+      expect(await covered(page)).toBe(0);
+      await link(page, say.more).click();
+      await choose(page, say.follow);
+      await expect(link(page, say.following)).toBeVisible();
+    });
+
+    test('at 200% they are too, and their language is on the page', async ({ page }) => {
+      await page.setViewportSize({ width: 195, height: 420 });
+      await open(page);
+      await lands(page, 'Meera');
+      await expect(plate(page)).toHaveText(LATIN);
+      expect(await covered(page)).toBe(0);
+      await link(page, say.more).click();
+      await choose(page, say.language);
+      await choose(page, say.asTold);
+      await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    });
+  });
+
+  test('are not offered in another language when their teller was never told of it', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (request) => request.url().includes('/subtitles/') && asked.push(request.url()));
+    await page.route('**/api/tellings/*', async (route) => {
+      const view = await (await route.fetch()).json();
+      await route.fulfill({ json: { ...view, readable: false } });
+    });
+    await open(page, `/t/${order[0]}`, []);
+    await lands(page, 'Meera');
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+    await expect(link(page, say.more)).toBeVisible();
+    await expect(link(page, say.language)).toHaveCount(0);
+    expect(asked).toEqual([]);
+  });
+
+  test('stay the teller’s own when there is no translation', async ({ page }) => {
+    await page.route('**/subtitles/**', (route) => route.fulfill({ status: 502, json: { error: 'failed' } }));
+    await open(page);
+    await lands(page, 'Meera');
+    await expect(reel(page).locator('.b-byline')).toContainText(say.missing);
+    await expect(plate(page)).toHaveAttribute('lang', 'hi-IN');
+  });
+});
+
+test('the video fits again after the phone was turned with its page up', async ({ page }) => {
+  const share = () =>
+    reel(page)
+      .locator('.vid')
+      .evaluate((video) => video.getBoundingClientRect().width / innerWidth);
+  await page.setViewportSize({ width: 734, height: 330 });
+  await open(page);
+  await lands(page, 'Meera');
+  await link(page, say.more).click();
+  await expect.poll(share).toBeLessThan(0.5);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await expect.poll(share).toBeGreaterThan(0.6);
 });
 
 test('a reported telling leaves the feed until the owner has looked', async ({ page }) => {

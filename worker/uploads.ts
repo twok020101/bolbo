@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { MyBook, NewBook } from '../shared/api.ts';
+import type { NewBook, SentBook } from '../shared/api.ts';
 import {
   type Block,
   type Book,
@@ -17,16 +17,16 @@ import {
   BOOK_BYTES,
   BOOK_WORDS,
   CHAPTERS,
+  isUpload,
   SECTIONS_IN_CHAPTER,
   TITLE_LETTERS,
 } from '../shared/upload.ts';
-import { addBook, finishBook, ownsBook, unfinishedBooks } from './db/books.ts';
+import { addBook, finishBook, ownsBook } from './db/books.ts';
 import type { TellingRow } from './db/common.ts';
 import { removeBooks } from './delete.ts';
 import type { Bindings } from './env.ts';
 import { numbered, readBookFile, removeBookFiles, saveBookFile, writeJson } from './files.ts';
 import { oneLine } from './guard.ts';
-import { randomToken } from './hash.ts';
 import { Refused } from './refused.ts';
 
 /**
@@ -57,6 +57,7 @@ function isInOrder({ chapters, sections }: Pick<NewBook, 'chapters' | 'sections'
 
 export const NewBookShape = z
   .object({
+    id: z.string().refine(isUpload),
     title: Name.min(1),
     author: Name,
     lang: z.string().regex(/^[a-z]{2,3}$/),
@@ -119,23 +120,24 @@ export function fits(book: Book, n: number, { blocks }: Chapter): boolean {
 
 /* Saving it */
 
-/** A new one takes the place of one that was left halfway, so a phone that lost its connection can start again. */
-export async function startBook(env: Bindings, me: string, sent: NewBook): Promise<MyBook> {
-  await removeBooks(env, await unfinishedBooks(env.DB, me));
-  const { title, author, lang, chapters } = sent;
-  const id = `u_${randomToken(16)}`;
-  const added = await addBook(env.DB, me, { id, title, author, lang, words: wordsIn(sent) });
-  if (!added) throw new Refused('full', 'no room for another book');
-  await saveBookFile(env.MEDIA, id, 'book', {
-    id,
-    title: { hi: title, en: title },
-    author: { hi: author, en: author },
-    lang,
-    chapters,
-    // Which of them can be told is seen from the cues that are there.
-    sections: sent.sections.map((section) => ({ ...section, tellable: false })),
-  });
-  return added;
+/** The same book again changes nothing: a phone that lost its connection asks which chapters are still missing. */
+export async function startBook({ DB, MEDIA }: Bindings, me: string, sent: NewBook): Promise<SentBook> {
+  const { id, title, author, lang, chapters } = sent;
+  const book = await addBook(DB, me, { id, title, author, lang, words: wordsIn(sent) });
+  if (typeof book === 'string') throw new Refused(book, 'no room for another book');
+  if (!(await readBookFile(MEDIA, id, 'book'))) {
+    await saveBookFile(MEDIA, id, 'book', {
+      id,
+      title: { hi: title, en: title },
+      author: { hi: author, en: author },
+      lang,
+      chapters,
+      // Which of them can be told is seen from the cues that are there.
+      sections: sent.sections.map((section) => ({ ...section, tellable: false })),
+    });
+  }
+  const { numbers } = await numbered(MEDIA, id, 'chapter');
+  return { ...book, has: [...numbers] };
 }
 
 /** Saves a chapter once. The same one again changes nothing: people may already have told a part of it. */
@@ -166,7 +168,7 @@ export async function addChapter(env: Bindings, me: string, id: string, n: numbe
 export async function copyBook(
   { MEDIA }: Bindings,
   { id, story, part }: TellingRow,
-  { question }: Cue,
+  { question, onlyFamily }: Cue,
 ): Promise<void> {
   const [book, stage, cast] = await Promise.all([
     readBookFile(MEDIA, story, 'book'),
@@ -180,6 +182,7 @@ export async function copyBook(
     question,
     stage: stage ?? undefined,
     cast: cast ?? undefined,
+    onlyFamily,
     next: nextSection(book, part)?.n,
   });
 }

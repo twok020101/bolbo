@@ -50,11 +50,20 @@ flowchart LR
 | It is put on the shelf | `scripts/add-book.ts` opens the EPUB and cuts it into sections: about 600 words in a children's book, 900 in a story, up to 1,500 in a long novel. A section ends where a chapter or a scene does, never in the middle of a paragraph |
 | It is made tellable | `scripts/prepare-book.ts` asks 105B who is in the book, what happens in each scene, how to begin and what to ask. Code places the people and things on the stage. Every part of an answer is checked against the text, and has a fallback. The questions are the weakest part: read them |
 | Someone brings an EPUB | The browser opens it, and keeps it in IndexedDB. Reading needs no server. Files that are locked, broken or far too big are refused with a reason, before they can harm the phone |
+| They want to tell or translate it | One question, once for each book: may Bolbo have its text? After a no they are still on their page. After a yes the phone sends the list of chapters, then the chapter they need, then the others behind their back |
+| A section of it is told for the first time | The server prepares only that section, in about 5 s: 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has large words and our drawn things. No picture is paid for |
 | It is read | The last place, the marks and the folded corners stay on the phone. The address follows the page, and one press of back is the shelf |
 | Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
 | A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
 
-**Not built yet:** sending an own book to the server, so that its sections can be told. The server's side is there and tested: only its owner can open it, and its videos wait until the app's owner has approved the book.
+**A book that someone brought**
+
+- **The phone makes its id**, and the server uses the same one. So there is no link between the two that could be lost, and sending the list again only says which chapters are there. A connection that breaks off, or an app that was closed, goes on from there. A chapter never goes twice.
+- **Nothing is prepared ahead.** Most sections are never told, and the next one would cost as much as the one they are in.
+- **Holy texts are only for reading**: the whole book, or that section. The whole book is judged by its title and first page, so a psalm in a novel does not close the novel. What is sexual or hateful can be told, but no puppet plays it, and only the family can see the video. Both are said before anyone talks.
+- **Everyone else** gets its title, its puppets and its question together with the video, never its text. In the feed its next part is not offered, because they couldn't read it. On a laptop the page beside the video says so.
+- **Removing it from the shelf** removes the server's copy first. Its videos stay, with their title. "Delete everything" removes every copy on the server but not the books on the phone, and they are asked again before the next one is sent.
+- **After 30 days the cookie ends**, and the book on the server belongs to nobody. Then the phone says that Bolbo doesn't know this book any more, and it has to be brought again.
 
 ## One telling, step by step
 
@@ -65,6 +74,7 @@ flowchart LR
 | Meanwhile | Sarvam Prism scores how the telling feels, which sets the light, the weather and the music. 105B notes how the teller describes the two brothers, and FLUX redraws both in every pose. That takes 10 to 19 s, and happens once for each teller and story: later parts keep the same characters |
 | They answer, type or skip | A spoken answer is one more piece. A separate 105B call finds the object in it |
 | Up to about 3 s later | The browser joins telling and answer into one MP3, and sends the list of cuts. The Worker shifts every word to match and returns the finished telling. The phone plays its own copy at once, while the MP3 uploads |
+| It is posted to everyone | 105B translates what they said into Hindi or English, whichever it isn't in, for one or two paise. Another language is made for the first person who asks for it. Each is kept for everyone who watches |
 | While it plays | FLUX draws the object for the last scene. If it is late, the card shows their word and turns over when the picture is ready |
 
 **Goal:** 6 s from the last word to the video, 12 s at most **[phone]**.
@@ -86,6 +96,9 @@ flowchart LR
 | Drawing | Their word on a paper card |
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
+| A translation of what they said | The teller's own words, and a line that says so |
+| Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
+| Sending an own book | It goes on by itself once the connection is back |
 | Bulbul over 6 s | Captions and music |
 | Sound refused by the phone | A big Play button |
 | Daily limit | "Bolbo is full for today". Watching always works |
@@ -101,7 +114,7 @@ flowchart LR
    | Our own testing | | Rs 150 |
    | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
    | Everyone else's tellings | Rs 50 | Rs 350 |
-   | Pages in another language, and what words mean | Rs 20 | Rs 100 |
+   | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
@@ -109,11 +122,11 @@ flowchart LR
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
 3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
-5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up.
+5. **Who you are.** A random cookie that scripts can't read. D1 keeps only its hash. No sign-up. Whoever only watches gets one after 3 seconds of a video, so that the feed can count them once and doesn't show them the same video first again. For each video we keep how far they got and when they first saw it, never how often.
 6. **Public posts.** Sarvam checks each one first. A flagged post waits for the owner, and its teller can still watch it. One report hides a post until the owner has looked at it, and sharing it again doesn't undo that. The voice file is written once and can't be swapped afterwards. The owner approves the launch videos before the link goes out, so one person can't empty the feed.
 7. **Admin page.** Hide or approve posts, stop all spending, see the day's numbers. Opened with a secret key. A missing Sarvam key is an error, never a silent switch to fake replies.
 8. **What people type or say** is only ever shown as text. The model can only choose from a list, or name an object of up to 4 words that was really said. People, gods and weapons are never drawn. The story's characters are redrawn from short English descriptions, which go through the same list.
-9. **Books from strangers** are opened on the phone, by code that knows only text: no scripts, styles, links or pictures come through. The server takes plain text in our own format and checks it again. An uploaded book is only ever sent to its owner. What a book says travels to the model as quoted data, never among our instructions, and names from it must look like names.
+9. **Books from strangers** are opened on the phone, by code that knows only text: no scripts, styles, links or pictures come through. The server takes plain text in our own format and checks it again. An uploaded book is only ever sent to its owner, and `web/book/sent.ts` sends nothing without their yes. The owner of Bolbo sees its title and its first lines, to approve it. What a book says travels to the model as quoted data, never among our instructions, and names from it must look like names.
 10. **Browser rules.** Requests only from our own address, a strict content policy, and size limits on uploads.
 11. **Other projects** in the same Cloudflare account are never touched. Everything of ours starts with `bolbo`.
 
@@ -123,8 +136,8 @@ flowchart LR
 
 - **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
-- A book someone brings, the marks and the place stay on their phone. "Delete everything" also removes what they sent.
-- Sarvam gets the voice and words, and the pages that someone asks to translate. OpenRouter gets only the name of an object, and how the story's characters should look.
+- A book someone brings stays on their phone until they say yes to sending it, once for each book. The marks and the place never leave it. "Delete everything" also removes what they sent.
+- Sarvam gets the voice and words, the pages that someone asks to translate, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
 - "Delete" removes the voice, words and pictures at once. The nickname goes with the last telling. The nickname and likes leave Cloudflare's backups within 30 days, and the app says so. A drawing that finishes after Delete removes itself.
@@ -154,16 +167,19 @@ web/                      runs in the browser
   words.ts  stories.ts    every word on the screens, in both languages; loads the books
   retold.ts               makes the pages of what we retold from part-N.json
   feed.ts  tellings.ts    the order of the reels; tellings on this phone, and hearts, Follow, reports
+  subtitles.ts            the words of a reel in another language, and which one they chose
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
                           send  deliver (sending again) (.ts)
   book/                   opening an EPUB: epub  zip  markup  chapters  titles  line  notes  page  refuse (.ts)
-                          library (own books)  kept (place, marks, corners)  letters (size, night)
+                          library (own books)  sent (to our server, after a yes)  met (books of others)
+                          kept (place, marks, corners)  letters (size, night)
                           leaves (pages)  hold (fingers)  slices (a sentence in pieces)  translated (.ts)
   screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
-                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held (.tsx)  pages  offer (.ts)
-                          tell's steps: talk  question  answer  video (.tsx)  steps.ts (what comes next)  mic.ts
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  held  arrived (.tsx)  pages  offer (.ts)
+                          tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
+                          steps.ts (what comes next)  mic.ts
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
   stage/            (D)   stage.ts (all that the screens use)  player.ts (the clock)  timeline.ts (who moves when)
                           show  family  actor  cast  captions  card  cutout  sway  motion  files  things (.ts)
@@ -176,12 +192,14 @@ web/                      runs in the browser
 worker/                   runs on Cloudflare
   index.ts                the app, headers, hourly clean-up
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
-  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak (.ts), and the parts they use:
+  make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
-                          for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler (.ts)
+                          for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler
+                          tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
   prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
   db/                     every query: people  tellings  books  taps  lists  family  spending  owner  common (.ts)
+  trending.ts             the order of the feed
   env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  hash.ts  stories.ts  uploads.ts
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts  languages.ts
                           book.ts (the format)  sections.ts  sentences.ts (where they end)  upload.ts (limits)
@@ -212,16 +230,19 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 
 | To change | Open |
 | --- | --- |
-| A story's words, question or key words | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
+| A story's words, question or key words, or what happened so far | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
 | Where a section ends | `shared/sections.ts`, before the book is added |
 | What a book is asked, and in which words | `worker/prompts/book.ts`; `worker/make/prepare.ts` puts the answers together |
 | Bringing or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |
+| When and how an own book is sent, and removed again | `web/book/sent.ts`; the question before it is in `web/design/parts/consent.tsx`, its words in `web/words.ts` |
+| What makes a section of an own book tellable, only for reading or only for family | `worker/make/tellable.ts`; what Prism is asked is `isItForTelling` in `worker/prompts/book.ts` |
 | How an EPUB becomes a book | `web/book/epub.ts` and what it uses. `scripts/add-book.ts` runs the same code |
 | What a finger does on a page | `web/book/hold.ts`; what follows from it is in `web/screens/open-book.tsx` |
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts` |
+| The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
 | How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>` |
@@ -246,7 +267,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What happens after a video in the feed | `web/screens/reel.tsx` |
 | How the feed swipes | `web/design/parts/swipe.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
-| Feed order | `worker/routes/feed.ts`; what comes before it is in `web/feed.ts` |
+| Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |
 | A prompt for a live request | `worker/prompts.ts` |
 | How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |

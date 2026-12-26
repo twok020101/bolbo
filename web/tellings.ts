@@ -1,5 +1,7 @@
 import type { Refusal, TellingView } from '../shared/api.ts';
+import type { Film } from '../shared/telling.ts';
 import { ApiError, api } from './api.ts';
+import { meet } from './book/met.ts';
 import { asPerson } from './person.ts';
 import { newStore } from './store.ts';
 
@@ -7,7 +9,7 @@ import { newStore } from './store.ts';
 
 /** Why a telling isn't here. 'reported' is what the person who reported it sees. */
 export type Missing = Refusal | 'offline' | 'reported';
-type Slot = TellingView | Missing;
+export type Slot = TellingView | Missing;
 
 /** By telling id. One that isn't in here yet is on its way. */
 const slots = newStore<Record<string, Slot>>({});
@@ -26,11 +28,17 @@ export function reasonOf(error: unknown): Refusal | 'offline' {
 /** Here, or on their way. */
 const asked = new Set<string>();
 
-const put = (id: string, slot: Slot) => slots.set({ ...slots.get(), [id]: slot });
+const put = (id: string, slot: Slot) => {
+  if (isHere(slot)) meet(slot.telling, slot.book);
+  slots.set({ ...slots.get(), [id]: slot });
+};
 
 /** These came with something else, so nobody has to ask for them. */
 export function addTellings(views: TellingView[]): void {
-  for (const { telling } of views) asked.add(telling.id);
+  for (const { telling, book } of views) {
+    asked.add(telling.id);
+    meet(telling, book);
+  }
   slots.set({ ...slots.get(), ...Object.fromEntries(views.map((view) => [view.telling.id, view])) });
 }
 
@@ -42,6 +50,12 @@ export async function fetchTelling(id: string): Promise<void> {
   // After any other reason it is worth asking again.
   if (!isHere(slot) && slot !== 'gone') asked.delete(id);
   put(id, slot);
+}
+
+export async function familyFilm(id: string): Promise<Film> {
+  const { film, book } = await api.familyVideo(id);
+  if (film[0]) meet(film[0], book);
+  return film;
 }
 
 /* What a person does. When it can't be done, each undoes what it showed and rejects with an ApiError. */
@@ -85,6 +99,17 @@ export function askNext({ telling: { id }, mine, asked: already }: TellingView):
     () => change(({ telling }) => telling.id === id, { asked: true }),
     () => undefined, // The page opens all the same. The teller only sees one person fewer waiting.
   );
+}
+
+/** After this many seconds someone has really watched. */
+const REALLY = 3;
+
+/** How far they got, which decides what others see. It never fails. */
+export function watched({ telling: { id }, mine }: TellingView, secs: number, followed: boolean): void {
+  if (mine || secs <= 0) return;
+  const send = () => api.watched(id, { heard: Math.round(secs * 1000), followed });
+  // Whoever leaves at once stays unknown, if they are.
+  (secs < REALLY ? send() : asPerson(send)).catch(() => undefined);
 }
 
 export async function report({ telling: { id } }: TellingView): Promise<void> {

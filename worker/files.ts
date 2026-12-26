@@ -1,9 +1,11 @@
 import type { BookOfTelling, Heard } from '../shared/api.ts';
 import type { Book, Chapter } from '../shared/book.ts';
-import type { Character, Cue, Stage } from '../shared/story.ts';
-import type { Cast, Line, Telling, Thing } from '../shared/telling.ts';
+import type { Character, Cue, Person, Stage } from '../shared/story.ts';
+import type { Cast, Line, Subtitles, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
 import type { Brothers, Feelings } from './make/mood.ts';
+import type { Checked } from './make/tellable.ts';
+import type { Sorted } from './prompts/book.ts';
 import type { BrothersSeen, InTurn } from './prompts.ts';
 
 /** Everything someone said is a file in R2 under t/<telling id>/. Nothing of it is ever in D1 or in a log. */
@@ -16,6 +18,8 @@ type Json = {
   /** What the answer names. */
   named: Named;
   telling: Telling;
+  /** The same in another language, such as subtitles-en. */
+  [subtitles: `subtitles-${string}`]: Subtitles;
   thing: Thing;
   /** The chances of a yes, from Prism. */
   feelings: Feelings;
@@ -91,6 +95,14 @@ type BookJson = {
   [cue: `cue-${number}`]: Cue;
   [stage: `stage-${number}`]: Stage;
   cast: Character[];
+
+  /* What we know of it from Sarvam. */
+  kind: Sorted;
+  /** Everyone so far, and the chapters where we have looked. */
+  people: { in: number[]; all: Person[] };
+  [check: `check-${number}`]: Checked;
+  /** The answer to one question about its text, in the shape that the question has. */
+  [answer: `said-${string}`]: unknown;
 };
 
 const bookFolder = (book: string) => `b/${book}/`;

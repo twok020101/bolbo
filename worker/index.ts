@@ -20,7 +20,10 @@ app.use(secured);
 app.use('/api/*', logged, fromOurPages, sized, who);
 app.on('PUT', ['/api/tellings/:id/pieces/:n', '/api/tellings/:id/voice'], limited('UPLOADS'));
 app.use('/api/tellings/:id/:tap{heart|ask|report}', limited('TAPS'));
+// Every reel that leaves a screen sends one, and a whole room may be watching on the same Wi-Fi.
+app.on('PUT', '/api/tellings/:id/watched', limited('WATCHED'));
 app.use('/api/books/:id/sections/*', limited('TRANSLATIONS'));
+app.on('POST', '/api/tellings/:id/subtitles/:lang', limited('TRANSLATIONS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));
 app.on('PUT', '/api/books/:id/chapters/:n', limited('CHAPTERS'));
 

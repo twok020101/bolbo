@@ -1,6 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import type { MyTelling } from '../../shared/api.ts';
-import { api } from '../api.ts';
+import { removeAll } from '../book/sent.ts';
 import { Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { HeartsRow } from '../design/parts/hearts.tsx';
@@ -26,7 +26,7 @@ export function Me() {
   const deleteAll = () =>
     deleting.run(
       async () => {
-        await api.removeAll();
+        await removeAll();
         await again();
       },
       () => setAsking(false),

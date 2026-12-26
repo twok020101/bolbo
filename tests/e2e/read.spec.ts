@@ -1,7 +1,8 @@
-import { type CDPSession, expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import type { TellingView } from '../../shared/api.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
+import { Finger, isSeen, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
 
 const { read: say, places, trouble, part } = words.en;
@@ -26,56 +27,6 @@ async function onPage(page: Page, n: number) {
   await expect
     .poll(() => page.locator('.b-leaves').evaluate((box) => box.scrollLeft % box.clientWidth))
     .toBe(0);
-}
-
-/** Turns pages until this can be seen. */
-async function turnTo(page: Page, what: Locator) {
-  await expect(async () => {
-    if (await isSeen(what)) return;
-    await page.keyboard.press('ArrowRight');
-    await page.waitForTimeout(500);
-    expect(await isSeen(what)).toBe(true);
-  }).toPass({ timeout: 40_000, intervals: [0] });
-}
-
-const isSeen = (what: Locator) =>
-  what.first().evaluate((element) => {
-    const { left } = element.getClientRects()[0] ?? { left: -1 };
-    const page = document.querySelector('.b-leaves')?.getBoundingClientRect();
-    return page !== undefined && left >= page.left && left < page.right;
-  });
-
-/** One finger, as the browser itself feels it. */
-class Finger {
-  private constructor(private readonly session: CDPSession) {}
-  static on = async (page: Page) => new Finger(await page.context().newCDPSession(page));
-
-  private touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x = 0, y = 0) =>
-    this.session.send('Input.dispatchTouchEvent', {
-      type,
-      touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
-    });
-
-  /** Rests on something, moves on to something else if there is that, and lets go. */
-  async hold(from: Locator, to?: Locator) {
-    const at = async (what: Locator): Promise<[number, number]> => {
-      const { x, y, height } = await what.evaluate((element) => {
-        const box = element.getClientRects()[0] ?? new DOMRect();
-        return { x: box.x, y: box.y, height: box.height };
-      });
-      return [x + 12, y + height / 2];
-    };
-    await this.touch('touchStart', ...(await at(from)));
-    await new Promise((resolve) => setTimeout(resolve, 550));
-    if (to) await this.touch('touchMove', ...(await at(to)));
-    await this.touch('touchEnd');
-  }
-
-  async swipe(from: number, to: number, y = 400) {
-    await this.touch('touchStart', from, y);
-    for (let i = 1; i <= 8; i++) await this.touch('touchMove', from + ((to - from) * i) / 8, y);
-    await this.touch('touchEnd');
-  }
 }
 
 for (const viewport of [
@@ -228,16 +179,61 @@ test('every page can be reached when the typeface comes after the words', async 
   await expect.poll(() => isSeen(place)).toBe(true);
 });
 
-test('on its side, a phone shows the whole end of a section', async ({ page }) => {
-  await page.setViewportSize({ width: 734, height: 330 });
-  await page.addInitScript(() =>
-    localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false })),
-  );
-  await open(page, 'bade-bhai-sahab/1', 'hi');
-  const { tellIt, goOn } = words.hi.read;
-  await turnTo(page, button(page, tellIt));
-  await expect(button(page, tellIt)).toBeInViewport({ ratio: 1 });
-  await expect(button(page, goOn)).toBeInViewport({ ratio: 1 });
+for (const book of ['bade-bhai-sahab/1', 'shatranj-ke-khiladi/101'] as const) {
+  test(`on its side, a phone shows the whole end of a section of ${book}`, async ({ page }) => {
+    await page.setViewportSize({ width: 734, height: 290 });
+    await page.addInitScript(() =>
+      localStorage.setItem('bolbo-letters', JSON.stringify({ size: 3, night: false })),
+    );
+    await open(page, book, 'hi');
+    const outside = await page.locator('.b-end').evaluateAll((ends) =>
+      ends.flatMap((end) => {
+        const leaf = end.getBoundingClientRect();
+        return [...end.querySelectorAll('button, a')]
+          .filter((one) => {
+            const { left, right, top, bottom } = one.getBoundingClientRect();
+            return left < leaf.left || right > leaf.right || top < leaf.top || bottom > leaf.bottom;
+          })
+          .map((one) => one.textContent);
+      }),
+    );
+    expect(outside).toEqual([]);
+  });
+}
+
+test('with large text, each button at the end of a section is whole on its page', async ({ page }) => {
+  await page.setViewportSize({ width: 196, height: 330 });
+  await open(page, 'bade-bhai-sahab/1');
+  const cut = await page.locator('.b-leaves').evaluate((leaves) => {
+    const { left, top, bottom, width } = leaves.getBoundingClientRect();
+    const pageOf = (x: number) => Math.floor((x - left + leaves.scrollLeft) / width);
+    return [...leaves.querySelectorAll('.b-end button')]
+      .filter((one) => {
+        const boxes = [...one.getClientRects()];
+        const [box] = boxes;
+        const isWhole = box && boxes.length === 1 && box.top >= top - 1 && box.bottom <= bottom + 1;
+        return !isWhole || pageOf(box.left) !== pageOf(box.right);
+      })
+      .map((one) => one.textContent);
+  });
+  expect(cut).toEqual([]);
+  await turnTo(page, button(page, say.tellIt));
+  await expect(button(page, say.tellIt)).toBeInViewport({ ratio: 1 });
+  await turnTo(page, button(page, say.goOn));
+  await expect(button(page, say.goOn)).toBeInViewport({ ratio: 1 });
+});
+
+test('a page that is turning when the words move still turns', async ({ page }) => {
+  await open(page, 'alice/101');
+  await onPage(page, 1);
+  // As when the typeface comes late.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('.b-leaves')?.focus();
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    const words = document.querySelector<HTMLElement>('.b-words');
+    if (words) words.style.letterSpacing = '0.4px';
+  });
+  await onPage(page, 2);
 });
 
 test('a sentence is held, marked, found again and unmarked', async ({ page }) => {
@@ -472,6 +468,7 @@ test('whoever brought them here can be heard telling this part', async ({ page }
     mine: false,
     followed: false,
     hearted: false,
+    readable: true,
     asked: false,
     next: 't2',
     audience: 'everyone',
@@ -521,4 +518,72 @@ test('without a connection, the page says so and waits', async ({ page, context 
   await page.unrouteAll();
   await button(page, trouble.again).click();
   await expect(page.getByRole('heading', { name: /^Bade Bhai Sahab, Munshi Premchand/ })).toBeVisible();
+});
+
+test.describe('someone who comes from a video', () => {
+  const arrived = (page: Page) => slip(page).filter({ hasText: say.arrived });
+
+  test('can begin at the beginning', async ({ page }) => {
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toContainText('jumped into its hole');
+    await button(page, say.startOver).click();
+    await expect(arrived(page)).toHaveCount(0);
+    await expect(page).toHaveURL('/read/alice/101');
+    await onPage(page, 1);
+  });
+
+  test('sees the way out on a short screen, before what happened so far', async ({ page }) => {
+    await page.setViewportSize({ width: 734, height: 290 });
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toContainText('jumped into its hole');
+    await expect(button(page, say.startOver)).toBeInViewport({ ratio: 1 });
+  });
+
+  test('gets back to their own page, in another chapter too', async ({ page }) => {
+    await open(page, 'alice/201');
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    const { at } = await page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}'));
+    await page.goto('/read/alice/102?from=t1');
+    await button(page, say.yourPage).click();
+    await expect(page).toHaveURL('/read/alice/201');
+    await onPage(page, 2);
+    expect(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}')),
+    ).toMatchObject({ n: 201, at });
+  });
+
+  test('keeps their own page while they only look at this part', async ({ page }) => {
+    const place = () =>
+      page.evaluate(() => JSON.parse(localStorage.getItem('bolbo-book-alice') ?? '{}').n as number);
+    await open(page, 'alice/201');
+    await page.goto('/read/alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+    expect(await place()).toBe(201);
+    // Past its end they are reading here.
+    await turnTo(page, button(page, say.tellIt).nth(1)); // the first one is at the end of the part before
+    expect(await place()).toBe(201);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(place).not.toBe(201);
+    expect(page.url()).not.toContain('from');
+  });
+
+  test('just reads on, and is not asked again', async ({ page }) => {
+    await open(page, 'alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+    await page.reload();
+    await onPage(page, 2);
+    await expect(arrived(page)).toHaveCount(0);
+  });
+
+  test('is not asked at the first page of a book', async ({ page }) => {
+    await open(page, 'alice/101?from=t1');
+    await expect(slip(page)).toHaveCount(0);
+  });
 });

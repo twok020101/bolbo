@@ -1,15 +1,26 @@
 import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AdminPage } from '../../shared/admin.ts';
-import type { Feed, Me, MyBook, NewBook, Refusal, TellingView, TranslatedSection } from '../../shared/api.ts';
+import type {
+  FamilyVideo,
+  Feed,
+  Me,
+  MyBook,
+  NewBook,
+  Refusal,
+  SentBook,
+  TellingView,
+  TranslatedSection,
+} from '../../shared/api.ts';
 import type { Book, Chapter } from '../../shared/book.ts';
+import { CONSENT } from '../../shared/consent.ts';
 import type { Stage } from '../../shared/story.ts';
 import { BOOK_WORDS, BOOKS_EACH, isUpload } from '../../shared/upload.ts';
 import { readJson, saveBookFile } from '../../worker/files.ts';
 import worker from '../../worker/index.ts';
 import { trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
-import { CUE, NEW_BOOK, prepare, sendChapter, share, start, TEXT, tell, upload } from './an-upload.ts';
+import { CUE, NEW_BOOK, newId, prepare, sendChapter, share, start, TEXT, tell, upload } from './an-upload.ts';
 import { Browser, joinFamily, person } from './helpers.ts';
 
 const HOUR = 3600_000;
@@ -42,7 +53,8 @@ const decidePost = (id: string, review: string) =>
 describe('an upload', () => {
   it('is a book like those on the shelf, once its chapters are there', async () => {
     const owner = await person();
-    const begun = await (await start(owner)).json<MyBook>();
+    const { has, ...begun } = await (await start(owner)).json<SentBook>();
+    expect(has).toEqual([]);
     expect(begun).toMatchObject({ title: 'The Fox’s Coat', author: 'Nobody', words: 605, state: 'sending' });
     expect(isUpload(begun.id)).toBe(true);
     await sendChapter(owner, begun.id, 2);
@@ -72,6 +84,8 @@ describe('an upload', () => {
   });
 
   it.each<[what: string, change: Partial<NewBook> | Record<string, unknown>]>([
+    ['the name of a book on the shelf', { id: 'alice' }],
+    ['a path for an id', { id: `u_${'0'.repeat(30)}/.` }],
     ['no title', { title: ' ' }],
     ['a title that turns the page backwards', { title: 'Fox\u202e' }],
     ['a title with a line break', { title: 'The\nFox' }],
@@ -181,26 +195,46 @@ describe('how many there are', () => {
     const owner = await person();
     const ids = [];
     for (let i = 0; i < BOOKS_EACH; i++) ids.push(await upload(owner));
-    expect(await why(await start(owner))).toEqual([429, 'full']);
+    expect(await why(await start(owner))).toEqual([429, 'books']);
+    // It has room for those that are there.
+    expect((await start(owner, { id: ids[1] })).status).toBe(200);
     expect(await owner.status('DELETE', `/api/books/${ids[0]}`)).toBe(204);
     expect((await start(owner)).status).toBe(200);
     expect(await booksOf(owner)).toHaveLength(BOOKS_EACH);
   });
 
-  it('does not count one that was left halfway: the next takes its place', async () => {
+  it('counts one that was left halfway, which goes on where it stopped', async () => {
     const owner = await person();
-    const { id } = await (await start(owner)).json<MyBook>();
+    const begun = await (await start(owner)).json<SentBook>();
+    const { id, has } = begun;
+    expect(has).toEqual([]);
+    await sendChapter(owner, id, 2);
+    await upload(owner);
+    // Another list for the same book changes nothing: its sections may have been told.
+    const again = await start(owner, { id, title: 'Another title', chapters: NEW_BOOK.chapters });
+    expect(await again.json()).toEqual({ ...begun, has: [2] });
     await sendChapter(owner, id, 1);
-    const next = await upload(owner);
-    expect((await booksOf(owner)).map((book) => book.id)).toEqual([next]);
-    expect(await sendChapter(owner, id, 2)).toBe(404);
-    expect([await filesOf(id), await rowOf(id)]).toEqual([[], null]);
+    expect(await booksOf(owner)).toMatchObject([{ state: 'waiting' }, { id, state: 'waiting' }]);
+    expect((await owner.read<Book>(`/api/books/${id}`)).title.en).toBe(NEW_BOOK.title);
+  });
+
+  it('has nobody else’s, and none that was deleted while there are videos of it', async () => {
+    const [owner, other] = [await person('मीरा'), await person()];
+    const id = await upload(owner);
+    expect(await why(await start(other, { id }))).toEqual([404, 'gone']);
+    expect(await sendChapter(other, id, 1)).toBe(404);
+    await tell(owner, id, 101);
+    await owner.send('DELETE', `/api/books/${id}`);
+    for (const browser of [owner, other])
+      expect(await why(await start(browser, { id }))).toEqual([404, 'gone']);
+    expect(await rowOf(id)).toMatchObject({ gone: 1, person_id: owner.id });
   });
 
   it('is 10 a minute for one network', async () => {
     const owner = await person();
+    const id = newId();
     const statuses = [];
-    for (let i = 0; i < 12; i++) statuses.push((await start(owner)).status);
+    for (let i = 0; i < 12; i++) statuses.push((await start(owner, { id })).status);
     expect(statuses).toEqual([...Array(10).fill(200), 429, 429]);
   });
 
@@ -265,7 +299,7 @@ describe('a telling of an uploaded book', () => {
     const book = await upload(owner);
     const begin = (browser: Browser, story = book) =>
       browser.status('POST', '/api/tellings', {
-        json: { id: crypto.randomUUID(), story, part: 101, consent: 1 },
+        json: { id: crypto.randomUUID(), story, part: 101, consent: CONSENT },
       });
     expect(await begin(owner)).toBe(400);
     await prepare(book, 101);
@@ -411,9 +445,11 @@ describe('a telling of an uploaded book', () => {
     await joinFamily(owner, aunt);
     const answer = (relative: Browser) =>
       relative.status('POST', `/api/tellings/${id}/answers`, {
-        json: { id: crypto.randomUUID(), consent: 1 },
+        json: { id: crypto.randomUUID(), consent: CONSENT },
       });
     expect(await answer(uncle)).toBe(204);
+    const { book: seen } = await uncle.read<FamilyVideo>(`/api/tellings/${id}/answers`);
+    expect(seen).toEqual({ title: NEW_BOOK.title, author: NEW_BOOK.author, question: CUE.question });
     await owner.send('DELETE', `/api/books/${book}`);
     expect(await answer(aunt)).toBe(404);
     expect(await viewOf(aunt, id)).toMatchObject({ book: { question: CUE.question } });
@@ -458,7 +494,7 @@ describe('Delete', () => {
     await joinFamily(owner, uncle);
     const theirs = await tell(uncle, await upload(uncle), 101);
     const answer = crypto.randomUUID();
-    await uncle.send('POST', `/api/tellings/${id}/answers`, { json: { id: answer, consent: 1 } });
+    await uncle.send('POST', `/api/tellings/${id}/answers`, { json: { id: answer, consent: CONSENT } });
 
     expect(await new Browser().status('DELETE', '/api/me')).toBe(404);
     expect(await owner.status('DELETE', '/api/me')).toBe(204);
@@ -481,6 +517,9 @@ describe('the hourly clean-up', () => {
     const kept = await upload(owner);
     const { id: halfway } = await (await start(lost)).json<MyBook>();
     await sendChapter(lost, halfway, 1);
+    const teller = await person('मीरा');
+    const { id: told } = await (await start(teller)).json<MyBook>();
+    await tell(teller, told, 101);
     const forgotten = await upload(away);
     await env.DB.prepare('UPDATE people SET created_at=?2 WHERE id=?1')
       .bind(away.id, Date.now() - 32 * DAY)
@@ -498,6 +537,8 @@ describe('the hourly clean-up', () => {
     expect([await booksOf(lost), await filesOf(halfway)]).toEqual([[], []]);
     expect(await booksOf(owner)).toHaveLength(1);
     expect(await filesOf(kept)).toHaveLength(3);
+    // The rest of this one comes when they open the app again.
+    expect(await booksOf(teller)).toMatchObject([{ id: told, state: 'sending' }]);
     // What was made for everyone from a book on the shelf.
     expect(await filesOf('made-up-book')).toHaveLength(1);
   });

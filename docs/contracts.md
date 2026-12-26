@@ -25,15 +25,18 @@ export type Telling = {
     cast?: { [character: string]: string };       // the teller's own puppets: one picture with every pose
   };
 };
+export type Subtitles = { lang: 'hi' | 'en' | 'ta'; words: Word[]; lines: Telling['lines'] };
+                                                  // the same lines in another language, at the same times
 export type Film = Telling[];                     // one entry, or a family video with the teller first
 ```
 
 - The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the teller's own characters in `cast.json`. The API adds both.
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
+- **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
 - The final voice file ends with 4 s of silence when there was an answer, so the drawing has time on screen.
-- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
+- `web/stage/` offers `mount(el, film, { onEnd })`, which returns `{ play, pause, seek, setThing(i, thing), setSubtitles(subtitles), destroy }`, and `unlock()`. Call `unlock()` inside the tap on Done or Skip, or an iPhone may refuse the sound. If it refuses anyway, the stage shows its play sign.
 
 ## A book
 
@@ -44,8 +47,9 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
 - **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody.
-- An uploaded book's id is `u_` and 32 hexadecimal digits. Books on the shelf have short names.
-- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners; `bolbo-letters` the size and night; `bolbo-reading` the last book. Own books are in IndexedDB, `bolbo`.
+- An uploaded book's id is `u_` and 32 hexadecimal digits. The phone makes it when the book is brought, and the server keeps the book under the same one. Books on the shelf have short names.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, marks and corners, and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
+- **`closed`** marks a book that is known only from a video: the title, the author, and the sections up to the one that was told. `nextSection` finds nothing in it.
 
 ## Addresses
 
@@ -56,7 +60,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
 | `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
 | `DELETE /api/me` | me | Everything: every telling with its answers, and every book |
-| `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day |
+| `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day. An older `consent` is kept as it is: that page was open when the words changed |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
 | `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence, and the mood |
@@ -66,18 +70,22 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
 | `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang}`. What the word means there, in a few words. Kept like a translation |
-| `POST /api/books` | me | Starts an upload: title, author, language, chapters and sections, 300 KB at most. Returns the book with its id |
+| `POST /api/books` | me | Starts an upload, or goes on with it: id, title, author, language, chapters and sections, 300 KB at most. Returns the book and `has`, the chapters that are there. `books` when they have three already |
 | `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
+| `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |
 | `GET /api/books`, `/api/books/:id`, `/api/books/:id/chapters/:n` | me, book's owner | My uploads, and what is in one |
 | `DELETE /api/books/:id` | book's owner | Removes the text. Its title stays while there are videos of it |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
-| `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}` |
+| `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
+| `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
+| `PATCH /api/tellings/:id` | owner | `{audience: 'family' \| 'everyone'}`. Never everyone for a section that is `onlyFamily` |
 | `DELETE /api/tellings/:id` | owner, or the teller for an answer | Removes everything |
 | `PUT /api/tellings/:id/heart`, `/ask`, `/report` | see, not your own | Once each. `DELETE` takes back a heart |
 | `POST /api/tellings/:id/answers` | family | `{id, consent}`. A family answer is a telling with `reply_to` |
-| `GET /api/tellings/:id/answers` | see | The family video |
+| `GET /api/tellings/:id/answers` | see | The family video, and what is known of its book when someone uploaded that |
 | `GET /api/media/:id/voice`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
-| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. We only know that someone has seen a telling if they told it or tapped something on it |
+| `PUT /api/tellings/:id/watched` | anyone | `{heard, followed}`: the furthest they got, in milliseconds. Sent when a video leaves the screen. Not counted for their own, for a family's, or without a cookie |
+| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
@@ -89,13 +97,13 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page in another language, 2 for what a word means, 1 cent a picture. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
-| New people; uploads; hearts, asks and reports | 30; 120; 60 each minute from one network |
-| Translations and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
+| Translations of books and tellings, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, a piece of a page 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
+| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.
@@ -170,6 +178,15 @@ CREATE TABLE follows (
   teller_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
   PRIMARY KEY (person_id, teller_id), CHECK (person_id <> teller_id)
 ) STRICT, WITHOUT ROWID;
+CREATE TABLE watched (                                 -- how far each person got in a public telling. Never a history
+  telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
+  person_id TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  heard INTEGER NOT NULL,                              -- in milliseconds
+  followed INTEGER NOT NULL DEFAULT 0,                 -- 1 when they followed its teller from here
+  at INTEGER NOT NULL,                                 -- the first time
+  PRIMARY KEY (telling_id, person_id)
+) STRICT, WITHOUT ROWID;
+CREATE INDEX watched_person ON watched (person_id, telling_id);
 CREATE TABLE jobs (                                    -- one row per paid step, e.g. 'piece:0:codemix'
   telling_id TEXT NOT NULL REFERENCES tellings(id) ON DELETE CASCADE,
   step TEXT NOT NULL, lease INTEGER NOT NULL,
@@ -202,7 +219,7 @@ CREATE INDEX books_person ON books (person_id);
 ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only until the owner approves its book
 ```
 
-In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`, where an uploaded book also has its text.
+In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.
 
 ## The queries that must not be reworded
 
@@ -240,11 +257,8 @@ UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3, day=?2,
 WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
   AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used;
 
--- FEED: at most 200 ids, by hearts and by newest; mix() then puts the newest unseen one in every 4th slot.
-WITH c AS (SELECT t.id, t.shared_at,
-    (SELECT count(*) FROM taps h WHERE h.telling_id=t.id AND h.kind='heart') AS hearts
-  FROM tellings t WHERE t.public=1 AND t.part=1),
-r AS (SELECT id, row_number() OVER (ORDER BY hearts DESC, shared_at DESC, id) AS top,
-             row_number() OVER (ORDER BY shared_at DESC, id) AS new FROM c)
-SELECT * FROM r WHERE top<=200 OR new<=200;
+-- FEED is in worker/db/lists.ts: every public telling, the newest 500, with what people did with it. A viewer who left
+-- within 3 seconds gives nothing. Any other gives the share they heard (0 to 1), 1 for reaching 85%, 2 for a
+-- heart, 3 for following from there, 3 for "Phir kya hua?". A view from n days ago weighs 1/(1+n).
+-- worker/trending.ts makes the order of it.
 ```

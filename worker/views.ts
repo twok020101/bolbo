@@ -5,6 +5,7 @@ import { isUpload } from '../shared/upload.ts';
 import { type Card, cards } from './db/lists.ts';
 import type { Bindings } from './env.ts';
 import { castAddresses, readJson } from './files.ts';
+import { isReadable } from './make/subtitles.ts';
 import { bookFor } from './stories.ts';
 
 /** Puts tellings together for the screens: the saved film, with what may have changed since it was made. */
@@ -28,18 +29,19 @@ export async function film(media: R2Bucket, id: string, name: string): Promise<T
 }
 
 async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): Promise<TellingView> {
-  const { id, story, part } = telling;
+  const { story, part } = telling;
   // Few of those who watch may open an uploaded book, so what they need of it is beside the telling.
-  const copy = isUpload(story) ? await readJson(env.MEDIA, id, 'book') : null;
-  const book = copy ? null : await bookFor(env, me, story);
+  const copy = await bookOf(env.MEDIA, telling);
+  const book = copy ? undefined : await bookFor(env, me, story);
   const nextPart = copy ? copy.next : book && nextSection(book, part)?.n;
   return {
     telling,
-    book: copy ? bookOf(copy, card.opens === 1) : undefined,
+    book: copy && { ...copy.book, opens: card.opens === 1 },
     teller: { id: card.person_id, name: card.name },
     mine: card.person_id === me,
     followed: card.followed === 1,
     hearted: card.hearted === 1,
+    readable: isReadable(telling, card.consent),
     hearts: card.hearted ? card.hearts : undefined,
     asked: card.asked === 1,
     // Only a telling of the very next section carries on from this one.
@@ -49,14 +51,13 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
   };
 }
 
-const bookOf = ({ title, author, question, stage, cast }: BookOfTelling, opens: boolean) => ({
-  title,
-  author,
-  question,
-  stage,
-  cast,
-  opens,
-});
+/** What others may know of an uploaded book. Undefined for one on the shelf. */
+export async function bookOf(media: R2Bucket, { id, story }: Pick<Telling, 'id' | 'story'>) {
+  const copy = isUpload(story) ? await readJson(media, id, 'book') : null;
+  if (!copy) return;
+  const { next, ...book } = copy;
+  return { book: book satisfies BookOfTelling, next };
+}
 
 /** In the order of `ids`, without those that `me` may not see or that aren't finished. */
 export async function views(env: Bindings, me: string, ids: string[]): Promise<TellingView[]> {

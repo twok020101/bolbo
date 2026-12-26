@@ -5,27 +5,24 @@ import { addTellings, fetchTelling, type Missing, reasonOf } from './tellings.ts
 
 /** The feed: the order of its reels, and which tellings are fetched when. */
 
-/** A shared telling, then new parts from people they follow, then the most liked. None of them twice. */
-export const orderOf = (shared: string | undefined, following: string[], liked: string[]): string[] => [
-  ...new Set([...(shared ? [shared] : []), ...following, ...liked]),
+/** A shared telling, then new parts from people they follow, then the rest. None of them twice. */
+export const orderOf = (shared: string | undefined, following: string[], rest: string[]): string[] => [
+  ...new Set([...(shared ? [shared] : []), ...following, ...rest]),
 ];
 
 const NOTHING: Feed = { ids: [], first: [] };
 /** The order of the newest visit. */
 let newest: string[] = [];
-/** The server only knows that they heard one if they tapped something on it. */
-const heard = new Set<string>();
 
 async function newOrder(id?: string): Promise<string[]> {
-  const [liked, following] = await Promise.all([
+  const [feed, following] = await Promise.all([
     api.feed(),
     // Refused to someone without a cookie, and the feed is whole without it.
     api.following().catch(() => NOTHING),
     id && fetchTelling(id),
   ]);
-  addTellings([...liked.first, ...following.first]);
-  const unheard = following.ids.filter((next) => !heard.has(next));
-  return orderOf(id, unheard, liked.ids);
+  addTellings([...feed.first, ...following.first]);
+  return orderOf(id, following.ids, feed.ids);
 }
 
 /**
@@ -59,7 +56,5 @@ export const around = (order: string[], at: number): string[] => order.slice(Mat
 
 /** Call when reel `at` has come to rest. */
 export function land(order: string[], at: number): void {
-  const id = order[at];
-  if (id) heard.add(id);
   for (const next of around(order, at)) void fetchTelling(next);
 }
