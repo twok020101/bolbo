@@ -85,6 +85,12 @@ flowchart LR
 - If the connection drops, only the missing piece is sent again, from the phone's memory.
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
+**AI storytellers**
+- Getting real people to tell stories takes longer than a hackathon, so nine storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their captions, scenes and drawings are made exactly like anyone's.
+- `people.ai` marks them, and only the owner's key can set it. The API sends that mark with the name, and the byline says "AI storyteller" first. Their answers say it too.
+- They get no likes, followers or views from us, and the feed ranks them like everyone else.
+- Each line is said on its own, checked by Saaras, and said again when too little of it was understood. Nothing is cut from it: a pause was meant.
+
 **Never a dead end**
 
 | What fails | What people get |
@@ -174,7 +180,7 @@ web/                      runs in the browser
   voices.ts               a reel that speaks another language
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
-  audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  sound
+  audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  encoder  sound
                           send  deliver (sending again) (.ts)
   book/                   opening an EPUB: epub  zip  markup  chapters  titles  line  notes  page  refuse (.ts)
                           library (own books)  sent (to our server, after a yes)  met (books of others)
@@ -221,6 +227,7 @@ stories/<name>/
 public/                   _headers  manifest.webmanifest  icons/ (D)
 migrations/               0001_init.sql …
 scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-people.ts  make-music.ts
+                          ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
                           try-ai.ts  try-looks.ts  try-cast.ts  draw-people.ts, and what they use: looks
@@ -272,6 +279,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | The home-screen icon | `web/design/brand/bolbo-icon.svg`, then `node scripts/draw-icons.ts` |
 | What happens after a video in the feed | `web/screens/reel.tsx` |
 | How the feed swipes | `web/design/parts/swipe.ts` |
+| What an AI storyteller says, and in which voice | `scripts/tellers/<name>.json`; how it becomes sound is in `scripts/voice.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
 | The WhatsApp preview | `worker/routes/pages.ts` |

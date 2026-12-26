@@ -1,13 +1,15 @@
 import { type Context, Hono } from 'hono';
 import { z } from 'zod';
 import type { AdminPage, BookDecision, Decision, PotSize, Spending } from '../../shared/admin.ts';
+import { NAME_LETTERS } from '../../shared/limits.ts';
 import { booksToJudge, decideBook } from '../db/books.ts';
 import { countToday, decide, mayLook, posts } from '../db/owner.ts';
-import { moveToPot } from '../db/people.ts';
+import { becomeAiTeller, moveToPot } from '../db/people.ts';
 import { allowSpending, pots, resizePot } from '../db/spending.ts';
 import type { App } from '../env.ts';
 import { folder, readBookFile, readJson } from '../files.ts';
-import { isSecret, json, known, refuse } from '../guard.ts';
+import { giveCookie, isSecret, json, known, oneLine, refuse } from '../guard.ts';
+import { hashed, randomToken } from '../hash.ts';
 
 const Deciding = z.object({ review: z.enum(['approved', 'removed']) }) satisfies z.ZodType<Decision>;
 const DecidingBook = z.object({
@@ -16,6 +18,8 @@ const DecidingBook = z.object({
 const Allowing = z.object({ allowed: z.boolean() }) satisfies z.ZodType<Spending>;
 const Amount = z.int().min(0).max(1_000_000);
 const Resizing = z.object({ dayCap: Amount, totalCap: Amount }) satisfies z.ZodType<PotSize>;
+
+const AiTeller = z.object({ name: oneLine(NAME_LETTERS).min(1) });
 
 const done = (c: Context, ok: boolean) => (ok ? c.body(null, 204) : refuse(c, 'gone'));
 
@@ -83,5 +87,14 @@ admin.put('/spending', json(Allowing), async (c) => {
 /** Puts the owner's own browser on the testing pot, which has no limit of tellings a day. */
 admin.put('/testing', known, async (c) => {
   await moveToPot(c.env.DB, c.var.me.id, 'testing');
+  return c.body(null, 204);
+});
+
+/** Whoever asks speaks as this AI storyteller from now on. For scripts/ai-tellers.ts, never for a browser someone uses. */
+admin.put('/tellers/:ai{[a-z-]{1,40}}', json(AiTeller), async (c) => {
+  const token = randomToken(32);
+  const { name } = c.req.valid('json');
+  await becomeAiTeller(c.env.DB, { ai: c.req.param('ai'), name, tokenHash: await hashed(token) });
+  giveCookie(c, token);
   return c.body(null, 204);
 });

@@ -1,4 +1,3 @@
-import type { Teller } from '../../shared/api.ts';
 import type { Person } from '../env.ts';
 import { SEE } from './common.ts';
 import type { Pot } from './spending.ts';
@@ -7,25 +6,42 @@ import type { Pot } from './spending.ts';
 
 export async function personByToken(db: D1Database, tokenHash: string): Promise<Person | null> {
   return db
-    .prepare(`SELECT id, coalesce(name,'') AS name, pot FROM people WHERE token_hash=?1`)
+    .prepare(`SELECT id, coalesce(name,'') AS name, pot, ai FROM people WHERE token_hash=?1`)
     .bind(tokenHash)
     .first<Person>();
 }
 
 export async function personById(db: D1Database, id: string): Promise<Person | null> {
   return db
-    .prepare(`SELECT id, coalesce(name,'') AS name, pot FROM people WHERE id=?1`)
+    .prepare(`SELECT id, coalesce(name,'') AS name, pot, ai FROM people WHERE id=?1`)
     .bind(id)
     .first<Person>();
 }
 
 export async function addPerson(db: D1Database, tokenHash: string, pot: Pot): Promise<Person> {
-  const person: Person = { id: crypto.randomUUID(), name: '', pot };
+  const person: Person = { id: crypto.randomUUID(), name: '', pot, ai: null };
   await db
     .prepare('INSERT INTO people (id, token_hash, pot, created_at) VALUES (?1,?2,?3,?4)')
     .bind(person.id, tokenHash, pot, Date.now())
     .run();
   return person;
+}
+
+/**
+ * Finds one of our AI storytellers, or adds them, and lets whoever has this token speak as them from now on. An old token
+ * stops working. The name stays what it was at first, because it was checked together with what they told.
+ */
+export async function becomeAiTeller(
+  db: D1Database,
+  { ai, name, tokenHash }: { ai: string; name: string; tokenHash: string },
+): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO people (id, token_hash, name, pot, ai, created_at) VALUES (?1,?2,?3,'testing',?4,?5)
+       ON CONFLICT (ai) WHERE ai IS NOT NULL DO UPDATE SET token_hash=excluded.token_hash`,
+    )
+    .bind(crypto.randomUUID(), tokenHash, name, ai, Date.now())
+    .run();
 }
 
 /** False once a telling of theirs is for everyone, or is being checked for that: the name is checked with it. */
@@ -45,12 +61,12 @@ export async function moveToPot(db: D1Database, me: string, pot: Pot): Promise<v
 export async function teller(db: D1Database, me: string, id: string) {
   return db
     .prepare(
-      `SELECT p.id, coalesce(p.name,'') AS name,
+      `SELECT p.id, coalesce(p.name,'') AS name, p.ai IS NOT NULL AS ai,
          EXISTS (SELECT 1 FROM follows f WHERE f.person_id=?1 AND f.teller_id=p.id) AS followed
        FROM people p WHERE p.id=?2 AND EXISTS (SELECT 1 FROM tellings t WHERE t.person_id=p.id AND ${SEE})`,
     )
     .bind(me, id)
-    .first<Teller & { followed: number }>();
+    .first<{ id: string; name: string; ai: number; followed: number }>();
 }
 
 export async function follow(db: D1Database, me: string, id: string): Promise<void> {
