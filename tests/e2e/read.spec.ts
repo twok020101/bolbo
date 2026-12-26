@@ -349,7 +349,10 @@ test('the card stays beside its word when the phone is turned, and with large te
   // Twice the zoom is half the width.
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 195, height: 422 });
+  // The words are laid out in the next frame. What is chosen before that can end up on another page.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   await page.keyboard.press('ArrowRight');
+  // The next page is all in the middle of one long sentence, and that one is taken.
   await page.keyboard.press('ArrowDown');
   await expect(card(page)).toBeVisible();
   const wide = await card(page).evaluate((card) => {
@@ -374,6 +377,8 @@ test('a ribbon goes with its page, and none hangs on the page under it', async (
   await tool(page, say.bookmark).click();
   const ribbon = page.locator('.b-book > .b-ribbon');
   await expect(ribbon).toBeVisible();
+  // It drops in once, and from then on it only hangs there.
+  await expect(ribbon).toHaveAttribute('data-new', 'false');
   const finger = await Finger.on(page);
   await finger.down(360);
   await finger.move(300);
@@ -385,6 +390,20 @@ test('a ribbon goes with its page, and none hangs on the page under it', async (
   await finger.up();
   await onPage(page, 1);
   await expect(ribbon).toBeVisible();
+  await expect(ribbon).toHaveAttribute('data-new', 'false');
+
+  // Back from the next page, it comes with the leaf.
+  await page.keyboard.press('ArrowRight');
+  await onPage(page, 2);
+  await expect(page.locator('.b-flip')).toHaveCount(0);
+  await finger.down(20);
+  await finger.move(90);
+  await finger.move(200);
+  await expect(page.locator('.b-flip .b-ribbon')).not.toHaveCount(0);
+  await finger.move(330);
+  await finger.up();
+  await onPage(page, 1);
+  await expect(ribbon).toHaveAttribute('data-new', 'false');
 });
 
 test('a page gets a bookmark, and is found again', async ({ page }) => {

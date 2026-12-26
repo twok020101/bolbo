@@ -81,7 +81,7 @@ type PagesProps = {
   size: number;
   retold: boolean;
   /** This page has a bookmark. */
-  marked: boolean;
+  ribbon: false | { isDropping: boolean; onDropped: () => void };
   onTurn: (by: 1 | -1) => void;
   /** Paper that lies over the page. */
   slip?: ComponentChildren;
@@ -90,7 +90,7 @@ type PagesProps = {
 
 /** A chapter in columns, one for each page. web/book/leaves.ts measures it, and web/book/flip.ts turns it. */
 export function Pages(props: PagesProps) {
-  const { paper, scroller, sheet, behind, lang, size, retold, marked, onTurn, slip, children } = props;
+  const { paper, scroller, sheet, behind, lang, size, retold, ribbon, onTurn, slip, children } = props;
   const { read } = words[useLang()];
   return (
     <div class="b-desk">
@@ -104,7 +104,7 @@ export function Pages(props: PagesProps) {
             {children}
           </article>
         </div>
-        {marked && <div class="b-ribbon" />}
+        {ribbon && <div class="b-ribbon" data-new={ribbon.isDropping} onAnimationEnd={ribbon.onDropped} />}
         {slip}
       </div>
       <Arrow name={read.on} onClick={() => onTurn(1)}>

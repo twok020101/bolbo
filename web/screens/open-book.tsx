@@ -99,16 +99,28 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   /** Looked up before this page becomes their place in the book. */
   const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
   const [way, setWay] = useState(other);
+  /** A new bookmark drops in. One that is there already just hangs. */
+  const [isDropping, setDropping] = useState(false);
 
   /** Only the page is left. */
   const clear = () => {
     setSlip(undefined);
     setTaken(undefined);
     setWay(undefined);
+    setDropping(false);
     if (!way) hint.done();
   };
+  const foldsIn = folds.filter((fold) => fold.chapter === chapter);
   const pages = usePages(
-    { book, part, blocks, lang, size: letters.size, visit: other?.isOwn ? from : undefined },
+    {
+      book,
+      part,
+      blocks,
+      lang,
+      size: letters.size,
+      bookmarks: foldsIn.map((fold) => fold.at),
+      visit: other?.isOwn ? from : undefined,
+    },
     clear,
   );
   const { leaf, turn, open } = pages;
@@ -144,10 +156,11 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     clear();
   };
 
-  const foldsHere = folds.filter((fold) => fold.chapter === chapter && pages.isHere(fold.at));
+  const foldsHere = foldsIn.filter((fold) => pages.isHere(fold.at));
   const onBookmark = () => {
     if (!leaf) return;
     const { folds } = keptIn(book.id);
+    setDropping(foldsHere.length === 0);
     const first = markOf(wholeSentence(leaf.spot));
     keep(book.id, { folds: foldsHere.length ? withoutMarks(folds, foldsHere) : withMark(folds, first) });
   };
@@ -235,7 +248,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         lang={lang}
         size={letters.size}
         retold={!book.lang}
-        marked={foldsHere.length > 0}
+        ribbon={foldsHere.length > 0 && { isDropping, onDropped: () => setDropping(false) }}
         onTurn={turn}
         slip={
           <>
