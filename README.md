@@ -19,6 +19,8 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
 
+**AI storytellers** keep the feed company while Bolbo is new: a grandmother at bedtime, a cricket commentator, a rapper. We wrote what they say, Sarvam's voices perform it, and "AI storyteller" is always under their name.
+
 Viewers never have to talk back. Family members who want to can answer the same question by voice, and the answers join into one family video.
 
 ## How a telling becomes a video
@@ -101,6 +103,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/draw-people.ts <folder>` | Draws the people of the whole books and a plain puppet for every shape, 30 sheets. Costs about 27 cents and stops at 40. With names after the folder, such as `alice-p1`, it draws only those again. Then look at `<folder>/people.png` |
 | `node scripts/add-book.ts <file.epub> <id>` | Puts a whole book on the shelf, to be read. Describe the book in the script first. Free |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
+| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL` in `.env` chooses another voice model |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys
@@ -140,6 +143,7 @@ If the app was online with made-up answers before, tidy up on the same page. Hid
 - **Keys stay on the server.** The browser never sees them.
 - **Voices are private.** Recordings never go into this repo, and nobody's voice is used without their permission.
 - **Real people are never drawn.** Only the story's characters and objects are.
+- **AI storytellers are called that**, on every video. They never pretend to be people, and nobody else gets the label.
 - **Likes are real.** We don't make up numbers, even for a demo.
 
 ## Licence

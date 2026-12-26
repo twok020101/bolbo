@@ -92,6 +92,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
+| `PUT /api/admin/tellers/:ai` | admin key | `{name}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |
 | `/api/admin/*` | admin key, in the header `x-admin-key` | Approve or refuse a book or a telling, hide, limits, stop all spending, move this browser to the testing pot. What it sends is in `shared/admin.ts`. Not built yet: the closing clean-up |
 | `GET /api/health` | anyone | Version, real or fake AI, no counts |
 
@@ -221,6 +222,8 @@ CREATE TABLE books (                                   -- uploaded. The text is 
 CREATE INDEX books_person ON books (person_id);
 ALTER TABLE tellings ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;   -- held only until the owner approves its book
 ALTER TABLE tellings ADD COLUMN likeness INTEGER NOT NULL DEFAULT 0;  -- version of the words with which its teller allowed a voice like theirs
+ALTER TABLE people ADD COLUMN ai TEXT CHECK (length(ai) BETWEEN 1 AND 40);   -- one of our AI storytellers. NULL for people
+CREATE UNIQUE INDEX people_ai ON people (ai) WHERE ai IS NOT NULL;
 ```
 
 In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.
