@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 124 194" width="124" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bottle</title>
+  <path d="M48 40H82V72Q118 84 118 116V178Q118 192 104 192H26Q12 192 12 178V116Q12 84 48 72Z" fill="#4f8f8a"/>
+  <path d="M15 122H115V178Q115 189 104 189H26Q15 189 15 178Z" fill="#a83a6a" stroke="none"/>
+  <path d="M12 122H118" stroke-width="5"/>
+  <path d="M46 8H84V42H46Z" fill="#b77a42"/>
+  <path d="M42 38H88V52H42Z" fill="#7fb8b0"/>
+  <path d="M30 128H100V168H30Z" fill="#fffaf0"/>
+  <path d="M44 142H86M44 155H74" stroke="#7a6a58" stroke-width="6"/>
+  <path d="M28 112Q30 96 44 90" stroke="#d6eee6" stroke-width="7"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -5 198 198" width="198" height="198" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Newspaper</title>
+  <path d="M22 40 178 24 190 176 34 190Z" fill="#e0c08a"/>
+  <path d="M8 22 172 12 184 164 20 178Z" fill="#fffaf0"/>
+  <path d="M27 38 154 30 156 52 29 60Z" fill="#24100a"/>
+  <path d="M32 78 92 74 96 122 35 126Z" fill="#cf9350" stroke-width="5"/>
+  <path d="M36 124 56 98 68 110 78 94 94 120Z" fill="#7a4a25" stroke="none"/>
+  <path d="M110 76 160 72M112 92 161 88M113 108 162 104M114 124 163 120M38 144 164 134M40 160 150 151" stroke-width="7" stroke="#7a6a58"/>
+</svg>

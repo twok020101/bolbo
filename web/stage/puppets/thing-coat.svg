@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1 206 206" width="206" height="206" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Coat</title>
+  <path d="M100 14Q100 -2 112 6" stroke-width="7"/>
+  <path d="M66 28Q100 14 134 28L166 48 196 128 166 142 150 104 158 200H42L50 104 34 142 4 128 34 48Z" fill="#5f4030"/>
+  <path d="M4 128 34 142 39 129 9 115ZM196 128 166 142 161 129 191 115Z" fill="#8a5a3c"/>
+  <path d="M66 28 100 92 134 28Q100 14 66 28Z" fill="#c62a1e"/>
+  <path d="M66 28 52 62 78 72 100 104 122 72 148 62 134 28 100 92Z" fill="#8a5a3c"/>
+  <path d="M100 104V198" stroke-width="5"/>
+  <path d="M58 142H84V166H58ZM116 142H142V166H116Z" fill="#8a5a3c" stroke-width="5"/>
+  <circle cx="112" cy="122" r="6" fill="#efb43a" stroke-width="4"/>
+  <circle cx="112" cy="178" r="6" fill="#efb43a" stroke-width="4"/>
+</svg>

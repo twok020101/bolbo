@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 3 84 234" width="84" height="234" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Walking stick</title>
+  <path d="M52 230V48C52 14 14 14 14 46V58" stroke-width="22"/>
+  <path d="M52 230V48C52 14 14 14 14 46V58" stroke="#95501f" stroke-width="11"/>
+  <path d="M50 200V60" stroke="#cf9350" stroke-width="4"/>
+  <path d="M42 214H62V232H42Z" fill="#a9a6a0" stroke-width="5"/>
+  <path d="M42 74H62V90H42Z" fill="#efb43a" stroke-width="5"/>
+</svg>

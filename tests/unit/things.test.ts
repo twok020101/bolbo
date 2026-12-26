@@ -29,6 +29,12 @@ describe('a thing that any book can use', () => {
     ['chair-with-a-lamp', 'chair'],
     ['red-carpet', 'rug'],
     ['picture-frame', 'picture-frames'],
+    ['armchair', 'chair'],
+    ['door-lock', 'locked-door'],
+    ['bottle-of-medicine', 'bottle'],
+    ['old-greatcoat', 'coat'],
+    ['magnifying-glass', 'magnifying-glass'],
+    ['looking-glass', 'mirror'],
   ])('is found when the book says %s', (said, drawing) => {
     expect(found(`thing-${said}`)).toBe(drawing);
     expect(thingOf(`thing-${said}.shadow`)).toContain(`thing-${drawing}.shadow`);

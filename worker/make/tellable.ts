@@ -39,16 +39,17 @@ export async function makeTellable(
   if (text.length === 0) throw new Refused('bad', 'nothing to tell');
 
   const ask = askAbout(work);
-  const [{ sorted, isSure }, checked] = await Promise.all([
+  // All at once, as someone is waiting. A book without made-up people asks for them in vain.
+  const [{ sorted, isSure }, checked, found] = await Promise.all([
     kindOf(work, ask, book, blocks),
     check(work, n, text),
+    peopleFor(work, ask, chapterOf(n), blocks),
   ]);
   if (!canBeTold(sorted)) return { tellable: false, all: isSure };
   if (checked?.holy) return { tellable: false, all: false };
 
   const onlyFamily = checked?.harmful === true;
-  const people =
-    hasMadeUpPeople(sorted) && !onlyFamily ? await peopleFor(work, ask, chapterOf(n), blocks) : [];
+  const people = hasMadeUpPeople(sorted) && !onlyFamily ? found : [];
   const { cue, stage } = await prepareSection(onlyFamily ? askNobody : ask, n, text, people);
   // Without a check nobody knows whether puppets belong there.
   const ready = checked && !onlyFamily ? await saveBookFile(MEDIA, book.id, `stage-${n}`, stage) : null;

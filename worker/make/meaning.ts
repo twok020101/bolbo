@@ -6,6 +6,7 @@ import { meaningIn, whatItMeans } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { askInTurn } from './ask.ts';
 import { bare, trimmed } from './keywords.ts';
+import { withQuotes } from './quotes.ts';
 import { type SectionText, sentenceAt } from './section.ts';
 
 /** A sentence that is longer than this is cut around the word. In letters. */
@@ -31,7 +32,7 @@ export async function meaningOf(
   const { MEDIA } = work.env;
   const { id } = section.book;
   const name = `word-${lang}-${await hashed(`${text}\n${asked}`)}` as const;
-  return askInTurn(
+  const meaning = await askInTurn(
     work,
     name,
     whatItMeans(trimmed(word), around(text, trimmed(word)), lang),
@@ -39,4 +40,5 @@ export async function meaningOf(
     (answer) => saveBookFile(MEDIA, id, name, (answer[meaningIn(lang)] ?? '').replace(/\s+/g, ' ').trim()),
     PRICE.explain,
   );
+  return withQuotes(meaning);
 }

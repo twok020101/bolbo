@@ -296,8 +296,8 @@ describe('a section', () => {
     ]);
     expect(Object.keys(stage.scenes)).toEqual(cue.scenes.map(({ id }) => id));
     const pictures = Object.values(stage.scenes).map((actors) => actors.map(({ picture }) => picture));
-    // Nobody stands there twice, a person is no thing, and whoever is there alone comes to the front.
-    expect(pictures).toEqual([['man-act', 'man-stand', 'thing-red-lamp'], ['man-stand'], ['man-stand']]);
+    // Nobody stands there twice, a person is no thing, and whoever is there alone comes to the front. Two men differ.
+    expect(pictures).toEqual([['man_b-act', 'man-stand', 'thing-red-lamp'], ['man-stand'], ['man_b-stand']]);
     expect(stage.scenes.scene_1?.[1]).toMatchObject({ id: 'p1', on: ['Mira', 'मीरा'], flip: true });
     expect(stage.scenes.scene_1?.[2]?.on).toEqual(['red', 'lamp', 'दीया', 'diya']);
     expect(stage).toMatchObject({ hint: 'thing-red-lamp', answer: [{ id: 'p2' }] });

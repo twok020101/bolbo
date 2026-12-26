@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 144 184" width="144" height="184" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ring</title>
+  <circle cx="75" cy="122" r="50" stroke-width="30"/>
+  <circle cx="75" cy="122" r="50" stroke="#efb43a" stroke-width="18"/>
+  <path d="M36 100Q44 84 58 78" stroke="#fff0b8" stroke-width="6"/>
+  <path d="M52 66H98L90 84H60Z" fill="#b8791f"/>
+  <path d="M50 8H100L122 34 75 78 28 34Z" fill="#c62a1e"/>
+  <path d="M28 34H122M50 8 58 34 75 78 92 34 100 8M58 34 75 8 92 34" stroke-width="4"/>
+  <path d="M52 12 45 30" stroke="#ffb7a6" stroke-width="5"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -1 194 194" width="194" height="194" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cake</title>
+  <path d="M10 172H190L172 190H28Z" fill="#bcdde0"/>
+  <path d="M22 86H178V174H22Z" fill="#cf9350"/>
+  <path d="M22 126H178V142H22Z" fill="#a83a6a" stroke-width="5"/>
+  <path d="M22 72Q100 54 178 72V98Q166 118 154 98 142 122 128 100 114 124 100 102 86 122 72 100 58 120 46 98 34 116 22 98Z" fill="#fffaf0"/>
+  <path d="M94 24H106V68H94Z" fill="#c62a1e" stroke-width="5"/>
+  <path d="M100 2Q114 18 100 24 86 18 100 2Z" fill="#efb43a" stroke-width="4"/>
+  <circle cx="54" cy="74" r="10" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="146" cy="74" r="10" fill="#c62a1e" stroke-width="5"/>
+</svg>

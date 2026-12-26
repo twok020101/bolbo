@@ -30,16 +30,47 @@ const TALL: Record<Shape, number> = {
 /** Each shape has these three, and there is no time for more. */
 export type Pose = 'stand' | 'act' | 'low';
 
-const DO: Record<Doing, { pose: Pose; moves: [Move, Move] }> = {
-  talks: { pose: 'stand', moves: ['nod', 'lean'] },
-  moves: { pose: 'act', moves: ['hop', 'creep'] },
-  finds: { pose: 'act', moves: ['look', 'jump'] },
-  scolds: { pose: 'act', moves: ['wag', 'lean'] },
-  sad: { pose: 'low', moves: ['droop', 'sob'] },
-  hides: { pose: 'low', moves: ['creep', 'droop'] },
-  happy: { pose: 'act', moves: ['hop', 'jump'] },
-  waits: { pose: 'stand', moves: ['look', 'nod'] },
-  works: { pose: 'low', moves: ['lean', 'nod'] },
+/** How to stand, and two moves. */
+type Way = [Pose, Move, Move];
+
+/** The second is for someone who was already seen like the first in the scene before. */
+const DO: Record<Doing, [Way, Way]> = {
+  talks: [
+    ['stand', 'nod', 'lean'],
+    ['stand', 'lean', 'wag'],
+  ],
+  moves: [
+    ['act', 'hop', 'creep'],
+    ['stand', 'creep', 'hop'],
+  ],
+  finds: [
+    ['act', 'look', 'jump'],
+    ['stand', 'jump', 'look'],
+  ],
+  scolds: [
+    ['act', 'wag', 'lean'],
+    ['stand', 'lean', 'wag'],
+  ],
+  sad: [
+    ['low', 'droop', 'sob'],
+    ['low', 'sob', 'droop'],
+  ],
+  hides: [
+    ['low', 'creep', 'droop'],
+    ['low', 'droop', 'look'],
+  ],
+  happy: [
+    ['act', 'hop', 'jump'],
+    ['stand', 'jump', 'nod'],
+  ],
+  waits: [
+    ['stand', 'look', 'nod'],
+    ['stand', 'lean', 'look'],
+  ],
+  works: [
+    ['low', 'lean', 'nod'],
+    ['stand', 'lean', 'look'],
+  ],
 };
 
 /** On the floor, in percent of the stage. */
@@ -59,30 +90,41 @@ function placesFor({ first, second, thing }: Casting) {
   return { thing: 30, tall: 36 };
 }
 
+/** Every shape has these clothes, which scripts/dress-people.ts makes. The first are the ones it was drawn in. */
+export const CLOTHES = ['', '_b', '_c'] as const;
+
 /** The names of its pictures, until someone draws this person or this thing for the book: girl-stand, thing-watch. */
-export const pictureOf = ({ shape }: Person, pose: Pose) => `${shape}-${pose}`;
+type PictureOf = (person: Person, pose: Pose) => string;
 export const pictureOfThing = (name: string) => `thing-${name.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`;
 
-const lead = (person: Person, x: number, doing: Doing): Actor => {
-  const { pose, moves } = DO[doing];
-  return {
-    id: person.id,
-    picture: pictureOf(person, pose),
-    x,
-    y: FLOOR,
-    h: TALL[person.shape],
-    rod: true,
-    voice: true,
-    enter: 'left',
-    acts: moves.map((move, i) => ({ move, by: 2 + 3 * i })),
-    idle: ['nod', 'lean', 'look'],
-  };
-};
+/** The second man of a book wears other clothes than the first, and keeps them to its end. */
+function dressed(everyone: Person[]): PictureOf {
+  const clothes = new Map(
+    everyone.map(({ id, shape }, i) => {
+      const before = everyone.slice(0, i).filter((other) => other.shape === shape).length;
+      return [id, CLOTHES[before % CLOTHES.length]];
+    }),
+  );
+  return ({ id, shape }, pose) => `${shape}${clothes.get(id) ?? ''}-${pose}`;
+}
+
+const lead = (person: Person, x: number, picture: string, moves: Move[]): Actor => ({
+  id: person.id,
+  picture,
+  x,
+  y: FLOOR,
+  h: TALL[person.shape],
+  rod: true,
+  voice: true,
+  enter: 'left',
+  acts: moves.map((move, i) => ({ move, by: 2 + 3 * i })),
+  idle: ['nod', 'lean', 'look'],
+});
 
 /** Faces whoever leads, and comes on when they are named, or a moment later. */
-const other = (person: Person, x: number, names: string[]): Actor => ({
+const other = (person: Person, x: number, picture: string, names: string[]): Actor => ({
   id: person.id,
-  picture: pictureOf(person, 'stand'),
+  picture,
   x,
   y: FLOOR,
   h: TALL[person.shape],
@@ -95,14 +137,29 @@ const other = (person: Person, x: number, names: string[]): Actor => ({
   idle: ['look', 'nod'],
 });
 
-/** `namesOf` are the words that mean only this person. */
-export function stageOf(castings: Casting[], namesOf: (person: Person) => string[]): Stage {
+/** `namesOf` are the words that mean only this person. `everyone` is in the whole book, in the order they were met. */
+export function stageOf(
+  castings: Casting[],
+  namesOf: (person: Person) => string[],
+  everyone: Person[],
+): Stage {
+  const pictureOf = dressed(everyone);
+  let last = '';
+  /** Whoever leads, never in the same picture twice in a row if there is another. */
+  const leader = (person: Person, x: number, doing: Doing): Actor => {
+    const [usual, instead] = DO[doing];
+    const [pose, ...moves] = pictureOf(person, usual[0]) === last ? instead : usual;
+    last = pictureOf(person, pose);
+    return lead(person, x, last, moves);
+  };
   const actorsIn = (casting: Casting): Actor[] => {
     const { first, second, thing, doing } = casting;
     const places = placesFor(casting);
     const people = [
-      ...(first ? [lead(first, places.first ?? 30, doing)] : []),
-      ...(first && second ? [other(second, places.second ?? 62, namesOf(second))] : []),
+      ...(first ? [leader(first, places.first ?? 30, doing)] : []),
+      ...(first && second
+        ? [other(second, places.second ?? 62, pictureOf(second, 'stand'), namesOf(second))]
+        : []),
     ];
     if (!thing) return people;
     const prop: Actor = {
@@ -125,7 +182,7 @@ export function stageOf(castings: Casting[], namesOf: (person: Person) => string
   const hint = castings.find(({ thing }) => thing)?.thing;
   return {
     scenes: Object.fromEntries(castings.map((casting) => [casting.scene, actorsIn(casting)])),
-    answer: listener ? [lead(listener, 4, 'talks')] : [],
+    answer: listener ? [leader(listener, 4, 'talks')] : [],
     hint: hint ? pictureOfThing(hint.name) : '',
     art: {},
   };
