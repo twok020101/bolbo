@@ -58,3 +58,14 @@
     animation-timing-function: var(--e-swing);
   }
 }
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-voice {
+    min-width: 128px;
+    font-size: 24px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-voice:hover:not(:disabled, :active) {
+    transform: scale(1.05);
+  }
+}

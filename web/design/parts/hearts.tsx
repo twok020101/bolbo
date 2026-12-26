@@ -11,9 +11,9 @@ type Props = {
   fold: ComponentChildren;
   onFold: () => void;
   /** Hearts that this phone hasn't shown yet. They fly from the telling's tile into the fold. */
-  fresh: number;
-  from: RefObject<HTMLElement | null>;
-  onLanded: () => void;
+  fresh?: number;
+  from?: RefObject<HTMLElement | null>;
+  onLanded?: () => void;
 };
 
 /** More than this would be a crowd. */
@@ -22,16 +22,16 @@ const MOST = 3;
 const READ = 1000;
 
 /** A thank-you that turns into reading. */
-export function HeartsRow({ children, fold, onFold, fresh, from, onLanded }: Props) {
+export function HeartsRow({ children, fold, onFold, fresh = 0, from, onLanded }: Props) {
   const row = useRef<HTMLDivElement>(null);
   const flap = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!fresh) return;
     let left = false;
     const timer = setTimeout(async () => {
-      if (row.current && flap.current && from.current && !still())
+      if (row.current && flap.current && from?.current && !still())
         await fly(Math.min(fresh, MOST), from.current, row.current, flap.current);
-      if (!left) onLanded();
+      if (!left) onLanded?.();
     }, READ);
     return () => {
       left = true;
@@ -54,7 +54,7 @@ async function fly(count: number, tile: HTMLElement, row: HTMLElement, flap: HTM
   if (!start || !frame || !end) return;
   const x = start.left - frame.left + start.width / 2 - 13;
   const y = start.top - frame.top + start.height * 0.3;
-  const across = frame.width / 2 - 13 - x;
+  const across = end.left - frame.left + end.width / 2 - 13 - x;
   const up = end.top - frame.top + 30 - y;
   const landed = Array.from({ length: count }, async (_, i) => {
     const heart = document.createElement('span');

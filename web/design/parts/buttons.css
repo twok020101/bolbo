@@ -96,3 +96,29 @@
   outline-offset: -6px;
   box-shadow: none;
 }
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-flap {
+    --lean: 44px;
+    width: var(--fold-width);
+    max-width: 100%;
+    padding-block: 18px 14px;
+    font-size: 26px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-btn {
+    transition:
+      transform var(--t-tap) var(--e-flick),
+      box-shadow var(--t-tap);
+  }
+  .b-btn:hover:not(:disabled, :focus-visible) {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .b-text:hover {
+    text-decoration-thickness: 4px;
+  }
+  .b-flap:hover:not(:active)::after {
+    transform: scaleY(1.08);
+  }
+}

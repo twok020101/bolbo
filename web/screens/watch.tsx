@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { MyTelling, TellingView } from '../../shared/api.ts';
 import { Button, Flap } from '../design/parts/buttons.tsx';
-import { Laptop, useWide } from '../design/parts/laptop.tsx';
+import { Laptop } from '../design/parts/laptop.tsx';
 import { EmptyStage, Reel } from '../design/parts/reel.tsx';
 import { OneReel, type Place, Reels } from '../design/parts/reels.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { Trouble, TryAgain } from '../design/parts/trouble.tsx';
 import { Turn } from '../design/parts/turn.tsx';
+import { useWide } from '../design/parts/wide.ts';
 import { land, useOrder } from '../feed.ts';
 import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
 import { go, toPath } from '../route.ts';
@@ -15,7 +16,7 @@ import type { Lamp } from '../stage/stage.ts';
 import { bookOf, partName } from '../stories.ts';
 import { isHere, type Slot, useSlots } from '../tellings.ts';
 import { words } from '../words.ts';
-import { Beside } from './beside.tsx';
+import { Beside, YourBook } from './beside.tsx';
 import { TellingReel } from './reel.tsx';
 
 /** Two neighbours never share a lamp, so everyone sees that the teller changed. */
@@ -41,12 +42,15 @@ export function Watch({ id }: { id?: string }) {
   const [swipedTo, setSwipedTo] = useState<number>();
   /** On a laptop: the telling whose next part they opened beside it. */
   const [opened, setOpened] = useState<string>();
+  /** And the one that they have heard to its end. Until then the page beside it would give that away. */
+  const [heard, setHeard] = useState<string>();
   const slot = slots[ids[swipedTo ?? start] ?? ''];
   // At the end of the feed the last page stays open.
   const beside = useRef<TellingView>(undefined);
   if (isHere(slot)) beside.current = slot;
 
   const onAt = (at: number) => {
+    setOpened(undefined);
     setSwipedTo(at);
     if (!localStorage.getItem(SWIPED)) localStorage.setItem(SWIPED, 'yes');
   };
@@ -65,6 +69,13 @@ export function Watch({ id }: { id?: string }) {
         )
       : undefined;
 
+  const readOn = (
+    <Flap onClick={() => go({ at: 'read', story, part })}>
+      {next ? say.readIt(partName(story, part, lang)) : say.read.startOver}
+    </Flap>
+  );
+  const isOver = Array.isArray(order) && (swipedTo ?? start) >= order.length;
+
   const reel = (i: number, place: Place, onNext: () => void) => {
     const id = ids[i];
     if (id === undefined) {
@@ -76,9 +87,7 @@ export function Watch({ id }: { id?: string }) {
           part={part}
           here={place !== 'near'}
         >
-          <Flap onClick={() => go({ at: 'read', story, part })}>
-            {next ? say.readIt(partName(story, part, lang)) : say.read.startOver}
-          </Flap>
+          {!wide && readOn}
         </Turn>
       );
     }
@@ -104,7 +113,8 @@ export function Watch({ id }: { id?: string }) {
         book={told}
         lamp={lampOf(i)}
         place={place}
-        quiet={opened === id}
+        quiet={wide && opened === id}
+        onHeard={(all) => setHeard(all ? id : undefined)}
         after={nameOf(slots[ids[i + 1] ?? ''])}
         onNext={onNext}
       />
@@ -115,14 +125,21 @@ export function Watch({ id }: { id?: string }) {
     <Laptop
       page={
         wide &&
-        beside.current && (
-          <Beside
-            view={beside.current}
-            opened={opened === beside.current.telling.id}
-            onOpen={setOpened}
-            fold={isHere(slot)}
-          />
-        )
+        (isOver ? (
+          <YourBook story={story} part={part}>
+            {readOn}
+          </YourBook>
+        ) : (
+          beside.current && (
+            <Beside
+              view={beside.current}
+              opened={opened === beside.current.telling.id}
+              heard={heard === beside.current.telling.id}
+              onOpen={setOpened}
+              fold={isHere(slot)}
+            />
+          )
+        ))
       }
     >
       <Places now="watch" onInk />
@@ -133,6 +150,7 @@ export function Watch({ id }: { id?: string }) {
       ) : Array.isArray(order) ? (
         <Reels
           label={say.watch.feed}
+          ways={say.watch.ways}
           count={order.length + 1}
           start={start}
           hint={!localStorage.getItem(SWIPED)}

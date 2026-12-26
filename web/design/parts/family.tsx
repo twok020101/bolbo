@@ -4,6 +4,7 @@ import { newestAnswerAt } from '../../film.ts';
 import { useLang } from '../../session.ts';
 import { titleOf, useCue } from '../../stories.ts';
 import { Flap } from './buttons.tsx';
+import './finished.css';
 import './family.css';
 import { Video } from './video.tsx';
 

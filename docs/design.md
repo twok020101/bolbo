@@ -61,12 +61,34 @@ It must feel like a book. Everything that isn't the writer's words is a line abo
 - `font-story` (Tiro Devanagari Hindi) carries only the book's words. `font-ui` (Anek Devanagari) carries everything Bolbo or a teller says. The change of letter tells you who is speaking.
 - Hindi story text is `story-hi`, 21 on 36. English is `story-en`, 20 on 31. Both grow and shrink with the reader's choice of letters. The last line of a part is `story-last`. Nothing is smaller than 15.
 - Set `lang` on every block. Split text only at spaces. Never cut, animate or colour single Devanagari letters. Give Hindi headings a line height of at least 1.3, so no matra is clipped.
-- Line lengths stay under 38 Hindi or 60 English characters on a phone, 440 px on a laptop.
+- Line lengths stay under 38 Hindi or 60 English characters on a phone. On a laptop a column of words is at most `column` wide, 440 px.
 
 ## Shape and space
 - Everything is paper: `radius-paper` on cards, buttons and plates. Only the voice button and the hint are round, because only they are not paper.
-- Side margin 24. Steps are 4, 8, 12, 16, 24, 44. Touch targets are at least 48 high.
-- Phone first, 320 to 430 wide. Watch is full screen: one reel, edge to edge, under the nav line. From 900 px the reels keep the left and the page lies open on the right (see [Laptop](../web/design/components/Laptop/README.md)).
+- Side margin 24. Steps are 4, 8, 12, 16, 24, 44. Touch targets are at least 48 high. On a laptop the side margin is `gutter`, and covers, tiles and columns stand `gap` apart.
+- Phone first, 320 to 430 wide. Watch is full screen: one reel, edge to edge, under the nav line. A wide window is not a wide phone: see the next section.
+
+## On a laptop
+From 900 px wide and 500 px high. Below that, everything is the phone's, also a phone on its side. The idea: **the window is the table, and the book lies on it.** What a phone shows one after the other lies side by side here.
+
+| Screen | Left | Right |
+|---|---|---|
+| Opening | The lamp fills the window, with a brother on either side | An `ink` plate between them says what Bolbo is. The question is on a sheet of paper below |
+| Shelf | The book you are in, open: its cover and title | Its other page: the sentence where you stopped, and the fold. All covers lie below, in a grid |
+| Tell, Question | The words | The kite or the one who asks, the voice button under it |
+| Your video, Family | The video | A page of paper: who may see it, or whom to send it to |
+| Watch | The video, with its buttons beside it and the edge of the next one below | The book. It is closed while the video tells what is in it, and opens where the telling ends |
+| You | A band of paper with your news and the fold | Below it, your videos as tiles |
+
+- **One line at the top, always the same**: `top-line` high, the name, Books, Watch, You, and the other language at the right. Only while someone tells is there just the name and Close.
+- **Nothing gets wider because there is room.** What is on a screen ends at 1312 px. The fold is `fold-width`, never a banner. More room gives more margin, a larger video and larger letters (`w-hero` to `w-body`), not longer lines.
+- **A video keeps its shape**, 2 by 3 and at most 640 px wide. Nothing lies on top of it that a phone needs there only for lack of room: the buttons stand on the rail.
+- **Sheets become places.** What comes up from below on a phone lies under or beside the video here. A question that stops everything is still in the middle, on solid `sky`.
+- **The pointer** only wakes what can be opened or pressed. A cover opens by 26 degrees in `t-hover`; a button gets the thicker line. Nothing appears only under the pointer, because a finger on a large tablet has none.
+- **The keys.** Space starts and ends talking, and pauses a video. The arrows and Page Down go to the next video, or scroll the page if you opened it. Escape puts a sheet away. The same can always be done with a button you can see.
+- **A file** can be dropped anywhere on the shelf. A dashed line around the window says so while it is held there.
+- **The words** say computer, not phone, to whoever has a mouse.
+- `useWide()` in `web/design/parts/wide.ts` is only for what is another element on a laptop. What merely looks different is at the end of the part's own stylesheet.
 
 ## Motion
 Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a change in place, `t-enter` for something arriving, `t-settle` for something with weight. `e-flick` starts fast and lands softly, `e-swing` is a thing hanging or walking, `e-leave` is a thing going away.
@@ -111,4 +133,4 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 
 ## Not tested yet
 
-No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping and holding a sentence were tested only with simulated touches. Check the pages of a book at every size of letters, the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone.
+No real phone, screen reader or microphone, and nobody outside the project has tried it. Swiping and holding a sentence were tested only with simulated touches. Check the pages of a book at every size of letters, the fold, the kite with a real voice, and sound carrying on from one reel to the next, on an iPhone and a cheap Android phone. The laptop screens were tested in Chromium only, from 900 by 600 to 2560 by 1300. Safari, Firefox and a trackpad are still to be tried.

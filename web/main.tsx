@@ -19,6 +19,11 @@ const styles = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesh
 );
 await Promise.all(styles);
 
+// A file that misses the shelf would otherwise replace the app. screens/bring.tsx takes those that don't.
+for (const drag of ['dragover', 'drop'] as const) {
+  addEventListener(drag, (event) => event.dataTransfer?.types.includes('Files') && event.preventDefault());
+}
+
 // Only these are waited for. The app itself comes with this file, so nobody looks at the bare name for longer.
 const tool = await tools[location.pathname]?.();
 if (!tool) openApp();

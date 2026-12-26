@@ -53,7 +53,9 @@ const KEYS: Record<string, number> = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, P
 export function swipe(el: HTMLElement, start: number, { onAt, onRest }: Listener): Swipe {
   const gone = new AbortController();
   const { signal } = gone;
-  let height = el.clientHeight || 1;
+  // On a laptop a reel is less high than the feed, so that the next one looks in.
+  const heightNow = () => el.firstElementChild?.getBoundingClientRect().height || el.clientHeight || 1;
+  let height = heightNow();
   let at = start;
   /** Where a push is taking us, until we are there. */
   let goal: number | undefined;
@@ -86,6 +88,8 @@ export function swipe(el: HTMLElement, start: number, { onAt, onRest }: Listener
   el.addEventListener(
     'scroll',
     () => {
+      // The window changed, and `sized` brings the same reel back. Until then the scrolling means nothing.
+      if (heightNow() !== height) return;
       const now = inside(Math.round(el.scrollTop / height));
       if (now !== at) {
         at = now;
@@ -188,7 +192,8 @@ export function swipe(el: HTMLElement, start: number, { onAt, onRest }: Listener
     (event) => {
       const by = KEYS[event.key];
       const here =
-        event.target === document.body || (event.target instanceof Node && el.contains(event.target));
+        event.target === document.body ||
+        (event.target instanceof Element && (el.contains(event.target) || event.target.closest('nav')));
       if (!by || !here || event.altKey || event.metaKey || event.ctrlKey) return;
       event.preventDefault();
       go(by);
@@ -197,9 +202,12 @@ export function swipe(el: HTMLElement, start: number, { onAt, onRest }: Listener
   );
 
   // After the phone was turned, the same reel is still on screen.
-  const sized = new ResizeObserver(([entry]) => {
-    height = entry?.contentRect.height || 1;
-    if (goal === undefined) show(at, 'instant');
+  const sized = new ResizeObserver(() => {
+    const was = height;
+    height = heightNow();
+    if (height === was) return;
+    show(goal ?? at, 'instant');
+    restSoon();
   });
   sized.observe(el);
   show(at, 'instant');

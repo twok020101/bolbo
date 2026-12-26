@@ -190,15 +190,97 @@
   transition: transform var(--t-swap) var(--e-swing);
 }
 
-/* On a laptop the page lies open beside the video, so only the smaller choices come up from below. */
+/*
+ * A laptop: a tall video with its buttons beside it, and the edge of the next one below. Only who tells it and the words lie
+ * on the cloth. The book is beside them, so only the smaller choices come up from below, over the lower part of the video.
+ */
 @media (min-width: 900px) and (min-height: 500px) {
   .b-watch {
     --edge: 0px;
-    width: min(100%, 80cqh);
+    --side: 16px;
+    inset: 8px 0 16px;
+    width: calc(var(--video) + 16px + var(--rail));
     margin-inline: auto;
     overflow: hidden;
+    background: none;
+  }
+  .b-watch .vid {
+    inset: 0 auto 0 0;
+    width: var(--video);
+  }
+  .b-watch .b-stage {
+    border-radius: var(--radius-paper);
+    --cap: 20px;
+    --fl: max(22cqh, 128px);
+  }
+  .b-watch .b-cap:not([data-size]) {
+    font-size: clamp(22px, 5.6cqw, 34px);
   }
   .b-watch :is(.b-flap, .peek) {
     display: none;
+  }
+  .b-watch .tools,
+  .b-watch .b-follow {
+    position: absolute;
+    left: calc(100% + 16px);
+    width: var(--rail);
+  }
+  .b-watch .tools {
+    inset-block: 0 auto;
+    right: auto;
+    flex-direction: column;
+  }
+  .b-watch .b-follow {
+    top: -12px;
+    left: calc(100% + 32px);
+    height: 56px;
+    border: 0;
+  }
+  .b-watch .vid:has(.b-follow) .tools {
+    top: 64px;
+  }
+  .b-watch .b-heart {
+    order: -1;
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin: 0;
+    padding-block: 8px;
+  }
+  .b-watch .b-heart:has(span) {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .b-watch .floorpage {
+    right: auto;
+    width: var(--video);
+    border-radius: 0 0 var(--radius-paper) var(--radius-paper);
+  }
+  .b-watch[data-page="up"] .vid {
+    transform: none;
+  }
+  /* What comes up lies under the words and the feet, not on them. */
+  .b-watch[data-page="up"] .b-stage {
+    --cap: calc(var(--up) + 16px);
+    --fl: calc(var(--up) + 96px);
+  }
+  /* Only the cloth of the next one looks in. */
+  .b-reel[inert] :is(.tools, .b-follow) {
+    visibility: hidden;
+  }
+  .b-watch :is(.tool, .b-heart, .b-follow) {
+    transition:
+      background var(--t-tap),
+      color var(--t-tap);
+  }
+  .b-watch :is(.tool[aria-expanded="true"], .b-follow[aria-pressed="true"]) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) and (pointer: fine) {
+  .b-watch :is(.tool, .b-heart, .b-follow):hover {
+    background: var(--paper);
+    color: var(--ink);
   }
 }

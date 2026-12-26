@@ -23,3 +23,61 @@
   flex: none;
   padding-top: 16px;
 }
+
+/* A laptop: everything but the video is on the paper beside it. finished.css has the columns. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-screen:has(> .b-family) {
+    grid-template-rows: var(--top-line) auto auto minmax(0, 1fr);
+  }
+  .b-screen:has(> .b-family) > .b-family {
+    grid-row: 2 / -1;
+    height: calc(100% - 40px);
+  }
+  .b-screen:has(> .b-family) > :is(.b-heading, .b-which, .b-fold) {
+    grid-column: 2;
+    width: auto;
+    margin: 0;
+    background: var(--paper);
+  }
+  .b-screen:has(> .b-family) > .b-heading {
+    grid-row: 2;
+    padding: 40px 48px 24px;
+  }
+  .b-screen:has(> .b-family) .b-heading h1 {
+    flex-basis: 100%;
+    font: var(--w-title);
+  }
+  /* It closes the link that this line is about, so it comes after it. */
+  .b-screen:has(> .b-family) .b-heading {
+    display: grid;
+  }
+  .b-screen:has(> .b-family) .b-heading > div {
+    display: contents;
+  }
+  .b-screen:has(> .b-family) .b-heading .b-text {
+    order: 1;
+    justify-self: start;
+    margin-top: 12px;
+  }
+  .b-screen > .b-which {
+    position: static;
+    grid-row: 3;
+    display: grid;
+    align-content: start;
+    padding: 0 36px;
+  }
+  .b-which button {
+    justify-self: start;
+  }
+  .b-screen:has(> .b-family) > .b-fold {
+    display: grid;
+    grid-row: -2;
+    align-content: end;
+    justify-items: center;
+  }
+}
+@media (min-width: 1800px) and (min-height: 500px) {
+  .b-screen:has(> .b-family) > :is(.b-heading, .b-which, .b-fold) {
+    padding-right: var(--gutter);
+  }
+}

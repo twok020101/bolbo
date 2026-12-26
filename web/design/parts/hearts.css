@@ -21,3 +21,55 @@
 .b-row .fly path {
   fill: currentColor;
 }
+
+/* On a laptop the paper reaches across the window, and the fold stands on its lower edge. */
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-screen.b-me > .b-heading {
+    padding: 32px var(--gutter) 0;
+    background: var(--paper);
+  }
+  .b-me .b-heading h1 {
+    font: var(--w-title);
+  }
+  .b-row {
+    padding: 8px var(--gutter) 0;
+    font: var(--w-peek);
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+  .b-row .b-flap {
+    width: var(--fold-width);
+    margin: 28px 0 0;
+  }
+  .b-me .b-notice {
+    width: var(--column);
+    margin: 0 auto;
+    padding-top: 12vh;
+  }
+  .b-me .b-quiet {
+    gap: 12px;
+    padding: 0 calc(var(--gutter) - 12px) 40px;
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) {
+  /* Nothing was told yet: someone from the story waits for it. */
+  .b-me .b-asker {
+    flex: 1 0 300px;
+    align-self: stretch;
+    margin: 32px var(--gutter) 0;
+    overflow: hidden;
+  }
+  .b-me .b-asker .b-actor {
+    height: min(calc(100% - 48px), 480px);
+    margin-left: 100px;
+    margin-bottom: 40px;
+  }
+  .b-screen.b-me > .b-scroll:has(.b-asker) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .b-me .b-tiles:empty {
+    display: none;
+  }
+}
