@@ -9,11 +9,16 @@ import { bookFor } from '../stories.ts';
 
 type Shown = { title: string; picture?: string | undefined };
 
-/** From scripts/draw-links.ts, for every part that can be told. */
-const pictureOf = ({ id, sections }: Book, n: number) =>
-  !isUpload(id) && sections.some((section) => section.n === n && section.tellable)
-    ? `/links/${id}-${n}.jpg`
-    : undefined;
+/** The most chapters of a story whose parts each have a picture. */
+const SHORT = 3;
+
+/** From scripts/draw-links.ts. Every part of a short story has its own, and a book with many chapters has one. */
+function pictureOf({ id, chapters, sections }: Book, n: number): string | undefined {
+  const told = isUpload(id) ? [] : sections.filter(({ tellable }) => tellable);
+  const isLong = chapters.length > SHORT;
+  const part = (!isLong && told.find((section) => section.n === n)) || told[0];
+  return part && `/links/${id}-${part.n}.jpg`;
+}
 
 async function telling(env: Bindings, id: string): Promise<Shown | undefined> {
   const told = await publicTelling(env.DB, id);
@@ -34,11 +39,7 @@ async function telling(env: Bindings, id: string): Promise<Shown | undefined> {
 async function open(env: Bindings, id: string, n: number): Promise<Shown | undefined> {
   const book = isUpload(id) ? undefined : await bookFor(env, '', id);
   if (!book) return;
-  const first = book.sections.find((section) => section.tellable)?.n ?? n;
-  return {
-    title: `${book.title.hi} · ${book.title.en}`,
-    picture: pictureOf(book, n) ?? pictureOf(book, first),
-  };
+  return { title: `${book.title.hi} · ${book.title.en}`, picture: pictureOf(book, n) };
 }
 
 async function page(c: Context<App>): Promise<Response> {

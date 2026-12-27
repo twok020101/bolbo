@@ -1,5 +1,5 @@
-// Draws what WhatsApp, X and others show for a link: one picture for each part that can be told, from its own puppet
-// stage, and one for Bolbo. Start the app with `npm run dev`, then: `node scripts/draw-links.ts http://localhost:5173`.
+// Draws what WhatsApp, X and others show for a link, from the puppet stage: one picture for each part of a short story,
+// one for a book with many chapters, and one for Bolbo. Start the app with `npm run dev`, then: `node scripts/draw-links.ts http://localhost:5173`.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readBook } from './book-files.ts';
@@ -8,11 +8,11 @@ const address = process.argv[2] ?? 'http://localhost:5173';
 
 /** The scene that says most about each part, and has nothing in the sky where the title is. */
 const SCENES: Record<string, Record<number, string>> = {
-  alice: { 101: 'rabbit', 102: 'cat' },
+  alice: { 101: 'rabbit' },
   'bade-bhai-sahab': { 1: 'scolding', 2: 'bump', 3: 'older' },
   'bade-bhai-sahab-original': { 101: 'study', 102: 'passed', 103: 'caught' },
   'shatranj-ke-khiladi': { 101: 'game', 102: 'quarrels', 103: 'army', 104: 'move' },
-  'sherlock-holmes': { 101: 'woman', 102: 'visitor' },
+  'sherlock-holmes': { 101: 'woman' },
   'time-machine': { 101: 'cube' },
 };
 

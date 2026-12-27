@@ -331,7 +331,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What an AI storyteller says, and in which voice | `scripts/tellers/<name>.json`; how it becomes sound is in `scripts/voice.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
-| What WhatsApp shows for a link | `worker/routes/pages.ts`, and the pictures in `public/links/` from `scripts/draw-links.ts`. One for each part that can be told; a test checks that |
+| What WhatsApp shows for a link | `worker/routes/pages.ts`, and the pictures in `public/links/` from `scripts/draw-links.ts`. One for each part of a short story, and one for a book with many chapters; a test checks that |
 | A prompt for a live request | `worker/prompts.ts` |
 | How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |
 | What is never drawn | `worker/make/allowed.ts` |
