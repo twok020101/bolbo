@@ -13,14 +13,16 @@ const teller: Person = { id: 'p4', latin: 'narrator', hindi: 'मैं', shape:
 const is: Described = {
   there: 'is_there',
   body: 'human',
-  sounds_like: 'boy',
-  who_in_english: 'You are a tailor who fears the rain.',
+  is_like: 'he',
+  age: 9,
+  who_in_english: 'You are a a tailor who fears the rain.',
   manner_in_english: 'kind, and slow to speak.',
 };
 const boy: Teller = {
   name_in_the_text: 'unknown',
   name_in_hindi: 'unknown',
-  sounds_like: 'boy',
+  is_like: 'he',
+  age: 9,
   who_in_english: 'a boy who hides',
   manner_in_english: 'shy',
 };
@@ -36,9 +38,9 @@ async function meet(
   }: { say?: Record<string, Partial<Described>>; tell?: Partial<Teller>; lived?: number } = {},
 ) {
   const asked: string[] = [];
-  const ask = (async (step: string, { said }: { said: { person?: string } }) => {
+  const ask = (async (step: string, { said }: { said: { person?: string; he_or_she?: string } }) => {
     if (!said.person) return { ...boy, ...tell };
-    asked.push(said.person);
+    asked.push(`${said.person}, ${said.he_or_she}`);
     return { ...is, ...say[step.split('-').at(-1) ?? ''] };
   }) as unknown as AskModel;
   const prism = async (_: object, questions: object) => Object.keys(questions).map(() => lived);
@@ -49,7 +51,7 @@ const I = 'I ran. I hid. I laughed.';
 describe('someone in a book of their own', () => {
   it('has a name, a puppet, a voice, and words that fit into our own sentence', async () => {
     const { guests, asked } = await meet('Mira sewed. Mira sang.', [mira]);
-    expect(asked).toEqual(['Mira, probably a girl']);
+    expect(asked).toEqual(['Mira, she']);
     expect(guests).toEqual([
       {
         id: 'p1',
@@ -70,7 +72,7 @@ describe('someone in a book of their own', () => {
   });
 
   it('is nobody who truly lived, no inn, and nobody who is only spoken of', async () => {
-    expect((await meet('Mira sewed.', [mira], { lived: 0.4 })).guests).toEqual([]);
+    expect((await meet('Mira sewed.', [mira], { lived: 0.8 })).guests).toEqual([]);
     const text = 'The Admiral Benbow stood there. The Admiral Benbow. Mira sewed. Bennet was away.';
     const say = { p3: { there: 'not_someone' }, p2: { there: 'only_spoken_of' } } as const;
     expect((await meet(text, [inn, mira, bennet], { say })).guests.map(({ id }) => id)).toEqual(['p1']);
@@ -94,8 +96,16 @@ describe('someone in a book of their own', () => {
     });
 
     const hindi = await meet('मैं भागा। मीरा आई।', [mira, teller]);
-    expect(hindi.asked).toEqual(['मीरा, probably a girl']);
+    expect(hindi.asked).toEqual(['मीरा, she']);
     expect(hindi.guests.map(({ id }) => id)).toEqual(['p1', 'p4']);
+  });
+
+  it.each([
+    ['he', 15, 'boy'],
+    ['she', 38, 'woman'],
+    ['he', 71, 'old_man'],
+  ] as const)('who is %s and %i years old looks and sounds like it', async (is_like, age, shape) => {
+    expect((await meet(I, [], { tell: { is_like, age } })).guests[0]?.picture).toBe(`${shape}-stand`);
   });
 
   it('has the name that others call them, when they tell it', async () => {

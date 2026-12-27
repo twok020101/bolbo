@@ -171,7 +171,7 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
 }
 
 /** A field of an answer, as the JSON schema of the question describes it. */
-export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[] };
+export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[]; type?: string };
 
 /** What 105B says about any book. A choice that isn't here gets its first option. */
 const ABOUT_BOOK: Record<string, string> = {
@@ -197,6 +197,7 @@ export function aboutBook(shape: Shape, text: string, name = ''): unknown {
     );
   }
   if (shape.items) return [aboutBook(shape.items, text, name)];
+  if (shape.type === 'number') return 9;
   if (name === 'kind' && HOLY.test(text)) return 'religious';
   return ABOUT_BOOK[name] ?? shape.enum?.[0] ?? 'lamp, house, night, road';
 }

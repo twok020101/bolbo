@@ -3,7 +3,7 @@ import {
   type AskModel,
   type Described,
   didTheyLive,
-  type Sound,
+  SURE_THEY_ARE_HOLY,
   SURE_THEY_LIVED,
   type Teller,
   whoIsIt,
@@ -34,32 +34,35 @@ export async function guestsIn(
   const read = text.map((sentences) => sentences.join('')).join('\n');
   const found = peopleIn(read, everyone);
   // In many Hindi books nothing marks what people say, so there “I” can be any of them.
-  const isTold = found.some(isNarrator) || (isWrittenIn('en', read) && saysI(read));
+  const known = found.find(isNarrator);
+  const isTold = known !== undefined || (isWrittenIn('en', read) && saysI(read));
   const people = found.filter((person) => !isNarrator(person)).slice(0, MOST_ASKED);
-  const names = people.map((person) => `${inText(read, person)}, probably ${KIND[person.shape]}`);
+  const names = people.map((person) => inText(read, person));
   const state = Object.fromEntries(names.map((name, i) => [`person_${i + 1}`, `${name}, in “${title}”`]));
   const [teller, lived, ...described] = await Promise.all([
-    isTold ? ask(`guests-${n}-teller`, whoTellsIt(read)) : null,
+    isTold ? ask(`guests-${n}-teller`, whoTellsIt(known ? names : [], read)) : null,
     people.length ? prism(state, didTheyLive(people.length)) : [],
-    ...names.map((name, i) => ask(`guests-${n}-${people[i]?.id}`, whoIsIt(name, read))),
+    ...names.map((name, i) =>
+      ask(
+        `guests-${n}-${people[i]?.id}`,
+        whoIsIt(name, HE_OR_SHE[(people[i] as Person).shape] ?? 'unknown', read),
+      ),
+    ),
   ]);
   if (!lived) return [];
 
-  const isTeller = (person: Person) => teller !== null && isCalled(person, teller.name_in_the_text);
+  const isTeller = (person: Person) => teller !== null && !known && isCalled(person, teller.name_in_the_text);
   const others = people.flatMap((person, i): Role[] => {
     const is = described[i];
-    const isInvented = lived.slice(i * 2, i * 2 + 2).every((chance) => chance < SURE_THEY_LIVED);
+    const [hasLived = 1, isHoly = 1] = lived.slice(i * 2, i * 2 + 2);
+    const isInvented = hasLived < SURE_THEY_LIVED && isHoly < SURE_THEY_ARE_HOLY;
     if (!is || is.there !== 'is_there' || !isInvented || isTeller(person)) return [];
     const shape = shapeOf(person, is);
     return [{ id: person.id, name: nameOf(read, person), person, shape, is, who: whoIs(is, teller) }];
   });
   const [first, ...rest] = others;
   // Whoever tells it comes after the one who is named most.
-  const roles = [
-    first,
-    teller && roleOf(teller, read, found.find(isNarrator), people.find(isTeller)),
-    ...rest,
-  ];
+  const roles = [first, teller && roleOf(teller, read, known, people.find(isTeller)), ...rest];
 
   const pictureOf = dressed(everyone);
   const taken: string[] = [];
@@ -67,7 +70,7 @@ export async function guestsIn(
     .filter((role) => role != null)
     .slice(0, MOST)
     .map(({ id, name, person, shape, is, who }) => {
-      const voice = voiceFor(shape, is.sounds_like, taken);
+      const voice = voiceFor(shape, soundOf(is), taken);
       taken.push(voice.hi);
       return {
         id,
@@ -86,7 +89,7 @@ type Role = {
   name: Both;
   person: Person;
   shape: Shape;
-  is: Pick<Described, 'sounds_like' | 'manner_in_english'>;
+  is: Pick<Described, 'is_like' | 'age' | 'manner_in_english'>;
   who: string;
 };
 
@@ -103,7 +106,7 @@ function roleOf(is: Teller, read: string, known?: Person, named?: Person): Role 
     name: named ? nameOf(read, named) : own,
     person,
     // Nobody has seen the one who tells it, but how they sound says enough.
-    shape: named?.shape ?? known?.shape ?? is.sounds_like,
+    shape: named?.shape ?? known?.shape ?? soundOf(is),
     is,
     who: `${plain(is.who_in_english)}. You tell all of this yourself: the “I” in it is you`,
   };
@@ -124,17 +127,14 @@ function shapeOf({ shape }: Person, { body }: Described): Shape {
   return body === 'spirit' ? 'being' : body;
 }
 
-/** For the model. Without it, a farmer became his wife. */
-const KIND: Record<Shape, string> = {
-  boy: 'a boy',
-  girl: 'a girl',
-  man: 'a man',
-  woman: 'a woman',
-  old_man: 'an old man',
-  old_woman: 'an old woman',
-  animal: 'an animal',
-  bird: 'a bird',
-  being: 'a being',
+/** For the model. Without it, a farmer became his wife. Told that he was a man, Father Wolf was no wolf. */
+const HE_OR_SHE: Partial<Record<Shape, string>> = {
+  boy: 'he',
+  man: 'he',
+  old_man: 'he',
+  girl: 'she',
+  woman: 'she',
+  old_woman: 'she',
 };
 
 /** In percent of the stage, as in guests.json. A mouse that talks has to be seen. */
@@ -169,6 +169,7 @@ const plain = (words: string) =>
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^you are /i, '')
+    .replace(/^(\w+) \1 /i, '$1 ')
     .replace(/[.\s]+$/, '');
 
 /** Told only that “I” is somebody else, the big brother spoke as the little one. */
@@ -185,6 +186,16 @@ const saysI = (read: string): boolean =>
   (read.replace(SPOKEN, ' ').match(/(?<![\p{L}\p{M}])I(?![\p{L}\p{M}])/gu) ?? []).length > 2;
 
 /* How they sound */
+
+type Sound = Exclude<Shape, 'animal' | 'bird' | 'being'>;
+
+/** Asked for a voice, 105B gave an old man's to a doctor in his thirties. It knows how old they are. */
+function soundOf({ is_like, age }: Pick<Described, 'is_like' | 'age'>): Sound {
+  const isShe = is_like === 'she';
+  if (age < 16) return isShe ? 'girl' : 'boy';
+  if (age < 60) return isShe ? 'woman' : 'man';
+  return isShe ? 'old_woman' : 'old_man';
+}
 
 /** Two of each, so that two men in a room are told apart. The Hindi one speaks every language of India. */
 const VOICES: Record<Sound, [Both, Both]> = {
