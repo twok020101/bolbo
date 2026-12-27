@@ -213,6 +213,11 @@ export const CASTS: Record<string, Cast> = {
     },
     Queen: { is: 'woman', hindi: 'रानी', voices: { en: 'simran_en_ads', hi: 'ishita_hi_ads' } },
     Princess: { is: 'woman', hindi: 'राजकुमारी', voices: { en: 'payal_en_edtech', hi: 'suhani_hi_social' } },
+    'Brahman’s Son': {
+      is: 'man',
+      hindi: 'ब्राह्मण का बेटा',
+      voices: { en: 'ojas_en_social', hi: 'vaibhav_hi_social' },
+    },
     Mother: { is: 'woman', hindi: 'माँ', voices: { en: 'aparna_en_companion', hi: 'roopa_hi_companion' } },
     Phatik: { is: 'man', hindi: 'फटिक', voices: { en: 'ojas_en_social', hi: 'vaibhav_hi_social' } },
     Makhan: { is: 'man', hindi: 'माखन', voices: { en: 'sunny_en_social', hi: 'kunal_hi_kids' } },
@@ -364,7 +369,17 @@ export const CASTS: Record<string, Cast> = {
     },
     ...OTHERS,
   },
+  'bade-bhai-sahab': BROTHERS,
   'bade-bhai-sahab-original': BROTHERS,
+  kabuliwala: {
+    Mini: { is: 'woman', hindi: 'मिनी', voices: { en: 'nupur_en_kids', hi: 'chhavi_hi_kids' } },
+    Rahmat: {
+      is: 'man',
+      hindi: 'रहमत',
+      voices: { en: 'ratan_hi_latenight_warm', hi: 'ratan_hi_latenight_warm' },
+    },
+    ...OTHERS,
+  },
 };
 
 /** Who talks, for the page. Only the books of our shelf know. */

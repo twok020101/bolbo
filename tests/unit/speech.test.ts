@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { type Chapter, sentencesOf } from '../../shared/book.ts';
 import { CASTS, nameOf } from '../../shared/casts.ts';
 import { LANGUAGES, type Language } from '../../shared/languages.ts';
+import { chapterOfPart } from '../../shared/retold.ts';
 import { speechIn } from '../../shared/speech.ts';
-import type { Guest } from '../../shared/story.ts';
+import type { Guest, Part } from '../../shared/story.ts';
 import { voiceFor } from '../../worker/make/narrator.ts';
 
 const speech = (...sentences: string[]) =>
@@ -53,6 +54,28 @@ describe('who talks in our books', () => {
     });
     expect(chapters.length).toBeGreaterThan(20);
     expect(wrong).toEqual([]);
+  });
+
+  it('is known too in what we retold, in both languages', () => {
+    const parts = import.meta.glob<Part>('../../stories/*/part-*.json', { eager: true });
+    const untold = Object.entries(parts).flatMap(([path, part]) =>
+      (['hi', 'en'] as const).flatMap((lang) =>
+        chapterOfPart(part, {}, lang).blocks.flatMap((block, i) => {
+          const speech = speechIn(sentencesOf(block));
+          const isKnown =
+            block.who?.length === speech.length &&
+            block.who.every((who) => CASTS[path.split('/')[3] ?? '']?.[who]);
+          return speech.length > 0 && !isKnown ? `${path} ${lang} ${i}` : [];
+        }),
+      ),
+    );
+    // What the little brother only thinks, and a joke that is told about a word.
+    expect(untold).toEqual([
+      '../../stories/bade-bhai-sahab/part-2.json hi 1',
+      '../../stories/bade-bhai-sahab/part-2.json en 1',
+      '../../stories/kabuliwala/part-1.json hi 5',
+      '../../stories/kabuliwala/part-1.json en 5',
+    ]);
   });
 
   it('is heard: in the own language of a book nobody shares a voice with its narrator', () => {

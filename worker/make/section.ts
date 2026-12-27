@@ -45,7 +45,8 @@ export async function retoldText(
   const book = await bookFor(env, me, id);
   const part = book && sectionOf(book, n) && retoldOf(id, n);
   if (!part) return;
-  return { book, n, from: [0, 0], blocks: chapterOfPart(part, {}, lang).blocks.map(sentencesOf) };
+  const { blocks } = chapterOfPart(part, {}, lang);
+  return { book, n, from: [0, 0], blocks: blocks.map(sentencesOf), who: blocks.map((block) => block.who) };
 }
 
 /** Undefined when that sentence isn't in this section. */

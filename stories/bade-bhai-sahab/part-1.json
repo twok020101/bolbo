@@ -27,6 +27,10 @@
       "Then the yearly exams come. The results are read out."
     ]
   },
+  "who": {
+    "3": ["Elder brother"],
+    "4": ["Elder brother"]
+  },
   "last": {
     "hi": "हम दोनों में से एक फ़ेल हो गया।",
     "en": "One of us has failed."

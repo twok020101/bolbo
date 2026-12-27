@@ -47,7 +47,7 @@ function toldBy(text: string, [from, to]: Piece, cast: Cast): string | undefined
   const names = Object.entries(cast).flatMap(([name, { hindi }]) =>
     [name, ...(ALSO[name] ?? []), hindi].filter(Boolean),
   );
-  const any = `(?:the |his |her |poor |old |Mr\\. )*(${names.join('|')})`;
+  const any = `(?:the |his |her |poor |old |Mr\\. )*(${names.join('|')})(?!’s)`;
   const before = text.slice(0, from);
   const after = text.slice(to).split('“')[0] ?? '';
   const named =

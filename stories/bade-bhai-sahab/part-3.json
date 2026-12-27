@@ -31,6 +31,11 @@
       "And he runs for the hostel as fast as he can."
     ]
   },
+  "who": {
+    "1": ["Elder brother"],
+    "3": ["Elder brother"],
+    "6": ["Elder brother"]
+  },
   "last": {
     "hi": "मैं पीछे-पीछे दौड़ रहा हूँ।",
     "en": "I run behind him."
