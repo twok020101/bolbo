@@ -38,6 +38,9 @@ export type Section = {
 /** The number of the block in a chapter, and of the sentence in that block. Both from 0. */
 export type Spot = [block: number, sentence: number];
 
+/** A letter in a chapter: its block, its sentence in that block, and its place in that sentence. */
+export type Point = [block: number, sentence: number, letter: number];
+
 export type Block = {
   /**
    * A paragraph, a small heading, a quotation, a verse, a pause between two scenes, or a picture we don't show.
@@ -50,6 +53,11 @@ export type Block = {
   s?: number[];
   /** In italics: from and to, in `t`. */
   em?: [from: number, to: number][];
+  /**
+   * Who says each piece of speech in it, in order, for a voice that reads aloud. '' for someone who has no voice of their
+   * own in this book. `scripts/who-speaks.ts` writes it.
+   */
+  who?: string[];
   /** Harder words, and an easier one for each. */
   words?: [from: number, to: number, meaning: string][];
   /** What the writer put at the foot of the page: the mark, and the text. */
@@ -87,6 +95,9 @@ export const sectionsIn = (book: Pick<Book, 'sections'>, chapter: number): Secti
 
 /** Below 0 when `a` comes first. */
 export const compareSpots = (a: Spot, b: Spot): number => a[0] - b[0] || a[1] - b[1];
+
+export const comparePoints = (a: Point, b: Point): number =>
+  compareSpots([a[0], a[1]], [b[0], b[1]]) || a[2] - b[2];
 
 /** The section that this place in a chapter belongs to. */
 export const sectionAt = (book: Book, chapter: number, spot: Spot): Section | undefined =>

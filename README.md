@@ -18,7 +18,11 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 ## How it works
 
-1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. Or photograph the pages of a paper book: Sarvam reads them, in any of the 11 languages, and they become a book here. You turn leaves of paper, two pages at a time on a laptop. Tap a word to see what it means, drag over words to highlight or translate them, leave a bookmark, or read the whole page in another language. Tap Listen and a Sarvam voice reads to you, in any of them: each word lights up as it is said, and the pages turn by themselves. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of seven books, bring your own EPUB, or photograph the pages of a paper book, which Sarvam then reads. You turn leaves of paper, two pages at a time on a laptop. A book is cut into sections, and each one ends with your turn.
+   - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
+   - Read the whole page in any of the 11 languages.
+   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. Alice, the Hatter, Holmes and everyone else who talks in our books has a voice of their own.
+   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -123,6 +127,8 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
 | `node --env-file=.env scripts/try-pages.ts <folder> [language] [section] [x10]` | Translates five sections of the books with the real Sarvam, as the app does, and counts what went wrong. Costs about Rs 6 for every language, or name a few, a section such as `alice-102`, or how many times |
 | `node --env-file=.env scripts/try-aloud.ts <folder> [language] [section] [x8] [voice=…]` | Reads the start of a section aloud with the real Sarvam and compares when each word lights up with when Saaras hears it. Needs ffmpeg or a Mac. About Rs 2 for a language |
+| `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |
+| `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |
 | `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |

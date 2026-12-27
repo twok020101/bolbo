@@ -2,7 +2,9 @@ import {
   type Block,
   type Book,
   chapterOf,
+  comparePoints,
   nextSection,
+  type Point,
   type Spot,
   sectionAt,
   sectionOf,
@@ -15,7 +17,7 @@ import { sharedAudio } from '../stage/player.ts';
 import { type Why, whyOf } from '../wait.ts';
 import { withBook } from './sent.ts';
 import { endOf, slicesOf } from './slices.ts';
-import { comparePoints, type Point, type Stretch, spotOf } from './taken.ts';
+import { type Stretch, spotOf } from './taken.ts';
 import { heardIn, timesOf, wordsOf } from './timing.ts';
 
 /**
@@ -23,8 +25,11 @@ import { heardIn, timesOf, wordsOf } from './timing.ts';
  * other, so it begins at once, and always has the next one ready.
  */
 
-/** A word and its sentence, and the second in its clip at which it is said. */
-export type Said = { word: Stretch; sentence: Stretch; s: number };
+/**
+ * A word, and its sentence or as much of it as one voice says, and the second in its clip at which it is said. `who` as
+ * in `Block`: nobody for the narrator.
+ */
+export type Said = { word: Stretch; sentence: Stretch; who?: string | undefined; s: number };
 type Clip = { url: string; said: Said[] };
 
 /** Nothing: nobody listens. */
@@ -44,6 +49,8 @@ type Place = { n: number; i: number };
 const [REST, PARAGRAPH] = [0.12, 0.45];
 /** An eye wants the word a little before the ear. In seconds. */
 const EARLY = 0.06;
+/** So many breaths are asked for before they are needed. In a talk each is short. */
+const AHEAD = 3;
 /** Where a word begins is not known exactly, so a voice that starts there starts a little before it. In seconds. */
 const LEAD = 0.1;
 /** Of Sarvam's sound, so that it need not be worked out again. */
@@ -78,12 +85,15 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
     if (!section) return [];
     const slices = slicesOf(blocks(), section.from, endOf(book, section, blocks()));
     return breathsOf(
-      slices.flatMap(({ block, at, sentences }) => {
-        const all = sentencesOf(block);
-        return sentences.map((s) => ({ at: [at, s] as Spot, text: all[s] ?? '' }));
-      }),
+      slices.map(({ block, at, sentences: [first = 0, ...others] }) => ({
+        at: [at, first],
+        sentences: sentencesOf(block).slice(first, first + others.length + 1),
+        who: block.who,
+      })),
     );
   };
+
+  const blockOf = ({ n, i }: Place) => breathsIn(n)[i]?.pieces[0]?.at[0];
 
   /** Undefined where the section ends and it is their turn. */
   const following = ({ n, i }: Place): Place | undefined => {
@@ -103,8 +113,8 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
     return known;
   };
   const load = async (n: number, breath: Breath): Promise<Clip> => {
-    const [block, sentence] = breath.from;
-    const mp3 = await withBook(book, chapter, () => api.aloud(book.id, n, { block, sentence, lang }));
+    const [block, sentence, letter] = breath.pieces[0]?.at ?? [0, 0, 0];
+    const mp3 = await withBook(book, chapter, () => api.aloud(book.id, n, { block, sentence, letter, lang }));
     return { url: URL.createObjectURL(mp3), said: await saidIn(mp3, breath) };
   };
 
@@ -165,8 +175,8 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
       if (mine !== run) return;
       set('on');
       tick();
-      const after = following(next);
-      if (after) clipOf(after).catch(() => undefined); // they are told when they get there
+      for (let i = 0, after = following(next); after && i < AHEAD; i++, after = following(after))
+        clipOf(after).catch(() => undefined); // they are told when they get there
     } catch (error) {
       if (mine !== run) return;
       // The phone wants a tap first, or something else has the sound.
@@ -185,7 +195,7 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
       if (last) on.end([last[0], last[1]]);
       return;
     }
-    const isNew = breathsIn(place.n)[place.i]?.to[0] !== breathsIn(next.n)[next.i]?.from[0];
+    const isNew = blockOf(place) !== blockOf(next);
     run++;
     const mine = run;
     place = next;
@@ -236,7 +246,7 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
       audio.addEventListener('ended', onEnded);
       audio.addEventListener('pause', onPause);
       document.addEventListener('visibilitychange', onSeen);
-      const i = breathAt(breathsIn(section.n), spot);
+      const i = breathAt(breathsIn(section.n), point);
       const next = i < 0 ? following({ n: section.n, i: Number.MAX_SAFE_INTEGER - 1 }) : { n: section.n, i };
       if (next) void read(next, point);
       else on.end(spot);
@@ -252,18 +262,23 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
 }
 
 /** Every word of a breath, and when it is said. */
-async function saidIn(mp3: Blob, { sentences }: Breath): Promise<Said[]> {
+async function saidIn(mp3: Blob, { who, pieces }: Breath): Promise<Said[]> {
   const sound = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await mp3.arrayBuffer());
-  const words = sentences.flatMap(({ at: [block, sentence], text }) =>
-    wordsOf(text).map((word) => ({
+  const words = pieces.flatMap(({ at: [block, sentence, start], text }) => {
+    const stretch = (from: number, to: number): Stretch => ({
+      from: [block, sentence, start + from],
+      to: [block, sentence, start + to],
+    });
+    const whole = stretch(text.length - text.trimStart().length, text.trimEnd().length);
+    return wordsOf(text).map((word) => ({
       text: word.text,
-      word: { from: [block, sentence, word.from], to: [block, sentence, word.from + word.text.length] },
-      sentence: { from: [block, sentence, 0], to: [block, sentence, text.trimEnd().length] },
-    })),
-  ) satisfies { text: string; word: Stretch; sentence: Stretch }[];
+      word: stretch(word.from, word.from + word.text.length),
+      sentence: whole,
+    }));
+  });
   const times = timesOf(
     words.map(({ text }) => text),
     heardIn(sound.getChannelData(0), RATE),
   );
-  return words.map(({ word, sentence }, i) => ({ word, sentence, s: times[i] ?? 0 }));
+  return words.map(({ word, sentence }, i) => ({ word, sentence, who, s: times[i] ?? 0 }));
 }

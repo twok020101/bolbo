@@ -26,7 +26,7 @@ export function stand(a: Actor, ...inside: Node[]): HTMLElement {
   // Square, until a picture says otherwise.
   puppet.style.aspectRatio = '1';
   if (a.top === undefined) puppet.style.bottom = `calc(var(--fl, 20cqh) + ${(a.y ?? 18) - 20}cqh)`;
-  else puppet.style.top = `max(${a.top}%, var(--tl, 0px))`;
+  else puppet.style.top = `max(${a.top}%, var(--hang, var(--tl, 0px)))`;
   return puppet;
 }
 

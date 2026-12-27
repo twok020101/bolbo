@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from './test.ts';
 
 /** Opens the stage's test page. A film is 'sample', 'family', or a scene such as '2/kites'. */
 async function open(page: Page, film: string) {

@@ -1,8 +1,8 @@
-import { expect, type Page, test } from '@playwright/test';
 import { CONSENT } from '../../shared/consent.ts';
 import { TYPED_LETTERS } from '../../shared/limits.ts';
 import { words } from '../../web/words.ts';
 import { speaking } from './made-up-voice.ts';
+import { expect, type Page, test } from './test.ts';
 
 test.use({ launchOptions: { args: speaking({ talk: 5, pause: 5 }, { talk: 5 }) }, locale: 'en-IN' });
 

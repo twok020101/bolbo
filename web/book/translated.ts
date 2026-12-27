@@ -61,8 +61,9 @@ export function translatedBlocks(blocks: Block[], sections: TranslatedSection[])
       length += sentence.length;
       return length - sentence.length;
     });
-    const { k, art, notes } = block;
-    return { k, t: sentences.join(''), s, ...(art && { art }), ...(notes && { notes }) };
+    const { k, art, notes, who } = block;
+    const beside = { ...(art && { art }), ...(notes && { notes }), ...(who && { who }) };
+    return { k, t: sentences.join(''), s, ...beside };
   });
 }
 

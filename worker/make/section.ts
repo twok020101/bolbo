@@ -6,7 +6,14 @@ import { bookFor, loadChapter, retoldOf } from '../stories.ts';
 import { textOf } from './lines.ts';
 
 /** A section with its text: the sentences of each block, the first of which is at `from` in its chapter. */
-export type SectionText = { book: Book; n: number; from: Spot; blocks: string[][] };
+export type SectionText = {
+  book: Book;
+  n: number;
+  from: Spot;
+  blocks: string[][];
+  /** For each block, who talks in it. */
+  who?: (string[] | undefined)[];
+};
 
 /**
  * Undefined when `me` may not open that book, when it has no such section, or no text in one language that the others
@@ -23,7 +30,8 @@ export async function sectionText(
   if (!section) return;
   const chapter = await loadChapter(env, id, chapterOf(n));
   if (!chapter) return;
-  return { book, n, from: section.from, blocks: textOf(book, section, chapter) };
+  const who = chapter.blocks.slice(section.from[0]).map((block) => block.who);
+  return { book, n, from: section.from, blocks: textOf(book, section, chapter), who };
 }
 
 /** The same for a page of what we retold, as it stands there in `lang`. */

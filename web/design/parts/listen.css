@@ -1,12 +1,15 @@
 /* Below the page, where a thumb is: a voice reads it aloud. */
 .b-listen {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  align-items: center;
   gap: 4px;
+  min-width: 0;
   margin-left: -12px;
 }
 .b-foot .b-listen button {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   min-width: 44px;
@@ -29,6 +32,15 @@
   border-color: transparent;
   font-weight: 700;
 }
+/* Whoever talks in the story now. Tall enough for the signs above a Hindi letter. */
+.b-listen .who {
+  overflow: hidden;
+  padding: 6px 0 6px 4px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
 .b-listen .b-icon {
   margin-top: -2px;
 }
@@ -41,13 +53,26 @@
     opacity: 0.25;
   }
 }
+/* A name comes and goes in the middle of a paragraph, and nothing beside it moves. */
+.b-listen:has(.pace) {
+  flex: 0 0 340px;
+}
 /* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
-@container (max-width: 460px) {
+@container (max-width: 899px) or (max-height: 440px) {
+  .b-listen:has(.pace) {
+    flex: 0 1 auto;
+  }
   .b-listen:has(.pace) ~ [role="status"] {
     position: absolute;
     visibility: hidden;
   }
   .b-listen:has(.pace) ~ .page {
     margin-left: auto;
+  }
+}
+/* Large text: a name would lose all but its first letter. */
+@container (max-width: 240px) {
+  .b-listen .who {
+    display: none;
   }
 }

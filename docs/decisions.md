@@ -54,7 +54,7 @@ flowchart LR
 | A section of it is told for the first time | The server prepares only that section, in 7 to 8 s (26 December, before people were asked for at the same time as the kind): 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. The second and third man of a book wear other colours than the first, and someone who leads two scenes in a row changes their pose, or at least how they move. No picture is paid for |
 | It is read | The last place, the highlights and the bookmarks stay on the phone. The address follows the page, and one press of back is the shelf |
 | Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
-| A voice reads it | One breath at a time: a sentence, or a few short ones of the same paragraph. The phone sends the place where it begins and the language of the page, Bulbul says it in about a second, and it is kept for everyone. Meanwhile the phone asks for the next one. Bulbul doesn't say when each word comes, so the phone works it out from the sound: the voice rests at commas and full stops, and between two rests longer words take longer. The voice stops where it is their turn to tell |
+| A voice reads it | One breath at a time: a sentence, a few short ones of the same paragraph, or a part of a long one, so that the first word doesn't keep them waiting. The phone sends the place where it begins and the language of the page, Bulbul says it in about a second, and it is kept for everyone. Meanwhile the phone asks for the next one. Bulbul doesn't say when each word comes, so the phone works it out from the sound: the voice rests at commas and full stops, and between two rests longer words take longer. **Whoever talks in the story has a voice of their own**: a breath ends where another voice begins, also inside a sentence. Who says each line is in the chapter's file (`who`), found once by `scripts/who-speaks.ts`: what the book says itself (“said the Hatter”) counts, and 105B is asked about the rest, one name for a paragraph. In a language where Sarvam has no voice for that character, every woman and every man of the book share one. The narrator reads the rest, all of an own book, and a paragraph whose translation has other quotation marks. The voice stops where it is their turn to tell |
 | A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
 
 **A book that someone brought**
@@ -155,7 +155,7 @@ flowchart LR
    | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
    | Videos that speak another language, about Rs 2 to 5 each | Rs 200 | Rs 450 |
-   | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 80 | Rs 250 |
+   | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 150 | Rs 400 |
    | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
@@ -251,10 +251,11 @@ worker/                   runs on Cloudflare
 shared/                   telling.ts  story.ts  api.ts  admin.ts  cut.ts  limits.ts  consent.ts  languages.ts
                           retold.ts (makes the pages of what we retold from part-N.json)
                           book.ts (the format)  sections.ts  sentences.ts (where they end)  upload.ts (limits)
+                          for a voice that reads: speech (where someone talks)  breaths  casts (who has which voice)
                           sample-telling.json  sample-voice.mp3 (computer voice)
 stories/<name>/
   book.json               title, author, chapters and sections; which sections can be told
-  chapter-1.json          the text of a whole book, in blocks and sentences
+  chapter-1.json          the text of a whole book, in blocks and sentences, and who says what
   part-1.json             what we retold: text in two languages, and what a telling needs
   cue-101.json            what a telling needs in a whole book: start, question, names, scenes, key words
   people.json             who is in a whole book, and how they look
@@ -268,7 +269,8 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-p
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-languages.ts  try-pages.ts  try-looks.ts  try-cast.ts  draw-people.ts,
+                          try-ai.ts  try-languages.ts  try-pages.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
+                          try-cast.ts  draw-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
@@ -291,7 +293,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How a leaf turns | `web/book/flip.ts` folds it, `web/design/parts/flip.css` has its light and shadow, `web/screens/pages.ts` says when |
 | The card at a word, and highlights | `web/screens/word-card.tsx`; `web/book/bands.ts` paints them |
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
-| A voice that reads | `web/book/aloud.ts` plays it, `web/book/timing.ts` finds each word in the sound, `web/screens/listen.ts` lights it up and turns the page. `shared/breaths.ts` cuts the text, `worker/make/aloud.ts` has it said, and the voices are in `worker/make/narrator.ts`. Run `scripts/try-aloud.ts` before another voice goes live |
+| A voice that reads | `web/book/aloud.ts` plays it, `web/book/timing.ts` finds each word in the sound, `web/screens/listen.ts` lights it up and turns the page. `shared/speech.ts` finds where someone talks, `shared/breaths.ts` cuts the text, `worker/make/aloud.ts` has it said. The voices of the characters are in `shared/casts.ts`, the others in `worker/make/narrator.ts`. A wrong speaker can be put right by hand in `who` in `chapter-N.json`. Run `scripts/try-aloud.ts` before another voice goes live |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. The question is `howToSayIt` in `worker/prompts.ts`. Run `scripts/try-pages.ts` before a change of it goes live, because the tests can't see what Sarvam makes of it |

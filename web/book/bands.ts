@@ -1,6 +1,7 @@
+import { comparePoints } from '../../shared/book.ts';
 import { textsIn } from './hands.ts';
 import type { Colour } from './kept.ts';
-import { comparePoints, type Stretch } from './taken.ts';
+import type { Stretch } from './taken.ts';
 
 /** What is painted behind the words: highlights, and what someone has taken. */
 

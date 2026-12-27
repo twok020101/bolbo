@@ -1,7 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
 import { words } from '../../web/words.ts';
 import { turnTo } from './hands.ts';
 import { speaking } from './made-up-voice.ts';
+import { expect, type Page, test } from './test.ts';
 
 /** Talking with someone from a book, at the end of a section. */
 

@@ -44,7 +44,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 
 `shared/book.ts` has the types. What other code relies on:
 
-- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a highlight, a bookmark and a translation are tied to. A highlight can begin and end at a letter: it also has `letter` and `to`, which is `[block, sentence, letter]`, and a `colour`. Without them it is the whole sentence, in the first colour. Page numbers are never kept.
+- **A chapter is a list of blocks, and a block a list of sentences.** A place in a book is `[block, sentence]`, and that is what a page, a highlight, a bookmark and a translation are tied to. A highlight can begin and end at a letter: it also has `letter` and `to`, which is `[block, sentence, letter]`, and a `colour`. Without them it is the whole sentence, in the first colour. Page numbers are never kept. A block with speech in it can have `who`: a name from `shared/casts.ts` for each piece that `speechIn` finds, in order, and `''` for the narrator. If the number is another one, the whole block is the narrator's.
 - **A section's number is chapter x 100 + 1, 2, 3.** What we retold has 1, 2, 3. It is `part` in addresses and in D1. A section that someone has told is never given another number or another end.
 - **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
@@ -73,7 +73,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
 | `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang, page?}`. What the word means there, in a few words of `lang`. `page` is the language of the page it was tapped on, needed when that isn't the book's own. Kept like a translation |
-| `POST /api/books/:id/sections/:n/aloud` | me | `{block, sentence, lang}`. The breath that begins there on a page in `lang`, as an MP3. 404 when none begins there: `shared/breaths.ts` says where they do. Made once for everyone, then read from R2 |
+| `POST /api/books/:id/sections/:n/aloud` | me | `{block, sentence, letter?, lang}`. The breath that begins there on a page in `lang`, as an MP3. 404 when none begins there: `shared/breaths.ts` says where they do. Made once for everyone, then read from R2 |
 | `POST /api/books` | me | Starts an upload, or goes on with it: id, title, author, language, chapters and sections, 300 KB at most. Returns the book and `has`, the chapters that are there. `books` when they have three already |
 | `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
 | `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |
@@ -114,7 +114,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | New people; uploads, photos of pages among them; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | Turns of talks with someone from a book, heard or answered | 60 each minute from one network |
-| Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 80 a day and Rs 250 in all |
+| Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 150 a day and Rs 400 in all |
 | A paper book | 10 photos |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |

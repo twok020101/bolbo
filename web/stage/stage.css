@@ -2,7 +2,8 @@
  * The puppet stage. A screen may set these for the `.b-stage` inside it, as px or cqh, never as %:
  *   --fl   height of the floor, where the words are
  *   --cap  distance of the words from the bottom
- *   --tl   things that hang from the top stay clear of this much, such as the teller's name
+ *   --tl   the room that is kept free at the top, such as for the teller's name
+ *   --hang things that hang from the top stay clear of this much, --tl without it
  */
 .b-stage {
   position: relative;

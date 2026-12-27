@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import './byline.css';
 
 type Props = {
@@ -11,16 +12,29 @@ type Props = {
   children?: ComponentChildren;
 };
 
-/** Who is telling, on an ink plate over the video. */
-export const Byline = ({ name, what, notes = [], children }: Props) => (
-  <div class="b-byline">
-    <div class="who">
-      <b>{name}</b>
-      <span>{what}</span>
-      {notes.map((note) => (
-        <small key={note}>{note}</small>
-      ))}
+/** Who is telling, on an ink plate over the video. `--plate`, on what it lies on, is how far down it reaches. */
+export function Byline({ name, what, notes = [], children }: Props) {
+  const plate = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const it = plate.current;
+    const under = it?.parentElement;
+    if (!it || !under) return;
+    const measured = new ResizeObserver(() =>
+      under.style.setProperty('--plate', `${it.offsetTop + it.offsetHeight}px`),
+    );
+    measured.observe(it);
+    return () => measured.disconnect();
+  }, []);
+  return (
+    <div class="b-byline" ref={plate}>
+      <div class="who">
+        <b>{name}</b>
+        <span>{what}</span>
+        {notes.map((note) => (
+          <small key={note}>{note}</small>
+        ))}
+      </div>
+      {children}
     </div>
-    {children}
-  </div>
-);
+  );
+}

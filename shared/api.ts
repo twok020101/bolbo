@@ -129,7 +129,10 @@ export type AskWord = {
 export type WordMeaning = { meaning: string };
 
 /** What a voice should read: the breath that begins at this place, on a page in this language. */
-export type AskAloud = Omit<AskWord, 'word' | 'page'>;
+export type AskAloud = Omit<AskWord, 'word' | 'page'> & {
+  /** Of that sentence, where another voice begins inside it. Otherwise 0. */
+  letter?: number;
+};
 /** One line of a talk with someone from a book. `me` is the reader. */
 export type Talked = { by: 'me' | 'them'; text: string };
 /** What was said until now, the oldest first. Empty when they have only sat down. */

@@ -1,4 +1,3 @@
-import { type APIRequestContext, expect, type Page, request, test } from '@playwright/test';
 import { ADMIN_KEY } from '../../playwright.config.ts';
 import type { MyBook, TellingView } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
@@ -6,6 +5,7 @@ import { words } from '../../web/words.ts';
 import { Finger, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
 import { speaking } from './made-up-voice.ts';
+import { type APIRequestContext, expect, type Page, request, test } from './test.ts';
 
 /** A reader tells a section of a book they brought themselves. */
 
@@ -324,8 +324,6 @@ test('after “Delete everything” they are asked again', async ({ page }) => {
 });
 
 test('three books are enough, but those that this phone has lost make way', async ({ page }) => {
-  // From another network than the tests above, which have sent as many books as one may in a minute.
-  await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '192.0.2.7' });
   await bring(page);
   const lost = Array.from({ length: 3 }, () => `u_${crypto.randomUUID().replaceAll('-', '')}`);
   await page.evaluate(async (ids) => {

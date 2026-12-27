@@ -1,6 +1,7 @@
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Block, type Book, type Section, sectionAt } from '../../shared/book.ts';
+import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
 import { api } from '../api.ts';
 import { keepWord } from '../book/again.ts';
 import { boxesOf } from '../book/bands.ts';
@@ -13,7 +14,7 @@ import { Button, Pair } from '../design/parts/buttons.tsx';
 import type { Consent } from '../design/parts/consent.tsx';
 import { Icon } from '../design/parts/icons.tsx';
 import '../design/parts/word-card.css';
-import { useLang } from '../session.ts';
+import { setAlso, useAlso, useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
 import { useWork } from '../wait.ts';
 import { words } from '../words.ts';
@@ -55,9 +56,10 @@ export function WordCard(props: Props) {
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
   const fromHere = onListen && (
-    <button type="button" class="from-here" onClick={onListen}>
+    <button type="button" class="from-here" aria-label={read.fromHere} onClick={onListen}>
       <Icon is="listen" isFull />
-      {read.fromHere}
+      <span>{read.fromHere}</span>
+      <span class="short">{read.listen}</span>
     </button>
   );
   return (
@@ -94,9 +96,11 @@ export function WordCard(props: Props) {
 }
 
 /** Between the card and what it is about, and the room it likes to have. In pixels. */
-const [AWAY, ENOUGH] = [12, 250];
+const [AWAY, ENOUGH] = [12, 290];
 /** Of the words, at most. */
 const LINE = 50;
+/** Below the last thing on the card, at most. */
+const EDGE = 16;
 /** Between the card and the side of the page. */
 const SIDE = 8;
 
@@ -138,11 +142,30 @@ function Card({ label, taken, paper, sheet, laid, onLost, children }: CardProps)
     style.top = isBelow ? `${page.height - room}px` : 'auto';
     style.bottom = isBelow ? 'auto' : `${page.height - room}px`;
     card.current.dataset.at = isBelow ? 'below' : 'above';
+    card.current.toggleAttribute('data-tight', room < ENOUGH);
     style.setProperty('--tip', `${Math.max(16, Math.min(width - 16, middle - from))}px`);
   }, [taken, laid]);
+
+  // Nothing else on a phone shows that a card goes on.
+  const inside = useRef<HTMLDivElement>(null);
+  const [isMore, setMore] = useState(false);
+  const look = () => {
+    const { scrollHeight = 0, scrollTop = 0, clientHeight = 0 } = inside.current ?? {};
+    setMore(scrollHeight - scrollTop - clientHeight > EDGE);
+  };
+  useLayoutEffect(look, [taken, laid]);
+  useEffect(() => {
+    if (!inside.current) return;
+    const watcher = new MutationObserver(look);
+    watcher.observe(inside.current, { childList: true, characterData: true, subtree: true });
+    return () => watcher.disconnect();
+  }, []);
   return (
     <aside class="b-card-word" ref={card} aria-label={label}>
-      <div class="inside">{children}</div>
+      <div class="inside" ref={inside} onScroll={look}>
+        {children}
+      </div>
+      {isMore && <span class="more" />}
     </aside>
   );
 }
@@ -159,31 +182,80 @@ const meanings = new Map<string, string>();
 
 type MeaningProps = Asked & { word: Word; children: ComponentChildren };
 
-function Meaning({ word: { word, letter, from, to }, children, ...asked }: MeaningProps) {
+/** In the language of the app, and in one more if they have chosen it. */
+function Meaning({ word, children, ...asked }: MeaningProps) {
   const own = useLang();
-  const { read, trouble } = words[own];
+  const also = useAlso();
+  const { read } = words[own];
+  const [isKnown, setKnown] = useState(() => isSent(asked.book));
+  const second = also === own ? undefined : also;
+  return (
+    <div class="meaning">
+      <div class="top">
+        <strong lang={asked.lang}>{word.word}</strong>
+        {children}
+      </div>
+      <InLanguage key={own} {...asked} word={word} to={own} onFound={() => setKnown(true)} />
+      {isKnown && (
+        <div class="also">
+          <label>
+            <span lang={second}>{second ? LANGUAGES[second].own : read.also}</span>
+            <select
+              aria-label={read.also}
+              value={second ?? ''}
+              onChange={({ currentTarget: { value } }) => setAlso(isLanguage(value) ? value : undefined)}
+            >
+              <option value="">{second ? '–' : read.also}</option>
+              {(Object.keys(LANGUAGES) as Language[])
+                .filter((lang) => lang !== own)
+                .map((lang) => (
+                  <option key={lang} value={lang} lang={lang}>
+                    {LANGUAGES[lang].own}
+                  </option>
+                ))}
+            </select>
+          </label>
+          {second && <InLanguage key={second} {...asked} word={word} to={second} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** `onFound` only for the language of the app. */
+type InLanguageProps = Asked & { word: Word; to: Language; onFound?: () => void };
+
+function InLanguage({ word: { word, letter, from, to: end }, to, onFound, ...asked }: InLanguageProps) {
+  const { read, trouble } = words[useLang()];
   const { book, chapter, blocks, lang, first } = asked;
-  const n = sectionWith(asked, { from, to });
-  const name = [book.id, n, lang, from, own].join(' ');
-  // What we retold brings the meaning of its harder words.
-  const known = meaningAt(blocks[from[0]], from[1], letter) ?? meanings.get(name);
+  const n = sectionWith(asked, { from, to: end });
+  const name = [book.id, n, lang, from, to].join(' ');
+  // What we retold brings the meaning of its harder words, in its own language.
+  const told = onFound && meaningAt(blocks[from[0]], from[1], letter);
+  const known = told ?? meanings.get(name);
   const [meaning, setMeaning] = useState(known);
   const asking = useWork();
   const isOffline = useWaiting();
   const find = () =>
-    asking.run(async () => {
-      const [block, sentence] = from;
-      const answer = await withBook(book, chapter, () =>
-        api.meaning(book.id, n, { block, sentence, word, lang: own, page: lang }),
-      );
-      meanings.set(name, answer.meaning);
-      return answer.meaning;
-    }, setMeaning);
+    asking.run(
+      async () => {
+        const [block, sentence] = from;
+        const answer = await withBook(book, chapter, () =>
+          api.meaning(book.id, n, { block, sentence, word, lang: to, page: lang }),
+        );
+        meanings.set(name, answer.meaning);
+        return answer.meaning;
+      },
+      (found) => {
+        setMeaning(found);
+        onFound?.();
+      },
+    );
 
-  // It comes back on another day.
+  // It comes back on another day, in the language of the app.
   useEffect(() => {
-    if (!meaning) return;
-    const sentence = textOf(blocks, wholeSentences({ from, to }));
+    if (!meaning || !onFound) return;
+    const sentence = textOf(blocks, wholeSentences({ from, to: end }));
     keepWord(book.id, { word, sentence, lang, meaning });
   }, [meaning]);
 
@@ -195,14 +267,10 @@ function Meaning({ word: { word, letter, from, to }, children, ...asked }: Meani
   }, []);
 
   return (
-    <div class="meaning">
-      <div class="top">
-        <strong lang={lang}>{word}</strong>
-        {children}
-      </div>
+    <>
       <div role="status">
         {meaning ? (
-          <p lang={own}>{meaning}</p>
+          <p lang={told ? lang : to}>{meaning}</p>
         ) : asking.why ? (
           <p>{trouble[asking.why].join(' ')}</p>
         ) : isOffline ? (
@@ -214,7 +282,7 @@ function Meaning({ word: { word, letter, from, to }, children, ...asked }: Meani
       {!meaning && !isFree && !asking.busy && (
         <Button onClick={() => first(() => void find())}>{read.meaning(word)}</Button>
       )}
-    </div>
+    </>
   );
 }
 

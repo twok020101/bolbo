@@ -1,10 +1,10 @@
-import { expect, type Page, test } from '@playwright/test';
 import type { TellingView } from '../../shared/api.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
-import { Finger, isSeen, turnTo } from './hands.ts';
+import { Finger, isSeen, middleOf, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
+import { expect, type Page, test } from './test.ts';
 
 const { read: say, places, trouble, part } = words.en;
 
@@ -448,6 +448,58 @@ test('a tap on a word says what it means, and its sentence can be read in anothe
   await page.route('**/sections/*/word', (route) => route.abort());
   await word.tap({ position: { x: 120, y: 8 } });
   await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+});
+
+test('a word is explained in one more language, for every word from then on', async ({ page }) => {
+  await open(page, 'alice/101');
+  const line = page.getByText('Alice was beginning to get very tired');
+  await line.tap({ position: { x: 120, y: 8 } });
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+  const also = card(page).getByRole('combobox', { name: say.also });
+  await expect(also.getByRole('option')).toHaveCount(Object.keys(LANGUAGES).length);
+  await also.selectOption({ label: 'தமிழ்' });
+  const inTamil = card(page).locator('p[lang="ta"]');
+  await expect(inTamil).toHaveText(/^[\p{Script=Tamil} ]+$/u);
+  await expect(card(page).locator('p[lang="en"]')).toBeVisible();
+
+  await page.reload();
+  await line.tap({ position: { x: 20, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
+  await expect(inTamil).toHaveText(/^[\p{Script=Tamil} ]+$/u);
+  await also.selectOption('');
+  await expect(inTamil).toBeHidden();
+});
+
+test('everything on the card of a word is in sight in the middle of a phone, or an arrow shows there is more', async ({
+  page,
+}) => {
+  await page.route('**/word', (route) =>
+    route.fulfill({
+      json: {
+        meaning:
+          { ta: 'ஒரு முறை விரைவாக உள்ளே எட்டிப் பார்த்தாள்' }[route.request().postDataJSON().lang as 'ta'] ??
+          'a very quick look at something',
+      },
+    }),
+  );
+  await page.addInitScript(() => localStorage.setItem('bolbo-also', 'ta'));
+  // An iPhone 16 with the bars of Safari.
+  await page.setViewportSize({ width: 393, height: 659 });
+  await open(page, 'alice/101');
+  const line = page.getByText('Alice was beginning to get very tired');
+  await line.tap({ position: { x: 120, y: 100 } });
+  await expect(card(page).locator('p[lang="ta"]')).toBeInViewport({ ratio: 1 });
+  await expect(button(page, say.whole)).toBeInViewport({ ratio: 1 });
+  await expect(card(page).locator('.more')).toBeHidden();
+
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 734, height: 290 });
+  await expect.poll(async () => (await middleOf(line, 'bank'))[0]).toBeLessThan(734);
+  await page.touchscreen.tap(...(await middleOf(line, 'bank')));
+  await expect(card(page).locator('p[lang="ta"]')).toBeInViewport({ ratio: 1 });
+  await expect(card(page).locator('.more')).toBeVisible();
+  await button(page, say.whole).scrollIntoViewIfNeeded();
+  await expect(card(page).locator('.more')).toBeHidden();
 });
 
 test('the first page that someone opens says how it works, once', async ({ page }) => {
