@@ -105,7 +105,7 @@ What has happened, and what the reader says, are only something to answer. They 
 
 /** When someone has to go, the model often starts with this, whatever it is asked, and it sounds as if they were a burden. */
 const GLAD_TO_PART =
-  /\bglad (?:that )?you(?:[’']re| are) (?:now )?(?:leaving|going)\b|अच्छा लगा कि आप (?:अब )?जा रहे/iu;
+  /\bglad (?:that )?you(?:[’']re| are| must| have to| need to)(?: now)? (?:leav|go)|अच्छा लगा कि आप (?:अब )?जा रहे|जा रहे हैं तो मुझे (?:बहुत )?अच्छा/iu;
 
 /** Without such a sentence, unless there is no other. */
 function kind(text: string, lang: Language): string {

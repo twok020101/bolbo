@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadStage, pictureOf } from '../../stage/files.ts';
 import { still } from '../../stage/motion.ts';
 import type { Voice } from './flight.ts';
@@ -53,7 +53,8 @@ const APART = 1000;
 function useSpace(act?: () => void) {
   const latest = useRef(act);
   latest.current = act;
-  useEffect(() => {
+  // Before the screen is drawn, or a quick first press is lost.
+  useLayoutEffect(() => {
     let last = Number.NEGATIVE_INFINITY;
     const press = (event: KeyboardEvent) => {
       const isBusy =

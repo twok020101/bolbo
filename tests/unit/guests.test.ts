@@ -73,6 +73,7 @@ describe('what someone from a book says', () => {
   it('is never glad that the reader goes', () => {
     const { read } = ask([them('Hello.'), me('I have to go now.')], 'en', true);
     expect(read('I am glad you are leaving now. I liked our talk!')).toBe('I liked our talk!');
+    expect(read('I am glad you must leave now, truly. Take care!')).toBe('Take care!');
     expect(read('I am glad you came.')).toBe('I am glad you came.');
   });
 
