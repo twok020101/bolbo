@@ -49,7 +49,7 @@ themselves, show that you heard it.`;
   if (isLast) {
     return `${answer} This is the last thing you say: say, as to a friend who has to leave, that you liked \
 sitting together, name one thing you can't wait to \
-find out, and wish them well. Ask nothing.`;
+find out, and part as friends do at the door, in the everyday words that people use for it. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
