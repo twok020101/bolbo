@@ -58,7 +58,8 @@ simple goodbye without any religion in it. Ask nothing.`;
 /** Said last. After pages that somebody else tells, the model takes that one's “I” for its own, or says “she” of itself. */
 export const whoTheyAre = ({ who, name }: Guest) =>
   `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
-felt there is theirs, not yours. The reader is a visitor whom you have just met, and nobody from above.`;
+felt there is theirs, not yours. The reader is a visitor whom you have just met. They were not there and are nobody \
+from above, so never say “you” of anyone above.`;
 
 /** In letters. Enough to see what was left open. */
 const MOST_LAST = 400;
