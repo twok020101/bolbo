@@ -101,7 +101,9 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
       // From now on it needs no hearing, if the answer fails.
       setLast(said);
     }
-    const next: Talked[] = said ? [...talk, { by: 'me', text: said }] : talk;
+    // A line that got no answer is said again, or something else in its place.
+    const before = talk.at(-1)?.by === 'me' ? talk.slice(0, -1) : talk;
+    const next: Talked[] = said ? [...before, { by: 'me', text: said }] : before;
     setTalk(next);
     const page = book.lang ? undefined : (keptIn(book.id).lang ?? lang);
     const answered = await api.talk(book.id, part, guest.id, { lang: language, page, talk: next });
@@ -152,11 +154,6 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
     setVoice(undefined);
     void open();
   };
-  const retry = () => {
-    // What failed is still the last line of the talk.
-    setTalk((all) => (all.at(-1)?.by === 'me' ? all.slice(0, -1) : all));
-    say(last);
-  };
 
   const mine = talk.findLast(({ by }) => by === 'me')?.text;
   const isOver = reply?.isOver ?? false;
@@ -169,7 +166,7 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
       <Ask>
         <Prompt sub={note}>{name}</Prompt>
         {answering.why ? (
-          <TryAgain why={answering.why} onAgain={retry} />
+          <TryAgain why={answering.why} onAgain={() => say(last)} />
         ) : (
           <Says mine={mine} mineIs={meet.mine} lang={reply?.lang ?? lang}>
             {answering.busy ? (reply || mine ? meet.thinking : meet.wait) : reply?.says}

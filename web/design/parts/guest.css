@@ -59,6 +59,15 @@
   }
 }
 
+/* What is honest to say takes a line of its own where two don't fit side by side. */
+@container (max-width: 380px) {
+  .b-talked ~ .b-below,
+  .b-ask:has(.b-talked) ~ .b-below {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
 /* Whom to talk with. */
 .b-guests {
   display: flex;
