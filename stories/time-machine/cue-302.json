@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "After a time we ceased to do that, and looked only at the Time Traveller’s face.",
+    "en": "After a time we ceased to do that, and looked only at the Time Traveller’s face."
+  },
+  "soFar": {
+    "hi": "खाने के बाद उसने कहा कि चार बजे से अब तक उसने आठ दिन जी लिए। सबने वादा किया कि बीच में नहीं टोकेंगे, और अब वह अपनी कहानी शुरू करता है।",
+    "en": "After dinner he said that he had lived eight days since four o’clock. They promised not to interrupt, and now he begins his story."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
+  },
+  "names": [
+    "Medical Man",
+    "डॉक्टर",
+    "Editor",
+    "संपादक",
+    "Time Traveller",
+    "समय यात्री",
+    "Journalist",
+    "पत्रकार",
+    "Silent Man",
+    "मौन व्यक्ति"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Medical Man rings a bell for a hot plate after recovering from surprise and the Editor questions the Time Traveller about time travel.",
+      "keywords": [
+        "bell",
+        "plate",
+        "ring",
+        "questions",
+        "घंटी",
+        "प्लेट",
+        "गर्म",
+        "पूछताछ",
+        "ghanti",
+        "garam",
+        "poochtaach",
+        "hot"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller returns in evening clothes and the Editor and Journalist mock his time travel while he demands food.",
+      "keywords": [
+        "clothes",
+        "food",
+        "mock",
+        "demands",
+        "कपड़े",
+        "खाना",
+        "मज़ाक",
+        "मांग",
+        "kapde",
+        "khana",
+        "mazaak",
+        "maang",
+        "evening"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller confirms time travel while eating and the Silent Man pours him wine as the dinner ends uncomfortably.",
+      "keywords": [
+        "wine",
+        "eating",
+        "confirms",
+        "uncomfortably",
+        "शराब",
+        "खाते",
+        "पुष्टि",
+        "बेचैनी",
+        "sharaab",
+        "khaate",
+        "pushti",
+        "bekaaydeeni",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller offers to tell his story in the smoking room and demands no interruptions from the Editor.",
+      "keywords": [
+        "room",
+        "story",
+        "offers",
+        "interruptions",
+        "कमरा",
+        "कहानी",
+        "प्रस्ताव",
+        "बाधा",
+        "kamra",
+        "kahani",
+        "prastaav",
+        "baadha",
+        "cigar"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller begins his story in the smoking room while the others listen in shadow and light.",
+      "keywords": [
+        "shadow",
+        "light",
+        "listens",
+        "begins",
+        "छाया",
+        "रोशनी",
+        "सुनता",
+        "शुरू",
+        "chhaaya",
+        "roshni",
+        "sunta",
+        "shuru",
+        "lamp"
+      ]
+    }
+  ]
+}

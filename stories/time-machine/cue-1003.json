@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "And turning such schemes over in my mind I pursued our way towards the building which my fancy had chosen as our dwelling.",
+    "en": "And turning such schemes over in my mind I pursued our way towards the building which my fancy had chosen as our dwelling."
+  },
+  "soFar": {
+    "hi": "मोरलॉक एलॉय को मवेशियों की तरह पालते हैं। उसे एक सुरक्षित जगह चाहिए, एक हथियार, और कुछ ऐसा जिससे सफ़ेद मूर्ति के दरवाज़े टूट सकें।",
+    "en": "The Morlocks keep the Eloi like cattle. He needs a safe place, a weapon, and something to break open the doors of the White Sphinx."
+  },
+  "start": {
+    "en": "So the time traveller had this really…",
+    "hi": "तो टाइम ट्रैवलर के साथ ये…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller spends a long night on a hill and then discards his shoes in the morning.",
+      "keywords": [
+        "hill",
+        "night",
+        "shoes",
+        "morning",
+        "पहाड़ी",
+        "रात",
+        "जूते",
+        "सुबह",
+        "pahadi",
+        "raat",
+        "joote",
+        "subah"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller and Weena go into a green wood and meet dancing Eloi while he thinks about Morlock cannibalism.",
+      "keywords": [
+        "forest",
+        "dance",
+        "green",
+        "cannibals",
+        "जंगल",
+        "नृत्य",
+        "हरा",
+        "नरभक्षी",
+        "jungle",
+        "nritya",
+        "hara",
+        "narbhakshi",
+        "fruit"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller feels horror and pity while Weena dances beside him among the Eloi and Morlocks.",
+      "keywords": [
+        "horror",
+        "pity",
+        "dance",
+        "creatures",
+        "भय",
+        "दया",
+        "नृत्य",
+        "जीव",
+        "bhay",
+        "daya",
+        "nritya",
+        "jeev",
+        "cattle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller plans to make weapons and a battering ram to break into the White Sphinx and rescue Weena.",
+      "keywords": [
+        "weapons",
+        "ram",
+        "sphinx",
+        "rescue",
+        "हथियार",
+        "भेरी",
+        "स्फिंक्स",
+        "बचाव",
+        "hathiyar",
+        "bheri",
+        "bachaav"
+      ]
+    }
+  ]
+}

@@ -36,10 +36,12 @@ it.each(pairs)('$first and $second fit on the stage together', ({ first, second 
     doing: 'waits' as const,
   };
   const thing = { name: 'watch', words: ['watch'] };
-  const { scenes } = stageOf([casting, { ...casting, scene: 'there', thing }], ({ id }) => [id], [
-    casting.first,
-    casting.second,
-  ]);
+  const { scenes } = stageOf(
+    [casting, { ...casting, scene: 'there', thing }],
+    ({ id }) => [id],
+    [],
+    [casting.first, casting.second],
+  );
   for (const actors of Object.values(scenes)) {
     const [a, b] = ['a', 'b'].map((id) => actors.find((actor) => actor.id === id));
     if (!a || !b) throw new Error('Someone is missing');
@@ -48,14 +50,17 @@ it.each(pairs)('$first and $second fit on the stage together', ({ first, second 
   }
 });
 
-it.each(Object.entries(stages))('nobody in %s stands half off the stage', (file, { scenes, answer }) => {
-  const story = file.split('/').at(-2);
-  const people = [...Object.values(scenes).flat(), ...answer].filter(({ picture }) =>
-    /-(stand|act|low)$/.test(picture),
-  );
-  for (const actor of people)
-    expect(endOf(actor, story), `${actor.id} as ${actor.picture}`).toBeLessThanOrEqual(100);
-});
+it.each(Object.entries(stages))(
+  'nobody in %s stands half off the stage',
+  (file, { scenes, cast = [], answer }) => {
+    const story = file.split('/').at(-2);
+    const people = [...Object.values(scenes).flat(), ...cast, ...answer].filter(({ picture }) =>
+      /-(stand|act|low)$/.test(picture),
+    );
+    for (const actor of people)
+      expect(endOf(actor, story), `${actor.id} as ${actor.picture}`).toBeLessThanOrEqual(100);
+  },
+);
 
 const leaders = (stage: Stage) => Object.values(stage.scenes).map(([first]) => first?.picture);
 
@@ -66,7 +71,7 @@ it('gives three men of a book different clothes, which each keeps', () => {
     first: men.find(({ id }) => id === who) as Person,
     doing: 'waits' as const,
   }));
-  expect(leaders(stageOf(castings, ({ id }) => [id], men))).toEqual([
+  expect(leaders(stageOf(castings, ({ id }) => [id], [], men))).toEqual([
     'man_c-stand',
     'man_b-stand',
     'man-stand',
@@ -78,7 +83,7 @@ it('gives three men of a book different clothes, which each keeps', () => {
 it('changes the pose of someone who does the same again', () => {
   const a = person('a', 'woman');
   const castings = ['1', '2', '3'].map((scene) => ({ scene, first: a, doing: 'works' as const }));
-  expect(leaders(stageOf(castings, () => [], [a]))).toEqual(['woman-low', 'woman-stand', 'woman-low']);
+  expect(leaders(stageOf(castings, () => [], [], [a]))).toEqual(['woman-low', 'woman-stand', 'woman-low']);
 });
 
 it.each(SHAPES.flatMap((shape) => CLOTHES.map((clothes) => shape + clothes)))(

@@ -1,0 +1,128 @@
+{
+  "last": {
+    "hi": "Black Jack of Ballarat was the name I went under, and our party is still remembered in the colony as the Ballarat Gang.",
+    "en": "Black Jack of Ballarat was the name I went under, and our party is still remembered in the colony as the Ballarat Gang."
+  },
+  "soFar": {
+    "hi": "पैरों के निशानों से होम्स क़ातिल को जान गया: लंबा, बाएँ हाथ वाला, लँगड़ाता हुआ, जो कभी ऑस्ट्रेलिया में सोना खोदता था। अभी-अभी बूढ़ा टर्नर अंदर आया है।",
+    "en": "From the footprints Holmes knows the murderer: tall, left-handed, with a limp, and once a gold digger in Australia. Old Mr. Turner has just come in."
+  },
+  "start": {
+    "en": "So there’s this detective solving a murder…",
+    "hi": "तो एक जासूस है जो एक मर्डर की गुत्थी सुलझा रहा है…"
+  },
+  "question": {
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lestrade",
+    "लेस्ट्रेड",
+    "Turner",
+    "टर्नर",
+    "McCarthy",
+    "मैकार्थी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes tracks clues at the Boscombe Pool with Watson and Lestrade present.",
+      "keywords": [
+        "pool",
+        "clues",
+        "forest",
+        "footprints",
+        "तालाब",
+        "सुराग",
+        "जंगल",
+        "पैरचिह्न",
+        "talab",
+        "surag",
+        "jungle",
+        "pairchinh",
+        "reed",
+        "girt",
+        "sheet"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes examines footprints and a stone near a beech tree to identify the killer.",
+      "keywords": [
+        "tree",
+        "stone",
+        "prints",
+        "ground",
+        "पेड़",
+        "पत्थर",
+        "छाप",
+        "ज़मीन",
+        "ped",
+        "patthar",
+        "chhap",
+        "zameen",
+        "waterproof"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains his theory about the Australian murderer to Watson at their hotel.",
+      "keywords": [
+        "hotel",
+        "theory",
+        "explanation",
+        "murderer",
+        "होटल",
+        "सिद्धांत",
+        "स्पष्टीकरण",
+        "हत्यारा",
+        "siddhant",
+        "spashtikaran",
+        "hatyara",
+        "map"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes details his deduction process to Watson before Mr. Turner enters the room.",
+      "keywords": [
+        "deduction",
+        "process",
+        "room",
+        "entry",
+        "निगमन",
+        "प्रक्रिया",
+        "कमरा",
+        "प्रवेश",
+        "nigaman",
+        "prakriya",
+        "kamra",
+        "pravesh",
+        "stump"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes questions the dying Mr. Turner about his past crimes in the diggings.",
+      "keywords": [
+        "dying",
+        "crimes",
+        "diggings",
+        "interrogation",
+        "मरता",
+        "अपराध",
+        "खदान",
+        "पूछताछ",
+        "marata",
+        "apradh",
+        "khadan",
+        "puchtach",
+        "bundle"
+      ]
+    }
+  ]
+}

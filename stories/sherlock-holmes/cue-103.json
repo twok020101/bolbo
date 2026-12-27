@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "Half a guinea if you do it in twenty minutes!’",
+    "en": "Half a guinea if you do it in twenty minutes!’"
+  },
+  "soFar": {
+    "hi": "साईस के भेस में होम्स ने आइरीन एडलर के बारे में पता किया: एक वकील अक्सर उससे मिलने आता है। आज वह गाड़ी में भागा, और वह भी तुरंत उसके पीछे निकली।",
+    "en": "Dressed as a groom, Holmes found out about Irene Adler: a lawyer visits her often. Today he rushed away in a cab, and she drove off right after him."
+  },
+  "start": {
+    "en": "So there’s this guy, and his friend…",
+    "hi": "तो एक आदमी है, और उसका दोस्त…"
+  },
+  "question": {
+    "en": "What did you bring home from a trip and still keep?",
+    "hi": "सफ़र से लाई हुई कौन-सी चीज़ आपने आज भी सँभालकर रखी है?"
+  },
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Irene Adler",
+    "आइरीन एडलर",
+    "Godfrey Norton",
+    "गॉडफ़्री नॉर्टन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes is away and Watson waits at Baker Street while thinking about a case.",
+      "keywords": [
+        "street",
+        "waiting",
+        "case",
+        "room",
+        "सड़क",
+        "प्रतीक्षा",
+        "मामला",
+        "कमरा",
+        "sadak",
+        "pratiksha",
+        "mamla",
+        "kamra",
+        "fire"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes returns in disguise and tells Watson about his morning.",
+      "keywords": [
+        "return",
+        "disguise",
+        "morning",
+        "story",
+        "वापसी",
+        "भेष",
+        "सुबह",
+        "कहानी",
+        "vapsi",
+        "bhesh",
+        "subah",
+        "kahani",
+        "pockets"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes describes his disguise and visit to Briony Lodge to Watson.",
+      "keywords": [
+        "visit",
+        "lodge",
+        "clothes",
+        "description",
+        "भ्रमण",
+        "कुटिया",
+        "कपड़े",
+        "विवरण",
+        "bhraman",
+        "kutia",
+        "kapde",
+        "vivran",
+        "windows"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes explains his observations of Irene Adler and her visitor to Watson.",
+      "keywords": [
+        "observations",
+        "visitor",
+        "woman",
+        "details",
+        "निरीक्षण",
+        "आगंतुक",
+        "महिला",
+        "विवरण",
+        "nirikshan",
+        "agantuk",
+        "mahila",
+        "vivran",
+        "watch"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "A gentleman visits Briony Lodge and hurries away in a cab.",
+      "keywords": [
+        "gentleman",
+        "hurry",
+        "cab",
+        "visit",
+        "सज्जन",
+        "जल्दबाजी",
+        "बग्घी",
+        "आगमन",
+        "sajjan",
+        "jaldbaazi",
+        "bagghi",
+        "aagaman"
+      ]
+    }
+  ]
+}

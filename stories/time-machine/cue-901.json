@@ -1,0 +1,98 @@
+{
+  "last": {
+    "hi": "But, so soon as I struck a match in order to see them, they fled incontinently, vanishing into dark gutters and tunnels, from which their eyes glared at me in the strangest fashion.",
+    "en": "But, so soon as I struck a match in order to see them, they fled incontinently, vanishing into dark gutters and tunnels, from which their eyes glared at me in the strangest fashion."
+  },
+  "soFar": {
+    "hi": "वीना रोती रही, फिर भी वह एक कुएँ में उतर गया। नीचे उसने माचिस जलाई, और तीन सफ़ेद जीव रोशनी से भाग गए।",
+    "en": "Although Weena wept, he climbed down one of the wells. At the bottom he lit a match, and three white creatures fled from the light."
+  },
+  "start": {
+    "en": "So the time traveller is really scared about…",
+    "hi": "तो टाइम ट्रैवलर को बहुत डर लग रहा है…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक", "Eloi", "एलॉय"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller feels fear and doubt about descending into the well to find the Time Machine while Weena sleeps nearby.",
+      "keywords": [
+        "well",
+        "sleep",
+        "fear",
+        "machine",
+        "कुआँ",
+        "नींद",
+        "डर",
+        "मशीन",
+        "kuaan",
+        "neend",
+        "dar",
+        "time"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller returns to Weena after deciding to delay exploring the green palace until the next day.",
+      "keywords": [
+        "palace",
+        "wait",
+        "return",
+        "day",
+        "महल",
+        "प्रतीक्षा",
+        "वापसी",
+        "दिन",
+        "mahal",
+        "pratiksha",
+        "vapsi",
+        "din"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller descends into the well while Weena tries to stop him and then watches from above.",
+      "keywords": [
+        "descend",
+        "well",
+        "stop",
+        "watch",
+        "नीचे",
+        "कुआँ",
+        "रोकना",
+        "देखना",
+        "neeche",
+        "kuaan",
+        "rokna",
+        "dekhna"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller climbs down a long well shaft and nearly falls when a bar breaks while Weena watches from above.",
+      "keywords": ["shaft", "bar", "break", "fall", "शाफ्ट", "डंडा", "टूटना", "गिरना", "danda", "tutna", "girna"]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller rests in a tunnel and strikes a match to see three white creatures before they flee into the dark.",
+      "keywords": [
+        "tunnel",
+        "match",
+        "creature",
+        "dark",
+        "सुरंग",
+        "माचिस",
+        "जीव",
+        "अँधेरा",
+        "surang",
+        "maachis",
+        "jeev",
+        "andhera"
+      ]
+    }
+  ]
+}

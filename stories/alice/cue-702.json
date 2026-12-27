@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "“So they were,” said the Dormouse; “very ill.”",
+    "en": "“So they were,” said the Dormouse; “very ill.”"
+  },
+  "soFar": {
+    "hi": "हैटर का समय से झगड़ा हो गया, इसलिए उसके लिए हमेशा छह बजे हैं और हमेशा चाय चलती है। अब ऊँघता चूहा कुएँ में रहने वाली तीन बहनों की कहानी सुना रहा है।",
+    "en": "The Hatter quarrelled with Time, so for him it is always six o’clock and always tea. Now the Dormouse is telling of three sisters who live in a well."
+  },
+  "start": {
+    "en": "So there’s this guy with a really odd…",
+    "hi": "तो एक आदमी है जो बहुत अजीब है…"
+  },
+  "question": {
+    "en": "What do you look at again and again while you wait?",
+    "hi": "इंतज़ार करते हुए आप बार-बार किस चीज़ को देखते हैं?"
+  },
+  "names": [
+    "Hatter",
+    "हैटर",
+    "Dormouse",
+    "डॉर्मूस",
+    "Alice",
+    "एलिस",
+    "Queen",
+    "रानी",
+    "March Hare",
+    "मार्च ख़रगोश"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Hatter pours hot tea on the Dormouse and Alice asks about a riddle.",
+      "keywords": [
+        "tea",
+        "pours",
+        "riddle",
+        "hot",
+        "चाय",
+        "गिराता",
+        "पहेली",
+        "गर्म",
+        "chai",
+        "girata",
+        "paheli",
+        "garam"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice and the Hatter discuss how to control the clock with Time.",
+      "keywords": [
+        "clock",
+        "control",
+        "time",
+        "discuss",
+        "घड़ी",
+        "नियंत्रण",
+        "समय",
+        "चर्चा",
+        "ghadi",
+        "niyantran",
+        "samay",
+        "charcha"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Hatter tells Alice about a song that made the Queen want to cut off his head.",
+      "keywords": [
+        "song",
+        "head",
+        "cut",
+        "queen",
+        "गीत",
+        "सिर",
+        "काटना",
+        "रानी",
+        "geet",
+        "sir",
+        "kaatna",
+        "rani",
+        "tea",
+        "spoon"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice asks why the tea things are always out and the March Hare suggests a story.",
+      "keywords": [
+        "tea",
+        "out",
+        "hare",
+        "story",
+        "चाय",
+        "बाहर",
+        "खरगोश",
+        "कहानी",
+        "chai",
+        "bahar",
+        "khargosh",
+        "kahani",
+        "things"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Dormouse tells a story about three sisters living in a well on treacle.",
+      "keywords": [
+        "well",
+        "treacle",
+        "sisters",
+        "living",
+        "कुआँ",
+        "सिरप",
+        "बहनें",
+        "रहना",
+        "kuaan",
+        "sirap",
+        "behene",
+        "rahna"
+      ]
+    }
+  ]
+}

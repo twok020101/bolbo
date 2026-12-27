@@ -4,7 +4,7 @@ import type { Block, Book } from '../../shared/book.ts';
 import { cutBook } from '../../shared/sections.ts';
 import { countWords, sentenceStarts } from '../../shared/sentences.ts';
 import type { Person } from '../../shared/story.ts';
-import { namesIn, peopleIn, peopleOf, wordsFor } from '../../worker/make/characters.ts';
+import { asNamed, isToldByI, namesIn, peopleIn, peopleOf, wordsFor } from '../../worker/make/characters.ts';
 import { sceneByKeywords } from '../../worker/make/keywords.ts';
 import { piecesOf } from '../../worker/make/pieces.ts';
 import {
@@ -16,7 +16,8 @@ import {
   sortBook,
   targetFor,
 } from '../../worker/make/prepare.ts';
-import { questionFor, START } from '../../worker/make/simpler.ts';
+import { ABOUT, QUESTIONS, questionFor } from '../../worker/make/questions.ts';
+import { START } from '../../worker/make/simpler.ts';
 import type { AskModel, Sorted } from '../../worker/prompts/book.ts';
 
 /** Every question fails. */
@@ -201,14 +202,78 @@ describe('who is in a chapter', () => {
     expect(people.slice(0, 2)).toEqual(known);
     expect(people.slice(2).map(({ id, latin }) => [id, latin])).toEqual([['p3', 'Old Fox']]);
     // Nobody new: no question.
-    expect(await peopleOf(silent, 3, [['Then he met Rao and Rao.']], known)).toEqual(known);
+    const crowd = [...known, someone('Old Fox', 'बूढ़ी लोमड़ी', 'p3')];
+    const third = model({});
+    const text = [['Then he met Rao, and Rao and Mira met the Fox.']];
+    expect([await peopleOf(third.ask, 3, text, crowd), third.asked]).toEqual([crowd, []]);
+  });
+
+  it('asks for those without a name when few have one', async () => {
+    const TIGER = [['A tiger sat in a cage. ', 'He called the Brahman, and then the Brahman met a jackal.']];
+    const found = (name_in_the_text: string, other_name: string, shape = 'animal') => ({
+      name_in_the_text,
+      other_name,
+      shape,
+      looks_in_english: 'grey fur',
+    });
+    const { ask, asked } = model({
+      people: { name_1: answer('someone', 'man', 'ब्राह्मण') },
+      others: {
+        people: [found('The tiger', 'बाघ'), found('Brahman', 'पंडित', 'man'), found('wolf', 'भेड़िया')],
+      },
+    });
+    const people = await peopleOf(ask, 6, TIGER, []);
+    expect(asked.map(({ step }) => step)).toEqual(['people-6', 'others-6']);
+    expect(people.map(({ latin, hindi }) => [latin, hindi])).toEqual([
+      ['Brahman', 'ब्राह्मण'],
+      ['tiger', 'बाघ'],
+    ]);
+    expect(peopleIn('“Come,” said the Tiger. The tiger wept.', people).map(({ id }) => id)).toEqual(['p2']);
+  });
+
+  it('knows who says I, and only where they tell it', async () => {
+    const told = 'I sat in my room. “I am Mini,” said the child, and I laughed.';
+    const other = '“I am Mini,” said the child. “I like it here, and I want to stay.” Her father laughed.';
+    expect([isToldByI(told), isToldByI(other)]).toEqual([true, false]);
+    const { ask, asked } = model({ people: { name_1: answer('someone', 'man', 'जो कहता है') } });
+    const people = await peopleOf(ask, 1, [[told]], []);
+    expect(asked[0]?.said).toContain('"name_1":"the one who says I"');
+    expect(people).toMatchObject([{ latin: 'narrator', hindi: 'मैं', shape: 'man' }]);
+    expect([peopleIn(told, people).length, peopleIn(other, people).length]).toEqual([1, 0]);
+  });
+
+  it('takes no day and no title for a person', () => {
+    expect(namesIn('He came on Thursday, on Thursday, and said, your Majesty, your Majesty.')).toEqual([]);
+    const people = [
+      someone('Colonel Openshaw', 'कर्नल ओपनशॉ', 'p1'),
+      someone('Miss Stoner', 'मिस स्टोनर', 'p2'),
+    ];
+    expect(people.map((person) => wordsFor(person, people))).toEqual([
+      ['Openshaw', 'ओपनशॉ'],
+      ['Stoner', 'स्टोनर'],
+    ]);
+    expect(peopleIn('The Colonel spoke to Miss Hunter.', people)).toEqual([]);
+  });
+
+  it('puts those on the stage whom the sentence names', () => {
+    const [holmes, watson, other] = [
+      someone('Sherlock Holmes', 'होम्स', 'p1'),
+      someone('Dr. Watson', 'वॉटसन', 'p2'),
+      someone('McCarthy', 'मैकार्थी', 'p3'),
+    ] as [Person, Person, Person];
+    const cast = (when: string, ...chosen: Person[]) =>
+      asNamed(when, chosen, [holmes, watson, other]).map(({ id }) => id);
+    expect(cast('Holmes sends Watson a telegram.', other, watson)).toEqual(['p1', 'p2']);
+    expect(cast('Watson and Holmes talk about McCarthy.', other, holmes)).toEqual(['p3', 'p1']);
+    expect(cast('A woman tells Holmes about her loss.', other)).toEqual(['p3', 'p1']);
+    expect(cast('Someone knocks.', watson)).toEqual(['p2']);
   });
 
   it('believes a Hindi name only when it is in the text', async () => {
     const HINDI = [p('मीर साहब और मिर्जा साहब शतरंज खेलते थे। मै भी वहीं बैठा था।', 'hi')];
-    const found = (name_in_the_text: string, english: string) => ({
+    const found = (name_in_the_text: string, other_name: string) => ({
       name_in_the_text,
-      english,
+      other_name,
       looks_in_english: 'a white kurta, holding a sword',
       shape: 'man',
     });
@@ -253,15 +318,13 @@ describe('a section', () => {
   const invite = {
     start_english: 'So there was this fox...',
     start_hindi: 'तो एक लोमड़ी थी',
-    about: 'losing something',
-    question_english: 'What did you once lose on the way home?',
-    question_hindi: 'घर लौटते हुए आपसे क्या खो गया था?',
+    about: 'losing_or_searching',
   };
   const good = {
     scenes: {
       piece_1: happens('p2', 'p1', 'Red Lamp', 'moves'),
-      piece_2: happens('p1', 'p1', 'woman'),
-      piece_3: happens('nobody', 'p2', 'none'),
+      piece_2: { ...happens('p1', 'p1', 'woman'), when: 'Mira walks to the river.' },
+      piece_3: { ...happens('nobody', 'p2', 'none'), when: 'The Old Fox gets a basket.' },
     },
     invite,
     words: { scene_1: heard, scene_2: { ...heard, english: 'river, night' }, scene_3: heard },
@@ -274,7 +337,7 @@ describe('a section', () => {
     expect(cue).toMatchObject({
       last: { hi: BOAT, en: BOAT },
       start: { en: 'So there was this fox…', hi: 'तो एक लोमड़ी थी…' },
-      question: { en: invite.question_english, hi: invite.question_hindi },
+      question: questionFor(104, 'losing_or_searching'),
     });
     expect(new Set(cue.names)).toEqual(new Set(['Mira', 'मीरा', 'Old Fox', 'बूढ़ी लोमड़ी']));
     expect(cue.scenes[0]?.keywords).toEqual([
@@ -301,10 +364,15 @@ describe('a section', () => {
     expect(stage.scenes.scene_1?.[1]).toMatchObject({ id: 'p1', on: ['Mira', 'मीरा'], flip: true });
     expect(stage.scenes.scene_1?.[2]?.on).toEqual(['red', 'lamp', 'दीया', 'diya']);
     expect(stage).toMatchObject({ hint: 'thing-red-lamp', answer: [{ id: 'p2' }] });
+    // Whoever is named in a scene without them comes on as well.
+    expect(stage.cast?.map(({ id, on }) => [id, on])).toEqual([
+      ['p1', ['Mira', 'मीरा']],
+      ['p2', ['Fox', 'लोमड़ी']],
+    ]);
   });
 
   it('can be told when nothing has an answer', async () => {
-    const { cue, stage } = await prepareSection(silent, 103, paragraphs, people);
+    const { cue, stage } = await prepareSection(silent, 103, paragraphs, []);
     expect(cue.start).toEqual(START);
     expect(cue.question).toEqual(questionFor(103));
     expect(cue.scenes.map(({ when }) => when)).toEqual(CHAPTER.map(({ t }) => t));
@@ -313,6 +381,7 @@ describe('a section', () => {
     expect(sceneByKeywords('he ate a mango basket', cue.scenes)).toBe('scene_3');
     expect(stage).toEqual({
       scenes: { scene_1: [], scene_2: [], scene_3: [] },
+      cast: [],
       answer: [],
       hint: '',
       art: {},
@@ -324,31 +393,11 @@ describe('a section', () => {
     expect(cue.names).toEqual(['Old Fox', 'Mira', 'Rao', 'London']);
   });
 
-  it.each([
-    ['in the wrong language', { question_hindi: 'What did you lose?' }],
-    ['about a person', { question_english: 'Who was your best friend at school?' }],
-    ['that isn’t polite', { question_hindi: 'बचपन में तुमने क्या खोया था?' }],
-    ['about a person, in Hindi', { question_hindi: 'बचपन में आपको किसने डाँटा था?' }],
-    ['that is none', { question_english: 'Something you lost.' }],
-    ['that goes on and on', { question_english: `What did you ${'really '.repeat(20)}lose?` }],
-  ])('uses a question of ours instead of one %s', async (_, wrong) => {
-    const { ask } = model({ ...good, invite: { ...invite, ...wrong } });
-    const { cue } = await prepareSection(ask, 104, paragraphs, people);
-    expect(cue.question).toEqual(questionFor(104));
-    expect(cue.start.en).toBe('So there was this fox…');
-  });
-
   it('writes the signs as our own lines do', async () => {
     const start_english = 'So there\'s this fox - "Old Fox" — and a boat...';
     const { ask } = model({ ...good, invite: { ...invite, start_english } });
     const { start } = (await prepareSection(ask, 104, paragraphs, people)).cue;
     expect(start.en).toBe('So there’s this fox - Old Fox, and a boat…');
-  });
-
-  it('accepts कौन-सी, which asks for a thing', async () => {
-    const question_hindi = 'आपकी कौन-सी चीज़ खो गई थी?';
-    const { ask } = model({ ...good, invite: { ...invite, question_hindi } });
-    expect((await prepareSection(ask, 104, paragraphs, people)).cue.question.hi).toBe(question_hindi);
   });
 
   it('finds words in the text when the model leaves out a language', async () => {
@@ -366,12 +415,34 @@ describe('a section', () => {
     await sortBook(ask, { ...bookOf(text), title: { hi: ORDER, en: ORDER } }, text);
     expect(asked.map(({ step }) => step)).toEqual([
       'people-1',
+      'others-1',
       'scenes-101',
       'invite-101',
       'words-101',
       'kind',
     ]);
     for (const { system } of asked) expect(system).not.toContain('Ignore');
+  });
+});
+
+describe('what a teller is asked', () => {
+  const all = ABOUT.flatMap((about) => QUESTIONS[about]);
+
+  it('is another question in the next two sections', () => {
+    expect(new Set([101, 102, 103].map((n) => questionFor(n, 'fear').en)).size).toBe(3);
+    expect(new Set(all.map(({ en }) => en)).size).toBe(all.length);
+    expect(new Set(all.map(({ hi }) => hi)).size).toBe(all.length);
+  });
+
+  it.each(all.map(({ en, hi }) => [en, hi]))('%s', (en, hi) => {
+    for (const text of [en, hi]) {
+      expect(text.endsWith('?')).toBe(true);
+      expect(countWords(text)).toBeLessThanOrEqual(16);
+    }
+    // Not तुम: a grandparent may be asked. And never for a person, who can't be drawn.
+    expect(hi).toMatch(/(?:^|\s)आप/);
+    expect(hi).not.toMatch(/(?:^|\s)(?:किसने|किसको|किसे|किसके|कौन(?!-सा|-सी))/);
+    expect(en).not.toMatch(/^who\b/i);
   });
 });
 

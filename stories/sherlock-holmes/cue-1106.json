@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "“It is equally certain, too, that whatever her sins are, they will soon receive a more than sufficient punishment.”",
+    "en": "“It is equally certain, too, that whatever her sins are, they will soon receive a more than sufficient punishment.”"
+  },
+  "soFar": {
+    "hi": "बर्फ़ के निशानों ने होम्स को सब बता दिया: मैरी ने खिड़की से मुकुट सर जॉर्ज को दिया था। अब बैंकर को अपने ही बेटे से माफ़ी माँगनी है।",
+    "en": "The tracks in the snow told Holmes everything: Mary gave the crown to Sir George at the window. Now the banker must beg his own son to forgive him."
+  },
+  "start": {
+    "en": "So there’s this detective guy, and he…",
+    "hi": "तो इस जासूस के साथ एक बात हुई…"
+  },
+  "question": {
+    "en": "Which animal often came to your home?",
+    "hi": "आपके घर अक्सर कौन-सा जानवर आता था?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Arthur",
+    "आर्थर",
+    "George Burnwell",
+    "जॉर्ज बर्नवेल",
+    "Holder",
+    "होल्डर",
+    "Mary Holder",
+    "मैरी होल्डर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes follows boot and barefoot tracks to a hall window and finds blood in the snow.",
+      "keywords": [
+        "footprints",
+        "window",
+        "blood",
+        "snow",
+        "पैरों के निशान",
+        "खिड़की",
+        "खून",
+        "बर्फ",
+        "pairon ke nishaan",
+        "khidki",
+        "khoon",
+        "barf"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes examines the hall window and deduces that Arthur pursued a thief and struggled with him.",
+      "keywords": [
+        "glass",
+        "struggle",
+        "hall",
+        "marks",
+        "कांच",
+        "संघर्ष",
+        "हॉल",
+        "निशान",
+        "kaanch",
+        "sangharsh",
+        "nishaan",
+        "coronet"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes names Sir George Burnwell as the likely lover and thief who kept the missing gems.",
+      "keywords": [
+        "thief",
+        "gems",
+        "lover",
+        "name",
+        "चोर",
+        "रत्न",
+        "प्रेमी",
+        "नाम",
+        "chor",
+        "ratna",
+        "premi",
+        "naam",
+        "boots"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes buys Sir George's cast-off shoes and later confronts him with a pistol to recover the stones.",
+      "keywords": [
+        "shoes",
+        "pistol",
+        "stones",
+        "confront",
+        "जूते",
+        "पिस्तौल",
+        "पत्थर",
+        "सामना",
+        "jootey",
+        "pistool",
+        "patthar",
+        "saamna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes returns the recovered stones to the banker and predicts Mary is with Sir George.",
+      "keywords": [
+        "banker",
+        "returns",
+        "predicts",
+        "mary",
+        "बैंकर",
+        "लौटाता",
+        "भविष्यवाणी",
+        "मैरी",
+        "lautata",
+        "bhavishyavani",
+        "stones"
+      ]
+    }
+  ]
+}

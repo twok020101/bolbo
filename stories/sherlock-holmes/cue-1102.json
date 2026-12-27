@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "‘You shall not have a farthing from me,’ I cried, on which he bowed and left the room without another word.",
+    "en": "‘You shall not have a farthing from me,’ I cried, on which he bowed and left the room without another word."
+  },
+  "soFar": {
+    "hi": "उसने मुकुट घर की एक मेज़ में बंद किया और घरवालों को बता दिया। उसके बेटे आर्थर पर क़र्ज़ है; उसने फिर पैसे माँगे, और पिता ने मना कर दिया।",
+    "en": "He locked the crown in a desk at home and told his family. His son Arthur, who has debts, asked him for money again, and he said no."
+  },
+  "start": {
+    "en": "So there’s this guy who brings a jewel case…",
+    "hi": "तो एक आदमी है जो गहनों का एक डिब्बा लेकर घर आया…"
+  },
+  "question": {
+    "en": "What do you eat or drink to calm down after a quarrel?",
+    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
+  },
+  "names": [
+    "Holder",
+    "होल्डर",
+    "Arthur",
+    "आर्थर",
+    "George Burnwell",
+    "जॉर्ज बर्नवेल",
+    "Mary Holder",
+    "मैरी होल्डर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mr. Holder carries the jewel case to his house and locks it in a bureau.",
+      "keywords": [
+        "jewel",
+        "case",
+        "bureau",
+        "lock",
+        "जवाहरात",
+        "बक्सा",
+        "अलमारी",
+        "ताला",
+        "jawharaat",
+        "baksa",
+        "almaari",
+        "taala"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mr. Holder tells Holmes that his son Arthur is wild and influenced by Sir George Burnwell.",
+      "keywords": [
+        "son",
+        "wild",
+        "sir",
+        "burnwell",
+        "बेटा",
+        "आवारा",
+        "सर",
+        "बर्नवेल",
+        "beta",
+        "aawara",
+        "allowance"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mr. Holder describes Sir George Burnwell as a brilliant but untrustworthy man who fascinates his son.",
+      "keywords": [
+        "brilliant",
+        "untrustworthy",
+        "fascinates",
+        "son",
+        "मेधावी",
+        "अविश्वासी",
+        "आकर्षित",
+        "पुत्र",
+        "medhaavi",
+        "avishvaasi",
+        "aakarshit",
+        "putra",
+        "character"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mr. Holder talks of his adopted niece Mary, and she and Arthur want to see the coronet.",
+      "keywords": [
+        "niece",
+        "adopted",
+        "coronet",
+        "wanted",
+        "भतीजी",
+        "गोद",
+        "मुकुट",
+        "चाहा",
+        "bhatiji",
+        "god",
+        "mukut",
+        "chaaha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Arthur asks for two hundred pounds, and his father refuses.",
+      "keywords": [
+        "hundred",
+        "asks",
+        "refuses",
+        "सौ",
+        "पाउंड",
+        "मांगता",
+        "मना",
+        "sau",
+        "pound",
+        "maangta",
+        "mana",
+        "key"
+      ]
+    }
+  ]
+}

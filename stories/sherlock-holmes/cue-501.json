@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "With a boy’s curiosity I have peeped through the keyhole, but I was never able to see more than such a collection of old trunks and bundles as would be expected in such a room.",
+    "en": "With a boy’s curiosity I have peeped through the keyhole, but I was never able to see more than such a collection of old trunks and bundles as would be expected in such a room."
+  },
+  "soFar": {
+    "hi": "तूफ़ानी रात में नौजवान जॉन ओपनशॉ होम्स के पास आया। वह अपने चाचा इलायस की कहानी सुनाता है, जो अमेरिका से अमीर होकर लौटे और अकेले, डरे हुए रहते थे।",
+    "en": "On a stormy night young John Openshaw came to Holmes. He tells of his uncle Elias, who came back from America rich, and lived alone and afraid."
+  },
+  "start": {
+    "en": "So there’s this guy, and he’s telling…",
+    "hi": "तो एक आदमी है, जो अपने परिवार की…"
+  },
+  "question": {
+    "en": "What do you love to eat when it rains?",
+    "hi": "बारिश में आपको क्या खाना अच्छा लगता है?"
+  },
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "John Openshaw",
+    "जॉन ओपनशॉ",
+    "Elias Openshaw",
+    "इलायस ओपनशॉ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Watson reviews his notes of Sherlock Holmes cases from 1882 to 1890 to select one to write about.",
+      "keywords": [
+        "notes",
+        "cases",
+        "years",
+        "pages",
+        "नोट्स",
+        "मामले",
+        "वर्ष",
+        "पन्ने",
+        "mamle",
+        "varsh",
+        "panne",
+        "records"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes and Watson are in their Baker Street rooms during a violent September storm when a visitor arrives.",
+      "keywords": [
+        "storm",
+        "rooms",
+        "street",
+        "visitor",
+        "तूफान",
+        "कमरे",
+        "सड़क",
+        "आगंतुक",
+        "toofan",
+        "kamre",
+        "sadak",
+        "agantuk",
+        "fireplace"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A young anxious man enters the Baker Street rooms and asks Sherlock Holmes for advice and help.",
+      "keywords": [
+        "man",
+        "anxiety",
+        "advice",
+        "request",
+        "युवक",
+        "चिंता",
+        "सलाह",
+        "निवेदन",
+        "yuvak",
+        "chinta",
+        "salah",
+        "nivedan",
+        "umbrella"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "John Openshaw tells Sherlock Holmes the essential facts of his mysterious family history starting from the beginning.",
+      "keywords": [
+        "history",
+        "family",
+        "facts",
+        "mystery",
+        "इतिहास",
+        "परिवार",
+        "तथ्य",
+        "रहस्य",
+        "itihas",
+        "parivar",
+        "tathya",
+        "rahasya",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "John Openshaw describes his uncle Elias's life in America and his reclusive years in Sussex near Horsham.",
+      "keywords": [
+        "america",
+        "sussex",
+        "horsham",
+        "reclusive",
+        "अमेरिका",
+        "ससेक्स",
+        "हॉर्शम",
+        "एकांत",
+        "ekant",
+        "trunks"
+      ]
+    }
+  ]
+}

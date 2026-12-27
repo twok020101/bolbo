@@ -1,0 +1,383 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "thing",
+        "picture": "thing-window",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["window", "खिड़की", "khidki"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 30,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "thing",
+        "picture": "thing-arm",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["arm", "बांह", "baanh"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 30,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "thing",
+        "picture": "thing-ladder",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["ladder"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p10",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Bill", "बिल"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "thing",
+        "picture": "thing-chimney",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["chimney", "चिमनी", "chimney"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p10",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Bill", "बिल"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 10,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-pebbles",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "enter": "drop",
+        "on": ["pebbles", "कंकड़", "kankad"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p2",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 30,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bill", "बिल"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Dinah", "डाइना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 4,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "lean",
+          "by": 2
+        },
+        {
+          "move": "wag",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-window",
+  "art": {}
+}

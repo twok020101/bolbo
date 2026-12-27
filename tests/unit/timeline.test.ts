@@ -48,13 +48,13 @@ describe('scenes', () => {
   it('follow the sentences, and none starts before its first word', () => {
     const plan = timeline(sample as Telling, bhai);
     expect(plan.scenes.map(({ id }) => id)).toEqual([
-      ...['study', 'field', 'scolding', TELLER, 'timetable', 'results', ANSWER],
+      ...['study', 'field', 'scolding', 'scolding', 'timetable', 'results', ANSWER],
     ]);
     expect(plan.scenes[0]?.t).toBe(0);
-    for (const { id, t } of plan.scenes.slice(1)) {
-      const line = sample.lines.find(({ scene }) => scene === id);
-      expect(t).toBe(sample.words[line?.from ?? -1]?.s);
-    }
+    const starts = sample.lines.map(({ from }) => sample.words[from]?.s);
+    for (const { t } of plan.scenes.slice(1)) expect(starts).toContain(t);
+    const [, field] = plan.scenes;
+    expect(field?.t).toBe(starts[sample.lines.findIndex(({ scene }) => scene === 'field')]);
     for (const cue of plan.cues) expect(cue.t).toBeGreaterThanOrEqual(plan.scenes[cue.scene]?.t ?? 0);
     expect(plan.cues.map(({ t }) => t)).toEqual(plan.cues.map(({ t }) => t).sort((a, b) => a - b));
   });
@@ -90,7 +90,7 @@ describe('scenes', () => {
     expect(plan.scenes.map(({ id }) => id)).toEqual(['study', 'field']);
   });
 
-  it('never open on an empty stage, unless nobody comes at all', () => {
+  it('never open on an empty stage', () => {
     const opening: [string, string] = [TELLER, 'ladies and gentlemen welcome to this big match'];
     const plan = timeline(telling([opening, ['study', 'a b']]), bhai);
     expect(plan.scenes.map(({ id }) => id)).toEqual(['study']);
@@ -100,11 +100,12 @@ describe('scenes', () => {
       ['study', false],
       ['study', true],
     ]);
-    const alone = timeline(telling([opening, [ANSWER, 'cricket']]), bhai);
-    expect(alone.scenes.map(({ id }) => id)).toEqual([TELLER, ANSWER]);
+    const thoughts = timeline(telling([opening, [ANSWER, 'cricket']]), bhai);
+    expect(thoughts.scenes.map(({ id }) => id)).toEqual([Object.keys(bhai.scenes)[0], ANSWER]);
+    expect(thoughts.captions.map(({ size }) => size)).toEqual(['big', 'big', 'plain']);
   });
 
-  it('stay through a short thought, and clear for a long one', () => {
+  it('stay through a thought of the teller, also through a long one', () => {
     const short = timeline(
       telling([
         ['study', 'a b c d'],
@@ -122,8 +123,8 @@ describe('scenes', () => {
       ]),
       bhai,
     );
-    expect(long.scenes.map(({ id }) => id)).toEqual(['study', TELLER]);
-    expect(long.captions.at(-1)?.size).toBe('alone');
+    expect(long.scenes.map(({ id }) => id)).toEqual(['study']);
+    expect(long.captions.at(-1)?.size).toBe('big');
   });
 });
 
@@ -248,9 +249,21 @@ describe('whoever the teller names', () => {
     expect(people('the teacher and the elder and the little one')).toEqual(new Set(['elder', 'boy']));
   });
 
-  it('leaves the stage to a thought of the teller', () => {
-    const plan = timeline(telling([[TELLER, 'my own elder brother was just like that you know']]), bhai);
-    expect(plan.scenes[0]?.actors).toEqual([]);
+  it('comes on while the teller gives them names of their own', () => {
+    const names = 'Anshul is the elder one and Abhinav is the younger one';
+    const plan = timeline(
+      telling([
+        ['field', 'the younger one plays football'],
+        [TELLER, 'so I have named the two characters'],
+        [TELLER, names],
+      ]),
+      bhai,
+    );
+    expect(plan.scenes.map(({ id }) => id)).toEqual(['field']);
+    expect(of(plan, 'brother').length).toBeGreaterThan(0);
+    expect(on(TELLER, 'these are the two characters of the story').map(([id]) => id)).toEqual(
+      expect.arrayContaining(['boy', 'elder']),
+    );
   });
 });
 

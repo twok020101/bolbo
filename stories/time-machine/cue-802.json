@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "I doubted my eyes.",
+    "en": "I doubted my eyes."
+  },
+  "soFar": {
+    "hi": "उसने वीना को डूबने से बचाया, और वह बच्चे की तरह हर जगह उसके साथ रहती है। उसे बस अँधेरे से डर लगता है। भोर में उसे पहाड़ी पर सफ़ेद आकृतियाँ दिखीं।",
+    "en": "He saved Weena from drowning, and she follows him everywhere like a child. She fears only the dark. At dawn he saw white shapes on the hill."
+  },
+  "start": {
+    "en": "So there’s this time traveller guy who…",
+    "hi": "तो एक टाइम ट्रैवलर है जो…"
+  },
+  "question": {
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
+  },
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller rescues a drowning girl from a shallow stream and later meets Weena.",
+      "keywords": [
+        "stream",
+        "girl",
+        "rescue",
+        "shallow",
+        "धारा",
+        "बच्ची",
+        "बचाना",
+        "उथला",
+        "dhara",
+        "bacchi",
+        "bachana",
+        "uthala",
+        "garland"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller meets Weena and they share flowers in a stone arbour.",
+      "keywords": [
+        "flowers",
+        "arbour",
+        "share",
+        "stone",
+        "फूल",
+        "मंडप",
+        "साझा",
+        "पत्थर",
+        "phool",
+        "mandap",
+        "saajha",
+        "patthar",
+        "pedestal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Weena follows the Time Traveller everywhere and he leaves her exhausted behind.",
+      "keywords": [
+        "follows",
+        "exhausted",
+        "behind",
+        "leaves",
+        "पीछा",
+        "थका",
+        "पीछे",
+        "छोड़ता",
+        "peechha",
+        "thaka",
+        "peechhe",
+        "chhodta",
+        "pillar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Weena fears the dark and the Time Traveller observes the little people sleeping together.",
+      "keywords": [
+        "dark",
+        "fears",
+        "sleeping",
+        "together",
+        "अँधेरा",
+        "डर",
+        "सोता",
+        "साथ",
+        "andhera",
+        "darr",
+        "sota",
+        "saath",
+        "anemone"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller sees white figures and an ape-like creature on the hill at dawn.",
+      "keywords": [
+        "figures",
+        "hill",
+        "dawn",
+        "ape",
+        "आकृतियाँ",
+        "पहाड़ी",
+        "भोर",
+        "वानर",
+        "aakritiyan",
+        "pahadi",
+        "bhor",
+        "vaanar",
+        "body"
+      ]
+    }
+  ]
+}

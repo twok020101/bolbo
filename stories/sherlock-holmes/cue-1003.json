@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "Having laid out all these luxuries, my two visitors vanished away, like the genii of the Arabian Nights, with no explanation save that the things had been paid for and were ordered to this address.",
+    "en": "Having laid out all these luxuries, my two visitors vanished away, like the genii of the Arabian Nights, with no explanation save that the things had been paid for and were ordered to this address."
+  },
+  "soFar": {
+    "hi": "लेस्ट्रेड को उसका शादी का जोड़ा एक झील में मिला, और उसे क़त्ल का शक है। होम्स जेब से निकली पर्ची देखकर कहता है कि लेडी सेंट साइमन कोई थी ही नहीं।",
+    "en": "Lestrade found her wedding dress in a lake and thinks of murder. Holmes looks at a note from its pocket and says that there never was a Lady St. Simon."
+  },
+  "start": {
+    "en": "So there was this lord who was looking…",
+    "hi": "तो एक अमीर आदमी था जो अपनी पत्नी को ढूंढ रहा था…"
+  },
+  "question": {
+    "en": "Which thing do you need for the chore you like least?",
+    "hi": "जो काम आपको सबसे कम पसंद है, उसमें कौन-सी चीज़ लगती है?"
+  },
+  "names": [
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Flora Millar",
+    "फ्लोरा मिलर",
+    "Lestrade",
+    "लेस्ट्रेड",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Lord St. Simon and Holmes discuss his missing wife and her maid Alice in the breakfast room.",
+      "keywords": [
+        "table",
+        "coffee",
+        "servant",
+        "curtain",
+        "टेबल",
+        "कॉफी",
+        "नौकर",
+        "पर्दा",
+        "naukar",
+        "parda",
+        "ulster"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Lord St. Simon explains his past with Flora Millar and his theory about his wife's disappearance.",
+      "keywords": [
+        "ring",
+        "theatre",
+        "jealousy",
+        "letter",
+        "अंगूठी",
+        "थिएटर",
+        "ईर्ष्या",
+        "पत्र",
+        "anguthi",
+        "irshya",
+        "patra"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Watson discuss the case while Lestrade arrives with wet clothes from the Serpentine.",
+      "keywords": [
+        "river",
+        "coat",
+        "mud",
+        "detective",
+        "नदी",
+        "कोट",
+        "कीचड़",
+        "जासूस",
+        "nadi",
+        "kichad",
+        "jasoos",
+        "bag"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Lestrade shows Holmes the wet wedding dress and a note found in the Serpentine to implicate Flora.",
+      "keywords": [
+        "dress",
+        "water",
+        "paper",
+        "evidence",
+        "गाउन",
+        "पानी",
+        "कागज",
+        "सबूत",
+        "gown",
+        "paani",
+        "kaagaz",
+        "saboot",
+        "ring"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes reveals the note is a hotel bill fragment and declares Lady St. Simon a myth before leaving.",
+      "keywords": ["bill", "hotel", "myth", "exit", "बिल", "होटल", "मिथक", "निकास", "mithak", "nikaas", "box"]
+    }
+  ]
+}

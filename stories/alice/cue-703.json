@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "Then she went to work nibbling at the mushroom (she had kept a piece of it in her pocket) till she was about a foot high: then she walked down the little passage: and then—she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains.",
+    "en": "Then she went to work nibbling at the mushroom (she had kept a piece of it in her pocket) till she was about a foot high: then she walked down the little passage: and then—she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains."
+  },
+  "soFar": {
+    "hi": "बदतमीज़ चाय पार्टी से तंग आकर एलिस चली गई। एक पेड़ के दरवाज़े से वह फिर उसी हॉल में पहुँची, और आख़िर उस सुंदर बगीचे में आ गई।",
+    "en": "Alice had enough of the rude tea party and walked away. Through a door in a tree she came to the hall again, and at last into the beautiful garden."
+  },
+  "start": {
+    "en": "So there’s this girl in a strange place, and…",
+    "hi": "तो एक लड़की है एक अजीब सी जगह पर, और…"
+  },
+  "question": {
+    "en": "What did you refuse to eat as a child?",
+    "hi": "बचपन में आप क्या खाने से मना कर देते थे?"
+  },
+  "names": ["Hatter", "हैटर", "Alice", "एलिस", "Dormouse", "डॉर्मूस", "March Hare", "मार्च ख़रगोश"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice asks why people live at the bottom of a well and the others argue about tea and the story continues.",
+      "keywords": [
+        "well",
+        "tea",
+        "argue",
+        "bottom",
+        "कुआँ",
+        "चाय",
+        "बहस",
+        "नीचे",
+        "kuaan",
+        "chai",
+        "bahas",
+        "neeche"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Dormouse tells a story about three sisters learning to draw while the group changes seats and spills milk.",
+      "keywords": [
+        "mouse",
+        "milk",
+        "spill",
+        "draw",
+        "चूहा",
+        "दूध",
+        "गिरना",
+        "चित्र",
+        "chuhaa",
+        "doodh",
+        "girna",
+        "chitra",
+        "cup"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice asks where the treacle was drawn from and the others discuss drawing water and things starting with M.",
+      "keywords": [
+        "treacle",
+        "water",
+        "draw",
+        "सिरप",
+        "पानी",
+        "खींचना",
+        "एम",
+        "sirop",
+        "paani",
+        "kheenchna",
+        "em"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice gets disgusted by the Hatter's rudeness and walks off while the others try to put the Dormouse into a teapot.",
+      "keywords": [
+        "rude",
+        "teapot",
+        "walk",
+        "disgust",
+        "रूखा",
+        "चायदानी",
+        "चलना",
+        "घृणा",
+        "rookha",
+        "chayaadani",
+        "chalna",
+        "ghrina"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice finds a door in a tree and uses a golden key and mushroom to enter a beautiful garden.",
+      "keywords": [
+        "door",
+        "key",
+        "mushroom",
+        "garden",
+        "दरवाज़ा",
+        "चाबी",
+        "मशरूम",
+        "बगीचा",
+        "darvaaza",
+        "chaabi",
+        "bageecha"
+      ]
+    }
+  ]
+}

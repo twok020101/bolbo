@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "I turned the key gently in the lock, opened the door, and slipped through.",
+    "en": "I turned the key gently in the lock, opened the door, and slipped through."
+  },
+  "soFar": {
+    "hi": "आईने के एक टुकड़े से उसने सड़क पर एक आदमी को ताकते देखा। एक दराज़ में ठीक उसके जैसे बाल रखे थे। और अब वह घर के बंद हिस्से में खड़ी है।",
+    "en": "With a bit of mirror she saw a man watching from the road. In a drawer lay hair just like hers. And now she stands in the locked part of the house."
+  },
+  "start": {
+    "en": "So there’s this governess working at a big house…",
+    "hi": "तो एक गवर्नेस थी जो एक बड़े घर में काम करती थी…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": [
+    "Miss Hunter",
+    "मिस हंटर",
+    "Rucastle",
+    "रुकास्टल",
+    "Toller",
+    "टोलर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Hunter uses a hidden mirror piece to see a man in the road while her employer watches her.",
+      "keywords": [
+        "mirror",
+        "road",
+        "employer",
+        "watch",
+        "शीशा",
+        "सड़क",
+        "मालिक",
+        "निगरानी",
+        "sheesha",
+        "sadak",
+        "maalik",
+        "nigrani",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mrs Rucastle orders Miss Hunter to wave away a man in the road and then shows her a mastiff dog.",
+      "keywords": [
+        "wave",
+        "dog",
+        "orders",
+        "mastiff",
+        "हिलाना",
+        "कुत्ता",
+        "आदेश",
+        "मास्टिफ",
+        "hilana",
+        "kutta",
+        "aadesh",
+        "chain"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Hunter sees a large dog in the moonlight and later finds a locked drawer containing her own hair.",
+      "keywords": [
+        "moonlight",
+        "drawer",
+        "locked",
+        "hair",
+        "चांदनी",
+        "दराज",
+        "ताला",
+        "बाल",
+        "chandni",
+        "daraaj",
+        "taala",
+        "baal"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mr Rucastle acts angry and then claims a dark room is for photography when Miss Hunter asks about locked rooms.",
+      "keywords": [
+        "dark",
+        "room",
+        "photography",
+        "angry",
+        "अँधेरा",
+        "कमरा",
+        "फोटोग्राफी",
+        "गुस्सा",
+        "andhera",
+        "kamra",
+        "gussa",
+        "keys"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Hunter sneaks into a locked suite of rooms after finding the key left in the door by a drunk man.",
+      "keywords": [
+        "key",
+        "door",
+        "drunk",
+        "suite",
+        "चाबी",
+        "दरवाजा",
+        "शराबी",
+        "कमरा",
+        "chaabi",
+        "darwaza",
+        "sharaabi",
+        "kamra",
+        "bag"
+      ]
+    }
+  ]
+}

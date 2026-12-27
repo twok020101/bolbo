@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "Then, for a time, I was insensible.",
+    "en": "Then, for a time, I was insensible."
+  },
+  "soFar": {
+    "hi": "नीचे उसे मशीनें, एक मेज़ और ताज़ा मांस दिखा। अँधेरे में मोरलॉक ने उसे पकड़ लिया, और वह मुश्किल से ऊपर आया। अब बस चार तीलियाँ बची हैं।",
+    "en": "Below he saw machines, a table and fresh meat. The Morlocks grabbed him in the dark, and he only just got back up. He has four matches left."
+  },
+  "start": {
+    "en": "So the time traveller goes into this huge dark cave and sees…",
+    "hi": "तो टाइम ट्रैवलर इस बहुत बड़ी अंधेरी गुफा में जाता है और देखता है…"
+  },
+  "question": {
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
+  },
+  "names": ["Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller enters a vast arched cavern and sees Morlocks hiding in the shadows near machinery and a white metal table.",
+      "keywords": [
+        "arches",
+        "shadows",
+        "table",
+        "गुफा",
+        "मशीन",
+        "परछाई",
+        "धातु",
+        "gufa",
+        "machine",
+        "parchhai",
+        "dhatu"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller reflects on his lack of equipment and remaining safety matches after entering the future.",
+      "keywords": [
+        "matches",
+        "equipment",
+        "future",
+        "safety",
+        "माचिस",
+        "सामान",
+        "भविष्य",
+        "सुरक्षा",
+        "machis",
+        "saaman",
+        "bhavishya",
+        "suraksha"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller feels Morlocks touch him in the dark and tries to shout at them while they take his matchbox.",
+      "keywords": [
+        "darkness",
+        "shouting",
+        "touching",
+        "matchbox",
+        "अंधेरा",
+        "चिल्लाना",
+        "छूना",
+        "माचिस",
+        "andhera",
+        "chillana",
+        "chhoona",
+        "machis",
+        "box"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller strikes matches to escape Morlocks and climbs up a shaft while they grab his feet.",
+      "keywords": [
+        "shaft",
+        "climbing",
+        "feet",
+        "striking",
+        "शाफ्ट",
+        "चढ़ना",
+        "पैर",
+        "मारना",
+        "chadhna",
+        "pair",
+        "maarna",
+        "hooks"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller climbs out of the shaft and Weena kisses his hands as he falls into the sunlight.",
+      "keywords": [
+        "sunlight",
+        "kissing",
+        "hands",
+        "falling",
+        "धूप",
+        "चुंबन",
+        "हाथ",
+        "गिरना",
+        "dhoop",
+        "chumban",
+        "haath",
+        "girna"
+      ]
+    }
+  ]
+}

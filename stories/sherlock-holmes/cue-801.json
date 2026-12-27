@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "As it was, he suffered a long term of imprisonment and afterwards returned to England a morose and disappointed man.",
+    "en": "As it was, he suffered a long term of imprisonment and afterwards returned to England a morose and disappointed man."
+  },
+  "soFar": {
+    "hi": "सुबह-सुबह मिस स्टोनर डर से काँपती हुई होम्स के पास आई। वह अपने ग़ुस्सैल सौतेले पिता डॉक्टर रॉयलॉट के साथ एक सुनसान पुराने घर में रहती है।",
+    "en": "Early in the morning Miss Stoner came to Holmes, shaking with fear. She lives with her violent stepfather, Dr. Roylott, in a lonely old house."
+  },
+  "start": {
+    "en": "So there’s this doctor, and his friend the detective…",
+    "hi": "तो एक डॉक्टर है, और उसका जासूस दोस्त…"
+  },
+  "question": {
+    "en": "What do you take out first when winter comes?",
+    "hi": "सर्दी आते ही आप सबसे पहले क्या निकालते हैं?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Stoner",
+    "मिस स्टोनर",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Watson wakes to find Holmes standing by his bed in Baker Street in April 1883.",
+      "keywords": [
+        "bed",
+        "street",
+        "standing",
+        "april",
+        "बिस्तर",
+        "सड़क",
+        "खड़ा",
+        "अप्रैल",
+        "bistar",
+        "sadak",
+        "khada",
+        "clock"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes tells Watson a young lady is waiting in the sitting-room and they go to meet her.",
+      "keywords": [
+        "room",
+        "lady",
+        "waiting",
+        "sitting",
+        "कमरा",
+        "महिला",
+        "प्रतीक्षा",
+        "बैठक",
+        "kamra",
+        "mahila",
+        "pratiksha",
+        "baithak",
+        "coffee"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The veiled woman tells Holmes she is terrified and Holmes deduces her travel details.",
+      "keywords": [
+        "veiled",
+        "terrified",
+        "travel",
+        "details",
+        "घूंघट",
+        "डरी",
+        "यात्रा",
+        "विवरण",
+        "ghunghat",
+        "dari",
+        "yatra",
+        "vivaran",
+        "ticket"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Stoner explains her vague fears to Holmes and he agrees to help her case.",
+      "keywords": [
+        "fears",
+        "case",
+        "explains",
+        "help",
+        "डर",
+        "मामला",
+        "समझाती",
+        "मदद",
+        "dar",
+        "mamla",
+        "samjhati",
+        "madad",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Stoner describes the violent past of her stepfather, Dr. Roylott, to Holmes.",
+      "keywords": [
+        "stepfather",
+        "violent",
+        "past",
+        "describes",
+        "सौतेला",
+        "हिंसक",
+        "अतीत",
+        "वर्णन",
+        "sauetela",
+        "hinsak",
+        "ateet",
+        "varnan",
+        "house"
+      ]
+    }
+  ]
+}

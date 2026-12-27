@@ -1,0 +1,89 @@
+{
+  "last": {
+    "hi": "“Come on!”",
+    "en": "“Come on!”"
+  },
+  "soFar": {
+    "hi": "एक ग्रिफ़िन एलिस को मॉक टर्टल के पास ले गया। वह समंदर किनारे एक चट्टान पर बैठा आहें भरता है, और अब अपनी कहानी सुनाना चाहता है।",
+    "en": "A Gryphon took Alice to the Mock Turtle. He sits on a rock by the sea and sighs, and now he wants to tell his story."
+  },
+  "start": {
+    "en": "So the Queen orders some executions and then…",
+    "hi": "तो रानी कुछ लोगों को मरवाने का हुक्म देती है और फिर…"
+  },
+  "question": {
+    "en": "What would you bring someone who is sad?",
+    "hi": "कोई उदास हो, तो आप उसके लिए क्या ले जाएँगे?"
+  },
+  "names": [
+    "Queen",
+    "रानी",
+    "Alice",
+    "एलिस",
+    "Gryphon",
+    "ग्रिफ़िन",
+    "Mock Turtle",
+    "मॉक टर्टल",
+    "Duchess",
+    "डचेस"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Queen orders executions and then asks Alice if she has seen the Mock Turtle.",
+      "keywords": [
+        "orders",
+        "executions",
+        "rock",
+        "walk",
+        "आदेश",
+        "फाँसी",
+        "चट्टान",
+        "चलना",
+        "aadesh",
+        "phaansi",
+        "chattan",
+        "chalna",
+        "croquet",
+        "ground"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Queen leaves Alice with the Gryphon to go see executions while they walk to the Mock Turtle.",
+      "keywords": [
+        "leaves",
+        "walk",
+        "see",
+        "alone",
+        "छोड़ना",
+        "चलना",
+        "देखना",
+        "अकेला",
+        "chhodna",
+        "chalna",
+        "dekhna",
+        "akela",
+        "sun"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Gryphon and Alice walk to the Mock Turtle who sits sad and lonely on a rock.",
+      "keywords": [
+        "rock",
+        "sad",
+        "lonely",
+        "walk",
+        "चट्टान",
+        "उदासी",
+        "अकेलापन",
+        "चलना",
+        "chattan",
+        "udaasi",
+        "akelapan",
+        "chalna"
+      ]
+    }
+  ]
+}

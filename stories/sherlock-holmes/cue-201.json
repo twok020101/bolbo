@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "“You just read it for yourself, sir.”",
+    "en": "“You just read it for yourself, sir.”"
+  },
+  "soFar": {
+    "hi": "आग जैसे लाल बालों वाला दुकानदार जाबेज़ विल्सन एक अख़बार लेकर होम्स के पास आया। उसमें लाल बालों वालों का एक संघ बहुत आसान काम के अच्छे पैसे दे रहा है।",
+    "en": "Jabez Wilson, a shopkeeper with fiery red hair, came to Holmes with a newspaper. In it a Red-headed League offers good money for very easy work."
+  },
+  "start": {
+    "en": "So there’s this guy with bright red hair…",
+    "hi": "तो इस आदमी के बाल एकदम लाल हैं…"
+  },
+  "question": {
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
+  },
+  "names": ["Dr. Watson", "डॉक्टर वॉटसन", "Sherlock Holmes", "शरलॉक होम्स", "Jabez Wilson", "जाबेज़ विल्सन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr. Watson visits Sherlock Holmes and meets the red-headed Mr. Wilson in autumn.",
+      "keywords": [
+        "umbrella",
+        "fog",
+        "office",
+        "visitor",
+        "छतरी",
+        "कोहरा",
+        "कार्यालय",
+        "आगंतुक",
+        "chhatri",
+        "kohra",
+        "karyalaya",
+        "aagantuk",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes and Dr. Watson discuss cases with Mr. Wilson present.",
+      "keywords": [
+        "chair",
+        "discussion",
+        "pipe",
+        "evidence",
+        "कुर्सी",
+        "चर्चा",
+        "पाइप",
+        "साक्ष्य",
+        "kursi",
+        "charcha",
+        "saakshya",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mr. Wilson shows a newspaper advertisement to Holmes and Watson.",
+      "keywords": [
+        "paper",
+        "notice",
+        "desk",
+        "hand",
+        "कागज",
+        "विज्ञापन",
+        "मेज",
+        "हाथ",
+        "kaagaz",
+        "vigyapan",
+        "mez",
+        "haath",
+        "newspaper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes deduces details about Mr. Wilson from his appearance and paper.",
+      "keywords": [
+        "deduction",
+        "eyes",
+        "coat",
+        "mud",
+        "अनुमान",
+        "आंख",
+        "कोट",
+        "कीचड़",
+        "anuman",
+        "aankh",
+        "keechad",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mr. Wilson points out a newspaper advertisement to Holmes and Watson.",
+      "keywords": [
+        "newspaper",
+        "finger",
+        "pointing",
+        "text",
+        "अखबार",
+        "उंगली",
+        "इशारा",
+        "लेख",
+        "akhbaar",
+        "ungli",
+        "ishaara",
+        "lekh",
+        "column"
+      ]
+    }
+  ]
+}

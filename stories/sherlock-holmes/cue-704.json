@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "“What a shrimp it is, to be sure!”",
+    "en": "“What a shrimp it is, to be sure!”"
+  },
+  "soFar": {
+    "hi": "एक घबराया हुआ छोटा आदमी भी उसी हंस को ढूँढ़ रहा था। होम्स उसे घर लाया और नीला पत्थर दिखा दिया। वह जेम्स राइडर है, और उसी होटल में काम करता है।",
+    "en": "A nervous little man was asking for the same goose. Holmes took him home and showed him the blue stone. His name is James Ryder, and he works at the hotel."
+  },
+  "start": {
+    "en": "So there’s this missing goose, and Holmes is…",
+    "hi": "तो एक हंस खो गया है, और होम्स…"
+  },
+  "question": {
+    "en": "Which thing do you lose most often at home?",
+    "hi": "घर में आपकी कौन-सी चीज़ सबसे ज़्यादा खोती है?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Breckinridge",
+    "ब्रेकिनरिज",
+    "James Ryder",
+    "जेम्स राइडर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Henry Baker",
+    "हेनरी बेकर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes and the salesman examine ledgers to trace a missing goose to Mrs. Oakshott and Mr. Windigate.",
+      "keywords": [
+        "goose",
+        "market",
+        "trace",
+        "खाता",
+        "हंस",
+        "बाजार",
+        "खोज",
+        "khaata",
+        "hans",
+        "bazaar",
+        "khoj",
+        "ledger"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson discuss the case while a rat-faced man argues with the salesman about geese.",
+      "keywords": [
+        "dispute",
+        "geese",
+        "rat",
+        "argue",
+        "विवाद",
+        "हंस",
+        "चूहा",
+        "बहस",
+        "vivad",
+        "hans",
+        "chuhah",
+        "bahas",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes approaches a little man in the market to offer help with tracing the geese.",
+      "keywords": [
+        "little",
+        "man",
+        "market",
+        "offer",
+        "छोटा",
+        "व्यक्ति",
+        "बाजार",
+        "प्रस्ताव",
+        "chhota",
+        "vyakti",
+        "bazaar",
+        "prastav",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson take a cab with a nervous man who reveals his real name is James Ryder.",
+      "keywords": [
+        "cab",
+        "nervous",
+        "man",
+        "name",
+        "गाड़ी",
+        "घबराया",
+        "व्यक्ति",
+        "नाम",
+        "gaadi",
+        "ghabraya",
+        "vyakti",
+        "naam",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes reveals the blue carbuncle to James Ryder in the Baker Street sitting room.",
+      "keywords": [
+        "carbuncle",
+        "sitting",
+        "room",
+        "reveal",
+        "मणि",
+        "बैठक",
+        "कमरा",
+        "प्रकट",
+        "mani",
+        "baithak",
+        "kamra",
+        "prakat",
+        "box"
+      ]
+    }
+  ]
+}

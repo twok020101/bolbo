@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "Even now, does not an East-end worker live in such artificial conditions as practically to be cut off from the natural surface of the earth?",
+    "en": "Even now, does not an East-end worker live in such artificial conditions as practically to be cut off from the natural surface of the earth?"
+  },
+  "soFar": {
+    "hi": "वह सफ़ेद जीव एक कुएँ में उतर गया। यानी इंसान की दो जातियाँ बन गई हैं: ऊपर एलॉय, और ज़मीन के नीचे काम करने वाले मोरलॉक।",
+    "en": "The white creature climbed down a well. So there are two kinds of people: the Eloi above, and the Morlocks, who work under the ground."
+  },
+  "start": {
+    "en": "So there’s this guy who follows a weird…",
+    "hi": "तो एक आदमी है जो एक अजीब…"
+  },
+  "question": {
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Eloi", "एलॉय", "Weena", "वीना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller follows a strange creature into ruins and looks down a well shaft with a match.",
+      "keywords": [
+        "ruins",
+        "well",
+        "match",
+        "creature",
+        "खंडहर",
+        "कुआँ",
+        "माचिस",
+        "जानवर",
+        "khandahar",
+        "kuaan",
+        "maachis",
+        "jaanvar",
+        "fallen",
+        "pillar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller sits by a well and theorizes about two human species while upperworld people run past.",
+      "keywords": [
+        "well",
+        "species",
+        "running",
+        "theorizing",
+        "कुआँ",
+        "प्रजाति",
+        "भागते",
+        "सोचते",
+        "kuaan",
+        "prajaati",
+        "bhaagte",
+        "sochte"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller talks to upperworld people about wells and then plans to return to Weena.",
+      "keywords": [
+        "wells",
+        "people",
+        "planning",
+        "returning",
+        "कुएँ",
+        "लोग",
+        "वापसी",
+        "योजना",
+        "kuen",
+        "log",
+        "vaapasi",
+        "yojana",
+        "matches"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller develops a theory that the Morlocks live underground in tunnels beneath the surface world.",
+      "keywords": [
+        "tunnels",
+        "underground",
+        "morlocks",
+        "surface",
+        "सुरंग",
+        "भूमिगत",
+        "सतह",
+        "रहते",
+        "surang",
+        "bhoomigat",
+        "satah",
+        "rehte",
+        "ventilating",
+        "shafts"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller explains how capitalism and labor drove humanity underground into factories and subways.",
+      "keywords": [
+        "capitalism",
+        "labor",
+        "factories",
+        "पूंजीवाद",
+        "मज़दूरी",
+        "कारखाने",
+        "सबवे",
+        "poonjeevaad",
+        "mazdoori",
+        "kaarkhaane",
+        "subway"
+      ]
+    }
+  ]
+}

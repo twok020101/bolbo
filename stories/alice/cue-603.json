@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "“I almost wish I’d gone to see the Hatter instead!”",
+    "en": "“I almost wish I’d gone to see the Hatter instead!”"
+  },
+  "soFar": {
+    "hi": "चेशायर बिल्ली ने एलिस से कहा कि यहाँ सब पागल हैं। वह ग़ायब हो गई और बस उसकी मुस्कान बची, और एलिस मार्च ख़रगोश के घर पहुँच गई।",
+    "en": "The Cheshire Cat told Alice that everyone here is mad. It vanished until only its grin was left, and she has reached the house of the March Hare."
+  },
+  "start": {
+    "en": "So there’s this girl, and she meets…",
+    "hi": "तो एक लड़की है, जो एक बिल्ली से…"
+  },
+  "question": {
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
+  },
+  "names": ["Alice", "एलिस", "Cheshire Cat", "चेशायर बिल्ली", "March Hare", "मार्च ख़रगोश", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice sets down a creature and then talks to the Cheshire Cat about directions.",
+      "keywords": [
+        "creature",
+        "directions",
+        "path",
+        "grinning",
+        "जानवर",
+        "रास्ता",
+        "दिशा",
+        "मुस्कान",
+        "janwar",
+        "raasta",
+        "disha",
+        "muskaan",
+        "tree",
+        "bough"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice asks the Cat about people and the Cat says everyone is mad.",
+      "keywords": [
+        "people",
+        "madness",
+        "everyone",
+        "insane",
+        "लोग",
+        "हर कोई",
+        "पागल",
+        "log",
+        "har koi",
+        "paagal",
+        "paw"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice and the Cat discuss madness and the Cat mentions the Queen.",
+      "keywords": [
+        "madness",
+        "queen",
+        "discuss",
+        "tea",
+        "पागलपन",
+        "रानी",
+        "चर्चा",
+        "चाय",
+        "paagalpan",
+        "raani",
+        "charcha",
+        "chaay",
+        "tail"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice tells the Cat the baby became a pig and then walks toward the March Hare.",
+      "keywords": [
+        "pig",
+        "baby",
+        "walked",
+        "hare",
+        "सूअर",
+        "बच्चा",
+        "चलना",
+        "खरगोश",
+        "soor",
+        "bachcha",
+        "chalna",
+        "khargosh",
+        "branch"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice sees the March Hare house and nibbles a mushroom to grow taller.",
+      "keywords": [
+        "house",
+        "mushroom",
+        "nibbles",
+        "taller",
+        "घर",
+        "मशरूम",
+        "काटना",
+        "लंबा",
+        "ghar",
+        "kaatna",
+        "lamba"
+      ]
+    }
+  ]
+}

@@ -40,5 +40,61 @@
     "hindi": "नौजवान",
     "shape": "man",
     "looks": "a very young man with neat hair and no beard, in a new evening suit"
+  },
+  {
+    "id": "p7",
+    "latin": "Editor",
+    "hindi": "संपादक",
+    "shape": "man",
+    "looks": "a man in a dark wool suit with a grey beard and spectacles"
+  },
+  {
+    "id": "p8",
+    "latin": "Journalist",
+    "hindi": "पत्रकार",
+    "shape": "man",
+    "looks": "a man in a tweed jacket with a pipe and a hat on his head"
+  },
+  {
+    "id": "p9",
+    "latin": "Silent Man",
+    "hindi": "मौन व्यक्ति",
+    "shape": "man",
+    "looks": "a tall figure in a long black coat with a pale face and no hat"
+  },
+  {
+    "id": "p10",
+    "latin": "Weena",
+    "hindi": "वीना",
+    "shape": "girl",
+    "looks": "a small child wearing a simple brown dress with loose dark hair falling to her shoulders"
+  },
+  {
+    "id": "p11",
+    "latin": "Morlocks",
+    "hindi": "मोरलॉक",
+    "shape": "old_man",
+    "looks": "pale creatures in tattered grey rags with large dark eyes and white hair"
+  },
+  {
+    "id": "p12",
+    "latin": "Eloi",
+    "hindi": "एलॉय",
+    "shape": "girl",
+    "looks": "a small slender person with curly golden hair in a short purple tunic and sandals"
+  },
+  {
+    "id": "p13",
+    "latin": "Crab",
+    "hindi": "केकड़ा",
+    "shape": "animal",
+    "looks": "a giant dark red crab with long feelers and huge claws"
+  },
+  {
+    "id": "p14",
+    "latin": "Watchett",
+    "hindi": "वाचेट",
+    "shape": "woman",
+    "looks": "an old housekeeper in a long grey dress and a white apron"
   }
 ]

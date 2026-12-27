@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "We did at last hear that somewhere far out in the Atlantic a shattered stern-post of a boat was seen swinging in the trough of a wave, with the letters “L. S.” carved upon it, and that is all which we shall ever know of the fate of the Lone Star.",
+    "en": "We did at last hear that somewhere far out in the Atlantic a shattered stern-post of a boat was seen swinging in the trough of a wave, with the letters “L. S.” carved upon it, and that is all which we shall ever know of the fate of the Lone Star."
+  },
+  "soFar": {
+    "hi": "होम्स ने पाँच बीज उस जहाज़ के कप्तान को वापस भेजे, जिसने यह सब किया था। पर वे उसे कभी नहीं मिले: तूफ़ान में उसका जहाज़ समंदर में डूब गया।",
+    "en": "Holmes sent five pips back to the captain of the ship Lone Star. But the captain never got them: a storm sank his ship in the Atlantic."
+  },
+  "start": {
+    "en": "So there’s this detective and his friend…",
+    "hi": "तो एक जासूस है और उसका एक दोस्त…"
+  },
+  "question": {
+    "en": "What cheers you up on a bad day?",
+    "hi": "बुरे दिन में कौन-सी चीज़ आपका मन अच्छा कर देती है?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Dr. Watson", "डॉक्टर वॉटसन", "John Openshaw", "जॉन ओपनशॉ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson sit in silence after a failed case, and Holmes paces angrily in the room.",
+      "keywords": [
+        "room",
+        "silence",
+        "pacing",
+        "anger",
+        "कमरा",
+        "चुप्पी",
+        "टहलना",
+        "गुस्सा",
+        "kamra",
+        "chuppi",
+        "tahalna",
+        "gussa",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Watson returns to Baker Street to find Sherlock Holmes pale and hungry after a long day of work.",
+      "keywords": [
+        "street",
+        "pale",
+        "hungry",
+        "work",
+        "सड़क",
+        "पीला",
+        "भूखा",
+        "काम",
+        "sadak",
+        "peela",
+        "bhukha",
+        "kaam",
+        "loaf"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes explains to Dr. Watson how he traced the ship Lone Star through old records and papers.",
+      "keywords": [
+        "ship",
+        "traced",
+        "जहाज़",
+        "रिकॉर्ड",
+        "कागज़",
+        "खोजना",
+        "jahaaz",
+        "record",
+        "kaagaz",
+        "khojna",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes and Dr. Watson discuss the American ship Lone Star and its current location near the Isle of Wight.",
+      "keywords": [
+        "ship",
+        "discussions",
+        "isle",
+        "wight",
+        "जहाज़",
+        "बातचीत",
+        "द्वीप",
+        "स्थान",
+        "jahaaz",
+        "baatchit",
+        "dweep",
+        "sthaan",
+        "records"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr. Watson and Sherlock Holmes wait for news of the ship Lone Star but only find a broken piece of wood in the ocean.",
+      "keywords": [
+        "ocean",
+        "wood",
+        "broken",
+        "news",
+        "महासागर",
+        "लकड़ी",
+        "टूटा",
+        "खबर",
+        "mahaasagar",
+        "lakdi",
+        "toota",
+        "khabar",
+        "boat"
+      ]
+    }
+  ]
+}

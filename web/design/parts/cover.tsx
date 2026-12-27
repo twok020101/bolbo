@@ -84,6 +84,84 @@ const drawn: Record<string, { lamp: Lamp; art: ComponentChildren }> = {
       </>
     ),
   },
+  'jungle-book': {
+    lamp: 'parrot',
+    // The wolf's.
+    art: (
+      <>
+        <path data-tint d="M50 44Q68 44 76 64 82 84 64 86 56 87 50 83 44 87 36 86 18 84 24 64 32 44 50 44Z" />
+        <ellipse cx="19" cy="41" rx="10" ry="14" transform="rotate(-24 19 41)" />
+        <ellipse cx="38" cy="20" rx="10" ry="15" transform="rotate(-8 38 20)" />
+        <ellipse cx="62" cy="20" rx="10" ry="15" transform="rotate(8 62 20)" />
+        <ellipse cx="81" cy="41" rx="10" ry="14" transform="rotate(24 81 41)" />
+      </>
+    ),
+  },
+  'hungry-stones': {
+    lamp: 'haldi',
+    // From the Kingdom of Cards.
+    art: (
+      <>
+        <path data-tint d="M40 12 84 22 70 88 28 79Z" />
+        <path d="M18 6H66V84H18Z" />
+        <path
+          data-tint
+          d="M42 26Q58 40 58 50 58 60 48 59 46 59 45 57L48 68H36L39 57Q38 59 36 59 26 60 26 50 26 40 42 26Z"
+        />
+      </>
+    ),
+  },
+  'indian-fairy-tales': {
+    lamp: 'guava',
+    // Whoever has this parrot has the magician's life.
+    art: (
+      <>
+        <circle data-line cx="50" cy="9" r="6" />
+        <path d="M16 80V48Q16 16 50 16 84 16 84 48V80Z" />
+        <path data-line d="M30 24V80M70 24V80" />
+        <path data-line d="M34 66H66" />
+        <path data-tint d="M58 31Q67 33 66 45L59 42Q62 60 50 66L38 78 40 60Q36 32 58 31Z" />
+        <path data-tint d="M10 78H90V90H10Z" />
+      </>
+    ),
+  },
+  'do-bailon-ki-katha': {
+    lamp: 'monsoon',
+    // From the neck of one of the two bullocks.
+    art: (
+      <>
+        <path data-line d="M16 14Q50 34 84 14" />
+        <path data-tint d="M43 20H57V34H43Z" />
+        <path d="M30 34H70Q70 60 82 74H18Q30 60 30 34Z" />
+        <path data-tint d="M27 54H73L82 74H18Z" />
+        <circle cx="50" cy="82" r="8" />
+      </>
+    ),
+  },
+  nasha: {
+    lamp: 'guava',
+    // He could light it himself, but a prince doesn't.
+    art: (
+      <>
+        <path data-line d="M28 34Q28 7 50 7 72 7 72 34V72M28 34V72" />
+        <path data-tint d="M39 20H61L64 31H36Z" />
+        <path d="M37 31H63Q76 52 63 71H37Q24 52 37 31Z" />
+        <path data-tint d="M50 37Q61 51 58 60 56 67 50 67 44 67 42 60 39 51 50 37Z" />
+        <path data-tint d="M26 71H74L81 90H19Z" />
+      </>
+    ),
+  },
+  'poos-ki-raat': {
+    lamp: 'haldi',
+    // The leaves that he burns to get warm.
+    art: (
+      <>
+        <path d="M50 4Q54 20 68 32 82 46 74 62 68 74 50 74 32 74 26 62 20 48 34 36 36 46 42 46 40 24 50 4Z" />
+        <path data-tint d="M51 38Q60 50 62 58 62 70 50 70 38 70 39 58 46 54 51 38Z" />
+        <path data-tint d="M14 72 84 82V92L14 82ZM86 72 16 82V92L86 82Z" />
+      </>
+    ),
+  },
 };
 
 const LAMPS: Lamp[] = ['parrot', 'monsoon', 'haldi', 'guava'];

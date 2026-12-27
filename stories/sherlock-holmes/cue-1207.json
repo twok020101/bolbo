@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "As to Miss Violet Hunter, my friend Holmes, rather to my disappointment, manifested no further interest in her when once she had ceased to be the centre of one of his problems, and she is now the head of a private school at Walsall, where I believe that she has met with considerable success.",
+    "en": "As to Miss Violet Hunter, my friend Holmes, rather to my disappointment, manifested no further interest in her when once she had ceased to be the centre of one of his problems, and she is now the head of a private school at Walsall, where I believe that she has met with considerable success."
+  },
+  "start": {
+    "en": "So Holmes and Watson reach this strange place, and…",
+    "hi": "तो होम्स और वॉटसन इस अजीब जगह पर पहुँचते हैं, और…"
+  },
+  "question": {
+    "en": "If you had one wish, what would you ask for?",
+    "hi": "एक इच्छा पूरी हो सके, तो आप कौन-सी चीज़ माँगेंगे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Hunter",
+    "मिस हंटर",
+    "Rucastle",
+    "रुकास्टल",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Mrs. Toller",
+    "मिसेज़ टोलर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes and Watson reach the Copper Beeches and find Miss Hunter waiting with keys to unlock a barricaded room.",
+      "keywords": [
+        "keys",
+        "room",
+        "barricade",
+        "wait",
+        "चाबी",
+        "कमरा",
+        "ताला",
+        "प्रतीक्षा",
+        "chaabi",
+        "kamra",
+        "taala",
+        "pratiksha",
+        "public",
+        "house"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes finds a ladder on the roof and confronts a fat man who then runs down the stairs.",
+      "keywords": [
+        "roof",
+        "ladder",
+        "stairs",
+        "fat",
+        "छत",
+        "सीढ़ी",
+        "सीढ़ियाँ",
+        "मोटा",
+        "chhat",
+        "seedhi",
+        "mota",
+        "stick"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Watson shoots a dog that is attacking Rucastle while Mrs Toller explains the family history.",
+      "keywords": [
+        "dog",
+        "attack",
+        "shoot",
+        "history",
+        "कुत्ता",
+        "हमला",
+        "गोली",
+        "इतिहास",
+        "kutta",
+        "hamla",
+        "goli",
+        "itihas",
+        "sofa"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mrs Toller tells Holmes and Watson about Miss Alice Rucastle being imprisoned by her father.",
+      "keywords": [
+        "imprisoned",
+        "father",
+        "tells",
+        "prisoner",
+        "कैद",
+        "पिता",
+        "बताती",
+        "बंदी",
+        "kaid",
+        "pita",
+        "batati",
+        "bandi",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mrs Toller explains how Mr Fowler helped her and the dog was loosed, then Holmes sends Miss Hunter away.",
+      "keywords": [
+        "helped",
+        "loosed",
+        "sends",
+        "away",
+        "मदद",
+        "छोड़ा",
+        "भेजा",
+        "दूर",
+        "madad",
+        "chhora",
+        "bheja",
+        "door",
+        "license"
+      ]
+    }
+  ]
+}

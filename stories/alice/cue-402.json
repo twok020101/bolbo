@@ -1,0 +1,96 @@
+{
+  "last": {
+    "hi": "“If I eat one of these cakes,” she thought, “it’s sure to make some change in my size; and as it can’t possibly make me larger, it must make me smaller, I suppose.”",
+    "en": "“If I eat one of these cakes,” she thought, “it’s sure to make some change in my size; and as it can’t possibly make me larger, it must make me smaller, I suppose.”"
+  },
+  "soFar": {
+    "hi": "ख़रगोश और उसके साथियों ने एलिस को निकालना चाहा, और उसने बिल को चिमनी से ऊपर उड़ा दिया। उनके कंकड़ केक बन गए, और अब वह एक खाने वाली है।",
+    "en": "The Rabbit and his friends tried to get Alice out, and she kicked Bill the Lizard up the chimney. Their pebbles turned into cakes, and she is about to eat one."
+  },
+  "start": {
+    "en": "So there’s this girl in a strange place, and…",
+    "hi": "तो एक लड़की अजीब सी जगह पर है, और…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Alice", "एलिस", "White Rabbit", "सफ़ेद ख़रगोश", "Bill", "बिल", "Dinah", "डाइना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice blocks the door and then snatches at the White Rabbit near the window, causing a crash of broken glass.",
+      "keywords": [
+        "door",
+        "window",
+        "glass",
+        "crash",
+        "दरवाज़ा",
+        "खिड़की",
+        "कांच",
+        "टूटना",
+        "darwaza",
+        "khidki",
+        "kaanch",
+        "tootna"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice hears the White Rabbit and Pat argue about her arm in the window before she snatches at them again.",
+      "keywords": [
+        "arm",
+        "window",
+        "argue",
+        "snatch",
+        "बांह",
+        "खिड़की",
+        "बहस",
+        "छीनना",
+        "baanh",
+        "khidki",
+        "bahas",
+        "chheenna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice hears a group of voices arguing about ladders and ropes while planning to send Bill down the chimney.",
+      "keywords": [
+        "ropes",
+        "voices",
+        "chimney",
+        "सीढ़ियाँ",
+        "रस्सियाँ",
+        "आवाज़ें",
+        "चिमनी",
+        "seedhiyan",
+        "rassiyan",
+        "aawazen",
+        "ladder"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice kicks Bill the Lizard up the chimney and then threatens to set Dinah on the group below.",
+      "keywords": [
+        "chimney",
+        "animal",
+        "kick",
+        "threaten",
+        "चिमनी",
+        "जानवर",
+        "लात",
+        "धमकी",
+        "jaanwar",
+        "laat",
+        "dhamki"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice is hit by pebbles that turn into cakes and she decides to eat one to change her size.",
+      "keywords": ["pebbles", "eat", "size", "कंकड़", "केक", "खाना", "आकार", "kankad", "cake", "khana", "aakaar"]
+    }
+  ]
+}

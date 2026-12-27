@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "And why had they taken my Time Machine?",
+    "en": "And why had they taken my Time Machine?"
+  },
+  "soFar": {
+    "hi": "रातें और अँधेरी होती जा रही हैं, और वीना डरी हुई है। वह उसे उठाकर दूर एक हरे महल की ओर चलता है। वीना ने उसकी जेब में दो सफ़ेद फूल रख दिए हैं।",
+    "en": "The nights are getting darker, and Weena is afraid. He carries her towards a green palace far away. She has put two white flowers in his pocket."
+  },
+  "start": {
+    "en": "So the time traveller is really starting to get scared…",
+    "hi": "तो टाइम ट्रैवलर को अब बहुत डर लगने लगा है…"
+  },
+  "question": {
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller feels trapped and fears the Morlocks during the new moon while Weena mentions the Dark Nights.",
+      "keywords": [
+        "moon",
+        "underground",
+        "creatures",
+        "darkness",
+        "चांद",
+        "भूमिगत",
+        "जीव",
+        "अंधकार",
+        "chaand",
+        "bhoomigat",
+        "jeev",
+        "andhkaar",
+        "time",
+        "machine"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller realizes the Eloi and Morlocks have reversed their old social roles and the Morlocks now control the surface.",
+      "keywords": [
+        "surface",
+        "roles",
+        "control",
+        "society",
+        "सतह",
+        "भूमिकाएं",
+        "नियंत्रण",
+        "समाज",
+        "satah",
+        "bhoomikaen",
+        "niyantran",
+        "samaaj",
+        "garments"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller decides to build a secure refuge after recalling meat in the Underworld and feeling the Eloi's Fear.",
+      "keywords": [
+        "refuge",
+        "meat",
+        "fear",
+        "underworld",
+        "आश्रय",
+        "मांस",
+        "डर",
+        "पाताल",
+        "aashray",
+        "maans",
+        "dar",
+        "paataal",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller carries Weena toward the Palace of Green Porcelain while she picks flowers for his pockets.",
+      "keywords": [
+        "palace",
+        "flowers",
+        "pockets",
+        "walking",
+        "महल",
+        "फूल",
+        "जेब",
+        "चलना",
+        "mahal",
+        "phool",
+        "jeeb",
+        "chalna",
+        "shoes"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller places withered flowers on a table and continues his story about walking with Weena toward Wimbledon.",
+      "keywords": [
+        "table",
+        "withered",
+        "wimbledon",
+        "story",
+        "मेज",
+        "सूखे",
+        "विंबलडन",
+        "कहानी",
+        "mej",
+        "sookhe",
+        "kahani"
+      ]
+    }
+  ]
+}

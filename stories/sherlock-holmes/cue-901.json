@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "I rushed upstairs, explained the matter shortly to my wife, and in five minutes was inside a hansom, driving with my new acquaintance to Baker Street.",
+    "en": "I rushed upstairs, explained the matter shortly to my wife, and in five minutes was inside a hansom, driving with my new acquaintance to Baker Street."
+  },
+  "soFar": {
+    "hi": "नौजवान इंजीनियर हैदरली सुबह-सुबह डॉक्टर वॉटसन के पास आया। उसका अँगूठा कट गया था, और वह कहता है कि कोई उसे मार डालना चाहता था।",
+    "en": "A young engineer, Mr. Hatherley, came to Dr. Watson early in the morning. His thumb had been cut off, and he says that somebody wanted to kill him."
+  },
+  "start": {
+    "en": "So there’s this doctor, and a young man comes to him…",
+    "hi": "तो एक डॉक्टर है, जिसके पास एक नौजवान आता है…"
+  },
+  "question": {
+    "en": "What do you get to eat at home when you are ill?",
+    "hi": "बीमार होने पर आपको घर में क्या खिलाया जाता है?"
+  },
+  "names": ["Dr. Watson", "डॉक्टर वॉटसन", "Sherlock Holmes", "शरलॉक होम्स", "Hatherley", "हैदरली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr. Watson remembers two cases that he brought to Sherlock Holmes, and this one from the summer of 1889.",
+      "keywords": [
+        "cases",
+        "summer",
+        "introduces",
+        "holmes",
+        "मामले",
+        "गर्मियों",
+        "परिचय",
+        "जासूस",
+        "mamle",
+        "garmiyon",
+        "parichay",
+        "jasus",
+        "newspapers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr Watson finds a pale young man with a bloody hand in his consulting room.",
+      "keywords": [
+        "consulting",
+        "bloody",
+        "hand",
+        "young",
+        "कमरा",
+        "खून",
+        "हाथ",
+        "युवक",
+        "kamra",
+        "khoon",
+        "haath",
+        "yuvak",
+        "books"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mr Hatherley tells Dr Watson about a serious accident and laughs hysterically.",
+      "keywords": [
+        "accident",
+        "laughs",
+        "hysterically",
+        "serious",
+        "दुर्घटना",
+        "हंसता",
+        "पागलपन",
+        "गंभीर",
+        "durghatna",
+        "hansta",
+        "pagalpan",
+        "gambhir",
+        "card"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Dr Watson dresses a terrible wound on Hatherley's missing thumb with bandages.",
+      "keywords": [
+        "bandages",
+        "wound",
+        "thumb",
+        "missing",
+        "पट्टी",
+        "घाव",
+        "अंगूठा",
+        "गायब",
+        "patti",
+        "ghaav",
+        "angutha",
+        "gayab",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr Watson and Hatherley take a cab to visit Sherlock Holmes together.",
+      "keywords": [
+        "cab",
+        "visit",
+        "together",
+        "dresses",
+        "कैब",
+        "मिलकर",
+        "जाना",
+        "कपड़े",
+        "milkar",
+        "jaana",
+        "kapde"
+      ]
+    }
+  ]
+}

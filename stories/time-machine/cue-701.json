@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "But then, where could it be?",
+    "en": "But then, where could it be?"
+  },
+  "soFar": {
+    "hi": "चाँदनी में उसने नीचे घास की ओर देखा, और टाइम मशीन ग़ायब थी। किसी ने उसे हटाया होगा, क्योंकि हैंडल के बिना वह समय में जा नहीं सकती।",
+    "en": "In the moonlight he looked down at the lawn, and the time machine was gone. Someone must have moved it, but it cannot have left without its levers."
+  },
+  "start": {
+    "en": "So there’s this guy in the moonlight, and he’s looking for his…",
+    "hi": "तो एक आदमी है जो चांद की रोशनी में अपने…"
+  },
+  "question": {
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller stands musing and then looks for his building and the White Sphinx in the moonlight.",
+      "keywords": [
+        "moonlight",
+        "sphinx",
+        "building",
+        "musing",
+        "चांदनी",
+        "स्फिंक्स",
+        "इमारत",
+        "सोच",
+        "chandni",
+        "imarat",
+        "soch",
+        "bronze",
+        "pedestal"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller realizes the Time Machine is gone and runs down the slope in fear.",
+      "keywords": [
+        "machine",
+        "fear",
+        "slope",
+        "runs",
+        "मशीन",
+        "डर",
+        "ढलान",
+        "भाग",
+        "dar",
+        "dhalan",
+        "bhag",
+        "time"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller reaches the empty lawn and searches frantically for the missing machine.",
+      "keywords": [
+        "lawn",
+        "machine",
+        "empty",
+        "searches",
+        "लॉन",
+        "मशीन",
+        "खाली",
+        "खोज",
+        "khali",
+        "khoj",
+        "black",
+        "tangle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller reasons that the machine was moved in space and not in time.",
+      "keywords": [
+        "space",
+        "time",
+        "reasons",
+        "moved",
+        "अंतरिक्ष",
+        "समय",
+        "कारण",
+        "हटी",
+        "antariksh",
+        "samay",
+        "karan",
+        "hati",
+        "levers"
+      ]
+    }
+  ]
+}

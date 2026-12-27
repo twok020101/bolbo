@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "“Some of the general public were present, then?”",
+    "en": "“Some of the general public were present, then?”"
+  },
+  "soFar": {
+    "hi": "लॉर्ड सेंट साइमन कहता है कि दुल्हन गिरजाघर तक ख़ुश थी। वहाँ उसके फूल गिरे, एक आदमी ने उठाकर दिए, और फिर वह बदल गई।",
+    "en": "Lord St. Simon says that his bride was cheerful until the church. There she dropped her flowers, a gentleman gave them back, and then she was changed."
+  },
+  "start": {
+    "en": "So there’s this lord who just got married, and…",
+    "hi": "तो एक अमीर आदमी है जिसकी अभी शादी हुई है, और…"
+  },
+  "question": {
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
+  },
+  "names": [
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन",
+    "Hatty Doran",
+    "हैटी डोरन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Aloysius Doran",
+    "एलॉयसियस डोरन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Lord St. Simon marries Hatty Doran and she disappears after the wedding breakfast at Doran's house.",
+      "keywords": [
+        "breakfast",
+        "disappearance",
+        "house",
+        "portrait",
+        "नाश्ता",
+        "गायबी",
+        "घर",
+        "चित्र",
+        "nashta",
+        "gayabi",
+        "ghar",
+        "chitra",
+        "ulster"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Lord St. Simon visits Holmes and Watson to report his missing bride to the detective.",
+      "keywords": [
+        "detective",
+        "report",
+        "missing",
+        "visit",
+        "जासूस",
+        "रिपोर्ट",
+        "खोया",
+        "भेंट",
+        "jasoos",
+        "khoaya",
+        "bhent",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Lord St. Simon tells Holmes about his background and the missing bride in their first interview.",
+      "keywords": [
+        "background",
+        "interview",
+        "character",
+        "bride",
+        "पृष्ठभूमि",
+        "साक्षात्कार",
+        "चरित्र",
+        "दुल्हन",
+        "prishthbhoomi",
+        "saakshatkaar",
+        "charitra",
+        "dulhan",
+        "glasses"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Lord St. Simon describes his wife's character and shows Holmes her portrait in a locket.",
+      "keywords": [
+        "character",
+        "locket",
+        "portrait",
+        "wife",
+        "चरित्र",
+        "लॉकेट",
+        "चित्र",
+        "पत्नी",
+        "charitra",
+        "chitra",
+        "patni"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Lord St. Simon answers Holmes's questions about his courtship and the wedding day events.",
+      "keywords": [
+        "courtship",
+        "questions",
+        "wedding",
+        "day",
+        "प्रणय",
+        "प्रश्न",
+        "विवाह",
+        "दिन",
+        "pranay",
+        "prashn",
+        "vivah",
+        "din",
+        "bouquet"
+      ]
+    }
+  ]
+}

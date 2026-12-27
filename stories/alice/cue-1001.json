@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "The adventures first,” said the Gryphon in an impatient tone: “explanations take such a dreadful time.”",
+    "en": "The adventures first,” said the Gryphon in an impatient tone: “explanations take such a dreadful time.”"
+  },
+  "soFar": {
+    "hi": "मॉक टर्टल और ग्रिफ़िन ने एलिस के चारों ओर झींगों वाला नाच किया और उसके पैर कुचल दिए। अब वे उसके कारनामे सुनना चाहते हैं।",
+    "en": "The Mock Turtle and the Gryphon danced the Lobster Quadrille around Alice and stepped on her toes. Now they want to hear her adventures."
+  },
+  "start": {
+    "en": "So there’s this sea dance going on…",
+    "hi": "तो वहां समंदर में एक अजीब सा डांस चल रहा था…"
+  },
+  "question": {
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
+  },
+  "names": ["Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Gryphon", "ग्रिफ़िन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Mock Turtle describes a sea dance to Alice and the Gryphon.",
+      "keywords": [
+        "shellfish",
+        "ocean",
+        "waltz",
+        "creatures",
+        "कछुआ",
+        "समुद्र",
+        "नृत्य",
+        "जीव",
+        "kachhua",
+        "samudr",
+        "nritya",
+        "jeev",
+        "flapper"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Mock Turtle and the Gryphon perform a dance around Alice.",
+      "keywords": [
+        "circle",
+        "spin",
+        "mock",
+        "perform",
+        "गोला",
+        "घूमना",
+        "मज़ाक",
+        "करना",
+        "gola",
+        "ghoomna",
+        "mazaak",
+        "karna",
+        "forepaws"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A whiting invites a snail to join a dance with lobsters.",
+      "keywords": [
+        "snail",
+        "lobster",
+        "invite",
+        "join",
+        "घोंघा",
+        "झींगा",
+        "बुलाना",
+        "शामिल",
+        "ghongha",
+        "jheenga",
+        "bulaana",
+        "shaamil",
+        "shingle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Gryphon explains why whiting have tails in their mouths.",
+      "keywords": [
+        "tail",
+        "mouth",
+        "explain",
+        "fish",
+        "पूंछ",
+        "मुँह",
+        "समझाना",
+        "मछली",
+        "poonchh",
+        "munh",
+        "samjhaana",
+        "machhli",
+        "crumbs"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice and the creatures discuss sea boots and porpoises.",
+      "keywords": [
+        "boots",
+        "porpoise",
+        "discuss",
+        "sea",
+        "जूते",
+        "डॉल्फिन",
+        "चर्चा",
+        "पानी",
+        "joote",
+        "dolphin",
+        "charcha",
+        "paani",
+        "shoes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "But at last I emerged upon a small open space, and as I did so, a Morlock came blundering towards me, and past me, and went on straight into the fire!",
+    "en": "But at last I emerged upon a small open space, and as I did so, a Morlock came blundering towards me, and past me, and went on straight into the fire!"
+  },
+  "soFar": {
+    "hi": "वह अपनी आग के पास सो गया, और मोरलॉक उस पर टूट पड़े। तभी पहली आग आ पहुँची: पूरा जंगल जल रहा है और सब भाग रहे हैं। वीना कहीं नहीं है।",
+    "en": "He fell asleep by his fire, and the Morlocks were upon him. Then his first fire came: the whole wood is burning, and everyone runs. Weena is gone."
+  },
+  "start": {
+    "en": "So the time traveller is in a dark forest…",
+    "hi": "तो टाइम ट्रैवलर एक घने अंधेरे जंगल में है…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Weena", "वीना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller fights Morlocks while holding the unconscious Weena in the dark forest.",
+      "keywords": [
+        "unconscious",
+        "iron",
+        "bar",
+        "dark",
+        "बेहोश",
+        "लोहा",
+        "डंडा",
+        "अँधेरा",
+        "behosh",
+        "loha",
+        "danda",
+        "andhera",
+        "match"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller builds a fire after getting lost with Weena in the dark forest.",
+      "keywords": [
+        "fire",
+        "forest",
+        "lost",
+        "warmth",
+        "आग",
+        "जंगल",
+        "गुम",
+        "गर्मी",
+        "aag",
+        "jungle",
+        "gum",
+        "garmi",
+        "camphor"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller sleeps and is attacked by Morlocks after building a fire for Weena.",
+      "keywords": [
+        "sleeps",
+        "attacked",
+        "night",
+        "creatures",
+        "सोता",
+        "हमला",
+        "रात",
+        "राक्षस",
+        "sota",
+        "hamla",
+        "raat",
+        "rakshas",
+        "mace"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller fights Morlocks with an iron bar and sees a forest fire approaching.",
+      "keywords": [
+        "fire",
+        "approaching",
+        "burning",
+        "flames",
+        "आग",
+        "जलता",
+        "लपट",
+        "धुआँ",
+        "aag",
+        "jalta",
+        "lapat",
+        "dhuan",
+        "lever"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller runs through a burning forest after a Morlock runs into the flames.",
+      "keywords": [
+        "runs",
+        "flames",
+        "escape",
+        "burning",
+        "भागता",
+        "लपट",
+        "बचाव",
+        "जलता",
+        "bhagta",
+        "lapat",
+        "bachav",
+        "jalta",
+        "bar"
+      ]
+    }
+  ]
+}

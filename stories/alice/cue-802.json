@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "“Not at all,” said Alice: “she’s so extremely—” Just then she noticed that the Queen was close behind her, listening: so she went on, “—likely to win, that it’s hardly worth while finishing the game.”",
+    "en": "“Not at all,” said Alice: “she’s so extremely—” Just then she noticed that the Queen was close behind her, listening: so she went on, “—likely to win, that it’s hardly worth while finishing the game.”"
+  },
+  "soFar": {
+    "hi": "रानी हर मिनट किसी का सिर कटवाना चाहती है। उसने एलिस को ज़िंदा फ़्लेमिंगो से खेल खिलाया, और फिर हवा में चेशायर बिल्ली की मुस्कान दिखी।",
+    "en": "The Queen wants a head off every minute. She made Alice play croquet with a live flamingo, and then the grin of the Cheshire Cat appeared in the air."
+  },
+  "start": {
+    "en": "So there’s this Queen who is just…",
+    "hi": "तो एक रानी है जो बस…"
+  },
+  "question": {
+    "en": "What did you use as a bat or a wicket?",
+    "hi": "खेलते समय आप किस चीज़ को बल्ला या विकेट बना लेते थे?"
+  },
+  "names": [
+    "Queen",
+    "रानी",
+    "Alice",
+    "एलिस",
+    "White Rabbit",
+    "सफ़ेद ख़रगोश",
+    "Cheshire Cat",
+    "चेशायर बिल्ली",
+    "Knave",
+    "गुलाम"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Queen questions Alice and the gardeners before ordering a beheading that the King tempers.",
+      "keywords": [
+        "heads",
+        "axe",
+        "cards",
+        "crown",
+        "सिर",
+        "कुल्हाड़ी",
+        "पत्ते",
+        "ताज",
+        "sir",
+        "kulhadi",
+        "patte",
+        "taj",
+        "rose",
+        "tree"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Queen orders the gardeners beheaded and Alice hides them in a flower-pot before joining a croquet game.",
+      "keywords": [
+        "paint",
+        "heads",
+        "गमला",
+        "रंग",
+        "ब्रश",
+        "सिर",
+        "gamla",
+        "rang",
+        "brush",
+        "sir",
+        "flower",
+        "pot"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The White Rabbit warns Alice about the Duchess while the Queen starts a chaotic croquet game.",
+      "keywords": [
+        "rabbit",
+        "mallet",
+        "hedge",
+        "खरगोश",
+        "ड्यूचेस",
+        "हथौड़ा",
+        "कंटीला",
+        "khargosh",
+        "duches",
+        "hathoda",
+        "kanteela",
+        "ear"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice struggles to play croquet with a live flamingo and hedgehog while the Queen threatens beheadings.",
+      "keywords": [
+        "flamingo",
+        "hedgehog",
+        "mallet",
+        "behead",
+        "राजहंस",
+        "साह",
+        "हथौड़ा",
+        "सिर",
+        "rajhans",
+        "saah",
+        "hathoda",
+        "sir",
+        "arch"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice talks to the Cheshire Cat about the unfair croquet game while hiding the Queen's presence.",
+      "keywords": [
+        "cat",
+        "grin",
+        "tree",
+        "shadow",
+        "बिल्ली",
+        "मुस्कान",
+        "पेड़",
+        "छाया",
+        "billi",
+        "muskaan",
+        "ped",
+        "chhaya",
+        "head"
+      ]
+    }
+  ]
+}

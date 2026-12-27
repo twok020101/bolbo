@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "Lastly, she pictured to herself how this same little sister of hers would, in the after-time, be herself a grown woman; and how she would keep, through all her riper years, the simple and loving heart of her childhood: and how she would gather about her other little children, and make their eyes bright and eager with many a strange tale, perhaps even with the dream of Wonderland of long ago: and how she would feel with all their simple sorrows, and find a pleasure in all their simple joys, remembering her own child-life, and the happy summer days.",
+    "en": "Lastly, she pictured to herself how this same little sister of hers would, in the after-time, be herself a grown woman; and how she would keep, through all her riper years, the simple and loving heart of her childhood: and how she would gather about her other little children, and make their eyes bright and eager with many a strange tale, perhaps even with the dream of Wonderland of long ago: and how she would feel with all their simple sorrows, and find a pleasure in all their simple joys, remembering her own child-life, and the happy summer days."
+  },
+  "start": {
+    "en": "So there’s this girl in a strange place…",
+    "hi": "तो एक लड़की है एक अजीब जगह में…"
+  },
+  "question": {
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
+  },
+  "names": ["White Rabbit", "सफ़ेद ख़रगोश", "King", "राजा", "Knave", "गुलाम", "Queen", "रानी", "Alice", "एलिस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The King orders the White Rabbit to read verses while the Queen and Alice argue about their meaning.",
+      "keywords": [
+        "verses",
+        "rabbit",
+        "argue",
+        "queen",
+        "कविताएँ",
+        "खरगोश",
+        "बहस",
+        "रानी",
+        "kavitayen",
+        "khargosh",
+        "bahas",
+        "rani",
+        "spectacles"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice offers money to anyone who can explain the verses while the King questions the Knave about swimming.",
+      "keywords": [
+        "money",
+        "explain",
+        "questions",
+        "swimming",
+        "पैसा",
+        "समझाना",
+        "सवाल",
+        "तैराकी",
+        "paisa",
+        "samjhana",
+        "sawal",
+        "tairaki",
+        "slates"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Queen throws an inkstand and demands a sentence before a verdict while Alice defies her and wakes up.",
+      "keywords": [
+        "inkstand",
+        "sentence",
+        "demands",
+        "defies",
+        "स्याही",
+        "सज़ा",
+        "मांग",
+        "विरोध",
+        "syahi",
+        "saza",
+        "maang",
+        "virodh"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice tells her sister about her dream while the sister watches the sunset and imagines Wonderland.",
+      "keywords": [
+        "sister",
+        "sunset",
+        "dream",
+        "imagines",
+        "बहन",
+        "सूर्यास्त",
+        "सपना",
+        "कल्पना",
+        "behen",
+        "suryast",
+        "sapna",
+        "kalpana",
+        "teacups"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The sister sits and imagines how Alice will grow up and tell stories to her own children.",
+      "keywords": [
+        "sits",
+        "grow",
+        "stories",
+        "children",
+        "बैठती",
+        "बड़ी",
+        "कहानियाँ",
+        "बच्चे",
+        "baithti",
+        "badi",
+        "kahaniyan",
+        "bacche",
+        "leaves"
+      ]
+    }
+  ]
+}

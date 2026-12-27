@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "And, as everybody knows now, he has never returned.",
+    "en": "And, as everybody knows now, he has never returned."
+  },
+  "soFar": {
+    "hi": "अगले दिन वह कैमरा और थैला लेकर फिर निकला, और कहा कि आधे घंटे में लौट आएगा। इस बात को तीन साल हो गए।",
+    "en": "The next day he set off again, with a camera and a bag, and wanted to be back in half an hour. That was three years ago."
+  },
+  "start": {
+    "en": "So his friend goes back to the lab…",
+    "hi": "तो उसका दोस्त लैब में वापस गया…"
+  },
+  "question": {
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Editor", "संपादक", "Medical Man", "डॉक्टर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller returns to the smoking room and the narrator leaves with the Editor after a strange evening.",
+      "keywords": [
+        "room",
+        "evening",
+        "leaves",
+        "editor",
+        "कमरा",
+        "शाम",
+        "जाता",
+        "संपादक",
+        "kamra",
+        "shaam",
+        "jaata",
+        "sampadak",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator visits the empty laboratory and meets the Time Traveller carrying a camera and knapsack in the smoking room.",
+      "keywords": [
+        "laboratory",
+        "camera",
+        "knapsack",
+        "room",
+        "प्रयोगशाला",
+        "कैमरा",
+        "थैला",
+        "कमरा",
+        "prayogshala",
+        "thaila",
+        "kamra"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller tells the narrator he will prove time travel at lunch and the narrator remembers a meeting with Richardson.",
+      "keywords": [
+        "lunch",
+        "prove",
+        "travel",
+        "meeting",
+        "दोपहर",
+        "साबित",
+        "यात्रा",
+        "बैठक",
+        "dopahar",
+        "saabit",
+        "yaatra",
+        "baithak",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator opens the laboratory door and finds the Time Machine gone and a broken skylight.",
+      "keywords": [
+        "door",
+        "machine",
+        "skylight",
+        "broken",
+        "दरवाजा",
+        "मशीन",
+        "छत",
+        "टूटा",
+        "darwaja",
+        "chhat",
+        "toota",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator realizes the Time Traveller vanished three years ago while waiting in the laboratory garden.",
+      "keywords": [
+        "garden",
+        "vanished",
+        "years",
+        "waiting",
+        "बगीचा",
+        "गायब",
+        "साल",
+        "प्रतीक्षा",
+        "bagicha",
+        "gayab",
+        "saal",
+        "prateeksha",
+        "skylight"
+      ]
+    }
+  ]
+}

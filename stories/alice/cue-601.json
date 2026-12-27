@@ -1,0 +1,75 @@
+{
+  "last": {
+    "hi": "“It’s enough to drive one crazy!”",
+    "en": "“It’s enough to drive one crazy!”"
+  },
+  "soFar": {
+    "hi": "एक दरबान डचेस के लिए रानी की चिट्ठी लाया। एलिस के लिए किसी ने दरवाज़ा नहीं खोला और अंदर से प्लेटें उड़ती आईं, तो उसने ख़ुद दरवाज़ा खोल लिया।",
+    "en": "A footman brought the Duchess a letter from the Queen. Nobody opened for Alice, and plates came flying out, so she opened the door herself."
+  },
+  "start": {
+    "en": "So there’s this girl at a big house…",
+    "hi": "तो एक लड़की है एक बड़े घर में…"
+  },
+  "question": {
+    "en": "What came by post that made you really happy?",
+    "hi": "डाक से आई कौन-सी चीज़ पाकर आप बहुत ख़ुश हुए थे?"
+  },
+  "names": ["Footman", "दरबान", "Alice", "एलिस", "Duchess", "डचेस", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice watches a footman deliver a large letter to another footman at a house door.",
+      "keywords": [
+        "letter",
+        "footman",
+        "door",
+        "plate",
+        "पत्र",
+        "सेवक",
+        "दरवाज़ा",
+        "थाली",
+        "patra",
+        "sevak",
+        "darwaza",
+        "thali"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice asks a footman how to enter while a plate flies at the footman from the house.",
+      "keywords": [
+        "plate",
+        "house",
+        "footman",
+        "enter",
+        "थाली",
+        "घर",
+        "सेवक",
+        "प्रवेश",
+        "thali",
+        "ghar",
+        "sevak",
+        "pravesh"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice argues with a footman about entering while a plate hits the footman near the door.",
+      "keywords": [
+        "argue",
+        "door",
+        "plate",
+        "footman",
+        "बहस",
+        "दरवाज़ा",
+        "थाली",
+        "सेवक",
+        "bahas",
+        "darwaza",
+        "thali",
+        "sevak"
+      ]
+    }
+  ]
+}

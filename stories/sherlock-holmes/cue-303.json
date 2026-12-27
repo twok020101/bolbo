@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "“She had small round, hanging gold earrings, and a general air of being fairly well-to-do in a vulgar, comfortable, easy-going way.”",
+    "en": "“She had small round, hanging gold earrings, and a general air of being fairly well-to-do in a vulgar, comfortable, easy-going way.”"
+  },
+  "soFar": {
+    "hi": "गिरजाघर जाते हुए एंजेल एक गाड़ी में बैठा, और जब गाड़ी पहुँची तो ख़ाली थी। वह हमेशा उसका इंतज़ार करेगी, पर होम्स कहता है कि उसे भूल जाओ।",
+    "en": "On the way to church Mr. Angel got into a cab, and when it arrived, it was empty. She means to wait for him for ever, and Holmes advises her to forget him."
+  },
+  "start": {
+    "en": "So there was this woman who came to…",
+    "hi": "तो एक औरत आई जो अपने मंगेतर के बारे में…"
+  },
+  "question": {
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
+  },
+  "names": [
+    "Miss Sutherland",
+    "मिस सदरलैंड",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Hosmer Angel",
+    "होसमेर एंजेल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and a woman discuss her missing wedding groom Hosmer Angel after he vanished in a cab near King's Cross.",
+      "keywords": ["cab", "van", "station", "कैब", "घोड़ागाड़ी", "स्टेशन", "गायब", "ghodagadi", "gayab"]
+    },
+    {
+      "id": "scene_2",
+      "when": "The woman tells Holmes that her mother and father reacted to Hosmer Angel's disappearance with anger and concern.",
+      "keywords": [
+        "parents",
+        "anger",
+        "letters",
+        "disappearance",
+        "माता पिता",
+        "गुस्सा",
+        "पत्र",
+        "गायबी",
+        "mata pita",
+        "gussa",
+        "patra",
+        "gayabi",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes asks the woman for her address and her father's business details after she offers letters.",
+      "keywords": [
+        "address",
+        "business",
+        "details",
+        "papers",
+        "पता",
+        "व्यापार",
+        "विवरण",
+        "कागज़",
+        "pata",
+        "vyapar",
+        "vivaran",
+        "kagaz",
+        "letters"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The woman leaves her papers with Holmes while he sits silently and then lights his clay pipe.",
+      "keywords": [
+        "pipe",
+        "silently",
+        "papers",
+        "sits",
+        "पाइप",
+        "चुपचाप",
+        "कागज़",
+        "बैठा",
+        "chupchap",
+        "kagaz",
+        "baitha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Sherlock Holmes describes the woman's clothing and appearance to Dr. Watson after she leaves.",
+      "keywords": [
+        "clothing",
+        "appearance",
+        "describes",
+        "doctor",
+        "कपड़े",
+        "रूप",
+        "वर्णन",
+        "डॉक्टर",
+        "kapde",
+        "roop",
+        "varnan",
+        "hat"
+      ]
+    }
+  ]
+}

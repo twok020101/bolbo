@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "He cut a slice of beef from the joint upon the sideboard, sandwiched it between two rounds of bread, and thrusting this rude meal into his pocket he started off upon his expedition.",
+    "en": "He cut a slice of beef from the joint upon the sideboard, sandwiched it between two rounds of bread, and thrusting this rude meal into his pocket he started off upon his expedition."
+  },
+  "soFar": {
+    "hi": "होम्स ने घर के चारों ओर की बर्फ़ और खिड़कियाँ देखीं, और मैरी यह सब देखती रही। अब वह आवारा आदमी के भेस में फिर बाहर गया है।",
+    "en": "Holmes looked at the snow around the house and at the windows, and Mary saw him do it. Now he has gone out again, dressed as a tramp."
+  },
+  "start": {
+    "en": "So there’s this guy who has to…",
+    "hi": "तो एक आदमी है जिसे अपनी…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": [
+    "Mary Holder",
+    "मैरी होल्डर",
+    "Holder",
+    "होल्डर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Arthur",
+    "आर्थर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes walks around the house while Miss Mary and Mr. Holder wait inside and discuss Arthur.",
+      "keywords": [
+        "coronet",
+        "window",
+        "discussion",
+        "house",
+        "मुकुट",
+        "खिड़की",
+        "बातचीत",
+        "घर",
+        "mukut",
+        "khidki",
+        "baatacheet",
+        "ghar",
+        "iron",
+        "gates"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Miss Mary and Mr. Holder argue about Arthur while Holmes questions her about the locked windows and maid.",
+      "keywords": [
+        "argument",
+        "maid",
+        "locked",
+        "window",
+        "बहस",
+        "नौकरानी",
+        "ताला",
+        "दरवाजा",
+        "bahas",
+        "naukarani",
+        "taala",
+        "darwaja"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes examines the house and bureau while Mr. Holder describes seeing a man with a wooden leg near the door.",
+      "keywords": [
+        "bureau",
+        "wooden",
+        "leg",
+        "door",
+        "अलमारी",
+        "लकड़ी",
+        "पैर",
+        "दरवाजा",
+        "almaari",
+        "lakadi",
+        "pair",
+        "darwaja"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes tests the coronet and then goes outside alone to investigate while the banker and Miss Mary watch.",
+      "keywords": [
+        "coronet",
+        "test",
+        "outside",
+        "watch",
+        "मुकुट",
+        "जांच",
+        "बाहर",
+        "देखना",
+        "mukut",
+        "jaanch",
+        "baahar",
+        "dekhna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes dresses as a common loafer and leaves to investigate after promising to return the gems to the banker.",
+      "keywords": [
+        "loafer",
+        "dress",
+        "gems",
+        "return",
+        "वेश",
+        "हीरा",
+        "वापस",
+        "जाना",
+        "vesh",
+        "heera",
+        "vaapas",
+        "jaana",
+        "bread"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "So she set to work, and very soon finished off the cake.",
+    "en": "So she set to work, and very soon finished off the cake."
+  },
+  "soFar": {
+    "hi": "एलिस गुड़िया जितनी छोटी हो गई, पर चाबी मेज़ पर ही रह गई। मेज़ के नीचे उसे एक केक मिला और उसने पूरा खा लिया।",
+    "en": "Alice became as small as a doll, but the key was still up on the table. Under it she found a cake and ate it all."
+  },
+  "start": {
+    "en": "So there’s this girl who gets really tiny…",
+    "hi": "तो एक लड़की है जो अचानक बहुत छोटी हो गई…"
+  },
+  "question": {
+    "en": "What would you shrink and carry in your pocket?",
+    "hi": "किस चीज़ को छोटा करके आप जेब में रखना चाहेंगे?"
+  },
+  "names": ["Alice", "एलिस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice shrinks to ten inches and waits to see if she will shrink more while thinking about a candle.",
+      "keywords": [
+        "candle",
+        "shrinking",
+        "table",
+        "waiting",
+        "मोमबत्ती",
+        "सिकुड़ना",
+        "मेज",
+        "इंतज़ार",
+        "mom batti",
+        "sikudna",
+        "mej",
+        "intezaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice cannot reach the golden key on the table and scolds herself for crying after trying to climb the slippery leg.",
+      "keywords": [
+        "key",
+        "leg",
+        "crying",
+        "scolding",
+        "चाबी",
+        "पैर",
+        "रोना",
+        "डांटना",
+        "chabi",
+        "pair",
+        "rona",
+        "daantna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice finds a small glass box with a marked cake and eats it to change her size and reach the key or door.",
+      "keywords": [
+        "cake",
+        "box",
+        "eating",
+        "door",
+        "केक",
+        "डिब्बा",
+        "खाना",
+        "दरवाज़ा",
+        "dibba",
+        "khana",
+        "darwaza"
+      ]
+    }
+  ]
+}

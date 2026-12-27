@@ -1,0 +1,76 @@
+{
+  "last": {
+    "hi": "I washed, and dined, and now I am telling you the story.",
+    "en": "I washed, and dined, and now I am telling you the story."
+  },
+  "soFar": {
+    "hi": "वह अपनी ही वर्कशॉप में लौट आया। अख़बार कहता है कि दिन अब भी वही है, और उसे खाने पर बैठे मेहमानों की आवाज़ें आ रही हैं।",
+    "en": "He came home to his own workshop. The newspaper says it is still the same day, and he can hear his guests at dinner."
+  },
+  "start": {
+    "en": "So the time machine finally comes to a stop…",
+    "hi": "तो टाइम मशीन आखिरकार रुकती है…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Watchett", "वाचेट"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller returns in the time machine and sees familiar laboratory walls after slowing down.",
+      "keywords": [
+        "machine",
+        "walls",
+        "laboratory",
+        "slowed",
+        "मशीन",
+        "दीवारें",
+        "प्रयोगशाला",
+        "धीमा",
+        "deewaren",
+        "prayogshala",
+        "dheema",
+        "dial"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller stops the machine and sees Mrs. Watchett and Hillyer moving backward in the laboratory.",
+      "keywords": [
+        "machine",
+        "backward",
+        "laboratory",
+        "moving",
+        "मशीन",
+        "पीछे",
+        "प्रयोगशाला",
+        "चलना",
+        "peeche",
+        "prayogshala",
+        "chalna",
+        "bench"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller limps through a passage and finds the Pall Mall Gazette on a table in the laboratory.",
+      "keywords": [
+        "passage",
+        "table",
+        "newspaper",
+        "limped",
+        "रास्ता",
+        "मेज",
+        "अखबार",
+        "लंगड़ाना",
+        "raasta",
+        "mej",
+        "akhbaar",
+        "langdaana",
+        "timepiece"
+      ]
+    }
+  ]
+}

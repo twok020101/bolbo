@@ -1,0 +1,83 @@
+{
+  "last": {
+    "hi": "She stretched herself up on tiptoe, and peeped over the edge of the mushroom, and her eyes immediately met those of a large blue caterpillar, that was sitting on the top with its arms folded, quietly smoking a long hookah, and taking not the smallest notice of her or of anything else.",
+    "en": "She stretched herself up on tiptoe, and peeped over the edge of the mushroom, and her eyes immediately met those of a large blue caterpillar, that was sitting on the top with its arms folded, quietly smoking a long hookah, and taking not the smallest notice of her or of anything else."
+  },
+  "soFar": {
+    "hi": "फिर से छोटी होकर एलिस भागी और एक बहुत बड़े पिल्ले से खेली। अब वह एक मशरूम के ऊपर झाँकती है, और वहाँ एक नीली इल्ली बैठी है।",
+    "en": "Small again, Alice ran away and played with a huge puppy. Now she looks over the edge of a mushroom, and a blue Caterpillar is sitting on it."
+  },
+  "start": {
+    "en": "So there was this girl who suddenly got…",
+    "hi": "तो एक लड़की थी जो अचानक बहुत छोटी हो गई…"
+  },
+  "question": {
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
+  },
+  "names": ["Alice", "एलिस", "Bill", "बिल", "Puppy", "पिल्ला", "Caterpillar", "इल्ली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice shrinks and runs into a wood where she sees Bill the Lizard and a crowd of animals.",
+      "keywords": [
+        "wood",
+        "lizard",
+        "crowd",
+        "shrinks",
+        "जंगल",
+        "छिपकली",
+        "भीड़",
+        "सिकुड़ता",
+        "jungle",
+        "chipkali",
+        "bheed",
+        "sikudta",
+        "bottle"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice tries to coax a large puppy that is looking down at her with large round eyes.",
+      "keywords": [
+        "puppy",
+        "eyes",
+        "coax",
+        "large",
+        "पिल्ला",
+        "आँखें",
+        "लुभाना",
+        "बड़ा",
+        "pilla",
+        "aankhen",
+        "lubhana",
+        "bada",
+        "stick"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice plays with a puppy using a stick and then runs away to rest against a buttercup.",
+      "keywords": [
+        "stick",
+        "buttercup",
+        "plays",
+        "runs",
+        "लकड़ी",
+        "मक्खनपुष्प",
+        "खेलती",
+        "भागती",
+        "lakdi",
+        "makkanpushp",
+        "khelati",
+        "bhagti",
+        "thistle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice looks for food and finds a large blue caterpillar sitting on a mushroom and smoking a hookah.",
+      "keywords": ["caterpillar", "mushroom", "hookah", "blue", "कैटरपिलर", "मशरूम", "हुक्का", "नीला", "neela"]
+    }
+  ]
+}

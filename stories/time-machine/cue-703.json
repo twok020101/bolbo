@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "Yet a certain feeling, you may understand, tethered me in a circle of a few miles round the point of my arrival.",
+    "en": "Yet a certain feeling, you may understand, tethered me in a circle of a few miles round the point of my arrival."
+  },
+  "soFar": {
+    "hi": "उसने काँसे के दरवाज़ों को ख़ूब पीटा, पर किसी ने मदद नहीं की। तो उसने तय किया कि सब्र रखेगा और इस दुनिया को समझेगा।",
+    "en": "He hammered on the bronze doors, and nobody would help him. So he decided to be patient and to learn how this world works."
+  },
+  "start": {
+    "en": "So there’s this guy who goes to the future and…",
+    "hi": "तो एक आदमी भविष्य में जाता है और…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller tries to open a bronze pedestal and scolds the little people who avoid him.",
+      "keywords": [
+        "pedestal",
+        "bronze",
+        "scolds",
+        "people",
+        "पीड़ा",
+        "कांस्य",
+        "डांट",
+        "भीड़",
+        "peeda",
+        "kaansya",
+        "daant",
+        "bheed"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller drags a man, then hammers a bronze panel with a pebble and sits to watch.",
+      "keywords": [
+        "pebble",
+        "panel",
+        "hammers",
+        "sits",
+        "कंकड़",
+        "पट्टिका",
+        "हथौड़ा",
+        "बैठता",
+        "kankad",
+        "pattika",
+        "hathoda",
+        "baithta"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller walks through bushes and tells himself to face the new world and learn its ways.",
+      "keywords": [
+        "bushes",
+        "walks",
+        "tells",
+        "learn",
+        "झाड़ी",
+        "चलता",
+        "कहता",
+        "सीखता",
+        "jhaadi",
+        "chalta",
+        "kehta",
+        "seekhta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller laughs at his trap and walks through a big palace while little people avoid him.",
+      "keywords": [
+        "palace",
+        "laughs",
+        "trap",
+        "avoids",
+        "महल",
+        "हंसता",
+        "जाल",
+        "बचाता",
+        "mahal",
+        "hansata",
+        "jaal",
+        "bachata"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller studies a simple language and explores while keeping the Time Machine in memory.",
+      "keywords": [
+        "language",
+        "explores",
+        "machine",
+        "memory",
+        "भाषा",
+        "खोजता",
+        "यंत्र",
+        "याद",
+        "bhasha",
+        "khojta",
+        "yantra",
+        "yaad"
+      ]
+    }
+  ]
+}

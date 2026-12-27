@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "He thought no more of the matter until he heard in the evening of the tragedy that had occurred.",
+    "en": "He thought no more of the matter until he heard in the evening of the tragedy that had occurred."
+  },
+  "soFar": {
+    "hi": "होम्स और वॉटसन ट्रेन में हैं, गाँव में हुए एक क़त्ल की ओर। बूढ़ा मैकार्थी एक सुनसान तालाब पर किसी से मिलने गया था, और उसका बेटा पीछे जाता दिखा।",
+    "en": "Holmes and Watson are on the train to a murder in the country. Old McCarthy went to a lonely pool to meet someone, and his son was seen going after him."
+  },
+  "start": {
+    "en": "So there’s this telegram that Sherlock sent…",
+    "hi": "तो शरलॉक ने वॉटसन को एक तार भेजा…"
+  },
+  "question": {
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+  },
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "McCarthy",
+    "मैकार्थी",
+    "James McCarthy",
+    "जेम्स मैकार्थी",
+    "Turner",
+    "टर्नर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes sends a telegram to Dr. Watson and his wife about a case in the west of England.",
+      "keywords": [
+        "telegram",
+        "west",
+        "england",
+        "case",
+        "तार",
+        "पश्चिम",
+        "इंग्लैंड",
+        "मुकदमा",
+        "taar",
+        "pashchim",
+        "mukadma"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Watson travels to Paddington Station to meet Sherlock Holmes for a case in the west of England.",
+      "keywords": [
+        "station",
+        "travel",
+        "paddington",
+        "meet",
+        "स्टेशन",
+        "यात्रा",
+        "पैडिंगटन",
+        "मिलना",
+        "yatra",
+        "milna",
+        "valise"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes explains the difficult nature of the Boscombe Valley case to Dr. Watson.",
+      "keywords": [
+        "explains",
+        "difficult",
+        "nature",
+        "boscombe",
+        "समझाता",
+        "कठिन",
+        "प्रकृति",
+        "बोस्कॉम",
+        "samjhata",
+        "kathin",
+        "prakriti",
+        "papers"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes describes the backgrounds of the Turner and McCarthy families to Dr. Watson.",
+      "keywords": [
+        "backgrounds",
+        "turner",
+        "mccarthy",
+        "families",
+        "पृष्ठभूमि",
+        "टर्नर",
+        "मैककार्थी",
+        "परिवार",
+        "prishthbhumi",
+        "parivar",
+        "farm"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Sherlock Holmes recounts the events of June third when Mr. McCarthy walked to the Boscombe Pool.",
+      "keywords": [
+        "recounts",
+        "june",
+        "third",
+        "pool",
+        "वर्णन",
+        "जून",
+        "तीसरी",
+        "तालाब",
+        "varnan",
+        "teesri",
+        "talab"
+      ]
+    }
+  ]
+}

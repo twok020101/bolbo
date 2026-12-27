@@ -115,14 +115,15 @@ npm run dev     # opens on http://localhost:5173
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser, and what is different on a laptop, with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
-| `node scripts/draw-links.ts <address>` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a story gets a new part |
+| `node scripts/draw-links.ts <address>` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
 | `node scripts/dress-people.ts` | Gives every plain puppet its two other sets of clothes again, after one was drawn or changed. Free |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
 | `node --env-file=.env scripts/try-looks.ts <folder>` | Scores how tellings decide what a video looks like, on real Sarvam. Costs under Rs 1. With the names of tellings after the folder it also draws them, 3 cents each |
 | `node --env-file=.env scripts/try-cast.ts <folder> stories/kabuliwala/part-1.json` | Draws two characters of a story that has no puppets yet. Costs about 2 cents |
 | `node --env-file=.env scripts/draw-people.ts <folder>` | Draws the people of the whole books and a plain puppet for every shape, 30 sheets. Costs about 27 cents and stops at 40. With names after the folder, such as `alice-p1`, it draws only those again. Then look at `<folder>/people.png` |
-| `node scripts/add-book.ts <file.epub> <id>` | Puts a whole book on the shelf, to be read. Describe the book in the script first. Free |
+| `node scripts/add-book.ts <file.epub> [id]` | Puts a whole book on the shelf, to be read, or some stories of a collection. Without the id it only says what is in the file. Describe the book in the script first. Free |
+| `node scripts/from-wikisource.ts hi "<page>" <file.epub>` | Makes that file from a story on Wikisource |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
 | `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |

@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "“Now, would you have the kindness to go into your room and bar your shutters?”",
+    "en": "“Now, would you have the kindness to go into your room and bar your shutters?”"
+  },
+  "soFar": {
+    "hi": "डॉक्टर रॉयलॉट धमकाने आया, लोहे की छड़ मोड़ी और चला गया; होम्स ने उसे फिर सीधा कर दिया। अब वह और वॉटसन उस पुराने घर में हैं, और डॉक्टर बाहर है।",
+    "en": "Dr. Roylott stormed in, bent an iron poker and left; Holmes bent it straight again. Now he and Watson are at the old house, and the doctor is out."
+  },
+  "start": {
+    "en": "So this doctor guy just storms into the room and…",
+    "hi": "तो यह डॉक्टर बस कमरे में घुस आता है और…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": [
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Stoner",
+    "मिस स्टोनर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Grimesby Roylott bursts into the room and confronts Holmes and Watson about Miss Stoner.",
+      "keywords": [
+        "door",
+        "weapon",
+        "man",
+        "room",
+        "दरवाज़ा",
+        "हथियार",
+        "आदमी",
+        "कमरा",
+        "darwaza",
+        "aadmi",
+        "kamra",
+        "top",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Grimesby Roylott twists a poker and then Holmes straightens it after he leaves.",
+      "keywords": [
+        "iron",
+        "rod",
+        "bent",
+        "straight",
+        "लोहा",
+        "छड़",
+        "मुड़ा",
+        "सीधा",
+        "loha",
+        "chhad",
+        "muda",
+        "seedha",
+        "poker"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains the will and they travel to Stoke Moran to meet Miss Stoner.",
+      "keywords": [
+        "will",
+        "train",
+        "village",
+        "map",
+        "वसीयत",
+        "गाड़ी",
+        "गाँव",
+        "नक्शा",
+        "vasiyat",
+        "gaadi",
+        "gaon",
+        "naksha",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson meet Miss Stoner and learn Roylott has gone to town.",
+      "keywords": [
+        "woman",
+        "house",
+        "town",
+        "news",
+        "महिला",
+        "घर",
+        "शहर",
+        "खबर",
+        "mahila",
+        "ghar",
+        "shahar",
+        "khabar",
+        "stile"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and Watson examine the exterior of the house with Miss Stoner.",
+      "keywords": [
+        "window",
+        "garden",
+        "wall",
+        "ground",
+        "खिड़की",
+        "बगीचा",
+        "दीवार",
+        "ज़मीन",
+        "khidki",
+        "bagicha",
+        "deewar",
+        "zameen",
+        "lawn"
+      ]
+    }
+  ]
+}

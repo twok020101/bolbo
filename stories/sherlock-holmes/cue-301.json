@@ -1,0 +1,127 @@
+{
+  "last": {
+    "hi": "“They got £ 4700 for the goodwill and interest, which wasn’t near as much as father could have got if he had been alive.”",
+    "en": "“They got £ 4700 for the goodwill and interest, which wasn’t near as much as father could have got if he had been alive.”"
+  },
+  "soFar": {
+    "hi": "मिस सदरलैंड मदद के लिए होम्स के पास आई है। जिससे उसकी शादी होनी थी, वह होसमेर एंजेल ग़ायब हो गया है, और उसका सौतेला पिता कुछ नहीं करता।",
+    "en": "Miss Sutherland has come to Holmes for help. The man she wanted to marry, Mr. Hosmer Angel, has disappeared, and her stepfather does nothing about it."
+  },
+  "start": {
+    "en": "So there’s this guy, and he’s talking to…",
+    "hi": "तो एक आदमी है, जो अपने दोस्त के साथ…"
+  },
+  "question": {
+    "en": "Which thing in your home says the most about you?",
+    "hi": "आपके घर की कौन-सी चीज़ आपके बारे में सबसे ज़्यादा बताती है?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Sutherland",
+    "मिस सदरलैंड",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Hosmer Angel",
+    "होसमेर एंजेल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and the narrator discuss how real life is stranger than fiction in Holmes's lodgings.",
+      "keywords": [
+        "lodgings",
+        "stranger",
+        "fiction",
+        "real",
+        "कमरा",
+        "अजीब",
+        "कहानी",
+        "सच",
+        "kamra",
+        "ajeeb",
+        "kahani",
+        "sach",
+        "fire"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and the narrator discuss a newspaper case about a husband throwing false teeth at his wife.",
+      "keywords": [
+        "newspaper",
+        "teeth",
+        "husband",
+        "wife",
+        "अखबार",
+        "दांत",
+        "पति",
+        "पत्नी",
+        "akhbaar",
+        "daant",
+        "pati",
+        "patni",
+        "snuffbox"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes looks out the window and a large woman with a fur boa crosses the street to their door.",
+      "keywords": [
+        "window",
+        "street",
+        "woman",
+        "fur",
+        "खिड़की",
+        "सड़क",
+        "महिला",
+        "फर",
+        "khidki",
+        "sadak",
+        "mahila",
+        "far",
+        "blinds"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Mary Sutherland enters and Holmes guesses she does typewriting despite her short sight.",
+      "keywords": [
+        "door",
+        "sight",
+        "typewriting",
+        "short",
+        "दरवाज़ा",
+        "दृष्टि",
+        "टाइपिंग",
+        "कम",
+        "darwaza",
+        "drishti",
+        "typing",
+        "kam",
+        "armchair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Mary Sutherland tells Holmes about her missing fiancé and her stepfather Mr. Windibank.",
+      "keywords": [
+        "fiancé",
+        "stepfather",
+        "missing",
+        "tells",
+        "मंगेतर",
+        "सौतेला",
+        "गायब",
+        "बताती",
+        "mangaetar",
+        "sau teila",
+        "gayab",
+        "batati",
+        "machine"
+      ]
+    }
+  ]
+}

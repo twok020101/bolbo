@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "And when he speaks of Irene Adler, or when he refers to her photograph, it is always under the honourable title of the woman.",
+    "en": "And when he speaks of Irene Adler, or when he refers to her photograph, it is always under the honourable title of the woman."
+  },
+  "soFar": {
+    "hi": "आइरीन एडलर होम्स से भी तेज़ निकली। वह अपने पति और उस तस्वीर के साथ चली गई, और होम्स के पास बस उसकी एक फ़ोटो रह गई, जिसने उसे हराया।",
+    "en": "Irene Adler was cleverer than Holmes. She left with her husband and the photograph, and he kept only a picture of her, the woman who beat him."
+  },
+  "start": {
+    "en": "So there’s this king who desperately needs…",
+    "hi": "तो एक राजा है जो बहुत बेताब है…"
+  },
+  "question": {
+    "en": "What can be seen in your favourite old photograph?",
+    "hi": "आपकी सबसे प्यारी पुरानी तस्वीर में क्या दिखता है?"
+  },
+  "names": [
+    "King of Bohemia",
+    "बोहेमिया का राजा",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Irene Adler",
+    "आइरीन एडलर",
+    "Godfrey Norton",
+    "गॉडफ़्री नॉर्टन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The King of Bohemia rushes into Baker Street and talks with Sherlock Holmes about Irene Adler and a cab to Briony Lodge.",
+      "keywords": [
+        "cab",
+        "street",
+        "ring",
+        "photograph",
+        "कैब",
+        "सड़क",
+        "अंगूठी",
+        "तस्वीर",
+        "sadak",
+        "anguthi",
+        "tasveer",
+        "coffee"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "An elderly woman at Briony Lodge tells Holmes and the King that Irene Adler has left with her husband and ransacked the room.",
+      "keywords": [
+        "lodge",
+        "room",
+        "husband",
+        "clergyman",
+        "लॉज",
+        "कमरा",
+        "पति",
+        "पादरी",
+        "kamra",
+        "pati",
+        "padri",
+        "bell",
+        "pull"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Irene Adler writes to Holmes explaining how she disguised herself as a clergyman and escaped to the Temple with her husband.",
+      "keywords": [
+        "disguise",
+        "temple",
+        "letter",
+        "escape",
+        "वेश",
+        "मंदिर",
+        "पत्र",
+        "बचाव",
+        "vesh",
+        "mandir",
+        "patra",
+        "bachav"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Irene Adler explains in her letter that she fled with her husband and kept the photograph to protect herself from the King of Bohemia.",
+      "keywords": [
+        "king",
+        "bohemia",
+        "protection",
+        "husband",
+        "राजा",
+        "बोहेमिया",
+        "सुरक्षा",
+        "पति",
+        "raja",
+        "suraksha",
+        "pati",
+        "photograph"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The King of Bohemia offers Holmes a ring and the photograph, and Holmes leaves with the King after securing the picture.",
+      "keywords": [
+        "ring",
+        "king",
+        "picture",
+        "street",
+        "अंगूठी",
+        "राजा",
+        "चित्र",
+        "सड़क",
+        "anguthi",
+        "raja",
+        "chitra",
+        "sadak"
+      ]
+    }
+  ]
+}

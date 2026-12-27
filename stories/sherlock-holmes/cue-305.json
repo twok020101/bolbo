@@ -1,0 +1,128 @@
+{
+  "last": {
+    "hi": "“There is as much sense in Hafiz as in Horace, and as much knowledge of the world.”",
+    "en": "“There is as much sense in Hafiz as in Horace, and as much knowledge of the world.”"
+  },
+  "soFar": {
+    "hi": "एंजेल असल में ख़ुद सौतेला पिता था, भेस बदलकर। वह लड़की का पैसा घर में रखना चाहता था। क़ानून उसे सज़ा नहीं दे सकता, पर होम्स के कोड़े से डरकर वह भाग गया।",
+    "en": "Mr. Angel was the stepfather himself in disguise. He wanted to keep her money in the house. No law can punish him, but he ran when Holmes went for the whip."
+  },
+  "start": {
+    "en": "So there was this girl who got this…",
+    "hi": "तो एक लड़की थी जिसे एक…"
+  },
+  "question": {
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Hosmer Angel",
+    "होसमेर एंजेल",
+    "Miss Sutherland",
+    "मिस सदरलैंड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes confronts James Windibank about a typewritten letter and a missing suitor named Hosmer Angel.",
+      "keywords": [
+        "letter",
+        "suitor",
+        "typewriter",
+        "room",
+        "पत्र",
+        "समीक्षक",
+        "टाइपराइटर",
+        "कमरा",
+        "patra",
+        "samikshak",
+        "kamra",
+        "top",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes shows Windibank typewritten letters and traps him in the room to reveal the deception.",
+      "keywords": [
+        "letters",
+        "trap",
+        "deception",
+        "reveal",
+        "पत्र",
+        "जाल",
+        "धोखा",
+        "खुलासा",
+        "patra",
+        "jaal",
+        "dhokha",
+        "khulasa",
+        "magnifying",
+        "lens"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains to Windibank how he disguised himself as Hosmer Angel to keep Miss Sutherland single.",
+      "keywords": [
+        "disguise",
+        "single",
+        "deception",
+        "suitor",
+        "छलावा",
+        "अविवाहित",
+        "धोखा",
+        "समीक्षक",
+        "chhalava",
+        "avivahit",
+        "dhokha",
+        "samikshak",
+        "testament"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Windibank tries to threaten Holmes with a legal action but flees when Holmes moves toward a whip.",
+      "keywords": [
+        "threat",
+        "legal",
+        "action",
+        "whip",
+        "धमकी",
+        "कानूनी",
+        "कार्रवाई",
+        "चाबुक",
+        "dhamki",
+        "kanuni",
+        "karravai",
+        "chabuk",
+        "hunting",
+        "crop"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes explains to Watson how he identified Windibank by matching a business description and typewriter defects.",
+      "keywords": [
+        "business",
+        "defects",
+        "typewriter",
+        "description",
+        "व्यवसाय",
+        "दोष",
+        "टाइपराइटर",
+        "विवरण",
+        "vyavasay",
+        "dosh",
+        "vivaran",
+        "letter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "last": {
+    "hi": "However, this bottle was not marked “poison,” so Alice ventured to taste it, and finding it very nice, (it had, in fact, a sort of mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and hot buttered toast,) she very soon finished it off.",
+    "en": "However, this bottle was not marked “poison,” so Alice ventured to taste it, and finding it very nice, (it had, in fact, a sort of mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and hot buttered toast,) she very soon finished it off."
+  },
+  "soFar": {
+    "hi": "एलिस को सोने की एक छोटी चाबी और एक सुंदर बगीचे का दरवाज़ा मिला, पर वह उसके लिए बहुत बड़ी थी। इसलिए उसने एक बोतल से कुछ पी लिया।",
+    "en": "Alice found a tiny golden key and a door to a lovely garden, but she was too big for it. So she drank from a bottle that said DRINK ME."
+  },
+  "start": {
+    "en": "So there’s this girl in a strange place, and…",
+    "hi": "तो एक लड़की है एक अजीब सी जगह में, और…"
+  },
+  "question": {
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+  },
+  "names": ["Alice", "एलिस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice finds a three-legged glass table with a golden key and later a small door that the key opens.",
+      "keywords": [
+        "table",
+        "key",
+        "door",
+        "glass",
+        "मेज",
+        "चाबी",
+        "दरवाजा",
+        "कांच",
+        "maiz",
+        "chaabi",
+        "darwaza",
+        "kaanch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice opens a small door to a garden and then returns to the table to find a bottle with a label.",
+      "keywords": [
+        "garden",
+        "bottle",
+        "label",
+        "return",
+        "बगीचा",
+        "बोतल",
+        "लेबल",
+        "वापसी",
+        "bagicha",
+        "botal",
+        "wapsi"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice checks a bottle for poison and then drinks the nice liquid inside.",
+      "keywords": [
+        "poison",
+        "liquid",
+        "drink",
+        "check",
+        "जहर",
+        "तरल",
+        "पीना",
+        "जांच",
+        "zahir",
+        "taral",
+        "peena",
+        "jaanch",
+        "key"
+      ]
+    }
+  ]
+}

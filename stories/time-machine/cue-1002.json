@@ -1,0 +1,93 @@
+{
+  "last": {
+    "hi": "I looked at little Weena sleeping beside me, her face white and starlike under the stars, and forthwith dismissed the thought.",
+    "en": "I looked at little Weena sleeping beside me, her face white and starlike under the stars, and forthwith dismissed the thought."
+  },
+  "soFar": {
+    "hi": "उन्होंने रात एक खुली पहाड़ी पर बिताई। तारों के नीचे उसे समझ आया कि नीचे उसने किसका मांस देखा था, और वीना को देखकर वह काँप उठा।",
+    "en": "They spent the night on an open hill. Under the stars he understood what meat he had seen below, and he looked at Weena and shivered."
+  },
+  "start": {
+    "en": "So the time traveller is walking through this dark valley with Weena…",
+    "hi": "तो वह टाइम ट्रैवलर इस अंधेरी घाटी में वीना के साथ चल रहा है…"
+  },
+  "question": {
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller carries Weena through the dark valley and almost steps into a river while avoiding Morlocks.",
+      "keywords": [
+        "river",
+        "valley",
+        "darkness",
+        "creatures",
+        "नदी",
+        "घाटी",
+        "अँधेरा",
+        "जीव",
+        "nadi",
+        "ghati",
+        "andhera",
+        "jeev"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller sets Weena down and decides to sleep on a hill instead of entering a dark wood.",
+      "keywords": [
+        "hill",
+        "wood",
+        "sleep",
+        "ground",
+        "पहाड़ी",
+        "जंगल",
+        "नींद",
+        "ज़मीन",
+        "pahadi",
+        "jangal",
+        "neend",
+        "zameen",
+        "turf"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller wraps Weena in his jacket and watches the stars while waiting for the moon to rise.",
+      "keywords": [
+        "jacket",
+        "stars",
+        "moon",
+        "waiting",
+        "जैकेट",
+        "तारे",
+        "चाँद",
+        "इंतज़ार",
+        "taare",
+        "chaand",
+        "intezaar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller thinks about the stars and the Great Fear while Weena sleeps beside him.",
+      "keywords": [
+        "fear",
+        "sleep",
+        "beside",
+        "तारे",
+        "डर",
+        "नींद",
+        "पास",
+        "taare",
+        "darr",
+        "neend",
+        "paas",
+        "star"
+      ]
+    }
+  ]
+}

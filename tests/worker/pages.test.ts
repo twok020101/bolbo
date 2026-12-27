@@ -26,12 +26,13 @@ describe('a shared link', () => {
     expect(reply.headers.get('x-robots-tag')).toBe('noindex');
   });
 
-  it('shows the book that is open, and a picture of a part near it', async () => {
-    expect(await preview('/read/alice/102')).toMatchObject({
+  it('shows the book that is open, and in a short story the part', async () => {
+    expect(await preview('/read/alice/703')).toMatchObject({
       title: 'आश्चर्यलोक में एलिस · Alice’s Adventures in Wonderland',
-      picture: '/links/alice-102.jpg',
+      picture: '/links/alice-101.jpg',
     });
-    expect((await preview('/read/alice/703')).picture).toBe('/links/alice-101.jpg');
+    const last = await preview('/read/shatranj-ke-khiladi/104');
+    expect(last.picture).toBe('/links/shatranj-ke-khiladi-104.jpg');
     expect(await preview('/read/kabuliwala/1')).toMatchObject({ picture: '/links/bolbo.jpg' });
   });
 
@@ -42,10 +43,11 @@ describe('a shared link', () => {
     expect(await preview('/read/nothing/x')).toMatchObject(plain);
   });
 
-  it('has a picture for every part that can be told', () => {
-    const needed = Object.values(books).flatMap(({ id, sections }) =>
-      sections.filter(({ tellable }) => tellable).map(({ n }) => `/links/${id}-${n}.jpg`),
+  it('finds its picture, whichever part is open', async () => {
+    const parts = Object.values(books).flatMap(({ id, sections }) =>
+      sections.map(({ n }) => `/read/${id}/${n}`),
     );
-    expect(pictures.toSorted()).toEqual([...needed, '/links/bolbo.jpg'].toSorted());
+    const shown = await Promise.all(parts.map(async (part) => (await preview(part)).picture ?? ''));
+    expect([...new Set(shown)].toSorted()).toEqual(pictures.toSorted());
   });
 });

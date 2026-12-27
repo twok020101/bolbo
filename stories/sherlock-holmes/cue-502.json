@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "I went about, however, with a heart which was full of forebodings.",
+    "en": "I went about, however, with a heart which was full of forebodings."
+  },
+  "soFar": {
+    "hi": "चाचा को एक चिट्ठी मिली, जिसमें संतरे के पाँच बीज और तीन अक्षर थे। सात हफ़्ते बाद वे मर गए। और फिर जॉन के पिता को भी पाँच बीज मिले।",
+    "en": "His uncle got a letter with five orange pips and the letters K.K.K. Seven weeks later he was dead. And then John’s father got five pips too."
+  },
+  "start": {
+    "en": "So there’s this uncle who gets a letter…",
+    "hi": "तो एक चाचा हैं, जिन्हें एक चिट्ठी मिलती है…"
+  },
+  "question": {
+    "en": "What came by post that made you really happy?",
+    "hi": "डाक से आई कौन-सी चीज़ पाकर आप बहुत ख़ुश हुए थे?"
+  },
+  "names": ["Elias Openshaw", "इलायस ओपनशॉ", "John Openshaw", "जॉन ओपनशॉ", "Sherlock Holmes", "शरलॉक होम्स"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Colonel Openshaw receives a letter with orange pips and dies of terror in March 1883.",
+      "keywords": [
+        "letter",
+        "pips",
+        "terror",
+        "march",
+        "पत्र",
+        "संतरा",
+        "डर",
+        "मार्च",
+        "patra",
+        "santara",
+        "dar",
+        "envelope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "John Openshaw witnesses his uncle burn a brass box and sign a will in May 1883.",
+      "keywords": [
+        "box",
+        "brass",
+        "will",
+        "sign",
+        "पेटी",
+        "पीतल",
+        "वसीयत",
+        "हस्ताक्षर",
+        "peti",
+        "peetal",
+        "vasiyat",
+        "hastakshar"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "John Openshaw describes his uncle's decline and death in the garden pool in 1883.",
+      "keywords": [
+        "garden",
+        "pool",
+        "decline",
+        "death",
+        "बगीचा",
+        "तालाब",
+        "गिरावट",
+        "मृत्यु",
+        "bagicha",
+        "talab",
+        "giravat",
+        "mrityu"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "John Openshaw tells Holmes about finding the brass box in the attic in 1883.",
+      "keywords": [
+        "attic",
+        "box",
+        "finding",
+        "tells",
+        "अटारी",
+        "पेटी",
+        "खोजना",
+        "बताता",
+        "attari",
+        "peti",
+        "khojna",
+        "batata",
+        "notebooks"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "John Openshaw receives a second letter with orange pips in January 1885.",
+      "keywords": [
+        "letter",
+        "pips",
+        "second",
+        "january",
+        "पत्र",
+        "संतरा",
+        "दूसरा",
+        "जनवरी",
+        "patra",
+        "santara",
+        "dusra",
+        "envelope"
+      ]
+    }
+  ]
+}

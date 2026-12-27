@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "This time there could be no mistake about it: it was neither more nor less than a pig, and she felt that it would be quite absurd for her to carry it further.",
+    "en": "This time there could be no mistake about it: it was neither more nor less than a pig, and she felt that it would be quite absurd for her to carry it further."
+  },
+  "soFar": {
+    "hi": "काली मिर्च से भरे रसोईघर में डचेस ने अपना बच्चा एलिस की तरफ़ फेंका और रानी के साथ खेलने चली गई। और वह बच्चा सूअर बन गया।",
+    "en": "In a kitchen full of pepper the Duchess threw her baby to Alice and went to play croquet with the Queen. And the baby turned into a pig."
+  },
+  "start": {
+    "en": "So there’s this crazy kitchen with a cook…",
+    "hi": "तो एक अजीब सा रसोईघर है जहाँ एक रसोइया है…"
+  },
+  "question": {
+    "en": "What makes your whole house smell good when it is cooked?",
+    "hi": "क्या बनता है, तो आपका पूरा घर महक उठता है?"
+  },
+  "names": [
+    "Cook",
+    "रसोइया",
+    "Alice",
+    "एलिस",
+    "Duchess",
+    "डचेस",
+    "Footman",
+    "दरबान",
+    "Cheshire Cat",
+    "चेशायर बिल्ली"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice enters a smoky kitchen and asks the Duchess about her grinning cat while the cook stirs soup and throws things.",
+      "keywords": [
+        "kitchen",
+        "soup",
+        "cat",
+        "stirs",
+        "रसोई",
+        "सूप",
+        "बिल्ली",
+        "हिलाता",
+        "rasoi",
+        "billī",
+        "hilātā",
+        "cauldron"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Duchess tells Alice about Cheshire cats while the cook throws kitchenware at her and the baby.",
+      "keywords": [
+        "utensils",
+        "throws",
+        "grins",
+        "infant",
+        "बर्तन",
+        "फेंकता",
+        "मुस्कान",
+        "शिशु",
+        "bartan",
+        "phenktā",
+        "muskān",
+        "shishu",
+        "saucepan"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Duchess sings a violent lullaby to her baby while Alice tries to discuss the earth's rotation.",
+      "keywords": [
+        "song",
+        "rocking",
+        "rotation",
+        "cradle",
+        "गीत",
+        "झूला",
+        "घूमना",
+        "पालना",
+        "gīt",
+        "jhūlā",
+        "ghūmnā",
+        "pālanā",
+        "stool"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Duchess flings the baby at Alice before leaving to play croquet with the Queen.",
+      "keywords": [
+        "flings",
+        "croquet",
+        "queen",
+        "baby",
+        "फेंकता",
+        "क्रोकैट",
+        "रानी",
+        "बच्चा",
+        "phenktā",
+        "rānī",
+        "baccā",
+        "pan"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice realizes the baby is turning into a pig and decides she cannot carry it home.",
+      "keywords": [
+        "pig",
+        "transforms",
+        "carries",
+        "home",
+        "सूअर",
+        "बनता",
+        "लेता",
+        "घर",
+        "sūar",
+        "banatā",
+        "letā",
+        "ghar",
+        "nose"
+      ]
+    }
+  ]
+}

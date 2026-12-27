@@ -84,7 +84,7 @@ test('from their own book to a video that everyone can see', async ({ page, brow
   await expect(page).toHaveURL(`/tell/${book}/101`);
   await expect(page.getByText(tell.startWith('So there was this house…'))).toBeVisible();
   await expect.poll(async () => (await onServer(page))[0]?.state).toBe('waiting');
-  await talk(page, 'What did you always carry in your pocket?');
+  await talk(page, 'What is always in your pocket or your bag?');
   await expect(page.locator('.b-actor').first()).toBeAttached();
   await button(page, video.everyone).click();
   await page.getByLabel(words.en.name.ask).fill('Asha');
@@ -273,7 +273,7 @@ test('holy text is only read, and what is not for everyone stays in the family',
   await relative.getByLabel(words.en.name.ask).fill('Meera');
   await button(relative, words.en.name.ok).click();
   await expect(
-    relative.getByRole('heading', { name: 'What would you eat after a day like this?' }),
+    relative.getByRole('heading', { name: 'Which piece of clothing would you never give away?' }),
   ).toBeVisible();
   await relative.close();
 });

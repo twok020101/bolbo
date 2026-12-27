@@ -1,0 +1,78 @@
+{
+  "last": {
+    "hi": "So she stood still where she was, and waited.",
+    "en": "So she stood still where she was, and waited."
+  },
+  "soFar": {
+    "hi": "बगीचे में ताश के तीन पत्ते सफ़ेद गुलाबों को लाल रँग रहे थे। तभी रानी अपने पूरे दरबार के साथ आई, और वे मुँह के बल लेट गए।",
+    "en": "In the garden three playing cards were painting white roses red. Then the Queen came with her whole court, and they threw themselves on the ground."
+  },
+  "start": {
+    "en": "So there’s this girl, and she’s watching…",
+    "hi": "तो एक लड़की है, और वो देख रही है…"
+  },
+  "question": {
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
+  },
+  "names": ["Five", "पाँच", "Seven", "सात", "Two", "दो", "Alice", "एलिस", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Five, Seven, and Two paint white roses red while Alice watches and they argue about the Queen.",
+      "keywords": [
+        "roses",
+        "paint",
+        "argue",
+        "watch",
+        "गुलाब",
+        "रंग",
+        "बहस",
+        "देखना",
+        "gulab",
+        "rang",
+        "bahas",
+        "dekhna",
+        "brush"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Two explains the white roses to Alice but Five suddenly spots the Queen and they all fall flat.",
+      "keywords": [
+        "white",
+        "spot",
+        "fall",
+        "explain",
+        "सफेद",
+        "देखना",
+        "गिरना",
+        "समझाना",
+        "safed",
+        "dekhna",
+        "girna",
+        "samjhana",
+        "onions"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice watches a long royal procession pass by and decides to stand still instead of lying down.",
+      "keywords": [
+        "procession",
+        "stand",
+        "pass",
+        "still",
+        "जुलूस",
+        "खड़ा",
+        "गुज़रना",
+        "स्थिर",
+        "juloos",
+        "khada",
+        "guzarana",
+        "sthir",
+        "cushion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "He waved his hand, turned on his heel, and disappeared in an instant among the crowd.",
+    "en": "He waved his hand, turned on his heel, and disappeared in an instant among the crowd."
+  },
+  "soFar": {
+    "hi": "होम्स ने विल्सन के नौकर के घुटने देखे और फ़ुटपाथ को ठोका। वह कहता है कि आज रात एक बड़ा अपराध होगा, और वॉटसन अपनी पिस्तौल ले आए।",
+    "en": "Holmes looked at the knees of Wilson’s helper and tapped on the pavement. He says that a big crime will happen tonight, and Watson should bring his gun."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
+  },
+  "names": [
+    "Jabez Wilson",
+    "जाबेज़ विल्सन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Vincent Spaulding",
+    "विंसेंट स्पॉल्डिंग",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Duncan Ross",
+    "डंकन रॉस"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Jabez Wilson tells Holmes about the Red-headed League and his missing assistant.",
+      "keywords": [
+        "hair",
+        "league",
+        "shop",
+        "robbery",
+        "बाल",
+        "लीग",
+        "दुकान",
+        "चोरी",
+        "baal",
+        "dukan",
+        "chori",
+        "offices"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes questions Wilson about his assistant Vincent Spaulding and then smokes a pipe.",
+      "keywords": [
+        "pipe",
+        "questions",
+        "shop",
+        "smoke",
+        "पाइप",
+        "सवाल",
+        "दुकान",
+        "धुआं",
+        "sawal",
+        "dukan",
+        "dhuan"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Watson visit Saxe-Coburg Square and the assistant gives directions.",
+      "keywords": [
+        "square",
+        "directions",
+        "office",
+        "map",
+        "चौक",
+        "दिशा",
+        "कार्यालय",
+        "नक्शा",
+        "chowk",
+        "disha",
+        "karyalay",
+        "naksha",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson walk away from the square and Holmes lists the nearby shops.",
+      "keywords": [
+        "walk",
+        "shops",
+        "street",
+        "list",
+        "चलना",
+        "दुकानें",
+        "सड़क",
+        "सूची",
+        "chalna",
+        "dukanen",
+        "sadak",
+        "suchi",
+        "board"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes listens to music and then plans to stop a crime with Watson that night.",
+      "keywords": [
+        "music",
+        "plan",
+        "night",
+        "crime",
+        "संगीत",
+        "योजना",
+        "रात",
+        "अपराध",
+        "sangeet",
+        "yojana",
+        "raat",
+        "apradh"
+      ]
+    }
+  ]
+}

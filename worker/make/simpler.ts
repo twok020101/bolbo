@@ -5,18 +5,6 @@ import { bare } from './keywords.ts';
 
 export const START: Both = { en: 'So this is how it went…', hi: 'तो हुआ यूँ कि…' };
 
-const QUESTIONS: Both[] = [
-  { en: 'What would you have put in your bag for this?', hi: 'इसके लिए आप अपने झोले में क्या रखते?' },
-  { en: 'What does this remind you of from home?', hi: 'इससे आपको घर की कौन-सी चीज़ याद आती है?' },
-  { en: 'What would you eat after a day like this?', hi: 'ऐसे दिन के बाद आप क्या खाते?' },
-];
-
-/** Fits any section, and the next section gets another one. */
-export const questionFor = (n: number): Both => {
-  const [first, second, third] = QUESTIONS as [Both, Both, Both];
-  return [first, second, third][n % 3] ?? first;
-};
-
 /** In letters. Only a sign for the model, so it doesn't have to end well. */
 const LONGEST_WHEN = 160;
 

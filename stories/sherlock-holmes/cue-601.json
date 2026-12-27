@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "“I can do nothing for myself.”",
+    "en": "“I can do nothing for myself.”"
+  },
+  "soFar": {
+    "hi": "देर रात वॉटसन अपनी जान-पहचान की एक औरत के पति को अफ़ीम के अड्डे से लाने गया। वहाँ एक बूढ़े ने फुसफुसाकर कहा: आगे निकलो, फिर मुड़कर देखना।",
+    "en": "Late at night Watson went to an opium den to fetch a friend’s husband. As he left, an old man by the fire whispered to him: walk past me, then look back."
+  },
+  "start": {
+    "en": "So there was this doctor, and a lady…",
+    "hi": "तो एक डॉक्टर था, और एक औरत…"
+  },
+  "question": {
+    "en": "What do you offer a guest first?",
+    "hi": "मेहमान के आते ही आप सबसे पहले क्या पेश करते हैं?"
+  },
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Kate Whitney",
+    "केट व्हिटनी",
+    "Lascar",
+    "लास्कर",
+    "Isa Whitney",
+    "आइसा व्हिटनी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr. Watson receives a late-night visitor about Isa Whitney's opium addiction in June 1889.",
+      "keywords": [
+        "door",
+        "night",
+        "visitor",
+        "addiction",
+        "दरवाज़ा",
+        "रात",
+        "आगंतुक",
+        "लत",
+        "darwaza",
+        "raat",
+        "aagantuk",
+        "lat",
+        "bell"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kate Whitney arrives to ask for help finding her missing husband Isa.",
+      "keywords": [
+        "wife",
+        "search",
+        "help",
+        "missing",
+        "पत्नी",
+        "खोज",
+        "मदद",
+        "खोया",
+        "patni",
+        "khoj",
+        "madad",
+        "khoya",
+        "veil"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Watson agrees to escort Kate to the opium den and then goes alone to find Isa.",
+      "keywords": [
+        "escort",
+        "den",
+        "alone",
+        "find",
+        "साथ",
+        "अफ़ीमखाना",
+        "अकेले",
+        "ढूंढना",
+        "saath",
+        "afimkhana",
+        "akele",
+        "dhoondhna",
+        "armchair"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Watson enters the opium den in Upper Swandam Lane and describes the room.",
+      "keywords": [
+        "lane",
+        "room",
+        "den",
+        "describes",
+        "गली",
+        "कमरा",
+        "अफ़ीमखाना",
+        "वर्णन",
+        "gali",
+        "kamra",
+        "afimkhana",
+        "varnan",
+        "steps"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Watson finds Isa Whitney in the den and helps him leave after paying the debt.",
+      "keywords": [
+        "debt",
+        "leave",
+        "finds",
+        "helps",
+        "कर्ज़",
+        "निकालना",
+        "मिलता",
+        "सहायता",
+        "karz",
+        "nikalna",
+        "milta",
+        "sahayata",
+        "pipe"
+      ]
+    }
+  ]
+}

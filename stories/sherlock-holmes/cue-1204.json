@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "After an hour or so, Mr. Rucastle suddenly remarked that it was time to commence the duties of the day, and that I might change my dress and go to little Edward in the nursery.",
+    "en": "After an hour or so, Mr. Rucastle suddenly remarked that it was time to commence the duties of the day, and that I might change my dress and go to little Edward in the nursery."
+  },
+  "soFar": {
+    "hi": "मिस हंटर को एक नीली पोशाक पहनकर खिड़की की ओर पीठ करके बैठना पड़ा। फिर रुकास्टल इतने मज़ेदार क़िस्से सुनाता रहा कि वह हँसते-हँसते थक गई।",
+    "en": "Miss Hunter had to put on a blue dress and sit with her back to the window. Then Mr. Rucastle told funny stories until she was tired of laughing."
+  },
+  "start": {
+    "en": "So there’s this new governess, and the family…",
+    "hi": "तो एक नई गवर्नेस है, और इस परिवार में…"
+  },
+  "question": {
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
+  },
+  "names": [
+    "Miss Hunter",
+    "मिस हंटर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Toller",
+    "टोलर",
+    "Mrs. Toller",
+    "मिसेज़ टोलर",
+    "Rucastle",
+    "रुकास्टल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Hunter notices that Mrs. Rucastle hides a secret sorrow and is often in tears.",
+      "keywords": [
+        "tears",
+        "child",
+        "room",
+        "face",
+        "आँसू",
+        "बच्चा",
+        "कमरा",
+        "चेहरा",
+        "aansoo",
+        "bachcha",
+        "kamra",
+        "chehra"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Miss Hunter describes the spoiled little boy who likes to hurt small creatures.",
+      "keywords": [
+        "anger",
+        "questions",
+        "details",
+        "boy",
+        "गुस्सा",
+        "सवाल",
+        "विवरण",
+        "लड़का",
+        "gussa",
+        "sawaal",
+        "vivran",
+        "ladka",
+        "creature"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Hunter describes the Tollers, who are the servants, and Mrs. Rucastle whispers to her husband.",
+      "keywords": [
+        "servants",
+        "table",
+        "door",
+        "नौकर",
+        "फुसफुसाहट",
+        "मेज",
+        "दरवाज़ा",
+        "naukar",
+        "phusphusahat",
+        "meiz",
+        "darwaza",
+        "whisper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mr. and Mrs. Rucastle ask Miss Hunter to wear an electric-blue dress.",
+      "keywords": [
+        "dress",
+        "blue",
+        "room",
+        "clothes",
+        "पोशाक",
+        "नीला",
+        "कमरा",
+        "कपड़े",
+        "poshaak",
+        "neela",
+        "kamra",
+        "kapde"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mr. Rucastle tells stories to Miss Hunter in the drawing-room.",
+      "keywords": [
+        "stories",
+        "drawing",
+        "fire",
+        "chair",
+        "कहानियाँ",
+        "ड्राइंग",
+        "आग",
+        "कुर्सी",
+        "kahaniyan",
+        "aag",
+        "kursi"
+      ]
+    }
+  ]
+}

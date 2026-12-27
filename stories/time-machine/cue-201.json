@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "I caught Filby’s eye over the shoulder of the Medical Man, and he winked at me solemnly.",
+    "en": "I caught Filby’s eye over the shoulder of the Medical Man, and he winked at me solemnly."
+  },
+  "soFar": {
+    "hi": "टाइम मशीन का एक छोटा नमूना सबके सामने ग़ायब हो गया। फिर उसने अपनी वर्कशॉप में बड़ी मशीन दिखाई: उससे वह ख़ुद सफ़र करना चाहता है।",
+    "en": "A small model of a time machine vanished before everyone’s eyes. Then he showed them the big one in his workshop: with it he wants to travel himself."
+  },
+  "start": {
+    "en": "So there was this guy with a very…",
+    "hi": "तो एक आदमी था जिसके पास एक बहुत…"
+  },
+  "question": {
+    "en": "What have you tried to repair yourself?",
+    "hi": "कौन-सी चीज़ आपने ख़ुद ठीक करने की कोशिश की है?"
+  },
+  "names": [
+    "Time Traveller",
+    "समय यात्री",
+    "Filby",
+    "फ़िल्बी",
+    "Medical Man",
+    "डॉक्टर",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Very Young Man",
+    "नौजवान"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller shows a small model machine to the gathered men in his room.",
+      "keywords": [
+        "model",
+        "machine",
+        "room",
+        "men",
+        "मॉडल",
+        "मशीन",
+        "कमरा",
+        "आदमी",
+        "kamra",
+        "aadmi",
+        "clock",
+        "framework"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller explains the model machine and its levers to the assembled men.",
+      "keywords": ["model", "machine", "men", "लीवर", "मॉडल", "मशीन", "आदमी", "lever", "aadmi", "time"]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller makes the model vanish and the men react to the empty table.",
+      "keywords": [
+        "vanish",
+        "table",
+        "empty",
+        "men",
+        "गायब",
+        "मेज",
+        "खाली",
+        "आदमी",
+        "gayab",
+        "mej",
+        "khali",
+        "aadmi",
+        "shaded",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Psychologist and Time Traveller discuss whether the machine went to the past or future.",
+      "keywords": [
+        "future",
+        "past",
+        "discuss",
+        "machine",
+        "भविष्य",
+        "अतीत",
+        "चर्चा",
+        "मशीन",
+        "bhavishya",
+        "ateet",
+        "charcha",
+        "hand"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller leads the men to his laboratory to show the full-size machine.",
+      "keywords": [
+        "laboratory",
+        "full size",
+        "machine",
+        "men",
+        "प्रयोगशाला",
+        "पूरी",
+        "मशीन",
+        "आदमी",
+        "prayogshala",
+        "poori",
+        "aadmi",
+        "rock",
+        "crystal"
+      ]
+    }
+  ]
+}

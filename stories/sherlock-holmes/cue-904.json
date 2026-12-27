@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "I had stooped and was scraping at this to see exactly what it was when I heard a muttered exclamation in German and saw the cadaverous face of the colonel looking down at me.",
+    "en": "I had stooped and was scraping at this to see exactly what it was when I heard a muttered exclamation in German and saw the cadaverous face of the colonel looking down at me."
+  },
+  "soFar": {
+    "hi": "एक औरत ने उससे भागने की विनती की, पर वह रुका रहा। मशीन एक पूरा कमरा है, जिसकी छत नीचे आती है। उसने उसका असली काम भाँप लिया, और कर्नल ने देख लिया।",
+    "en": "A woman begged him to flee, but he stayed. The machine is a whole room whose ceiling comes down. He saw that it is not for earth, and the colonel noticed."
+  },
+  "start": {
+    "en": "So there’s this guy in his room…",
+    "hi": "तो एक आदमी अपने कमरे में है…"
+  },
+  "question": {
+    "en": "What have you tried to repair yourself?",
+    "hi": "कौन-सी चीज़ आपने ख़ुद ठीक करने की कोशिश की है?"
+  },
+  "names": ["Elise", "एलीज़", "Hatherley", "हैदरली", "Lysander Stark", "लायसैंडर स्टार्क", "Ferguson", "फ़र्ग्युसन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A woman comes into Hatherley's room to warn him to leave before it is too late.",
+      "keywords": [
+        "warning",
+        "room",
+        "late",
+        "leave",
+        "चेतावनी",
+        "कमरा",
+        "देरी",
+        "जाना",
+        "chetawani",
+        "kamra",
+        "deri",
+        "jaana",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Hatherley refuses to leave, and the woman vanishes when Colonel Stark arrives with Mr. Ferguson.",
+      "keywords": [
+        "refuses",
+        "vanishes",
+        "arrives",
+        "men",
+        "इनकार",
+        "गायब",
+        "आता",
+        "लोग",
+        "inkaar",
+        "gaayab",
+        "aata",
+        "log",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Hatherley and the two men walk through a labyrinthine old house to see a machine.",
+      "keywords": [
+        "walk",
+        "house",
+        "machine",
+        "labyrinth",
+        "चलना",
+        "घर",
+        "मशीन",
+        "भूलभुलैया",
+        "chalna",
+        "ghar",
+        "bhoolbhulaaiya",
+        "corridors"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Colonel Stark shows Hatherley a small room that is actually a hydraulic press.",
+      "keywords": [
+        "press",
+        "room",
+        "hydraulic",
+        "shows",
+        "दबाव",
+        "कमरा",
+        "जलचालित",
+        "दिखाता",
+        "dabaav",
+        "kamra",
+        "jalchaalit",
+        "dikhata",
+        "piston"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Hatherley finds a metallic deposit in an iron trough and the colonel sees him.",
+      "keywords": [
+        "deposit",
+        "trough",
+        "metallic",
+        "seen",
+        "जमाव",
+        "नाली",
+        "धात्विक",
+        "देखा",
+        "jamaav",
+        "naali",
+        "dhaatvik",
+        "dekha"
+      ]
+    }
+  ]
+}

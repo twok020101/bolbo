@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "I fancied that if I could solve their puzzles I should find myself in possession of powers that might be of use against the Morlocks.",
+    "en": "I fancied that if I could solve their puzzles I should find myself in possession of powers that might be of use against the Morlocks."
+  },
+  "soFar": {
+    "hi": "हरा महल एक पुराना अजायबघर है। वे विशाल हड्डियों और ज़ंग लगी मशीनों के पास से गुज़रते हैं, और हॉल नीचे अँधेरे में उतरता जाता है।",
+    "en": "The green palace is an old museum. They walk past giant bones and rusty machines, and the hall leads down into the dark."
+  },
+  "start": {
+    "en": "So there’s this guy, and he walks into…",
+    "hi": "तो एक आदमी है, और वह एक टूटे हुए महल में जाता है…"
+  },
+  "question": {
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller and Weena approach the ruined Palace of Green Porcelain and he finds an inscription.",
+      "keywords": [
+        "porcelain",
+        "inscription",
+        "palace",
+        "ruins",
+        "चीनी मिट्टी",
+        "शिलालेख",
+        "महल",
+        "खंडहर",
+        "chini mitti",
+        "shilalekh",
+        "mahal",
+        "khandhar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller and Weena enter the broken door and find a gallery with huge skeletons and glass cases.",
+      "keywords": [
+        "skeletons",
+        "cases",
+        "gallery",
+        "door",
+        "कंकाल",
+        "कांच",
+        "गैलरी",
+        "दरवाज़ा",
+        "kankal",
+        "kanch",
+        "darwaza",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller and Weena stand among the ruins of a museum and he finds traces of the little people.",
+      "keywords": [
+        "museum",
+        "traces",
+        "ruins",
+        "people",
+        "संग्रहालय",
+        "निशान",
+        "खंडहर",
+        "लोग",
+        "sangrahalay",
+        "nishaan",
+        "khandhar",
+        "log",
+        "reeds"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller explores another gallery of minerals and then a ruinous aisle of natural history.",
+      "keywords": [
+        "minerals",
+        "aisle",
+        "history",
+        "gallery",
+        "खनिज",
+        "गलियारा",
+        "इतिहास",
+        "गैलरी",
+        "khanij",
+        "galiyara",
+        "itihas",
+        "block",
+        "of",
+        "sulphur"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller and Weena enter a colossal gallery of big machines and he studies their puzzles.",
+      "keywords": [
+        "machines",
+        "puzzles",
+        "gallery",
+        "studies",
+        "मशीनें",
+        "पहेलियाँ",
+        "गैलरी",
+        "अध्ययन",
+        "machinein",
+        "paheliyan",
+        "adhyayan",
+        "white",
+        "globes"
+      ]
+    }
+  ]
+}

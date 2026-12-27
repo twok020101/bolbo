@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry.",
+    "en": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry."
+  },
+  "soFar": {
+    "hi": "एक अँधेरे खंडहर में दो आँखें उस पर चमकीं। उसका हाथ किसी नरम चीज़ से लगा, और बंदर जैसा एक छोटा सफ़ेद जीव धूप में से भाग निकला।",
+    "en": "In a dark ruin two eyes shone at him. He touched something soft, and a small white creature like an ape ran past him into the sunlight."
+  },
+  "start": {
+    "en": "So there’s this guy who wakes up early…",
+    "hi": "तो एक आदमी सुबह जल्दी उठकर…"
+  },
+  "question": {
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
+  },
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller scans the view in the morning and thinks about ghosts before Weena's rescue.",
+      "keywords": [
+        "morning",
+        "view",
+        "ghosts",
+        "rescue",
+        "सुबह",
+        "दृश्य",
+        "भूत",
+        "बचाव",
+        "subah",
+        "drishya",
+        "bhoot",
+        "bachav",
+        "sky"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller explains the hot weather and the sun to Weena.",
+      "keywords": [
+        "weather",
+        "sun",
+        "explains",
+        "heat",
+        "मौसम",
+        "सूरज",
+        "समझाता",
+        "गर्मी",
+        "mausam",
+        "suraj",
+        "samjhata",
+        "garmi"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller finds a dark gallery and sees glowing eyes in the ruins.",
+      "keywords": [
+        "gallery",
+        "ruins",
+        "glowing",
+        "eyes",
+        "गैलरी",
+        "खंडहर",
+        "चमकती",
+        "आँखें",
+        "khandhar",
+        "chamakti",
+        "aankhen"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller touches something soft and a white figure runs past him in the ruins.",
+      "keywords": [
+        "soft",
+        "white",
+        "figure",
+        "runs",
+        "मुलायम",
+        "सफेद",
+        "आकृति",
+        "भागती",
+        "mulayam",
+        "safed",
+        "aakriti",
+        "bhagti",
+        "hand"
+      ]
+    }
+  ]
+}

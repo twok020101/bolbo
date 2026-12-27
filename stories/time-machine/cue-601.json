@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "And the harvest was what I saw!",
+    "en": "And the harvest was what I saw!"
+  },
+  "soFar": {
+    "hi": "एक पहाड़ी से उसे टूटे महल और एक बहुत बड़ा बगीचा दिखा, पर छोटे घर कहीं नहीं। उसे लगता है कि जीवन इतना सुरक्षित हो गया कि लोग कमज़ोर पड़ गए।",
+    "en": "From a hill he saw palaces in ruins and one great garden, but no small houses. He thinks that life became so safe that people grew weak."
+  },
+  "start": {
+    "en": "So there’s this time traveller who just walked out of a great hall and…",
+    "hi": "तो एक समय यात्री है जो एक बड़े हॉल से बाहर निकलकर…"
+  },
+  "question": {
+    "en": "Which place near your home feels like another world?",
+    "hi": "आपके घर के पास कौन-सी जगह दूसरी दुनिया जैसी लगती है?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The time traveler leaves a great hall and walks into a future world to survey the landscape.",
+      "keywords": [
+        "hall",
+        "future",
+        "landscape",
+        "walks",
+        "हॉल",
+        "भविष्य",
+        "दृश्य",
+        "चलता",
+        "bhavishya",
+        "drishya",
+        "chalta",
+        "portal"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The time traveler walks up a hill and observes a ruined heap of granite and aluminum with strange plants.",
+      "keywords": [
+        "hill",
+        "ruins",
+        "granite",
+        "plants",
+        "पहाड़ी",
+        "खंडहर",
+        "ग्रेनाइट",
+        "पौधे",
+        "pahadi",
+        "khandhar",
+        "paudhe",
+        "heap"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The time traveler notices that all future people wear the same costume and have identical soft hairless faces.",
+      "keywords": [
+        "costume",
+        "faces",
+        "people",
+        "identical",
+        "वेशभूषा",
+        "चेहरे",
+        "लोग",
+        "समान",
+        "veshbhoosha",
+        "chehre",
+        "log",
+        "saman"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The time traveler finds a yellow metal seat on a hill crest and surveys the broad sunset view of the valley.",
+      "keywords": [
+        "seat",
+        "hill",
+        "sunset",
+        "valley",
+        "सीट",
+        "पहाड़ी",
+        "सूर्यास्त",
+        "घाटी",
+        "pahadi",
+        "suryast",
+        "ghati"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The time traveler watches the sunset and speculates that humanity is declining because security has replaced strength.",
+      "keywords": [
+        "sunset",
+        "security",
+        "strength",
+        "declining",
+        "सूर्यास्त",
+        "सुरक्षा",
+        "ताकत",
+        "गिरावट",
+        "suryast",
+        "suraksha",
+        "taakat",
+        "giravat"
+      ]
+    }
+  ]
+}

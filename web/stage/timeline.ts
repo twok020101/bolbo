@@ -32,8 +32,6 @@ export const CARD: Actor = {
   idle: ['nod', 'wag'],
 };
 
-/** A thought shorter than this is said over the scene before it. A longer one clears the stage. */
-const ASIDE = 3;
 /** A place that goes on for longer than this is seen from the other side from its next sentence. */
 const TAKE = 12;
 /** Puppets move a little before the word is out, or they look late. */
@@ -69,23 +67,20 @@ function said(stems: string[] | undefined, words: Word[]): number[] {
 
 type Take = { id: string; from: number; to: number };
 
-/** Sentences next to each other in the same place become one take. */
+/**
+ * Sentences next to each other in the same place become one take. Nobody stays for an empty stage, so the teller's own
+ * thoughts are said over the scene before them, and at the start over the one that comes first.
+ */
 function takesOf({ words, lines }: Telling, stage: Stage): Take[] {
   const lasts = (from: number, to: number) => (words[to]?.e ?? 0) - (words[from]?.s ?? 0);
+  const isInStory = (scene: string) => scene in stage.scenes;
+  const first = lines.find(({ scene }) => isInStory(scene))?.scene ?? Object.keys(stage.scenes)[0] ?? TELLER;
   const takes: Take[] = [];
   for (const { from, to, scene } of lines) {
     const before = takes.at(-1);
-    const aside = scene === TELLER && lasts(from, to) < ASIDE;
-    const known = scene === TELLER || scene === ANSWER || scene in stage.scenes;
-    const id = known && !(aside && before) ? scene : (before?.id ?? TELLER);
+    const id = isInStory(scene) || scene === ANSWER ? scene : (before?.id ?? first);
     if (before?.id === id && lasts(before.from, to) <= TAKE) before.to = to;
     else takes.push({ id, from, to });
-  }
-  // Nobody stays for an empty stage, so whoever comes first is there from the start.
-  const [opening, next] = takes;
-  if (opening?.id === TELLER && next && next.id !== ANSWER) {
-    opening.id = next.id;
-    if (lasts(opening.from, next.to) <= TAKE) takes.splice(0, 2, { ...opening, to: next.to });
   }
   return takes;
 }

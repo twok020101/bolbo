@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "“Draw your chair up and hand me my violin, for the only problem we have still to solve is how to while away these bleak autumnal evenings.”",
+    "en": "“Draw your chair up and hand me my violin, for the only problem we have still to solve is how to while away these bleak autumnal evenings.”"
+  },
+  "soFar": {
+    "hi": "वह फ़्रैंक के साथ चली गई, और होम्स ने एक होटल के बिल से दोनों को ढूँढ़ लिया। लॉर्ड सेंट साइमन दावत के लिए नहीं रुका, और होम्स ने अपना वायलिन उठा लिया।",
+    "en": "She ran away with Frank, and Holmes found them through a hotel bill. Lord St. Simon would not stay for supper, and Holmes picked up his violin."
+  },
+  "start": {
+    "en": "So there was this lady who suddenly ran off with…",
+    "hi": "तो एक औरत थी जो अचानक अपने पति को छोड़ कर चली गई…"
+  },
+  "question": {
+    "en": "What do you drink when you talk with friends for hours?",
+    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
+  },
+  "names": [
+    "Hatty Doran",
+    "हैटी डोरन",
+    "Frank",
+    "फ्रैंक",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Hatty tells how she ran away with Frank after seeing him at her wedding, and how they went to lodgings in Gordon Square.",
+      "keywords": [
+        "lodgings",
+        "square",
+        "running",
+        "clothes",
+        "कमरा",
+        "चौक",
+        "भागना",
+        "वस्त्र",
+        "kamra",
+        "chauk",
+        "bhagna",
+        "vastra",
+        "ulster"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Frank and Hatty hid her wedding clothes, and then Holmes brought them to meet Lord St. Simon.",
+      "keywords": [
+        "wedding",
+        "hiding",
+        "meeting",
+        "lord",
+        "विवाह",
+        "छिपाना",
+        "मिलना",
+        "लॉर्ड",
+        "vivah",
+        "chhipana",
+        "milna",
+        "bundle"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Lord St. Simon leaves the room and Holmes explains the case to Watson and others.",
+      "keywords": [
+        "room",
+        "explaining",
+        "case",
+        "others",
+        "कमरा",
+        "समझाना",
+        "मामला",
+        "अन्य",
+        "kamra",
+        "samjhana",
+        "mamla",
+        "anya",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes deduces the woman left with a previous American husband and mentions Lestrade's hotel information.",
+      "keywords": [
+        "deduce",
+        "husband",
+        "hotel",
+        "mention",
+        "अनुमान",
+        "पति",
+        "होटल",
+        "उल्लेख",
+        "anuman",
+        "pati",
+        "ullekh",
+        "pew"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes explains how he found the couple at Gordon Square and asks Watson for his violin.",
+      "keywords": [
+        "deduce",
+        "square",
+        "couple",
+        "violin",
+        "पता",
+        "चौक",
+        "जोड़ा",
+        "वायलिन",
+        "pata",
+        "chauk",
+        "joda"
+      ]
+    }
+  ]
+}

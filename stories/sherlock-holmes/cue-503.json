@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "This strange, wild story seemed to have come to us from amid the mad elements—blown in upon us like a sheet of sea-weed in a gale—and now to have been reabsorbed by them once more.",
+    "en": "This strange, wild story seemed to have come to us from amid the mad elements—blown in upon us like a sheet of sea-weed in a gale—and now to have been reabsorbed by them once more."
+  },
+  "soFar": {
+    "hi": "चिट्ठी के तीन दिन बाद जॉन के पिता मर गए, और अब ख़ुद जॉन को पाँच बीज मिले हैं। होम्स ने कहा: आज ही वह काग़ज़ धूपघड़ी पर रख दो, और बचकर रहना।",
+    "en": "John’s father died three days after his letter, and now John has five pips himself. Holmes told him to put a paper on the sundial tonight, and be careful."
+  },
+  "start": {
+    "en": "So there was this guy, and he had…",
+    "hi": "तो एक आदमी था, और उसके पास…"
+  },
+  "question": {
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "John Openshaw", "जॉन ओपनशॉ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and John Openshaw discuss the mysterious death of John Openshaw's father and the strange orange pips.",
+      "keywords": [
+        "pips",
+        "death",
+        "orange",
+        "letter",
+        "बीज",
+        "मौत",
+        "संतरा",
+        "पत्र",
+        "beej",
+        "maut",
+        "santra",
+        "patra",
+        "envelope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "John Openshaw shows Sherlock Holmes a crumpled envelope containing five dried orange pips and a threatening message.",
+      "keywords": [
+        "envelope",
+        "pips",
+        "threat",
+        "paper",
+        "लिफाफा",
+        "बीज",
+        "धमकी",
+        "कागज",
+        "lifafa",
+        "beej",
+        "dhamki",
+        "kagaj"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "John Openshaw shows Sherlock Holmes a discoloured blue paper he found in his uncle's room.",
+      "keywords": [
+        "paper",
+        "room",
+        "blue",
+        "stain",
+        "कागज",
+        "कमरा",
+        "नीला",
+        "दाग",
+        "kagaj",
+        "kamra",
+        "neela",
+        "daag"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes reads a torn sheet of paper and tells John Openshaw to put it in a brass box on the sundial.",
+      "keywords": [
+        "paper",
+        "box",
+        "brass",
+        "sundial",
+        "कागज",
+        "बक्सा",
+        "पीतल",
+        "धूपघड़ी",
+        "kagaj",
+        "baksa",
+        "pital",
+        "dhoopghadi"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "John Openshaw leaves Sherlock Holmes to put the paper in a brass box on the sundial.",
+      "keywords": [
+        "box",
+        "sundial",
+        "paper",
+        "leaves",
+        "बक्सा",
+        "धूपघड़ी",
+        "कागज",
+        "जाता",
+        "baksa",
+        "dhoopghadi",
+        "kagaj",
+        "jata",
+        "overcoat"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "For I am naturally inventive, as you know.",
+    "en": "For I am naturally inventive, as you know."
+  },
+  "soFar": {
+    "hi": "धूल में मोरलॉक के पैरों के निशान थे। उसने एक मशीन का डंडा तोड़कर हथियार बनाया, फिर सूखी माचिस की पूरी डिब्बी मिली और वह ख़ुशी से नाच उठा।",
+    "en": "There were footprints of Morlocks in the dust. He broke off a lever as a club, and then he found a whole box of dry matches and danced for joy."
+  },
+  "start": {
+    "en": "So there’s this time traveller with a little…",
+    "hi": "तो एक समय यात्री है एक छोटी सी…"
+  },
+  "question": {
+    "en": "What should still be there in a thousand years?",
+    "hi": "हज़ार साल बाद भी आप कौन-सी चीज़ देखना चाहेंगे?"
+  },
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Weena startles the Time Traveller and helps him notice the sloping gallery floor.",
+      "keywords": [
+        "gallery",
+        "sloping",
+        "floor",
+        "startles",
+        "गैलरी",
+        "ढलान",
+        "फर्श",
+        "चौंकती",
+        "dhalan",
+        "farsh",
+        "chaunkti",
+        "windows"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller finds footprints and hears Morlocks while Weena is left behind.",
+      "keywords": [
+        "footprints",
+        "morlocks",
+        "footsteps",
+        "hears",
+        "पदचिह्न",
+        "मॉर्लोक",
+        "कदम",
+        "सुनता",
+        "padchinh",
+        "morlok",
+        "kadam",
+        "sunta",
+        "lever"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Weena whines after being left alone while the Time Traveller breaks a lever and gets a mace.",
+      "keywords": [
+        "whines",
+        "lever",
+        "mace",
+        "breaks",
+        "रोती",
+        "लीवर",
+        "गदा",
+        "तोड़ता",
+        "roti",
+        "gada",
+        "todta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller and Weena find decaying books in a large gallery after a staircase.",
+      "keywords": [
+        "books",
+        "gallery",
+        "decaying",
+        "staircase",
+        "किताबें",
+        "गैलरी",
+        "सड़ती",
+        "सीढ़ियों",
+        "kitaben",
+        "sadti",
+        "seedhiyon",
+        "boards"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller finds matches in a case and dances with Weena in the dust.",
+      "keywords": [
+        "matches",
+        "dust",
+        "dances",
+        "case",
+        "माचिस",
+        "धूल",
+        "नाचता",
+        "डिब्बा",
+        "machis",
+        "dhool",
+        "naachta",
+        "dabba"
+      ]
+    }
+  ]
+}

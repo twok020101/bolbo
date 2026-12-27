@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "“I am much mistaken if we do not hear from her before many days are past.”",
+    "en": "“I am much mistaken if we do not hear from her before many days are past.”"
+  },
+  "soFar": {
+    "hi": "नौकरी में ज़रूरत से ज़्यादा पैसे हैं, पर उसे अपने लंबे बाल काटने होंगे और एक ख़ास पोशाक पहननी होगी। वह जा रही है, और तार मिलते ही होम्स आ जाएगा।",
+    "en": "The job pays far too well, but she must cut off her long hair and wear a certain dress. She is going, and Holmes will come if she sends a telegram."
+  },
+  "start": {
+    "en": "So this woman goes to an agency for…",
+    "hi": "तो एक महिला एक एजेंसी में काम के लिए गई…"
+  },
+  "question": {
+    "en": "What was in your school bag, apart from books?",
+    "hi": "किताबों के अलावा आपके स्कूल के बैग में क्या रहता था?"
+  },
+  "names": [
+    "Miss Hunter",
+    "मिस हंटर",
+    "Miss Stoper",
+    "मिस स्टोपर",
+    "Rucastle",
+    "रुकास्टल",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Alice Rucastle",
+    "ऐलिस रुकास्टल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Stoper and a stout man interview Miss Hunter for a governess position at an agency.",
+      "keywords": [
+        "chair",
+        "table",
+        "office",
+        "interview",
+        "कुर्सी",
+        "मेज",
+        "कार्यालय",
+        "साक्षात्कार",
+        "kursi",
+        "mej",
+        "karyalay",
+        "sakshatkar",
+        "ledgers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The stout man offers Miss Hunter a high salary and describes her duties at a country house.",
+      "keywords": [
+        "salary",
+        "country",
+        "house",
+        "duties",
+        "वेतन",
+        "देश",
+        "घर",
+        "कर्तव्य",
+        "vetan",
+        "desh",
+        "ghar",
+        "kartavya",
+        "pocket",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Hunter refuses to cut her hair and the manageress dismisses her from the office.",
+      "keywords": [
+        "hair",
+        "scissors",
+        "dismissal",
+        "manageress",
+        "बाल",
+        "कैंची",
+        "बर्खास्तगी",
+        "प्रबंधक",
+        "baal",
+        "kainchi",
+        "barkhastagi",
+        "prabandhak",
+        "gong"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mr. Rucastle writes a letter offering more money to Miss Hunter to accept the strange position.",
+      "keywords": [
+        "letter",
+        "money",
+        "offer",
+        "acceptance",
+        "पत्र",
+        "धन",
+        "प्रस्ताव",
+        "स्वीकृति",
+        "patra",
+        "dhan",
+        "prastav",
+        "swikriti"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Hunter and Holmes discuss the danger of the position before she leaves for Hampshire.",
+      "keywords": [
+        "danger",
+        "discussion",
+        "travel",
+        "hampshire",
+        "खतरा",
+        "चर्चा",
+        "यात्रा",
+        "हैम्पशायर",
+        "khatra",
+        "charcha",
+        "yatra",
+        "chair"
+      ]
+    }
+  ]
+}

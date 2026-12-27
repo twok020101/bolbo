@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "And very soon she was smiling and clapping her hands, while I solemnly burnt a match.",
+    "en": "And very soon she was smiling and clapping her hands, while I solemnly burnt a match."
+  },
+  "soFar": {
+    "hi": "उसे लगता है कि कभी अमीर ऊपर रह गए और मज़दूर नीचे भेज दिए गए। जब वह वीना से मोरलॉक के बारे में पूछता है, तो वह रोने लगती है।",
+    "en": "He thinks that the rich once stayed above and the workers were sent below. When he asks Weena about the Morlocks, she begins to cry."
+  },
+  "start": {
+    "en": "So there’s this guy who goes way…",
+    "hi": "तो एक आदमी है जो बहुत दूर…"
+  },
+  "question": {
+    "en": "Which thing do you need for the chore you like least?",
+    "hi": "जो काम आपको सबसे कम पसंद है, उसमें कौन-सी चीज़ लगती है?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Eloi", "एलॉय", "Weena", "वीना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rich people close off land around London and split into Haves and Have-nots below ground.",
+      "keywords": [
+        "land",
+        "london",
+        "wealthy",
+        "barriers",
+        "ज़मीन",
+        "लंदन",
+        "अमीरी",
+        "दीवारें",
+        "zameen",
+        "ameeri",
+        "deewaren"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller imagines Morlocks paying rent and adapting to underground life.",
+      "keywords": [
+        "rent",
+        "subterranean",
+        "adapt",
+        "morlocks",
+        "किराया",
+        "भूमिगत",
+        "अनुकूलन",
+        "मॉर्लोक्स",
+        "kiraya",
+        "bhoomigat",
+        "anukoolan",
+        "morloks",
+        "caverns"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller theorizes that Overworlders degenerated and Morlocks changed more profoundly.",
+      "keywords": [
+        "degeneration",
+        "overworld",
+        "profound",
+        "change",
+        "पतन",
+        "ऊपरी",
+        "गहरा",
+        "परिवर्तन",
+        "patan",
+        "oopari",
+        "gehra",
+        "parivartan",
+        "science"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller questions Weena about the Underworld and burns a match.",
+      "keywords": [
+        "underworld",
+        "match",
+        "question",
+        "weena",
+        "पाताल",
+        "माचिस",
+        "पूछताछ",
+        "वीना",
+        "paatal",
+        "maachis",
+        "poochhtachh",
+        "veena"
+      ]
+    }
+  ]
+}
