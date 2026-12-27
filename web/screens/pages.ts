@@ -56,9 +56,13 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLElement>(null);
   const behind = useRef<HTMLDivElement>(null);
+  /** Another such layer, for what a voice says. */
+  const spoken = useRef<HTMLDivElement>(null);
   const leaves = useRef<Leaves>(undefined);
   const view = useRef(0);
   const place = useRef<Spot>(startIn(book, part));
+  /** The view that a voice reads. */
+  const heard = useRef(-1);
   /** The leaf that turns now, and the one in someone's hand. */
   const turning = useRef<Flip>(undefined);
   const hand = useRef<InHand>(undefined);
@@ -219,6 +223,21 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     flip?.to(by > 0 ? 1 : 0);
   };
 
+  /**
+   * A voice goes on here: so far from the left edge of all the text, or at this place. The page turns with it, but not
+   * for someone who has turned to another one, unless they have only just asked for the voice.
+   */
+  const follow = (where: number | Spot, isStart = false) => {
+    const here = leaves.current;
+    if (!here) return;
+    const before = heard.current;
+    heard.current = typeof where === 'number' ? here.viewAt(where) : here.viewWith(where);
+    const by = heard.current - view.current;
+    if (by === 0 || hand.current || (!isStart && before !== view.current)) return;
+    if (Math.abs(by) === 1) turn(by > 0 ? 1 : -1);
+    else arrive(heard.current);
+  };
+
   const drag = {
     /** `corner`: -1 for a finger at the top, 1 at the bottom. */
     start(by: By, corner: number) {
@@ -264,10 +283,14 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     scroller,
     sheet,
     behind,
+    spoken,
     leaf,
     laid,
     open,
     turn,
+    follow,
+    /** The voice reads what they look at. */
+    isHeard: () => heard.current === view.current,
     drag,
     leafWidth: () => (paper.current?.clientWidth ?? 1) / (leaves.current?.isSpread() ? 2 : 1),
     /** The sentences that begin on the pages that are open, or the one that is longer than they are. */

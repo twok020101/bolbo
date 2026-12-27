@@ -128,6 +128,9 @@ export type AskWord = {
 /** One line of at most 8 words, in the language that was asked for. */
 export type WordMeaning = { meaning: string };
 
+/** What a voice should read: the breath that begins at this place, on a page in this language. */
+export type AskAloud = Omit<AskWord, 'word' | 'page'>;
+
 /** What starts an upload, or goes on with it. The title and the author are in the language of the book. */
 export type NewBook = {
   /** Made by the phone, which knows the book by it too. */

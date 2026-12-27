@@ -94,6 +94,13 @@
   padding-inline: 10px;
   font-size: 17px;
 }
+.b-card-word .from-here {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+}
 .b-card-word .answer {
   font: 400 19px / 1.6 var(--font-story);
   overflow-wrap: break-word;

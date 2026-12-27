@@ -76,6 +76,7 @@ type PagesProps = {
   scroller: Ref<HTMLDivElement>;
   sheet: Ref<HTMLElement>;
   behind: Ref<HTMLDivElement>;
+  spoken: Ref<HTMLDivElement>;
   /** Of what is on the page. */
   lang: string;
   size: number;
@@ -90,7 +91,8 @@ type PagesProps = {
 
 /** A chapter in columns, one for each page. web/book/leaves.ts measures it, and web/book/flip.ts turns it. */
 export function Pages(props: PagesProps) {
-  const { paper, scroller, sheet, behind, lang, size, retold, ribbon, onTurn, slip, children } = props;
+  const { paper, scroller, sheet, behind, spoken, lang, size, retold, ribbon, onTurn, slip, children } =
+    props;
   const { read } = words[useLang()];
   return (
     <div class="b-desk">
@@ -100,6 +102,7 @@ export function Pages(props: PagesProps) {
       <div class="b-book" ref={paper} data-size={size}>
         <div class="b-leaves" ref={scroller}>
           <div class="b-behind" ref={behind} />
+          <div class="b-behind" ref={spoken} />
           <article class="b-words" ref={sheet} lang={lang} data-size={size} data-retold={retold}>
             {children}
           </article>
@@ -153,6 +156,8 @@ export const SectionEnd = ({
 );
 
 type FootProps = {
+  /** The button that lets a voice read. Not on the page after a section, or for a language that no voice speaks. */
+  children?: ComponentChildren;
   /** How long until it is their turn, or what went wrong. */
   left: string;
   /** Tries that again. */
@@ -164,10 +169,11 @@ type FootProps = {
 };
 
 /** Below the page. */
-export function Foot({ left, again, page, beside, of }: FootProps) {
+export function Foot({ children, left, again, page, beside, of }: FootProps) {
   const { read, trouble } = words[useLang()];
   return (
     <footer class="b-foot">
+      {children}
       <span role="status">
         {left}
         {again && (

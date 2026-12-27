@@ -129,6 +129,16 @@ export async function saveBookFile<K extends keyof BookJson & string>(
   return value;
 }
 
+/** A piece of the book, read aloud. Its name has a hash of what it says. */
+export async function readSound(media: R2Bucket, book: string, name: `aloud-${string}`) {
+  const file = await media.get(`${bookFolder(book)}${name}.mp3`);
+  return file ? file.arrayBuffer() : null;
+}
+
+export async function saveSound(media: R2Bucket, book: string, name: `aloud-${string}`, mp3: ArrayBuffer) {
+  await media.put(`${bookFolder(book)}${name}.mp3`, mp3, { httpMetadata: { contentType: 'audio/mpeg' } });
+}
+
 /** The numbers of the chapters or cues that an uploaded book has, and how many bytes they take together. */
 export async function numbered(media: R2Bucket, book: string, kind: 'chapter' | 'cue') {
   const prefix = `${bookFolder(book)}${kind}-`;

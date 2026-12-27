@@ -86,6 +86,9 @@ export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, behind: HTM
     viewWith: (spot: Spot): number =>
       viewOf(starts.findLast((start) => compareSpots(start.spot, spot) <= 0)?.page ?? 0),
 
+    /** The view with what is this far from the left edge of all the text. */
+    viewAt: (left: number): number => Math.floor((left + 2) / width),
+
     /** The phone was turned or the words have moved, and nothing was measured since. */
     isStale: () => widthNow() !== width || scroller.clientHeight !== height || lengthNow() !== length,
 

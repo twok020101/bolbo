@@ -159,6 +159,12 @@
 [data-colour="taken"] {
   --marker: var(--taken);
 }
+[data-colour="said"] {
+  --marker: var(--said);
+}
+[data-colour="saying"] {
+  --marker: var(--saying);
+}
 
 /* A bookmark: a ribbon that hangs out of the book. */
 .b-ribbon {
@@ -262,6 +268,9 @@
 .b-foot button {
   min-height: 40px;
   color: var(--ink);
+}
+.b-foot [role="status"] {
+  flex: 1;
 }
 .b-foot .again {
   margin-left: 8px;

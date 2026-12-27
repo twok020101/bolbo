@@ -10,6 +10,7 @@ import { isSame, type Stretch, spotOf, textOf, type Word, wholeSentences } from 
 import { otherThan, translate, translatedBlocks } from '../book/translated.ts';
 import { Button, Pair } from '../design/parts/buttons.tsx';
 import type { Consent } from '../design/parts/consent.tsx';
+import { Icon } from '../design/parts/icons.tsx';
 import '../design/parts/word-card.css';
 import { useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
@@ -34,6 +35,8 @@ type Props = {
   onHighlight: (colour: Colour) => void;
   onRemove: () => void;
   onTake: (stretch: Stretch) => void;
+  /** Has a voice read on from here, if there is one for this language. */
+  onListen: false | (() => void);
   /** The words have moved, and what was taken is on another page now. */
   onLost: () => void;
   /** Before anything that our server has to do. */
@@ -45,7 +48,8 @@ type Props = {
 };
 
 /** What one can do with a word or with more: read what it means, highlight it, see its sentence in another language. */
-export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove, onTake, ...rest }: Props) {
+export function WordCard(props: Props) {
+  const { taken, word, colour, isMarked, onHighlight, onRemove, onTake, onListen, ...rest } = props;
   const { read } = words[useLang()];
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
@@ -73,6 +77,12 @@ export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove,
       <Translated key={`${whole.from} ${whole.to}`} {...rest} taken={whole}>
         {!isWhole && <Button onClick={() => onTake(whole)}>{read.whole}</Button>}
       </Translated>
+      {onListen && (
+        <button type="button" class="b-text from-here" onClick={onListen}>
+          <Icon is="listen" isFull />
+          {read.fromHere}
+        </button>
+      )}
     </Card>
   );
 }

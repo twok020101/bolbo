@@ -1,0 +1,49 @@
+/* Below the page, where a thumb is: a voice reads it aloud. */
+.b-listen {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-left: -12px;
+}
+.b-foot .b-listen button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 2px 14px 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  font-weight: 800;
+  font-size: 16px;
+}
+.b-foot .b-listen[data-on="true"] button:first-child {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+.b-foot .b-listen .pace {
+  justify-content: center;
+  padding: 2px 6px 0;
+  border-color: transparent;
+  font-weight: 700;
+}
+.b-listen .b-icon {
+  margin-top: -2px;
+}
+/* The first words are on their way. */
+.b-listen [aria-busy="true"] .b-icon {
+  animation: b-waits 900ms var(--e-flick) infinite alternate;
+}
+@keyframes b-waits {
+  to {
+    opacity: 0.25;
+  }
+}
+/* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
+@container (max-width: 460px) {
+  .b-foot:has(.pace) > [role="status"]:not(:has(.again)) {
+    visibility: hidden;
+  }
+}
