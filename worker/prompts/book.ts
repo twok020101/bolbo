@@ -124,7 +124,7 @@ ${ONLY_A_BOOK}`,
 
 /** Its own words are never an example: 105B gave a boy of nine from the question to every book. */
 const HOW = `is_like: he or she, also for an animal: whose voice would fit
-- age: about how many years old. For an animal, the age that a person like that would have
+- age: about how many years old
 - who_in_english: age or work, place in the family, and what they want or fear right here, 10 to 30 words. It goes on after “You are”, so begin with “a”, “an” or “the”
 - manner_in_english: how they talk and what they care about, 8 to 20 words. It goes on after “You are” too, so begin with a word such as shy or loud, and say “your”, not “his” or “her”
 Take all of it from this part. If you know the story from elsewhere, say nothing of what comes later.

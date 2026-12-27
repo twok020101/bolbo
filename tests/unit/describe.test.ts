@@ -15,7 +15,7 @@ const is: Described = {
   body: 'human',
   is_like: 'he',
   age: 9,
-  who_in_english: 'You are a a tailor who fears the rain.',
+  who_in_english: 'You are the a tailor who fears the rain.',
   manner_in_english: 'kind, and slow to speak.',
 };
 const boy: Teller = {
@@ -80,7 +80,12 @@ describe('someone in a book of their own', () => {
 
   it('is an animal when the text says so, whatever the name sounds like', async () => {
     const { guests } = await meet('Bennet howled.', [bennet], { say: { p2: { body: 'animal' } } });
-    expect(guests[0]).toMatchObject({ picture: 'animal-stand', voice: { hi: 'kunal_hi_kids' } });
+    expect(guests[0]).toMatchObject({ picture: 'animal-stand', voice: { hi: 'aditya_hi_conversational' } });
+
+    const pictureWhen = async (who_in_english: string) =>
+      (await meet('Bennet howled.', [bennet], { say: { p2: { who_in_english } } })).guests[0]?.picture;
+    expect(await pictureWhen('a father wolf who guards his cave')).toBe('animal-stand');
+    expect(await pictureWhen('a man with a dog who guards his cave')).toBe('man-stand');
   });
 
   it('knows who says “I”, or says it', async () => {
@@ -98,6 +103,13 @@ describe('someone in a book of their own', () => {
     const hindi = await meet('मैं भागा। मीरा आई।', [mira, teller]);
     expect(hindi.asked).toEqual(['मीरा, she']);
     expect(hindi.guests.map(({ id }) => id)).toEqual(['p1', 'p4']);
+  });
+
+  it('stays themselves when the model takes them for the “I” of the book', async () => {
+    const tell = { name_in_the_text: 'मीरा', who_in_english: 'a girl who sews' };
+    const { guests } = await meet('मैं भागा। मीरा आई।', [mira, teller], { tell });
+    expect(guests.map(({ id }) => id)).toEqual(['p1']);
+    expect(guests[0]?.who).toContain('told by someone else in it');
   });
 
   it.each([
