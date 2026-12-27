@@ -12,7 +12,7 @@ import type { Guest, Part } from '../shared/story.ts';
 import { textOf } from '../worker/make/lines.ts';
 import { ask, chances, MODELS } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { type Both, isItStillThere, linesOf, whatIsStillThere } from '../worker/prompts/recall.ts';
+import { type Both, isItStillThere, linesOf, spoken, whatIsStillThere } from '../worker/prompts/recall.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -68,7 +68,7 @@ async function tryOne(place: string, lang: Language, model: (typeof MODELS)[numb
       [second, first],
     ] as const) {
       said.push(
-        `- **asks:** ${one.asks}\n- **tells:** ${one.tells}\n- **line ${one.line}:** ${lines[one.line - 1]}`,
+        `- **asks:** ${spoken(one.asks)}\n- **tells:** ${spoken(one.tells)}\n- **line ${one.line}:** ${lines[one.line - 1]}`,
       );
       const answers = {
         right: one.tells,

@@ -4,12 +4,14 @@
 // <folder> gets each photo, and page.md with every kind of block that Sarvam found and the lines we keep.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium } from '@playwright/test';
+import { chromium, type Page } from '@playwright/test';
 import type { Language } from '../shared/languages.ts';
+import type { shrink } from '../web/book/photo.ts';
 import { linesOf } from '../worker/make/photo-lines.ts';
 import { readPage } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import { readBlocks } from './book-files.ts';
+import { bundle } from './importer.ts';
 import { keyOf } from './looks.ts';
 import { patiently } from './patiently.ts';
 
@@ -87,12 +89,29 @@ function inOrder(a: string[], b: string[]): number {
   return before.at(-1) ?? 0;
 }
 
+/** What the app sends of a photo. */
+async function prepared(page: Page, photo: Buffer): Promise<Buffer> {
+  await page.addScriptTag({ content: await photoCode });
+  const url = await page.evaluate(async (base64) => {
+    const { photos } = globalThis as unknown as { photos: { shrink: typeof shrink } };
+    const bytes = Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
+    const small = await photos.shrink(new Blob([bytes], { type: 'image/jpeg' }));
+    return new Promise<string>((done) => {
+      const reader = new FileReader();
+      reader.onload = () => done(String(reader.result));
+      reader.readAsDataURL(small);
+    });
+  }, photo.toString('base64'));
+  return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+}
+
+const photoCode = bundle('web/book/photo.ts', 'photos');
 const browser = await chromium.launch();
 const report = await Promise.all(
   PAPERS.map(async (paper) => {
     const page = await browser.newPage({ viewport: { width: 1650, height: 2200 } });
     await page.setContent(htmlOf(paper));
-    const photo = await page.screenshot({ type: 'jpeg', quality: 85 });
+    const photo = await prepared(page, await page.screenshot({ type: 'jpeg', quality: 85 }));
     writeFileSync(join(folder, `${paper.name}.jpg`), photo);
     const jpeg = new Uint8Array(photo).buffer;
     const start = Date.now();

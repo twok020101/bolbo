@@ -14,6 +14,7 @@ import {
   isItStillThere,
   linesOf,
   SURE_THEY_KNEW,
+  spoken,
   whatIsStillThere,
 } from '../prompts/recall.ts';
 import { guestsOf } from '../stories.ts';
@@ -61,7 +62,7 @@ async function askedAbout(
     priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens),
   );
   const one = which === 1 ? both.first : both.second;
-  const say = (words: string) => withQuotes(inOwnLetters(lang, words));
+  const say = (words: string) => withQuotes(inOwnLetters(lang, spoken(words)));
   return {
     guest,
     asks: say(one.asks),

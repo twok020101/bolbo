@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PaperLine } from '../../shared/api.ts';
 import { sentencesOf } from '../../shared/book.ts';
+import { leanOf } from '../../web/book/level.ts';
 import { paperBook } from '../../web/book/paper.ts';
 import { linesOf } from '../../worker/make/photo-lines.ts';
 
@@ -36,6 +37,28 @@ describe('the words of one page', () => {
   });
 });
 
+describe('a page that leans', () => {
+  const [width, height] = [500, 700];
+  /** Lines of print, darker towards the right like a page in a shadow. */
+  const pageAt = (degrees: number, ink = 0.4) => {
+    const slope = Math.tan((degrees * Math.PI) / 180);
+    return Uint8Array.from({ length: width * height }, (_, i) => {
+      const [x, y] = [i % width, Math.floor(i / width)];
+      const line = Math.round(y - x * slope);
+      const isInk = x > 60 && x < 440 && line > 80 && line < 600 && line % 20 < 6 && x % 9 < 6;
+      return (220 - x / 5) * (isInk ? ink : 1);
+    });
+  };
+
+  it.each([-7.3, -4, 0, 1.2, 4, 10])('is found out: %s degrees', (degrees) => {
+    expect(Math.abs(leanOf(pageAt(degrees), width, height) - degrees)).toBeLessThan(0.3);
+  });
+
+  it('stays as it is without lines of print', () => {
+    expect(leanOf(pageAt(4, 1), width, height)).toBe(0);
+  });
+});
+
 describe('a book from paper pages', () => {
   const book = (...pages: PaperLine[][]) => paperBook(pages, 'en', 'Paper pages, 27 December');
   const texts = (...pages: PaperLine[][]) => book(...pages).chapters[0]?.blocks.map(({ t }) => t);
@@ -48,6 +71,14 @@ describe('a book from paper pages', () => {
     expect(texts([p('“Come in.”')], [p('She came in.')])).toEqual(['“Come in.”', 'She came in.']);
     expect(texts([p('आशा ने दीया उठाया।')], [p('वह चली।')])).toHaveLength(2);
     expect(texts([{ k: 'h2', t: 'The Lamp' }], [p('Asha took it.')])).toHaveLength(2);
+  });
+
+  it('has what stands on top of every page only once', () => {
+    const top: PaperLine = { k: 'h2', t: 'THE LAMP' };
+    expect(texts([top, p('He sat in his boat and')], [top, p('waited.')])).toEqual([
+      'THE LAMP',
+      'He sat in his boat and waited.',
+    ]);
   });
 
   it('is named by its first heading, or by the day', () => {

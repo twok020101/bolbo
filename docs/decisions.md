@@ -112,6 +112,7 @@ flowchart LR
 
 **A paper book**
 - Many people here have the book on paper. They photograph up to ten pages, Sarvam's Document AI reads them, and the result is an own book like one from an EPUB: it can be read, translated, told and brought back.
+- The phone turns a leaning photo until its lines are level. On a Hindi page that leaned by 4 degrees, Sarvam returned blocks that overlapped, with sentences twice.
 - The phone makes each photo smaller first, 2,200 pixels at most. That also drops the place where it was taken.
 - Document AI makes a job of each photo. The Worker asks every 0.7 s whether it is done, so for the phone it is one request.
 - It names every block of a page. We leave out headers, footers, page numbers, tables, and pictures, which it describes in its own words. A sentence that goes on over the page is joined, and so is a word cut at the end of a line.
@@ -217,7 +218,7 @@ web/                      runs in the browser
                           library (own books)  sent (to our server, after a yes)  met (books of others)
                           kept (place, highlights, bookmarks)  letters (size, night)
                           leaves (pages)  flip (a leaf that turns)  hands (finger, mouse)  taken (words)  bands (highlights)
-                          slices (a sentence in pieces)  translated  photo (smaller)  paper (photos to a book) (.ts)
+                          slices (a sentence in pieces)  translated  photo (smaller and level)  level (how far a page leans)  paper (photos to a book) (.ts)
   screens/                open  shelf  read  remember  paper  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
                           the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)

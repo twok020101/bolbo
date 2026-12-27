@@ -16,7 +16,10 @@ const LONGEST_TITLE = 120;
 /** `named` is its title when no page has one. */
 export function paperBook(pages: PaperLine[][], lang: string, named: string): OpenedBook {
   const lines: PaperLine[] = [];
-  for (const page of pages) {
+  for (const all of pages) {
+    // The name of the book or the chapter often stands on top of every page.
+    const isOnTop = all[0]?.k === 'h2' && lines.some(({ k, t }) => k === 'h2' && t === all[0]?.t);
+    const page = isOnTop ? all.slice(1) : all;
     const [first, ...rest] = page;
     const last = lines.at(-1);
     if (first && last && last.k !== 'h2' && last.k === first.k && !ENDS.test(last.t)) {
