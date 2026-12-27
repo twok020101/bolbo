@@ -62,6 +62,7 @@ export function withPictures(stage: Stage, isDrawn: (picture: string) => boolean
   const scenes = Object.entries(stage.scenes).map(([id, actors]) => [id, drawn(actors)]);
   return {
     scenes: Object.fromEntries(scenes),
+    ...(stage.cast && { cast: drawn(stage.cast) }),
     answer: drawn(stage.answer),
     hint: isDrawn(stage.hint) ? stage.hint : '',
     art: Object.fromEntries(Object.entries(stage.art).filter(([, picture]) => isDrawn(picture))),

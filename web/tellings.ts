@@ -1,6 +1,6 @@
 import type { Refusal, TellingView } from '../shared/api.ts';
 import { LIKENESS } from '../shared/consent.ts';
-import type { Film } from '../shared/telling.ts';
+import type { Film, Telling } from '../shared/telling.ts';
 import { ApiError, api } from './api.ts';
 import { meet } from './book/met.ts';
 import { asPerson } from './person.ts';
@@ -17,6 +17,12 @@ const slots = newStore<Record<string, Slot>>({});
 export const useSlots = slots.use;
 
 export const isHere = (slot: Slot | undefined): slot is TellingView => typeof slot === 'object';
+
+/** Undefined while it is on its way, and when it can't be had. */
+export const tellingOf = (id: string): Telling | undefined => {
+  const slot = slots.get()[id];
+  return isHere(slot) ? slot.telling : undefined;
+};
 
 /** For whoever catches what these functions throw. */
 export function reasonOf(error: unknown): Refusal | 'offline' {

@@ -171,7 +171,7 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
 }
 
 /** A field of an answer, as the JSON schema of the question describes it. */
-export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[] };
+export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[]; type?: string };
 
 /** What 105B says about any book. A choice that isn't here gets its first option. */
 const ABOUT_BOOK: Record<string, string> = {
@@ -183,6 +183,8 @@ const ABOUT_BOOK: Record<string, string> = {
   hindi_in_latin: 'diya, ghar, raat, raasta',
   start_english: 'So there was this house…',
   start_hindi: 'तो एक घर था…',
+  who_in_english: 'You are a girl who mends coats.',
+  manner_in_english: 'quick and curious',
   question_english: 'What did you always carry in your pocket?',
   question_hindi: 'आपकी जेब में हमेशा क्या रहता था?',
 };
@@ -195,6 +197,7 @@ export function aboutBook(shape: Shape, text: string, name = ''): unknown {
     );
   }
   if (shape.items) return [aboutBook(shape.items, text, name)];
+  if (shape.type === 'number') return 9;
   if (name === 'kind' && HOLY.test(text)) return 'religious';
   return ABOUT_BOOK[name] ?? shape.enum?.[0] ?? 'lamp, house, night, road';
 }
@@ -297,8 +300,9 @@ function talked(system: string, question: string, model: Chat['model']): string 
 /** For the field `meaning_in_hindi`. Null when the question isn't about a word. */
 function meaningOf({ word }: Record<string, string>, fields: string[]) {
   const field = fields.find((name) => name.startsWith('meaning_in_')) ?? '';
+  const inPlace = fields.find((name) => name.endsWith('_in_its_place')) ?? '';
   const letters = LETTERS[field.split('meaning_in_')[1] ?? ''];
-  return word && letters ? { another_word_in_its_place: word, [field]: madeUp(word, letters) } : null;
+  return word && letters ? { [inPlace]: word, [field]: madeUp(word, letters) } : null;
 }
 
 const THINGS: Record<string, [english: string, kind: string]> = {
@@ -324,6 +328,7 @@ function findThing(answer: string) {
 const HEARD: [words: RegExp, questions: string[]][] = [
   [/अश्लील|obscene/, ['sexual']],
   [HOLY, ['religious']],
+  [/"person_1":"Gandhi,/, ['lived_1']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],

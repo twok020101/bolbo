@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Move, Guest as Someone } from '../../../shared/story.ts';
+import type { Seen as Someone } from '../../../shared/guests.ts';
+import type { Move } from '../../../shared/story.ts';
 import { actor, move, type Speech, speak } from '../../stage/stage.ts';
 import './asker.css';
 import './guest.css';

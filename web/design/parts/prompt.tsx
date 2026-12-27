@@ -29,9 +29,16 @@ export const Reminders = ({ marks }: { marks: Mark[] }) =>
     </ul>
   ) : null;
 
+type FootProps = {
+  children?: ComponentChildren;
+  status?: boolean;
+  /** Can't be seen or reached, and keeps its place, so that the voice button doesn't move under a finger. */
+  gone?: boolean;
+};
+
 /** The small line, or the smaller choices, under the voice button. */
-export const Foot = ({ children, status }: { children?: ComponentChildren; status?: boolean }) => (
-  <div class="b-below" role={status ? 'status' : undefined}>
+export const Foot = ({ children, status, gone }: FootProps) => (
+  <div class="b-below" role={status ? 'status' : undefined} data-gone={gone}>
     {children}
   </div>
 );

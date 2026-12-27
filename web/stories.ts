@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { type Book, type Chapter, chapterOf, sectionOf, sectionsIn } from '../shared/book.ts';
-import { guestsAt } from '../shared/guests.ts';
+import { guestsAt, type Seen } from '../shared/guests.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Both, Cue, Guest, Lang, Part } from '../shared/story.ts';
 import { isUpload } from '../shared/upload.ts';
+import { keptIn } from './book/kept.ts';
 import { ownBook, ownChapter, useOwnBooks } from './book/library.ts';
 import { closedBook, type Lines, linesOf } from './book/met.ts';
 import { loadStage } from './stage/files.ts';
@@ -17,9 +18,12 @@ const chapters = import.meta.glob<Chapter>('../stories/*/chapter-*.json', { impo
 const cues = import.meta.glob<Cue>('../stories/*/cue-*.json', { import: 'default' });
 
 const guests = import.meta.glob<Guest[]>('../stories/*/guests.json', { eager: true, import: 'default' });
-/** Who can be talked with at the end of this section. Nobody in a book that someone brought. */
-export const guestsOf = (id: string, n: number): Guest[] =>
-  guestsAt(guests[`../stories/${id}/guests.json`] ?? [], n);
+/** Who can be talked with at the end of this section. Undefined in a book of their own when nobody has looked yet. */
+export function guestsOf(id: string, n: number): Seen[] | undefined {
+  if (!isUpload(id)) return guestsAt(guests[`../stories/${id}/guests.json`] ?? [], n);
+  const { guests: found } = keptIn(id);
+  return found === 'never' ? [] : found?.[n];
+}
 
 /** How fast people read, slowly enough that nobody feels late. A guess. */
 const WORDS_A_MINUTE = 130;

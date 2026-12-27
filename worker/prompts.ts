@@ -470,26 +470,39 @@ export const meaningIn = (lang: Language) => `meaning_in_${LANGUAGES[lang].name.
 
 const MEANING_WORDS = 8;
 
+/** A word that someone has tapped, and where it stands. */
+type Tapped = {
+  word: string;
+  sentence: string;
+  /** Its name and who wrote it. Without that the chess pieces of a Hindi story were faces. */
+  book: string;
+  /** The language of the sentence. */
+  of: string;
+};
+
 /**
- * What does this word mean here? For a reader who has tapped it. Of five wordings that were tried on 18 hard words, this
- * one did best with old Hindi: a word that could stand in its place makes 105B read the sentence before it answers.
+ * What does this word mean here? For a reader who has tapped it. A word that could stand in its place makes 105B read
+ * the sentence before it answers. When a Hindi word is explained in Tamil, that one has to be in English, or a quail
+ * comes back as a crow. Of seven wordings that were tried on 27 hard words, this one did best: also better than saying
+ * the meaning in English first, or the words around it in the other language. Try a change with scripts/try-words.ts.
  */
 export function whatItMeans(
-  word: string,
-  sentence: string,
+  { word, sentence, book, of }: Tapped,
   lang: Language,
 ): Question<Record<string, string>> {
   const { name } = LANGUAGES[lang];
+  const isByEnglish = of !== 'en' && lang !== 'en' && lang !== of;
   return {
     system: `Someone who is reading a book doesn't know one word of a sentence. Say in ${name} what the word means in \
-this sentence, as a friend would whisper it: one to six easy words, never more than ${MEANING_WORDS}, on one line. \
-Many words have several meanings: say the one that makes sense with the rest of this sentence. The book can be a \
-hundred years old, so the word may be from old English, or from Urdu or Persian in a Hindi book: say what it meant \
-then. First find another word that could stand in its place in this sentence without changing what it says. \
-If the word is a name, say what kind of name it is. ${ONLY_A_BOOK}`,
-    said: { sentence, word },
+this sentence, as a friend would whisper it: one to six easy words, never more than ${MEANING_WORDS}, on one line, \
+and never with the word itself. Many words have several meanings: say the one that makes sense with the rest of this \
+sentence and with what the book is about. The book can be a hundred years old, so the word may be from old English, or \
+from Urdu or Persian in a Hindi book: say what it meant then. First find another word${isByEnglish ? ', in English,' : ''} \
+that could stand in its place in this sentence without changing what it says. If the word is a name, say what kind of \
+name it is. ${ONLY_A_BOOK}`,
+    said: { book, sentence, word },
     answer: z.strictObject({
-      another_word_in_its_place: z.string().max(60),
+      [isByEnglish ? 'english_word_in_its_place' : 'another_word_in_its_place']: z.string().max(60),
       [meaningIn(lang)]: z
         .string()
         .refine((text) => isWrittenIn(lang, text) && countWords(text) <= MEANING_WORDS && text.length <= 120),

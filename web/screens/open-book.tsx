@@ -139,6 +139,12 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       go({ at: 'tell', story: book.id, part: n });
     });
 
+  const meet = (n: number) =>
+    consent.first(() => {
+      unlock(); // they speak first, and this is the last tap before that
+      go({ at: 'meet', story: book.id, part: n });
+    });
+
   // What we retold has other sentences in each language, so a highlight belongs to one of them.
   const here = useMemo(
     () => marks.filter((mark) => mark.chapter === chapter && (book.lang || mark.lang === lang)),
@@ -239,6 +245,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         translated={book.lang !== undefined && lang !== book.lang}
         offer={offer}
         onTell={tell}
+        onMeet={meet}
         onOpen={open}
         onTurn={turn}
       />

@@ -10,6 +10,7 @@ import { Sure } from '../design/parts/sure.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { Video } from '../design/parts/video.tsx';
+import { openWith } from '../feed.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { titleOf } from '../stories.ts';
@@ -35,7 +36,8 @@ export function Unposted({ id }: { id: string }) {
     work.run(
       async () => {
         if (name) await api.rename(name);
-        await api.share(id, to);
+        const { review } = await api.share(id, to);
+        if (to === 'everyone' && review !== 'held') openWith(id);
       },
       () => (to === 'family' && !value?.isAnswer ? go({ at: 'family' }, { replace: true }) : toMe()),
     );

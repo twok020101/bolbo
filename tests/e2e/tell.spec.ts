@@ -146,6 +146,11 @@ test('from the first word to a video that everyone can see', async ({ page }) =>
   const me = await (await page.request.get('/api/me')).json();
   expect(me).toMatchObject({ name: 'आशा', tellings: [{ audience: 'everyone', review: 'passed' }] });
   expect(await micState(page)).toEqual(['ended', 'ended']);
+
+  // Watch opens with what they have just told, however many others there are.
+  const mine = page.locator('.b-reel').first().getByText(words.en.me.you, { exact: true });
+  await button(page, 'Watch').click();
+  await expect(mine).toBeVisible();
 });
 
 test('a section of a whole book becomes a video too', async ({ page }) => {
@@ -209,6 +214,26 @@ test('without a microphone they type, and Bolbo reads it', async ({ page }) => {
   await page.getByLabel('Post as').fill('Asha');
   await button(page, 'OK').click();
   await expect(page).toHaveURL('/family');
+});
+
+test('someone who can’t talk aloud now types from the start, after the same question', async ({ page }) => {
+  await open(page, { asked: true });
+  const small = page.getByText('Nobody hears this until you post it.');
+  await expect(small).toBeInViewport();
+  await button(page, 'Type it instead').click();
+  await expect(page.getByRole('heading', { name: words.en.tell.agree.first })).toBeVisible();
+  const focusedInTap = await seeTaps(page);
+  await button(page, words.en.tell.agree.yes).click();
+  await focusedInTap('textarea');
+  expect(await micState(page)).toEqual([]);
+  // The way back to the voice, where the small print can't be reached while they talk.
+  await button(page, 'Say it aloud').click();
+  const place = await button(page, 'Talk').boundingBox();
+  await button(page, 'Talk').click();
+  await expect(page.getByRole('heading', { name: 'Listening' })).toBeVisible();
+  await expect(small).toBeHidden();
+  await expect(button(page, 'Type it instead')).toBeHidden();
+  expect(await button(page, 'Done').boundingBox()).toEqual(place);
 });
 
 test('whoever says no to the microphone is asked again, and can type meanwhile', async ({ page }) => {

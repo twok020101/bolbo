@@ -2,6 +2,37 @@
   "scenes": {
     "study": [
       {
+        "id": "boy",
+        "picture": "boy",
+        "x": 1,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "enter": "left",
+        "on": [
+          "छोट",
+          "little",
+          "younger",
+          "small",
+          "playful",
+          "naughty",
+          "chhot",
+          "chot",
+          "दोनों",
+          "भाइयों",
+          "brothers",
+          "dono"
+        ],
+        "by": 30,
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2.6
+          }
+        ],
+        "idle": ["look", "hop", "nod"]
+      },
+      {
         "id": "books",
         "picture": "books",
         "x": 2,
@@ -564,6 +595,79 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "elder",
+      "picture": "brother",
+      "x": 72,
+      "y": 18,
+      "h": 57.8,
+      "rod": true,
+      "voice": true,
+      "flip": true,
+      "enter": "right",
+      "on": [
+        "बड़े",
+        "बड़ा",
+        "भैया",
+        "भाई",
+        "साहब",
+        "elder",
+        "older",
+        "big",
+        "bigger",
+        "studious",
+        "serious",
+        "bade",
+        "bada",
+        "bhai",
+        "sahab",
+        "sahib",
+        "दोनों",
+        "भाइयों",
+        "brothers",
+        "dono"
+      ],
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod", "lean"]
+    },
+    {
+      "id": "boy",
+      "picture": "boy",
+      "x": 75,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": [
+        "छोट",
+        "little",
+        "younger",
+        "small",
+        "playful",
+        "naughty",
+        "chhot",
+        "chot",
+        "दोनों",
+        "भाइयों",
+        "brothers",
+        "dono"
+      ],
+      "acts": [
+        {
+          "move": "hop",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "hop", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "elder",

@@ -8,7 +8,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 **Try it: [bolbo.mfd-thetwok.workers.dev](https://bolbo.mfd-thetwok.workers.dev)**. It needs no account, and works on a phone and on a laptop.
 
-> **Status, 27 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character in our seven books. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
+> **Status, 27 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our seven books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
 
 ## In 11 languages
 
@@ -22,7 +22,7 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
    - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
    - Read the whole page in any of the 11 languages.
    - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. Alice, the Hatter, Holmes and everyone else who talks in our books has a voice of their own.
-   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it.
+   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it, or talk with the people in it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -132,7 +132,9 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |
 | `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |
+| `node --env-file=.env scripts/try-guests.ts <folder> alice-101 my-book.txt [voices]` | Finds who can be talked with in a book that someone brings, on the real Sarvam, and lets them speak. A text file has the title on its first line and a paragraph on each of the others. Costs about Rs 1 for five places |
 | `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
+| `node --env-file=.env scripts/try-words.ts <folder> [ta bn] [x10]` | Asks the real Sarvam what 27 hard words of the books mean, in six languages or those you name. Costs about Rs 2 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 

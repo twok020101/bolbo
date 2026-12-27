@@ -156,7 +156,7 @@ const hi = {
     send: {
       first: 'यह किताब Bolbo को भेजें?',
       lines: [
-        'सुनाने, सुनने, अनुवाद के लिए इसके शब्द चाहिए।',
+        'सुनने-सुनाने, बातचीत, अनुवाद के लिए इसके शब्द चाहिए।',
         'कोई और पाठक इसे नहीं खोल सकता।',
         'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
         'पोस्ट किए वीडियो जाँच के बाद दिखते हैं।',
@@ -216,6 +216,9 @@ const hi = {
     one: (name: string) => `${name} से बात कीजिए`,
     some: 'किरदारों से बात कीजिए',
     who: 'किससे बात करेंगे?',
+    /** In a book of their own, the first time. */
+    looking: 'देख रहे हैं, यहाँ कौन-कौन है',
+    nobody: ['इस हिस्से में बात करने वाला कोई नहीं मिला।', 'थोड़ा और पढ़कर फिर देखिए।'] satisfies Says,
     wait: 'बस एक पल…',
     thinking: 'सोचने दीजिए…',
     mine: 'आप:',
@@ -534,7 +537,7 @@ const en: typeof hi = {
     send: {
       first: 'Send this book to Bolbo?',
       lines: [
-        'Telling, listening and translating need its text.',
+        'Telling, listening, talking and translating need its text.',
         'No other reader can open it.',
         'Sarvam’s AI reads parts of it.',
         'Videos you post wait for a check.',
@@ -590,6 +593,8 @@ const en: typeof hi = {
     one: (name) => `Talk with ${name}`,
     some: 'Talk with the characters',
     who: 'Who would you like to talk with?',
+    looking: 'Looking who is here',
+    nobody: ['We found nobody to talk with here.', 'Read a little more and look again.'] satisfies Says,
     wait: 'One moment…',
     thinking: 'Let me think…',
     mine: 'You:',

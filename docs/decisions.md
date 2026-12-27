@@ -101,6 +101,8 @@ flowchart LR
 - After 6 turns they say goodbye, and the screen offers what the page offered: tell it, or read on.
 - `sarvam-105b-conversations` is asked first here, and 105B when it fails.
 - They hear last where the story stands, and that nobody knows more. Without it the big brother greeted readers with who had failed, which the next part tells. Prism compares every answer with the last lines read, and one that gives something away is asked for again.
+- **In a book that someone brings, Sarvam finds them.** The first time someone reaches the end of a section, or wants to talk there, it looks at the kind of book, finds the people of the chapter, and describes those who come up most, one at a time, and up to two of them can be met: who they are, how they talk and how they sound, only from what was read. Whoever tells the story as “I” is one of them too, and the others are told who that is, or the big brother speaks as the little one. They get the puppet of their shape that is drawn already, so nothing is drawn. Code chooses their voice from a fixed list. In true accounts of real people, holy texts and what is not for everyone there is nobody, and neither is anyone who really lived: Prism is asked that, because 105B took Sherlock Holmes for a real person. If Sarvam doesn't answer, nothing is kept and the next one who asks tries again.
+- Nothing of the book leaves the phone for that before the same yes as for telling it. `scripts/try-guests.ts` shows whom it finds, and lets them talk.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
 **What you remember**
@@ -125,7 +127,7 @@ flowchart LR
 
 | What fails | What people get |
 | --- | --- |
-| Microphone | A typing box. Bulbul reads it, labelled "Read by Bolbo's voice" |
+| Microphone, or a place where they can't talk aloud | A typing box. Bulbul reads it, labelled "Read by Bolbo's voice". "Type it instead" is there before the first word too |
 | Noise removal is too slow for the phone | Skip it, keep the other clean-up |
 | Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
 | 105B | `sarvam-105b-conversations`, then key words |
@@ -206,6 +208,7 @@ cloudflare.config.ts      Worker name, database, bucket, fake or real AI
 web/                      runs in the browser
   main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
   later.tsx  ground.ts    a screen whose code comes when it is opened; the colour under the page and behind the clock
+  title.ts                what the browser's tab says on each screen
   person.ts               makes this browser a person before the first request that needs one
   route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
   api.ts  store.ts        the only fetch() to our server; a value that screens share
@@ -269,7 +272,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shad
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  from-wikisource.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-languages.ts  try-pages.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
+                          try-ai.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
                           try-cast.ts  draw-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)
@@ -316,7 +319,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
 | What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
 | What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |
-| Who can be talked with, and how they are | `stories/<name>/guests.json`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
+| Who can be talked with, and how they are | `stories/<name>/guests.json`; in an uploaded book `worker/make/guests.ts` and `describe.ts`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
 | What the app itself says, in both languages | `web/words.ts` |
 | How one part of a screen looks | the part of that name in `web/design/parts/` |
 | How it looks on a laptop | the end of the same stylesheet; sizes in `web/design/tokens.css`. `web/design/parts/wide.ts` says whether the window is wide, for what is another element there |

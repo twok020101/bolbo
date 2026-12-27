@@ -109,6 +109,11 @@ export type Character = {
 export type Stage = {
   /** By scene id. */
   scenes: Record<string, Actor[]>;
+  /**
+   * Who comes on when the teller names them in a scene that is without them. This is their place on the right. When that
+   * is taken, they come from the left.
+   */
+  cast?: Actor[];
   /** The last scene: someone from the story hears the teller's answer. */
   answer: Actor[];
   /** A small picture that helps someone who has stopped talking. */

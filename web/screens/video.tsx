@@ -9,6 +9,7 @@ import { Beside, Finished } from '../design/parts/finished.tsx';
 import { Title } from '../design/parts/heading.tsx';
 import { NameField } from '../design/parts/name.tsx';
 import { Notice } from '../design/parts/notice.tsx';
+import { openWith } from '../feed.ts';
 import { nextPart } from '../mine.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
@@ -115,6 +116,7 @@ export function Video({ telling, sending, onlyFamily, onRetry, onAgain }: Props)
     if (next) return setPost(next);
     const toRead = nextPart([telling]);
     if (toRead) keepPlace(toRead.story, toRead.part);
+    if (who === 'everyone') openWith(telling.id);
     go({ at: who === 'everyone' ? 'me' : 'family' }, { replace: true });
   }
 

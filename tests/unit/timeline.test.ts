@@ -207,6 +207,53 @@ describe('puppets', () => {
   });
 });
 
+describe('whoever the teller names', () => {
+  const on = (scene: string, text: string, stage = bhai) =>
+    timeline(telling([[scene, text]]), stage).scenes[0]?.actors.map(({ id, x }) => [id, x]) ?? [];
+  const elder = ['elder', 72];
+
+  it('comes on where the story has someone else', () => {
+    const said = 'The elder one kind of creates a time table and follows it';
+    expect(on('timetable', said)).toContainEqual(['elder', 2]);
+    const plan = timeline(telling([['timetable', said]]), bhai);
+    expect(of(plan, 'brother')[0]?.t).toBeCloseTo(0.4 + 0.5 - 0.08, 1);
+    expect(on('timetable', 'He creates a time table').map(([id]) => id)).not.toContain('elder');
+  });
+
+  it('stands on the side with more room', () => {
+    expect(on('field', 'there are two brothers')).toContainEqual(elder);
+    expect(on('timetable', 'बड़े भाई ने टाइम टेबल बनाया')).toContainEqual(['elder', 2]);
+  });
+
+  it('is in the first scene when both brothers are named', () => {
+    const boy = (text: string) => of(timeline(telling([['study', text]]), bhai), 'boy').length;
+    expect([boy('एक पढ़ता था और छोटा खेलता था'), boy('वह हमेशा किताब पढ़ता था')].map(Boolean)).toEqual([
+      true,
+      false,
+    ]);
+  });
+
+  it('takes the place of someone who was not named, when it is too full', () => {
+    const [boy, big] = bhai.cast ?? [];
+    if (!boy || !big) throw new Error('Nobody can be named');
+    const third = { ...boy, id: 'teacher', on: ['teacher'] };
+    const stage = { ...bhai, cast: [boy, big, third] };
+    const people = (text: string) =>
+      new Set(
+        timeline(telling([['scolding', text]]), stage)
+          .scenes[0]?.actors.filter(({ rod }) => rod)
+          .map(({ id }) => id),
+      );
+    expect(people('the teacher shouted at the little one')).toEqual(new Set(['boy', 'teacher']));
+    expect(people('the teacher and the elder and the little one')).toEqual(new Set(['elder', 'boy']));
+  });
+
+  it('leaves the stage to a thought of the teller', () => {
+    const plan = timeline(telling([[TELLER, 'my own elder brother was just like that you know']]), bhai);
+    expect(plan.scenes[0]?.actors).toEqual([]);
+  });
+});
+
 describe('captions', () => {
   it('show every word once, in pieces that fit', () => {
     const plan = timeline(sample as Telling, bhai);
@@ -236,7 +283,9 @@ describe.each(files)('%s', (file, stage) => {
     .map(([id]) => id);
 
   it('uses only pictures that are there, or that every book can share', () => {
-    const cast = [...Object.values(stage.scenes).flat(), ...stage.answer].map(({ picture }) => picture);
+    const cast = [...Object.values(stage.scenes).flat(), ...(stage.cast ?? []), ...stage.answer].map(
+      ({ picture }) => picture,
+    );
     for (const name of [...cast, stage.hint, ...Object.values(stage.art)].filter((name) => !isShared(name))) {
       const [own, other] = name.split('/');
       const path = other ? `../../stories/${own}/pictures/${other}.webp` : `${folder}/pictures/${name}.webp`;
