@@ -1,0 +1,3 @@
+# What someone told can be opened by link, but a search doesn't find it: worker/routes/pages.ts says so for /t/.
+User-agent: *
+Allow: /

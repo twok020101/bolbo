@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import type { Feed } from '../../shared/api.ts';
 import { feedRows, followedParts } from '../db/lists.ts';
 import type { App, Bindings } from '../env.ts';
-import { known, myId } from '../guard.ts';
+import { myId } from '../guard.ts';
 import { order } from '../trending.ts';
 import { views } from '../views.ts';
 
@@ -18,7 +18,8 @@ export const feed = new Hono<App>();
 
 feed.get('/', async (c) => c.json(await feedOf(c.env, myId(c), order(await feedRows(c.env.DB, myId(c))))));
 
-feed.get('/following', known, async (c) => {
-  const { id } = c.var.me;
-  return c.json(await feedOf(c.env, id, await followedParts(c.env.DB, id)));
+/** Someone without the cookie follows nobody. */
+feed.get('/following', async (c) => {
+  const me = myId(c);
+  return c.json(await feedOf(c.env, me, me ? await followedParts(c.env.DB, me) : []));
 });
