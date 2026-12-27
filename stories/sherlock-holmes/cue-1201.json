@@ -1,0 +1,105 @@
+{
+  "last": {
+    "hi": "At last the little money which I had saved began to run short, and I was at my wit’s end as to what I should do.",
+    "en": "At last the little money which I had saved began to run short, and I was at my wit’s end as to what I should do."
+  },
+  "start": {
+    "en": "So there’s this governess who just arrived at…",
+    "hi": "तो एक गवर्निस है जो अभी-अभी वहां पहुंची है…"
+  },
+  "question": {
+    "en": "What object did you see in a weird place at home?",
+    "hi": "आप के घर में किसी अजीब जगह पर कौन सी चीज़ देखी थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "King of Bohemia",
+    "बोहेमिया का राजा",
+    "Miss Sutherland",
+    "मिस सदरलैंड",
+    "Miss Mary",
+    "मिस मैरी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson discuss Watson's case records and literary style after breakfast.",
+      "keywords": [
+        "table",
+        "breakfast",
+        "pen",
+        "टेबल",
+        "नाश्ता",
+        "रिकॉर्ड",
+        "कलम",
+        "nashta",
+        "record",
+        "kalam",
+        "pipe"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes and Dr. Watson argue about sensationalism while sitting by a fire in their Baker Street room.",
+      "keywords": [
+        "fire",
+        "room",
+        "argument",
+        "chair",
+        "आग",
+        "कमरा",
+        "बहस",
+        "कुर्सी",
+        "aag",
+        "kamra",
+        "bahas",
+        "kursi",
+        "letter"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes and Dr. Watson discuss trivial cases including the King of Bohemia and Miss Mary.",
+      "keywords": [
+        "king",
+        "bohemia",
+        "trivial",
+        "cases",
+        "राजा",
+        "बोहेमिया",
+        "मामूली",
+        "मामले",
+        "raja",
+        "mamuli",
+        "mamle",
+        "cinder"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes and Dr. Watson read a note about Violet Hunter and wait for her to arrive.",
+      "keywords": ["note", "violet", "hunter", "wait", "नोट", "वायलेट", "हंटर", "इंतज़ार", "intezaar", "letter"]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Hunter enters and tells Sherlock Holmes and Dr. Watson about her strange governess experience.",
+      "keywords": [
+        "governess",
+        "experience",
+        "strange",
+        "enter",
+        "गवर्निस",
+        "अनुभव",
+        "अजीब",
+        "प्रवेश",
+        "anubhav",
+        "ajeeb",
+        "pravesh",
+        "table"
+      ]
+    }
+  ]
+}

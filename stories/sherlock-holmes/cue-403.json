@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "I did not wonder at Lestrade’s opinion, and yet I had so much faith in Sherlock Holmes’ insight that I could not lose hope as long as every fresh fact seemed to strengthen his conviction of young McCarthy’s innocence.",
+    "en": "I did not wonder at Lestrade’s opinion, and yet I had so much faith in Sherlock Holmes’ insight that I could not lose hope as long as every fresh fact seemed to strengthen his conviction of young McCarthy’s innocence."
+  },
+  "start": {
+    "en": "So there’s this mystery at the station…",
+    "hi": "तो स्टेशन पर एक अजीब सा मामला है…"
+  },
+  "question": {
+    "en": "What object did you search for when you lost your keys?",
+    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो आप क्या ढूँढते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Lestrade",
+    "लेस्ट्रेड",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "McCarthy",
+    "मैकार्थी",
+    "Miss Turner",
+    "मिस टर्नर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson arrive in Ross and meet Lestrade at the station.",
+      "keywords": [
+        "train",
+        "platform",
+        "arrival",
+        "scotland",
+        "ट्रेन",
+        "मंच",
+        "आगमन",
+        "स्कॉटलैंड",
+        "manch",
+        "aagman",
+        "dustcoat"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Miss Turner rushes in to tell Sherlock Holmes that James did not commit the crime.",
+      "keywords": [
+        "message",
+        "prison",
+        "innocence",
+        "crime",
+        "संदेश",
+        "जेल",
+        "निर्दोषता",
+        "अपराध",
+        "sandesh",
+        "jail",
+        "nirdoshta",
+        "apradh",
+        "carriage"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Turner explains her family conflicts to Sherlock Holmes and mentions her ill father.",
+      "keywords": [
+        "family",
+        "conflict",
+        "illness",
+        "father",
+        "परिवार",
+        "संघर्ष",
+        "बीमारी",
+        "पिता",
+        "parivar",
+        "sangharsh",
+        "bimari",
+        "pita",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Turner leaves and Holmes decides to visit James in prison that night.",
+      "keywords": [
+        "departure",
+        "night",
+        "visit",
+        "cell",
+        "प्रस्थान",
+        "रात",
+        "भेंट",
+        "कोठरी",
+        "prasthan",
+        "raat",
+        "bhent",
+        "kothri",
+        "novel"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr. Watson reads the inquest report and puzzles over the murder details alone.",
+      "keywords": [
+        "report",
+        "murder",
+        "details",
+        "reading",
+        "रिपोर्ट",
+        "हत्या",
+        "विवरण",
+        "पढ़ना",
+        "hatya",
+        "vivran",
+        "padhna",
+        "paper"
+      ]
+    }
+  ]
+}

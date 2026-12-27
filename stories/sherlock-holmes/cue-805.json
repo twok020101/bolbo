@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“Good-bye, and be brave, for if you will do what I have told you, you may rest assured that we shall soon drive away the dangers that threaten you.”",
+    "en": "“Good-bye, and be brave, for if you will do what I have told you, you may rest assured that we shall soon drive away the dangers that threaten you.”"
+  },
+  "start": {
+    "en": "So there’s this girl who’s really scared…",
+    "hi": "तो एक लड़की बहुत डरी हुई थी…"
+  },
+  "question": {
+    "en": "What old object did you find hidden in your own room?",
+    "hi": "आप के कमरे में कौन सी पुरानी चीज़ छिपी मिली थी?"
+  },
+  "names": [
+    "Miss Stoner",
+    "मिस स्टोनर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes examines the room and Miss Stoner shows him the second bedroom after failing to open the shutter.",
+      "keywords": [
+        "shutter",
+        "bedroom",
+        "room",
+        "examines",
+        "खिड़की",
+        "कमरा",
+        "शटर",
+        "जांच",
+        "khidki",
+        "kamra",
+        "jaanch",
+        "chest",
+        "of",
+        "drawers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes questions Miss Stoner about the bell-rope and crawls to inspect the floor and walls.",
+      "keywords": [
+        "rope",
+        "floor",
+        "walls",
+        "crawls",
+        "रस्सी",
+        "फर्श",
+        "दीवार",
+        "रेंगता",
+        "rassi",
+        "farsh",
+        "deewar",
+        "rengta",
+        "bell"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Miss Stoner discuss the ventilator and then enter Dr. Roylott's larger chamber to inspect a small wooden chair.",
+      "keywords": [
+        "ventilator",
+        "chamber",
+        "chair",
+        "wooden",
+        "हवादार",
+        "कक्ष",
+        "कुर्सी",
+        "लकड़ी",
+        "hawadaar",
+        "kaksh",
+        "kursi",
+        "lakdi"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes finds a dog lash on the bed and then tells Miss Stoner and Watson they must spend the night in her room.",
+      "keywords": [
+        "lash",
+        "bed",
+        "night",
+        "room",
+        "चाबुक",
+        "बिस्तर",
+        "रात",
+        "कमरा",
+        "chabuk",
+        "bistar",
+        "raat",
+        "kamra",
+        "dog"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes explains to Miss Stoner that they will watch from the village inn and she must signal them with a lamp.",
+      "keywords": [
+        "inn",
+        "signal",
+        "lamp",
+        "village",
+        "सराय",
+        "संकेत",
+        "दीपक",
+        "गांव",
+        "saraay",
+        "sanket",
+        "deepak",
+        "gaon"
+      ]
+    }
+  ]
+}

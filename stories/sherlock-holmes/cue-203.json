@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "He answered that the name was new to him.",
+    "en": "He answered that the name was new to him."
+  },
+  "start": {
+    "en": "So there was this guy who got a very…",
+    "hi": "तो एक आदमी था जिसे एक बहुत…"
+  },
+  "question": {
+    "en": "What object did you use to pass the time when you were stuck at home?",
+    "hi": "जब आप घर पर फँसे थे, तो आप ने समय बिताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Jabez Wilson", "जाबेज़ विल्सन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Jabez Wilson tells Holmes about a job offer from the Red-headed League and his assistant Vincent Spaulding.",
+      "keywords": [
+        "red",
+        "hair",
+        "league",
+        "copy",
+        "लाल",
+        "बाल",
+        "संघ",
+        "प्रतिलिपि",
+        "laal",
+        "baal",
+        "sangh",
+        "pratilipi",
+        "business"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Jabez Wilson agrees to the terms of copying the encyclopedia and goes home with his assistant.",
+      "keywords": [
+        "encyclopedia",
+        "home",
+        "work",
+        "terms",
+        "विश्वकोश",
+        "घर",
+        "काम",
+        "शर्तें",
+        "vishwakosh",
+        "ghar",
+        "kaam",
+        "shartein",
+        "table"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Jabez Wilson visits the office, starts copying the encyclopedia, and is checked on by Mr. Duncan Ross.",
+      "keywords": [
+        "office",
+        "check",
+        "start",
+        "copying",
+        "कार्यालय",
+        "जांच",
+        "शुरुआत",
+        "नकल",
+        "karyalay",
+        "jaanch",
+        "shuruaat",
+        "nakal",
+        "ink"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Jabez Wilson works for weeks copying the encyclopedia before finding a notice that the league is dissolved.",
+      "keywords": [
+        "weeks",
+        "notice",
+        "dissolved",
+        "work",
+        "सप्ताह",
+        "नोटिस",
+        "भंग",
+        "श्रम",
+        "saptah",
+        "bhang",
+        "shram",
+        "cardboard"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and Wilson laugh at the notice and Jabez Wilson asks the landlord about the Red-headed League.",
+      "keywords": [
+        "laugh",
+        "landlord",
+        "ask",
+        "notice",
+        "हंसी",
+        "मालिक",
+        "पूछना",
+        "सूचना",
+        "hansi",
+        "maalik",
+        "poochhna",
+        "soochana",
+        "door"
+      ]
+    }
+  ]
+}

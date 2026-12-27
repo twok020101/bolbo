@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "We are but preventing her from injuring another.",
+    "en": "We are but preventing her from injuring another."
+  },
+  "start": {
+    "en": "So there’s this guy who has to…",
+    "hi": "तो एक आदमी है जिसे मजबूरी में…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid a chore?",
+    "hi": "आप ने काम से बचने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Briony Lodge",
+    "ब्रायोनी लॉज",
+    "Irene Adler",
+    "आइरीन एडलर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "King of Bohemia",
+    "बोहेमिया का राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes follows a woman in a landau to a church where he is forced to act as a witness to a wedding.",
+      "keywords": [
+        "carriage",
+        "church",
+        "witness",
+        "wedding",
+        "बग्घी",
+        "गिरजाघर",
+        "गवाह",
+        "विवाह",
+        "baggi",
+        "girjaghar",
+        "gawah",
+        "vivah",
+        "landau"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes explains to Watson that he must break the law to help him get a photograph from Irene Adler's house.",
+      "keywords": [
+        "photograph",
+        "house",
+        "law",
+        "break",
+        "तस्वीर",
+        "घर",
+        "कानून",
+        "तोड़ना",
+        "tasveer",
+        "ghar",
+        "kanoon",
+        "todna",
+        "bell"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Watson wait outside Briony Lodge and Holmes gives Watson a smoke-rocket to throw into a window.",
+      "keywords": [
+        "rocket",
+        "window",
+        "throw",
+        "wait",
+        "रॉकेट",
+        "खिड़की",
+        "फेंकना",
+        "प्रतीक्षा",
+        "khidki",
+        "phenkna",
+        "pratiksha",
+        "cigar",
+        "shaped",
+        "roll"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson discuss where Irene Adler might be hiding a photograph before her carriage arrives.",
+      "keywords": [
+        "carriage",
+        "hiding",
+        "photograph",
+        "arrive",
+        "बग्घी",
+        "छिपाना",
+        "तस्वीर",
+        "आना",
+        "baggi",
+        "chhipana",
+        "tasveer",
+        "aana",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes fakes an injury in a street fight to get into Briony Lodge and Watson prepares to throw a smoke-rocket.",
+      "keywords": [
+        "fight",
+        "injury",
+        "rocket",
+        "prepare",
+        "लड़ाई",
+        "चोट",
+        "रॉकेट",
+        "तैयार",
+        "ladai",
+        "chot",
+        "taiyar",
+        "ulster"
+      ]
+    }
+  ]
+}

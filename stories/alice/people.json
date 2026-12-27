@@ -26,5 +26,222 @@
     "hindi": "डाइना",
     "shape": "animal",
     "looks": "a plump house cat with soft dark fur and a white chest"
+  },
+  {
+    "id": "p5",
+    "latin": "Mouse",
+    "hindi": "चूहा",
+    "shape": "animal",
+    "looks": "a small brown furred creature with twitching whiskers and tiny pink eyes"
+  },
+  {
+    "id": "p6",
+    "latin": "Mabel",
+    "hindi": "मेबेल",
+    "shape": "woman",
+    "looks": "a young woman in a plain dark dress with her hair tied in a simple bun"
+  },
+  {
+    "id": "p7",
+    "latin": "Duchess",
+    "hindi": "डचेस",
+    "shape": "old_woman",
+    "looks": "a stout older woman in a frilled purple dress with a large lace collar"
+  },
+  {
+    "id": "p8",
+    "latin": "Dodo",
+    "hindi": "डोडो",
+    "shape": "bird",
+    "looks": "a plump bird with wet and draggled feathers clinging close to its body"
+  },
+  {
+    "id": "p9",
+    "latin": "Lory",
+    "hindi": "लोरी",
+    "shape": "bird",
+    "looks": "a small bird with dishevelled feathers and a sulky expression on its face"
+  },
+  {
+    "id": "p10",
+    "latin": "Morcar",
+    "hindi": "मोर्कार",
+    "shape": "man",
+    "looks": "an earl in a long dark robe with a stern and noble bearing"
+  },
+  {
+    "id": "p11",
+    "latin": "Bill",
+    "hindi": "बिल",
+    "shape": "animal",
+    "looks": "a small white rabbit with a brown coat and long ears"
+  },
+  {
+    "id": "p12",
+    "latin": "Mary Ann",
+    "hindi": "मैरी एन",
+    "shape": "woman",
+    "looks": "a young woman in a plain blue dress with a white apron and dark hair tied back"
+  },
+  {
+    "id": "p13",
+    "latin": "Pigeon",
+    "hindi": "पिज़न",
+    "shape": "animal",
+    "looks": "a grey and white feathered bird with a small sharp beak and a plump round body"
+  },
+  {
+    "id": "p14",
+    "latin": "Father William",
+    "hindi": "फादर विलियम",
+    "shape": "old_man",
+    "looks": "an old man with a long white beard and a black top hat and a long blue coat"
+  },
+  {
+    "id": "p15",
+    "latin": "Footman",
+    "hindi": "लिवरी वाला नौकर",
+    "shape": "man",
+    "looks": "a man in a dark blue coat with white ruffles and a powdered wig that curls all over his head"
+  },
+  {
+    "id": "p16",
+    "latin": "Queen",
+    "hindi": "रानी",
+    "shape": "woman",
+    "looks": "a tall woman in a bright red dress with a golden crown and a stern expression on her face"
+  },
+  {
+    "id": "p17",
+    "latin": "March Hare",
+    "hindi": "मार्च खरगोश",
+    "shape": "animal",
+    "looks": "a tall thin rabbit wearing a brown waistcoat and a pocket watch with long ears that twitch"
+  },
+  {
+    "id": "p18",
+    "latin": "Fish",
+    "hindi": "मछली",
+    "shape": "man",
+    "looks": "a man in a shiny green coat with a round face and large eyes like a frog and powdered hair"
+  },
+  {
+    "id": "p19",
+    "latin": "Hatter",
+    "hindi": "हैटर",
+    "shape": "man",
+    "looks": "a tall man in a tall black hat with a wide brim and a long unkempt grey beard"
+  },
+  {
+    "id": "p20",
+    "latin": "Dormouse",
+    "hindi": "डॉर्मूस",
+    "shape": "animal",
+    "looks": "a small brown furry animal wearing a tiny white nightcap and a frilly pink dress"
+  },
+  {
+    "id": "p21",
+    "latin": "King",
+    "hindi": "किंग",
+    "shape": "man",
+    "looks": "a man in a long dark royal coat with a heavy gold crown and a thick white beard"
+  },
+  {
+    "id": "p22",
+    "latin": "Cheshire Cat",
+    "hindi": "चेशायर बिल्ली",
+    "shape": "animal",
+    "looks": "a grinning cat with bright green eyes and a long striped tail made of soft orange and white fur"
+  },
+  {
+    "id": "p23",
+    "latin": "Five",
+    "hindi": "पाँच",
+    "shape": "man",
+    "looks": "a small man in a plain brown work coat with a round red face and messy dark hair"
+  },
+  {
+    "id": "p24",
+    "latin": "Knave",
+    "hindi": "बावर्ची का गुलाम",
+    "shape": "man",
+    "looks": "a young man in a white apron with a long red coat and a nervous face with short black hair"
+  },
+  {
+    "id": "p25",
+    "latin": "Seven",
+    "hindi": "सात",
+    "shape": "man",
+    "looks": "a thin man in a faded blue smock with a long pointed nose and wild grey hair"
+  },
+  {
+    "id": "p26",
+    "latin": "Two",
+    "hindi": "दो",
+    "shape": "man",
+    "looks": "a short stout man in a green jacket with a round bald head and a thick brown beard"
+  },
+  {
+    "id": "p27",
+    "latin": "Mock Turtle",
+    "hindi": "मॉक टर्टल",
+    "shape": "old_man",
+    "looks": "a green and brown turtle with a very sad face and a long tail"
+  },
+  {
+    "id": "p28",
+    "latin": "Gryphon",
+    "hindi": "ग्रिफ़िन",
+    "shape": "animal",
+    "looks": "a large bird with the head and wings of an eagle and the body of a lion"
+  },
+  {
+    "id": "p29",
+    "latin": "Tortoise",
+    "hindi": "कछुआ",
+    "shape": "animal",
+    "looks": "a small hard shelled reptile with a rough scaly back and tiny legs"
+  },
+  {
+    "id": "p30",
+    "latin": "Soo",
+    "hindi": "सू",
+    "shape": "girl",
+    "looks": "a young girl with long brown hair tied in a ribbon and a white cotton dress"
+  },
+  {
+    "id": "p31",
+    "latin": "Owl",
+    "hindi": "उल्लू",
+    "shape": "man",
+    "looks": "a tall man with a long grey beard and a dark brown velvet coat with brass buttons"
+  },
+  {
+    "id": "p32",
+    "latin": "Panther",
+    "hindi": "पेंथर",
+    "shape": "animal",
+    "looks": "a large black cat with yellow eyes and a long tail that twitches when it is angry"
+  },
+  {
+    "id": "p33",
+    "latin": "Majesty",
+    "hindi": "मजेस्टी",
+    "shape": "man",
+    "looks": "a man wearing a heavy gold crown over a large white wig and a long red royal robe with a fur trim"
+  },
+  {
+    "id": "p34",
+    "latin": "Hearts",
+    "hindi": "हार्ट्स",
+    "shape": "woman",
+    "looks": "a woman in a bright red dress with a white frilled collar and a small black velvet hat on her dark hair"
+  },
+  {
+    "id": "p35",
+    "latin": "Lizard",
+    "hindi": "छिपकली",
+    "shape": "animal",
+    "looks": "a small scaly reptile with a long tail and a small head, wearing a simple court outfit"
   }
 ]

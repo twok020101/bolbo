@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "“I do not know whether the spotted handkerchiefs which so many of them wear over their heads might have suggested the strange adjective which she used.”",
+    "en": "“I do not know whether the spotted handkerchiefs which so many of them wear over their heads might have suggested the strange adjective which she used.”"
+  },
+  "start": {
+    "en": "So there’s this doctor who marries a lady…",
+    "hi": "तो एक डॉक्टर है जो एक महिला से शादी करता है…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid his anger?",
+    "hi": "आपने उसकी डांट से बचने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": [
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Stoner",
+    "मिस स्टोनर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr. Roylott marries Mrs. Stoner and later becomes violent in England.",
+      "keywords": [
+        "wedding",
+        "england",
+        "violence",
+        "marriage",
+        "विवाह",
+        "इंग्लैंड",
+        "हिंसा",
+        "शादी",
+        "vivah",
+        "hinsa",
+        "shaadi",
+        "cushion"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Roylott throws a blacksmith and keeps animals while Miss Stoner tells Holmes about her sister.",
+      "keywords": [
+        "blacksmith",
+        "animals",
+        "throws",
+        "keeps",
+        "लोहार",
+        "जानवर",
+        "फेंकता",
+        "रखता",
+        "lohar",
+        "jaanwar",
+        "phenkta",
+        "rakhta",
+        "tent"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Stoner tells Holmes about hearing a whistle and locking her door at night.",
+      "keywords": [
+        "whistle",
+        "night",
+        "door",
+        "locks",
+        "सीटी",
+        "रात",
+        "दरवाज़ा",
+        "ताला",
+        "seeti",
+        "raat",
+        "darwaza",
+        "taala",
+        "matchbox"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Stoner runs to her sister who dies after mentioning a speckled band in the corridor.",
+      "keywords": [
+        "corridor",
+        "dies",
+        "sister",
+        "speckled",
+        "गलियारा",
+        "मरती",
+        "बहन",
+        "चितकबरे",
+        "galiyaara",
+        "marti",
+        "behen",
+        "chitkabre",
+        "shawl"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Stoner answers Holmes about the locked room and the coroner's findings on her sister.",
+      "keywords": [
+        "locked",
+        "room",
+        "findings",
+        "coroner",
+        "बंद",
+        "कमरा",
+        "रिपोर्ट",
+        "जांच",
+        "band",
+        "kamra",
+        "report",
+        "jaanch",
+        "match"
+      ]
+    }
+  ]
+}

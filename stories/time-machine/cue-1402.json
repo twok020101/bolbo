@@ -1,0 +1,100 @@
+{
+  "last": {
+    "hi": "But a terrible dread of lying helpless in that remote and awful twilight sustained me while I clambered upon the saddle.",
+    "en": "But a terrible dread of lying helpless in that remote and awful twilight sustained me while I clambered upon the saddle."
+  },
+  "start": {
+    "en": "So this guy travels through time and sees…",
+    "hi": "तो यह आदमी समय में यात्रा करता है और देखता है…"
+  },
+  "question": {
+    "en": "What was the last object you saw in the dark?",
+    "hi": "अँधेरे में आपने आखिरी कौन सी चीज़ देखी थी?"
+  },
+  "names": ["Silent Man", "मौन व्यक्ति"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The man travels through time and sees the dying earth with its red sun and sea.",
+      "keywords": [
+        "sun",
+        "sea",
+        "red",
+        "dying",
+        "लाल",
+        "समुद्र",
+        "सूर्य",
+        "मृत",
+        "laal",
+        "samudra",
+        "surya",
+        "mrit",
+        "salt",
+        "dead"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The man stops after millions of years to see snow falling on the red beach.",
+      "keywords": [
+        "snow",
+        "beach",
+        "red",
+        "falling",
+        "बर्फ",
+        "समुद्रतट",
+        "लाल",
+        "गिरता",
+        "barf",
+        "samudratat",
+        "laal",
+        "girta",
+        "white",
+        "flakes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The man looks for life and sees a black object before an eclipse begins.",
+      "keywords": [
+        "object",
+        "black",
+        "life",
+        "eclipse",
+        "काली",
+        "वस्तु",
+        "जीवन",
+        "ग्रहण",
+        "kaali",
+        "vastu",
+        "jeevan",
+        "grahan"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The man experiences darkness and snow as the eclipse completely covers the sun.",
+      "keywords": [
+        "darkness",
+        "snow",
+        "covers",
+        "sun",
+        "अंधेरा",
+        "बर्फ",
+        "ढकता",
+        "सूर्य",
+        "andhera",
+        "barf",
+        "dhakta",
+        "surya",
+        "white",
+        "peaks"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The man feels horror and sees a round tentacled thing in the red water.",
+      "keywords": ["tentacle", "round", "water", "red", "टेंटेकल", "गोल", "पानी", "लाल", "gol", "paani", "laal"]
+    }
+  ]
+}

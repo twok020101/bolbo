@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "In spite of the attempts of the friends to hush the matter up, so much public attention has now been drawn to it that no good purpose can be served by affecting to disregard what is a common subject for conversation.",
+    "en": "In spite of the attempts of the friends to hush the matter up, so much public attention has now been drawn to it that no good purpose can be served by affecting to disregard what is a common subject for conversation."
+  },
+  "start": {
+    "en": "So there’s this lord who just got married…",
+    "hi": "तो एक लॉर्ड है जिसकी अभी शादी हुई…"
+  },
+  "question": {
+    "en": "What object did you look for when you lost something at home?",
+    "hi": "जब आप घर में कुछ खो देते थे, तो आप क्या ढूँढते थे?"
+  },
+  "names": [
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Aloysius Doran",
+    "एलॉयसियस डोरन",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lestrade",
+    "लेस्ट्रेड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Lord St. Simon's marriage ends strangely and Holmes receives a letter from a noble client.",
+      "keywords": [
+        "letter",
+        "lord",
+        "wedding",
+        "strangely",
+        "पत्र",
+        "लॉर्ड",
+        "विवाह",
+        "अजीब",
+        "patra",
+        "vivah",
+        "ajeeb",
+        "envelope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes reads Lord St. Simon's letter about his wedding and asks Watson to find newspaper details.",
+      "keywords": [
+        "newspaper",
+        "details",
+        "wedding",
+        "letter",
+        "अखबार",
+        "विवरण",
+        "विवाह",
+        "पत्र",
+        "akhbaar",
+        "vivaran",
+        "vivah",
+        "patra"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes looks up Lord St. Simon's background in a book while Watson finds newspaper extracts about the case.",
+      "keywords": [
+        "book",
+        "background",
+        "extracts",
+        "find",
+        "पुस्तक",
+        "पृष्ठभूमि",
+        "अंश",
+        "खोजना",
+        "pustak",
+        "prishthbhumi",
+        "ansh",
+        "khojna",
+        "volume"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Watson reads newspaper notices about Lord St. Simon's marriage to Miss Hatty Doran to Holmes.",
+      "keywords": [
+        "notices",
+        "marriage",
+        "bride",
+        "reads",
+        "सूचनाएं",
+        "विवाह",
+        "दुल्हन",
+        "पढ़ता",
+        "soochnaen",
+        "vivah",
+        "dulhan",
+        "padhta",
+        "papers"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Watson reads a newspaper article about the bride vanishing at the wedding breakfast to Holmes.",
+      "keywords": [
+        "article",
+        "vanished",
+        "breakfast",
+        "bride",
+        "लेख",
+        "गायब",
+        "नाश्ता",
+        "दुल्हन",
+        "lekh",
+        "gayab",
+        "naashta",
+        "dulhan"
+      ]
+    }
+  ]
+}

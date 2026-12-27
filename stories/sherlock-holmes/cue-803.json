@@ -1,0 +1,107 @@
+{
+  "last": {
+    "hi": "“But what in the name of the devil!”",
+    "en": "“But what in the name of the devil!”"
+  },
+  "start": {
+    "en": "So there’s this young lady who came to…",
+    "hi": "तो एक जवान लड़की आई थी जो…"
+  },
+  "question": {
+    "en": "What object did you hide from a strict adult at home?",
+    "hi": "आप ने घर में किसी सख्त बड़े से कौन सी चीज़ छुपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
+    "Miss Stoner",
+    "मिस स्टोनर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Stoner tells Holmes about her sister's death and her upcoming marriage to Armitage.",
+      "keywords": [
+        "marriage",
+        "death",
+        "sister",
+        "stepfather",
+        "विवाह",
+        "मृत्यु",
+        "बहन",
+        "सौतेले",
+        "vivah",
+        "mrityu",
+        "behen",
+        "sautele",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Miss Stoner shows Holmes her bruised wrist and explains her stepfather's abuse to Holmes and Watson.",
+      "keywords": [
+        "wrist",
+        "bruise",
+        "abuse",
+        "stepfather",
+        "कलाई",
+        "चोट",
+        "दुर्व्यवहार",
+        "सौतेला",
+        "kalai",
+        "chot",
+        "durvyavahar",
+        "sautela",
+        "lace"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Watson agree to visit Stoke Moran while Miss Stoner's stepfather is away.",
+      "keywords": ["visit", "moran", "away", "यात्रा", "स्टोक", "मोरान", "दूर", "yatra", "stok", "door", "fire"]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Stoner leaves after planning the visit to Stoke Moran and Holmes discusses the case with Watson.",
+      "keywords": [
+        "leave",
+        "plan",
+        "discuss",
+        "case",
+        "जाना",
+        "योजना",
+        "चर्चा",
+        "मामला",
+        "jana",
+        "yojana",
+        "charcha",
+        "mamla",
+        "veil"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and Watson discuss theories about the whistles and gipsies before leaving for Stoke Moran.",
+      "keywords": [
+        "whistle",
+        "gypsy",
+        "theories",
+        "leaving",
+        "सीटी",
+        "जिप्सी",
+        "सिद्धांत",
+        "प्रस्थान",
+        "seeti",
+        "jipsi",
+        "siddhant",
+        "prasthan",
+        "bars"
+      ]
+    }
+  ]
+}

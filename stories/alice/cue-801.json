@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "So she stood still where she was, and waited.",
+    "en": "So she stood still where she was, and waited."
+  },
+  "start": {
+    "en": "So there’s this girl, and she’s watching…",
+    "hi": "तो एक लड़की है, और वो देख रही है…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid a fight?",
+    "hi": "आप ने झगड़ा टालने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Five", "पाँच", "Alice", "एलिस", "Queen", "रानी", "Seven", "सात", "Two", "दो"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Five, Seven, and Two paint white roses red while Alice watches and they argue about the Queen.",
+      "keywords": [
+        "roses",
+        "paint",
+        "argue",
+        "watch",
+        "गुलाब",
+        "रंग",
+        "बहस",
+        "देखना",
+        "gulab",
+        "rang",
+        "bahas",
+        "dekhna",
+        "brush"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Two explains the white roses to Alice but Five suddenly spots the Queen and they all fall flat.",
+      "keywords": [
+        "white",
+        "spot",
+        "fall",
+        "explain",
+        "सफेद",
+        "देखना",
+        "गिरना",
+        "समझाना",
+        "safed",
+        "dekhna",
+        "girna",
+        "samjhana",
+        "onions"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice watches a long royal procession pass by and decides to stand still instead of lying down.",
+      "keywords": [
+        "procession",
+        "stand",
+        "pass",
+        "still",
+        "जुलूस",
+        "खड़ा",
+        "गुज़रना",
+        "स्थिर",
+        "juloos",
+        "khada",
+        "guzarana",
+        "sthir",
+        "cushion"
+      ]
+    }
+  ]
+}

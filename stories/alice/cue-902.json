@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "“Come on!”",
+    "en": "“Come on!”"
+  },
+  "start": {
+    "en": "So the Queen orders some executions and then…",
+    "hi": "तो रानी कुछ लोगों को मरवाने का हुक्म देती है और फिर…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid a strict teacher?",
+    "hi": "आप ने किसी सख्त टीचर से बचने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Alice", "एलिस", "Queen", "रानी", "Gryphon", "ग्रिफ़िन", "Mock Turtle", "मॉक टर्टल", "King", "किंग"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Queen orders executions and then asks Alice if she has seen the Mock Turtle.",
+      "keywords": [
+        "orders",
+        "executions",
+        "rock",
+        "walk",
+        "आदेश",
+        "फाँसी",
+        "चट्टान",
+        "चलना",
+        "aadesh",
+        "phaansi",
+        "chattan",
+        "chalna",
+        "croquet",
+        "ground"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Queen leaves Alice with the Gryphon to go see executions while they walk to the Mock Turtle.",
+      "keywords": [
+        "leaves",
+        "walk",
+        "see",
+        "alone",
+        "छोड़ना",
+        "चलना",
+        "देखना",
+        "अकेला",
+        "chhodna",
+        "chalna",
+        "dekhna",
+        "akela",
+        "sun"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Gryphon and Alice walk to the Mock Turtle who sits sad and lonely on a rock.",
+      "keywords": [
+        "rock",
+        "sad",
+        "lonely",
+        "walk",
+        "चट्टान",
+        "उदासी",
+        "अकेलापन",
+        "चलना",
+        "chattan",
+        "udaasi",
+        "akelapan",
+        "chalna"
+      ]
+    }
+  ]
+}

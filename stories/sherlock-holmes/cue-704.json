@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "“What a shrimp it is, to be sure!”",
+    "en": "“What a shrimp it is, to be sure!”"
+  },
+  "start": {
+    "en": "So there’s this missing goose, and Holmes is…",
+    "hi": "तो एक खोई हुई हंस है, और होम्स है…"
+  },
+  "question": {
+    "en": "What object did you look for when you lost your keys at home?",
+    "hi": "आप घर पर अपनी चाबियां खोने पर क्या खोजते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "King of Bohemia",
+    "बोहेमिया का राजा",
+    "James Windibank",
+    "जेम्स विंडिबैंक"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes and the salesman examine ledgers to trace a missing goose to Mrs. Oakshott and Mr. Windigate.",
+      "keywords": [
+        "goose",
+        "market",
+        "trace",
+        "खाता",
+        "हंस",
+        "बाजार",
+        "खोज",
+        "khaata",
+        "hans",
+        "bazaar",
+        "khoj",
+        "ledger"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson discuss the case while a rat-faced man argues with the salesman about geese.",
+      "keywords": [
+        "dispute",
+        "geese",
+        "rat",
+        "argue",
+        "विवाद",
+        "हंस",
+        "चूहा",
+        "बहस",
+        "vivad",
+        "hans",
+        "chuhah",
+        "bahas",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes approaches a little man in the market to offer help with tracing the geese.",
+      "keywords": [
+        "little",
+        "man",
+        "market",
+        "offer",
+        "छोटा",
+        "व्यक्ति",
+        "बाजार",
+        "प्रस्ताव",
+        "chhota",
+        "vyakti",
+        "bazaar",
+        "prastav",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson take a cab with a nervous man who reveals his real name is James Ryder.",
+      "keywords": [
+        "cab",
+        "nervous",
+        "man",
+        "name",
+        "गाड़ी",
+        "घबराया",
+        "व्यक्ति",
+        "नाम",
+        "gaadi",
+        "ghabraya",
+        "vyakti",
+        "naam",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes reveals the blue carbuncle to James Ryder in the Baker Street sitting room.",
+      "keywords": [
+        "carbuncle",
+        "sitting",
+        "room",
+        "reveal",
+        "मणि",
+        "बैठक",
+        "कमरा",
+        "प्रकट",
+        "mani",
+        "baithak",
+        "kamra",
+        "prakat",
+        "box"
+      ]
+    }
+  ]
+}

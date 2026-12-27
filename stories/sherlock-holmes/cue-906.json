@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "“Indirectly it may be of value, you know; you have only to put it into words to gain the reputation of being excellent company for the remainder of your existence.”",
+    "en": "“Indirectly it may be of value, you know; you have only to put it into words to gain the reputation of being excellent company for the remainder of your existence.”"
+  },
+  "start": {
+    "en": "So there’s this map, and Holmes and the others…",
+    "hi": "तो एक नक्शा है, और होम्स और बाकी लोग…"
+  },
+  "question": {
+    "en": "What object did you use to mark a spot on a map at home?",
+    "hi": "आप ने घर पर नक्शे पर जगह बताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Hatherley", "हैदरली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Bradstreet draws a circle on a map while Holmes and others discuss the location of the criminals.",
+      "keywords": [
+        "map",
+        "circle",
+        "discussion",
+        "location",
+        "नक्शा",
+        "वृत्त",
+        "चर्चा",
+        "स्थान",
+        "naksha",
+        "vritt",
+        "charcha",
+        "sthan"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes points to the center of the circle to reveal the criminals' location to the group.",
+      "keywords": [
+        "center",
+        "point",
+        "reveal",
+        "group",
+        "केंद्र",
+        "इशारा",
+        "प्रकट",
+        "समूह",
+        "kendra",
+        "ishara",
+        "prakat",
+        "samuh",
+        "circle"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The group sees a large fire at Dr. Becher's house after arriving at Eyford Station.",
+      "keywords": [
+        "fire",
+        "station",
+        "house",
+        "arrival",
+        "आग",
+        "स्टेशन",
+        "घर",
+        "पहुंच",
+        "aag",
+        "ghar",
+        "pahunch",
+        "smoke"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Hatherley points out the gravel drive and rose bushes where he was attacked and escaped.",
+      "keywords": [
+        "gravel",
+        "bushes",
+        "attack",
+        "escape",
+        "बजरी",
+        "झाड़ी",
+        "हमला",
+        "बचाव",
+        "bajri",
+        "jhari",
+        "hamla",
+        "bachav",
+        "window"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The fire is put out and the group finds stored metals and a severed thumb in the ruins.",
+      "keywords": [
+        "ruins",
+        "metals",
+        "thumb",
+        "extinguish",
+        "खंडहर",
+        "धातु",
+        "अंगूठा",
+        "बुझाना",
+        "khandhar",
+        "dhatu",
+        "angutha",
+        "buajana"
+      ]
+    }
+  ]
+}

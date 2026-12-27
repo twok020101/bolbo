@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "And very little doses I found they were before long, for I never met people more indolent or more easily fatigued.",
+    "en": "And very little doses I found they were before long, for I never met people more indolent or more easily fatigued."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What object did you look at when you first entered a new room?",
+    "hi": "आप किसी नई जगह में पहली बार घुसते समय किस चीज़ को देखते थे?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller enters a huge building and sees a crowd of little people in a garden.",
+      "keywords": [
+        "building",
+        "garden",
+        "crowd",
+        "people",
+        "इमारत",
+        "बगीचा",
+        "भीड़",
+        "लोग",
+        "imarat",
+        "bagicha",
+        "bheed",
+        "log",
+        "portals"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller walks into a great hall with tables and fruit.",
+      "keywords": [
+        "hall",
+        "tables",
+        "fruit",
+        "great",
+        "हॉल",
+        "मेज",
+        "फल",
+        "विशाल",
+        "mej",
+        "phal",
+        "vishal",
+        "blocks"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller sits on cushions and eats fruit while people watch him.",
+      "keywords": [
+        "cushions",
+        "eats",
+        "fruit",
+        "watch",
+        "गद्दे",
+        "खाता",
+        "फल",
+        "देखते",
+        "gadde",
+        "khta",
+        "phal",
+        "dekhte"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller eats fruit and tries to learn the language of the little people.",
+      "keywords": [
+        "language",
+        "learn",
+        "fruit",
+        "eats",
+        "भाषा",
+        "सीखता",
+        "फल",
+        "खाता",
+        "bhasha",
+        "sikhata",
+        "phal",
+        "khta",
+        "husk"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller struggles to learn the language and the little people grow tired of him.",
+      "keywords": [
+        "struggles",
+        "learn",
+        "tired",
+        "language",
+        "संघर्ष",
+        "सीखता",
+        "थके",
+        "भाषा",
+        "sangharsh",
+        "sikhata",
+        "thake",
+        "bhasha",
+        "sounds"
+      ]
+    }
+  ]
+}

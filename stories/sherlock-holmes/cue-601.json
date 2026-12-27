@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "“I can do nothing for myself.”",
+    "en": "“I can do nothing for myself.”"
+  },
+  "start": {
+    "en": "So there was this doctor, and a lady…",
+    "hi": "तो एक डॉक्टर था, और एक औरत…"
+  },
+  "question": {
+    "en": "What object did you see in a dark room at home?",
+    "hi": "आप ने घर में किसी अँधेरे कमरे में कौन सी चीज़ देखी थी?"
+  },
+  "names": ["Dr. Watson", "डॉक्टर वॉटसन", "James Windibank", "जेम्स विंडिबैंक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr. Watson receives a late-night visitor about Isa Whitney's opium addiction in June 1889.",
+      "keywords": [
+        "door",
+        "night",
+        "visitor",
+        "addiction",
+        "दरवाज़ा",
+        "रात",
+        "आगंतुक",
+        "लत",
+        "darwaza",
+        "raat",
+        "aagantuk",
+        "lat",
+        "bell"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kate Whitney arrives to ask for help finding her missing husband Isa.",
+      "keywords": [
+        "wife",
+        "search",
+        "help",
+        "missing",
+        "पत्नी",
+        "खोज",
+        "मदद",
+        "खोया",
+        "patni",
+        "khoj",
+        "madad",
+        "khoya",
+        "veil"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Watson agrees to escort Kate to the opium den and then goes alone to find Isa.",
+      "keywords": [
+        "escort",
+        "den",
+        "alone",
+        "find",
+        "साथ",
+        "अफ़ीमखाना",
+        "अकेले",
+        "ढूंढना",
+        "saath",
+        "afimkhana",
+        "akele",
+        "dhoondhna",
+        "armchair"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Watson enters the opium den in Upper Swandam Lane and describes the room.",
+      "keywords": [
+        "lane",
+        "room",
+        "den",
+        "describes",
+        "गली",
+        "कमरा",
+        "अफ़ीमखाना",
+        "वर्णन",
+        "gali",
+        "kamra",
+        "afimkhana",
+        "varnan",
+        "steps"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Watson finds Isa Whitney in the den and helps him leave after paying the debt.",
+      "keywords": [
+        "debt",
+        "leave",
+        "finds",
+        "helps",
+        "कर्ज़",
+        "निकालना",
+        "मिलता",
+        "सहायता",
+        "karz",
+        "nikalna",
+        "milta",
+        "sahayata",
+        "pipe"
+      ]
+    }
+  ]
+}

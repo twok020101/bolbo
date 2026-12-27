@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "As the daughter could not have been less than twenty, I can quite imagine that her position must have been uncomfortable with her father’s young wife.",
+    "en": "As the daughter could not have been less than twenty, I can quite imagine that her position must have been uncomfortable with her father’s young wife."
+  },
+  "start": {
+    "en": "So Holmes gets a message and then…",
+    "hi": "तो होम्स को एक तार मिलता है और फिर…"
+  },
+  "question": {
+    "en": "What did you pack in your bag for a long trip?",
+    "hi": "आप ने लंबी यात्रा के लिए अपने बैग में क्या रखा था?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Rucastle",
+    "मिस रुकास्टल",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes receives a telegram and asks Watson to look up train times in Bradshaw before they travel to Winchester.",
+      "keywords": [
+        "telegram",
+        "bradshaw",
+        "train",
+        "times",
+        "टेलीग्राम",
+        "ब्रैडशॉ",
+        "ट्रेन",
+        "समय",
+        "samay",
+        "envelope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson travel to Winchester by train after looking up the schedule in Bradshaw.",
+      "keywords": [
+        "train",
+        "travel",
+        "schedule",
+        "winchester",
+        "ट्रेन",
+        "यात्रा",
+        "कार्यक्रम",
+        "विनचेस्टर",
+        "yatra",
+        "karyakram",
+        "papers"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains to Watson why isolated country houses are more dangerous than city alleys for hidden crimes.",
+      "keywords": [
+        "country",
+        "houses",
+        "alleys",
+        "crimes",
+        "गाँव",
+        "घर",
+        "गलियाँ",
+        "अपराध",
+        "gaon",
+        "ghar",
+        "galiyan",
+        "apradh",
+        "sky"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Hunter meets Holmes and Watson at the Black Swan Hotel to tell them about her strange situation at the Copper Beeches.",
+      "keywords": [
+        "hotel",
+        "situation",
+        "beeches",
+        "strange",
+        "होटल",
+        "स्थिति",
+        "अजीब",
+        "बीचेस",
+        "sthiti",
+        "ajeeb",
+        "room"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Hunter describes the isolated Copper Beeches house and the Rucastles to Holmes and Watson.",
+      "keywords": [
+        "house",
+        "rucastles",
+        "describes",
+        "isolated",
+        "घर",
+        "रुकास्टल्स",
+        "वर्णन",
+        "अलग",
+        "ghar",
+        "varnan",
+        "alag",
+        "cart"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "Having measured these very carefully from seven or eight different points, Holmes desired to be led to the court-yard, from which we all followed the winding track which led to Boscombe Pool.",
+    "en": "Having measured these very carefully from seven or eight different points, Holmes desired to be led to the court-yard, from which we all followed the winding track which led to Boscombe Pool."
+  },
+  "start": {
+    "en": "So there’s this mystery with a young man…",
+    "hi": "तो एक नौजवान लड़का है, और एक…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid chores at home?",
+    "hi": "आप ने घर में छिपने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "McCarthy",
+    "मैकार्थी",
+    "Miss Turner",
+    "मिस टर्नर",
+    "Lestrade",
+    "लेस्ट्रेड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes returns late and discusses young McCarthy and Miss Turner with an unnamed companion.",
+      "keywords": [
+        "clock",
+        "pipe",
+        "study",
+        "silence",
+        "घड़ी",
+        "पाइप",
+        "अध्ययन",
+        "शांति",
+        "ghadi",
+        "adhyayan",
+        "shanti",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Young McCarthy suffers because his father pressures him to propose to Miss Turner while he is married to a barmaid.",
+      "keywords": [
+        "father",
+        "pressure",
+        "marriage",
+        "barmaid",
+        "पिता",
+        "दबाव",
+        "विवाह",
+        "बारमेड",
+        "pita",
+        "dabav",
+        "vivah",
+        "papers"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Lestrade discuss the murder clues and travel to Hatherley Farm and Boscombe Pool.",
+      "keywords": [
+        "clues",
+        "farm",
+        "pool",
+        "travel",
+        "सुराग",
+        "खेत",
+        "तालाब",
+        "यात्रा",
+        "surag",
+        "khet",
+        "talab",
+        "yatra",
+        "carriage"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Lestrade explains Mr Turner's illness and Holmes questions the financial relationship between the families.",
+      "keywords": [
+        "illness",
+        "money",
+        "families",
+        "questions",
+        "बीमारी",
+        "धन",
+        "परिवार",
+        "प्रश्न",
+        "bimari",
+        "dhan",
+        "parivar",
+        "prashn",
+        "farm"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and Lestrade arrive at Hatherley Farm and examine the boots before walking to Boscombe Pool.",
+      "keywords": [
+        "boots",
+        "mud",
+        "footsteps",
+        "path",
+        "जूते",
+        "कीचड़",
+        "पदचिह्न",
+        "रास्ता",
+        "jute",
+        "kichar",
+        "padchinh",
+        "rasta"
+      ]
+    }
+  ]
+}

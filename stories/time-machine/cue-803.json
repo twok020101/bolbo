@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry.",
+    "en": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry."
+  },
+  "start": {
+    "en": "So there’s this guy who wakes up early…",
+    "hi": "तो एक आदमी सुबह जल्दी उठकर…"
+  },
+  "question": {
+    "en": "What object did you use to block the bright sunlight?",
+    "hi": "जब बहुत तेज धूप थी, तो आप किस चीज से अपनी आंखें बचाते थे?"
+  },
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller scans the view in the morning and thinks about ghosts before Weena's rescue.",
+      "keywords": [
+        "morning",
+        "view",
+        "ghosts",
+        "rescue",
+        "सुबह",
+        "दृश्य",
+        "भूत",
+        "बचाव",
+        "subah",
+        "drishya",
+        "bhoot",
+        "bachav",
+        "sky"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller explains the hot weather and the sun to Weena.",
+      "keywords": [
+        "weather",
+        "sun",
+        "explains",
+        "heat",
+        "मौसम",
+        "सूरज",
+        "समझाता",
+        "गर्मी",
+        "mausam",
+        "suraj",
+        "samjhata",
+        "garmi"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller finds a dark gallery and sees glowing eyes in the ruins.",
+      "keywords": [
+        "gallery",
+        "ruins",
+        "glowing",
+        "eyes",
+        "गैलरी",
+        "खंडहर",
+        "चमकती",
+        "आँखें",
+        "khandhar",
+        "chamakti",
+        "aankhen"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller touches something soft and a white figure runs past him in the ruins.",
+      "keywords": [
+        "soft",
+        "white",
+        "figure",
+        "runs",
+        "मुलायम",
+        "सफेद",
+        "आकृति",
+        "भागती",
+        "mulayam",
+        "safed",
+        "aakriti",
+        "bhagti",
+        "hand"
+      ]
+    }
+  ]
+}

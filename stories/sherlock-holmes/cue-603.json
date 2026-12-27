@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "“I confess that I cannot recall any case within my experience which looked at the first glance so simple and yet which presented such difficulties.”",
+    "en": "“I confess that I cannot recall any case within my experience which looked at the first glance so simple and yet which presented such difficulties.”"
+  },
+  "start": {
+    "en": "So the woman runs into the den and…",
+    "hi": "तो वह औरत अफीम के अड्डे में भागती है और…"
+  },
+  "question": {
+    "en": "What object did you hide to keep it safe?",
+    "hi": "आप ने सुरक्षित रखने के लिए कौन सी वस्तु छिपाई थी?"
+  },
+  "names": [
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
+    "Lascar",
+    "लास्कर",
+    "Hugh Boone",
+    "ह्यूग बून",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mrs. St. Clair rushes into the opium den and meets the Lascar who pushes her out.",
+      "keywords": [
+        "den",
+        "pushes",
+        "opium",
+        "stair",
+        "अफीम",
+        "सीढ़ियाँ",
+        "धक्का",
+        "कमरा",
+        "afim",
+        "seedhiyan",
+        "dhakka",
+        "kamra",
+        "deal",
+        "box"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The inspector examines the rooms and finds Neville St. Clair's clothes and bloodstains.",
+      "keywords": [
+        "clothes",
+        "bloodstains",
+        "rooms",
+        "examines",
+        "कपड़े",
+        "खून",
+        "कमरे",
+        "जांच",
+        "kapde",
+        "khoon",
+        "kamre",
+        "jaanch",
+        "wooden",
+        "floor"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes describes the beggar Hugh Boone and his appearance to Watson.",
+      "keywords": [
+        "beggar",
+        "describes",
+        "appearance",
+        "rags",
+        "भिखारी",
+        "दिखावट",
+        "वर्णन",
+        "कपड़े",
+        "bhikhari",
+        "dikhawat",
+        "varnan",
+        "kapde",
+        "leather",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Boone is arrested and the police find Neville St. Clair's coat in the river mud.",
+      "keywords": [
+        "arrested",
+        "river",
+        "mud",
+        "coat",
+        "गिरफ्तार",
+        "नदी",
+        "कीचड़",
+        "कोट",
+        "giriftar",
+        "nadi",
+        "keechad"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes explains how Boone may have weighted the coat with coins to sink it.",
+      "keywords": [
+        "weighted",
+        "coins",
+        "sink",
+        "explains",
+        "सिक्के",
+        "डुबाना",
+        "वजन",
+        "समझाता",
+        "sikke",
+        "dubana",
+        "vajan",
+        "samjhata",
+        "pennies"
+      ]
+    }
+  ]
+}

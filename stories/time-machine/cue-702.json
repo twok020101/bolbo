@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "But how it got there was a different problem.",
+    "en": "But how it got there was a different problem."
+  },
+  "start": {
+    "en": "So the time traveler is running through…",
+    "hi": "तो टाइम ट्रैवलर झाड़ियों में भाग रहा है…"
+  },
+  "question": {
+    "en": "What object did you hide in your room as a child?",
+    "hi": "आप बचपन में अपने कमरे में क्या चीज़ छिपाते थे?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller runs through moonlit bushes, falls over a malachite table, and lights a match in a dark hall.",
+      "keywords": [
+        "bushes",
+        "table",
+        "match",
+        "hall",
+        "झाड़ियाँ",
+        "मेज़",
+        "माचिस",
+        "दालान",
+        "jhadhiyan",
+        "mez",
+        "machis",
+        "dalan",
+        "malachite"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller finds sleeping little people, shouts for his machine, and runs out into the moonlight.",
+      "keywords": [
+        "sleepers",
+        "shout",
+        "moonlight",
+        "machine",
+        "सोनेवाले",
+        "चिल्लाना",
+        "चाँदनी",
+        "मशीन",
+        "sonewale",
+        "chillana",
+        "chandni",
+        "match"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller lies near the sphinx weeping, then wakes to sparrows and plans to build a new machine.",
+      "keywords": [
+        "sphinx",
+        "weeping",
+        "sparrows",
+        "machine",
+        "स्फिंक्स",
+        "रोना",
+        "गौरैया",
+        "मशीन",
+        "rona",
+        "gauraiya",
+        "turf"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller searches the lawn for his machine and tries to ask the little people about it.",
+      "keywords": ["lawn", "search", "people", "machine", "लॉन", "खोज", "लोग", "मशीन", "khoj", "log"]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller finds a groove in the turf and discovers his machine is hidden inside the bronze sphinx pedestal.",
+      "keywords": [
+        "turf",
+        "groove",
+        "bronze",
+        "pedestal",
+        "घास",
+        "खाँचा",
+        "कांस्य",
+        "चबूतरा",
+        "ghaas",
+        "khancha",
+        "kansya",
+        "chabutra"
+      ]
+    }
+  ]
+}

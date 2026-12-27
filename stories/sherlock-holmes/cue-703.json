@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "“Bring me the books, Bill,” said he.",
+    "en": "“Bring me the books, Bill,” said he."
+  },
+  "start": {
+    "en": "So there’s this detective, and he’s looking at…",
+    "hi": "तो एक जासूस है, जो एक नीले पत्थर को देख रहा है…"
+  },
+  "question": {
+    "en": "What object did you search for when you lost your keys?",
+    "hi": "जब आप अपनी चाबियाँ खो गए थे, तो आप क्या ढूँढ रहे थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Horner",
+    "हॉर्नर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes holds a blue stone and talks with Dr. Watson about Henry Baker and Horner after a commissionaire leaves.",
+      "keywords": [
+        "stone",
+        "doctor",
+        "hat",
+        "commissionaire",
+        "पत्थर",
+        "डॉक्टर",
+        "टोपी",
+        "चौकीदार",
+        "patthar",
+        "topi",
+        "chaukidar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Watson meets Henry Baker in Baker Street and Holmes shows him his hat and a replacement goose.",
+      "keywords": [
+        "street",
+        "goose",
+        "hat",
+        "meeting",
+        "सड़क",
+        "हंस",
+        "टोपी",
+        "मिलना",
+        "sadak",
+        "hans",
+        "topi",
+        "milna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Henry Baker leaves after explaining the goose club to Holmes and Watson.",
+      "keywords": [
+        "club",
+        "explaining",
+        "leaving",
+        "goose",
+        "क्लब",
+        "समझाना",
+        "जाना",
+        "हंस",
+        "samjhana",
+        "jana",
+        "hans"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and Watson walk to the Alpha Inn and then to Covent Garden to find the goose seller.",
+      "keywords": [
+        "inn",
+        "garden",
+        "walking",
+        "seller",
+        "सराय",
+        "बगीचा",
+        "चलना",
+        "विक्रेता",
+        "saraai",
+        "bagicha",
+        "chalna",
+        "vikreta",
+        "beer"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes argues with the salesman Breckinridge about whether the geese were town or country bred.",
+      "keywords": [
+        "salesman",
+        "geese",
+        "town",
+        "bred",
+        "विक्रेता",
+        "हंस",
+        "शहर",
+        "नस्ल",
+        "vikreta",
+        "hans",
+        "shahar",
+        "nasal",
+        "books"
+      ]
+    }
+  ]
+}

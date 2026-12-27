@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "“Well, every moment now is precious, so if you feel equal to it we shall go down to Scotland Yard at once as a preliminary to starting for Eyford.”",
+    "en": "“Well, every moment now is precious, so if you feel equal to it we shall go down to Scotland Yard at once as a preliminary to starting for Eyford.”"
+  },
+  "start": {
+    "en": "So there’s this crazy trap and a woman…",
+    "hi": "तो एक अजीब मशीन है और एक औरत…"
+  },
+  "question": {
+    "en": "What object did you hide under to play hide and seek?",
+    "hi": "आप छुपने के लिए किस चीज़ के नीचे छुपते थे?"
+  },
+  "names": [
+    "Colonel Openshaw",
+    "कर्नल ओपनशॉ",
+    "Lysander Stark",
+    "लायसैंडर स्टार्क",
+    "Sherlock Holmes",
+    "शरलॉक होम्स"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes is trapped in a machine and sees a beam of light.",
+      "keywords": [
+        "light",
+        "machine",
+        "beam",
+        "trapped",
+        "प्रकाश",
+        "मशीन",
+        "किरण",
+        "फंसा",
+        "prakash",
+        "kiran",
+        "phansa",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes escapes through a panel and is pulled by a woman into a corridor.",
+      "keywords": [
+        "panel",
+        "corridor",
+        "woman",
+        "pulled",
+        "पैनल",
+        "गलियारा",
+        "महिला",
+        "खींचा",
+        "galiyara",
+        "mahila",
+        "khincha",
+        "candle"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Stark attacks Holmes with a cleaver as he jumps from a window.",
+      "keywords": [
+        "cleaver",
+        "window",
+        "jumps",
+        "attacks",
+        "कुल्हाड़ी",
+        "खिड़की",
+        "कूदता",
+        "हमला",
+        "kulhadi",
+        "khidki",
+        "koodta",
+        "hamla",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes faints in a hedge and wakes to find the station nearby.",
+      "keywords": [
+        "hedge",
+        "faints",
+        "wakes",
+        "station",
+        "झाड़ी",
+        "बेहोश",
+        "जागा",
+        "स्टेशन",
+        "jhadhi",
+        "behosh",
+        "jaga",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes tells his story to Holmes and they read a missing person ad.",
+      "keywords": [
+        "story",
+        "ad",
+        "missing",
+        "read",
+        "कहानी",
+        "विज्ञापन",
+        "गायब",
+        "पढ़ा",
+        "kahani",
+        "vigyapan",
+        "gayab",
+        "padha",
+        "book"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "But then, where could it be?",
+    "en": "But then, where could it be?"
+  },
+  "start": {
+    "en": "So there’s this guy in the moonlight, and he’s looking for his…",
+    "hi": "तो एक आदमी है जो चांद की रोशनी में अपने…"
+  },
+  "question": {
+    "en": "What was the first thing you looked for when you lost your keys?",
+    "hi": "जब आप अपनी कोई कीमती चीज़ खो देते हैं, तो आप सबसे पहले क्या ढूँढते हैं?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller stands musing and then looks for his building and the White Sphinx in the moonlight.",
+      "keywords": [
+        "moonlight",
+        "sphinx",
+        "building",
+        "musing",
+        "चांदनी",
+        "स्फिंक्स",
+        "इमारत",
+        "सोच",
+        "chandni",
+        "imarat",
+        "soch",
+        "bronze",
+        "pedestal"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller realizes the Time Machine is gone and runs down the slope in fear.",
+      "keywords": [
+        "machine",
+        "fear",
+        "slope",
+        "runs",
+        "मशीन",
+        "डर",
+        "ढलान",
+        "भाग",
+        "dar",
+        "dhalan",
+        "bhag",
+        "time"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller reaches the empty lawn and searches frantically for the missing machine.",
+      "keywords": [
+        "lawn",
+        "machine",
+        "empty",
+        "searches",
+        "लॉन",
+        "मशीन",
+        "खाली",
+        "खोज",
+        "khali",
+        "khoj",
+        "black",
+        "tangle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller reasons that the machine was moved in space and not in time.",
+      "keywords": [
+        "space",
+        "time",
+        "reasons",
+        "moved",
+        "अंतरिक्ष",
+        "समय",
+        "कारण",
+        "हटी",
+        "antariksh",
+        "samay",
+        "karan",
+        "hati",
+        "levers"
+      ]
+    }
+  ]
+}

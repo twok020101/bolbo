@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "And very soon she was smiling and clapping her hands, while I solemnly burnt a match.",
+    "en": "And very soon she was smiling and clapping her hands, while I solemnly burnt a match."
+  },
+  "start": {
+    "en": "So there’s this guy who goes way…",
+    "hi": "तो एक आदमी है जो बहुत दूर…"
+  },
+  "question": {
+    "en": "What object did you hide to keep it safe?",
+    "hi": "आपने सुरक्षित रखने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": ["Morlocks", "मोरलॉक", "Nature", "प्रकृति", "Weena", "वीना", "Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rich people close off land around London and split into Haves and Have-nots below ground.",
+      "keywords": [
+        "land",
+        "london",
+        "wealthy",
+        "barriers",
+        "ज़मीन",
+        "लंदन",
+        "अमीरी",
+        "दीवारें",
+        "zameen",
+        "ameeri",
+        "deewaren"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller imagines Morlocks paying rent and adapting to underground life.",
+      "keywords": [
+        "rent",
+        "subterranean",
+        "adapt",
+        "morlocks",
+        "किराया",
+        "भूमिगत",
+        "अनुकूलन",
+        "मॉर्लोक्स",
+        "kiraya",
+        "bhoomigat",
+        "anukoolan",
+        "morloks",
+        "caverns"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller theorizes that Overworlders degenerated and Morlocks changed more profoundly.",
+      "keywords": [
+        "degeneration",
+        "overworld",
+        "profound",
+        "change",
+        "पतन",
+        "ऊपरी",
+        "गहरा",
+        "परिवर्तन",
+        "patan",
+        "oopari",
+        "gehra",
+        "parivartan",
+        "science"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller questions Weena about the Underworld and burns a match.",
+      "keywords": [
+        "underworld",
+        "match",
+        "question",
+        "weena",
+        "पाताल",
+        "माचिस",
+        "पूछताछ",
+        "वीना",
+        "paatal",
+        "maachis",
+        "poochhtachh",
+        "veena"
+      ]
+    }
+  ]
+}

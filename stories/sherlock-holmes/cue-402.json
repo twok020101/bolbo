@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“We lunch at Swindon, and I see that we shall be there in twenty minutes.”",
+    "en": "“We lunch at Swindon, and I see that we shall be there in twenty minutes.”"
+  },
+  "start": {
+    "en": "So there’s this murder case, and the main…",
+    "hi": "तो इस मर्डर केस में, मुख्य…"
+  },
+  "question": {
+    "en": "What object did you see first when you entered your room?",
+    "hi": "जब आप अपने कमरे में गए तो सबसे पहले आपने कौन सी चीज़ देखी?"
+  },
+  "names": [
+    "McCarthy",
+    "मैकार्थी",
+    "Lestrade",
+    "लेस्ट्रेड",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Turner",
+    "मिस टर्नर",
+    "James Windibank",
+    "जेम्स विंडिबैंक"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Patience Moran sees the McCarthys quarreling and then young McCarthy finds his father dead at Boscombe Pool.",
+      "keywords": [
+        "quarrel",
+        "pool",
+        "body",
+        "father",
+        "झगड़ा",
+        "तालाब",
+        "लाश",
+        "पिता",
+        "jhagda",
+        "talab",
+        "lash",
+        "pita"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson discuss how obvious facts can be deceptive while traveling to investigate the murder.",
+      "keywords": [
+        "travel",
+        "deception",
+        "investigation",
+        "murder",
+        "यात्रा",
+        "भ्रम",
+        "जांच",
+        "हत्या",
+        "yatra",
+        "bhram",
+        "jaanch",
+        "hatya",
+        "window"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains why the young man's calm reaction to his arrest actually suggests his innocence.",
+      "keywords": [
+        "calm",
+        "arrest",
+        "innocence",
+        "reaction",
+        "शांत",
+        "गिरफ्तारी",
+        "निर्दोष",
+        "प्रतिक्रिया",
+        "shant",
+        "giraphtari",
+        "nirdosh",
+        "pratikriya",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "James McCarthy gives his account of returning from Bristol and finding his father dead by the pool.",
+      "keywords": [
+        "account",
+        "bristol",
+        "returning",
+        "dead",
+        "विवरण",
+        "ब्रिस्टल",
+        "वापसी",
+        "मृत",
+        "vivaran",
+        "vapsi",
+        "mrit",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The coroner questions James about a missing grey cloth and his father's dying words about a rat.",
+      "keywords": [
+        "coroner",
+        "grey",
+        "cloth",
+        "dying",
+        "न्यायाधीश",
+        "ग्रे",
+        "कपड़ा",
+        "मरते",
+        "nyayadhish",
+        "kapda",
+        "marte",
+        "seat"
+      ]
+    }
+  ]
+}

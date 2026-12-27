@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "Alice knew it was the Rabbit coming to look for her, and she trembled till she shook the house, quite forgetting that she was now about a thousand times as large as the Rabbit, and had no reason to be afraid of it.",
+    "en": "Alice knew it was the Rabbit coming to look for her, and she trembled till she shook the house, quite forgetting that she was now about a thousand times as large as the Rabbit, and had no reason to be afraid of it."
+  },
+  "start": {
+    "en": "So there’s this girl in a very strange place, and…",
+    "hi": "तो एक लड़की है इस अजीब सी जगह में, और…"
+  },
+  "question": {
+    "en": "What object did you look for when you were lost at home?",
+    "hi": "जब आप घर पर खो गए थे, तो आप क्या ढूँढ रहे थे?"
+  },
+  "names": [
+    "Alice",
+    "एलिस",
+    "White Rabbit",
+    "सफ़ेद ख़रगोश",
+    "Mary Ann",
+    "मैरी एन",
+    "Dinah",
+    "डाइना",
+    "Duchess",
+    "डचेस"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The White Rabbit searches for lost items and mistakes Alice for Mary Ann while demanding she fetch gloves and a fan.",
+      "keywords": [
+        "rabbit",
+        "gloves",
+        "fan",
+        "room",
+        "खरगोश",
+        "दस्ताने",
+        "पंखा",
+        "कमरा",
+        "khargosh",
+        "dastane",
+        "pankha",
+        "kamra"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice runs to a house to return a fan and gloves while worrying about meeting the real Mary Ann.",
+      "keywords": [
+        "house",
+        "return",
+        "worry",
+        "meeting",
+        "घर",
+        "वापस",
+        "चिंता",
+        "मुलाकात",
+        "ghar",
+        "wapas",
+        "chinta",
+        "mulakat",
+        "brass",
+        "plate"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice finds a fan and gloves in a room and drinks from a bottle to grow larger.",
+      "keywords": [
+        "bottle",
+        "grow",
+        "larger",
+        "drinks",
+        "बोतल",
+        "बड़ा",
+        "वृद्धि",
+        "पीना",
+        "bada",
+        "vriddhi",
+        "peena",
+        "little"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice grows too large for the room and feels unhappy while reflecting on her strange life.",
+      "keywords": [
+        "unhappy",
+        "reflecting",
+        "strange",
+        "life",
+        "दुखी",
+        "चिंतन",
+        "अजीब",
+        "जीवन",
+        "dukhi",
+        "chintan",
+        "ajeeb",
+        "jeevan",
+        "looking",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice worries about never growing older and then hears the Rabbit coming to look for her.",
+      "keywords": [
+        "older",
+        "hears",
+        "coming",
+        "worries",
+        "बूढ़ा",
+        "सुनना",
+        "आना",
+        "चिंता",
+        "budha",
+        "sunna",
+        "aana",
+        "chinta",
+        "lesson",
+        "books"
+      ]
+    }
+  ]
+}

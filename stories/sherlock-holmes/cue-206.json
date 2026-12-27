@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“‘L’homme c’est rien—l’œuvre c’est tout,’ as Gustave Flaubert wrote to George Sand.”",
+    "en": "“‘L’homme c’est rien—l’œuvre c’est tout,’ as Gustave Flaubert wrote to George Sand.”"
+  },
+  "start": {
+    "en": "So there was this crazy plan to rob…",
+    "hi": "तो एक बहुत ही अजीब योजना थी बैंक लूटने की…"
+  },
+  "question": {
+    "en": "What object did you hide when you broke a small rule at home?",
+    "hi": "जब आप घर पर कोई छोटा नियम तोड़ते थे, तो आप क्या चीज़ छिपाते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Jones",
+    "जोन्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Jabez Wilson",
+    "जाबेज़ विल्सन",
+    "Merryweather",
+    "मेरीवेदर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and John Clay break into a bank cellar through a tunnel and are caught by Holmes and Jones.",
+      "keywords": [
+        "tunnel",
+        "cellar",
+        "bank",
+        "caught",
+        "सुरंग",
+        "तहखाना",
+        "बैंक",
+        "पकड़े",
+        "surang",
+        "tahkhana",
+        "pakde",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "John Clay is arrested by Jones and Holmes after they catch him in the bank cellar.",
+      "keywords": [
+        "arrested",
+        "cellar",
+        "thief",
+        "police",
+        "गिरफ्तार",
+        "तहखाना",
+        "चोर",
+        "पुलिस",
+        "giriftar",
+        "tahkhana",
+        "chor",
+        "handcuffs"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains to Watson how the Red-headed League scheme was used to tunnel into the bank.",
+      "keywords": [
+        "red",
+        "league",
+        "scheme",
+        "explained",
+        "लाल",
+        "लीग",
+        "साजिश",
+        "समझाया",
+        "laal",
+        "saajish",
+        "samjhaya",
+        "whisky"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes tells Watson how he deduced the tunnel and the Red-headed League plot by examining the assistant's knees.",
+      "keywords": [
+        "knees",
+        "deduced",
+        "assistant",
+        "plough",
+        "घुटने",
+        "अनुमान",
+        "सहायक",
+        "हल",
+        "ghutne",
+        "anuman",
+        "sahayak",
+        "hal",
+        "stick"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Watson and Holmes discuss why the criminals chose to rob the bank on a Saturday night.",
+      "keywords": [
+        "saturday",
+        "night",
+        "robbery",
+        "discuss",
+        "शनिवार",
+        "रात",
+        "लूट",
+        "चर्चा",
+        "shanivaar",
+        "raat",
+        "loot",
+        "charcha",
+        "ennoi"
+      ]
+    }
+  ]
+}

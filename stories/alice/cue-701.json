@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "“Which is just the case with mine,” said the Hatter.",
+    "en": "“Which is just the case with mine,” said the Hatter."
+  },
+  "start": {
+    "en": "So there’s this girl at a very odd tea party, and…",
+    "hi": "तो एक लड़की है एक अजीब सी चाय की पार्टी में, और…"
+  },
+  "question": {
+    "en": "What object did you break by accident at home?",
+    "hi": "आप के घर पर गलती से कौन सी चीज़ टूटी थी?"
+  },
+  "names": ["Alice", "एलिस", "March Hare", "मार्च खरगोश", "Hatter", "हैटर", "Dormouse", "डॉर्मूस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice sits at a table where the March Hare and the Hatter are having tea and a Dormouse is asleep between them.",
+      "keywords": [
+        "table",
+        "tea",
+        "sleep",
+        "hat",
+        "मेज",
+        "चाय",
+        "नींद",
+        "टोपी",
+        "meja",
+        "chay",
+        "neend",
+        "topi",
+        "arm",
+        "chair"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The March Hare scolds Alice for sitting down and the Hatter asks a riddle about a raven and a writing-desk.",
+      "keywords": [
+        "scold",
+        "raven",
+        "riddle",
+        "watch",
+        "डांट",
+        "काग",
+        "पहेली",
+        "घड़ी",
+        "daant",
+        "kaag",
+        "paheli",
+        "ghadi",
+        "writing",
+        "desk"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Hatter and the March Hare argue with Alice about word order while the Dormouse mutters in his sleep.",
+      "keywords": [
+        "argue",
+        "order",
+        "mutter",
+        "sleep",
+        "बहस",
+        "क्रम",
+        "बुदबुदाना",
+        "नींद",
+        "bahas",
+        "kram",
+        "budbudana",
+        "neend",
+        "watch"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The March Hare breaks the watch and dips it in tea while the Hatter complains about butter and crumbs.",
+      "keywords": [
+        "break",
+        "dip",
+        "butter",
+        "crumbs",
+        "तोड़ना",
+        "डुबोना",
+        "मक्खन",
+        "चुरा",
+        "todna",
+        "dubona",
+        "makkhan",
+        "chura"
+      ]
+    }
+  ]
+}

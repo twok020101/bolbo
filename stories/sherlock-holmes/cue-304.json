@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "“Come in!”",
+    "en": "“Come in!”"
+  },
+  "start": {
+    "en": "So there’s this detective guy, and he’s…",
+    "hi": "तो एक जासूस है, और वो…"
+  },
+  "question": {
+    "en": "What object did you notice first in your room today?",
+    "hi": "आज आप ने अपने कमरे में सबसे पहले कौन सी चीज़ देखी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Hosmer Angel",
+    "होसमेर एंजेल",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Miss Sutherland",
+    "मिस सदरलैंड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes explains to Dr. Watson how he deduced details about a woman from her clothing and face.",
+      "keywords": [
+        "coat",
+        "veil",
+        "mud",
+        "glance",
+        "कोट",
+        "घूंघट",
+        "कीचड़",
+        "नजर",
+        "ghunghat",
+        "kichaad",
+        "nazar",
+        "sleeve"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes points out odd boots and a stained glove to Dr. Watson as further deductions.",
+      "keywords": [
+        "boot",
+        "glove",
+        "stain",
+        "leather",
+        "जूता",
+        "दस्ताना",
+        "दाग",
+        "चमड़ा",
+        "joota",
+        "dastaana",
+        "daag",
+        "chamda"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Dr. Watson reads a missing person notice and Holmes discusses typewritten letters with him.",
+      "keywords": [
+        "notice",
+        "typewriter",
+        "page",
+        "inquiry",
+        "नोटिस",
+        "टाइपराइटर",
+        "पन्ना",
+        "पूछताछ",
+        "panna",
+        "poochtaach",
+        "slip"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes plans to write letters to a City firm and to Mr. Windibank about the case.",
+      "keywords": [
+        "letter",
+        "city",
+        "firm",
+        "envelope",
+        "पत्र",
+        "शहर",
+        "कंपनी",
+        "लिफाफा",
+        "patra",
+        "shahar",
+        "company",
+        "lifafa"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr. Watson returns to find Holmes doing chemical work and then meets Mr. Windibank at the door.",
+      "keywords": [
+        "door",
+        "chemicals",
+        "experiment",
+        "visitor",
+        "दरवाजा",
+        "रसायन",
+        "प्रयोग",
+        "मेहमान",
+        "darwaza",
+        "rasayan",
+        "prayog",
+        "mehmaan",
+        "pipe"
+      ]
+    }
+  ]
+}

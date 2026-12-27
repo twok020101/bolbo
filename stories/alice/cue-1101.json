@@ -1,0 +1,103 @@
+{
+  "last": {
+    "hi": "This did not seem to encourage the witness at all: he kept shifting from one foot to the other, looking uneasily at the Queen, and in his confusion he bit a large piece out of his teacup instead of the bread-and-butter.",
+    "en": "This did not seem to encourage the witness at all: he kept shifting from one foot to the other, looking uneasily at the Queen, and in his confusion he bit a large piece out of his teacup instead of the bread-and-butter."
+  },
+  "start": {
+    "en": "So there’s this trial going on in a court…",
+    "hi": "तो इस कोर्ट में एक मुकदमा चल रहा है…"
+  },
+  "question": {
+    "en": "What object did you use to write on a slate at school?",
+    "hi": "आपने स्कूल में स्लेट पर लिखने के लिए कौन सी चीज़ इस्तेमाल की थी?"
+  },
+  "names": ["King", "किंग", "Alice", "एलिस", "Hatter", "हैटर", "White Rabbit", "सफ़ेद ख़रगोश", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The King and Queen sit on their throne while a trial begins with the White Rabbit present.",
+      "keywords": [
+        "throne",
+        "trial",
+        "rabbit",
+        "सिंहासन",
+        "मुकदमा",
+        "खरगोश",
+        "स्लेट",
+        "singhasan",
+        "mukadma",
+        "khargosh",
+        "slate",
+        "scroll"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice identifies the King as judge and sees the jury writing on slates.",
+      "keywords": [
+        "judge",
+        "jury",
+        "writing",
+        "न्यायाधीश",
+        "जूरी",
+        "स्लेट",
+        "लिखना",
+        "nyayadhish",
+        "slate",
+        "likhna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice takes a squeaking pencil from a juror after he writes her insult.",
+      "keywords": [
+        "pencil",
+        "juror",
+        "insult",
+        "squeaking",
+        "पेंसिल",
+        "जूरर",
+        "अपमान",
+        "चीं चीं",
+        "apman",
+        "cheen cheen"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The White Rabbit reads the accusation and the Hatter enters with a teacup and bread-and-butter.",
+      "keywords": [
+        "accusation",
+        "teacup",
+        "butter",
+        "enters",
+        "आरोप",
+        "प्याला",
+        "मक्खन",
+        "प्रवेश",
+        "aarop",
+        "pyala",
+        "makkhan",
+        "pravesh"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The King orders the jury to record dates and the Hatter explains his hat while the Queen stares at him.",
+      "keywords": [
+        "dates",
+        "hat",
+        "queen",
+        "staring",
+        "तारीख",
+        "टोपी",
+        "रानी",
+        "घूरना",
+        "taarikh",
+        "topi",
+        "rani",
+        "ghoorna"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "‘Fine hospitality,’ said I, ‘to a man who has travelled innumerable years to see you.’",
+    "en": "‘Fine hospitality,’ said I, ‘to a man who has travelled innumerable years to see you.’"
+  },
+  "start": {
+    "en": "So the time traveler is in his lab, and…",
+    "hi": "तो टाइम ट्रैवलर अपनी लैब में है, और…"
+  },
+  "question": {
+    "en": "What object did you look at when you were in a hurry?",
+    "hi": "जब आप जल्दी में थे, तो आपने किस चीज़ को देखा था?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Friday", "शुक्रवार", "Thursday", "गुरुवार"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller describes the Time Machine's damage and his first journey in the laboratory.",
+      "keywords": [
+        "machine",
+        "laboratory",
+        "damage",
+        "journey",
+        "मशीन",
+        "प्रयोगशाला",
+        "नुकसान",
+        "यात्रा",
+        "prayogshala",
+        "nuksan",
+        "yatra",
+        "ivory",
+        "bars"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller speeds through time and sees the laboratory blur while Mrs. Watchett walks past him.",
+      "keywords": [
+        "speed",
+        "blur",
+        "walking",
+        "past",
+        "गति",
+        "धुंधलापन",
+        "चलना",
+        "पार",
+        "gati",
+        "dhundhlapan",
+        "chalna",
+        "paar",
+        "starting",
+        "lever"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller watches the landscape change rapidly while traveling over a year per minute.",
+      "keywords": [
+        "landscape",
+        "rapidly",
+        "year",
+        "minute",
+        "दृश्य",
+        "तेज़ी",
+        "साल",
+        "मिनट",
+        "drishya",
+        "tezi",
+        "saal",
+        "dials"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller feels exhilaration and then curiosity and dread while seeing future architecture and green hillsides.",
+      "keywords": [
+        "exhilaration",
+        "architecture",
+        "hillsides",
+        "dread",
+        "उत्साह",
+        "वास्तुकला",
+        "पहाड़ियाँ",
+        "भय",
+        "utsah",
+        "vastukala",
+        "pahadiyan",
+        "bhay"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller stops the machine and lands in a garden during a hailstorm with the machine overturned.",
+      "keywords": [
+        "garden",
+        "hailstorm",
+        "overturned",
+        "stops",
+        "बगीचा",
+        "ओले",
+        "पलटा",
+        "रुकता",
+        "bagicha",
+        "ole",
+        "palta",
+        "rukta",
+        "turf"
+      ]
+    }
+  ]
+}

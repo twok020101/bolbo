@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "A short railway journey and a shorter walk brought us to Fairbank, the modest residence of the great financier.",
+    "en": "A short railway journey and a shorter walk brought us to Fairbank, the modest residence of the great financier."
+  },
+  "start": {
+    "en": "So the father wakes up in the middle of the night and…",
+    "hi": "तो रात के अँधेरे में पिता अचानक जागता है और…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid getting in trouble?",
+    "hi": "आपने मुसीबत से बचने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": [
+    "Arthur",
+    "आर्थर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Mary",
+    "मिस मैरी",
+    "Miss Holder",
+    "मिस होल्डर",
+    "Sir George",
+    "सर जॉर्ज"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Arthur is caught trying to damage the coronet and the father screams at him in the night.",
+      "keywords": [
+        "coronet",
+        "night",
+        "scream",
+        "damage",
+        "मुकुट",
+        "रात",
+        "चीख",
+        "तोड़ना",
+        "mukut",
+        "raat",
+        "cheekh",
+        "todna"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The father accuses Arthur of stealing gems from the coronet and calls the police to arrest him.",
+      "keywords": [
+        "accuse",
+        "gems",
+        "police",
+        "arrest",
+        "आरोप",
+        "रत्न",
+        "पुलिस",
+        "गिरफ्तार",
+        "aarop",
+        "ratna",
+        "giraftar",
+        "beryls"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The father tells Holmes that Arthur was taken to a cell and the gems were not found anywhere.",
+      "keywords": [
+        "cell",
+        "found",
+        "nowhere",
+        "taken",
+        "कोठरी",
+        "मिला",
+        "कहीं",
+        "लेजाया",
+        "kothri",
+        "mila",
+        "kahin",
+        "lejaya"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes questions the father about the case and suspects Arthur might be innocent of the theft.",
+      "keywords": [
+        "question",
+        "suspect",
+        "innocent",
+        "theft",
+        "पूछताछ",
+        "संदेह",
+        "निर्दोष",
+        "चोरी",
+        "puchtachh",
+        "sandeh",
+        "nirdosh",
+        "chori",
+        "fire"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and the father travel to Streatham to investigate the case more closely at Fairbank.",
+      "keywords": [
+        "travel",
+        "streatham",
+        "fairbank",
+        "investigate",
+        "यात्रा",
+        "स्ट्रिथम",
+        "फेयरबैंक",
+        "जांच",
+        "yatra",
+        "stritham",
+        "jaanch",
+        "residence"
+      ]
+    }
+  ]
+}

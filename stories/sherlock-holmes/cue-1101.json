@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "However, it was too late to alter the matter now, so I locked it up in my private safe and turned once more to my work.",
+    "en": "However, it was too late to alter the matter now, so I locked it up in my private safe and turned once more to my work."
+  },
+  "start": {
+    "en": "So there’s this banker who comes running…",
+    "hi": "तो एक बैंकर है जो भागता हुआ आ रहा है…"
+  },
+  "question": {
+    "en": "What object did you hide from your parents?",
+    "hi": "आप ने अपने घर में किस चीज़ को छिपाया था?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Miss Holder", "मिस होल्डर", "Henry Baker", "हेनरी बेकर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Watson and Holmes watch a strange man run down Baker Street toward their door.",
+      "keywords": [
+        "street",
+        "running",
+        "door",
+        "stranger",
+        "सड़क",
+        "भागता",
+        "दरवाज़ा",
+        "अजनबी",
+        "sadak",
+        "bhagta",
+        "darwaza",
+        "ajnabi",
+        "snow"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The distressed man enters and Holmes calms him down in their room.",
+      "keywords": [
+        "room",
+        "calm",
+        "distress",
+        "enter",
+        "कमरा",
+        "शांत",
+        "घबराहट",
+        "अंदर",
+        "kamra",
+        "shant",
+        "ghabrahat",
+        "andar",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alexander Holder introduces himself and begins explaining his urgent banking problem.",
+      "keywords": [
+        "bank",
+        "problem",
+        "urgent",
+        "introduce",
+        "बैंक",
+        "समस्या",
+        "ज़रूरी",
+        "परिचय",
+        "samasya",
+        "zaroori",
+        "parichay",
+        "card"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The client offers the Beryl Coronet as security for a large bank loan.",
+      "keywords": [
+        "coronet",
+        "security",
+        "loan",
+        "offer",
+        "मुकुट",
+        "ज़मानत",
+        "कर्ज़",
+        "प्रस्ताव",
+        "mukut",
+        "zamanat",
+        "karz",
+        "prastav",
+        "case"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holder locks the valuable coronet in his private safe after the transaction.",
+      "keywords": [
+        "safe",
+        "locks",
+        "valuable",
+        "transaction",
+        "तिजोरी",
+        "ताला",
+        "कीमती",
+        "लेनदेन",
+        "tijori",
+        "taala",
+        "keemti",
+        "len den"
+      ]
+    }
+  ]
+}

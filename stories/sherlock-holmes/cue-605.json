@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "“What can I do?”",
+    "en": "“What can I do?”"
+  },
+  "start": {
+    "en": "So there’s this guy who stays up all night…",
+    "hi": "तो एक आदमी है जो पूरी रात जागता रहा…"
+  },
+  "question": {
+    "en": "What object did you use to cover your face as a kid?",
+    "hi": "आप बचपन में अपना चेहरा छिपाने के लिए कौन सी चीज़ इस्तेमाल करते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Hugh Boone",
+    "ह्यूग बून"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes stays awake all night in a room with Watson after a night of adventure.",
+      "keywords": [
+        "bed",
+        "room",
+        "night",
+        "awake",
+        "बिस्तर",
+        "कमरा",
+        "रात",
+        "जागना",
+        "bistar",
+        "kamra",
+        "raat",
+        "jaagna",
+        "pipe"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson get a horse and trap to test a theory about a key in a bathroom.",
+      "keywords": [
+        "horse",
+        "trap",
+        "bathroom",
+        "key",
+        "घोड़ा",
+        "जाल",
+        "बाथरूम",
+        "चाबी",
+        "ghoda",
+        "jaal",
+        "chaabi",
+        "bag"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes and Watson visit Bow Street police to see the prisoner Boone about Neville St. Clair.",
+      "keywords": [
+        "police",
+        "street",
+        "prisoner",
+        "visit",
+        "पुलिस",
+        "सड़क",
+        "कैदी",
+        "भेंट",
+        "sadak",
+        "kaidi",
+        "bhent",
+        "ledger"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes and the inspector quietly enter a cell to wash the dirty face of the sleeping prisoner.",
+      "keywords": [
+        "cell",
+        "face",
+        "wash",
+        "sleep",
+        "कोठरी",
+        "चेहरा",
+        "धोना",
+        "नींद",
+        "kothri",
+        "chehra",
+        "dhona",
+        "neend",
+        "sponge"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes reveals the prisoner is actually Neville St. Clair after peeling off his disguise with a sponge.",
+      "keywords": [
+        "sponge",
+        "disguise",
+        "peel",
+        "reveal",
+        "स्पंज",
+        "छलावा",
+        "उतारना",
+        "खुलासा",
+        "chhalava",
+        "utarna",
+        "khulasa",
+        "pillow"
+      ]
+    }
+  ]
+}

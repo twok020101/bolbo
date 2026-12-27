@@ -1,0 +1,117 @@
+{
+  "last": {
+    "hi": "Very simple was my explanation, and plausible enough—as most wrong theories are!",
+    "en": "Very simple was my explanation, and plausible enough—as most wrong theories are!"
+  },
+  "start": {
+    "en": "So the time traveller was looking at the future…",
+    "hi": "तो टाइम ट्रेवलर भविष्य को देख रहा था…"
+  },
+  "question": {
+    "en": "What object did you find when you cleaned your room?",
+    "hi": "जब आप घर साफ कर रहे थे तो आपको कौन सी चीज़ मिली?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Nature", "प्रकृति", "Very Young Man", "नौजवान"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller describes how humans gradually improve plants and animals through selective breeding.",
+      "keywords": [
+        "plants",
+        "animals",
+        "breeding",
+        "selection",
+        "पौधे",
+        "जानवर",
+        "प्रजनन",
+        "चयन",
+        "paudhe",
+        "jaanvar",
+        "prajanan",
+        "chayan",
+        "seedless",
+        "grape"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller observes that future people have eliminated diseases and struggle in a social paradise.",
+      "keywords": [
+        "diseases",
+        "paradise",
+        "struggle",
+        "eliminated",
+        "बीमारियां",
+        "स्वर्ग",
+        "संघर्ष",
+        "खत्म",
+        "beemariyaan",
+        "swarg",
+        "sangharsh",
+        "khatm",
+        "splendid",
+        "shelters"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller explains that future people have lost their intelligence because hardship and danger have disappeared.",
+      "keywords": [
+        "intelligence",
+        "danger",
+        "hardship",
+        "disappeared",
+        "बुद्धिमत्ता",
+        "खतरा",
+        "कठिनाई",
+        "गायब",
+        "buddhimatta",
+        "khatra",
+        "kathinaai",
+        "gaayab",
+        "abundant",
+        "ruins"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller argues that in perfect security the strong become weak and the weak become equal.",
+      "keywords": [
+        "security",
+        "strong",
+        "weak",
+        "equal",
+        "सुरक्षा",
+        "मजबूत",
+        "कमजोर",
+        "समान",
+        "suraksha",
+        "majboot",
+        "kamjor",
+        "samaan",
+        "wild",
+        "beasts"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller stands in the dark and concludes that the future people have become inactive and their numbers have dropped.",
+      "keywords": [
+        "dark",
+        "inactive",
+        "numbers",
+        "dropped",
+        "अंधेरा",
+        "निष्क्रिय",
+        "संख्या",
+        "घटी",
+        "andhera",
+        "nishkriya",
+        "sankhya",
+        "ghati",
+        "abandoned",
+        "ruins"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "“It missed him, then?”",
+    "en": "“It missed him, then?”"
+  },
+  "start": {
+    "en": "So there’s this young lady who comes to…",
+    "hi": "तो एक जवान लड़की है जो आती है…"
+  },
+  "question": {
+    "en": "What old object did you find in your school bag?",
+    "hi": "आपने अपने स्कूल बैग में कौन सी पुरानी चीज़ पाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Hosmer Angel",
+    "होसमेर एंजेल",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Sutherland",
+    "मिस सदरलैंड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Sutherland tells Holmes about her income and her typewriting work to him.",
+      "keywords": [
+        "income",
+        "typewriting",
+        "work",
+        "earnings",
+        "आय",
+        "टाइपिंग",
+        "काम",
+        "कमाई",
+        "aay",
+        "typing",
+        "kaam",
+        "kamai",
+        "plush",
+        "jacket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Miss Sutherland tells Holmes and Watson about meeting Hosmer Angel at the ball.",
+      "keywords": [
+        "ball",
+        "meeting",
+        "stranger",
+        "dance",
+        "बॉल",
+        "मुलाकात",
+        "अजनबी",
+        "नृत्य",
+        "mulaqat",
+        "ajnabi",
+        "nritya",
+        "tickets"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Sutherland tells Holmes about her walks and engagement with Hosmer Angel to him.",
+      "keywords": [
+        "walks",
+        "engagement",
+        "meetings",
+        "strolls",
+        "टहलना",
+        "सगाई",
+        "मुलाकातें",
+        "सैर",
+        "tahalna",
+        "sagai",
+        "mulakaten",
+        "sair",
+        "testament"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Miss Sutherland tells Holmes about Hosmer Angel's office and letters to him.",
+      "keywords": [
+        "office",
+        "letters",
+        "post",
+        "mailbox",
+        "कार्यालय",
+        "पत्र",
+        "डाक",
+        "लिफाफा",
+        "karyalay",
+        "patra",
+        "daak",
+        "lifafa",
+        "glasses"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Miss Sutherland tells Holmes about the wedding and her letter to Windibank.",
+      "keywords": [
+        "wedding",
+        "letter",
+        "windibank",
+        "marriage",
+        "विवाह",
+        "पत्र",
+        "विंडिबैंक",
+        "शादी",
+        "vivah",
+        "patra",
+        "shaadi"
+      ]
+    }
+  ]
+}

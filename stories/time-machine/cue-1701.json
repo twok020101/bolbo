@@ -1,0 +1,75 @@
+{
+  "last": {
+    "hi": "And I have by me, for my comfort, two strange white flowers—shrivelled now, and brown and flat and brittle—to witness that even when mind and strength had gone, gratitude and a mutual tenderness still lived on in the heart of man.",
+    "en": "And I have by me, for my comfort, two strange white flowers—shrivelled now, and brown and flat and brittle—to witness that even when mind and strength had gone, gratitude and a mutual tenderness still lived on in the heart of man."
+  },
+  "start": {
+    "en": "So there’s this guy who goes way back…",
+    "hi": "तो एक आदमी है जो बहुत पीछे समय में चला गया…"
+  },
+  "question": {
+    "en": "What object did you find in an old box at home?",
+    "hi": "आप को घर में किसी पुराने बक्से में कौन सी चीज़ मिली थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller might have returned from the future to the prehistoric past or the deep past.",
+      "keywords": [
+        "cave",
+        "fire",
+        "stone",
+        "prehistoric",
+        "गुफा",
+        "आग",
+        "पाषाण",
+        "प्रागैतिहासिक",
+        "gupha",
+        "aag",
+        "pashan",
+        "pragaitihasik",
+        "coral",
+        "reef"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller and the narrator discuss whether humanity will advance or collapse in the future.",
+      "keywords": [
+        "future",
+        "collapse",
+        "humanity",
+        "advance",
+        "भविष्य",
+        "पतन",
+        "मानवता",
+        "प्रगति",
+        "bhavishya",
+        "patan",
+        "manavta",
+        "pragati",
+        "time",
+        "machine"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator keeps two strange white flowers as proof of human gratitude and tenderness.",
+      "keywords": [
+        "flowers",
+        "white",
+        "proof",
+        "tenderness",
+        "फूल",
+        "सफेद",
+        "प्रमाण",
+        "कोमलता",
+        "phool",
+        "safed",
+        "praman",
+        "komalta"
+      ]
+    }
+  ]
+}

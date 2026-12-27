@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "I should like, however, to understand a little more clearly what it is that you wish me to do.’",
+    "en": "I should like, however, to understand a little more clearly what it is that you wish me to do.’"
+  },
+  "start": {
+    "en": "So this guy Hatherley goes to meet Holmes…",
+    "hi": "तो यह हदरले होम्स से मिलने गया…"
+  },
+  "question": {
+    "en": "What object did you hide to keep a secret?",
+    "hi": "आप ने राज़ रखने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": [
+    "Hatherley",
+    "हैदरली",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Colonel Openshaw",
+    "कर्नल ओपनशॉ",
+    "Lysander Stark",
+    "लायसैंडर स्टार्क"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Hatherley meet in Holmes's sitting-room for breakfast and Hatherley begins to tell his story.",
+      "keywords": [
+        "room",
+        "breakfast",
+        "story",
+        "sitting",
+        "कमरा",
+        "नाश्ता",
+        "कहानी",
+        "बैठक",
+        "kamra",
+        "nashta",
+        "kahani",
+        "baithak",
+        "mantelpiece"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Hatherley tells Holmes about his lonely business life and the visit from Colonel Stark.",
+      "keywords": [
+        "business",
+        "lonely",
+        "visit",
+        "colonel",
+        "काम",
+        "अकेला",
+        "भेंट",
+        "कर्नल",
+        "kaam",
+        "akela",
+        "bhent",
+        "card"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Stark questions Hatherley about his character and demands absolute secrecy for a professional commission.",
+      "keywords": [
+        "character",
+        "secrecy",
+        "commission",
+        "questions",
+        "चरित्र",
+        "गोपनीयता",
+        "आदेश",
+        "प्रश्न",
+        "charitra",
+        "gopniyata",
+        "aadesh",
+        "prashn",
+        "secret"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Stark tests Hatherley's promise of silence and offers him fifty guineas to inspect a machine.",
+      "keywords": [
+        "silence",
+        "guineas",
+        "machine",
+        "tests",
+        "चुप्पी",
+        "सोना",
+        "मशीन",
+        "जांच",
+        "chuppi",
+        "sona",
+        "jaanch",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Stark arranges for Hatherley to travel to Eyford that night to examine a hydraulic machine.",
+      "keywords": [
+        "travel",
+        "eyford",
+        "night",
+        "hydraulic",
+        "यात्रा",
+        "रात",
+        "आईफोर्ड",
+        "जल",
+        "yatra",
+        "raat",
+        "ayford",
+        "jal",
+        "carriage"
+      ]
+    }
+  ]
+}

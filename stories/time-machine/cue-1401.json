@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "Dozens of them seemed to be crawling here and there, in the sombre light, among the foliated sheets of intense green.",
+    "en": "Dozens of them seemed to be crawling here and there, in the sombre light, among the foliated sheets of intense green."
+  },
+  "start": {
+    "en": "So this guy builds this time machine, and…",
+    "hi": "तो एक आदमी ने यह टाइम मशीन बनाई…"
+  },
+  "question": {
+    "en": "What object did you see when you were lost?",
+    "hi": "आप खो गए थे तब आपने क्या चित्र वाली चीज़ देखी थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Very Young Man", "नौजवान"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller describes his unstable time travel and arrival in a distant future with altered day and night cycles.",
+      "keywords": [
+        "machine",
+        "sun",
+        "cycles",
+        "future",
+        "मशीन",
+        "सूर्य",
+        "चक्र",
+        "भविष्य",
+        "surya",
+        "chakra",
+        "bhavishya"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller stops the machine and observes the sun halting while the earth faces it, then cautiously reverses motion.",
+      "keywords": [
+        "machine",
+        "sun",
+        "motion",
+        "reverses",
+        "मशीन",
+        "सूर्य",
+        "गति",
+        "उलट",
+        "surya",
+        "gati",
+        "ulat",
+        "comet"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller stops the machine on a desolate beach and surveys the red sky and green vegetation under a motionless sun.",
+      "keywords": [
+        "beach",
+        "sky",
+        "vegetation",
+        "sun",
+        "समुद्रतट",
+        "आकाश",
+        "वनस्पति",
+        "सूर्य",
+        "samudratat",
+        "aakash",
+        "vanaspati",
+        "surya"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller sits on the machine and observes a salt crust, a white butterfly, and a giant crab-like creature approaching him.",
+      "keywords": [
+        "machine",
+        "salt",
+        "butterfly",
+        "crab",
+        "मशीन",
+        "नमक",
+        "तितली",
+        "केकड़ा",
+        "namak",
+        "titli",
+        "kekda",
+        "crust"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller grabs a crab antenna and flees in the machine after more giant crabs attack him on the beach.",
+      "keywords": [
+        "beach",
+        "crabs",
+        "antenna",
+        "flees",
+        "समुद्रतट",
+        "केकड़े",
+        "एंटीना",
+        "भाग",
+        "samudratat",
+        "kekde",
+        "bhag",
+        "lever"
+      ]
+    }
+  ]
+}

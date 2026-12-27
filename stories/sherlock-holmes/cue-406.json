@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "Old Turner lived for seven months after our interview, but he is now dead; and there is every prospect that the son and daughter may come to live happily together in ignorance of the black cloud which rests upon their past.",
+    "en": "Old Turner lived for seven months after our interview, but he is now dead; and there is every prospect that the son and daughter may come to live happily together in ignorance of the black cloud which rests upon their past."
+  },
+  "start": {
+    "en": "So there was this gold convoy that…",
+    "hi": "तो एक सोने की गाड़ियों का काफिला था जो…"
+  },
+  "question": {
+    "en": "What object did you hide to keep something safe?",
+    "hi": "आपने किसी चीज को सुरक्षित रखने के लिए कौन सी वस्तु छिपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "McCarthy",
+    "मैकार्थी",
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Miss Turner",
+    "मिस टर्नर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and his gang attack a gold convoy and later spare the wagon driver McCarthy.",
+      "keywords": [
+        "gold",
+        "convoy",
+        "attack",
+        "driver",
+        "सोना",
+        "काफिला",
+        "हमला",
+        "चालक",
+        "sona",
+        "kafila",
+        "hamla",
+        "chalak"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "McCarthy and his son come to live on the narrator's land and demand his daughter Alice.",
+      "keywords": [
+        "land",
+        "son",
+        "demand",
+        "daughter",
+        "जमीन",
+        "बेटा",
+        "मांग",
+        "बेटी",
+        "zameen",
+        "beta",
+        "maang",
+        "beti",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator waits behind a tree and overhears McCarthy urging his son to marry Alice.",
+      "keywords": [
+        "tree",
+        "overhear",
+        "urging",
+        "marry",
+        "पेड़",
+        "सुनना",
+        "जोर",
+        "शादी",
+        "ped",
+        "sunna",
+        "jor",
+        "shaadi",
+        "cigar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator strikes down McCarthy to protect his daughter and then flees into the woods.",
+      "keywords": [
+        "strikes",
+        "daughter",
+        "woods",
+        "flees",
+        "मारता",
+        "बेटी",
+        "जंगल",
+        "भागता",
+        "maarta",
+        "beti",
+        "jungle",
+        "bhaagta",
+        "cloak"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes keeps the confession and the old man leaves while James McCarthy is later acquitted.",
+      "keywords": [
+        "confession",
+        "acquitted",
+        "leaves",
+        "keeps",
+        "कबूलनामा",
+        "बरी",
+        "जाता",
+        "रखता",
+        "kaboolnaama",
+        "bari",
+        "jaata",
+        "rakhta",
+        "statement"
+      ]
+    }
+  ]
+}

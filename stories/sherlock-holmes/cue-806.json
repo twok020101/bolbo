@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "Twelve struck, and one and two and three, and still we sat waiting silently for whatever might befall.",
+    "en": "Twelve struck, and one and two and three, and still we sat waiting silently for whatever might befall."
+  },
+  "start": {
+    "en": "So there’s this creepy old manor house…",
+    "hi": "तो एक बहुत ही डरावना पुराना हवेली है…"
+  },
+  "question": {
+    "en": "What object did you hide under your bed when you were scared?",
+    "hi": "जब आप डरे हुए थे, तो आप अपने बिस्तर के नीचे कौन सी चीज़ छिपाते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson stay at the Crown Inn and watch Dr. Roylott arrive at Stoke Moran Manor House.",
+      "keywords": [
+        "inn",
+        "manor",
+        "arrival",
+        "carriage",
+        "सराय",
+        "हवेली",
+        "आगमन",
+        "बग्घी",
+        "sarai",
+        "haveli",
+        "aagman",
+        "bagghi",
+        "iron",
+        "gates"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes explains to Dr. Watson his deductions about the ventilator and the clamped bed at Stoke Moran.",
+      "keywords": [
+        "ventilator",
+        "bed",
+        "clamp",
+        "deduction",
+        "वेंटिलेटर",
+        "बिस्तर",
+        "क्लैंप",
+        "अनुमान",
+        "bistar",
+        "anuman"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes and Dr. Watson wait in the dark and then walk toward Stoke Moran after seeing a light signal.",
+      "keywords": [
+        "darkness",
+        "signal",
+        "walk",
+        "grounds",
+        "अंधेरा",
+        "संकेत",
+        "चलना",
+        "मैदान",
+        "andhera",
+        "sanket",
+        "chalna",
+        "maidan",
+        "lamp"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes and Dr. Watson enter the grounds of Stoke Moran and encounter a baboon before entering a bedroom.",
+      "keywords": [
+        "baboon",
+        "bedroom",
+        "encounter",
+        "grounds",
+        "बबून",
+        "शयनकक्ष",
+        "सामना",
+        "मैदान",
+        "shayan kaksh",
+        "saamna",
+        "maidan",
+        "shoes"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Sherlock Holmes and Dr. Watson sit in darkness in a bedroom waiting for a crime to happen at Stoke Moran.",
+      "keywords": [
+        "darkness",
+        "bedroom",
+        "wait",
+        "crime",
+        "अंधेरा",
+        "शयनकक्ष",
+        "प्रतीक्षा",
+        "अपराध",
+        "andhera",
+        "shayan kaksh",
+        "pratiksha",
+        "apradh"
+      ]
+    }
+  ]
+}

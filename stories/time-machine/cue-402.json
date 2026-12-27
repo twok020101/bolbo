@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "I took my hands from the machine.",
+    "en": "I took my hands from the machine."
+  },
+  "start": {
+    "en": "So there’s this guy stuck in a hailstorm…",
+    "hi": "तो एक आदमी है जो ओले में फँस गया है…"
+  },
+  "question": {
+    "en": "What object did you hide to feel safe during a storm?",
+    "hi": "आपने सुरक्षित महसूस करने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller stands in a hailstorm and sees a white marble sphinx figure beyond rhododendrons.",
+      "keywords": [
+        "hail",
+        "marble",
+        "sphinx",
+        "ओला",
+        "संगमरमर",
+        "रोडोडेंड्रोन",
+        "स्फिंक्स",
+        "ola",
+        "sangmarmar",
+        "rhododendron",
+        "white",
+        "stone",
+        "figure"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller worries that future humans might be cruel and inhuman after staring at the weather-worn statue.",
+      "keywords": [
+        "statue",
+        "weather",
+        "cruel",
+        "future",
+        "मूर्ति",
+        "मौसम",
+        "क्रूर",
+        "भविष्य",
+        "murti",
+        "mausam",
+        "krur",
+        "bhavishya",
+        "bronze",
+        "pedestal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller panics and tries to fix the Time Machine as the storm clears to reveal huge future buildings.",
+      "keywords": [
+        "storm",
+        "machine",
+        "panic",
+        "buildings",
+        "तूफान",
+        "मशीन",
+        "घबराहट",
+        "इमारतें",
+        "toofan",
+        "ghabrahat",
+        "imarten",
+        "time"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller struggles with the machine and then looks at small future figures in a house opening.",
+      "keywords": [
+        "struggle",
+        "house",
+        "figures",
+        "opening",
+        "संघर्ष",
+        "घर",
+        "आकृतियाँ",
+        "खुलना",
+        "sangharsh",
+        "ghar",
+        "akritiyan",
+        "khulna",
+        "machine"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller sees a small future man run toward him and then takes his hands from the machine.",
+      "keywords": [
+        "run",
+        "man",
+        "hands",
+        "machine",
+        "दौड़",
+        "आदमी",
+        "हाथ",
+        "मशीन",
+        "daud",
+        "aadmi",
+        "haath",
+        "purple",
+        "tunic"
+      ]
+    }
+  ]
+}

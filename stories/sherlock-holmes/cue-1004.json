@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "Of course I never doubted for a moment that my first duty was now to him, and I determined to do just whatever he might direct.",
+    "en": "Of course I never doubted for a moment that my first duty was now to him, and I determined to do just whatever he might direct."
+  },
+  "start": {
+    "en": "So there’s this lord who’s getting married, and…",
+    "hi": "तो एक अमीर आदमी की शादी की बात है, और…"
+  },
+  "question": {
+    "en": "What old object did you find hidden in your room?",
+    "hi": "आप के कमरे में छुपकर कौन सी पुरानी चीज़ मिली थी?"
+  },
+  "names": ["Frank", "फ्रैंक", "Lord St. Simon", "लॉर्ड सेंट साइमन", "Pa", "पा", "Sherlock Holmes", "शरलॉक होम्स"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Lord St. Simon meet in a room to discuss a marriage problem.",
+      "keywords": [
+        "room",
+        "gentleman",
+        "problem",
+        "marriage",
+        "कमरा",
+        "सज्जन",
+        "समस्या",
+        "विवाह",
+        "kamra",
+        "sajjan",
+        "samasya",
+        "vivah",
+        "stairs"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes brings Mr. and Mrs. Francis Hay Moulton to meet Lord St. Simon in the room.",
+      "keywords": [
+        "couple",
+        "introduction",
+        "lord",
+        "room",
+        "जोड़ा",
+        "परिचय",
+        "लॉर्ड",
+        "कमरा",
+        "joda",
+        "parichay",
+        "kamra",
+        "table"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mrs. Moulton tells Holmes and a strange gentleman about her past with Frank and Pa in a camp.",
+      "keywords": [
+        "camp",
+        "past",
+        "gentleman",
+        "story",
+        "शिविर",
+        "अतीत",
+        "सज्जन",
+        "कहानी",
+        "shivir",
+        "ateet",
+        "sajjan",
+        "kahani",
+        "claim"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mrs. Moulton describes hearing about Frank's death and her later marriage to Lord St. Simon.",
+      "keywords": [
+        "death",
+        "altar",
+        "note",
+        "later",
+        "मृत्यु",
+        "वेदी",
+        "नोट",
+        "बाद",
+        "mrityu",
+        "vedi",
+        "baad",
+        "newspapers"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mrs. Moulton describes seeing Frank at the altar and passing him a note during her wedding.",
+      "keywords": [
+        "altar",
+        "note",
+        "wedding",
+        "passing",
+        "वेदी",
+        "नोट",
+        "शादी",
+        "देना",
+        "vedi",
+        "shaadi",
+        "dena",
+        "bouquet"
+      ]
+    }
+  ]
+}

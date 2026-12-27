@@ -1,0 +1,97 @@
+{
+  "last": {
+    "hi": "“You must have meant some mischief, or else you’d have signed your name like an honest man.”",
+    "en": "“You must have meant some mischief, or else you’d have signed your name like an honest man.”"
+  },
+  "start": {
+    "en": "So there’s this girl in a big court…",
+    "hi": "तो एक लड़की है एक बड़ी अदालत में…"
+  },
+  "question": {
+    "en": "What object did you see when you were lost?",
+    "hi": "जब आप खो गए थे, तो आप क्या देखते थे?"
+  },
+  "names": ["King", "किंग", "Alice", "एलिस", "White Rabbit", "सफ़ेद ख़रगोश", "Majesty", "मजेस्टी", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice jumps up in a hurry and tips over the jury-box, upsetting the jurymen.",
+      "keywords": ["box", "jumps", "tips", "पेटी", "जूरी", "कूद", "गिरा", "peti", "jury", "kood", "gira"]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice looks at the jury-box and finds the Lizard in head downwards.",
+      "keywords": [
+        "box",
+        "lizard",
+        "head",
+        "downwards",
+        "पेटी",
+        "छिपकली",
+        "सिर",
+        "नीचे",
+        "peti",
+        "chhipkali",
+        "sir",
+        "neeche",
+        "slates"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The White Rabbit interrupts the King and the jury while they are writing down Alice's answer.",
+      "keywords": [
+        "rabbit",
+        "interrupts",
+        "writing",
+        "answer",
+        "खरगोश",
+        "बीच",
+        "लिख",
+        "जवाब",
+        "khargosh",
+        "beech",
+        "likh",
+        "jawab",
+        "note",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The White Rabbit picks up a paper and says it seems to be a letter written by the prisoner.",
+      "keywords": [
+        "paper",
+        "letter",
+        "prisoner",
+        "picks",
+        "कागज",
+        "पत्र",
+        "कैदी",
+        "उठा",
+        "kagaz",
+        "patra",
+        "kaidi",
+        "utha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The White Rabbit unfolds the paper and says it is a set of verses instead of a letter.",
+      "keywords": [
+        "verses",
+        "unfolds",
+        "paper",
+        "letter",
+        "कविता",
+        "खोल",
+        "कागज",
+        "पत्र",
+        "kavita",
+        "khol",
+        "kagaz",
+        "patra"
+      ]
+    }
+  ]
+}

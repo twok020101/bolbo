@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“If you will have the goodness to touch the bell, Doctor, we will begin another investigation, in which, also a bird will be the chief feature.”",
+    "en": "“If you will have the goodness to touch the bell, Doctor, we will begin another investigation, in which, also a bird will be the chief feature.”"
+  },
+  "start": {
+    "en": "So there was this kid who did something…",
+    "hi": "तो एक बच्चा था जिसने कुछ किया…"
+  },
+  "question": {
+    "en": "What object did you hide to blame a friend?",
+    "hi": "आपने किसी दोस्त को फंसाने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Horner", "हॉर्नर", "Dr. Watson", "डॉक्टर वॉटसन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Ryder confesses to planting the blue stone in Horner's goose to frame the plumber.",
+      "keywords": [
+        "stone",
+        "goose",
+        "yard",
+        "confess",
+        "पत्थर",
+        "हंस",
+        "आंगन",
+        "कबूल",
+        "patthar",
+        "hans",
+        "aangan",
+        "kabool",
+        "rug"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Ryder tells Holmes how he hid the stone inside a goose to escape detection.",
+      "keywords": [
+        "stone",
+        "hide",
+        "plumber",
+        "detect",
+        "पत्थर",
+        "छिपाना",
+        "नलसाज",
+        "पकड़",
+        "patthar",
+        "chhipana",
+        "nalsaaj",
+        "pakad",
+        "pipe"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Ryder describes thrusting the stone down a goose's throat in his sister's yard.",
+      "keywords": [
+        "thrust",
+        "throat",
+        "sister",
+        "yard",
+        "गला",
+        "गले में डालना",
+        "बहन",
+        "आंगन",
+        "gala",
+        "gale mein daalna",
+        "behen",
+        "aangan",
+        "shed"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Ryder explains that he accidentally chose a different goose and lost the stone.",
+      "keywords": [
+        "accident",
+        "different",
+        "goose",
+        "lose",
+        "गलती",
+        "अलग",
+        "हंस",
+        "खो",
+        "galti",
+        "alag",
+        "hans",
+        "kho"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes orders Ryder to leave after he sobs and admits his guilt.",
+      "keywords": [
+        "leave",
+        "sob",
+        "guilt",
+        "admit",
+        "जाना",
+        "रोना",
+        "दोष",
+        "स्वीकार",
+        "jaana",
+        "rona",
+        "dosh",
+        "swikaar",
+        "pipe"
+      ]
+    }
+  ]
+}

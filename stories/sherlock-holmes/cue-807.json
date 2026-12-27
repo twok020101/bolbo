@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "“In this way I am no doubt indirectly responsible for Dr. Grimesby Roylott’s death, and I cannot say that it is likely to weigh very heavily upon my conscience.”",
+    "en": "“In this way I am no doubt indirectly responsible for Dr. Grimesby Roylott’s death, and I cannot say that it is likely to weigh very heavily upon my conscience.”"
+  },
+  "start": {
+    "en": "So there was this deadly snake in the…",
+    "hi": "तो इस कहानी में एक बहुत ही…"
+  },
+  "question": {
+    "en": "What was the scariest pet you ever saw?",
+    "hi": "आप ने अपने घर में सबसे डरावना कौन सा जानवर देखा था?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Stoner",
+    "मिस स्टोनर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes and Watson hear a cry after Holmes attacks the bell-pull in the night.",
+      "keywords": [
+        "bell",
+        "pull",
+        "night",
+        "cry",
+        "घंटी",
+        "खींचना",
+        "रात",
+        "चीख",
+        "ghanti",
+        "kheenchana",
+        "raat",
+        "cheekh"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson enter Roylott's room and find him dead with a snake on his head.",
+      "keywords": [
+        "room",
+        "head",
+        "snake",
+        "dead",
+        "कमरा",
+        "सिर",
+        "सांप",
+        "मृत",
+        "kamra",
+        "sir",
+        "saanp",
+        "mrit",
+        "safe"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes throws the snake into the safe and explains the case to Watson.",
+      "keywords": [
+        "safe",
+        "throws",
+        "explains",
+        "case",
+        "तिजोरी",
+        "फेंका",
+        "समझाया",
+        "मामला",
+        "tijori",
+        "phenka",
+        "samjhaya",
+        "mamla",
+        "dog",
+        "whip"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Watson explains how he deduced the snake was used to kill through the ventilator.",
+      "keywords": [
+        "ventilation",
+        "deduced",
+        "snake",
+        "kill",
+        "हवादार",
+        "अनुमान",
+        "सांप",
+        "मारना",
+        "havadar",
+        "anuman",
+        "saanp",
+        "maarna",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes describes how he trained the snake and caused Roylott's death.",
+      "keywords": [
+        "trained",
+        "death",
+        "describes",
+        "caused",
+        "प्रशिक्षित",
+        "मृत्यु",
+        "वर्णन",
+        "कारण",
+        "prashikshit",
+        "mrityu",
+        "varnan",
+        "kaaran",
+        "saucer"
+      ]
+    }
+  ]
+}

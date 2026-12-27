@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "Upon my left arm I carried my little one, in my right hand I had my iron bar.",
+    "en": "Upon my left arm I carried my little one, in my right hand I had my iron bar."
+  },
+  "start": {
+    "en": "So the time traveler and Weena are walking…",
+    "hi": "तो टाइम ट्रैवलर और वीना जा रहे हैं…"
+  },
+  "question": {
+    "en": "What object did you hide behind to stay safe?",
+    "hi": "आप सुरक्षित छिपने के लिए किस चीज़ के पीछे गए थे?"
+  },
+  "names": ["Weena", "वीना", "Morlocks", "मोरलॉक", "Pal", "पाल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveler and Weena walk through the woods to reach the White Sphinx while carrying gathered sticks.",
+      "keywords": [
+        "sticks",
+        "woods",
+        "sphinx",
+        "walk",
+        "लकड़ी",
+        "जंगल",
+        "स्फिंक्स",
+        "चलते",
+        "lakdi",
+        "jangal",
+        "chalte"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveler and Weena hesitate in the black bushes while three Morlock figures crouch behind them in the dark.",
+      "keywords": [
+        "bushes",
+        "dark",
+        "crouch",
+        "figures",
+        "झाड़ियाँ",
+        "अँधेरा",
+        "छिपना",
+        "आकृतियाँ",
+        "jhadhiyan",
+        "andhera",
+        "chhipna",
+        "aakritiyan"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveler lights a heap of wood to amaze the Morlocks and cover their retreat through the forest.",
+      "keywords": [
+        "fire",
+        "wood",
+        "amaze",
+        "forest",
+        "आग",
+        "ढेर",
+        "डराना",
+        "वन",
+        "aag",
+        "dher",
+        "darana",
+        "van"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveler carries Weena into the dark wood while a fire spreads from his sticks to nearby bushes on the hill.",
+      "keywords": [
+        "hill",
+        "fire",
+        "wood",
+        "carry",
+        "पहाड़ी",
+        "आग",
+        "लकड़ी",
+        "उठाना",
+        "pahadi",
+        "aag",
+        "lakdi",
+        "uthana",
+        "iron",
+        "bar"
+      ]
+    }
+  ]
+}

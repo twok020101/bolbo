@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“I am so very tired of being all alone here!”",
+    "en": "“I am so very tired of being all alone here!”"
+  },
+  "start": {
+    "en": "So there’s this girl who suddenly gets…",
+    "hi": "तो एक लड़की है जो अचानक बहुत…"
+  },
+  "question": {
+    "en": "What was the biggest object you ever outgrew at home?",
+    "hi": "आप के घर में आप किस सबसे बड़ी चीज़ से बड़े हो गए थे?"
+  },
+  "names": ["Alice", "एलिस", "Mabel", "मेबेल", "White Rabbit", "सफ़ेद ख़रगोश", "Duchess", "डचेस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice grows very tall and plans to send boots to her own feet.",
+      "keywords": [
+        "boots",
+        "feet",
+        "tall",
+        "plans",
+        "जूते",
+        "पैर",
+        "लंबी",
+        "योजना",
+        "jute",
+        "pair",
+        "lambi",
+        "yojana",
+        "telescope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice becomes over nine feet tall and cries until a pool forms.",
+      "keywords": [
+        "pool",
+        "cries",
+        "feet",
+        "tall",
+        "तालाब",
+        "रोती",
+        "लंबी",
+        "पानी",
+        "talab",
+        "roti",
+        "lambi",
+        "pani",
+        "key"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The White Rabbit returns and Alice takes his fan and gloves.",
+      "keywords": [
+        "fan",
+        "gloves",
+        "rabbit",
+        "returns",
+        "पंख",
+        "दस्ताने",
+        "खरगोश",
+        "लौटता",
+        "pankh",
+        "dastane",
+        "khargosh",
+        "lautta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice tests her memory and finds she cannot do basic math.",
+      "keywords": [
+        "memory",
+        "math",
+        "tests",
+        "cannot",
+        "याद",
+        "गणित",
+        "जांचती",
+        "नहीं",
+        "yaad",
+        "ganit",
+        "jaanchti",
+        "nahi",
+        "ringlets"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice recites a wrong poem and decides to stay down if she is Mabel.",
+      "keywords": [
+        "poem",
+        "recites",
+        "wrong",
+        "stays",
+        "कविता",
+        "सुनाती",
+        "गलत",
+        "रुकती",
+        "kavita",
+        "sunati",
+        "galat",
+        "rukti",
+        "scale"
+      ]
+    }
+  ]
+}
