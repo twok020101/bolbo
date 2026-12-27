@@ -3,6 +3,7 @@ import { TALK, TALK_IN_ALL } from '../../shared/limits.ts';
 import { prepareCleaner } from '../audio/clean.ts';
 import type { MicProblem, Recorder } from '../audio/recorder.ts';
 import { marksIn } from '../book/kept.ts';
+import { TextButton } from '../design/parts/buttons.tsx';
 import { useConsent } from '../design/parts/consent.tsx';
 import { Kite } from '../design/parts/kite.tsx';
 import { Ask, Foot, Prompt, Reminders } from '../design/parts/prompt.tsx';
@@ -22,11 +23,13 @@ type Props = {
   /** When the kite is gone. */
   onDone: (next: Step) => void;
   onProblem: (why: MicProblem) => void;
+  /** They would rather type, before they have said anything. */
+  onWrite: () => void;
   onClose: () => void;
 };
 
 /** The kite listens while they tell the story. */
-export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
+export function Talk({ story, part, fold, onDone, onProblem, onWrite, onClose }: Props) {
   const lang = useLang();
   const text = words[lang].tell;
   const start = useCue(story, part)?.start?.[lang];
@@ -71,9 +74,10 @@ export function Talk({ story, part, fold, onDone, onProblem, onClose }: Props) {
       >
         {talking ? text.done : text.talk}
       </VoiceButton>
-      <Foot>
-        {!talking && text.safe}
-        {!talking && wide && <span>{text.space}</span>}
+      <Foot gone={talking || mic.at === 'opening'}>
+        <span>{text.safe}</span>
+        {wide && <span>{text.space}</span>}
+        <TextButton onClick={() => consent.first(onWrite)}>{text.write}</TextButton>
       </Foot>
       {consent.sheet}
     </section>
