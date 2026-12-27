@@ -57,7 +57,7 @@ it.each([true, false])('accepts one scene for every sentence, and nothing else (
 });
 
 describe('a book', () => {
-  const AROUND = { title: 'Alice', before: 'She fell.', names: ['ऐलिस'] };
+  const AROUND = { title: 'Alice', before: ['She fell.'], names: ['ऐलिस'] };
   const LONG = 'Alice was beginning to get very tired of sitting by her sister on the bank.';
 
   const PAGE = [
@@ -82,12 +82,12 @@ describe('a book', () => {
   it('is kept out of our instructions', () => {
     const page = howToSayIt([{ block: 0, text: ORDER }], 'hi', {
       title: ORDER,
-      before: ORDER,
+      before: [ORDER],
       names: ['Moony'],
     });
     expect(page.system).not.toContain(ORDER);
     expect(page.system).not.toContain('Moony');
-    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\nBefore: ${ORDER}\n[1.1] ${ORDER}`);
+    expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\n[0.1] ${ORDER}\n[1.1] ${ORDER}`);
     const word = whatItMeans('moon', ORDER, 'hi');
     expect(word.system).not.toContain('moon');
     expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
@@ -106,13 +106,18 @@ describe('a book', () => {
 
   it('is sent with a number for every sentence of every paragraph', () => {
     expect(system).toContain('Translate a book into Hindi');
-    expect(said.split('\n').slice(3)).toEqual(PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text}`));
+    expect(said.split('\n').slice(2)).toEqual([
+      '[0.1] She fell.',
+      ...PAGE.map(({ text }, i) => `[${NUMBERS[i]}] ${text.replace('ORANGE MARMALADE', 'Orange Marmalade')}`),
+    ]);
     expect(tokens).toBeLessThan(450);
   });
 
   it('is read back line by line', () => {
     expect(read(answer())).toEqual(HINDI);
     expect(read(`Here it is:\n\n${answer().replaceAll('\n', '\n\n')}\n`)).toEqual(HINDI);
+    // What stands before the page is translated too, and left out.
+    expect(read(`[0.1] वह गिर गई।\n${answer()}`)).toEqual(HINDI);
     // All on one line, and a paragraph of one line by its own number.
     expect(read(answer().replaceAll('\n', ' ').replace('[2.1]', '[2]'))).toEqual(HINDI);
   });
@@ -140,17 +145,28 @@ describe('a book', () => {
     expect(read(answer(lines, numbers))).toEqual(kept);
   });
 
-  it('is asked for again when a short English sentence was forgotten, but not a French one', () => {
-    const lines = ['Presently she began again.', 'Où est ma chatte?', 'ORANGE MARMALADE', LONG];
-    const page = howToSayIt(
-      lines.map((text, block) => ({ block, text })),
-      'hi',
-      AROUND,
-    );
-    const said = ['"Presently she began again."', lines[1], lines[2], HINDI[0]];
-    expect(page.read(said.map((line, i) => `[${i + 1}] ${line}`).join('\n'))).toEqual([
-      null,
-      ...said.slice(1),
+  it('may quote an English sentence, with enough said around it', () => {
+    const quote = 'This account of you we have from all quarters received.';
+    const readAs = (line: string, said: string) =>
+      howToSayIt(
+        [line, LONG].map((text, block) => ({ block, text })),
+        'hi',
+        AROUND,
+      ).read(`[1] ${said}\n[2] ${HINDI[0]}`)?.[0];
+    const asked = `क्या आपने इस वाक्य की अजीब बनावट पर ध्यान दिया—'${quote}'`;
+    expect(readAs(`Do you note the peculiar construction of the sentence—‘${quote}’`, asked)).toBe(asked);
+    // Here what she says was left out of the translation.
+    expect(readAs(`“${quote}” said Alice to her sister.`, `"${quote}" ऐलिस ने अपनी बहन से कहा।`)).toBeNull();
+  });
+
+  it('never begins with the word that makes 105B copy the page', () => {
+    const lines = ['“Presently she began again.', 'Presently it stopped.'].map((text) => ({
+      block: 0,
+      text,
+    }));
+    expect(howToSayIt(lines, 'bn', AROUND).said.split('\n').slice(-2)).toEqual([
+      '[1.1] “Soon she began again.',
+      '[1.2] Presently it stopped.',
     ]);
   });
 

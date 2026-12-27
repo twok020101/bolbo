@@ -1,8 +1,9 @@
-import { type Book, chapterOf, type Spot, sectionOf, sectionsIn, sentencesOf } from '../../shared/book.ts';
+import { type Book, chapterOf, type Spot, sectionOf, sentencesOf } from '../../shared/book.ts';
 import { chapterOfPart } from '../../shared/retold.ts';
 import type { Lang } from '../../shared/story.ts';
 import type { Bindings } from '../env.ts';
 import { bookFor, loadChapter, retoldOf } from '../stories.ts';
+import { textOf } from './lines.ts';
 
 /** A section with its text: the sentences of each block, the first of which is at `from` in its chapter. */
 export type SectionText = { book: Book; n: number; from: Spot; blocks: string[][] };
@@ -22,15 +23,7 @@ export async function sectionText(
   if (!section) return;
   const chapter = await loadChapter(env, id, chapterOf(n));
   if (!chapter) return;
-
-  const inChapter = sectionsIn(book, chapterOf(n));
-  const { from } = section;
-  const [toBlock, toSentence] = inChapter[inChapter.indexOf(section) + 1]?.from ?? [chapter.blocks.length, 0];
-  const blocks = chapter.blocks.slice(from[0], toSentence ? toBlock + 1 : toBlock).map((block, i) => {
-    const at = from[0] + i;
-    return sentencesOf(block).slice(i ? 0 : from[1], at === toBlock ? toSentence : undefined);
-  });
-  return { book, n, from, blocks };
+  return { book, n, from: section.from, blocks: textOf(book, section, chapter) };
 }
 
 /** The same for a page of what we retold, as it stands there in `lang`. */

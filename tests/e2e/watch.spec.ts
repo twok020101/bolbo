@@ -317,7 +317,7 @@ test.describe('the words on a reel', () => {
     await link(page, say.language).click();
     await expect(choice(page, 'English')).toHaveAttribute('aria-pressed', 'true');
     await expect(choice(page, 'हिन्दी')).toHaveCount(0); // it was told in Hindi
-    await choice(page, say.asTold).click();
+    await choose(page, say.asTold);
     await expect(page.locator('.b-reel:not([inert]) .b-watch')).toHaveAttribute('data-page', 'edge');
     await expect(plate(page)).toContainText(/[क-ह]/);
     await expect(reel(page).locator('.b-byline')).not.toContainText(say.translated);
@@ -336,7 +336,7 @@ test.describe('the words on a reel', () => {
     const made = page.waitForRequest(
       (request) => request.method() === 'POST' && request.url().endsWith('/ta'),
     );
-    await choice(page, 'தமிழ்').click();
+    await choose(page, 'தமிழ்');
     await made;
     await expect(plate(page)).toHaveAttribute('lang', 'ta');
     await expect(plate(page)).toContainText(/[அ-ஹ]/);

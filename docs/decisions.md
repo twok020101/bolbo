@@ -205,7 +205,7 @@ worker/                   runs on Cloudflare
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles  likeness (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
-                          for books: section  translate  meaning  prepare  characters  puppets  pieces  simpler
+                          for books: section  lines (what 105B is sent)  translate  meaning  prepare  characters  puppets  pieces  simpler
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
   prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
@@ -233,7 +233,8 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-p
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
                           try-ai.ts  try-languages.ts  try-pages.ts  try-looks.ts  try-cast.ts  draw-people.ts,
-                          and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas (.ts)
+                          and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
+                          spelled-out (English in Indian letters) (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
 docs/                     decisions.md  contracts.md  phone-test.md  design.md (D)
 THIRD_PARTY.md            licences: RNNoise, LAME, fonts
@@ -256,7 +257,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
-| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts` and `scripts/try-pages.ts` |
+| A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. The question is `howToSayIt` in `worker/prompts.ts`. Run `scripts/try-pages.ts` before a change of it goes live, because the tests can't see what Sarvam makes of it |
 | The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
