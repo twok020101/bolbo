@@ -1,4 +1,5 @@
 // Puts a whole book on the shelf: node scripts/add-book.ts <file.epub> <id>
+// Without an id it only says what is in the file.
 // It opens the file with the importer that people use in the app, and writes stories/<id>/. Describe the book below
 // first: what a file says about itself is often wrong. Its sections can only be read until their cue-N.json exists.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,7 +12,14 @@ import { writeBook } from './book-files.ts';
 import { openImporter } from './importer.ts';
 import { misprints } from './misprints.ts';
 
-type About = { title: Both; author: Both; kind: Kind; original: NonNullable<Book['original']> };
+type About = {
+  title: Both;
+  author: Both;
+  kind: Kind;
+  original: NonNullable<Book['original']>;
+  /** Of a collection, only the stories with these names. */
+  only?: string[];
+};
 
 const freeLibrary: Both = {
   hi: 'पूरी किताब, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से',
@@ -86,8 +94,23 @@ function withText({ k, em }: Block, t: string, lang: string): Block {
   return { k, t, ...(s.length > 1 && { s }) };
 }
 
+async function openFile(file: string) {
+  const browser = await chromium.launch();
+  const open = await openImporter(await browser.newPage());
+  const { book, refused } = await open(file);
+  await browser.close();
+  return book ?? stop(`The importer refused it: ${refused}`);
+}
+
 const [file, id] = process.argv.slice(2);
-if (!file || !id) stop('Which book? node scripts/add-book.ts <file.epub> <id>');
+if (!file) stop('Which book? node scripts/add-book.ts <file.epub> <id>');
+if (!id) {
+  const { title, author, lang, chapters } = await openFile(file);
+  console.log(`${title}, ${author}, ${lang}`);
+  for (const { title, words, blocks } of chapters)
+    console.log(`${words} words: ${title}\n    ${blocks[0]?.t.slice(0, 100)}`);
+  process.exit();
+}
 const about = books[id];
 if (!about) stop(`Describe "${id}" in this script first. It knows ${Object.keys(books).join(', ')}.`);
 const folder = `stories/${id}`;
@@ -99,26 +122,24 @@ if (existsSync(`${folder}/book.json`)) {
   for (const n of old.chapters.keys()) rmSync(`${folder}/chapter-${n + 1}.json`, { force: true });
 }
 
-const browser = await chromium.launch();
-const open = await openImporter(await browser.newPage());
-const { book: opened, refused } = await open(file);
-await browser.close();
-if (!opened) stop(`The importer refused it: ${refused}`);
-
-const { lang } = opened;
+const { lang, chapters: all } = await openFile(file);
+const { only } = about;
+const missing = only?.filter((title) => !all.some((chapter) => chapter.title === title)) ?? [];
+if (missing.length > 0) stop(`Not in this file: ${missing.join(', ')}`);
+const chosen = only ? all.filter(({ title }) => only.includes(title)) : all;
 const texts = corrected(
-  opened.chapters.map(({ blocks }) => blocks),
+  chosen.map(({ blocks }) => blocks),
   id,
   lang,
 );
-const words = opened.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
+const words = chosen.reduce((sum, chapter) => sum + chapter.words, 0);
 const { sections } = cutBook(
   texts.map((blocks) => ({ blocks })),
   sectionWords(words, about.kind),
 );
 const inChapter = (n: number) => sections.filter((section) => Math.floor(section.n / 100) === n);
 const isStory = (title: string) => Object.values(about.title).includes(title);
-const chapters: Book['chapters'] = opened.chapters.map(({ title }, i) => ({
+const chapters: Book['chapters'] = chosen.map(({ title }, i) => ({
   // A story that is a whole book has one chapter, with the same name.
   title: isStory(title) ? '' : title,
   words: inChapter(i + 1).reduce((sum, section) => sum + section.words, 0),
