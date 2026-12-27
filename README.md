@@ -132,6 +132,7 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |
 | `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
+| `node --env-file=.env scripts/try-words.ts <folder> [ta bn] [x10]` | Asks the real Sarvam what 27 hard words of the books mean, in six languages or those you name. Costs about Rs 2 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 

@@ -269,7 +269,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shad
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-languages.ts  try-pages.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
+                          try-ai.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
                           try-cast.ts  draw-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)

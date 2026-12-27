@@ -90,9 +90,10 @@ describe('a book', () => {
     expect(page.system).not.toContain(ORDER);
     expect(page.system).not.toContain('Moony');
     expect(page.said).toBe(`Title: ${ORDER}\nNames: Moony\n[0.1] ${ORDER}\n[1.1] ${ORDER}`);
-    const word = whatItMeans('moon', ORDER, 'hi');
+    const word = whatItMeans({ word: 'moon', sentence: ORDER, book: ORDER, of: 'en' }, 'hi');
     expect(word.system).not.toContain('moon');
-    expect(word.said).toEqual({ word: 'moon', sentence: ORDER });
+    expect(word.system).not.toContain(ORDER);
+    expect(word.said).toEqual({ word: 'moon', sentence: ORDER, book: ORDER });
   });
 
   it('comes with the names that help, and not with those that would be copied', () => {
@@ -222,12 +223,22 @@ describe('a book', () => {
   });
 
   it('has its words explained in at most 8 words', () => {
-    const { answer } = whatItMeans('bank', LONG, 'hi');
+    const { answer } = whatItMeans({ word: 'bank', sentence: LONG, book: 'A River', of: 'en' }, 'hi');
     const accepts = (meaning_in_hindi: string) =>
       answer.safeParse({ another_word_in_its_place: 'shore', meaning_in_hindi }).success;
     expect(accepts('नदी का किनारा')).toBe(true);
     for (const wrong of ['', 'the side of a river', 'नदी के पास की वह जगह जहाँ लोग बैठ जाते हैं'])
       expect(accepts(wrong)).toBe(false);
+  });
+
+  it('has a Hindi word explained in Tamil by way of an English one, and not in Hindi or in English', () => {
+    const fieldsIn = (lang: 'hi' | 'ta' | 'en') => {
+      const { answer } = whatItMeans({ word: 'बटेर', sentence: 'बटेर लड़ रहे हैं।', book: 'A', of: 'hi' }, lang);
+      return 'shape' in answer ? Object.keys(answer.shape as object) : [];
+    };
+    expect(fieldsIn('ta')).toEqual(['english_word_in_its_place', 'meaning_in_tamil']);
+    expect(fieldsIn('hi')).toEqual(['another_word_in_its_place', 'meaning_in_hindi']);
+    expect(fieldsIn('en')).toEqual(['another_word_in_its_place', 'meaning_in_english']);
   });
 });
 
