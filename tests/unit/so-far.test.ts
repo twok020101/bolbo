@@ -7,15 +7,15 @@ it('asks in the language of the page, and only about what was read', () => {
   expect(system).toContain(LANGUAGES.hi.name);
   expect(said).toEqual({ 'what they read': 'She fell.', 'the last lines': 'She fell.' });
   const hindi = {
-    i_am: 'छोटा भाई',
-    began: 'दो भाई साथ रहते थे।',
-    went_on: 'बड़े भाई फ़ेल हुए और narrator पास हो गया।',
-    now: 'अब वे पतंग के पीछे भाग रहे हैं।',
+    began: 'मैं और भाई साहब साथ रहते थे।',
+    next: 'भाई साहब फ़ेल हुए और मैं पास हो गया।',
+    lately: 'मैं एक पतंग के पीछे भागा।',
+    now: 'अब अब भाई साहब ने मेरा हाथ पकड़ लिया है।',
   };
   expect(answer.safeParse(hindi).success).toBe(true);
-  expect(inOneText(hindi)).toBe(
-    'दो भाई साथ रहते थे। बड़े भाई फ़ेल हुए और छोटा भाई पास हो गया। अब वे पतंग के पीछे भाग रहे हैं।',
-  );
-  expect(answer.safeParse({ ...hindi, now: 'Now they run after a kite.' }).success).toBe(false);
-  expect(answer.safeParse({ ...hindi, went_on: 'फिर एक कबूतर ने उसे' }).success).toBe(false);
+  expect(inOneText(hindi)).toMatch(/भागा। अब भाई साहब ने मेरा हाथ पकड़ लिया है।$/);
+  const isRefused = (lately: string) => !answer.safeParse({ ...hindi, lately }).success;
+  expect(isRefused('I ran after a kite with the other boys.')).toBe(true);
+  expect(isRefused('भाई साहब फ़ेल हुए और narrator पास हो गया।')).toBe(true);
+  expect(isRefused('फिर एक कबूतर ने उसे')).toBe(true);
 });

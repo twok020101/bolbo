@@ -288,9 +288,9 @@ function untilNow(system: string) {
   const language = system.match(/Write all of it in (\w+)/)?.[1]?.toLowerCase() ?? '';
   const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
   return {
-    i_am: say('a girl'),
     began: say('Someone went out.'),
-    went_on: say('The narrator found a lamp.'),
+    next: say('They found a lamp.'),
+    lately: say('It fell into the river.'),
     now: say('Now the lamp is out.'),
   };
 }

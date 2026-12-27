@@ -23,7 +23,9 @@ const spent = () =>
 describe('the story so far', () => {
   it('is told aloud, and made only once for everyone who stopped there', async () => {
     const first = await told(await person());
-    expect(first.says).toBe('Someone went out. A girl found a lamp. Now the lamp is out.');
+    expect(first.says).toBe(
+      'Someone went out. They found a lamp. It fell into the river. Now the lamp is out.',
+    );
     expect(first.sound).toBeTruthy();
     const before = await spent();
     expect(before).toBeGreaterThan(0);

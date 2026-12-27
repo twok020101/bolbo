@@ -70,7 +70,7 @@ for (const [place, languages] of PLACES) {
       const start = Date.now();
       try {
         const told = await patiently(() => ask(ticket(), model, question));
-        report.push(`- **${model}**, ${Date.now() - start} ms (${told.i_am}): ${spoken(inOneText(told))}`);
+        report.push(`- **${model}**, ${Date.now() - start} ms: ${spoken(inOneText(told))}`);
       } catch (error) {
         if (!(error instanceof Refused)) throw error;
         report.push(`- **${model}**: refused, ${error.message}`);
