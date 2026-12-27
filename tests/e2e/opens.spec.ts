@@ -54,3 +54,12 @@ test('the strip behind the clock follows the screen', async ({ page }) => {
   await page.goto('/read/bade-bhai-sahab/1');
   await expect(strip).toHaveAttribute('content', 'rgb(17, 20, 61)');
 });
+
+test('the tab is called after the screen, also after a link that had a name of its own', async ({ page }) => {
+  await page.goto('/read/alice/101');
+  await expect(page).toHaveTitle('Alice’s Adventures in Wonderland, Down the Rabbit-Hole, 1 · Bolbo');
+  await page.getByRole('button', { name: 'Books', exact: true }).click();
+  await expect(page).toHaveTitle('Books · Bolbo');
+  await page.goBack();
+  await expect(page).toHaveTitle(/^Alice/);
+});

@@ -59,6 +59,26 @@
 .b-below .b-text {
   font-size: 17px;
 }
+.b-below[data-gone="true"] {
+  visibility: hidden;
+}
+/* A line of small print, and what to do instead. */
+.b-below:has(> span) {
+  flex-direction: column;
+  gap: 0;
+  padding-top: 10px;
+}
+/* A phone on its side. */
+@container (max-height: 420px) {
+  .b-below:has(> span) {
+    flex-direction: row;
+    min-height: 56px;
+    padding-block: 0;
+  }
+  .b-below:has(> span) .b-text {
+    flex: none;
+  }
+}
 .b-ask {
   display: contents;
 }
@@ -110,7 +130,7 @@
     min-height: 100px;
     font-size: 16px;
   }
-  .b-below:has(.b-text) {
+  .b-below:has(.b-text):not(:has(> span)) {
     flex-direction: row;
   }
   .b-say .b-asker {

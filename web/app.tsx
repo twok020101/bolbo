@@ -10,6 +10,7 @@ import { Open } from './screens/open.tsx';
 import { Read } from './screens/read.tsx';
 import { Shelf } from './screens/shelf.tsx';
 import { homeNow, welcomeJudge } from './session.ts';
+import { useTitle } from './title.ts';
 import './design/base.css';
 
 // The app opens on one of the three above, so they come with it.
@@ -38,6 +39,7 @@ export function App() {
   const route = useRoute();
   const { night } = useLetters();
   useOwnBooks(); // their names are on many screens
+  useTitle(route);
   const wide = useWide();
   // Only an open book has a night, and only a phone's feed has ink at the top.
   useGround(route.at === 'watch' && !wide ? 'ink' : route.at === 'read' && night ? 'night' : 'sky');

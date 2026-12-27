@@ -1,6 +1,6 @@
 /** The puppet stage: plays a film inside any element. This file is all the screens use. */
 
-import type { Film, Mood, Subtitles, Thing } from '../../shared/telling.ts';
+import type { Film, Mood, Subtitles, Telling, Thing } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { drawingOf } from './card.ts';
 import { forget, puppetsOf } from './cast.ts';
@@ -250,6 +250,14 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     if (thing) player.setThing(i, thing);
   });
   return player;
+}
+
+/** Fetches the pictures that a telling opens with, before there is a stage for it. */
+export async function fetchOpening(telling: Telling | undefined): Promise<void> {
+  // The teller's own puppets are cut out for each stage, so there is nothing to keep.
+  if (!telling || telling.look?.cast) return;
+  const stage = await loadStage(telling.story, telling.part);
+  await show({ set: make('div'), plate: make('div') }, telling, stage, true).ready;
 }
 
 /** One still scene of a part, for tiles. */

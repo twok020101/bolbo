@@ -90,17 +90,46 @@ function takesOf({ words, lines }: Telling, stage: Stage): Take[] {
   return takes;
 }
 
+/** More people don't fit on a phone. */
+const CROWD = 2;
+/** Where someone stands who comes from the left. */
+const LEFT = 2;
+
+/**
+ * Everyone tells it in their own way: someone they name comes on, also where the story has them elsewhere. When it gets
+ * too full, whoever was not named makes room.
+ */
+function withNamed(actors: Actor[], cast: Actor[], words: Word[]): Actor[] {
+  const isNamed = (who: string) => cast.some(({ id, on }) => id === who && said(on, words).length > 0);
+  let there = actors;
+  for (const right of cast) {
+    if (there.some(({ id }) => id === right.id) || !isNamed(right.id)) continue;
+    const people = [...new Set(there.filter(({ rod }) => rod).map(({ id }) => id))];
+    if (people.length >= CROWD) {
+      const quiet = people.findLast((id) => !isNamed(id));
+      if (quiet === undefined) continue;
+      there = there.filter(({ id }) => id !== quiet);
+    }
+    const others = there.filter(({ rod }) => rod).map(({ x }) => x);
+    const isTaken = others.length > 0 && Math.min(...others) > right.x - Math.max(...others);
+    there = [...there, isTaken ? { ...right, x: LEFT, enter: 'left', flip: !right.flip } : right];
+  }
+  return there;
+}
+
 function scenesOf(takes: Take[], telling: Telling, stage: Stage, end: number): Scene[] {
   const starts = takes.map(({ from }, i) => (i ? (telling.words[from]?.s ?? 0) : 0));
   const answer = telling.thing ? [...stage.answer, CARD] : stage.answer;
   const scenes: Scene[] = [];
-  takes.forEach(({ id }, i) => {
+  takes.forEach(({ id, from, to }, i) => {
     const before = scenes.findLast((scene) => scene.id === id);
+    const actors = stage.scenes[id];
+    const words = telling.words.slice(from, to + 1);
     scenes.push({
       id,
       t: starts[i] ?? 0,
       until: starts[i + 1] ?? end,
-      actors: id === ANSWER ? answer : (stage.scenes[id] ?? []),
+      actors: id === ANSWER ? answer : actors ? withNamed(actors, stage.cast ?? [], words) : [],
       mirror: before ? !before.mirror : false,
     });
   });

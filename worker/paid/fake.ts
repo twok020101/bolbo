@@ -300,8 +300,9 @@ function talked(system: string, question: string, model: Chat['model']): string 
 /** For the field `meaning_in_hindi`. Null when the question isn't about a word. */
 function meaningOf({ word }: Record<string, string>, fields: string[]) {
   const field = fields.find((name) => name.startsWith('meaning_in_')) ?? '';
+  const inPlace = fields.find((name) => name.endsWith('_in_its_place')) ?? '';
   const letters = LETTERS[field.split('meaning_in_')[1] ?? ''];
-  return word && letters ? { another_word_in_its_place: word, [field]: madeUp(word, letters) } : null;
+  return word && letters ? { [inPlace]: word, [field]: madeUp(word, letters) } : null;
 }
 
 const THINGS: Record<string, [english: string, kind: string]> = {
