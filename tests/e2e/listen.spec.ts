@@ -5,8 +5,8 @@ import { makeEpub } from './made-up-book.ts';
 const { read: say, trouble } = words.en;
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
-const saying = (page: Page) => page.locator('.b-book > .b-leaves > .b-behind [data-colour="saying"]');
-const said = (page: Page) => page.locator('.b-book > .b-leaves > .b-behind [data-colour="said"]');
+const saying = (page: Page) => page.locator('.b-book > .b-leaves > .b-spoken [data-colour="saying"]');
+const said = (page: Page) => page.locator('.b-book > .b-leaves > .b-spoken [data-colour="said"]');
 const onPage = (page: Page, n: number) =>
   expect(page.getByRole('img', { name: new RegExp(`^Page ${n} of`) })).toBeVisible();
 

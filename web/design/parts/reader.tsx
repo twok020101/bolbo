@@ -102,7 +102,7 @@ export function Pages(props: PagesProps) {
       <div class="b-book" ref={paper} data-size={size}>
         <div class="b-leaves" ref={scroller}>
           <div class="b-behind" ref={behind} />
-          <div class="b-behind" ref={spoken} />
+          <div class="b-spoken" ref={spoken} />
           <article class="b-words" ref={sheet} lang={lang} data-size={size} data-retold={retold}>
             {children}
           </article>

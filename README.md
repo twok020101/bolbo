@@ -10,7 +10,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 ## How it works
 
-1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn leaves of paper, two pages at a time on a laptop. Tap a word to see what it means, drag over words to highlight or translate them, leave a bookmark, or read the whole page in another language. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn leaves of paper, two pages at a time on a laptop. Tap a word to see what it means, drag over words to highlight or translate them, leave a bookmark, or read the whole page in another language. Tap Listen and a Sarvam voice reads to you, in any of them: each word lights up as it is said, and the pages turn by themselves. A book is cut into sections, and each one ends with your turn.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. Your answer is drawn just for your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -51,7 +51,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Match sentences to scenes, note how the characters are described, find the object in an answer | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` as a fallback |
 | Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
-| Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
+| Read a book aloud, or a typed telling | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |

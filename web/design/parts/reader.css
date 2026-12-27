@@ -124,20 +124,21 @@
 }
 
 /* A voice reads on a layer over the highlights, and they shine through. */
-.b-behind + .b-behind {
+.b-spoken {
   mix-blend-mode: multiply;
 }
-[data-theme="night"] .b-behind + .b-behind {
+[data-theme="night"] .b-spoken {
   mix-blend-mode: normal;
 }
 
 /* A highlight, like a stroke of a marker behind the words. */
-.b-behind {
+.b-behind,
+.b-spoken {
   position: absolute;
   inset: 0 auto 0 0;
   pointer-events: none;
 }
-.b-behind i {
+:is(.b-behind, .b-spoken) i {
   position: absolute;
   border-radius: 3px;
   background: var(--marker);

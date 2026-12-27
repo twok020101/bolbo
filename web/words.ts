@@ -153,7 +153,7 @@ const hi = {
     send: {
       first: 'यह किताब Bolbo को भेजें?',
       lines: [
-        'सुनाने और अनुवाद के लिए इसके शब्द चाहिए।',
+        'सुनाने, सुनने और अनुवाद के लिए इसके शब्द चाहिए।',
         'कोई और पाठक इसे नहीं खोल सकता।',
         'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
         'यह किताब नई है। जाँच के बाद वीडियो सबको दिखेगा।',
@@ -468,7 +468,7 @@ const en: typeof hi = {
     send: {
       first: 'Send this book to Bolbo?',
       lines: [
-        'Telling and translating need the book’s text.',
+        'Telling, listening and translating need its text.',
         'No other reader can open it.',
         'Sarvam’s AI reads parts of it.',
         'This book is new. Everyone sees your video after a check.',

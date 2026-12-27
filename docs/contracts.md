@@ -71,6 +71,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/tellings/:id/draw` | owner | Draws the object, or returns the one already drawn |
 | `POST /api/books/:id/sections/:n/:lang` | me | The section in another language, `{lang, from, blocks}`: the sentences of each block. Made once for everyone, then read from R2 |
 | `POST /api/books/:id/sections/:n/word` | me | `{block, sentence, word, lang, page?}`. What the word means there, in a few words of `lang`. `page` is the language of the page it was tapped on, needed when that isn't the book's own. Kept like a translation |
+| `POST /api/books/:id/sections/:n/aloud` | me | `{block, sentence, lang}`. The breath that begins there on a page in `lang`, as an MP3. 404 when none begins there: `shared/breaths.ts` says where they do. Made once for everyone, then read from R2 |
 | `POST /api/books` | me | Starts an upload, or goes on with it: id, title, author, language, chapters and sections, 300 KB at most. Returns the book and `has`, the chapters that are there. `books` when they have three already |
 | `PUT /api/books/:id/chapters/:n` | book's owner | One chapter as blocks, 1 MB at most. With the last one the book waits for approval |
 | `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |
@@ -101,13 +102,14 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
-| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says, twice that for an AI storyteller, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
+| Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says or a book is read aloud with, twice that for an AI storyteller, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 80 a day and Rs 250 in all |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |
 | Reports | 3 per person a day |
-| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, its voice 35 s, Bulbul 6 s, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
+| Time limits | Saaras 6 s, 105B 3 s, a piece of a page or a telling in another language 20 s, its voice 35 s, Bulbul 6 s, or 12 s for a piece of a book, FLUX 20 s, and 35 s for a character in every pose. The video waits at most 12 s for the characters |
 | Cookie | `__Host-bolbo; HttpOnly; Secure; SameSite=Lax`, 30 days |
 
 **Content policy:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Also `nosniff`, and `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. Set it in `public/_headers` and in the Worker: each covers only its own responses.
@@ -227,7 +229,7 @@ CREATE UNIQUE INDEX people_ai ON people (ai) WHERE ai IS NOT NULL;
 ALTER TABLE people ADD COLUMN voice TEXT CHECK (length(voice) BETWEEN 1 AND 60);   -- the Sarvam voice of an AI storyteller
 ```
 
-In R2: a telling is in `t/<telling id>/`. What was translated or explained of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.
+In R2: a telling is in `t/<telling id>/`. What was translated, explained or read aloud of any book is in `b/<book id>/`. An uploaded book also has there `book.json`, `chapter-N.json`, and once someone wanted to tell a section: `kind.json` and `people.json` (in `people.json` also the chapters that were looked through), `check-N.json` (what Prism said), `stage-N.json` and `cue-N.json`. The cue is written last: with it the section can be told. Each answer of 105B is kept as `said-<step>-<hash of what was asked>.json`, so it is never paid for twice.
 
 ## The queries that must not be reworded
 
