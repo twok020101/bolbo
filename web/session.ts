@@ -35,6 +35,12 @@ const AGREED_TO_TALK = 'bolbo-talk-consent';
 export const hasAgreedToTalk = () => hasAgreed() || localStorage.getItem(AGREED_TO_TALK) === '1';
 export const agreeToTalk = () => localStorage.setItem(AGREED_TO_TALK, '1');
 
+const AGREED_TO_PHOTOS = 'bolbo-photo-consent';
+
+/** To send photos of pages to be read. */
+export const hasAgreedToPhotos = () => localStorage.getItem(AGREED_TO_PHOTOS) === '1';
+export const agreeToPhotos = () => localStorage.setItem(AGREED_TO_PHOTOS, '1');
+
 /** Where they are in the book they read last. Undefined before the first one. */
 export function readingNow(): Route | undefined {
   const story = lastBook();

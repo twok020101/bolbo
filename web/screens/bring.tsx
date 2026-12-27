@@ -3,6 +3,7 @@ import type { Book } from '../../shared/book.ts';
 import { addBook } from '../book/library.ts';
 import { BookError } from '../book/refuse.ts';
 import { Button } from '../design/parts/buttons.tsx';
+import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
@@ -55,6 +56,7 @@ export function Bring({ off, onBrought }: { off: boolean; onBrought: (book: Book
         </>
       )}
       <small>{text.shelf.stays}</small>
+      {!opening.busy && <Button onClick={() => go({ at: 'paper' })}>{text.paper.enter}</Button>}
       <input
         ref={input}
         type="file"

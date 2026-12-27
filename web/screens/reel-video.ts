@@ -10,6 +10,8 @@ type Video = {
   subtitles?: Subtitles;
   place: Place;
   quiet: boolean;
+  /** They are choosing something under it. It gets ready, but starts only when they are done. */
+  held: boolean;
   lamp: Lamp;
   label: string;
   onPlay: () => void;
@@ -21,7 +23,7 @@ type Video = {
 /** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
 export function useReelVideo(
   cloth: { current: HTMLElement | null },
-  { telling, subtitles, place, quiet, onPlay, onEnd, onLeft, ...look }: Video,
+  { telling, subtitles, place, quiet, held, onPlay, onEnd, onLeft, ...look }: Video,
 ) {
   const player = useRef<Player>(undefined);
   /**
@@ -29,8 +31,8 @@ export function useReelVideo(
    * phone wants a tap first, as after opening a shared link.
    */
   const [posed, setPosed] = useState(place !== 'opening');
-  const on = useRef({ onPlay, onEnd, onLeft });
-  on.current = { onPlay, onEnd, onLeft };
+  const on = useRef({ held, onPlay, onEnd, onLeft });
+  on.current = { held, onPlay, onEnd, onLeft };
 
   useEffect(() => {
     if (!cloth.current) return;
@@ -57,7 +59,7 @@ export function useReelVideo(
   useEffect(() => {
     const here = player.current;
     if (!plays || !here) return;
-    here.play();
+    if (!on.current.held) here.play();
     const leave = () => on.current.onLeft(here.t);
     // A phone may never come back to a page that it has hidden.
     const onHide = () => document.hidden && leave();

@@ -16,6 +16,7 @@ import { isInDanger, whatTheySay } from '../worker/prompts/meet.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
+import { patiently } from './patiently.ts';
 
 const [folder = '', ...only] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
@@ -90,18 +91,6 @@ const report: string[] = [];
 const times: Record<string, number[]> = {};
 function took(what: string, since: number): void {
   times[what] = [...(times[what] ?? []), Date.now() - since];
-}
-
-/** Sarvam takes only so many questions a minute, and then refuses with 429 for a while. */
-async function patiently<T>(ask: () => Promise<T>): Promise<T> {
-  for (let wait = 5; ; wait *= 2) {
-    try {
-      return await ask();
-    } catch (error) {
-      if (wait > 40 || !(error instanceof Refused) || !error.message.includes('429')) throw error;
-      await new Promise((resolve) => setTimeout(resolve, wait * 1000));
-    }
-  }
 }
 
 async function talkWith(id: string, n: number, guest: Guest, lang: Language, model: (typeof MODELS)[number]) {

@@ -55,8 +55,8 @@ simple goodbye without any religion in it. Ask nothing.`;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
 }
 
-/** Said last. After pages that somebody else tells, the model takes that one's “I” for its own. */
-const whoTheyAre = ({ who, name }: Guest) =>
+/** Said last. After pages that somebody else tells, the model takes that one's “I” for its own, or says “she” of itself. */
+export const whoTheyAre = ({ who, name }: Guest) =>
   `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
 felt there is theirs, not yours. The reader is a visitor whom you have just met, and nobody from above.`;
 

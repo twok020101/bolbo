@@ -3,7 +3,15 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Book } from '../../../shared/book.ts';
 import { consentWords } from '../../../shared/consent.ts';
 import { agreeToSend, isSent } from '../../book/sent.ts';
-import { agree, agreeToTalk, hasAgreed, hasAgreedToTalk, useLang } from '../../session.ts';
+import {
+  agree,
+  agreeToPhotos,
+  agreeToTalk,
+  hasAgreed,
+  hasAgreedToPhotos,
+  hasAgreedToTalk,
+  useLang,
+} from '../../session.ts';
 import { words } from '../../words.ts';
 import { Button, Pair } from './buttons.tsx';
 import './consent.css';
@@ -28,6 +36,11 @@ export function useConsent(): Consent {
 export function useTalkConsent(): Consent {
   const { meet, tell } = words[useLang()];
   return useYes({ has: hasAgreedToTalk, give: agreeToTalk, lines: [meet.agree], ...tell.agree });
+}
+
+/** Asks once, before photos of pages leave this phone. */
+export function usePhotoConsent(): Consent {
+  return useYes({ has: hasAgreedToPhotos, give: agreeToPhotos, ...words[useLang()].paper.agree });
 }
 
 /** Asks once for each book of their own, before its text leaves this phone. The shelf's own books are never asked for. */
