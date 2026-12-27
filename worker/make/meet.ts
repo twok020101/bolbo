@@ -29,6 +29,12 @@ const MOST_READ = 30_000;
 /** From this chance of a yes, nobody hears it. */
 const HARMFUL = 0.7;
 
+/**
+ * The smaller one first. In 20 talks read side by side it kept to who it was, and repeated itself less, most of all in
+ * Hindi.
+ */
+const TALKERS = ['sarvam-105b-conversations', 'sarvam-105b'] as const;
+
 /** Talks are paid from a pot of their own. The judges have theirs, and use this one when it is empty. */
 const talkWork = (env: Bindings, { pot }: Person, book: string): BookWork => ({
   env,
@@ -92,7 +98,7 @@ export async function reply(
   const none = async () => null;
   const [isDanger, says] = await Promise.all([
     inDanger(work, turn, talk),
-    askInTurn(work, `${turn}:say`, question, none, async (answer: string) => answer, price),
+    askInTurn(work, `${turn}:say`, question, none, async (answer: string) => answer, price, TALKERS),
   ]);
   if (isDanger) return care(work, turn, lang);
   const [sound, isFine] = await Promise.all([
@@ -123,6 +129,7 @@ async function hello(
     async () => (await readBookFile(MEDIA, work.book, name)) as string | null,
     async (answer: string) => (await saveBookFile(MEDIA, work.book, name, answer)) as string,
     price,
+    TALKERS,
   );
   const sound = await voiceOf(work, `talk-${crypto.randomUUID()}`, guest, says, lang);
   const greeting: Reply = { says, lang, sound, isOver: false };

@@ -28,10 +28,9 @@ test('a reader talks with Alice at the end of a section, aloud and in writing, a
   page,
 }) => {
   await open(page, '/read/alice/101');
-  const talk = button(page, meet.some).first();
+  const talk = button(page, meet.one('Alice')).first();
   await turnTo(page, talk);
   await talk.click();
-  await button(page, 'Alice').click();
   await expect(says(page)).toHaveText('Hello, did you like it?');
   await expect(page.getByText(meet.honest)).toBeVisible();
 
@@ -72,7 +71,6 @@ test('someone in danger gets the numbers of people who listen', async ({ page })
 test('what failed can be said again', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bolbo-talk-consent', '1'));
   await open(page, '/meet/alice/101');
-  await button(page, 'Alice').click();
   await button(page, meet.type).click();
   await page.route('**/api/meet/**', (route) => route.abort());
   await type(page, 'Were you scared?');
@@ -92,7 +90,6 @@ for (const size of [
     await page.setViewportSize(size);
     await page.addInitScript(() => localStorage.setItem('bolbo-talk-consent', '1'));
     await open(page, '/meet/alice/101');
-    await button(page, 'Alice').click();
     await expect(says(page)).toHaveText('Hello, did you like it?');
     for (const name of [tell.talk, meet.type]) {
       await button(page, name).scrollIntoViewIfNeeded();

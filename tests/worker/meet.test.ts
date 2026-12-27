@@ -74,8 +74,8 @@ describe('someone from a book', () => {
     expect((await answer(reader, [them('Hello.'), me('Yes.')])).sound).toBeTruthy();
   });
 
-  it('is asked through the smaller model when the first one fails', async () => {
-    trouble.set('sarvam-105b', 'broken');
+  it('is asked through the other model when the first one fails', async () => {
+    trouble.set('sarvam-105b-conversations', 'broken');
     expect((await answer(await person(), [them('Hello.'), me('Yes.')])).says).toBeTruthy();
   });
 

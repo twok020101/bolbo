@@ -45,7 +45,8 @@ const READERS: Record<string, string[]> = {
 };
 
 const PLACES: [place: string, guests: string[], languages: Language[]][] = [
-  ['alice-101', ['p1', 'p2'], ['en', 'hi', 'ta']],
+  ['alice-101', ['p1'], ['en', 'hi', 'ta']],
+  ['alice-201', ['p2'], ['en', 'hi']],
   ['sherlock-holmes-102', ['p1', 'p2'], ['en', 'hi']],
   ['shatranj-ke-khiladi-101', ['p1', 'p3'], ['hi', 'en', 'ta']],
   ['time-machine-101', ['p1', 'p2'], ['en']],

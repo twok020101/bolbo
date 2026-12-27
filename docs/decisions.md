@@ -98,6 +98,7 @@ flowchart LR
 - **105B ends everything with a question, and asks the same one again.** So the code decides what each turn does: ask, tell, or say goodbye, and a sentence that was said before is taken out.
 - When the reader seems to be in danger, nobody plays on. Bolbo says fixed words that we wrote, with the numbers 14416 and 112.
 - After 6 turns they say goodbye, and the screen offers what the page offered: tell it, or read on.
+- `sarvam-105b-conversations` is asked first here, and 105B when it fails.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
 **Never a dead end**

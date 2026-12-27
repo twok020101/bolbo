@@ -1,9 +1,9 @@
 import { type BookWork, PRICE, type Price, paid, type Work } from '../paid/index.ts';
-import { ask, askInLines, MODELS } from '../paid/sarvam.ts';
+import { ask, askInLines, MODELS, type Model } from '../paid/sarvam.ts';
 import type { LinesQuestion, Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 
-/** Asks 105B, and the smaller model when it fails. Refuses when both did, for the reason that the last one gave. */
+/** Asks 105B, and the smaller model when it fails, unless `models` has another order. Refuses when both did, for the reason that the last one gave. */
 export async function askInTurn<Answer, Result>(
   work: Work | BookWork,
   step: string,
@@ -11,9 +11,10 @@ export async function askInTurn<Answer, Result>(
   saved: () => Promise<Result | null>,
   save: (answer: Answer) => Promise<Result>,
   price: Price = PRICE.ask,
+  models: readonly Model[] = MODELS,
 ): Promise<Result> {
   let refusal = new Refused('failed');
-  for (const model of MODELS) {
+  for (const model of models) {
     try {
       return await paid(work, {
         name: `${step}:${model}`,
