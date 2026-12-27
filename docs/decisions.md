@@ -48,7 +48,7 @@ flowchart LR
 | When | What happens |
 | --- | --- |
 | It is put on the shelf | `scripts/add-book.ts` opens the EPUB and cuts it into sections: about 600 words in a children's book, 900 in a story, up to 1,500 in a long novel. A section ends where a chapter or a scene does, never in the middle of a paragraph |
-| It is made tellable | `scripts/prepare-book.ts` asks 105B who is in the book, what happens in each scene, how to begin and what to ask. Code places the people and things on the stage. Every part of an answer is checked against the text, and has a fallback. The questions are the weakest part: read them |
+| It is made tellable | `scripts/prepare-book.ts` asks 105B who is in the book, also those without a name, what happens in each scene, how to begin, and what a section is about. For that it chooses one of our 28 subjects, and each has three questions of ours, because half of its own were stiff. Code places the people and things on the stage. Every part of an answer is checked against the text, and has a fallback. Then someone reads it all: who is on the stage is the weakest part |
 | Someone brings an EPUB | The browser opens it, and keeps it in IndexedDB. Reading needs no server. Files that are locked, broken or far too big are refused with a reason, before they can harm the phone |
 | They want to tell or translate it | One question, once for each book: may Bolbo have its text? After a no they are still on their page. After a yes the phone sends the list of chapters, then the chapter they need, then the others behind their back |
 | A section of it is told for the first time | The server prepares only that section, in 7 to 8 s (26 December, before people were asked for at the same time as the kind): 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. The second and third man of a book wear other colours than the first, and someone who leads two scenes in a row changes their pose, or at least how they move. No picture is paid for |
@@ -244,7 +244,7 @@ worker/                   runs on Cloudflare
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles  likeness (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
-                          for books: section  lines (what 105B is sent)  translate  meaning  aloud  narrator (whose voice)  prepare  characters  puppets  pieces  simpler
+                          for books: section  lines (what 105B is sent)  translate  meaning  aloud  narrator (whose voice)  prepare  characters  puppets  questions  pieces  simpler
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
   prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
@@ -270,8 +270,8 @@ public/                   _headers  manifest.webmanifest  robots.txt  icons/ (D)
 migrations/               0001_init.sql …
 scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shadows.ts  dress-people.ts  make-music.ts
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
-                          add-book.ts  from-wikisource.ts  prepare-book.ts, and what they use: importer  misprints  book-files
-                          saved-model  made-up-model (.ts)
+                          add-book.ts  from-wikisource.ts  prepare-book.ts, and what they use: importer  misprints
+                          book-files  saved-model  made-up-model (.ts)
                           try-ai.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
                           try-cast.ts  draw-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
@@ -288,6 +288,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | A story's words, question or key words, or what happened so far | `stories/<name>/part-N.json`; in a whole book `chapter-N.json` and `cue-N.json` |
 | Where a section ends | `shared/sections.ts`, before the book is added |
 | What a book is asked, and in which words | `worker/prompts/book.ts`; `worker/make/prepare.ts` puts the answers together |
+| What a teller of a whole book is asked at the end | `worker/make/questions.ts`, or `question` in the section's `cue-N.json` |
 | Bringing, dropping or refusing a file | `web/screens/bring.tsx`, reasons in `web/book/refuse.ts`, their words in `web/words.ts` |
 | When and how an own book is sent, and removed again | `web/book/sent.ts`; the question before it is in `web/design/parts/consent.tsx`, its words in `web/words.ts` |
 | What makes a section of an own book tellable, only for reading or only for family | `worker/make/tellable.ts`; what Prism is asked is `isItForTelling` in `worker/prompts/book.ts` |
@@ -360,7 +361,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | 11 `build: follow and profile` | 28 | Also the home-screen icon |
 | 12 `both: Bade Bhai part 3, Kabuliwala part 1` | 28 | Kabuliwala parts 2 and 3 can be read, but not told, until there is time |
 
-**Adding a book** means running `scripts/add-book.ts` and then `scripts/prepare-book.ts`, and drawing its cover. The rest of the code doesn't change.
+**Adding a book** means running `scripts/add-book.ts` and then `scripts/prepare-book.ts`, and drawing its cover. Then read every section: is the right one on the stage, does the question suit it? Write a `soFar` line in each `cue-N.json` but the last, for people who watch the next part first. The rest of the code doesn't change.
 
 **Drawing people.** Anyone on two legs is drawn over a brother's sheet of poses, because the model keeps each outline exactly. Animals on four legs and birds are drawn from words alone. Names are never sent to the artist: a famous name could bring back an actor's face.
 
