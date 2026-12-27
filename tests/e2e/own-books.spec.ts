@@ -26,7 +26,7 @@ const CHAPTERS = {
 };
 
 /** Puts a made-up book on the shelf of someone new, and opens it. Returns its id and what was sent to our server. */
-async function bring(page: Page, lang = 'en') {
+async function bring(page: Page, lang = 'en', chapters: Record<string, string> = CHAPTERS) {
   const sent: string[] = [];
   page.on('request', (asked) => {
     const { pathname } = new URL(asked.url());
@@ -39,7 +39,7 @@ async function bring(page: Page, lang = 'en') {
     localStorage.setItem('bolbo-consent', consent);
   }, String(CONSENT));
   await page.goto('/books');
-  await page.getByLabel(shelf.bring).setInputFiles(makeEpub(CHAPTERS, { title: 'My Own Book', lang }));
+  await page.getByLabel(shelf.bring).setInputFiles(makeEpub(chapters, { title: 'My Own Book', lang }));
   await expect(page).toHaveURL(/\/read\/u_[0-9a-f]{32}\/101$/);
   const id = page.url().split('/')[4] ?? '';
   return { id, sent };
@@ -181,9 +181,11 @@ test('whoever says no goes on reading, and nothing leaves the phone', async ({ p
   await expect(card.locator('.answer')).toBeHidden();
   await expect(button(page, say.meaning('Asha'))).toBeVisible();
 
-  // The address of the screen for telling is no way around it.
-  await page.goto(`/tell/${id}/101`);
-  await expect(page).toHaveURL(`/read/${id}/101`);
+  // The addresses of the screens for telling and talking are no way around it.
+  for (const screen of ['tell', 'meet']) {
+    await page.goto(`/${screen}/${id}/101`);
+    await expect(page).toHaveURL(`/read/${id}/101`);
+  }
   await expect(line).toBeVisible();
   expect(sent).toEqual([]);
 
@@ -363,4 +365,43 @@ test('three books are enough, but those that this phone has lost make way', asyn
   await tellFromContents(page, 1);
   await expect(button(page, tell.talk)).toBeVisible();
   expect((await onServer(page)).map(({ title }) => title)).toEqual(['My Own Book']);
+});
+
+test('the people in their own book talk with them, and ask later what they remember', async ({ page }) => {
+  const { meet, remember } = words.en;
+  const says = page.locator('.says');
+  const { id, sent } = await bring(page, 'en', {
+    'one.xhtml': `<h2>The Needle</h2>${lines('They asked Mira for a thread, and Mira gave it.')}`,
+    'two.xhtml': `<h2>The Road</h2>${lines('It rained.')}`,
+  });
+  await turnTo(page, button(page, meet.some));
+  expect(sent).toEqual([]);
+  await button(page, meet.some).click();
+  for (const line of say.send.lines) await expect(yes(page)).toContainText(line);
+  await button(page, say.send.yes).click();
+
+  await expect(page).toHaveURL(`/meet/${id}/101`);
+  await expect(says).toHaveText('Hello, did you like it?');
+  await expect(page.getByRole('heading')).toHaveText('Mira');
+  await expect(page.locator('.b-guest img').last()).toBeVisible();
+  await page.screenshot({ path: 'test-results/own-guest.png' });
+  await button(page, meet.type).click();
+  await page.getByRole('textbox').fill('What are you sewing?');
+  await page.getByRole('textbox').press('Enter');
+  await expect(says).toHaveText(/ 1 /);
+
+  // From now on this phone knows who is there.
+  await button(page, words.en.close).click();
+  await expect(button(page, meet.one('Mira'))).toBeAttached();
+  await page.goto('/books');
+  await button(page, remember.enter).click();
+  await expect(says).toHaveText('What was in the jar?');
+
+  // Where nobody is, it says so once, and then the button is gone.
+  await page.goto(`/meet/${id}/201`);
+  await expect(page.getByRole('alert')).toContainText(meet.nobody[0]);
+  await button(page, say.goOn).click();
+  await expect(page).toHaveURL(`/read/${id}/201`);
+  await expect(button(page, say.tellIt)).toBeAttached();
+  await expect(button(page, meet.some)).toHaveCount(0);
 });

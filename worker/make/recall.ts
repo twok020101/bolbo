@@ -1,6 +1,5 @@
 import type { Recall, Recalled } from '../../shared/api.ts';
 import type { Book } from '../../shared/book.ts';
-import { guestsAt } from '../../shared/guests.ts';
 import type { Language } from '../../shared/languages.ts';
 import type { Guest } from '../../shared/story.ts';
 import type { Bindings, Person } from '../env.ts';
@@ -17,8 +16,8 @@ import {
   spoken,
   whatIsStillThere,
 } from '../prompts/recall.ts';
-import { guestsOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
+import { guestsFor } from './guests.ts';
 import { inOwnLetters } from './letters.ts';
 import { asksPrism, care, talkWork, voiceOf } from './meet.ts';
 import { withQuotes } from './quotes.ts';
@@ -34,7 +33,7 @@ const EDITION = 1;
 
 type Asked = Asking & { guest: Guest; text: string; name: string };
 
-/** Undefined when there is no such section, or nobody in it to ask. That is so in every book that someone brought. */
+/** Undefined when there is no such section, or nobody in it to ask. */
 async function askedAbout(
   env: Bindings,
   me: Person,
@@ -46,7 +45,7 @@ async function askedAbout(
   const section = book.lang
     ? await sectionText(env, me.id, book.id, n)
     : await retoldText(env, me.id, book.id, n, lang === 'hi' ? 'hi' : 'en');
-  const [guest] = guestsAt(guestsOf(book.id), n);
+  const [guest] = section ? await guestsFor(talkWork(env, me, book.id), book, n) : [];
   if (!section || !guest) return;
   const lines = linesOf(section.blocks);
   const question = whatIsStillThere(guest, book.title.en, lines, lang);

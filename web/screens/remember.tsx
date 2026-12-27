@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Recall, Recalled } from '../../shared/api.ts';
-import type { Guest as Someone } from '../../shared/story.ts';
+import { chapterOf } from '../../shared/book.ts';
+import type { Seen as Someone } from '../../shared/guests.ts';
 import { api } from '../api.ts';
 import { useVoice, type Voice, voiceOf } from '../audio/turn.ts';
 import { type Card, daysAfter, putAway } from '../book/again.ts';
 import { keptIn, lastBook } from '../book/kept.ts';
+import { withBook } from '../book/sent.ts';
 import { Button, Flap, Pair, TextButton } from '../design/parts/buttons.tsx';
 import { Guest, Says } from '../design/parts/guest.tsx';
 import { Ask, Foot, Prompt } from '../design/parts/prompt.tsx';
 import { FromBook, WithWord } from '../design/parts/remember.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { TryAgain } from '../design/parts/trouble.tsx';
-import { asPerson } from '../person.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
@@ -41,7 +42,7 @@ export function Remember() {
     setAt(at + 1);
   };
   if (card?.kind === 'section') {
-    const [guest] = guestsOf(card.book.id, card.n);
+    const [guest] = guestsOf(card.book.id, card.n) ?? [];
     return guest && <FromSection key={at} card={card} guest={guest} onNext={onNext} onClose={onClose} />;
   }
   if (card) return <Word key={at} card={card} onNext={onNext} onClose={onClose} />;
@@ -116,7 +117,7 @@ function FromSection({ card, guest, onNext, onClose }: Props<'section'> & { gues
   const load = () =>
     void loading.run(
       () =>
-        asPerson(async () => {
+        withBook(book, chapterOf(n), async () => {
           const recall = await api.recall(book.id, n, language, which);
           const { sound } = recall;
           const [asks, tells] = sound ? await Promise.all([voiceOf(sound.asks), voiceOf(sound.tells)]) : [];

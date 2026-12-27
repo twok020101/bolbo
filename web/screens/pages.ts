@@ -11,6 +11,7 @@ import {
 } from '../../shared/book.ts';
 import { keepEnd } from '../book/again.ts';
 import { type Flip, newFlip } from '../book/flip.ts';
+import { lookAhead } from '../book/guests.ts';
 import { keepPlace, keptIn } from '../book/kept.ts';
 import { type Leaf, type Leaves, newLeaves, THE_END } from '../book/leaves.ts';
 import { go, toPath } from '../route.ts';
@@ -90,7 +91,10 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     // Its last page counts too: on a laptop the end lies beside it.
     if (next && (next.page === 0 || next.page === next.of)) {
       const ended = sectionAt(book, chapter, next.spot);
-      if (ended) keepEnd(book.id, ended.n);
+      if (ended) {
+        keepEnd(book.id, ended.n);
+        lookAhead(book, ended.n);
+      }
     }
     setLeaf(next);
     setUnder(undefined);

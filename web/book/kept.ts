@@ -1,4 +1,5 @@
 import { type Book, compareSpots, type Point, type Spot, sectionAt } from '../../shared/book.ts';
+import type { Seen } from '../../shared/guests.ts';
 import { newStore } from '../store.ts';
 import type { Again, Learnt } from './again.ts';
 import { type Stretch, touches, wholeSentences } from './taken.ts';
@@ -32,6 +33,8 @@ export type Kept = {
   lang?: string;
   /** Only for a book of their own: they said yes to sending it, and how much of it our server has. */
   sent?: 'some' | 'all';
+  /** Only for a book of their own: who can be talked with after each section. `never`: nobody in all of it. */
+  guests?: Record<number, Seen[]> | 'never';
   marks: Mark[];
   folds: Mark[];
   /** The words whose meaning they read, and the sections whose end they saw: when each of them comes back. */

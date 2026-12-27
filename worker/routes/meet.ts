@@ -2,22 +2,39 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { TalkOn } from '../../shared/api.ts';
 import { sectionOf } from '../../shared/book.ts';
-import { guestsAt } from '../../shared/guests.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import { MEET_IN_ALL, MEET_TURNS, PIECE_BYTES, REPLY_LETTERS } from '../../shared/limits.ts';
+import { isUpload } from '../../shared/upload.ts';
+import { ownsBook } from '../db/books.ts';
 import type { App } from '../env.ts';
+import { removeBookFiles } from '../files.ts';
 import { json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
-import { hearTalk, reply } from '../make/meet.ts';
+import { guestsFor, whoIsThere } from '../make/guests.ts';
+import { hearTalk, reply, talkWork } from '../make/meet.ts';
 import { check, recall } from '../make/recall.ts';
 import { mp3Seconds } from '../mp3.ts';
 import { ASKED } from '../prompts/recall.ts';
-import { bookFor, cueOf, guestsOf } from '../stories.ts';
+import { bookFor, cueOf } from '../stories.ts';
 
 /** Talking with someone from a book, at the end of a section of it. */
 export const meet = new Hono<App>();
 
 /** An MP3 comes out a little longer than what was recorded. */
 const LONGEST = MEET_IN_ALL + 1;
+
+/** Who is there. In a book that someone brought, they are found the first time. */
+meet.post('/:id/:n', toTheEnd, known, async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const id = c.req.param('id');
+  const book = await bookFor(env, me.id, id);
+  const met = book && (await whoIsThere(talkWork(env, me, id), book, Number(c.req.param('n'))));
+  // They may have deleted the book in the meantime.
+  if (isUpload(id) && !(await ownsBook(env.DB, me.id, id))) await removeBookFiles(env.MEDIA, id);
+  return met ? c.json(met) : refuse(c, 'gone');
+});
 
 /** What a reader says, one turn at a time. */
 meet.put('/:id/:n/hear', toTheEnd, known, async (c) => {
@@ -31,7 +48,8 @@ meet.put('/:id/:n/hear', toTheEnd, known, async (c) => {
   const mp3 = await c.req.arrayBuffer();
   const secs = mp3.byteLength <= PIECE_BYTES ? mp3Seconds(new Uint8Array(mp3)) : null;
   if (!secs || secs > LONGEST) return refuse(c, 'bad');
-  const names = (await cueOf(env, book.id, n))?.names ?? guestsOf(book.id).map(({ name }) => name.en);
+  const guests = await guestsFor(talkWork(env, me, book.id), book, n);
+  const names = (await cueOf(env, book.id, n))?.names ?? guests.map(({ name }) => name.en);
   return c.json(await hearTalk(env, me, book, mp3, names));
 });
 
@@ -86,7 +104,9 @@ meet.post('/:id/:n/:guest', toTheEnd, known, json(Asked), async (c) => {
   } = c;
   const book = await bookFor(env, me.id, c.req.param('id'));
   const n = Number(c.req.param('n'));
-  const guest = book && guestsAt(guestsOf(book.id), n).find(({ id }) => id === c.req.param('guest'));
-  if (!guest || !sectionOf(book, n)) return refuse(c, 'gone');
+  if (!book || !sectionOf(book, n)) return refuse(c, 'gone');
+  const guests = await guestsFor(talkWork(env, me, book.id), book, n);
+  const guest = guests.find(({ id }) => id === c.req.param('guest'));
+  if (!guest) return refuse(c, 'gone');
   return c.json(await reply(env, me, book, n, guest, c.req.valid('json')));
 });

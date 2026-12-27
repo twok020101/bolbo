@@ -67,7 +67,7 @@ const prepared = ({ start, question, onlyFamily }: Cue, stage: Stage | null): Pr
 });
 
 /** As much of it as we ask about. */
-function startOf(paragraphs: string[][]): string[][] {
+export function startOf(paragraphs: string[][]): string[][] {
   let letters = 0;
   return paragraphs
     .map((sentences) =>
@@ -85,7 +85,7 @@ function startOf(paragraphs: string[][]): string[][] {
  * Its first page may still be on its way. Then we judge by this chapter, for this once: a psalm in a novel must not
  * close the novel.
  */
-async function kindOf(work: BookWork, ask: AskModel, book: Book, blocks: Block[]) {
+export async function kindOf(work: BookWork, ask: AskModel, book: Book, blocks: Block[]) {
   const { MEDIA } = work.env;
   const before = await readBookFile(MEDIA, book.id, 'kind');
   if (before) return { sorted: before, isSure: true };
@@ -96,12 +96,19 @@ async function kindOf(work: BookWork, ask: AskModel, book: Book, blocks: Block[]
 }
 
 /** Nobody is asked about a chapter twice, and everyone keeps their place in the list. */
-async function peopleFor(work: BookWork, ask: AskModel, chapter: number, blocks: Block[]): Promise<Person[]> {
+export async function peopleFor(
+  work: BookWork,
+  ask: AskModel,
+  chapter: number,
+  blocks: Block[],
+): Promise<Person[]> {
   const { MEDIA } = work.env;
   const before = (await readBookFile(MEDIA, work.book, 'people')) ?? { in: [], all: [] };
   if (before.in.includes(chapter)) return before.all;
-  const all = await peopleOf(ask, chapter, paragraphsIn(blocks), before.all);
-  await saveBookFile(MEDIA, work.book, 'people', { in: [...before.in, chapter], all });
+  const { asks, hasFailed } = watched(ask);
+  const all = await peopleOf(asks, chapter, paragraphsIn(blocks), before.all);
+  // Nobody was found because nobody looked. The next one who asks tries again.
+  if (!hasFailed()) await saveBookFile(MEDIA, work.book, 'people', { in: [...before.in, chapter], all });
   return all;
 }
 
@@ -112,7 +119,7 @@ export type Checked = { holy: boolean; harmful: boolean };
 const LIKELY = 0.5;
 
 /** Null when Prism gave no answer. */
-function check(work: BookWork, n: number, text: string[][]): Promise<Checked | null> {
+export function check(work: BookWork, n: number, text: string[][]): Promise<Checked | null> {
   const { MEDIA } = work.env;
   const name = `check-${n}` as const;
   const section = text.map((sentences) => sentences.join('')).join('\n');
@@ -135,7 +142,20 @@ function check(work: BookWork, n: number, text: string[][]): Promise<Checked | n
 
 const askNobody: AskModel = async () => null;
 
-function askAbout(work: BookWork): AskModel {
+/** The same, and whether a question got no answer. */
+export function watched(ask: AskModel): { asks: AskModel; hasFailed: () => boolean } {
+  let failed = false;
+  return {
+    async asks(step, question) {
+      const answer = await ask(step, question);
+      failed ||= answer === null;
+      return answer;
+    },
+    hasFailed: () => failed,
+  };
+}
+
+export function askAbout(work: BookWork): AskModel {
   const { MEDIA } = work.env;
   const until = Date.now() + PATIENCE;
   return async <T>(step: string, question: Question<T>) => {

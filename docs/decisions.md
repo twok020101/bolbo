@@ -101,6 +101,8 @@ flowchart LR
 - After 6 turns they say goodbye, and the screen offers what the page offered: tell it, or read on.
 - `sarvam-105b-conversations` is asked first here, and 105B when it fails.
 - They hear last where the story stands, and that nobody knows more. Without it the big brother greeted readers with who had failed, which the next part tells. Prism compares every answer with the last lines read, and one that gives something away is asked for again.
+- **In a book that someone brings, Sarvam finds them.** The first time someone reaches the end of a section, or wants to talk there, it looks at the kind of book, finds the people of the chapter, and describes up to two who come up most: who they are, how they talk and how they sound, only from what was read. They get the puppet of their shape that is drawn already, so nothing is drawn. Code chooses their voice from a fixed list. In true accounts of real people, holy texts and what is not for everyone there is nobody, and neither is anyone who really lived. If Sarvam doesn't answer, nothing is kept and the next one who asks tries again.
+- Nothing of the book leaves the phone for that before the same yes as for telling it. `scripts/try-guests.ts` shows whom it finds, and lets them talk.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
 **What you remember**
@@ -316,7 +318,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
 | What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
 | What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |
-| Who can be talked with, and how they are | `stories/<name>/guests.json`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
+| Who can be talked with, and how they are | `stories/<name>/guests.json`; in an uploaded book `worker/make/guests.ts` and `describe.ts`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
 | What the app itself says, in both languages | `web/words.ts` |
 | How one part of a screen looks | the part of that name in `web/design/parts/` |
 | How it looks on a laptop | the end of the same stylesheet; sizes in `web/design/tokens.css`. `web/design/parts/wide.ts` says whether the window is wide, for what is another element there |

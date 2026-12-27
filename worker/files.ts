@@ -1,7 +1,7 @@
 import type { BookOfTelling, Heard } from '../shared/api.ts';
 import type { Book, Chapter } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
-import type { Character, Cue, Person, Stage } from '../shared/story.ts';
+import type { Character, Cue, Guest, Person, Stage } from '../shared/story.ts';
 import type { Cast, Line, Subtitles, Telling, Thing } from '../shared/telling.ts';
 import type { Named } from './make/allowed.ts';
 import type { Brothers, Feelings } from './make/mood.ts';
@@ -98,6 +98,8 @@ type BookJson = {
   [cue: `cue-${number}`]: Cue;
   [stage: `stage-${number}`]: Stage;
   cast: Character[];
+  /** Who can be talked with after this section. Nobody is an answer too. */
+  [guests: `guests-${number}`]: Guest[];
 
   /* What we know of it from Sarvam. */
   kind: Sorted;
