@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AskWord, Refusal, TranslatedSection, WordMeaning } from '../../shared/api.ts';
 import { type Spot, sentencesOf } from '../../shared/book.ts';
-import { confusing, merging, trouble } from '../../worker/paid/fake.ts';
+import { confusing, forgetting, merging, trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
 import { Browser, person } from './helpers.ts';
 import { BOOK, CHAPTERS } from './made-up-book.ts';
@@ -23,6 +23,7 @@ afterEach(() => {
   trouble.clear();
   confusing.clear();
   merging.clear();
+  forgetting.clear();
   vi.useRealTimers();
 });
 
@@ -129,6 +130,24 @@ describe('a section in another language', () => {
     expect(again).toMatchObject({ left: [] });
     expect(beside(again).filter(([original, shown]) => original === shown)).toEqual([]);
     expect(await spentOnBooks()).toBe((2 + 2 + 1) * PIECE);
+  });
+
+  it('asks once more about the sentences that still hold English words, for everyone', async () => {
+    forgetting.add('hole');
+    const reply = await translated(await person(), 101);
+    const said = reply.blocks.flat().filter((line) => HINDI.test(line));
+    expect(said.filter((line) => LATIN.test(line))).toEqual([]);
+    expect(await spentOnBooks()).toBe(2 * PIECE);
+    expect(await translated(await person(), 101)).toEqual(reply);
+    expect(await spentOnBooks()).toBe(2 * PIECE);
+  });
+
+  it('keeps such a sentence as it is when that fails', async () => {
+    forgetting.add('hole');
+    confusing.add('[1] '); // only that question numbers its lines this way
+    const reply = await translated(await person(), 101);
+    expect([reply.left, reply.why]).toEqual([[], undefined]);
+    expect(reply.blocks.flat().filter((line) => line.includes('hole'))).toHaveLength(1);
   });
 
   it('never shows a sentence in the place of another when 105B joins two of them', async () => {
