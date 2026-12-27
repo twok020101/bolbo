@@ -5,7 +5,7 @@ import { comparePoints, type Stretch } from './taken.ts';
 /** What is painted behind the words: highlights, and what someone has taken. */
 
 export type Band = Stretch & { colour: Colour | 'taken' };
-type Box = { left: number; top: number; right: number; bottom: number };
+export type Box = { left: number; top: number; right: number; bottom: number };
 
 /** Boxes on the same line that touch or nearly do are one. */
 const CLOSE = 4;
@@ -56,6 +56,21 @@ export function boxesOf(sheet: HTMLElement, { from, to }: Stretch): Box[] {
   }, []);
 }
 
+function strip({ left, top, right, bottom }: Box, colour: string): HTMLElement {
+  const strip = document.createElement('i');
+  strip.dataset.colour = colour;
+  strip.style.cssText = `left:${left}px;top:${top}px;width:${right - left}px;height:${bottom - top}px`;
+  return strip;
+}
+
+/** Paints what a voice says on a layer of its own: the sentence, and the word in it. */
+export function paintSpoken(behind: HTMLElement, sentence: Box[], word: Box[]): void {
+  behind.replaceChildren(
+    ...sentence.map((box) => strip(box, 'said')),
+    ...word.map((box) => strip(box, 'saying')),
+  );
+}
+
 /** Each stroke of the marker starts when the one before it is done. In milliseconds. */
 const STROKE = 90;
 
@@ -68,11 +83,9 @@ export function paint(behind: HTMLElement, sheet: HTMLElement, bands: Band[]): v
     ...bands.flatMap((band) => {
       const is = `${band.colour} ${band.from} ${band.to}`;
       const isNew = !isFirst && band.colour !== 'taken' && !before.has(is);
-      return boxesOf(sheet, band).map(({ left, top, right, bottom }, line) => {
-        const box = document.createElement('i');
+      return boxesOf(sheet, band).map((place, line) => {
+        const box = strip(place, band.colour);
         box.dataset.is = is;
-        box.dataset.colour = band.colour;
-        box.style.cssText = `left:${left}px;top:${top}px;width:${right - left}px;height:${bottom - top}px`;
         if (isNew) {
           box.dataset.new = '';
           box.style.animationDelay = `${line * STROKE}ms`;

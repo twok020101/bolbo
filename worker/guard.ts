@@ -111,7 +111,15 @@ export const oneLine = (letters: number) =>
 /* How often */
 
 type Limit =
-  'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS' | 'WATCHED' | 'TALKS';
+  | 'NEW_PEOPLE'
+  | 'UPLOADS'
+  | 'TAPS'
+  | 'TRANSLATIONS'
+  | 'NEW_BOOKS'
+  | 'CHAPTERS'
+  | 'WATCHED'
+  | 'TALKS'
+  | 'LISTENING';
 
 /** An IPv6 home has billions of addresses, so it is counted by the first half, which is the home. */
 function network(c: Context): string {

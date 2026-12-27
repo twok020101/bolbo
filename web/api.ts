@@ -1,6 +1,7 @@
 /** The only place that talks to our server. What travels is described in shared/api.ts. */
 
 import type {
+  AskAloud,
   AskWord,
   Audience,
   Family,
@@ -139,6 +140,8 @@ export const api = {
     ask<TranslatedSection>('POST', `/books/${book}/sections/${section}/${lang}`),
   meaning: (book: string, section: number, word: AskWord) =>
     ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
+  aloud: async (book: string, section: number, what: AskAloud) =>
+    read((await send('POST', `/books/${book}/sections/${section}/aloud`, { json: what })).blob()),
 
   /** One turn of a talk with someone from the book, written down. */
   hearTalk: (book: string, section: number, mp3: Blob) =>

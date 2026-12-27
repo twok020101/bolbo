@@ -48,8 +48,14 @@
     opacity: 0;
   }
 }
+.b-card-word .meaning .top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+}
 .b-card-word .meaning strong {
-  display: block;
   font: 400 26px / 1.4 var(--font-story);
   overflow-wrap: anywhere;
 }
@@ -93,6 +99,14 @@
 .b-card-word .b-btn {
   padding-inline: 10px;
   font-size: 17px;
+}
+.b-card-word .from-here {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 16px;
 }
 .b-card-word .answer {
   font: 400 19px / 1.6 var(--font-story);
@@ -145,5 +159,13 @@
   }
   .b-card-word .meaning strong {
     font-size: 21px;
+  }
+  /* What it means stands beside the word, and the button after both. */
+  .b-card-word .meaning .top {
+    display: contents;
+  }
+  .b-card-word .from-here {
+    order: 1;
+    margin-left: auto;
   }
 }

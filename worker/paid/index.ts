@@ -66,8 +66,8 @@ export type BookWork = { env: Bindings; book: string; pots: (Pot | SharedPot)[] 
  * A page of the shelf serves everyone, so it isn't paid with the money of whoever asked first. An uploaded book has only
  * one reader: the pot of the judges pays for theirs.
  */
-export function workOn(env: Bindings, me: Person, book: string): BookWork {
-  return { env, book, pots: isUpload(book) ? potsForOwn(me) : ['translation'] };
+export function workOn(env: Bindings, me: Person, book: string, shelf: SharedPot = 'translation'): BookWork {
+  return { env, book, pots: isUpload(book) ? potsForOwn(me) : [shelf] };
 }
 
 export const potsForOwn = ({ pot }: Person): BookWork['pots'] =>

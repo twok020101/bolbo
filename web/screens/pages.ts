@@ -57,9 +57,13 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLElement>(null);
   const behind = useRef<HTMLDivElement>(null);
+  /** Another such layer, for what a voice says. */
+  const spoken = useRef<HTMLDivElement>(null);
   const leaves = useRef<Leaves>(undefined);
   const view = useRef(0);
   const place = useRef<Spot>(startIn(book, part));
+  /** The view that a voice reads. */
+  const heard = useRef(-1);
   /** The leaf that turns now, and the one in someone's hand. */
   const turning = useRef<Flip>(undefined);
   const hand = useRef<InHand>(undefined);
@@ -181,7 +185,17 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     // The book's typeface is only asked for once there are words, and comes after them. Safari doesn't say when.
     const watcher = new ResizeObserver(() => leaves.current?.isStale() && lay());
     for (const element of [scroller.current, ...sheet.current.children]) watcher.observe(element);
-    return () => watcher.disconnect();
+    // The lines may stay where they were with it, but its letters are not as high, and neither is what is behind them.
+    let isHere = true;
+    const { fontFamily } = getComputedStyle(sheet.current);
+    document.fonts.load(`20px ${fontFamily}`, sheet.current.textContent.slice(0, 200)).then(
+      (loaded) => isHere && loaded.length > 0 && setLaid((count) => count + 1),
+      () => undefined, // without a connection the phone's own letters stay
+    );
+    return () => {
+      isHere = false;
+      watcher.disconnect();
+    };
   }, [blocks, lang, size]);
 
   /** Any place in the book. */
@@ -223,6 +237,21 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     const flip = isQuick || still() ? undefined : liftBetween(here, by, from, to);
     arrive(to);
     flip?.to(by > 0 ? 1 : 0);
+  };
+
+  /**
+   * A voice goes on here: so far from the left edge of all the text, or at this place. The page turns with it, but not
+   * for someone who has turned to another one, unless they have only just asked for the voice.
+   */
+  const follow = (where: number | Spot, isStart = false) => {
+    const here = leaves.current;
+    if (!here) return;
+    const before = heard.current;
+    heard.current = typeof where === 'number' ? here.viewAt(where) : here.viewWith(where);
+    const by = heard.current - view.current;
+    if (by === 0 || hand.current || (!isStart && before !== view.current)) return;
+    if (Math.abs(by) === 1) turn(by > 0 ? 1 : -1);
+    else arrive(heard.current);
   };
 
   const drag = {
@@ -270,10 +299,14 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     scroller,
     sheet,
     behind,
+    spoken,
     leaf,
     laid,
     open,
     turn,
+    follow,
+    /** The voice reads what they look at. */
+    isHeard: () => heard.current === view.current,
     drag,
     leafWidth: () => (paper.current?.clientWidth ?? 1) / (leaves.current?.isSpread() ? 2 : 1),
     /** The sentences that begin on the pages that are open, or the one that is longer than they are. */
