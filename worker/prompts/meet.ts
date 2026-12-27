@@ -177,11 +177,10 @@ export const SURE_OF_DANGER = 0.6;
 export const isGivenAway = {
   gives_away:
     'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
-  takes_for_granted:
-    'The last lines leave something open. Does the character ask or wonder about what follows from it as if it were already known: for example how one person took their own failure, when nobody knows yet who failed? Asking which of them it is, or what will happen now, is fine.',
 };
 /**
- * From this chance of a yes they have to say it again in another way. The lines of `try-meet hello` that give something
- * away have more. So has about one harmless line in twenty-five, and then it is only said in other words.
+ * From this chance of a yes they have to say it again in another way. About one harmless line in twenty-five has more,
+ * and is then only said in other words. A question that takes the answer for granted gets by: a second question to Prism
+ * about that said yes to nearly every line.
  */
 export const SURE_OF_GIVING_AWAY = 0.25;
