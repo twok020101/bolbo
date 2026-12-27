@@ -3,35 +3,81 @@
     "scene_1": [
       {
         "id": "thing",
-        "picture": "thing-grass",
-        "x": 30,
+        "picture": "thing-leaves",
+        "x": 52,
         "y": 18,
-        "h": 36,
+        "h": 24,
         "enter": "drop",
+        "on": ["leaves"],
+        "by": 2.4,
         "acts": [
           {
             "move": "wag",
-            "by": 2
+            "by": 5
           }
         ],
         "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p10",
+        "picture": "animal-stand",
+        "x": 10,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
       }
     ],
     "scene_2": [
       {
         "id": "thing",
-        "picture": "thing-stone",
-        "x": 30,
+        "picture": "thing-globe",
+        "x": 52,
         "y": 18,
-        "h": 36,
+        "h": 24,
         "enter": "drop",
+        "on": ["globe"],
+        "by": 2.4,
         "acts": [
           {
             "move": "wag",
-            "by": 2
+            "by": 5
           }
         ],
         "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p10",
+        "picture": "animal-stand",
+        "x": 10,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
       }
     ],
     "scene_3": [
@@ -53,11 +99,11 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p1",
-        "picture": "man-low",
+        "id": "p2",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -74,15 +120,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "animal-stand",
+        "id": "p3",
+        "picture": "animal_b-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["heera", "हीरा"],
+        "on": ["moti", "मोती"],
         "by": 1.2,
         "acts": [
           {
@@ -96,29 +142,12 @@
     "scene_4": [
       {
         "id": "thing",
-        "picture": "thing-cart",
-        "x": 30,
-        "y": 18,
-        "h": 36,
-        "enter": "drop",
-        "acts": [
-          {
-            "move": "wag",
-            "by": 2
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_5": [
-      {
-        "id": "thing",
-        "picture": "thing-rope",
+        "picture": "thing-carriage",
         "x": 29,
         "y": 18,
         "h": 13,
         "enter": "drop",
-        "on": ["rope"],
+        "on": ["carriage"],
         "by": 2.4,
         "acts": [
           {
@@ -129,11 +158,70 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p1",
-        "picture": "man-act",
+        "id": "p2",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 15,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p3",
+        "picture": "animal_b-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["moti", "मोती"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "thing",
+        "picture": "thing-tree",
+        "x": 42,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": ["tree"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p2",
+        "picture": "animal-act",
+        "x": 2,
+        "y": 18,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -150,15 +238,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "p5",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["heera", "हीरा"],
+        "on": ["Gaya", "गया"],
         "by": 1.2,
         "acts": [
           {
@@ -172,15 +260,15 @@
   },
   "cast": [
     {
-      "id": "p1",
-      "picture": "man-stand",
-      "x": 60,
+      "id": "p10",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 15,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["jhuri", "झूरी"],
+      "on": ["donkey", "गधा"],
       "by": 1.2,
       "acts": [
         {
@@ -227,15 +315,53 @@
         }
       ],
       "idle": ["look", "nod"]
+    },
+    {
+      "id": "p5",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Gaya", "गया"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["jhuri", "झूरी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
-      "id": "p1",
-      "picture": "man-stand",
+      "id": "p10",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 56,
+      "h": 15,
       "rod": true,
       "voice": true,
       "enter": "left",
@@ -252,6 +378,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-grass",
+  "hint": "thing-leaves",
   "art": {}
 }

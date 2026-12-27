@@ -4,20 +4,69 @@
     "latin": "jhuri",
     "hindi": "झूरी",
     "shape": "man",
-    "looks": "a man with a short beard and simple village clothes"
+    "looks": "a kind farmer with a black moustache in a white dhoti and a red turban"
   },
   {
     "id": "p2",
     "latin": "heera",
     "hindi": "हीरा",
     "shape": "animal",
-    "looks": "a large black bull with strong horns and a muscular build"
+    "looks": "a strong white bullock with long curved horns, a hump and a blue bead necklace"
   },
   {
     "id": "p3",
     "latin": "moti",
     "hindi": "मोती",
     "shape": "animal",
-    "looks": "a large brown ox with a broad back and sturdy legs"
+    "looks": "a strong brown bullock with short sharp horns, a hump and a red bead necklace"
+  },
+  {
+    "id": "p4",
+    "latin": "wife",
+    "hindi": "मालकिन",
+    "shape": "woman",
+    "looks": "a farmer's wife in a green sari with silver bangles"
+  },
+  {
+    "id": "p5",
+    "latin": "Gaya",
+    "hindi": "गया",
+    "shape": "man",
+    "looks": "a stern farmer with a thick beard in a dark vest and a dhoti, with a stick"
+  },
+  {
+    "id": "p6",
+    "latin": "little girl",
+    "hindi": "लड़की",
+    "shape": "girl",
+    "looks": "a small village girl in a patched frock with two plaits"
+  },
+  {
+    "id": "p7",
+    "latin": "watchman",
+    "hindi": "चौकीदार",
+    "shape": "man",
+    "looks": "a watchman in a khaki coat and a turban with a lantern"
+  },
+  {
+    "id": "p8",
+    "latin": "bearded man",
+    "hindi": "दढ़ियल",
+    "shape": "man",
+    "looks": "a grim man with red eyes and a long black beard in a dark kurta"
+  },
+  {
+    "id": "p9",
+    "latin": "bull",
+    "hindi": "साँड़",
+    "shape": "animal",
+    "looks": "a huge black bull with thick horns and red eyes"
+  },
+  {
+    "id": "p10",
+    "latin": "donkey",
+    "hindi": "गधा",
+    "shape": "animal",
+    "looks": "a thin grey donkey with long ears"
   }
 ]

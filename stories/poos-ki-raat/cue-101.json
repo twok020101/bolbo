@@ -1,21 +1,25 @@
 {
   "last": {
     "hi": "कर्तव्य उसके हृदय में अरमान की भाँति उछल रहा था।",
-    "en": "कर्तव्य उसके हृदय में अरमान की भाँति उछल रहा था।"
+    "en": "His duty leapt up in his heart like a longing."
+  },
+  "soFar": {
+    "hi": "हल्कू ने कंबल के लिए तीन रुपये बचाए थे, और वे क़र्ज़ में चले गए। अब वह बर्फ़ीली रात में खेत की रखवाली कर रहा है, साथ में बस उसका कुत्ता जबरा है।",
+    "en": "Halku had saved three rupees for a blanket, and they went to pay a debt. Now he guards his field on a freezing night, with only his dog Jabara."
   },
   "start": {
-    "en": "So there’s this guy named Halku, and…",
-    "hi": "तो हल्कू नाम का एक आदमी है, और…"
+    "en": "So there’s this farmer named Halku, and it’s freezing cold…",
+    "hi": "तो हल्कू नाम का एक किसान है, और कड़ाके की ठंड है…"
   },
   "question": {
-    "en": "What do you hold on to when you are scared?",
-    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
   },
-  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "names": ["Halku", "हल्कू", "Munni", "मुन्नी", "Jabara", "जबरा"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Halku asks Munni to give the money to Sahna so he can breathe easy.",
+      "when": "Halku asks his wife Munni for the three rupees that they saved for a blanket, to pay a debt.",
       "keywords": [
         "money",
         "breath",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Munni gives the money to Halku after he asks what he will get scolded for.",
+      "when": "Munni is angry and tells him to give up farming, but then she hands him the money.",
       "keywords": [
         "scold",
         "money",
@@ -52,7 +56,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Halku and Jabara shiver in the cold night on the field without a blanket.",
+      "when": "On a freezing night Halku lies in his field without a blanket, and his dog Jabara shivers under the bed.",
       "keywords": [
         "cold",
         "night",
@@ -71,7 +75,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Halku offers Jabara a chillum of tobacco to pass the cold night.",
+      "when": "Halku smokes his pipe and talks to Jabara about the rich, who sleep under thick quilts.",
       "keywords": [
         "chillum",
         "tobacco",
@@ -88,7 +92,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Jabara barks at a sound outside while Halku holds him in his lap for warmth.",
+      "when": "Halku takes the dog in his lap for warmth. Then Jabara hears an animal and runs out to bark.",
       "keywords": [
         "bark",
         "sound",

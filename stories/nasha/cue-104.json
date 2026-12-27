@@ -1,21 +1,21 @@
 {
   "last": {
     "hi": "और मेरा नशा अब कुछ-कुछ उतरता हुआ मालूम होता था।",
-    "en": "और मेरा नशा अब कुछ-कुछ उतरता हुआ मालूम होता था।"
+    "en": "And now my intoxication seemed to be wearing off a little."
   },
   "start": {
-    "en": "So the holidays are over, and they…",
-    "hi": "तो छुट्टियां खत्म हो गईं, और वो…"
+    "en": "So the holidays are over, and the train is full…",
+    "hi": "तो छुट्टियाँ ख़त्म हो गईं, और गाड़ी खचाखच भरी है…"
   },
   "question": {
-    "en": "What do you eat or drink to calm down after a quarrel?",
-    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
   },
-  "names": ["ishwari", "ईश्वरी"],
+  "names": ["ishwari", "ईश्वरी", "passenger", "मुसाफ़िर", "Thakur", "ठाकुर", "servant", "नौकर"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator and Ishwari return to Prayag in a crowded train after the holidays end.",
+      "when": "The two friends go home in a third class carriage that is full of people.",
       "keywords": [
         "train",
         "prayag",
@@ -33,7 +33,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator gets angry and slaps a man with a bundle in a crowded train.",
+      "when": "A man with a big bundle keeps bumping into him, and he slaps the man.",
       "keywords": [
         "slap",
         "bundle",
@@ -52,7 +52,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Passengers scold the narrator and Ishwari for fighting in the crowded train.",
+      "when": "All the passengers scold him, and Ishwari calls him an idiot. His dream is over.",
       "keywords": [
         "scold",
         "passengers",

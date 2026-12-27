@@ -2,9 +2,26 @@
   "scenes": {
     "scene_1": [
       {
+        "id": "thing",
+        "picture": "thing-star",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["star"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
         "id": "p1",
         "picture": "man-stand",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -23,32 +40,34 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "thing",
-        "picture": "thing-blood",
-        "x": 52,
+        "id": "p3",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 24,
-        "enter": "drop",
-        "on": ["blood"],
-        "by": 2.4,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Jabara", "जबरा"],
+        "by": 1.2,
         "acts": [
           {
-            "move": "wag",
-            "by": 5
+            "move": "look",
+            "by": 3.5
           }
         ],
-        "idle": ["wag", "hop"]
+        "idle": ["look", "nod"]
       }
     ],
     "scene_2": [
       {
         "id": "thing",
-        "picture": "thing-broom",
+        "picture": "thing-tree",
         "x": 29,
         "y": 18,
         "h": 13,
         "enter": "drop",
-        "on": ["broom", "झाड़ू", "jhadu"],
+        "on": ["tree"],
         "by": 2.4,
         "acts": [
           {
@@ -101,9 +120,26 @@
     ],
     "scene_3": [
       {
+        "id": "thing",
+        "picture": "thing-leaves",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["leaves"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -122,32 +158,34 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "thing",
-        "picture": "thing-leaves",
-        "x": 52,
+        "id": "p3",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 24,
-        "enter": "drop",
-        "on": ["leaves", "पत्ते", "patte"],
-        "by": 2.4,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Jabara", "जबरा"],
+        "by": 1.2,
         "acts": [
           {
-            "move": "wag",
-            "by": 5
+            "move": "look",
+            "by": 3.5
           }
         ],
-        "idle": ["wag", "hop"]
+        "idle": ["look", "nod"]
       }
     ],
     "scene_4": [
       {
         "id": "thing",
         "picture": "thing-fire",
-        "x": 42,
+        "x": 29,
         "y": 18,
-        "h": 12,
+        "h": 13,
         "enter": "drop",
-        "on": ["fire", "आग", "aag"],
+        "on": ["fire"],
         "by": 2.4,
         "acts": [
           {
@@ -158,11 +196,11 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p3",
-        "picture": "animal-act",
+        "id": "p1",
+        "picture": "man-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -179,15 +217,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 60,
+        "id": "p3",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 56,
+        "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Halku", "हल्कू"],
+        "on": ["Jabara", "जबरा"],
         "by": 1.2,
         "acts": [
           {
@@ -281,6 +319,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-blood",
+  "hint": "thing-star",
   "art": {}
 }

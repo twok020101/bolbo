@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-broom",
+        "picture": "thing-coin",
         "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
-        "on": ["broom"],
+        "on": ["coin"],
         "by": 2.4,
         "acts": [
           {
@@ -102,12 +102,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-money",
+        "picture": "thing-coin",
         "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
-        "on": ["money", "पैसा", "paisa"],
+        "on": ["coin"],
         "by": 2.4,
         "acts": [
           {
@@ -121,12 +121,12 @@
     "scene_3": [
       {
         "id": "thing",
-        "picture": "thing-blanket",
+        "picture": "thing-bed",
         "x": 29,
         "y": 18,
         "h": 13,
         "enter": "drop",
-        "on": ["blanket"],
+        "on": ["bed"],
         "by": 2.4,
         "acts": [
           {
@@ -180,12 +180,12 @@
     "scene_4": [
       {
         "id": "thing",
-        "picture": "thing-chillum",
+        "picture": "thing-hookah",
         "x": 29,
         "y": 18,
         "h": 13,
         "enter": "drop",
-        "on": ["chillum", "चिलम", "chillum"],
+        "on": ["hookah"],
         "by": 2.4,
         "acts": [
           {
@@ -239,12 +239,12 @@
     "scene_5": [
       {
         "id": "thing",
-        "picture": "thing-doghouse",
+        "picture": "thing-moon",
         "x": 29,
         "y": 18,
         "h": 13,
         "enter": "drop",
-        "on": ["doghouse"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -317,15 +317,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p3",
-      "picture": "animal-stand",
-      "x": 55,
+      "id": "p2",
+      "picture": "woman-stand",
+      "x": 60,
       "y": 18,
-      "h": 15,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Jabara", "जबरा"],
+      "on": ["Munni", "मुन्नी"],
       "by": 1.2,
       "acts": [
         {
@@ -336,15 +336,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
-      "picture": "woman-stand",
-      "x": 60,
+      "id": "p3",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 53,
+      "h": 15,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Munni", "मुन्नी"],
+      "on": ["Jabara", "जबरा"],
       "by": 1.2,
       "acts": [
         {
@@ -378,6 +378,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-broom",
+  "hint": "thing-coin",
   "art": {}
 }

@@ -1,21 +1,25 @@
 {
   "last": {
     "hi": "वह फिर कूदा और अलाव के इस पार आ गया।",
-    "en": "वह फिर कूदा और अलाव के इस पार आ गया।"
+    "en": "He jumped once more and came back to this side of the fire."
+  },
+  "soFar": {
+    "hi": "ठंड ने हल्कू को सोने नहीं दिया। उसने आम के बाग में सूखी पत्तियों का बड़ा अलाव जलाया, और आख़िर उसे और जबरा को गरमाहट मिली।",
+    "en": "The cold wouldn’t let Halku sleep. He lit a big fire of dry leaves in the mango garden, and he and his dog Jabara got warm at last."
   },
   "start": {
-    "en": "So this guy Halku wakes up in the cold night…",
-    "hi": "तो यह हल्कु ठंडी रात में उठ जाता है…"
+    "en": "So it’s the middle of the night, and Halku can’t sleep…",
+    "hi": "तो आधी रात हो गई है, और हल्कू को नींद नहीं आ रही…"
   },
   "question": {
-    "en": "What is your favourite place at home?",
-    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+    "en": "What do you take out first when winter comes?",
+    "hi": "सर्दी आते ही आप सबसे पहले क्या निकालते हैं?"
   },
   "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Halku wakes up and hides his head between his knees to escape the cold night air.",
+      "when": "The night gets even colder, and Halku looks at the stars to see how long it will last.",
       "keywords": [
         "knees",
         "night",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Halku makes a broom and walks to the garden with burning cow dung while Jabara follows him.",
+      "when": "Halku makes a broom and goes to the mango garden, and Jabara runs ahead.",
       "keywords": [
         "broom",
         "garden",
@@ -52,7 +56,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Halku builds a large pile of leaves and lights a fire to warm himself in the dark garden.",
+      "when": "Halku sweeps up a big heap of dry leaves and lights a fire, and at last he is warm.",
       "keywords": [
         "leaves",
         "fire",
@@ -70,7 +74,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Jabara jumps over the fire and then back again while Halku challenges him to do it.",
+      "when": "Halku jumps over the fire for fun, and Jabara walks around it.",
       "keywords": [
         "fire",
         "jump",

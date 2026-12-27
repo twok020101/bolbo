@@ -1,21 +1,21 @@
 {
   "last": {
     "hi": "हल्कू ने प्रसन्न-मुख से कहा—रात की ठण्ड में यहाँ सोना तो न पड़ेगा।",
-    "en": "हल्कू ने प्रसन्न-मुख से कहा—रात की ठण्ड में यहाँ सोना तो न पड़ेगा।"
+    "en": "Halku said with a happy face: “At least I won’t have to sleep here in the cold of the night.”"
   },
   "start": {
-    "en": "So there’s this guy named Halku, and…",
-    "hi": "तो एक Halku नाम का आदमी है, और…"
+    "en": "So the fire has gone out, but Halku feels warm at last…",
+    "hi": "तो आग बुझ चुकी है, पर हल्कू को आख़िर गरमाहट मिली है…"
   },
   "question": {
-    "en": "What did you break and get scolded for?",
-    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
-  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "names": ["Jabara", "जबरा", "Halku", "हल्कू", "Munni", "मुन्नी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Halku sits by the fire and worries about animals ruining his field while Jabara barks.",
+      "when": "Halku sits by the warm ashes. Jabara barks and runs to the field, because wild animals are in it.",
       "keywords": [
         "fire",
         "field",
@@ -34,7 +34,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Halku stays by the fire while Jabara barks at the nilgais in the field.",
+      "when": "Halku hears them eat his crop, but it is too cold to get up, and he falls asleep.",
       "keywords": [
         "fire",
         "field",
@@ -53,7 +53,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Munni scolds Halku about the ruined field and they see Jabara lying under a tree.",
+      "when": "In the morning Munni finds the field destroyed. She is sad, but Halku is glad: no more nights in the cold.",
       "keywords": [
         "tree",
         "scolds",

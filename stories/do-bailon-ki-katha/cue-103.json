@@ -1,21 +1,25 @@
 {
   "last": {
     "hi": "रखवालों ने उसे भी पकड़ लिया।",
-    "en": "रखवालों ने उसे भी पकड़ लिया।"
+    "en": "The watchmen caught him too."
+  },
+  "soFar": {
+    "hi": "छोटी लड़की ने उन्हें आज़ाद कर दिया। रास्ते में दोनों ने मिलकर एक बड़े साँड़ को हराया, पर फिर मटर के खेत में पकड़े गए।",
+    "en": "The little girl set them free. On the way they beat a huge bull together, but then they were caught in a pea field."
   },
   "start": {
-    "en": "So there are these two bulls, and…",
-    "hi": "तो दो बैल हैं, और…"
+    "en": "So a little girl opens the rope at night…",
+    "hi": "तो रात में एक छोटी लड़की रस्सी खोल देती है…"
   },
   "question": {
-    "en": "What would you take along to a place nobody has ever seen?",
-    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
   },
-  "names": ["heera", "हीरा", "moti", "मोती"],
+  "names": ["little girl", "लड़की", "heera", "हीरा", "moti", "मोती", "bull", "साँड़", "Gaya", "गया"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "A girl opens the door and warns the two bulls to run away secretly from the village.",
+      "when": "The little girl unties the bullocks at night and tells them to run.",
       "keywords": [
         "door",
         "bulls",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The two bulls run away and get lost in new villages while eating peas in a field.",
+      "when": "Heera and Moti lose their way, eat peas in a field and play.",
       "keywords": [
         "field",
         "peas",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "A huge bull charges at the two friends who debate whether to fight or flee.",
+      "when": "A huge bull comes towards them, and the two friends make a plan.",
       "keywords": [
         "charges",
         "huge",
@@ -70,7 +74,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The two friends attack the bull together from the front and back to make it run away.",
+      "when": "One attacks the bull from the front and one from the side, and the bull runs away.",
       "keywords": [
         "attack",
         "back",
@@ -89,7 +93,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The two friends get caught by men with sticks after eating peas in a field.",
+      "when": "Moti gets stuck in a wet pea field and is caught. Heera could flee, but he comes back to his friend.",
       "keywords": [
         "caught",
         "sticks",

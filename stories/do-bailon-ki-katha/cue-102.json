@@ -1,21 +1,25 @@
 {
   "last": {
     "hi": "बेचारे बार-बार जोर लगाकर रह जाते थे।",
-    "en": "बेचारे बार-बार जोर लगाकर रह जाते थे।"
+    "en": "The poor things pulled again and again, and had to give up."
+  },
+  "soFar": {
+    "hi": "वे एक बार भागकर घर आए, पर गया उन्हें फिर ले गया। वह उन्हें मारता है और सूखा भूसा देता है। बस एक छोटी लड़की रोज़ रात को उन्हें रोटी खिलाती है।",
+    "en": "They ran home once, but Gaya took them away again. He beats them and feeds them dry straw, and only a little girl brings them a roti each night."
   },
   "start": {
-    "en": "So there’s this guy named Jhuri, and his two bulls…",
-    "hi": "तो झुरी नाम का एक आदमी है, और उसके दो बैल…"
+    "en": "So Heera and Moti have run all the way home…",
+    "hi": "तो हीरा और मोती भागकर घर आ गए हैं…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
   },
-  "names": ["jhuri", "झूरी", "moti", "मोती", "heera", "हीरा"],
+  "names": ["jhuri", "झूरी", "heera", "हीरा", "wife", "मालकिन", "Gaya", "गया", "moti", "मोती"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Jhuri finds his two bulls returned home after they broke their ropes and walked back.",
+      "when": "In the morning Jhuri finds his two bullocks at the door. They broke their ropes and came home, and he hugs them.",
       "keywords": [
         "bulls",
         "home",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Jhuri's wife scolds the bulls and orders the worker to feed them only dry straw.",
+      "when": "Jhuri's wife is angry with the bullocks and gives them only dry straw.",
       "keywords": [
         "wife",
         "straw",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Jhuri's brother-in-law yokes the bulls to a cart and later to a plow, but they refuse to work and break everything.",
+      "when": "Gaya takes them away again and beats them, but they refuse to pull his plough.",
       "keywords": [
         "cart",
         "plow",
@@ -69,12 +73,12 @@
     },
     {
       "id": "scene_4",
-      "when": "The girl feeds the bulls two rotis while they are tied up and plan to break their ropes to run away.",
+      "when": "Every night a little girl secretly brings the two bullocks a roti each.",
       "keywords": ["tied", "run", "away", "रोटी", "बंधे", "भाग", "योजना", "roti", "bandhe", "bhag", "yojana"]
     },
     {
       "id": "scene_5",
-      "when": "The bulls try to chew through their thick ropes at night but cannot fit the thick rope in their mouths.",
+      "when": "Heera and Moti chew on their thick ropes at night, because they want to run away.",
       "keywords": [
         "chew",
         "night",

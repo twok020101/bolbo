@@ -1,21 +1,25 @@
 {
   "last": {
     "hi": "सुना, उस दिन ठाकुर ने खूब भंग पी और अपनी स्त्री को खूब पीटा और गाँव के महाजन से लड़ने पर तैयार हो गया।",
-    "en": "सुना, उस दिन ठाकुर ने खूब भंग पी और अपनी स्त्री को खूब पीटा और गाँव के महाजन से लड़ने पर तैयार हो गया।"
+    "en": "I heard that the Thakur drank a lot of bhang that day, quarrelled at home, and was ready to fight the moneylender of the village."
+  },
+  "soFar": {
+    "hi": "ईश्वरी के घर वह राजकुमार की तरह रहा। उसने अपना लैम्प तक जलाना छोड़ दिया, नौकरों को डाँटने लगा, और उस झूठ को ख़ुद भी सच मानने लगा।",
+    "en": "In Ishwari’s house he lived like a prince. He stopped lighting his own lamp, shouted at the servants, and began to believe the lie himself."
   },
   "start": {
-    "en": "So this guy gets treated like a…",
-    "hi": "तो इस लड़के को एक…"
+    "en": "So this poor student is suddenly treated like a prince…",
+    "hi": "तो इस ग़रीब लड़के की अचानक राजकुमार जैसी ख़ातिर होने लगती है…"
   },
   "question": {
-    "en": "What do you drink when you talk with friends for hours?",
-    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
   },
-  "names": ["ishwari", "ईश्वरी", "riyasat ali", "रियासत अली"],
+  "names": ["ishwari", "ईश्वरी", "servant", "नौकर", "riyasat ali", "रियासत अली", "Thakur", "ठाकुर"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Ishwari introduces the narrator to his family and makes him act like a rich guest while a barber massages his feet.",
+      "when": "At the big house Ishwari introduces his friend as a prince, and everyone bows to him.",
       "keywords": [
         "barber",
         "feet",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator and Ishwari go inside to eat and a water carrier washes their feet before the meal.",
+      "when": "Servants wash his feet before the meal, and he lets them do it.",
       "keywords": [
         "water",
         "feet",
@@ -53,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator spends his days relaxing while servants wait on him, and he scolds a servant for failing to make his bed on time.",
+      "when": "He gets used to it, and shouts at a servant who forgot to make his bed.",
       "keywords": [
         "bed",
         "servant",
@@ -71,7 +75,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The narrator angrily orders Riyasat Ali to light a lamp because the servant failed to do it, and a Thakur later asks about land reform.",
+      "when": "The lamp isn't lit. He won't light it himself, and he shouts at Riyasat Ali.",
       "keywords": [
         "lamp",
         "land",
@@ -88,7 +92,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The narrator tells a Thakur that landlords will lose their land after independence and promises to make the Thakur his driver.",
+      "when": "A villager asks him for some land, and he promises to make him his driver.",
       "keywords": [
         "driver",
         "independence",

@@ -3,28 +3,49 @@
     "id": "p1",
     "latin": "narrator",
     "hindi": "मैं",
-    "shape": "boy",
-    "looks": "poor clerk in simple clothes, no special description of hair or face"
+    "shape": "man",
+    "looks": "a thin young student in a plain white khadi kurta and pyjama with short black hair"
   },
   {
     "id": "p2",
     "latin": "ishwari",
     "hindi": "ईश्वरी",
-    "shape": "boy",
-    "looks": "rich landlord's son in fine clothes, rides horses and travels in second class"
+    "shape": "man",
+    "looks": "a rich young student in a fine cream sherwani with neatly oiled black hair and a thin moustache"
   },
   {
     "id": "p3",
     "latin": "riyasat ali",
     "hindi": "रियासत अली",
-    "shape": "man",
-    "looks": "a muslim gentleman in a dark mirzai and chamraudha shoes"
+    "shape": "old_man",
+    "looks": "a gentleman with a trimmed grey beard in a long dark coat and a black cap"
   },
   {
     "id": "p4",
     "latin": "ramharakh",
     "hindi": "रामहरख",
+    "shape": "old_man",
+    "looks": "a gentleman with a clean-shaven face in a white dhoti, a brown coat and a turban"
+  },
+  {
+    "id": "p5",
+    "latin": "Thakur",
+    "hindi": "ठाकुर",
     "shape": "man",
-    "looks": "a brahmin gentleman with surprised eyes"
+    "looks": "a sturdy villager with a big black moustache in a dhoti and a yellow turban"
+  },
+  {
+    "id": "p6",
+    "latin": "servant",
+    "hindi": "नौकर",
+    "shape": "man",
+    "looks": "a servant in a short white vest and a dhoti with a cloth over his shoulder"
+  },
+  {
+    "id": "p7",
+    "latin": "passenger",
+    "hindi": "मुसाफ़िर",
+    "shape": "man",
+    "looks": "a poor traveller with a big bundle tied on his back"
   }
 ]
