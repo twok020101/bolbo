@@ -1,0 +1,305 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p39",
+        "picture": "woman_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p38",
+        "picture": "woman-stand",
+        "x": 66,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Rucastle", "रुकास्टल"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-handkerchief",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["handkerchief"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p38",
+        "picture": "woman-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p39",
+        "picture": "woman_b-stand",
+        "x": 66,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Hunter", "हंटर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-chain",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["chain"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p39",
+        "picture": "woman_b-stand",
+        "x": 10,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-drawer",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "enter": "drop",
+        "on": ["drawer", "दराज", "daraaj"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p38",
+        "picture": "woman-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p39",
+        "picture": "woman_b-stand",
+        "x": 66,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Hunter", "हंटर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-keys",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["keys"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p39",
+        "picture": "woman_b-act",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "creep",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p40",
+        "picture": "man_b-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Toller", "टोलर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-bag",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["bag"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "p39",
+      "picture": "woman_b-stand",
+      "x": 4,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-handkerchief",
+  "art": {}
+}

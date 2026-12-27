@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "“His face fell immediately.”",
+    "en": "“His face fell immediately.”"
+  },
+  "start": {
+    "en": "So there was this guy who had a very…",
+    "hi": "तो एक आदमी था जिसके पास बहुत सारे…"
+  },
+  "question": {
+    "en": "What object did you use to pass the time when you were waiting for something?",
+    "hi": "आप ने इंतज़ार करते समय समय बिताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+  },
+  "names": ["Jabez Wilson", "जाबेज़ विल्सन", "Sherlock Holmes", "शरलॉक होम्स"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Jabez Wilson tells Holmes about a red-headed league advertisement and his assistant Spaulding.",
+      "keywords": [
+        "advertisement",
+        "red",
+        "hair",
+        "clerk",
+        "विज्ञापन",
+        "लाल",
+        "बाल",
+        "सहायक",
+        "vigyapan",
+        "laal",
+        "baal",
+        "sahayak",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Wilson explains Spaulding's photography habit and their quiet household to Holmes.",
+      "keywords": [
+        "camera",
+        "room",
+        "darkness",
+        "silence",
+        "कैमरा",
+        "कमरा",
+        "अंधेरा",
+        "शांति",
+        "kamra",
+        "andhera",
+        "shanti"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Spaulding describes the red-headed league to Wilson and shows him the advertisement.",
+      "keywords": [
+        "newspaper",
+        "clipping",
+        "ink",
+        "print",
+        "अखबार",
+        "कटिंग",
+        "स्याही",
+        "छपाई",
+        "akhbaar",
+        "cutting",
+        "syahi",
+        "chhaapayi",
+        "advertisement"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Wilson and Spaulding walk to the league office and push through a large red-headed crowd.",
+      "keywords": [
+        "street",
+        "crowd",
+        "door",
+        "push",
+        "सड़क",
+        "भीड़",
+        "दरवाज़ा",
+        "धक्का",
+        "sadak",
+        "bheed",
+        "darwaza",
+        "dhakka",
+        "stair"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Duncan Ross inspects Wilson's hair and congratulates him on winning the league vacancy.",
+      "keywords": [
+        "wig",
+        "mirror",
+        "office",
+        "tally",
+        "विग",
+        "शीशा",
+        "कार्यालय",
+        "गिनती",
+        "sheesha",
+        "kaaryalay",
+        "ginti",
+        "chair"
+      ]
+    }
+  ]
+}

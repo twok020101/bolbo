@@ -1,0 +1,324 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p16",
+        "picture": "woman_c-act",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p24",
+        "picture": "man-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Knave", "बावर्ची", "गुलाम"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-rose-tree",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["rose", "tree"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p16",
+        "picture": "woman_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Alice", "एलिस"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-flower-pot",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["flower", "pot"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "thing",
+        "picture": "thing-ear",
+        "x": 44,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": ["ear"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p2",
+        "picture": "animal-stand",
+        "x": 2,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 66,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Alice", "एलिस"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p1",
+        "picture": "girl-low",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p16",
+        "picture": "woman_c-stand",
+        "x": 66,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Queen", "रानी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-arch",
+        "x": 40,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["arch"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "thing",
+        "picture": "thing-head",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["head"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p22",
+        "picture": "animal_b-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ]
+  },
+  "answer": [
+    {
+      "id": "p16",
+      "picture": "woman_c-stand",
+      "x": 4,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-rose-tree",
+  "art": {}
+}

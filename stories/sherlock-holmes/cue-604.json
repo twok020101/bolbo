@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "“We shall now have a little supper and then retire, for we may have a very busy day to-morrow.”",
+    "en": "“We shall now have a little supper and then retire, for we may have a very busy day to-morrow.”"
+  },
+  "start": {
+    "en": "So there’s this couple, and the wife…",
+    "hi": "तो एक पत्नी है, और उसके पति…"
+  },
+  "question": {
+    "en": "What object did you look for when you lost something at home?",
+    "hi": "जब आप घर पर कुछ खो देते थे, तो आप क्या ढूँढते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lascar",
+    "लास्कर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson arrive at The Cedars to meet Mrs. St. Clair after a drive through the English countryside.",
+      "keywords": [
+        "car",
+        "countryside",
+        "house",
+        "drive",
+        "गाड़ी",
+        "खेत",
+        "घर",
+        "सफ़र",
+        "gaadi",
+        "khet",
+        "ghar",
+        "safar",
+        "gravel"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mrs. St. Clair welcomes Holmes and Watson into the dining room and asks Holmes if her husband Neville is alive.",
+      "keywords": [
+        "room",
+        "welcome",
+        "husband",
+        "alive",
+        "कमरा",
+        "स्वागत",
+        "पति",
+        "जीवित",
+        "kamra",
+        "swagat",
+        "pati",
+        "jeevit",
+        "supper"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mrs. St. Clair shows Holmes a letter from her husband Neville and Holmes examines the envelope and writing.",
+      "keywords": [
+        "letter",
+        "envelope",
+        "writing",
+        "shows",
+        "पत्र",
+        "लिफाफा",
+        "लिखाई",
+        "दिखाती",
+        "patra",
+        "lifafa",
+        "likhai",
+        "dikhati"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes reads the letter and questions Mrs. St. Clair about the details of her husband's disappearance and the signet ring.",
+      "keywords": [
+        "reads",
+        "ring",
+        "disappearance",
+        "details",
+        "पढ़ता",
+        "अंगूठी",
+        "गायबी",
+        "विवरण",
+        "padhta",
+        "anguthi",
+        "gayabi",
+        "vivaran"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes questions Mrs. St. Clair about her husband's last moments in Swandam Lane before they plan to have supper.",
+      "keywords": [
+        "supper",
+        "lane",
+        "moments",
+        "questions",
+        "रात का खाना",
+        "गली",
+        "पल",
+        "पूछता",
+        "raat ka khana",
+        "gali",
+        "pal",
+        "poochta",
+        "stairs"
+      ]
+    }
+  ]
+}

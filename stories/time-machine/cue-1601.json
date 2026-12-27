@@ -1,0 +1,101 @@
+{
+  "last": {
+    "hi": "Solid to the touch—for I put out my hand and felt the rail of it—and with brown spots and smears upon the ivory, and bits of grass and moss upon the lower parts, and one rail bent awry.",
+    "en": "Solid to the touch—for I put out my hand and felt the rail of it—and with brown spots and smears upon the ivory, and bits of grass and moss upon the lower parts, and one rail bent awry."
+  },
+  "start": {
+    "en": "So there’s this guy with a time machine, and…",
+    "hi": "तो एक आदमी है जिसके पास टाइम मशीन है, और…"
+  },
+  "question": {
+    "en": "What object did you hide when a guest visited your home?",
+    "hi": "जब कोई मेहमान घर आया था, तब आप ने कौन सी चीज़ छिपा दी थी?"
+  },
+  "names": [
+    "Time Traveller",
+    "समय यात्री",
+    "Medical Man",
+    "डॉक्टर",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Editor",
+    "संपादक",
+    "Journalist",
+    "पत्रकार"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller tells the group that his story is incredible and asks for their opinion.",
+      "keywords": [
+        "opinion",
+        "incredible",
+        "story",
+        "group",
+        "राय",
+        "अविश्वसनीय",
+        "कहानी",
+        "समूह",
+        "raay",
+        "avishwasneey",
+        "kahani",
+        "samuh",
+        "room"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller taps his pipe and the group reacts while he looks for matches.",
+      "keywords": [
+        "pipe",
+        "matches",
+        "tapping",
+        "reacting",
+        "पाइप",
+        "माचिस",
+        "टैप",
+        "प्रतिक्रिया",
+        "paip",
+        "maachis",
+        "taip",
+        "pratikriya"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Medical Man examines flowers and asks the Time Traveller where he got them.",
+      "keywords": [
+        "flowers",
+        "examines",
+        "medical",
+        "man",
+        "फूल",
+        "जांच",
+        "चिकित्सक",
+        "कहाँ",
+        "phool",
+        "jaanch",
+        "chikitsak",
+        "kahan"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller searches for his machine and the group follows him into the corridor.",
+      "keywords": [
+        "machine",
+        "searches",
+        "corridor",
+        "follows",
+        "मशीन",
+        "खोज",
+        "गलियारा",
+        "पीछा",
+        "khoj",
+        "galiyaara",
+        "peechha",
+        "lamp"
+      ]
+    }
+  ]
+}

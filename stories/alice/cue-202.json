@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "Alice led the way, and the whole party swam to the shore.",
+    "en": "Alice led the way, and the whole party swam to the shore."
+  },
+  "start": {
+    "en": "So this girl gets really tiny and then…",
+    "hi": "तो यह लड़की बहुत छोटी हो जाती है और फिर…"
+  },
+  "question": {
+    "en": "What object did you look for when you were lost?",
+    "hi": "जब आप खो गए थे, तो आप क्या ढूँढ रहे थे?"
+  },
+  "names": ["Alice", "एलिस", "Mouse", "चूहा", "White Rabbit", "सफ़ेद ख़रगोश", "Dinah", "डाइना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice shrinks to two feet and tries to reach the garden through a closed door.",
+      "keywords": [
+        "door",
+        "garden",
+        "shrink",
+        "reach",
+        "दरवाज़ा",
+        "बगीचा",
+        "छोटा",
+        "पहुँचना",
+        "darwaza",
+        "bageecha",
+        "chhota",
+        "pahunchna"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice falls into the pool of tears and finds a small mouse also swimming there.",
+      "keywords": [
+        "tears",
+        "pool",
+        "swim",
+        "mouse",
+        "आँसू",
+        "तालाब",
+        "तैरना",
+        "चूहा",
+        "aansoo",
+        "talaab",
+        "tairna",
+        "chooha",
+        "fan"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice tries to speak to the mouse in Latin and then in French to ask for the way out.",
+      "keywords": [
+        "speak",
+        "latin",
+        "french",
+        "way",
+        "बोलना",
+        "लैटिन",
+        "फ्रेंच",
+        "रास्ता",
+        "bolna",
+        "raasta",
+        "grammar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice mentions her cat Dinah and the mouse angrily protests against cats.",
+      "keywords": [
+        "cat",
+        "protest",
+        "angry",
+        "mention",
+        "बिल्ली",
+        "विरोध",
+        "गुस्सा",
+        "बतलाना",
+        "billi",
+        "virodh",
+        "gussa",
+        "batlana",
+        "fire"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice asks about dogs and the mouse swims away before agreeing to lead them to shore.",
+      "keywords": [
+        "dog",
+        "shore",
+        "lead",
+        "agree",
+        "कुत्ता",
+        "किनारा",
+        "ले जाना",
+        "सहमति",
+        "kutta",
+        "kinaara",
+        "le jaana",
+        "sahmati",
+        "terrier"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "I paced up and down the room, humming a tune under my breath to keep up my spirits and feeling that I was thoroughly earning my fifty-guinea fee.",
+    "en": "I paced up and down the room, humming a tune under my breath to keep up my spirits and feeling that I was thoroughly earning my fifty-guinea fee."
+  },
+  "start": {
+    "en": "So there was this engineer who got a…",
+    "hi": "तो एक इंजीनियर था जिसे एक…"
+  },
+  "question": {
+    "en": "What object did you see when you first walked into an unknown room?",
+    "hi": "आप जब किसी अनजान कमरे में पहली बार गए तो आपने कौन सी चीज़ देखी थी?"
+  },
+  "names": [
+    "Colonel Openshaw",
+    "कर्नल ओपनशॉ",
+    "Lysander Stark",
+    "लायसैंडर स्टार्क",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Hatherley",
+    "हैदरली"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Colonel Openshaw tells Hatherley about a secret fuller's-earth deposit and a broken hydraulic press at Eyford.",
+      "keywords": [
+        "earth",
+        "press",
+        "eyford",
+        "deposit",
+        "मिट्टी",
+        "प्रेस",
+        "एयफोर्ड",
+        "जमाव",
+        "mitti",
+        "jamaav",
+        "hydraulic"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Hatherley agrees to meet at Eyford and then travels to Paddington to start his journey.",
+      "keywords": [
+        "train",
+        "paddington",
+        "reading",
+        "journey",
+        "ट्रेन",
+        "पैडिंगटन",
+        "रीडिंग",
+        "यात्रा",
+        "yatra",
+        "supper"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Hatherley changes trains at Reading and is met by a man who hurries him into a one-horse carriage.",
+      "keywords": [
+        "carriage",
+        "reading",
+        "hurry",
+        "horse",
+        "बग्घी",
+        "रीडिंग",
+        "जल्दबाजी",
+        "घोड़ा",
+        "bagghi",
+        "jaldbaazi",
+        "ghoda",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Colonel Stark drives Hatherley in a carriage and then leads him into a dark house where a woman appears with a lamp.",
+      "keywords": [
+        "carriage",
+        "stark",
+        "dark",
+        "lamp",
+        "बग्घी",
+        "अंधेरा",
+        "दीपक",
+        "चालक",
+        "bagghi",
+        "andhera",
+        "deepak",
+        "chaalak"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Stark leaves Hatherley alone in a room with German books and barred windows while Hatherley paces and feels uneasy.",
+      "keywords": [
+        "books",
+        "windows",
+        "room",
+        "pace",
+        "किताबें",
+        "खिड़कियाँ",
+        "कमरा",
+        "टहलना",
+        "kitaben",
+        "khidkiyan",
+        "kamra",
+        "tahallna",
+        "table"
+      ]
+    }
+  ]
+}

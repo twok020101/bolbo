@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "One singular point which struck her quick feminine eye was that although he wore some dark coat, such as he had started to town in, he had on neither collar nor necktie.",
+    "en": "One singular point which struck her quick feminine eye was that although he wore some dark coat, such as he had started to town in, he had on neither collar nor necktie."
+  },
+  "start": {
+    "en": "So there’s this old man in a den…",
+    "hi": "तो एक अफीम के अड्डे में एक बूढ़ा…"
+  },
+  "question": {
+    "en": "What object did you hide to play a trick?",
+    "hi": "आपने घर में मज़ाक के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": [
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "John Openshaw",
+    "जॉन ओपनशॉ",
+    "Lascar",
+    "लास्कर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes disguises himself as an old man in an opium den to meet Dr. Watson.",
+      "keywords": [
+        "pipe",
+        "den",
+        "disguise",
+        "smoke",
+        "पाइप",
+        "अफीम",
+        "भेष",
+        "धुआं",
+        "afeem",
+        "bhesh",
+        "dhuaan",
+        "skirt"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Watson sends Whitney home in a cab and walks with Sherlock Holmes after leaving the opium den.",
+      "keywords": [
+        "cab",
+        "street",
+        "walk",
+        "night",
+        "कैब",
+        "सड़क",
+        "चलना",
+        "रात",
+        "sadak",
+        "chalna",
+        "raat",
+        "note"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes and Dr. Watson drive in a dog-cart to Lee, Kent to investigate Neville St. Clair's disappearance.",
+      "keywords": [
+        "cart",
+        "kent",
+        "drive",
+        "search",
+        "गाड़ी",
+        "केंट",
+        "यात्रा",
+        "खोज",
+        "gaadi",
+        "yatra",
+        "khoj",
+        "whip"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes tells Dr. Watson the background details of Neville St. Clair's life and habits while they drive.",
+      "keywords": [
+        "story",
+        "window",
+        "habits",
+        "details",
+        "कहानी",
+        "खिड़की",
+        "आदतें",
+        "विवरण",
+        "kahani",
+        "khidki",
+        "aadatein",
+        "vivaran",
+        "pipe"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Sherlock Holmes explains to Dr. Watson how Mrs. St. Clair saw her husband vanish from a second-floor window in Swandam Lane.",
+      "keywords": [
+        "vanish",
+        "second",
+        "floor",
+        "lane",
+        "गायब",
+        "दूसरी",
+        "मंजिल",
+        "गली",
+        "gayab",
+        "doosri",
+        "manjil",
+        "gali",
+        "packet"
+      ]
+    }
+  ]
+}

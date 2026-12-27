@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "‘You shall not have a farthing from me,’ I cried, on which he bowed and left the room without another word.",
+    "en": "‘You shall not have a farthing from me,’ I cried, on which he bowed and left the room without another word."
+  },
+  "start": {
+    "en": "So there’s this guy who brings a jewel case…",
+    "hi": "तो एक आदमी है जो एक जूल केस लेकर घर आया…"
+  },
+  "question": {
+    "en": "What was the first object you hid from your parents?",
+    "hi": "आप ने अपने माता-पिता से सबसे पहले कौन सी चीज़ छुपाई थी?"
+  },
+  "names": [
+    "Arthur",
+    "आर्थर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Mary",
+    "मिस मैरी",
+    "Pa",
+    "पा",
+    "Sir George",
+    "सर जॉर्ज"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The man carries a jewel case to his house and locks it in a bureau after warning Holmes about a servant.",
+      "keywords": [
+        "jewel",
+        "case",
+        "bureau",
+        "lock",
+        "जवाहरात",
+        "बक्सा",
+        "अलमारी",
+        "ताला",
+        "jawharaat",
+        "baksa",
+        "almaari",
+        "taala"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The man tells Holmes that his son Arthur is wild and influenced by Sir George Burnwell.",
+      "keywords": [
+        "son",
+        "wild",
+        "sir",
+        "burnwell",
+        "बेटा",
+        "आवारा",
+        "सर",
+        "बर्नवेल",
+        "beta",
+        "aawara",
+        "allowance"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The man describes Sir George Burnwell as a brilliant but untrustworthy man who fascinates his son.",
+      "keywords": [
+        "brilliant",
+        "untrustworthy",
+        "fascinates",
+        "son",
+        "मेधावी",
+        "अविश्वासी",
+        "आकर्षित",
+        "पुत्र",
+        "medhaavi",
+        "avishvaasi",
+        "aakarshit",
+        "putra",
+        "character"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The man describes his adopted niece Mary and mentions that Arthur and Mary wanted to see the coronet.",
+      "keywords": [
+        "niece",
+        "adopted",
+        "coronet",
+        "wanted",
+        "भतीजी",
+        "गोद",
+        "मुकुट",
+        "चाहा",
+        "bhatiji",
+        "god",
+        "mukut",
+        "chaaha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Arthur asks for two hundred pounds and the man refuses after Arthur mentions the bureau key.",
+      "keywords": [
+        "hundred",
+        "asks",
+        "refuses",
+        "सौ",
+        "पाउंड",
+        "मांगता",
+        "मना",
+        "sau",
+        "pound",
+        "maangta",
+        "mana",
+        "key"
+      ]
+    }
+  ]
+}

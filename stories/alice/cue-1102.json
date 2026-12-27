@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "Imagine her surprise, when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”",
+    "en": "Imagine her surprise, when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”"
+  },
+  "start": {
+    "en": "So there’s this court scene where everyone is…",
+    "hi": "तो इस कोर्ट वाले सीन में सब लोग…"
+  },
+  "question": {
+    "en": "What object did you hide when you were scared of getting scolded?",
+    "hi": "जब आप डांट से डरते थे, तो आपने कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Hatter", "हैटर", "King", "किंग", "Dormouse", "डॉर्मूस", "Alice", "एलिस", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice grows larger in the court and the Dormouse complains while the Queen orders a list of singers.",
+      "keywords": [
+        "court",
+        "grows",
+        "larger",
+        "complains",
+        "दरबार",
+        "बढ़ती",
+        "बड़ी",
+        "शिकायत",
+        "darbar",
+        "badhti",
+        "badi",
+        "shikayat",
+        "shoes"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The King demands evidence from the trembling Hatter who mentions the March Hare and the Dormouse.",
+      "keywords": [
+        "demands",
+        "evidence",
+        "trembling",
+        "mentions",
+        "मांगता",
+        "सबूत",
+        "कांपता",
+        "ज़िक्र",
+        "mangta",
+        "saboot",
+        "kaampata",
+        "zikr",
+        "teacup"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The King threatens to execute the Hatter for forgetting what the Dormouse said and a guinea-pig is suppressed.",
+      "keywords": [
+        "execute",
+        "threatens",
+        "forgetting",
+        "suppressed",
+        "मारने",
+        "धमकी",
+        "भूल",
+        "दबा",
+        "maarne",
+        "dhamki",
+        "bhool",
+        "daba",
+        "canvas",
+        "bag"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The King lets the Hatter leave and the cook enters carrying a pepper-box while the White Rabbit advises the King.",
+      "keywords": [
+        "leaves",
+        "cook",
+        "advises",
+        "जाता",
+        "रसोइया",
+        "काली",
+        "सलाह",
+        "jaata",
+        "rasoiya",
+        "kaali",
+        "salaah",
+        "pepper",
+        "box"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The King cross-examines the cook about tarts while the Queen shrieks at the Dormouse and Alice is called as the next witness.",
+      "keywords": [
+        "cross examines",
+        "shrieks",
+        "witness",
+        "पूछताछ",
+        "टार्ट",
+        "चीखती",
+        "गवाह",
+        "poochhtaachh",
+        "tart",
+        "cheekhti",
+        "gawah",
+        "whiskers"
+      ]
+    }
+  ]
+}

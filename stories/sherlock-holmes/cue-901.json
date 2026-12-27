@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "I rushed upstairs, explained the matter shortly to my wife, and in five minutes was inside a hansom, driving with my new acquaintance to Baker Street.",
+    "en": "I rushed upstairs, explained the matter shortly to my wife, and in five minutes was inside a hansom, driving with my new acquaintance to Baker Street."
+  },
+  "start": {
+    "en": "So there’s this doctor who finds a young man…",
+    "hi": "तो एक डॉक्टर है जो एक जवान आदमी को पाता है…"
+  },
+  "question": {
+    "en": "What object did you use to cover a cut on your finger at home?",
+    "hi": "आप घर पर अपनी उंगली के कट को ढकने के लिए कौन सी चीज़ इस्तेमाल करते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Hatherley",
+    "हैदरली",
+    "King of Bohemia",
+    "बोहेमिया का राजा",
+    "Colonel Openshaw",
+    "कर्नल ओपनशॉ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Dr Watson introduces two cases to Sherlock Holmes in the summer of 1889.",
+      "keywords": [
+        "cases",
+        "summer",
+        "introduces",
+        "holmes",
+        "मामले",
+        "गर्मियों",
+        "परिचय",
+        "जासूस",
+        "mamle",
+        "garmiyon",
+        "parichay",
+        "jasus",
+        "newspapers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr Watson finds a pale young man with a bloody hand in his consulting room.",
+      "keywords": [
+        "consulting",
+        "bloody",
+        "hand",
+        "young",
+        "कमरा",
+        "खून",
+        "हाथ",
+        "युवक",
+        "kamra",
+        "khoon",
+        "haath",
+        "yuvak",
+        "books"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mr Hatherley tells Dr Watson about a serious accident and laughs hysterically.",
+      "keywords": [
+        "accident",
+        "laughs",
+        "hysterically",
+        "serious",
+        "दुर्घटना",
+        "हंसता",
+        "पागलपन",
+        "गंभीर",
+        "durghatna",
+        "hansta",
+        "pagalpan",
+        "gambhir",
+        "card"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Dr Watson dresses a terrible wound on Hatherley's missing thumb with bandages.",
+      "keywords": [
+        "bandages",
+        "wound",
+        "thumb",
+        "missing",
+        "पट्टी",
+        "घाव",
+        "अंगूठा",
+        "गायब",
+        "patti",
+        "ghaav",
+        "angutha",
+        "gayab",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr Watson and Hatherley take a cab to visit Sherlock Holmes together.",
+      "keywords": [
+        "cab",
+        "visit",
+        "together",
+        "dresses",
+        "कैब",
+        "मिलकर",
+        "जाना",
+        "कपड़े",
+        "milkar",
+        "jaana",
+        "kapde"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "I don’t think anyone else had noticed his lameness.",
+    "en": "I don’t think anyone else had noticed his lameness."
+  },
+  "start": {
+    "en": "So there was this dinner party on a Thursday…",
+    "hi": "तो गुरुवार की इस डिनर पार्टी में…"
+  },
+  "question": {
+    "en": "What object did you see when someone got hurt at your home?",
+    "hi": "आप के घर में जब कोई घायल हुआ तो आपने कौन सी चीज़ देखी थी?"
+  },
+  "names": [
+    "Time Traveller",
+    "समय यात्री",
+    "Editor",
+    "संपादक",
+    "Medical Man",
+    "डॉक्टर",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Filby",
+    "फ़िल्बी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and others discuss their doubts about the Time Traveller before a Thursday dinner.",
+      "keywords": [
+        "dinner",
+        "doubts",
+        "guests",
+        "thursday",
+        "रातभोज",
+        "संदेह",
+        "अतिथि",
+        "गुरुवार",
+        "ratbhoj",
+        "sandeh",
+        "atithi",
+        "guruvar",
+        "time",
+        "machine"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator meets the Medical Man and later finds men waiting for the Time Traveller at his house.",
+      "keywords": [
+        "house",
+        "medical",
+        "waiting",
+        "visitors",
+        "घर",
+        "चिकित्सक",
+        "प्रतीक्षा",
+        "आगंतुक",
+        "ghar",
+        "chikitsak",
+        "pratiksha",
+        "agantuk",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The men at dinner speculate about the Time Traveller until he suddenly appears at the door.",
+      "keywords": [
+        "door",
+        "speculation",
+        "sudden",
+        "arrival",
+        "दरवाजा",
+        "अनुमान",
+        "अचानक",
+        "आगमन",
+        "darwaja",
+        "anuman",
+        "achanak",
+        "aagman"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller enters looking injured and exhausted and drinks champagne at the table.",
+      "keywords": [
+        "injured",
+        "exhausted",
+        "champagne",
+        "table",
+        "घायल",
+        "थका",
+        "शैंपेन",
+        "मेज",
+        "ghayal",
+        "thaka",
+        "mej",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller leaves the table to go upstairs while the guests wonder about his strange condition.",
+      "keywords": [
+        "upstairs",
+        "condition",
+        "wonder",
+        "strange",
+        "ऊपर",
+        "स्थिति",
+        "आश्चर्य",
+        "अजीब",
+        "upar",
+        "sthiti",
+        "aashcharya",
+        "ajeeb",
+        "socks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "thing",
+        "picture": "thing-coral-reef",
+        "x": 30,
+        "y": 18,
+        "h": 36,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "thing",
+        "picture": "thing-time-machine",
+        "x": 30,
+        "y": 18,
+        "h": 36,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "thing",
+        "picture": "thing-white-flowers",
+        "x": 30,
+        "y": 18,
+        "h": 36,
+        "enter": "drop",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "answer": [],
+  "hint": "thing-coral-reef",
+  "art": {}
+}

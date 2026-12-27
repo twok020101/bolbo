@@ -1,0 +1,79 @@
+{
+  "last": {
+    "hi": "They had never impressed me as being very strong, and I hoped to find my bar of iron not altogether inadequate for the work.",
+    "en": "They had never impressed me as being very strong, and I hoped to find my bar of iron not altogether inadequate for the work."
+  },
+  "start": {
+    "en": "So there’s this guy exploring a strange place and…",
+    "hi": "तो एक आदमी एक अजीब जगह में घूम रहा है और…"
+  },
+  "question": {
+    "en": "What object did you find in your own old school bag?",
+    "hi": "आप ने अपने पुराने स्कूल बैग में कौन सी चीज़ पाई थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller finds camphor in a sealed jar and puts it in his pocket.",
+      "keywords": ["jar", "camphor", "pocket", "sealed", "जार", "कपूर", "जेब", "बंद", "kapoor", "jeb", "band"]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller leaves a gallery after writing his name on a steatite monster.",
+      "keywords": [
+        "gallery",
+        "name",
+        "steatite",
+        "monster",
+        "दीर्घा",
+        "नाम",
+        "पत्थर",
+        "मूर्ति",
+        "deergha",
+        "naam",
+        "patthar",
+        "moorti"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller smashes a case and waits in vain for an explosion in a side gallery.",
+      "keywords": [
+        "case",
+        "smashes",
+        "explosion",
+        "side",
+        "पेटिका",
+        "तोड़ता",
+        "विस्फोट",
+        "पार्श्व",
+        "petika",
+        "todta",
+        "visphot",
+        "paarshva",
+        "dynamite",
+        "cartridges"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller plans to pass the night in an open court with fruit-trees and a fire.",
+      "keywords": [
+        "court",
+        "fire",
+        "night",
+        "आंगन",
+        "फल",
+        "आग",
+        "रात",
+        "aangan",
+        "phal",
+        "aag",
+        "raat",
+        "fruit",
+        "trees"
+      ]
+    }
+  ]
+}

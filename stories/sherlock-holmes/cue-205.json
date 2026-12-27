@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "Suddenly my eyes caught the glint of a light.",
+    "en": "Suddenly my eyes caught the glint of a light."
+  },
+  "start": {
+    "en": "So there’s this plan to catch some thieves…",
+    "hi": "तो ये लोग रात में कुछ चोरों को पकड़ने की योजना बना रहे हैं…"
+  },
+  "question": {
+    "en": "What object did you hide under your bed when you were scared?",
+    "hi": "जब आप डरे हुए थे, तो आपने अपने बिस्तर के नीचे कौन सी वस्तु छिपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Merryweather",
+    "मेरीवेदर",
+    "Jones",
+    "जोन्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Watson drives home and then goes to Baker Street to find Holmes with Jones and Merryweather before they set out on a nocturnal expedition.",
+      "keywords": [
+        "carriage",
+        "street",
+        "night",
+        "meeting",
+        "गाड़ी",
+        "सड़क",
+        "रात",
+        "मिलना",
+        "gaadi",
+        "sadak",
+        "raat",
+        "milna",
+        "pea",
+        "jacket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Jones and Merryweather talk with Holmes about catching John Clay while Watson listens in the hansom cab.",
+      "keywords": [
+        "cab",
+        "thief",
+        "discussion",
+        "listening",
+        "बग्घी",
+        "चोर",
+        "बातचीत",
+        "सुनना",
+        "bagghi",
+        "chor",
+        "baatchit",
+        "sunna",
+        "hansom"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes, Watson, Jones, and Merryweather travel to a bank cellar and enter a dark vault through a side door.",
+      "keywords": [
+        "cellar",
+        "vault",
+        "door",
+        "traveling",
+        "तहखाना",
+        "तिजोरी",
+        "दरवाज़ा",
+        "यात्रा",
+        "tahkhana",
+        "tijori",
+        "darwaza",
+        "yatra",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes examines the cellar floor while Merryweather explains the bank gold and they plan to wait in darkness.",
+      "keywords": [
+        "floor",
+        "gold",
+        "darkness",
+        "explaining",
+        "फर्श",
+        "सोना",
+        "अंधेरा",
+        "समझाना",
+        "farsh",
+        "sona",
+        "andhera",
+        "samjhana",
+        "case"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes hides the group in darkness inside the vault and they wait silently for the criminals to arrive.",
+      "keywords": [
+        "hiding",
+        "silence",
+        "waiting",
+        "criminals",
+        "छिपाना",
+        "शांति",
+        "प्रतीक्षा",
+        "अपराधी",
+        "chhipana",
+        "shanti",
+        "pratiksha",
+        "apradhi"
+      ]
+    }
+  ]
+}

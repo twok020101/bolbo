@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "“That’s enough about lessons,” the Gryphon interrupted in a very decided tone: “tell her something about the games now.”",
+    "en": "“That’s enough about lessons,” the Gryphon interrupted in a very decided tone: “tell her something about the games now.”"
+  },
+  "start": {
+    "en": "So there was this funny sea school…",
+    "hi": "तो एक अजीब सी समंदर की स्कूल थी…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid a strict teacher?",
+    "hi": "आप ने किसी सख्त टीचर से बचने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Gryphon", "ग्रिफ़िन", "Tortoise", "कछुआ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Mock Turtle tells Alice and the Gryphon his history of being a real Turtle at school in the sea.",
+      "keywords": [
+        "school",
+        "sea",
+        "history",
+        "turtle",
+        "स्कूल",
+        "समुद्र",
+        "इतिहास",
+        "कछुआ",
+        "samudra",
+        "itihas",
+        "kachhua",
+        "tears"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice asks why the Mock Turtle called the old master Tortoise and the Mock Turtle gets angry.",
+      "keywords": [
+        "angry",
+        "master",
+        "tortoise",
+        "called",
+        "गुस्सा",
+        "मालिक",
+        "कछुआ",
+        "बुलाया",
+        "gussa",
+        "malik",
+        "kachhua",
+        "bulaya",
+        "bill"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice and the Mock Turtle discuss the school subjects like French music and washing at the sea school.",
+      "keywords": [
+        "subjects",
+        "music",
+        "washing",
+        "french",
+        "विषय",
+        "संगीत",
+        "धोना",
+        "फ्रेंच",
+        "vishay",
+        "sangeet",
+        "dhona",
+        "flappers"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Gryphon explains uglifying to Alice and the Mock Turtle describes the Drawling master conger-eel.",
+      "keywords": [
+        "uglifying",
+        "drawling",
+        "conger eel",
+        "explains",
+        "बदसूरत",
+        "रेंगना",
+        "ईल",
+        "समझाता",
+        "badsurat",
+        "rengna",
+        "eel",
+        "samjhata",
+        "paws"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice asks about lesson hours and the Mock Turtle and Gryphon discuss the Classics master crab and games.",
+      "keywords": [
+        "hours",
+        "classics",
+        "crab",
+        "games",
+        "घंटे",
+        "क्लासिक्स",
+        "केकड़ा",
+        "खेल",
+        "ghante",
+        "kekda",
+        "khel"
+      ]
+    }
+  ]
+}

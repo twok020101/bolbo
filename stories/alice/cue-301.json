@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "Alice thought the whole thing very absurd, but they all looked so grave that she did not dare to laugh; and, as she could not think of anything to say, she simply bowed, and took the thimble, looking as solemn as she could.",
+    "en": "Alice thought the whole thing very absurd, but they all looked so grave that she did not dare to laugh; and, as she could not think of anything to say, she simply bowed, and took the thimble, looking as solemn as she could."
+  },
+  "start": {
+    "en": "So the Dodo had this really funny idea, and…",
+    "hi": "तो डोडो के मन में एक बहुत ही अजीब सा खयाल आया, और…"
+  },
+  "question": {
+    "en": "What object did you use to mark your spot in a game at home?",
+    "hi": "आप ने घर पर किसी खेल में अपनी जगह पक्की करने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+  },
+  "names": ["Dodo", "डोडो", "Alice", "एलिस", "Mouse", "चूहा", "Lory", "लोरी", "Morcar", "मोर्कार"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice and the Lory argue about age while the Mouse calls everyone to sit in a ring to get dry.",
+      "keywords": [
+        "ring",
+        "dry",
+        "argue",
+        "mouse",
+        "गोल",
+        "सूखना",
+        "बहस",
+        "चूहा",
+        "gol",
+        "sookhna",
+        "bahas",
+        "chooha"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Mouse reads a history about William the Conqueror while the Lory and Duck interrupt with questions.",
+      "keywords": [
+        "history",
+        "questions",
+        "interrupt",
+        "conqueror",
+        "इतिहास",
+        "सवाल",
+        "बीच",
+        "विजेता",
+        "itihas",
+        "sawal",
+        "beech",
+        "vijeta",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Dodo proposes a Caucus-race to dry everyone while Alice says she is still wet and the Eaglet mocks the Dodo.",
+      "keywords": [
+        "propose",
+        "race",
+        "wet",
+        "mock",
+        "प्रस्ताव",
+        "दौड़",
+        "गीला",
+        "मज़ाक",
+        "prastav",
+        "daud",
+        "geela",
+        "mazak",
+        "course"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Dodo explains the Caucus-race by having everyone run in a circle until they are dry and then declaring that everyone won.",
+      "keywords": [
+        "circle",
+        "run",
+        "dry",
+        "declare",
+        "गोला",
+        "दौड़ना",
+        "सूखा",
+        "घोषणा",
+        "gola",
+        "daudna",
+        "sukha",
+        "ghoshna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice gives comfits and her thimble as prizes after the Dodo points to her as the prize giver.",
+      "keywords": [
+        "prizes",
+        "comfits",
+        "thimble",
+        "points",
+        "इनाम",
+        "मिठाइयाँ",
+        "अंगूठी",
+        "इशारा",
+        "inaam",
+        "mithaiyan",
+        "angoothi",
+        "ishara",
+        "box"
+      ]
+    }
+  ]
+}

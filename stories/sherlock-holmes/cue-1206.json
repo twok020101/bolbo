@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "“At that hour we shall be with you, and it will not be long before we solve the mystery.”",
+    "en": "“At that hour we shall be with you, and it will not be long before we solve the mystery.”"
+  },
+  "start": {
+    "en": "So there was this woman running down the hall…",
+    "hi": "तो एक औरत थी जो भागते हुए हॉल में आई…"
+  },
+  "question": {
+    "en": "What did you feed a hungry pet at home?",
+    "hi": "आप घर पर किसी भूखे पालतू जानवर को क्या खिलाते थे?"
+  },
+  "names": [
+    "Miss Rucastle",
+    "मिस रुकास्टल",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Toller",
+    "टोलर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Miss Hunter",
+    "मिस हंटर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Miss Hunter runs from a locked room and collides with Mr. Rucastle in the passage.",
+      "keywords": [
+        "corridor",
+        "collision",
+        "lock",
+        "run",
+        "गलियारा",
+        "टकराव",
+        "बंद",
+        "भागना",
+        "galiyaara",
+        "takaraav",
+        "band",
+        "bhaagna",
+        "iron",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mr. Rucastle questions Miss Hunter about her fear and threatens her with a dog.",
+      "keywords": [
+        "threat",
+        "dog",
+        "question",
+        "fear",
+        "धमकी",
+        "कुत्ता",
+        "सवाल",
+        "डर",
+        "dhamki",
+        "kutta",
+        "sawal",
+        "dar",
+        "skirt"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Miss Hunter sends a wire to Holmes and returns to the house while Toller is drunk.",
+      "keywords": [
+        "wire",
+        "return",
+        "drunk",
+        "house",
+        "तार",
+        "वापसी",
+        "नशा",
+        "घर",
+        "taar",
+        "vaapasi",
+        "nasha",
+        "ghar",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes asks Miss Hunter to lock Mrs. Toller in the cellar so they can investigate.",
+      "keywords": [
+        "cellar",
+        "lock",
+        "investigate",
+        "ask",
+        "तहखाना",
+        "बंद",
+        "जांच",
+        "कहना",
+        "tahkhaana",
+        "band",
+        "jaanch",
+        "kahlna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes explains the child's cruel nature and plans to help the prisoner at seven o'clock.",
+      "keywords": [
+        "child",
+        "cruel",
+        "plan",
+        "help",
+        "बच्चा",
+        "क्रूर",
+        "योजना",
+        "मदद",
+        "bachcha",
+        "krur",
+        "yojana",
+        "madad",
+        "lock"
+      ]
+    }
+  ]
+}

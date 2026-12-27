@@ -1,0 +1,89 @@
+{
+  "last": {
+    "hi": "In a little while, however, she again heard a little pattering of footsteps in the distance, and she looked up eagerly, half hoping that the Mouse had changed his mind, and was coming back to finish his story.",
+    "en": "In a little while, however, she again heard a little pattering of footsteps in the distance, and she looked up eagerly, half hoping that the Mouse had changed his mind, and was coming back to finish his story."
+  },
+  "start": {
+    "en": "So there was this little white mouse…",
+    "hi": "तो एक छोटा सा सफेद चूहा था…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid getting scolded?",
+    "hi": "आप किस चीज़ को छिपाते थे जब आपको डांट पड़नी हो?"
+  },
+  "names": ["Alice", "एलिस", "Mouse", "चूहा", "Dinah", "डाइना", "Lory", "लोरी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice asks the Mouse to tell its history and the birds eat comfits.",
+      "keywords": [
+        "mouse",
+        "birds",
+        "comfits",
+        "recites",
+        "चूहा",
+        "पक्षी",
+        "मिठाइयाँ",
+        "सुनाता",
+        "chuhah",
+        "pakshi",
+        "mithaiyan",
+        "sunata"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Mouse recites a poem and scolds Alice for not listening.",
+      "keywords": [
+        "poem",
+        "scolds",
+        "listening",
+        "recites",
+        "कविता",
+        "डांटता",
+        "सुनता",
+        "सुनाता",
+        "kavita",
+        "dantata",
+        "sunata",
+        "knot"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice calls for the Mouse to return and describes her cat Dinah to the Lory.",
+      "keywords": [
+        "cat",
+        "returns",
+        "lory",
+        "describes",
+        "बिल्ली",
+        "वापस",
+        "तोता",
+        "बताता",
+        "billii",
+        "wapas",
+        "tota",
+        "batata"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The birds flee after hearing about Dinah and Alice cries alone until she hears footsteps.",
+      "keywords": [
+        "flee",
+        "footsteps",
+        "cries",
+        "alone",
+        "भागते",
+        "कदम",
+        "रोती",
+        "अकेली",
+        "bhagte",
+        "kadam",
+        "roti",
+        "akeli"
+      ]
+    }
+  ]
+}

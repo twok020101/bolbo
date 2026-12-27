@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "I passed round the garden without seeing anything more than random tracks, which I took to be the police; but when I got into the stable lane a very long and complex story was written in the snow in front of me.",
+    "en": "I passed round the garden without seeing anything more than random tracks, which I took to be the police; but when I got into the stable lane a very long and complex story was written in the snow in front of me."
+  },
+  "start": {
+    "en": "So there was this rich man who came…",
+    "hi": "तो एक अमीर आदमी आया जो…"
+  },
+  "question": {
+    "en": "What object did you search for when you lost your keys?",
+    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो आप क्या ढूँढते थे?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Miss Mary",
+    "मिस मैरी",
+    "Arthur",
+    "आर्थर",
+    "Miss Holder",
+    "मिस होल्डर",
+    "Sir George",
+    "सर जॉर्ज"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes returns with a boot and later has breakfast with Watson while a financier visits them.",
+      "keywords": [
+        "boot",
+        "breakfast",
+        "visitor",
+        "detective",
+        "जूता",
+        "नाश्ता",
+        "मेहमान",
+        "जासूस",
+        "joota",
+        "nashta",
+        "mehman",
+        "jasoos"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The financier Mr Holder tells Holmes that his niece Mary has left and Holmes returns the stolen gems to him.",
+      "keywords": [
+        "gems",
+        "theft",
+        "niece",
+        "return",
+        "हीरे",
+        "चोरी",
+        "भतीजी",
+        "वापस",
+        "heere",
+        "chori",
+        "bhatiji",
+        "wapas",
+        "check"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes sternly tells Mr Holder that his son Arthur is innocent and that Mary fled with Sir George Burnwell.",
+      "keywords": [
+        "innocent",
+        "fled",
+        "sir",
+        "stern",
+        "बेगुनाह",
+        "भागी",
+        "सर",
+        "सख्त",
+        "begunaah",
+        "bhaagi",
+        "sakht",
+        "apology"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes explains to Mr Holder how Arthur caught Sir George Burnwell and struggled with him over the stolen coronet.",
+      "keywords": [
+        "coronet",
+        "struggle",
+        "caught",
+        "snow",
+        "मुकुट",
+        "संघर्ष",
+        "पकड़ा",
+        "बर्फ",
+        "mukut",
+        "sangharsh",
+        "pakda",
+        "barf"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes continues explaining his snow observations to the shocked Mr Holder after the struggle.",
+      "keywords": [
+        "observations",
+        "shocked",
+        "continues",
+        "explaining",
+        "निरीक्षण",
+        "हैरान",
+        "जारी",
+        "समझाना",
+        "nirikshan",
+        "hairaan",
+        "jaari",
+        "samjhana",
+        "snow"
+      ]
+    }
+  ]
+}

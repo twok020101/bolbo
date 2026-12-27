@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "So she began nibbling at the righthand bit again, and did not venture to go near the house till she had brought herself down to nine inches high.",
+    "en": "So she began nibbling at the righthand bit again, and did not venture to go near the house till she had brought herself down to nine inches high."
+  },
+  "start": {
+    "en": "So this girl ends up with a really long neck…",
+    "hi": "तो इस लड़की की गर्दन बहुत लंबी हो गई…"
+  },
+  "question": {
+    "en": "What object did you hide when you were small?",
+    "hi": "जब आप छोटे थे, तो आपने कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Alice", "एलिस", "Pigeon", "पिज़न"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice finds her shoulders gone and a long neck, then a pigeon attacks her with wings.",
+      "keywords": [
+        "wings",
+        "neck",
+        "shoulders",
+        "pigeon",
+        "पंख",
+        "गर्दन",
+        "कंधे",
+        "कबूतर",
+        "panch",
+        "gardan",
+        "kandhe",
+        "kabootar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The pigeon screams that Alice is a serpent while Alice denies it and explains her changes.",
+      "keywords": [
+        "serpent",
+        "screams",
+        "denies",
+        "changes",
+        "सर्प",
+        "चीखता",
+        "इनकार",
+        "परिवर्तन",
+        "sarp",
+        "cheekhta",
+        "inkaar",
+        "parivartan",
+        "roots"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice tells the pigeon she is a little girl and they argue about eating eggs.",
+      "keywords": [
+        "little",
+        "girl",
+        "argue",
+        "अंडे",
+        "छोटी",
+        "लड़की",
+        "बहस",
+        "ande",
+        "chhoti",
+        "ladki",
+        "bahas",
+        "egg"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Alice nibbles mushroom pieces to shrink back to her normal size near a small house.",
+      "keywords": ["mushroom", "pieces", "nibbles", "house", "मशरूम", "टुकड़े", "निबल्स", "घर", "tukde", "ghar"]
+    },
+    {
+      "id": "scene_5",
+      "when": "Alice talks to herself and shrinks to nine inches to approach a tiny house.",
+      "keywords": [
+        "talks",
+        "herself",
+        "tiny",
+        "इंच",
+        "बात",
+        "स्वयं",
+        "छोटा",
+        "inch",
+        "baat",
+        "swayam",
+        "chhota",
+        "house"
+      ]
+    }
+  ]
+}

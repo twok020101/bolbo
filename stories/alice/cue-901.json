@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“Take your choice!”",
+    "en": "“Take your choice!”"
+  },
+  "start": {
+    "en": "So the Duchess and Alice are walking together, and…",
+    "hi": "तो डचेस और ऐलिस साथ में जा रहे हैं, और…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid a scolding?",
+    "hi": "आपने डांट से बचने के लिए कौन सी चीज़ छुपाई थी?"
+  },
+  "names": ["Alice", "एलिस", "Duchess", "डचेस", "Queen", "रानी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Duchess and Alice walk off together after the Duchess greets Alice warmly.",
+      "keywords": [
+        "walk",
+        "off",
+        "together",
+        "greet",
+        "चलना",
+        "दूर",
+        "साथ",
+        "मिलना",
+        "chalna",
+        "door",
+        "saath",
+        "milna",
+        "arm"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Duchess talks to Alice about morals while squeezing close to her side.",
+      "keywords": [
+        "squeeze",
+        "side",
+        "morals",
+        "talk",
+        "दबाना",
+        "किनारा",
+        "नैतिकता",
+        "बात",
+        "dabana",
+        "kinara",
+        "naitikta",
+        "baat",
+        "ear"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Duchess digs her chin into Alice's shoulder while discussing a flamingo and mustard.",
+      "keywords": [
+        "chin",
+        "dig",
+        "shoulder",
+        "discussing",
+        "ठोड़ी",
+        "खुदाई",
+        "कंधा",
+        "चर्चा",
+        "thodi",
+        "khudai",
+        "kandha",
+        "charcha"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Duchess agrees with Alice about mustard being a vegetable and recites a long moral.",
+      "keywords": [
+        "agrees",
+        "mustard",
+        "vegetable",
+        "recites",
+        "सहमत",
+        "सरसों",
+        "सब्जी",
+        "पाठ",
+        "sahamat",
+        "sarson",
+        "sabji",
+        "paath",
+        "mine"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Queen appears and threatens the Duchess that her head must be off soon.",
+      "keywords": [
+        "queen",
+        "threatens",
+        "head",
+        "off",
+        "रानी",
+        "धमकी",
+        "सिर",
+        "काटना",
+        "rani",
+        "dhamki",
+        "sir",
+        "kaatna",
+        "ground"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "“Beautiful, beautiful Soup!”",
+    "en": "“Beautiful, beautiful Soup!”"
+  },
+  "start": {
+    "en": "So there was this girl, and she kept…",
+    "hi": "तो एक लड़की थी, और वह बार-बार…"
+  },
+  "question": {
+    "en": "What object did you hold while trying to memorize something?",
+    "hi": "आप ने कुछ याद करते समय कौन सी चीज़ पकड़ी थी?"
+  },
+  "names": ["Gryphon", "ग्रिफ़िन", "Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Soo", "सू", "Owl", "उल्लू"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Alice tells the Gryphon and the Mock Turtle about her past adventures and repeats a poem.",
+      "keywords": [
+        "adventures",
+        "poem",
+        "gryphon",
+        "mock",
+        "साहसिक",
+        "कविता",
+        "ग्रिफ़न",
+        "कछुआ",
+        "saahasik",
+        "kavita",
+        "griffin",
+        "kachhua",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice recites a poem but changes the words and then sits with her face in her hands.",
+      "keywords": [
+        "recites",
+        "changes",
+        "hands",
+        "face",
+        "पाठ",
+        "बदलता",
+        "हाथ",
+        "चेहरा",
+        "paath",
+        "badalta",
+        "haath",
+        "chehra",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Mock Turtle asks about the poem and Alice continues reciting while mentioning the Owl and the Panther.",
+      "keywords": [
+        "mentions",
+        "owl",
+        "panther",
+        "continues",
+        "उल्लू",
+        "तेंदुआ",
+        "जारी",
+        "उल्लेख",
+        "ullu",
+        "tendua",
+        "jaari",
+        "ullekh",
+        "pie"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Mock Turtle complains and the Gryphon suggests a song instead of more recitation.",
+      "keywords": [
+        "complains",
+        "song",
+        "suggests",
+        "recitation",
+        "शिकायत",
+        "गीत",
+        "सुझाव",
+        "पाठ",
+        "shikaayat",
+        "geet",
+        "sujhaav",
+        "paath"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Mock Turtle sings about soup and the Gryphon hurries Alice away to a trial.",
+      "keywords": [
+        "sings",
+        "soup",
+        "hurries",
+        "trial",
+        "गाता",
+        "सूप",
+        "जल्दी",
+        "मुकदमा",
+        "gaata",
+        "jaldi",
+        "muqadma"
+      ]
+    }
+  ]
+}

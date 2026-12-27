@@ -1,0 +1,72 @@
+{
+  "last": {
+    "hi": "I washed, and dined, and now I am telling you the story.",
+    "en": "I washed, and dined, and now I am telling you the story."
+  },
+  "start": {
+    "en": "So the time machine finally comes to a stop…",
+    "hi": "तो टाइम मशीन आखिरकार रुकती है…"
+  },
+  "question": {
+    "en": "What object did you see when you came back home after a long trip?",
+    "hi": "जब आप घर वापस आए तो आपने कौन सी चीज़ देखी थी?"
+  },
+  "names": ["Very Young Man", "नौजवान", "Morlocks", "मोरलॉक", "Pal", "पाल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Very Young Man returns in the time machine and sees familiar laboratory walls after slowing down.",
+      "keywords": [
+        "machine",
+        "walls",
+        "laboratory",
+        "slowed",
+        "मशीन",
+        "दीवारें",
+        "प्रयोगशाला",
+        "धीमा",
+        "deewaren",
+        "prayogshala",
+        "dheema",
+        "dial"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Very Young Man stops the machine and sees Mrs. Watchett and Hillyer moving backward in the laboratory.",
+      "keywords": [
+        "machine",
+        "backward",
+        "laboratory",
+        "moving",
+        "मशीन",
+        "पीछे",
+        "प्रयोगशाला",
+        "चलना",
+        "peeche",
+        "prayogshala",
+        "chalna",
+        "bench"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Very Young Man limps through a passage and finds the Pall Mall Gazette on a table in the laboratory.",
+      "keywords": [
+        "passage",
+        "table",
+        "newspaper",
+        "limped",
+        "रास्ता",
+        "मेज",
+        "अखबार",
+        "लंगड़ाना",
+        "raasta",
+        "mej",
+        "akhbaar",
+        "langdaana",
+        "timepiece"
+      ]
+    }
+  ]
+}

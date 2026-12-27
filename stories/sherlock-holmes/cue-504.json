@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "“The body exhibited no traces of violence, and there can be no doubt that the deceased had been the victim of an unfortunate accident, which should have the effect of calling the attention of the authorities to the condition of the riverside landing-stages.’”",
+    "en": "“The body exhibited no traces of violence, and there can be no doubt that the deceased had been the victim of an unfortunate accident, which should have the effect of calling the attention of the authorities to the condition of the riverside landing-stages.’”"
+  },
+  "start": {
+    "en": "So there’s this letter that they get…",
+    "hi": "तो एक चिट्ठी आती है जो उन्हें मिलती है…"
+  },
+  "question": {
+    "en": "What was the last object you hid to keep it safe?",
+    "hi": "आप ने सुरक्षित रखने के लिए आखिरी बार कौन सी चीज़ छिपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "John Openshaw",
+    "जॉन ओपनशॉ",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Colonel Openshaw",
+    "कर्नल ओपनशॉ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson discuss the case of John Openshaw and the K.K.K. threats in their sitting room.",
+      "keywords": ["sofa", "fireplace", "tea", "pipe", "सोफा", "आग", "चाय", "पाइप", "aag", "chai"]
+    },
+    {
+      "id": "scene_2",
+      "when": "Dr. Watson and Sherlock Holmes analyze the letter K and deduce the origin of the threats against the Openshaw family.",
+      "keywords": [
+        "envelope",
+        "ink",
+        "code",
+        "magnifying",
+        "लिफाफा",
+        "स्याही",
+        "कोड",
+        "आवर्धक",
+        "lifafa",
+        "syahi",
+        "aavardhak",
+        "letter"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes and Dr. Watson deduce that the K.K.K. is a secret society and a sailing ship is used to send warnings.",
+      "keywords": [
+        "ship",
+        "sails",
+        "society",
+        "ocean",
+        "जहाज",
+        "पाल",
+        "समाज",
+        "समुद्र",
+        "jahaj",
+        "paal",
+        "samaj",
+        "samudra",
+        "book"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Sherlock Holmes reads about the Ku Klux Klan to Dr. Watson and they discuss the danger to the Openshaw family.",
+      "keywords": [
+        "book",
+        "history",
+        "fire",
+        "danger",
+        "किताब",
+        "इतिहास",
+        "आग",
+        "खतरा",
+        "kitab",
+        "itihas",
+        "aag",
+        "khatra",
+        "volume"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Dr. Watson and Sherlock Holmes read a newspaper report of John Openshaw's death by drowning near Waterloo Bridge.",
+      "keywords": [
+        "river",
+        "bridge",
+        "body",
+        "water",
+        "नदी",
+        "पुल",
+        "शव",
+        "पानी",
+        "nadi",
+        "pul",
+        "shav",
+        "paani",
+        "newspaper"
+      ]
+    }
+  ]
+}

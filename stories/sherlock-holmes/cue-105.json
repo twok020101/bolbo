@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "“Now, I wonder who the deuce that could have been.”",
+    "en": "“Now, I wonder who the deuce that could have been.”"
+  },
+  "start": {
+    "en": "So Holmes and Watson are walking back…",
+    "hi": "तो होम्स और वॉटसन वापस जा रहे हैं…"
+  },
+  "question": {
+    "en": "What object did you hide to play a prank?",
+    "hi": "आपने मज़ाक के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "King of Bohemia", "बोहेमिया का राजा", "Majesty", "मजेस्टी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes signals a fire alarm to distract a crowd while Watson throws a rocket into a room.",
+      "keywords": ["alarm", "rocket", "room", "crowd", "अलार्म", "रॉकेट", "कमरा", "भीड़", "kamra", "bheed"]
+    },
+    {
+      "id": "scene_2",
+      "when": "Holmes and Watson walk in silence and discuss the fire trick and the photograph.",
+      "keywords": [
+        "silence",
+        "photograph",
+        "trick",
+        "discuss",
+        "चुप्पी",
+        "तस्वीर",
+        "चाल",
+        "चर्चा",
+        "chuppi",
+        "tasveer",
+        "chaal",
+        "charcha",
+        "street"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Holmes explains to Watson how a fake fire made the lady rush to her jewel box.",
+      "keywords": [
+        "fake",
+        "box",
+        "rush",
+        "explain",
+        "नकली",
+        "बक्सा",
+        "भाग",
+        "समझाना",
+        "nakli",
+        "baksa",
+        "bhaag",
+        "samjhana"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes describes how the lady rushed to a photograph behind a panel during the false alarm.",
+      "keywords": [
+        "panel",
+        "photograph",
+        "rush",
+        "false",
+        "पैनल",
+        "तस्वीर",
+        "भाग",
+        "झूठा",
+        "tasveer",
+        "bhaag",
+        "jhootha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes and Watson plan to return with the King to retrieve the photograph the next morning.",
+      "keywords": [
+        "return",
+        "morning",
+        "retrieve",
+        "king",
+        "वापसी",
+        "सुबह",
+        "पाना",
+        "राजा",
+        "wapsi",
+        "subah",
+        "paana",
+        "raja",
+        "key"
+      ]
+    }
+  ]
+}

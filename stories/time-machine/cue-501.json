@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "As I went with them the memory of my confident anticipations of a profoundly grave and intellectual posterity came, with irresistible merriment, to my mind.",
+    "en": "As I went with them the memory of my confident anticipations of a profoundly grave and intellectual posterity came, with irresistible merriment, to my mind."
+  },
+  "start": {
+    "en": "So the time traveler meets these future people…",
+    "hi": "तो टाइम ट्रैवलर इन भविष्य के लोगों से मिलता है…"
+  },
+  "question": {
+    "en": "What object did you hide when you were being checked by your parents?",
+    "hi": "जब आपकी जाँच हो रही थी, तब आपने कौन सी चीज़ छिपाई थी?"
+  },
+  "names": ["Time Traveller", "समय यात्री"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller and future people meet and touch him to check he is real.",
+      "keywords": [
+        "hands",
+        "skin",
+        "contact",
+        "check",
+        "हाथ",
+        "त्वचा",
+        "स्पर्श",
+        "जांच",
+        "haath",
+        "twacha",
+        "sparsh",
+        "jaanch",
+        "tentacles"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller warns the future people and removes levers from the Time Machine.",
+      "keywords": [
+        "machine",
+        "remove",
+        "warning",
+        "लीवर",
+        "मशीन",
+        "हटाना",
+        "चेतावनी",
+        "lever",
+        "hatana",
+        "chetawani"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller points to the sun and a future person imitates thunder.",
+      "keywords": [
+        "sun",
+        "point",
+        "imitate",
+        "thunder",
+        "सूरज",
+        "इशारा",
+        "नक्कल",
+        "गड़गड़ाहट",
+        "suraj",
+        "ishara",
+        "nakal",
+        "gadgadahat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller answers a silly question and startles the future people with a thunderclap.",
+      "keywords": [
+        "question",
+        "thunderclap",
+        "startle",
+        "silly",
+        "सवाल",
+        "गरजना",
+        "चौंकना",
+        "मूर्खता",
+        "sawal",
+        "garajna",
+        "chaunkna",
+        "moorkhta",
+        "clothes"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The future people put flowers around the Time Traveller and lead him to a building.",
+      "keywords": [
+        "flowers",
+        "building",
+        "lead",
+        "circle",
+        "फूल",
+        "इमारत",
+        "ले जाना",
+        "घेरा",
+        "phool",
+        "imarat",
+        "le jaana",
+        "ghera",
+        "chain"
+      ]
+    }
+  ]
+}

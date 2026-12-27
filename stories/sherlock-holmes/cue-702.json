@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "“And, I say, Peterson, just buy a goose on your way back and leave it here with me, for we must have one to give to this gentleman in place of the one which your family is now devouring.”",
+    "en": "“And, I say, Peterson, just buy a goose on your way back and leave it here with me, for we must have one to give to this gentleman in place of the one which your family is now devouring.”"
+  },
+  "start": {
+    "en": "So there’s this detective, and he finds…",
+    "hi": "तो एक जासूस है, और उसे एक…"
+  },
+  "question": {
+    "en": "What was the first thing you searched for when you lost your keys?",
+    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो सबसे पहले क्या ढूँढा था आप?"
+  },
+  "names": [
+    "Horner",
+    "हॉर्नर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Peterson",
+    "पीटरसन",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Holmes examines a hat to deduce details about its owner's life and circumstances.",
+      "keywords": [
+        "hat",
+        "deduction",
+        "owner",
+        "life",
+        "टोपी",
+        "अनुमान",
+        "मालिक",
+        "जीवन",
+        "topi",
+        "anuman",
+        "malik",
+        "jivan"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Peterson rushes in to report that the recovered goose has returned to the apartment.",
+      "keywords": [
+        "goose",
+        "apartment",
+        "returned",
+        "rushed",
+        "हंस",
+        "अपार्टमेंट",
+        "लौटा",
+        "भागा",
+        "hans",
+        "lauta",
+        "bhaga"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Peterson shows Holmes a blue stone that his wife found inside the goose.",
+      "keywords": [
+        "stone",
+        "blue",
+        "found",
+        "inside",
+        "पत्थर",
+        "नीला",
+        "मिला",
+        "अंदर",
+        "patthar",
+        "neela",
+        "mila",
+        "andar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Holmes reads a newspaper account of the hotel robbery and Horner's arrest to Watson.",
+      "keywords": [
+        "newspaper",
+        "robbery",
+        "hotel",
+        "arrest",
+        "अखबार",
+        "डकैती",
+        "होटल",
+        "गिरफ्तारी",
+        "akhbar",
+        "dakaiti",
+        "giraftari",
+        "paper"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Holmes writes an advertisement to find Henry Baker and plans to replace the goose.",
+      "keywords": [
+        "advertisement",
+        "find",
+        "replace",
+        "plans",
+        "विज्ञापन",
+        "खोज",
+        "बदलना",
+        "योजना",
+        "vigyapan",
+        "khoj",
+        "badalna",
+        "yojana",
+        "goose"
+      ]
+    }
+  ]
+}

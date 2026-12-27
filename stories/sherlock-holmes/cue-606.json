@@ -1,0 +1,117 @@
+{
+  "last": {
+    "hi": "“I think, Watson, that if we drive to Baker Street we shall just be in time for breakfast.”",
+    "en": "“I think, Watson, that if we drive to Baker Street we shall just be in time for breakfast.”"
+  },
+  "start": {
+    "en": "So there’s this guy who dresses up as…",
+    "hi": "तो एक आदमी है जो खुद को एक…"
+  },
+  "question": {
+    "en": "What object did you hide to play a trick?",
+    "hi": "आपने कोई चालाकी करने के लिए कौन सी चीज़ छिपाई थी?"
+  },
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Lascar",
+    "लास्कर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
+    "Hugh Boone",
+    "ह्यूग बून"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes sits beside Neville St. Clair on a couch and hears his story about disguising himself as a beggar.",
+      "keywords": [
+        "couch",
+        "disguise",
+        "beggar",
+        "story",
+        "सोफा",
+        "भेष",
+        "भिखारी",
+        "कहानी",
+        "sofa",
+        "bhesh",
+        "bhikhari",
+        "kahani",
+        "plaster"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Neville St. Clair describes how he returned to begging to pay a twenty-five pound debt.",
+      "keywords": [
+        "debt",
+        "returned",
+        "begging",
+        "कर्ज",
+        "पाउंड",
+        "वापस",
+        "भीख",
+        "karz",
+        "pound",
+        "wapas",
+        "bhikh",
+        "bill"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Neville St. Clair explains that he made a lot of money begging and only the Lascar knew his secret.",
+      "keywords": [
+        "money",
+        "secret",
+        "lascar",
+        "made",
+        "पैसा",
+        "रहस्य",
+        "लास्कर",
+        "कमाई",
+        "paisa",
+        "rahasya",
+        "kamai",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Neville St. Clair throws his weighted coat out the window to escape arrest by the constables.",
+      "keywords": [
+        "window",
+        "coat",
+        "weighted",
+        "threw",
+        "खिड़की",
+        "कोट",
+        "भारी",
+        "फेंका",
+        "khidki",
+        "bhari",
+        "phenka"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Inspector Bradstreet and Holmes discuss the Lascar and Hugh Boone while Holmes plans to go to breakfast.",
+      "keywords": [
+        "inspector",
+        "breakfast",
+        "lascar",
+        "निरीक्षक",
+        "नाश्ता",
+        "लास्कर",
+        "बून",
+        "nirikshak",
+        "nashta",
+        "boon",
+        "pillows"
+      ]
+    }
+  ]
+}

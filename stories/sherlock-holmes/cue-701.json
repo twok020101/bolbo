@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“For example, how did you deduce that this man was intellectual?”",
+    "en": "“For example, how did you deduce that this man was intellectual?”"
+  },
+  "start": {
+    "en": "So there’s this detective, and his friend…",
+    "hi": "तो एक जासूस है, और उसका एक दोस्त…"
+  },
+  "question": {
+    "en": "What object did you look at closely at home?",
+    "hi": "घर पर आप किस चीज़ को ध्यान से देखते थे?"
+  },
+  "names": [
+    "Peterson",
+    "पीटरसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Irene Adler",
+    "आइरीन एडलर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sherlock Holmes and Dr. Watson meet after Christmas to discuss a found hat and goose.",
+      "keywords": [
+        "hat",
+        "goose",
+        "christmas",
+        "morning",
+        "टोपी",
+        "हंस",
+        "क्रिसमस",
+        "सुबह",
+        "topi",
+        "hans",
+        "subah"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sherlock Holmes and Dr. Watson discuss the trivial case involving Peterson and the found items.",
+      "keywords": [
+        "case",
+        "items",
+        "peterson",
+        "discussion",
+        "मामला",
+        "सामान",
+        "पीटरसन",
+        "चर्चा",
+        "mamla",
+        "saman",
+        "charcha",
+        "goose"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sherlock Holmes explains to Dr. Watson how Peterson found the hat and goose on Christmas morning.",
+      "keywords": [
+        "deduction",
+        "found",
+        "morning",
+        "details",
+        "अनुमान",
+        "मिला",
+        "सुबह",
+        "विवरण",
+        "anuman",
+        "mila",
+        "subah",
+        "vivran",
+        "card"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Dr. Watson examines the hat and asks Sherlock Holmes for his deductions about the owner.",
+      "keywords": [
+        "examines",
+        "owner",
+        "deductions",
+        "questions",
+        "जांच",
+        "मालिक",
+        "अनुमान",
+        "सवाल",
+        "jaanch",
+        "malik",
+        "anuman",
+        "sawal",
+        "lens"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Sherlock Holmes deduces details about the hat owner and Dr. Watson questions his methods.",
+      "keywords": [
+        "deduces",
+        "methods",
+        "details",
+        "questions",
+        "निष्कर्ष",
+        "तरीके",
+        "विवरण",
+        "सवाल",
+        "nishkarsh",
+        "tarike",
+        "vivran",
+        "sawal",
+        "brush"
+      ]
+    }
+  ]
+}

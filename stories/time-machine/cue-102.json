@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“Some sleight-of-hand trick or other,” said the Medical Man, and Filby tried to tell us about a conjuror he had seen at Burslem, but before he had finished his preface the Time Traveller came back, and Filby’s anecdote collapsed.",
+    "en": "“Some sleight-of-hand trick or other,” said the Medical Man, and Filby tried to tell us about a conjuror he had seen at Burslem, but before he had finished his preface the Time Traveller came back, and Filby’s anecdote collapsed."
+  },
+  "start": {
+    "en": "So I was reading this part where…",
+    "hi": "तो मैं यह हिस्सा पढ़ रहा था जहाँ…"
+  },
+  "question": {
+    "en": "What object did you use to mark your place in a book at home?",
+    "hi": "घर पर किताब में अपनी जगह बचाने के लिए आप किस चीज़ का इस्तेमाल करते थे?"
+  },
+  "names": [
+    "Time Traveller",
+    "समय यात्री",
+    "Filby",
+    "फ़िल्बी",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Medical Man",
+    "डॉक्टर",
+    "Very Young Man",
+    "नौजवान"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller and the Medical Man discuss whether humans can move freely in space and time.",
+      "keywords": [
+        "space",
+        "time",
+        "freely",
+        "move",
+        "अंतरिक्ष",
+        "समय",
+        "स्वतंत्र",
+        "चलना",
+        "antariksh",
+        "samay",
+        "swatantra",
+        "chalna",
+        "balloons"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller argues that people can move in time and describes a machine for it.",
+      "keywords": [
+        "machine",
+        "time",
+        "travel",
+        "argues",
+        "मशीन",
+        "समय",
+        "यात्रा",
+        "तर्क",
+        "samay",
+        "yatra",
+        "tark"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Filby and the Time Traveller debate the geometry of four dimensions and a time travel device.",
+      "keywords": [
+        "geometry",
+        "four",
+        "dimensions",
+        "device",
+        "ज्यामिति",
+        "चार",
+        "आयाम",
+        "उपकरण",
+        "jyamiti",
+        "char",
+        "aayam",
+        "upakaran"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The group discusses using time travel to verify history and invest in the future.",
+      "keywords": [
+        "history",
+        "future",
+        "invest",
+        "verify",
+        "इतिहास",
+        "भविष्य",
+        "निवेश",
+        "सत्यापन",
+        "itihas",
+        "bhavishya",
+        "nivesh",
+        "satyan",
+        "money"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller leaves the room to get his experiment and returns before Filby finishes speaking.",
+      "keywords": [
+        "room",
+        "experiment",
+        "returns",
+        "speaking",
+        "कमरा",
+        "प्रयोग",
+        "वापस",
+        "बोलना",
+        "kamra",
+        "prayog",
+        "wapas",
+        "bolna",
+        "slippers"
+      ]
+    }
+  ]
+}

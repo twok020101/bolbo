@@ -40,5 +40,96 @@
     "hindi": "नौजवान",
     "shape": "man",
     "looks": "a very young man with neat hair and no beard, in a new evening suit"
+  },
+  {
+    "id": "p7",
+    "latin": "Thursday",
+    "hindi": "गुरुवार",
+    "shape": "man",
+    "looks": "a man in a dark suit with a neat beard and a serious face"
+  },
+  {
+    "id": "p8",
+    "latin": "Editor",
+    "hindi": "संपादक",
+    "shape": "man",
+    "looks": "a man in a dark wool suit with a grey beard and spectacles"
+  },
+  {
+    "id": "p9",
+    "latin": "Journalist",
+    "hindi": "पत्रकार",
+    "shape": "man",
+    "looks": "a man in a tweed jacket with a pipe and a hat on his head"
+  },
+  {
+    "id": "p10",
+    "latin": "Silent Man",
+    "hindi": "मौन व्यक्ति",
+    "shape": "man",
+    "looks": "a tall figure in a long black coat with a pale face and no hat"
+  },
+  {
+    "id": "p11",
+    "latin": "Blank",
+    "hindi": "खाली",
+    "shape": "man",
+    "looks": "a young man in a brown suit with a moustache and a walking stick"
+  },
+  {
+    "id": "p12",
+    "latin": "Friday",
+    "hindi": "शुक्रवार",
+    "shape": "man",
+    "looks": "a man in a dark workshop coat with a serious face and a short beard"
+  },
+  {
+    "id": "p13",
+    "latin": "Nature",
+    "hindi": "प्रकृति",
+    "shape": "woman",
+    "looks": "a woman in a long green dress with wild untamed hair flowing down her back"
+  },
+  {
+    "id": "p14",
+    "latin": "Weena",
+    "hindi": "वीना",
+    "shape": "girl",
+    "looks": "a small child wearing a simple brown dress with loose dark hair falling to her shoulders"
+  },
+  {
+    "id": "p15",
+    "latin": "Morlocks",
+    "hindi": "मोरलॉक",
+    "shape": "old_man",
+    "looks": "pale creatures in tattered grey rags with large dark eyes and white hair"
+  },
+  {
+    "id": "p16",
+    "latin": "Fear",
+    "hindi": "डर",
+    "shape": "man",
+    "looks": "a man in a grey tweed suit with a long unkempt beard and wild eyes"
+  },
+  {
+    "id": "p17",
+    "latin": "Eloi",
+    "hindi": "एलॉय",
+    "shape": "girl",
+    "looks": "a small child with golden hair and a white linen dress with a red sash"
+  },
+  {
+    "id": "p18",
+    "latin": "Pal",
+    "hindi": "पाल",
+    "shape": "man",
+    "looks": "a tall man in a dark coat with a long beard and a serious face"
+  },
+  {
+    "id": "p19",
+    "latin": "Richardson",
+    "hindi": "रिचर्डसन",
+    "shape": "man",
+    "looks": "a man in a dark woollen suit with a thin grey beard and round spectacles"
   }
 ]

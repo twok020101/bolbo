@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "The box must have leaked before it was lost.",
+    "en": "The box must have leaked before it was lost."
+  },
+  "start": {
+    "en": "So the time traveler is in this dark place…",
+    "hi": "तो समय यात्री इस अंधेरी जगह में है…"
+  },
+  "question": {
+    "en": "What object did you look for when you lost your way at home?",
+    "hi": "आप घर पर रास्ता भटकने पर क्या चीज़ ढूँढते थे?"
+  },
+  "names": ["Weena", "वीना", "Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री", "Pal", "पाल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Time Traveller strikes Morlocks with his bar in a fire-lit space and kills one.",
+      "keywords": [
+        "bar",
+        "morlocks",
+        "fire",
+        "strikes",
+        "डंडा",
+        "दानव",
+        "आग",
+        "मारता",
+        "danda",
+        "danav",
+        "aag",
+        "maarta"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Time Traveller walks among Morlocks looking for Weena but she is gone.",
+      "keywords": [
+        "walks",
+        "search",
+        "gone",
+        "weena",
+        "टहलता",
+        "खोज",
+        "खोई",
+        "लड़की",
+        "tahalta",
+        "khoj",
+        "khoi",
+        "ladki",
+        "sky"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Time Traveller sits and watches blind Morlocks grope in the firelight all night.",
+      "keywords": [
+        "sits",
+        "watches",
+        "blind",
+        "night",
+        "बैठता",
+        "देखता",
+        "अंधा",
+        "रात",
+        "baithata",
+        "dekhta",
+        "andha",
+        "raat",
+        "smoke"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Time Traveller searches for Weena and then spots the Palace of Green Porcelain from a hillock.",
+      "keywords": [
+        "searches",
+        "spots",
+        "hillock",
+        "palace",
+        "ढूंढता",
+        "देखता",
+        "पहाड़ी",
+        "महल",
+        "dhoondhta",
+        "dekhta",
+        "pahadi",
+        "mahal",
+        "body"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Time Traveller limps across ashes toward the Time Machine and finds matches in his pocket.",
+      "keywords": [
+        "limps",
+        "ashes",
+        "machine",
+        "matches",
+        "लंगड़ाता",
+        "राख",
+        "यंत्र",
+        "माचिस",
+        "langdata",
+        "raakh",
+        "yantra",
+        "maachis"
+      ]
+    }
+  ]
+}

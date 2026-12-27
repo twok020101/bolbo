@@ -1,0 +1,92 @@
+{
+  "last": {
+    "hi": "The Cat’s head began fading away the moment he was gone, and, by the time he had come back with the Duchess, it had entirely disappeared; so the King and the executioner ran wildly up and down looking for it, while the rest of the party went back to the game.",
+    "en": "The Cat’s head began fading away the moment he was gone, and, by the time he had come back with the Duchess, it had entirely disappeared; so the King and the executioner ran wildly up and down looking for it, while the rest of the party went back to the game."
+  },
+  "start": {
+    "en": "So the King and Queen are arguing with…",
+    "hi": "तो राजा और रानी बिल्ली के साथ बहस कर रहे हैं…"
+  },
+  "question": {
+    "en": "What object did you hide to avoid getting scolded?",
+    "hi": "जब आप शरारत कर रहे थे, तो आप किस चीज़ को छिपाते थे?"
+  },
+  "names": ["Alice", "एलिस", "King", "किंग", "Queen", "रानी", "Cheshire Cat", "चेशायर बिल्ली", "Duchess", "डचेस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The King and Queen argue with Alice and the Cat about the Cat's head being removed.",
+      "keywords": [
+        "head",
+        "crown",
+        "argue",
+        "remove",
+        "सिर",
+        "मुकुट",
+        "बहस",
+        "काटना",
+        "sir",
+        "mukut",
+        "bahas",
+        "kaatna",
+        "hand"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Alice searches for her hedgehog after the game becomes too confusing to follow.",
+      "keywords": [
+        "search",
+        "hedgehog",
+        "confused",
+        "game",
+        "ढूंढना",
+        "साही",
+        "उलझन",
+        "खेल",
+        "dhoondhna",
+        "saahi",
+        "uljhan",
+        "khel",
+        "flame"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Alice returns to the Cat and finds a crowd disputing the execution with the King and Queen.",
+      "keywords": [
+        "return",
+        "crowd",
+        "disputing",
+        "execution",
+        "वापसी",
+        "भीड़",
+        "विवाद",
+        "फांसी",
+        "wapsi",
+        "bheed",
+        "vivad",
+        "phansi",
+        "arch"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The King and Queen debate the Cat's head while Alice suggests asking the Duchess about it.",
+      "keywords": [
+        "debate",
+        "duchess",
+        "suggest",
+        "head",
+        "चर्चा",
+        "डचेस",
+        "सुझाव",
+        "सिर",
+        "charcha",
+        "daches",
+        "sujhaav",
+        "sir"
+      ]
+    }
+  ]
+}
