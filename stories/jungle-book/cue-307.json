@@ -3,25 +3,29 @@
     "hi": "But that is a story for grown-ups.",
     "en": "But that is a story for grown-ups."
   },
+  "soFar": {
+    "hi": "मोगली ने शेर खान की खाल उस चट्टान पर बिछा दी जहाँ भेड़िए मिलते हैं। न भेड़ियों ने उसे अपनाया न इंसानों ने, अब वह अपने चार भाइयों के साथ रहता है।",
+    "en": "Mowgli laid Shere Khan’s skin on the rock where the wolves meet. Neither the wolves nor the people wanted him, so now he hunts alone with his four brothers."
+  },
   "start": {
-    "en": "So there’s this boy who gets cast out…",
-    "hi": "तो एक लड़का है जिसे गाँव वाले निकाल देते हैं…"
+    "en": "So this boy gets thrown out of the village…",
+    "hi": "तो इस लड़के को गाँव से निकाल दिया जाता है…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "What have you won in your life?",
+    "hi": "आपने ज़िंदगी में कौन-सी चीज़ जीती है?"
   },
   "names": [
     "Mowgli",
     "मोगली",
-    "Akela",
-    "अकेला",
-    "Pack Council",
-    "पैक काउंसिल",
     "Mother Wolf",
-    "मदर वुल्फ",
-    "Shere Khan",
-    "शेर खान"
+    "माँ भेड़िया",
+    "Bagheera",
+    "बघीरा",
+    "Pack",
+    "झुंड",
+    "Gray Brother",
+    "ग्रे ब्रदर"
   ],
   "scenes": [
     {

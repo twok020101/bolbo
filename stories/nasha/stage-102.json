@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-plate",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["plate"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-train",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["train", "ट्रेन", "train"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-luggage",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["luggage", "सामान", "saaman"],
         "by": 2.4,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-crown",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["crown"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-horse",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["horse"],
         "by": 2.4,
@@ -424,11 +424,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

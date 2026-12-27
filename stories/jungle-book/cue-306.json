@@ -3,15 +3,19 @@
     "hi": "“No, we will not hurt the village, for Messua was kind to me.”",
     "en": "“No, we will not hurt the village, for Messua was kind to me.”"
   },
+  "soFar": {
+    "hi": "बुलदेव बाघ की खाल ख़ुद रखना चाहता था, पर अकेला ने उसे रोक दिया। बुलदेव ने गाँव में कहा कि मोगली जादूगर है, और लोगों ने उस पर पत्थर फेंके।",
+    "en": "Buldeo wanted the tiger’s skin for himself, but Akela stopped him. Buldeo told the village that Mowgli is a wizard, and they threw stones at him."
+  },
   "start": {
-    "en": "So Mowgli finally takes down Shere Khan…",
-    "hi": "तो आखिरकार मोगली शेर खान को मार देता है…"
+    "en": "So Mowgli finally beats Shere Khan…",
+    "hi": "तो आख़िरकार मोगली शेर खान को हरा देता है…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What would you never sell, whatever it brought?",
+    "hi": "कौन-सी चीज़ आप किसी भी दाम पर नहीं बेचेंगे?"
   },
-  "names": ["Mowgli", "मोगली", "Buldeo", "बुलदेव", "Akela", "अकेला", "Shere Khan", "शेर खान", "Messua", "मेसुआ"],
+  "names": ["Mowgli", "मोगली", "Buldeo", "बुलदेव", "Akela", "अकेला", "villager", "गाँववाला", "Messua", "मेसुआ"],
   "scenes": [
     {
       "id": "scene_1",
@@ -72,7 +76,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Mowgli and Akela drive the buffaloes home and face a hostile village mob.",
+      "when": "Mowgli and Akela bring the buffaloes home, and the angry villagers throw stones at them.",
       "keywords": [
         "herd",
         "village",

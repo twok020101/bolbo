@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "old_man-stand",
-        "x": 60,
+        "id": "p5",
+        "picture": "animal-stand",
+        "x": 34,
         "y": 18,
-        "h": 52,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pack", "Council", "पैक", "काउंसिल"],
+        "on": ["Father", "Wolf", "पिता", "भेड़िया"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-flank",
-        "x": 37,
-        "y": 18,
+        "x": 17,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["flank"],
         "by": 2.4,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "old_man-stand",
+        "id": "p35",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pack", "Council", "पैक", "काउंसिल"],
+        "on": ["villager", "गाँववाला"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-gate",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["gate"],
         "by": 2.4,
@@ -120,11 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "p3",
-        "picture": "boy-low",
+        "id": "p35",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,15 +141,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "old_man-stand",
+        "id": "p3",
+        "picture": "boy-stand",
         "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pack", "Council", "पैक", "काउंसिल"],
+        "on": ["Mowgli", "मोगली"],
         "by": 1.2,
         "acts": [
           {
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-scars",
-        "x": 37,
-        "y": 18,
+        "x": 41,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["scars", "दाग", "daag"],
         "by": 2.4,
@@ -220,12 +220,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-rings",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-house",
+        "x": 45,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["rings"],
+        "on": ["house"],
         "by": 2.4,
         "acts": [
           {
@@ -248,11 +248,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -279,12 +279,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-bedstead",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-bed",
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["bedstead"],
+        "on": ["bed"],
         "by": 2.4,
         "acts": [
           {
@@ -317,15 +317,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p9",
-      "picture": "man_b-stand",
-      "x": 60,
+      "id": "p5",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 17,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Gray", "Brother", "ग्रे", "भाई"],
+      "on": ["Father", "Wolf", "पिता", "भेड़िया"],
       "by": 1.2,
       "acts": [
         {
@@ -336,15 +336,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p1",
-      "picture": "old_man-stand",
+      "id": "p35",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Pack", "Council", "पैक", "काउंसिल"],
+      "on": ["villager", "गाँववाला"],
       "by": 1.2,
       "acts": [
         {
@@ -364,6 +364,44 @@
       "flip": true,
       "enter": "right",
       "on": ["Messua", "मेसुआ"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p9",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Gray", "Brother", "ग्रे", "ब्रदर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 19,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Pack", "झुंड"],
       "by": 1.2,
       "acts": [
         {

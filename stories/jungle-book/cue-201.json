@@ -3,6 +3,10 @@
     "hi": "“Now for the birds.”",
     "en": "“Now for the birds.”"
   },
+  "soFar": {
+    "hi": "यह उससे पहले की बात है, जब मोगली जंगल में ही रहता था। बालू ने उसे वे गुप्त शब्द सिखाए जिनसे हर जानवर उसका दोस्त बन जाता है।",
+    "en": "This happened earlier, while Mowgli still lived in the jungle. Baloo taught him the secret words that keep him safe with every animal."
+  },
   "start": {
     "en": "So there’s this boy learning the rules…",
     "hi": "तो एक लड़का सीख रहा है जंगल के नियम…"
@@ -11,18 +15,7 @@
     "en": "What was in your school bag, apart from books?",
     "hi": "किताबों के अलावा आपके स्कूल के बैग में क्या रहता था?"
   },
-  "names": [
-    "Mowgli",
-    "मोगली",
-    "Baloo",
-    "भालू",
-    "Bagheera",
-    "बघेरा",
-    "Pack Council",
-    "पैक काउंसिल",
-    "Shere Khan",
-    "शेर खान"
-  ],
+  "names": ["Baloo", "बालू", "Mowgli", "मोगली", "Bagheera", "बघीरा"],
   "scenes": [
     {
       "id": "scene_1",

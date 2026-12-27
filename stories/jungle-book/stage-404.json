@@ -2,11 +2,28 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p13",
-        "picture": "old_man_c-low",
+        "id": "thing",
+        "picture": "thing-shoulder-bones",
+        "x": 47,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["shoulder", "bones", "कंधे", "kandhe"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p33",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 50,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "old_man_b-stand",
-        "x": 60,
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 59,
         "y": 18,
-        "h": 52,
+        "h": 19,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sea", "Vitch", "विच"],
+        "on": ["Kotick", "कोटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -40,32 +57,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-shoulder-bones",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["shoulder", "bones", "कंधे", "kandhe"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
       {
-        "id": "p13",
-        "picture": "old_man_c-stand",
+        "id": "p33",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "old_man_b-stand",
-        "x": 60,
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sea", "Vitch", "विच"],
+        "on": ["Kotick", "कोटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-pewter-watch",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pewter", "watch"],
         "by": 2.4,
@@ -121,10 +121,10 @@
     "scene_3": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
+        "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,15 +141,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "old_man_b-stand",
+        "id": "p33",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sea", "Vitch", "विच"],
+        "on": ["Kerick", "केरिक"],
         "by": 1.2,
         "acts": [
           {
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-iron-club",
-        "x": 37,
-        "y": 18,
+        "x": 40,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["iron", "club", "डंडा", "danda"],
         "by": 2.4,
@@ -180,10 +180,10 @@
     "scene_4": [
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -200,30 +200,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "old_man_b-stand",
-        "x": 60,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Sea", "Vitch", "विच"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-rock-edge",
-        "x": 37,
+        "x": 54,
+        "h": 24,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["rock", "edge"],
         "by": 2.4,
@@ -239,10 +220,10 @@
     "scene_5": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
+        "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 20,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -260,10 +241,10 @@
       },
       {
         "id": "p16",
-        "picture": "old_man_b-stand",
-        "x": 60,
+        "picture": "animal-stand",
+        "x": 47,
         "y": 18,
-        "h": 52,
+        "h": 31,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -279,12 +260,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-rocky-island",
-        "x": 37,
+        "picture": "thing-boat",
+        "x": 35,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["rocky", "island"],
+        "on": ["boat"],
         "by": 2.4,
         "acts": [
           {
@@ -298,11 +279,30 @@
   },
   "cast": [
     {
-      "id": "p13",
-      "picture": "old_man_c-stand",
+      "id": "p33",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kerick", "केरिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p13",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -318,10 +318,10 @@
     },
     {
       "id": "p16",
-      "picture": "old_man_b-stand",
-      "x": 60,
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 27,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -338,11 +338,11 @@
   ],
   "answer": [
     {
-      "id": "p13",
-      "picture": "old_man_c-stand",
+      "id": "p33",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

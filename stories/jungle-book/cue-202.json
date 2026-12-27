@@ -3,15 +3,19 @@
     "hi": "“Faugh!”",
     "en": "“Faugh!”"
   },
+  "soFar": {
+    "hi": "मोगली ने बंदरों से दोस्ती कर ली, और बालू बहुत नाराज़ है। बंदरों का न कोई क़ानून है न याददाश्त, और जंगल में कोई उनसे बात नहीं करता।",
+    "en": "Mowgli has made friends with the monkeys, and Baloo is very angry. The monkeys have no law and no memory, and nobody in the jungle speaks to them."
+  },
   "start": {
     "en": "So Mowgli gets on Bagheera’s back and then…",
-    "hi": "तो मोगली बाघेरा की पीठ पर चढ़ जाता है और फिर…"
+    "hi": "तो मोगली बघीरा की पीठ पर चढ़ जाता है और फिर…"
   },
   "question": {
-    "en": "What did you break and get scolded for?",
-    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+    "en": "What did you use for your best prank?",
+    "hi": "अपनी सबसे मज़ेदार शरारत में आपने क्या इस्तेमाल किया था?"
   },
-  "names": ["Mowgli", "मोगली", "Baloo", "भालू", "Bagheera", "बघेरा"],
+  "names": ["Mowgli", "मोगली", "Bagheera", "बघीरा", "Baloo", "बालू", "monkey", "बंदर"],
   "scenes": [
     {
       "id": "scene_1",

@@ -2,28 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-iron-ankus",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["iron", "ankus"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p21",
-        "picture": "animal-low",
+        "id": "p22",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -41,7 +24,7 @@
       },
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 60,
         "y": 18,
         "h": 43,
@@ -57,17 +40,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
-        "picture": "thing-gold-howdah",
-        "x": 29,
+        "picture": "thing-iron-ankus",
+        "x": 44,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
-        "on": ["gold", "howdah"],
+        "on": ["iron", "ankus"],
         "by": 2.4,
         "acts": [
           {
@@ -76,13 +57,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 29,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -100,10 +83,10 @@
       },
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 18,
         "y": 18,
-        "h": 15,
+        "h": 41,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -116,12 +99,29 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-crown",
+        "x": 6,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["crown"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
       {
         "id": "p22",
-        "picture": "man-stand",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -142,7 +142,7 @@
       },
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 60,
         "y": 18,
         "h": 43,
@@ -161,12 +161,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-brick-elephant-lines",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-house",
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["brick", "elephant", "lines", "लाइन", "line"],
+        "on": ["house"],
         "by": 2.4,
         "acts": [
           {
@@ -180,8 +180,8 @@
     "scene_4": [
       {
         "id": "p20",
-        "picture": "boy-act",
-        "x": 10,
+        "picture": "boy_c-act",
+        "x": 2,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-stockade",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["stockade", "बाड़ा", "baada"],
         "by": 2.4,
@@ -219,28 +219,11 @@
     ],
     "scene_5": [
       {
-        "id": "thing",
-        "picture": "thing-loose-end",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["loose", "end"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 29,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -258,10 +241,10 @@
       },
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 18,
         "y": 18,
-        "h": 15,
+        "h": 41,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -274,20 +257,37 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-loose-end",
+        "x": 6,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["loose", "end"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
   "cast": [
     {
-      "id": "p21",
-      "picture": "animal-stand",
-      "x": 55,
+      "id": "p22",
+      "picture": "man_b-stand",
+      "x": 60,
       "y": 18,
-      "h": 15,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Kala", "Nag", "काला", "नाग"],
+      "on": ["Big Toomai", "बड़ा टूमाई"],
       "by": 1.2,
       "acts": [
         {
@@ -299,7 +299,7 @@
     },
     {
       "id": "p20",
-      "picture": "boy-stand",
+      "picture": "boy_c-stand",
       "x": 60,
       "y": 18,
       "h": 43,
@@ -317,15 +317,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p22",
-      "picture": "man-stand",
-      "x": 60,
+      "id": "p21",
+      "picture": "animal_c-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Big Toomai", "बड़ा टूमाई"],
+      "on": ["Kala", "Nag", "काला", "नाग"],
       "by": 1.2,
       "acts": [
         {
@@ -338,11 +338,11 @@
   ],
   "answer": [
     {
-      "id": "p21",
-      "picture": "animal-stand",
+      "id": "p22",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

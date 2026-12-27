@@ -3,26 +3,19 @@
     "hi": "Then Mowgli went to the Council, still laughing.",
     "en": "Then Mowgli went to the Council, still laughing."
   },
+  "soFar": {
+    "hi": "मोगली गाँव के एक लड़के से आग का बर्तन छीन लाया और दिन भर उसे जलाए रखा। अकेला का शिकार चूक गया है, और आज रात भेड़ियों की बैठक है।",
+    "en": "Mowgli took a pot of fire from a boy in the village and fed it all day. Akela has missed his kill, and tonight the wolves will meet."
+  },
   "start": {
-    "en": "So there’s this kid, and he’s running…",
-    "hi": "तो एक लड़का है, और वो भाग रहा है…"
+    "en": "So there’s this boy, and he runs to steal some fire…",
+    "hi": "तो यह लड़का आग चुराने के लिए भागता है…"
   },
   "question": {
-    "en": "What do you eat on a long train journey?",
-    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
   },
-  "names": [
-    "Mowgli",
-    "मोगली",
-    "Pack Council",
-    "पैक काउंसिल",
-    "Bagheera",
-    "बघेरा",
-    "Shere Khan",
-    "शेर खान",
-    "Mother Wolf",
-    "मदर वुल्फ"
-  ],
+  "names": ["Mowgli", "मोगली", "Pack", "झुंड", "Bagheera", "बघीरा", "Akela", "अकेला", "Tabaqui", "तबाक़ी"],
   "scenes": [
     {
       "id": "scene_1",

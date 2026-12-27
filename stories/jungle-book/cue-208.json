@@ -3,15 +3,19 @@
     "hi": "“Run!”",
     "en": "“Run!”"
   },
+  "soFar": {
+    "hi": "बघीरा हारते हारते पानी में कूद गया, और बालू ने जमकर लड़ाई की। फिर काआ आया, और सारे बंदर चीख़ते हुए भाग गए।",
+    "en": "Bagheera was nearly beaten and jumped into the water, and Baloo fought hard. Then Kaa came, and all the monkeys ran away screaming."
+  },
   "start": {
     "en": "So there’s this huge fight going on…",
     "hi": "तो यहाँ एक बहुत बड़ी लड़ाई चल रही है…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
   },
-  "names": ["Bagheera", "बघेरा", "Baloo", "भालू", "Mowgli", "मोगली"],
+  "names": ["Bagheera", "बघीरा", "monkey", "बंदर", "Baloo", "बालू", "Kaa", "काआ अजगर", "Mowgli", "मोगली"],
   "scenes": [
     {
       "id": "scene_1",
@@ -71,7 +75,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Kaa strikes the crowd around Baloo with his heavy head and drives the monkeys away.",
+      "when": "Kaa strikes into the crowd around Baloo with his heavy head, and the monkeys run away.",
       "keywords": [
         "strikes",
         "head",

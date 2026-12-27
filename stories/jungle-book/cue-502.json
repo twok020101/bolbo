@@ -3,15 +3,19 @@
     "hi": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted.",
     "en": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted."
   },
+  "soFar": {
+    "hi": "बग़ीचे में रिक्की टिक्की को नाग और नगैना मिले, दो बड़े नाग। नगैना ने पीछे से हमला किया, पर वह ऐन वक़्त पर उछलकर बच गया।",
+    "en": "In the garden Rikki-tikki met Nag and Nagaina, two big cobras. Nagaina attacked him from behind, but he jumped away in time."
+  },
   "start": {
-    "en": "So there’s this mongoose, and he wakes up on a little boy’s shoulder…",
-    "hi": "तो एक नेवला है, जो एक छोटे लड़के के कंधे पर सोकर उठता है…"
+    "en": "So the mongoose wakes up in his new home…",
+    "hi": "तो नेवला अपने नए घर में जागता है…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "Which animal makes you run away?",
+    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
   },
-  "names": ["Rikki", "रिक्की", "Darzee", "दरज़ी", "Teddy", "टेडी"],
+  "names": ["Rikki", "रिक्की", "Teddy", "टेडी", "Darzee", "दरज़ी", "Nag", "नाग", "Nagaina", "नगैना"],
   "scenes": [
     {
       "id": "scene_1",

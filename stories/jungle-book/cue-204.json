@@ -3,15 +3,19 @@
     "hi": "“He is always a little blind after he has changed his skin, and very quick to strike.”",
     "en": "“He is always a little blind after he has changed his skin, and very quick to strike.”"
   },
+  "soFar": {
+    "hi": "मोगली ने आसमान में उड़ती चील को पुकारा, ताकि वह बालू को उसका पता बता दे। बालू और बघीरा अजगर काआ से मदद माँगने गए।",
+    "en": "Mowgli called out to a kite in the sky, so that it could tell Baloo where he is. Baloo and Bagheera went to ask Kaa the python for help."
+  },
   "start": {
     "en": "So there’s this boy who gets kidnapped by monkeys, and…",
-    "hi": "तो एक लड़का है जो बंदरों के साथ फंस गया है, और…"
+    "hi": "तो एक लड़का है जिसे बंदर उठाकर ले गए हैं, और…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "Which thing do you lose most often at home?",
+    "hi": "घर में आपकी कौन-सी चीज़ सबसे ज़्यादा खोती है?"
   },
-  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Mowgli", "मोगली", "Pack Council", "पैक काउंसिल"],
+  "names": ["Mowgli", "मोगली", "Rann", "चील", "Baloo", "बालू", "Bagheera", "बघीरा", "Kaa", "काआ अजगर"],
   "scenes": [
     {
       "id": "scene_1",

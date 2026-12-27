@@ -2,11 +2,51 @@
   "scenes": {
     "scene_1": [
       {
+        "id": "p8",
+        "picture": "man-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "animal-stand",
+        "x": 34,
+        "y": 18,
+        "h": 34,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["heera", "हीरा"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-coin",
-        "x": 29,
+        "x": 17,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["coin"],
         "by": 2.4,
@@ -17,38 +57,40 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
-        "id": "p8",
-        "picture": "man-stand",
+        "id": "p3",
+        "picture": "animal_b-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 29,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "hop",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "creep",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "p8",
+        "picture": "man-stand",
+        "x": 73,
         "y": 18,
-        "h": 15,
+        "h": 50,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["heera", "हीरा"],
+        "on": ["bearded", "man", "दढ़ियल"],
         "by": 1.2,
         "acts": [
           {
@@ -57,15 +99,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
         "picture": "thing-tree",
-        "x": 42,
+        "x": 61,
+        "h": 13,
         "y": 18,
-        "h": 12,
         "enter": "drop",
         "on": ["tree"],
         "by": 2.4,
@@ -76,72 +116,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p3",
-        "picture": "animal_b-act",
-        "x": 2,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "hop",
-            "by": 2
-          },
-          {
-            "move": "creep",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p8",
-        "picture": "man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["bearded", "man", "दढ़ियल"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
       }
     ],
     "scene_3": [
-      {
-        "id": "thing",
-        "picture": "thing-house",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["house"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p1",
         "picture": "man-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -160,9 +143,9 @@
       {
         "id": "p2",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 38,
         "y": 18,
-        "h": 15,
+        "h": 31,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,17 +158,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-stick",
-        "x": 42,
+        "picture": "thing-house",
+        "x": 26,
+        "h": 13,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["stick"],
+        "on": ["house"],
         "by": 2.4,
         "acts": [
           {
@@ -194,13 +175,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p3",
         "picture": "animal_b-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 29,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -219,9 +202,9 @@
       {
         "id": "p8",
         "picture": "man-stand",
-        "x": 60,
+        "x": 73,
         "y": 18,
-        "h": 56,
+        "h": 50,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -234,6 +217,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-stick",
+        "x": 61,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["stick"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -262,7 +262,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 23,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -281,7 +281,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 19,
       "rod": true,
       "flip": true,
       "enter": "right",

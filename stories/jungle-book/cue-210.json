@@ -3,15 +3,19 @@
     "hi": "Mowgli laid his head down on Bagheera’s back and slept so deeply that he never waked when he was put down in the home-cave.",
     "en": "Mowgli laid his head down on Bagheera’s back and slept so deeply that he never waked when he was put down in the home-cave."
   },
+  "soFar": {
+    "hi": "काआ बंदरों के सामने नाचा, और वे जैसे नींद में उसकी तरफ़ खिंचते चले गए। मोगली दोस्तों को बचा ले गया, बघीरा से हल्की मार खाई, और सब घर लौटे।",
+    "en": "Kaa danced for the monkeys, and they walked straight towards him as if asleep. Mowgli led his friends away, took a small beating from Bagheera, and they went home."
+  },
   "start": {
     "en": "So Kaa the snake does this really weird thing…",
-    "hi": "तो काआ साँप ने एक बहुत अजीब सा काम किया…"
+    "hi": "तो काआ अजगर एक बहुत अजीब काम करता है…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What cheers you up on a bad day?",
+    "hi": "बुरे दिन में कौन-सी चीज़ आपका मन अच्छा कर देती है?"
   },
-  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Mowgli", "मोगली"],
+  "names": ["Kaa", "काआ अजगर", "monkey", "बंदर", "Bagheera", "बघीरा", "Mowgli", "मोगली", "Baloo", "बालू"],
   "scenes": [
     {
       "id": "scene_1",

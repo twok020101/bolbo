@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p13",
-        "picture": "old_man_c-low",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 20,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -24,10 +24,10 @@
       },
       {
         "id": "p15",
-        "picture": "old_woman-stand",
-        "x": 60,
+        "picture": "animal_c-stand",
+        "x": 48,
         "y": 18,
-        "h": 49,
+        "h": 23,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-beach-pool",
-        "x": 37,
+        "x": 36,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["beach", "pool", "तालाब", "talab"],
         "by": 2.4,
@@ -61,11 +61,28 @@
     ],
     "scene_2": [
       {
+        "id": "thing",
+        "picture": "thing-pacific",
+        "x": 48,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["pacific"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
         "id": "p15",
-        "picture": "old_woman-low",
+        "picture": "animal_c-low",
         "x": 2,
         "y": 18,
-        "h": 49,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -83,10 +100,10 @@
       },
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 60,
+        "picture": "animal-stand",
+        "x": 61,
         "y": 18,
-        "h": 52,
+        "h": 19,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -99,32 +116,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-pacific",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["pacific"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
       {
         "id": "p13",
-        "picture": "old_man_c-low",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 20,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -142,10 +142,10 @@
       },
       {
         "id": "p15",
-        "picture": "old_woman-stand",
-        "x": 60,
+        "picture": "animal_c-stand",
+        "x": 48,
         "y": 18,
-        "h": 49,
+        "h": 23,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-island",
-        "x": 37,
+        "x": 36,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["island"],
         "by": 2.4,
@@ -180,10 +180,10 @@
     "scene_4": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
+        "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -200,30 +200,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_woman-stand",
-        "x": 60,
-        "y": 18,
-        "h": 49,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Matkah", "मतका"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-wheat",
-        "x": 37,
+        "x": 54,
+        "h": 24,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["wheat"],
         "by": 2.4,
@@ -238,11 +219,11 @@
     ],
     "scene_5": [
       {
-        "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 10,
+        "id": "p33",
+        "picture": "man_b-stand",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -259,11 +240,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kotick", "कोटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-sand-dune",
-        "x": 52,
+        "x": 32,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["sand", "dune"],
         "by": 2.4,
@@ -280,10 +280,10 @@
   "cast": [
     {
       "id": "p13",
-      "picture": "old_man_c-stand",
-      "x": 60,
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -299,14 +299,33 @@
     },
     {
       "id": "p15",
-      "picture": "old_woman-stand",
-      "x": 60,
+      "picture": "animal_c-stand",
+      "x": 55,
       "y": 18,
-      "h": 49,
+      "h": 20,
       "rod": true,
       "flip": true,
       "enter": "right",
       "on": ["Matkah", "मतका"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p33",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kerick", "केरिक"],
       "by": 1.2,
       "acts": [
         {
@@ -320,20 +339,20 @@
   "answer": [
     {
       "id": "p13",
-      "picture": "old_man_c-stand",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 22,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

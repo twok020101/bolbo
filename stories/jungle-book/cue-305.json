@@ -3,25 +3,29 @@
     "hi": "Akela and Gray Brother ran to and fro nipping the buffaloes’ legs, and though the herd wheeled once to charge up the ravine again, Mowgli managed to turn Rama, and the others followed him to the wallows.",
     "en": "Akela and Gray Brother ran to and fro nipping the buffaloes’ legs, and though the herd wheeled once to charge up the ravine again, Mowgli managed to turn Rama, and the others followed him to the wallows."
   },
+  "soFar": {
+    "hi": "मोगली भैंसों के आगे आगे घाटी में उतरा। शेर खान ने अभी अभी पेट भरा था और बाहर नहीं निकल सका, और भैंसों का झुंड उसे रौंदता चला गया।",
+    "en": "Mowgli rode at the head of the buffaloes down into the ravine. Shere Khan had just eaten and could not climb out, and the herd ran over him."
+  },
   "start": {
-    "en": "So there’s this boy who decides to trap a tiger…",
-    "hi": "तो एक लड़का है जो एक बाघ को फंसाने की योजना बनाता है…"
+    "en": "So there’s this boy who sets a trap for a tiger…",
+    "hi": "तो एक लड़का एक बाघ के लिए जाल बिछाता है…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What was the first thing you learned to ride or drive?",
+    "hi": "आपने सबसे पहले क्या चलाना सीखा था?"
   },
   "names": [
-    "Shere Khan",
-    "शेर खान",
     "Mowgli",
     "मोगली",
     "Akela",
     "अकेला",
+    "Shere Khan",
+    "शेर खान",
     "Rama",
-    "राम",
-    "Pack Council",
-    "पैक काउंसिल"
+    "रामा",
+    "Gray Brother",
+    "ग्रे ब्रदर"
   ],
   "scenes": [
     {

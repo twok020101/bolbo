@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p13",
-        "picture": "old_man_c-low",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,32 +23,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "old_man_b-stand",
-        "x": 60,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Vitch", "विच"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-blubber",
-        "x": 37,
+        "picture": "thing-boat",
+        "x": 54,
+        "h": 24,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["blubber"],
+        "on": ["boat"],
         "by": 2.4,
         "acts": [
           {
@@ -62,10 +43,10 @@
     "scene_2": [
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,15 +63,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_woman-stand",
-        "x": 60,
+        "id": "p14",
+        "picture": "animal_b-stand",
+        "x": 54,
         "y": 18,
-        "h": 49,
+        "h": 40,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Matkah", "मतका"],
+        "on": ["Catch", "कैच"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +84,9 @@
       {
         "id": "thing",
         "picture": "thing-fish",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["fish"],
         "by": 2.4,
@@ -121,10 +102,10 @@
     "scene_3": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
-        "x": 10,
+        "picture": "animal-act",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -142,12 +123,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-halibut",
-        "x": 52,
-        "y": 18,
+        "picture": "thing-moon",
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["halibut", "हैलिबट", "halibut"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -160,11 +141,11 @@
     ],
     "scene_4": [
       {
-        "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 10,
+        "id": "p34",
+        "picture": "animal-stand",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 40,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -181,11 +162,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kotick", "कोटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-tail",
-        "x": 52,
+        "x": 34,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["tail", "पूंछ", "poonchh"],
         "by": 2.4,
@@ -201,10 +201,10 @@
     "scene_5": [
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 10,
+        "picture": "animal-stand",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -221,11 +221,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p34",
+        "picture": "animal-stand",
+        "x": 60,
+        "y": 18,
+        "h": 40,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Cow", "समुद्री", "गाय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-current",
-        "x": 52,
+        "x": 38,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["current"],
         "by": 2.4,
@@ -242,10 +261,10 @@
   "cast": [
     {
       "id": "p13",
-      "picture": "old_man_c-stand",
-      "x": 60,
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -260,30 +279,11 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p6",
-      "picture": "animal-stand",
+      "id": "p14",
+      "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Mother", "Wolf", "मदर", "वुल्फ"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p14",
-      "picture": "old_man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 52,
+      "h": 39,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -298,11 +298,30 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p15",
-      "picture": "old_woman-stand",
-      "x": 60,
+      "id": "p34",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 49,
+      "h": 40,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Cow", "समुद्री", "गाय"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p15",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -318,10 +337,10 @@
     },
     {
       "id": "p16",
-      "picture": "old_man_b-stand",
-      "x": 60,
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 27,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -339,26 +358,26 @@
   "answer": [
     {
       "id": "p13",
-      "picture": "old_man_c-stand",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 22,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-blubber",
+  "hint": "thing-boat",
   "art": {}
 }

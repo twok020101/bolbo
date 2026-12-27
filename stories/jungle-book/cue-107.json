@@ -3,19 +3,23 @@
     "hi": "He flung the fire pot on the ground, and some of the red coals lit a tuft of dried moss that flared up, as all the Council drew back in terror before the leaping flames.",
     "en": "He flung the fire pot on the ground, and some of the red coals lit a tuft of dried moss that flared up, as all the Council drew back in terror before the leaping flames."
   },
+  "soFar": {
+    "hi": "शेर खान और ज़्यादातर भेड़िए मोगली के ख़िलाफ़ हो गए, बस अकेला ने उसका साथ दिया। तब मोगली ने आग ज़मीन पर पटकी, और सब डरकर पीछे हट गए।",
+    "en": "Shere Khan and most of the wolves turned against Mowgli, and only Akela spoke for him. Then Mowgli threw the fire on the ground, and everyone jumped back."
+  },
   "start": {
     "en": "So the wolf pack is having this big meeting…",
-    "hi": "तो भेड़ियों की टोली की एक बड़ी बैठक चल रही है…"
+    "hi": "तो भेड़ियों के झुंड की एक बड़ी बैठक हो रही है…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
   },
-  "names": ["Pack Council", "पैक काउंसिल", "Shere Khan", "शेर खान", "Mowgli", "मोगली", "Bagheera", "बघेरा"],
+  "names": ["Akela", "अकेला", "Bagheera", "बघीरा", "Shere Khan", "शेर खान", "Pack", "झुंड", "Mowgli", "मोगली"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Akela signals open leadership while Shere Khan flirts and Bagheera warns Mowgli about Shere Khan's speech.",
+      "when": "Akela no longer leads the Pack, and Bagheera warns Mowgli that Shere Khan has no right to speak.",
       "keywords": [
         "pack",
         "leader",

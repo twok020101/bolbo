@@ -3,15 +3,19 @@
     "hi": "But he did not grow too proud, and he kept that garden as a mongoose should keep it, with tooth and jump and spring and bite, till never a cobra dared show its head inside the walls.",
     "en": "But he did not grow too proud, and he kept that garden as a mongoose should keep it, with tooth and jump and spring and bite, till never a cobra dared show its head inside the walls."
   },
+  "soFar": {
+    "hi": "रिक्की टिक्की नगैना के पीछे उसके अँधेरे बिल में उतरा और अकेला बाहर आया। बग़ीचा अब सुरक्षित है, और फिर कभी कोई नाग वहाँ नहीं आया।",
+    "en": "Rikki-tikki followed Nagaina down into her dark hole and came out alone. The garden is safe, and no cobra ever dared to come back."
+  },
   "start": {
-    "en": "So Rikki-tikki the mongoose has to…",
-    "hi": "तो रिकी-टिकी नेवले को…"
+    "en": "So now it’s just the mongoose and the last cobra…",
+    "hi": "तो अब बस नेवला और आख़िरी नागिन बचे हैं…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "If you had one wish, what would you ask for?",
+    "hi": "एक इच्छा पूरी हो सके, तो आप कौन-सी चीज़ माँगेंगे?"
   },
-  "names": ["Rikki", "रिक्की", "Teddy", "टेडी", "Darzee", "दरज़ी"],
+  "names": ["Rikki", "रिक्की", "Nagaina", "नगैना", "Darzee", "दरज़ी", "Teddy", "टेडी", "Nag", "नाग"],
   "scenes": [
     {
       "id": "scene_1",

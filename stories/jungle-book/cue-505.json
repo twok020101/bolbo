@@ -3,15 +3,19 @@
     "hi": "“You shall not be a widow long.”",
     "en": "“You shall not be a widow long.”"
   },
+  "soFar": {
+    "hi": "रिक्की टिक्की ने ख़रबूज़ों की क्यारी में नागिन के अंडे तोड़ दिए। नगैना टेडी को काटने ही वाली थी, पर उसने आख़िरी अंडा दिखाया तो वह उसकी तरफ़ मुड़ी।",
+    "en": "Rikki-tikki broke the cobra’s eggs in the melon bed. Nagaina was about to bite Teddy, but he showed her the last egg, and she turned to him."
+  },
   "start": {
     "en": "So Rikki-tikki goes to scold Darzee for…",
-    "hi": "तो रिकी-टिक्की डारज़ी को डांटने के लिए…"
+    "hi": "तो रिक्की-टिक्की दरज़ी चिड़िया को डाँटने जाता है…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
   },
-  "names": ["Rikki", "रिक्की", "Darzee", "दरज़ी", "Teddy", "टेडी"],
+  "names": ["Rikki", "रिक्की", "Darzee", "दरज़ी", "Nagaina", "नगैना", "Teddy", "टेडी", "Nag", "नाग"],
   "scenes": [
     {
       "id": "scene_1",

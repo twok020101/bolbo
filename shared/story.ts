@@ -58,6 +58,9 @@ export const SHAPES = [
 ] as const;
 export type Shape = (typeof SHAPES)[number];
 
+/** Everyone is drawn in these three, and there is no time for more. */
+export type Pose = 'stand' | 'act' | 'low';
+
 /** people.json: who is in a whole book. Everyone keeps their id in every chapter. Real people are not in it. */
 export type Person = {
   /** 'p1', 'p2' and so on. */
@@ -71,6 +74,8 @@ export type Person = {
   looks: string;
   /** How tall their own drawing stands, in percent of the stage. Only for someone who isn't as tall as their shape. */
   h?: number;
+  /** How wide their own drawing is in each pose, as a part of its height. scripts/cut-people.ts measures it. */
+  wide?: Record<Pose, number>;
 };
 
 /** guests.json: who can be met after a section, to talk with. Only people whom someone wrote about, never a real person. */

@@ -4,48 +4,83 @@
     "latin": "narrator",
     "hindi": "मैं",
     "shape": "man",
-    "looks": "a thin young student in a plain white khadi kurta and pyjama with short black hair"
+    "looks": "a thin young student in a plain white khadi kurta and pyjama with short black hair",
+    "wide": {
+      "stand": 0.25,
+      "act": 0.35,
+      "low": 0.58
+    }
   },
   {
     "id": "p2",
     "latin": "ishwari",
     "hindi": "ईश्वरी",
     "shape": "man",
-    "looks": "a rich young student in a fine cream sherwani with neatly oiled black hair and a thin moustache"
+    "looks": "a rich young student in a fine cream sherwani with neatly oiled black hair and a thin moustache",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.38,
+      "low": 0.62
+    }
   },
   {
     "id": "p3",
     "latin": "riyasat ali",
     "hindi": "रियासत अली",
     "shape": "old_man",
-    "looks": "a gentleman with a trimmed grey beard in a long dark coat and a black cap"
+    "looks": "a gentleman with a trimmed grey beard in a long dark coat and a black cap",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.35,
+      "low": 0.62
+    }
   },
   {
     "id": "p4",
     "latin": "ramharakh",
     "hindi": "रामहरख",
     "shape": "old_man",
-    "looks": "a gentleman with a clean-shaven face in a white dhoti, a brown coat and a turban"
+    "looks": "a gentleman with a clean-shaven face in a white dhoti, a brown coat and a turban",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.38,
+      "low": 0.6
+    }
   },
   {
     "id": "p5",
     "latin": "Thakur",
     "hindi": "ठाकुर",
     "shape": "man",
-    "looks": "a sturdy villager with a big black moustache in a dhoti and a yellow turban"
+    "looks": "a sturdy villager with a big black moustache in a dhoti and a yellow turban",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.39,
+      "low": 0.59
+    }
   },
   {
     "id": "p6",
     "latin": "servant",
     "hindi": "नौकर",
     "shape": "man",
-    "looks": "a servant in a short white vest and a dhoti with a cloth over his shoulder"
+    "looks": "a servant in a short white vest and a dhoti with a cloth over his shoulder",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.36,
+      "low": 0.55
+    }
   },
   {
     "id": "p7",
     "latin": "passenger",
     "hindi": "मुसाफ़िर",
     "shape": "man",
-    "looks": "a poor traveller with a big bundle tied on his back"
+    "looks": "a poor traveller with a big bundle tied on his back",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.38,
+      "low": 0.55
+    }
   }
 ]

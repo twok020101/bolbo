@@ -6,7 +6,7 @@
         "picture": "man-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -25,9 +25,9 @@
       {
         "id": "p2",
         "picture": "woman-stand",
-        "x": 60,
+        "x": 69,
         "y": 18,
-        "h": 53,
+        "h": 50,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-coin",
-        "x": 37,
+        "x": 57,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["coin"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-coin",
-        "x": 37,
-        "y": 18,
+        "x": 45,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["coin"],
         "by": 2.4,
@@ -119,23 +119,6 @@
       }
     ],
     "scene_3": [
-      {
-        "id": "thing",
-        "picture": "thing-bed",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["bed"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p1",
         "picture": "man-stand",
@@ -160,9 +143,9 @@
       {
         "id": "p3",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 47,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,15 +158,72 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-bed",
+        "x": 29,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["bed"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_4": [
       {
+        "id": "p1",
+        "picture": "man-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p3",
+        "picture": "animal-stand",
+        "x": 47,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Jabara", "जबरा"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-hookah",
         "x": 29,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["hookah"],
         "by": 2.4,
@@ -194,7 +234,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "p1",
         "picture": "man-stand",
@@ -219,9 +261,9 @@
       {
         "id": "p3",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 47,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -234,15 +276,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
         "picture": "thing-moon",
         "x": 29,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["moon"],
         "by": 2.4,
@@ -253,46 +293,6 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p3",
-        "picture": "animal-stand",
-        "x": 55,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Jabara", "जबरा"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
       }
     ]
   },
@@ -340,7 +340,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 18,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -367,11 +367,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

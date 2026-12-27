@@ -3,13 +3,17 @@
     "hi": "When, after weeks and weeks of cautious driving of scattered elephants across the hills, the forty or fifty wild monsters were driven into the last stockade, and the big drop gate, made of tree trunks lashed together, jarred down behind them, Kala Nag, at the word of command, would go into that flaring, trumpeting pandemonium (generally at night, when the flicker of the torches made it difficult to judge distances), and, picking out the biggest and wildest tusker of the mob, would hammer him and hustle him into quiet while the men on the backs of the other elephants roped and tied the smaller ones.",
     "en": "When, after weeks and weeks of cautious driving of scattered elephants across the hills, the forty or fifty wild monsters were driven into the last stockade, and the big drop gate, made of tree trunks lashed together, jarred down behind them, Kala Nag, at the word of command, would go into that flaring, trumpeting pandemonium (generally at night, when the flicker of the torches made it difficult to judge distances), and, picking out the biggest and wildest tusker of the mob, would hammer him and hustle him into quiet while the men on the backs of the other elephants roped and tied the smaller ones."
   },
+  "soFar": {
+    "hi": "यह आख़िरी कहानी है। काला नाग एक बूढ़ा हाथी है जो क़रीब पचास साल से इंसानों के लिए काम कर रहा है, और पहाड़ों में जंगली हाथी पकड़ने में मदद करता है।",
+    "en": "This is the last story. Kala Nag is an old elephant who has worked for people for almost fifty years, and he helps to catch wild elephants in the hills."
+  },
   "start": {
-    "en": "So there’s this elephant who used to be really strong…",
-    "hi": "तो एक हाथी था जो पहले बहुत ताकतवर था…"
+    "en": "So there’s this old elephant who has seen everything…",
+    "hi": "तो एक बूढ़ा हाथी है जिसने सब कुछ देखा है…"
   },
   "question": {
-    "en": "What stands on your table while you work?",
-    "hi": "काम करते समय आपकी मेज़ पर क्या रखा रहता है?"
+    "en": "Which machine at home could you not live without?",
+    "hi": "घर की किस मशीन के बिना आपका काम नहीं चलता?"
   },
   "names": ["Kala Nag", "काला नाग"],
   "scenes": [
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Radha Pyari tells Kala Nag that fear causes harm before he grows his full tusks.",
+      "when": "Kala Nag learns as a young elephant that the ones who are afraid always get hurt.",
       "keywords": [
         "fear",
         "harm",
@@ -52,7 +56,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Kala Nag hauls teak in Moulmein and later helps catch wild elephants in the Garo hills.",
+      "when": "Kala Nag works in many places, carries heavy wood and helps to catch wild elephants.",
       "keywords": [
         "teak",
         "haul",

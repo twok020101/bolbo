@@ -3,15 +3,19 @@
     "hi": "“Illo, look up, Baloo of the Seeonee Wolf Pack!”",
     "en": "“Illo, look up, Baloo of the Seeonee Wolf Pack!”"
   },
+  "soFar": {
+    "hi": "बंदर बस एक ही जानवर से डरते हैं, और वह है काआ। जब बालू ने कहा कि वे उसे बिना पैरों का कीड़ा कहते हैं, तो काआ साथ चलने को तैयार हो गया।",
+    "en": "Monkeys fear only one animal, and that is Kaa. When Baloo said that they had called him a worm without feet, Kaa agreed to come along."
+  },
   "start": {
-    "en": "So Baloo and Bagheera go to see Kaa…",
-    "hi": "तो बालू और बघीरा गए का के पास…"
+    "en": "So Baloo and Bagheera go to see Kaa, the old python…",
+    "hi": "तो बालू और बघीरा बूढ़े अजगर काआ के पास जाते हैं…"
   },
   "question": {
-    "en": "What did you eat in secret when you were small?",
-    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+    "en": "What makes your whole house smell good when it is cooked?",
+    "hi": "क्या बनता है, तो आपका पूरा घर महक उठता है?"
   },
-  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Pack Council", "पैक काउंसिल"],
+  "names": ["Baloo", "बालू", "Kaa", "काआ अजगर", "Bagheera", "बघीरा", "monkey", "बंदर"],
   "scenes": [
     {
       "id": "scene_1",

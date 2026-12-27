@@ -4,20 +4,36 @@
     "latin": "Halku",
     "hindi": "हल्कू",
     "shape": "man",
-    "looks": "a heavy man with a bulky frame wearing a dark thick blanket and old clothes"
+    "looks": "a heavy man with a bulky frame wearing a dark thick blanket and old clothes",
+    "wide": {
+      "stand": 0.37,
+      "act": 0.41,
+      "low": 0.69
+    }
   },
   {
     "id": "p2",
     "latin": "Munni",
     "hindi": "मुन्नी",
     "shape": "woman",
-    "looks": "a woman in simple clothes with a stern face and tight eyebrows"
+    "looks": "a woman in simple clothes with a stern face and tight eyebrows",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.38,
+      "low": 0.6
+    }
   },
   {
     "id": "p3",
     "latin": "Jabara",
     "hindi": "जबरा",
     "shape": "animal",
-    "looks": "a thin brown village dog with a curled tail and one torn ear"
+    "looks": "a thin brown village dog with a curled tail and one torn ear",
+    "wide": {
+      "stand": 1.29,
+      "act": 1.49,
+      "low": 1.13
+    },
+    "h": 22
   }
 ]

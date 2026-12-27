@@ -2,11 +2,28 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p13",
-        "picture": "old_man_c-act",
-        "x": 10,
+        "id": "thing",
+        "picture": "thing-tunnel",
+        "x": 50,
+        "h": 13,
         "y": 18,
-        "h": 52,
+        "enter": "drop",
+        "on": ["tunnel", "सुरंग", "surang"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p34",
+        "picture": "animal-act",
+        "x": 2,
+        "y": 18,
+        "h": 33,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,30 +40,32 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "thing",
-        "picture": "thing-tunnel",
-        "x": 52,
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 62,
         "y": 18,
-        "h": 24,
-        "enter": "drop",
-        "on": ["tunnel", "सुरंग", "surang"],
-        "by": 2.4,
+        "h": 18,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kotick", "कोटिक"],
+        "by": 1.2,
         "acts": [
           {
-            "move": "wag",
-            "by": 5
+            "move": "look",
+            "by": 3.5
           }
         ],
-        "idle": ["wag", "hop"]
+        "idle": ["look", "nod"]
       }
     ],
     "scene_2": [
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 10,
+        "picture": "animal-stand",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -65,9 +84,9 @@
       {
         "id": "thing",
         "picture": "thing-islands",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["islands"],
         "by": 2.4,
@@ -83,10 +102,10 @@
     "scene_3": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
-        "x": 10,
+        "picture": "animal-act",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -105,9 +124,9 @@
       {
         "id": "thing",
         "picture": "thing-cliffs",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["cliffs"],
         "by": 2.4,
@@ -123,11 +142,30 @@
   },
   "cast": [
     {
-      "id": "p13",
-      "picture": "old_man_c-stand",
-      "x": 60,
+      "id": "p34",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 40,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sea", "Cow", "समुद्री", "गाय"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p13",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -144,11 +182,11 @@
   ],
   "answer": [
     {
-      "id": "p13",
-      "picture": "old_man_c-stand",
+      "id": "p34",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 40,
       "rod": true,
       "voice": true,
       "enter": "left",

@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p14",
-        "picture": "old_man-low",
-        "x": 10,
+        "picture": "animal_b-low",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 40,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -25,9 +25,9 @@
       {
         "id": "thing",
         "picture": "thing-steamer",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["steamer"],
         "by": 2.4,
@@ -43,20 +43,20 @@
     "scene_2": [
       {
         "id": "p14",
-        "picture": "old_man-stand",
-        "x": 10,
+        "picture": "animal_b-stand",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 40,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -65,9 +65,9 @@
       {
         "id": "thing",
         "picture": "thing-mane",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["mane"],
         "by": 2.4,
@@ -83,10 +83,10 @@
     "scene_3": [
       {
         "id": "p14",
-        "picture": "old_man-low",
-        "x": 10,
+        "picture": "animal_b-low",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 40,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -105,9 +105,9 @@
       {
         "id": "thing",
         "picture": "thing-teeth",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["teeth"],
         "by": 2.4,
@@ -122,16 +122,39 @@
     ],
     "scene_4": [
       {
-        "id": "thing",
-        "picture": "thing-basalt-rocks",
-        "x": 30,
+        "id": "p14",
+        "picture": "animal_b-stand",
+        "x": 2,
         "y": 18,
-        "h": 36,
+        "h": 40,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-sun",
+        "x": 54,
+        "h": 24,
+        "y": 18,
         "enter": "drop",
+        "on": ["sun"],
+        "by": 2.4,
         "acts": [
           {
             "move": "wag",
-            "by": 2
+            "by": 5
           }
         ],
         "idle": ["wag", "hop"]
@@ -141,10 +164,10 @@
   "cast": [
     {
       "id": "p14",
-      "picture": "old_man-stand",
-      "x": 60,
+      "picture": "animal_b-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 39,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -162,10 +185,10 @@
   "answer": [
     {
       "id": "p14",
-      "picture": "old_man-stand",
+      "picture": "animal_b-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 40,
       "rod": true,
       "voice": true,
       "enter": "left",

@@ -2,36 +2,36 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p15",
-        "picture": "old_woman-stand",
+        "id": "p14",
+        "picture": "animal_b-stand",
         "x": 2,
         "y": 18,
-        "h": 49,
+        "h": 38,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "old_man-stand",
-        "x": 60,
+        "id": "p15",
+        "picture": "animal_c-stand",
+        "x": 45,
         "y": 18,
-        "h": 52,
+        "h": 25,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sea", "Catch", "कैच"],
+        "on": ["Matkah", "मतका"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-hind-flipper",
-        "x": 37,
+        "x": 33,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["hind", "flipper"],
         "by": 2.4,
@@ -62,20 +62,20 @@
     "scene_2": [
       {
         "id": "p15",
-        "picture": "old_woman-stand",
+        "picture": "animal_c-stand",
         "x": 2,
         "y": 18,
-        "h": 49,
+        "h": 25,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
@@ -83,10 +83,10 @@
       },
       {
         "id": "p14",
-        "picture": "old_man-stand",
-        "x": 60,
+        "picture": "animal_b-stand",
+        "x": 56,
         "y": 18,
-        "h": 52,
+        "h": 38,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-reservation",
-        "x": 37,
+        "x": 44,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["reservation"],
         "by": 2.4,
@@ -120,11 +120,28 @@
     ],
     "scene_3": [
       {
+        "id": "thing",
+        "picture": "thing-clam-shells",
+        "x": 48,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["clam", "shells"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
         "id": "p15",
-        "picture": "old_woman-act",
+        "picture": "animal_c-act",
         "x": 2,
         "y": 18,
-        "h": 49,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,15 +158,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "old_man-stand",
+        "id": "p13",
+        "picture": "animal-stand",
         "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 19,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sea", "Catch", "कैच"],
+        "on": ["Kotick", "कोटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -158,32 +175,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-clam-shells",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["clam", "shells"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_4": [
       {
         "id": "p13",
-        "picture": "old_man_c-act",
-        "x": 10,
+        "picture": "animal-act",
+        "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -201,12 +201,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-sand",
-        "x": 52,
-        "y": 18,
+        "picture": "thing-sun",
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["sand", "रेत", "ret"],
+        "on": ["sun"],
         "by": 2.4,
         "acts": [
           {
@@ -220,10 +220,10 @@
     "scene_5": [
       {
         "id": "p15",
-        "picture": "old_woman-stand",
+        "picture": "animal_c-stand",
         "x": 2,
         "y": 18,
-        "h": 49,
+        "h": 25,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -241,10 +241,10 @@
       },
       {
         "id": "p13",
-        "picture": "old_man_c-stand",
-        "x": 60,
+        "picture": "animal-stand",
+        "x": 56,
         "y": 18,
-        "h": 52,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -261,9 +261,9 @@
       {
         "id": "thing",
         "picture": "thing-fore-flippers",
-        "x": 37,
+        "x": 44,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["fore", "flippers"],
         "by": 2.4,
@@ -279,30 +279,11 @@
   },
   "cast": [
     {
-      "id": "p15",
-      "picture": "old_woman-stand",
-      "x": 60,
-      "y": 18,
-      "h": 49,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Matkah", "मतका"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p14",
-      "picture": "old_man-stand",
-      "x": 60,
+      "picture": "animal_b-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 39,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -317,11 +298,30 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p13",
-      "picture": "old_man_c-stand",
-      "x": 60,
+      "id": "p15",
+      "picture": "animal_c-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Matkah", "मतका"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p13",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -338,21 +338,21 @@
   ],
   "answer": [
     {
-      "id": "p15",
-      "picture": "old_woman-stand",
+      "id": "p14",
+      "picture": "animal_b-stand",
       "x": 4,
       "y": 18,
-      "h": 49,
+      "h": 40,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

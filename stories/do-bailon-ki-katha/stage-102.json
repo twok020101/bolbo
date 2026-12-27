@@ -2,28 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-house",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["house"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "man-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 44,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -42,9 +25,9 @@
       {
         "id": "p2",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 47,
         "y": 18,
-        "h": 15,
+        "h": 27,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,6 +40,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-house",
+        "x": 35,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["house"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-bowl",
-        "x": 37,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bowl"],
         "by": 2.4,
@@ -120,28 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-stick",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["stick"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p5",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 41,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -160,9 +143,9 @@
       {
         "id": "p3",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 24,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,17 +158,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-roti",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-stick",
+        "x": 31,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["roti"],
+        "on": ["stick"],
         "by": 2.4,
         "acts": [
           {
@@ -194,7 +175,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p6",
         "picture": "girl-stand",
@@ -219,9 +202,9 @@
       {
         "id": "p2",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 34,
         "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -234,17 +217,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
-        "picture": "thing-moon",
-        "x": 29,
+        "picture": "thing-roti",
+        "x": 16,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
-        "on": ["moon"],
+        "on": ["roti"],
         "by": 2.4,
         "acts": [
           {
@@ -253,13 +234,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "p2",
         "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 23,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -278,9 +261,9 @@
       {
         "id": "p3",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 47,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -293,6 +276,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-moon",
+        "x": 35,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["moon"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -321,7 +321,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 23,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -378,7 +378,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 19,
       "rod": true,
       "flip": true,
       "enter": "right",

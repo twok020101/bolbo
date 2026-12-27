@@ -2,11 +2,32 @@
   "scenes": {
     "scene_1": [
       {
+        "id": "p10",
+        "picture": "animal-stand",
+        "x": 2,
+        "y": 18,
+        "h": 32,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
         "id": "thing",
         "picture": "thing-leaves",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["leaves"],
         "by": 2.4,
@@ -17,36 +38,36 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p10",
         "picture": "animal-stand",
-        "x": 10,
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 32,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
         "picture": "thing-globe",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["globe"],
         "by": 2.4,
@@ -57,13 +78,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
-        "id": "p10",
-        "picture": "animal-stand",
-        "x": 10,
+        "id": "p2",
+        "picture": "animal-low",
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 23,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -73,20 +96,37 @@
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_3": [
+      },
+      {
+        "id": "p3",
+        "picture": "animal_b-stand",
+        "x": 46,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["moti", "मोती"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
       {
         "id": "thing",
         "picture": "thing-yoke",
-        "x": 29,
-        "y": 18,
+        "x": 34,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["yoke"],
         "by": 2.4,
@@ -97,19 +137,21 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p2",
-        "picture": "animal-low",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 23,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
@@ -122,9 +164,9 @@
       {
         "id": "p3",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 47,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -137,15 +179,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
         "picture": "thing-carriage",
-        "x": 29,
-        "y": 18,
+        "x": 35,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["carriage"],
         "by": 2.4,
@@ -156,72 +196,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p2",
-        "picture": "animal-stand",
-        "x": 2,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "look",
-            "by": 2
-          },
-          {
-            "move": "nod",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p3",
-        "picture": "animal_b-stand",
-        "x": 55,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["moti", "मोती"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
       }
     ],
     "scene_5": [
-      {
-        "id": "thing",
-        "picture": "thing-tree",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["tree"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p2",
         "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 31,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -240,9 +223,9 @@
       {
         "id": "p5",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 68,
         "y": 18,
-        "h": 56,
+        "h": 51,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -255,6 +238,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-tree",
+        "x": 56,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["tree"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -264,7 +264,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 26,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -283,7 +283,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 23,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -302,7 +302,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 19,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -361,7 +361,7 @@
       "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 30,
       "rod": true,
       "voice": true,
       "enter": "left",

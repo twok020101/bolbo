@@ -3,15 +3,19 @@
     "hi": "Then Teddy’s mother came in with a very white face, and saw what was left of Nag, and Rikki-tikki dragged himself to Teddy’s bedroom and spent half the rest of the night shaking himself tenderly to find out whether he really was broken into forty pieces, as he fancied.",
     "en": "Then Teddy’s mother came in with a very white face, and saw what was left of Nag, and Rikki-tikki dragged himself to Teddy’s bedroom and spent half the rest of the night shaking himself tenderly to find out whether he really was broken into forty pieces, as he fancied."
   },
+  "soFar": {
+    "hi": "रिक्की टिक्की ने नाग का सिर दाँतों से पकड़ लिया और छोड़ा नहीं, जब तक टेडी के पिता बंदूक़ लेकर नहीं आए। नाग मर गया, पर नगैना अभी बाक़ी है।",
+    "en": "Rikki-tikki bit Nag in the head and did not let go, until Teddy’s father came with his gun. Nag is dead, but Nagaina is still there."
+  },
   "start": {
-    "en": "So there’s this mongoose, and he decides to…",
-    "hi": "तो एक नेवला है, और वह सोचता है कि…"
+    "en": "So it’s night, and a cobra is waiting in the bathroom…",
+    "hi": "तो रात है, और एक नाग नहाने के कमरे में घात लगाए बैठा है…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What do you look at again and again while you wait?",
+    "hi": "इंतज़ार करते हुए आप बार-बार किस चीज़ को देखते हैं?"
   },
-  "names": ["Rikki", "रिक्की", "Teddy", "टेडी"],
+  "names": ["Rikki", "रिक्की", "Nag", "नाग", "father", "पिता", "Teddy", "टेडी", "Nagaina", "नगैना"],
   "scenes": [
     {
       "id": "scene_1",

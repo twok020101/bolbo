@@ -3,7 +3,7 @@
     "scene_1": [
       {
         "id": "p22",
-        "picture": "man-act",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -24,7 +24,7 @@
       },
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 60,
         "y": 18,
         "h": 43,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-tent",
-        "x": 37,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["tent"],
         "by": 2.4,
@@ -61,38 +61,21 @@
     ],
     "scene_2": [
       {
-        "id": "thing",
-        "picture": "thing-blankets",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["blankets"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p22",
-        "picture": "man-stand",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 37,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
@@ -100,10 +83,10 @@
       },
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 21,
         "y": 18,
-        "h": 15,
+        "h": 39,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -116,12 +99,29 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-blankets",
+        "x": 9,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["blankets"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
       {
         "id": "p23",
-        "picture": "man_b-low",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -142,7 +142,7 @@
       },
       {
         "id": "p22",
-        "picture": "man-stand",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-table",
-        "x": 37,
-        "y": 18,
+        "x": 44,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["table"],
         "by": 2.4,
@@ -180,7 +180,7 @@
     "scene_4": [
       {
         "id": "p24",
-        "picture": "old_man_c-stand",
+        "picture": "old_man-stand",
         "x": 2,
         "y": 18,
         "h": 52,
@@ -201,7 +201,7 @@
       },
       {
         "id": "p23",
-        "picture": "man_b-stand",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-rope",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["rope", "रस्सी", "rassi"],
         "by": 2.4,
@@ -239,7 +239,7 @@
     "scene_5": [
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 2,
         "y": 18,
         "h": 43,
@@ -260,7 +260,7 @@
       },
       {
         "id": "p23",
-        "picture": "man_b-stand",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-melons",
-        "x": 37,
-        "y": 18,
+        "x": 27,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["melons", "खरबूजा", "kharbooja"],
         "by": 2.4,
@@ -298,7 +298,7 @@
   },
   "cast": [
     {
-      "id": "p23",
+      "id": "p22",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -306,7 +306,7 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Petersen", "Sahib", "पीटर्सन", "साहिब"],
+      "on": ["Big Toomai", "बड़ा टूमाई"],
       "by": 1.2,
       "acts": [
         {
@@ -318,7 +318,7 @@
     },
     {
       "id": "p20",
-      "picture": "boy-stand",
+      "picture": "boy_c-stand",
       "x": 60,
       "y": 18,
       "h": 43,
@@ -337,10 +337,10 @@
     },
     {
       "id": "p21",
-      "picture": "animal-stand",
+      "picture": "animal_c-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -355,15 +355,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p22",
-      "picture": "man-stand",
+      "id": "p23",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
       "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Big Toomai", "बड़ा टूमाई"],
+      "on": ["Petersen", "Sahib", "पीटर्सन", "साहिब"],
       "by": 1.2,
       "acts": [
         {
@@ -375,7 +375,7 @@
     },
     {
       "id": "p24",
-      "picture": "old_man_c-stand",
+      "picture": "old_man-stand",
       "x": 60,
       "y": 18,
       "h": 52,
@@ -396,7 +396,7 @@
   "answer": [
     {
       "id": "p22",
-      "picture": "man-stand",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
       "h": 56,

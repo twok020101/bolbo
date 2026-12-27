@@ -3,25 +3,29 @@
     "hi": "And then came Akela’s deep bay, crying: “Look well—look well, O Wolves!”",
     "en": "And then came Akela’s deep bay, crying: “Look well—look well, O Wolves!”"
   },
+  "soFar": {
+    "hi": "भेड़ियों ने बच्चे का नाम मोगली रखा। भालू बालू ने उसका साथ दिया, तेंदुए बघीरा ने उसके बदले एक बैल दिया, और झुंड ने उसे अपना लिया।",
+    "en": "The wolves named the boy Mowgli. Baloo the bear spoke for him, Bagheera the panther paid a bull for him, and so the Pack took him in."
+  },
   "start": {
-    "en": "So there’s this man-cub that the wolves find…",
-    "hi": "तो एक आदमी का बच्चा है जो भेड़ियों को मिलता है…"
+    "en": "So the wolves have to decide about this little boy…",
+    "hi": "तो भेड़ियों को इस छोटे लड़के के बारे में फ़ैसला करना है…"
   },
   "question": {
-    "en": "What did you eat in secret when you were small?",
-    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
   },
   "names": [
-    "Pack Council",
-    "पैक काउंसिल",
     "Mother Wolf",
-    "मदर वुल्फ",
-    "Father Wolf",
-    "फादर वुल्फ",
-    "Shere Khan",
-    "शेर खान",
+    "माँ भेड़िया",
     "Mowgli",
-    "मोगली"
+    "मोगली",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Pack",
+    "झुंड",
+    "Shere Khan",
+    "शेर खान"
   ],
   "scenes": [
     {

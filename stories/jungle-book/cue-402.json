@@ -3,15 +3,19 @@
     "hi": "The first time that Kotick went down to the sea a wave carried him out beyond his depth, and his big head sank and his little hind flippers flew up exactly as his mother had told him in the song, and if the next wave had not thrown him back again he would have drowned.",
     "en": "The first time that Kotick went down to the sea a wave carried him out beyond his depth, and his big head sank and his little hind flippers flew up exactly as his mother had told him in the song, and if the next wave had not thrown him back again he would have drowned."
   },
+  "soFar": {
+    "hi": "सी कैच और मतका का एक बच्चा हुआ, कोटिक, और वह पूरा सफ़ेद है। आज तक किसी ने सफ़ेद सील नहीं देखी थी।",
+    "en": "Sea Catch and Matkah have a baby, Kotick, and he is completely white. Nobody has ever seen a white seal before."
+  },
   "start": {
     "en": "So there’s this seal family living on the beach…",
-    "hi": "तो एक सील परिवार है जो समुद्र किनारे रहता है…"
+    "hi": "तो सीलों का एक परिवार है जो समुद्र किनारे रहता है…"
   },
   "question": {
-    "en": "What is your favourite place at home?",
-    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+    "en": "What can be seen in your favourite old photograph?",
+    "hi": "आपकी सबसे प्यारी पुरानी तस्वीर में क्या दिखता है?"
   },
-  "names": ["Matkah", "मतका", "Sea Catch", "सी कैच", "Kotick", "कोटिक"],
+  "names": ["Sea Catch", "सी कैच", "Matkah", "मतका", "Kotick", "कोटिक"],
   "scenes": [
     {
       "id": "scene_1",

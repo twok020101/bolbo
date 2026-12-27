@@ -3,15 +3,19 @@
     "hi": "He landed close to old Sea Vitch—the big, ugly, bloated, pimpled, fat-necked, long-tusked walrus of the North Pacific, who has no manners except when he is asleep—as he was then, with his hind flippers half in and half out of the surf.",
     "en": "He landed close to old Sea Vitch—the big, ugly, bloated, pimpled, fat-necked, long-tusked walrus of the North Pacific, who has no manners except when he is asleep—as he was then, with his hind flippers half in and half out of the surf."
   },
+  "soFar": {
+    "hi": "कोटिक शिकारियों के पीछे गया और देखा कि वे उसके दोस्तों के साथ क्या करते हैं। अब उसे ऐसा टापू चाहिए जहाँ कोई इंसान न आता हो, और वह सी विच से पूछने गया।",
+    "en": "Kotick followed the hunters and saw what they do to his friends. Now he wants to find an island where no man ever comes, and he swam to ask Sea Vitch."
+  },
   "start": {
-    "en": "So there’s this young seal pup named Kotick…",
-    "hi": "तो एक सील का बच्चा था जिसका नाम कोटिक…"
+    "en": "So one day, two men come to the beach…",
+    "hi": "तो एक दिन दो आदमी समुद्र किनारे आते हैं…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
   },
-  "names": ["Kotick", "कोटिक", "Sea Vitch", "सी विच"],
+  "names": ["Kerick", "केरिक", "Kotick", "कोटिक", "Sea Vitch", "सी विच"],
   "scenes": [
     {
       "id": "scene_1",
@@ -53,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Men club the seals to death while Kotick flees back to the sea in horror.",
+      "when": "The men kill the seals, and Kotick runs back to the sea in horror.",
       "keywords": [
         "club",
         "death",

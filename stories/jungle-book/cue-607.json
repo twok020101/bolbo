@@ -3,15 +3,19 @@
     "hi": "He may have belonged to some little native king’s establishment, fifty or sixty or a hundred miles away.",
     "en": "He may have belonged to some little native king’s establishment, fifty or sixty or a hundred miles away."
   },
+  "soFar": {
+    "hi": "रात भर हाथी एक साथ पैर पटकते रहे, और ज़मीन काँपती रही। छोटे टूमाई ने उनका नाच देख लिया, और अब वह पीटर्सन साहिब के कैंप की ओर जा रहा है।",
+    "en": "All night the elephants stamped together until the ground shook. Little Toomai has seen them dance, and now he is on his way to Petersen Sahib’s camp."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So he sees something that no one has ever seen…",
+    "hi": "तो वह कुछ ऐसा देखता है जो आज तक किसी ने नहीं देखा…"
   },
   "question": {
-    "en": "Which animal makes you run away?",
-    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
-  "names": ["Little Toomai", "छोटा टूमाई", "Kala Nag", "काला नाग", "Petersen Sahib", "पीटर्सन साहिब"],
+  "names": ["Kala Nag", "काला नाग", "Little Toomai", "छोटा टूमाई", "Petersen Sahib", "पीटर्सन साहिब"],
   "scenes": [
     {
       "id": "scene_1",

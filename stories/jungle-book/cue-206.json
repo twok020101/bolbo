@@ -3,15 +3,19 @@
     "hi": "“Bring me food, or give me leave to hunt here.”",
     "en": "“Bring me food, or give me leave to hunt here.”"
   },
+  "soFar": {
+    "hi": "चील ख़बर लाई कि बंदर मोगली को एक पुराने खंडहर शहर में ले गए हैं। बघीरा और काआ उधर दौड़ रहे हैं, और धीमा बालू पीछे पीछे आ रहा है।",
+    "en": "The kite brought the news: the monkeys took Mowgli to an old ruined city. Bagheera and Kaa are racing there, and slow Baloo comes behind them."
+  },
   "start": {
     "en": "So Rann the Kite saw something really bad…",
-    "hi": "तो रण पतंग ने कुछ बहुत बुरा देखा…"
+    "hi": "तो आसमान में उड़ती चील ने कुछ बहुत बुरा देखा…"
   },
   "question": {
-    "en": "What did you hide so well that you never found it again?",
-    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
   },
-  "names": ["Mowgli", "मोगली", "Bagheera", "बघेरा", "Baloo", "भालू"],
+  "names": ["Rann", "चील", "Baloo", "बालू", "Bagheera", "बघीरा", "Kaa", "काआ अजगर", "monkey", "बंदर"],
   "scenes": [
     {
       "id": "scene_1",
@@ -53,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Kaa complains about being called a worm and then the text describes the ruined city where the monkeys have taken Mowgli.",
+      "when": "Kaa is angry that the monkeys called him a worm, and they hurry to the ruined city where Mowgli is.",
       "keywords": [
         "scales",
         "ruined",

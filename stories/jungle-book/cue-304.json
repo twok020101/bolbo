@@ -3,6 +3,10 @@
     "hi": "The other herd children, watching with the cattle half a mile away, hurried to the village as fast as their legs could carry them, crying that the buffaloes had gone mad and run away.",
     "en": "The other herd children, watching with the cattle half a mile away, hurried to the village as fast as their legs could carry them, crying that the buffaloes had gone mad and run away."
   },
+  "soFar": {
+    "hi": "शेर खान एक गहरी घाटी में छिपकर मोगली की ताक में है। अकेला की मदद से मोगली ने भैंसों को दो हिस्सों में बाँटा, ताकि घाटी दोनों तरफ़ से बंद हो जाए।",
+    "en": "Shere Khan is hiding in a deep ravine and waits for Mowgli. With Akela’s help Mowgli split the herd in two, to close the ravine from both ends."
+  },
   "start": {
     "en": "So there’s this boy leading buffaloes…",
     "hi": "तो एक लड़का भैंसों को ले जा रहा था…"
@@ -12,16 +16,16 @@
     "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
   },
   "names": [
+    "Gray Brother",
+    "ग्रे ब्रदर",
     "Mowgli",
     "मोगली",
     "Akela",
     "अकेला",
-    "Gray Brother",
-    "ग्रे भाई",
-    "Shere Khan",
-    "शेर खान",
     "Rama",
-    "राम"
+    "रामा",
+    "Shere Khan",
+    "शेर खान"
   ],
   "scenes": [
     {

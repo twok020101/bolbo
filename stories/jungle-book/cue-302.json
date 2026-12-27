@@ -3,23 +3,27 @@
     "hi": "“To talk of the soul of a money-lender in a beast that never had the courage of a jackal is child’s talk.”",
     "en": "“To talk of the soul of a money-lender in a beast that never had the courage of a jackal is child’s talk.”"
   },
+  "soFar": {
+    "hi": "मोगली ने इंसानों की तरह बोलना और रहना सीखा। उसके भेड़िए भाई ने बताया कि शेर खान लौटेगा, और मोगली ने बूढ़े शिकारी बुलदेव की कहानियों का मज़ाक़ उड़ाया।",
+    "en": "Mowgli learned to speak and dress like people. His wolf brother warned him that Shere Khan will come back, and Mowgli laughed at the old hunter Buldeo’s stories."
+  },
   "start": {
-    "en": "So there’s this kid living with a family…",
-    "hi": "तो एक लड़का एक परिवार के साथ रह रहा था…"
+    "en": "So this wolf boy has to learn how people live…",
+    "hi": "तो भेड़ियों के इस लड़के को इंसानों की तरह रहना सीखना है…"
   },
   "question": {
-    "en": "Which piece of clothing would you never give away?",
-    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
   },
   "names": [
     "Mowgli",
     "मोगली",
-    "Gray Brother",
-    "ग्रे भाई",
-    "Buldeo",
-    "बुलदेव",
     "Messua",
     "मेसुआ",
+    "Gray Brother",
+    "ग्रे ब्रदर",
+    "Buldeo",
+    "बुलदेव",
     "Shere Khan",
     "शेर खान"
   ],

@@ -2,11 +2,32 @@
   "scenes": {
     "scene_1": [
       {
+        "id": "p21",
+        "picture": "animal_c-low",
+        "x": 2,
+        "y": 18,
+        "h": 35,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
         "id": "thing",
         "picture": "thing-rope",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["rope"],
         "by": 2.4,
@@ -17,36 +38,36 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p21",
-        "picture": "animal-low",
-        "x": 10,
+        "picture": "animal_c-stand",
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "lean",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
         "picture": "thing-tusks",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["tusks", "दाँत", "daant"],
         "by": 2.4,
@@ -57,36 +78,36 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 10,
+        "picture": "animal_c-low",
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 35,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_3": [
+      },
       {
         "id": "thing",
         "picture": "thing-teak",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["teak", "सागौन", "saagaun"],
         "by": 2.4,
@@ -97,19 +118,21 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p21",
-        "picture": "animal-low",
-        "x": 10,
+        "picture": "animal_c-stand",
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
@@ -118,15 +141,13 @@
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
         "picture": "thing-gate",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["gate"],
         "by": 2.4,
@@ -137,37 +158,16 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p21",
-        "picture": "animal-stand",
-        "x": 10,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
       }
     ]
   },
   "cast": [
     {
       "id": "p21",
-      "picture": "animal-stand",
+      "picture": "animal_c-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -185,20 +185,20 @@
   "answer": [
     {
       "id": "p21",
-      "picture": "animal-stand",
+      "picture": "animal_c-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 26,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

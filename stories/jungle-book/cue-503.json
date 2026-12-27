@@ -3,15 +3,19 @@
     "hi": "“Nagaina—do you hear me?—I shall wait here in the cool till daytime.”",
     "en": "“Nagaina—do you hear me?—I shall wait here in the cool till daytime.”"
   },
+  "soFar": {
+    "hi": "रिक्की टिक्की ने एक छोटे साँप को मारा जो टेडी को काटने वाला था। रात में उसने नागों की चाल सुनी: नाग नहाने के कमरे में टेडी के पिता की घात में बैठा है।",
+    "en": "Rikki-tikki killed a small snake that wanted to bite Teddy. At night he heard the cobras’ plan: Nag is waiting in the bathroom to kill Teddy’s father."
+  },
   "start": {
-    "en": "So there’s this mongoose, and he’s just…",
-    "hi": "तो एक नेवला है, और वह बस…"
+    "en": "So a tiny snake is hiding in the dust…",
+    "hi": "तो एक छोटा सा साँप धूल में छिपा हुआ है…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What lies next to your bed at night?",
+    "hi": "रात को आपके बिस्तर के पास क्या रखा रहता है?"
   },
-  "names": ["Rikki", "रिक्की", "Teddy", "टेडी"],
+  "names": ["Rikki", "रिक्की", "Teddy", "टेडी", "father", "पिता", "Chuchundra", "छछूंदर", "Nag", "नाग"],
   "scenes": [
     {
       "id": "scene_1",

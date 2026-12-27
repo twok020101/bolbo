@@ -3,12 +3,12 @@
     "scene_1": [
       {
         "id": "thing",
-        "picture": "thing-fire-pot",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-moon",
+        "x": 31,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["fire", "pot"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -19,11 +19,11 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p4",
-        "picture": "animal_b-low",
+        "id": "p8",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -40,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "p4",
+        "picture": "animal_c-stand",
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Shere", "Khan", "शेर", "खान"],
+        "on": ["Bagheera", "बघीरा"],
         "by": 1.2,
         "acts": [
           {
@@ -63,9 +63,9 @@
       {
         "id": "thing",
         "picture": "thing-council-rock",
-        "x": 29,
-        "y": 18,
+        "x": 31,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["council", "rock"],
         "by": 2.4,
@@ -78,17 +78,17 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p3",
-        "picture": "boy-low",
+        "id": "p8",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 19,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
@@ -100,10 +100,10 @@
       },
       {
         "id": "p2",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_b-stand",
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -122,9 +122,9 @@
       {
         "id": "thing",
         "picture": "thing-bull",
-        "x": 29,
-        "y": 18,
+        "x": 32,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["bull", "बैल", "bail"],
         "by": 2.4,
@@ -138,10 +138,10 @@
       },
       {
         "id": "p1",
-        "picture": "old_man-low",
+        "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 18,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -159,14 +159,14 @@
       },
       {
         "id": "p4",
-        "picture": "animal_b-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 45,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Bagheera", "बघेरा"],
+        "on": ["Bagheera", "बघीरा"],
         "by": 1.2,
         "acts": [
           {
@@ -179,21 +179,21 @@
     ],
     "scene_4": [
       {
-        "id": "p1",
-        "picture": "old_man-stand",
+        "id": "p8",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 28,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-doorstep",
-        "x": 37,
-        "y": 18,
+        "x": 45,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["doorstep"],
         "by": 2.4,
@@ -242,7 +242,7 @@
         "picture": "boy-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 37,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -260,14 +260,14 @@
       },
       {
         "id": "p1",
-        "picture": "old_man-stand",
-        "x": 60,
+        "picture": "animal-stand",
+        "x": 50,
         "y": 18,
-        "h": 52,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pack", "Council", "पैक", "काउंसिल"],
+        "on": ["Pack", "झुंड"],
         "by": 1.2,
         "acts": [
           {
@@ -279,12 +279,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-dried-moss",
-        "x": 37,
+        "picture": "thing-fire",
+        "x": 38,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["dried", "moss", "सूखी", "sookhi"],
+        "on": ["fire"],
         "by": 2.4,
         "acts": [
           {
@@ -298,15 +298,34 @@
   },
   "cast": [
     {
-      "id": "p1",
-      "picture": "old_man-stand",
-      "x": 60,
+      "id": "p8",
+      "picture": "animal-stand",
+      "x": 55,
       "y": 18,
-      "h": 52,
+      "h": 21,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Pack", "Council", "पैक", "काउंसिल"],
+      "on": ["Akela", "अकेला"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 14,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bagheera", "बघीरा"],
       "by": 1.2,
       "acts": [
         {
@@ -318,14 +337,33 @@
     },
     {
       "id": "p2",
-      "picture": "animal-stand",
+      "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 16,
       "rod": true,
       "flip": true,
       "enter": "right",
       "on": ["Shere", "Khan", "शेर", "खान"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 19,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Pack", "झुंड"],
       "by": 1.2,
       "acts": [
         {
@@ -353,34 +391,15 @@
         }
       ],
       "idle": ["look", "nod"]
-    },
-    {
-      "id": "p4",
-      "picture": "animal_b-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Bagheera", "बघेरा"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
-      "id": "p4",
-      "picture": "animal_b-stand",
+      "id": "p8",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 25,
       "rod": true,
       "voice": true,
       "enter": "left",
@@ -397,6 +416,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-fire-pot",
+  "hint": "thing-moon",
   "art": {}
 }

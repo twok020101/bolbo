@@ -3,15 +3,19 @@
     "hi": "“Stand still, Little Brother, for thy feet may do us harm.”",
     "en": "“Stand still, Little Brother, for thy feet may do us harm.”"
   },
+  "soFar": {
+    "hi": "मोगली भूखा है और बंदरों की बातों से थक चुका है। बादल ने चाँद को ढका तो बघीरा ने हमला किया, और बंदरों ने मोगली को साँपों से भरे एक घर में गिरा दिया।",
+    "en": "Mowgli is hungry and tired of the monkeys’ talk. When a cloud covered the moon, Bagheera attacked, and the monkeys dropped Mowgli into a house full of snakes."
+  },
   "start": {
     "en": "So Mowgli gets stuck in the city with…",
     "hi": "तो मोगली शहर में फँस जाता है और…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
   },
-  "names": ["Mowgli", "मोगली", "Bagheera", "बघेरा", "Baloo", "भालू"],
+  "names": ["Mowgli", "मोगली", "monkey", "बंदर", "Kaa", "काआ अजगर", "Bagheera", "बघीरा", "Baloo", "बालू"],
   "scenes": [
     {
       "id": "scene_1",
@@ -54,7 +58,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Monkeys gather to sing praises while Bagheera and Kaa watch from a ruined ditch.",
+      "when": "The monkeys sit in a crowd and praise themselves while Bagheera and Kaa watch from a ditch.",
       "keywords": [
         "praises",
         "gather",

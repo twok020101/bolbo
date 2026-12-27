@@ -3,15 +3,19 @@
     "hi": "“Quick!”",
     "en": "“Quick!”"
   },
+  "soFar": {
+    "hi": "कोटिक ने बड़े समुद्र में तैरना और मछली पकड़ना सीखा और अपने किनारे लौट आया। फिर दो शिकारी आए और हाँककर ले जाने के लिए सील चुनने लगे।",
+    "en": "Kotick learned to swim and fish in the wide ocean and came back to his beach. Then two hunters came, and they picked out seals to drive away."
+  },
   "start": {
     "en": "So there’s this little white seal pup, and…",
-    "hi": "तो एक छोटा सफेद सील का बच्चा था, और…"
+    "hi": "तो सील का एक छोटा सफ़ेद बच्चा है, और…"
   },
   "question": {
-    "en": "What do you eat on a long train journey?",
-    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+    "en": "What did you bring home from a trip and still keep?",
+    "hi": "सफ़र से लाई हुई कौन-सी चीज़ आपने आज भी सँभालकर रखी है?"
   },
-  "names": ["Kotick", "कोटिक", "Matkah", "मतका"],
+  "names": ["Kotick", "कोटिक", "Matkah", "मतका", "Kerick", "केरिक"],
   "scenes": [
     {
       "id": "scene_1",
@@ -88,7 +92,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Kerick and Patalamon find the white seal Kotick and plan to drive other seals to the killing pens.",
+      "when": "Kerick and his son Patalamon find the white seal Kotick and choose seals to drive away.",
       "keywords": [
         "pens",
         "kill",

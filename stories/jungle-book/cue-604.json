@@ -3,21 +3,25 @@
     "hi": "But they lost their tempers long before they got there.",
     "en": "But they lost their tempers long before they got there."
   },
+  "soFar": {
+    "hi": "घर लौटते हुए जंगली हाथी बेचैन हैं। एक पहाड़ी महावत कहता है कि आज रात वे नाचेंगे, पर बड़ा टूमाई एक भी बात नहीं मानता।",
+    "en": "On the march home the wild elephants are restless. A hill driver says that tonight they will dance, and Big Toomai doesn’t believe a word."
+  },
   "start": {
-    "en": "So there’s this boy and his father…",
-    "hi": "तो इस कहानी में एक लड़का और उसके पिता…"
+    "en": "So everyone is marching back to the plains…",
+    "hi": "तो सब लोग मैदानों की तरफ़ लौट रहे हैं…"
   },
   "question": {
-    "en": "What would you take along to a place nobody has ever seen?",
-    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
   },
   "names": [
     "Kala Nag",
     "काला नाग",
-    "Big Toomai",
-    "बड़ा टूमाई",
     "Little Toomai",
     "छोटा टूमाई",
+    "Big Toomai",
+    "बड़ा टूमाई",
     "Petersen Sahib",
     "पीटर्सन साहिब"
   ],

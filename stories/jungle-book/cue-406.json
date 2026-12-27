@@ -3,21 +3,25 @@
     "hi": "As they went farther north they held a bowing council every few hours, and Kotick nearly bit off his mustache with impatience till he saw that they were following up a warm current of water, and then he respected them more.",
     "en": "As they went farther north they held a bowing council every few hours, and Kotick nearly bit off his mustache with impatience till he saw that they were following up a warm current of water, and then he respected them more."
   },
+  "soFar": {
+    "hi": "कोटिक ने बरसों हर टापू छाना, पर इंसान सब जगह पहुँच चुके थे। आख़िर उसे समुद्री गायें मिलीं, धीमी और चुपचाप, और अब वह उनके पीछे उत्तर की ओर जा रहा है।",
+    "en": "For years Kotick searched every island, and men had been to all of them. At last he met the sea cows, slow and silent, and now he follows them north."
+  },
   "start": {
-    "en": "So there’s this seal who’s been traveling around…",
-    "hi": "तो एक सील है जो बहुत सी जगहों पर घूम रहा था…"
+    "en": "So he travels all over the ocean, year after year…",
+    "hi": "तो वह साल दर साल पूरे समुद्र में घूमता रहता है…"
   },
   "question": {
-    "en": "What do you eat on a long train journey?",
-    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
   },
   "names": [
     "Kotick",
     "कोटिक",
-    "Mother Wolf",
-    "मदर वुल्फ",
     "Sea Catch",
     "सी कैच",
+    "Sea Cow",
+    "समुद्री गाय",
     "Matkah",
     "मतका",
     "Sea Vitch",

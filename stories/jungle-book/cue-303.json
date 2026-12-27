@@ -3,25 +3,29 @@
     "hi": "Then evening comes and the children call, and the buffaloes lumber up out of the sticky mud with noises like gunshots going off one after the other, and they all string across the gray plain back to the twinkling village lights.",
     "en": "Then evening comes and the children call, and the buffaloes lumber up out of the sticky mud with noises like gunshots going off one after the other, and they all string across the gray plain back to the twinkling village lights."
   },
+  "soFar": {
+    "hi": "अब मोगली गाँव की भैंसें चराता है। हर दिन मैदान में एक भेड़िया उसका इंतज़ार करता है, ताकि शेर खान के लौटते ही उसे बता दे।",
+    "en": "Now Mowgli looks after the village’s buffaloes. Every day a wolf waits for him in the field, to tell him when Shere Khan comes back."
+  },
   "start": {
     "en": "So there’s this boy who gets scolded and then…",
-    "hi": "तो इस लड़के को डांट पड़ती है और फिर…"
+    "hi": "तो इस लड़के को डाँट पड़ती है और फिर…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "What did you play with on long, boring afternoons?",
+    "hi": "लंबी, उबाऊ दोपहरों में आप किस चीज़ से खेलते थे?"
   },
   "names": [
-    "Mowgli",
-    "मोगली",
     "Buldeo",
     "बुलदेव",
-    "Shere Khan",
-    "शेर खान",
-    "Gray Brother",
-    "ग्रे भाई",
+    "Mowgli",
+    "मोगली",
     "Rama",
-    "राम"
+    "रामा",
+    "Gray Brother",
+    "ग्रे ब्रदर",
+    "Shere Khan",
+    "शेर खान"
   ],
   "scenes": [
     {

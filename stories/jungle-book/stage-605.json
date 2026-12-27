@@ -2,38 +2,21 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-tom-tom",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["tom", "tom"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 29,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -41,10 +24,10 @@
       },
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 18,
         "y": 18,
-        "h": 15,
+        "h": 41,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,12 +40,29 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-drum",
+        "x": 6,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["drum"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
       {
         "id": "p20",
-        "picture": "boy-stand",
+        "picture": "boy_c-stand",
         "x": 10,
         "y": 18,
         "h": 43,
@@ -83,12 +83,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-hut",
+        "picture": "thing-drum",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["hut", "झोपड़ी", "jhopdi"],
+        "on": ["drum"],
         "by": 2.4,
         "acts": [
           {
@@ -101,53 +101,36 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-bamboo",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["bamboo"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p20",
-        "picture": "boy-stand",
+        "id": "p21",
+        "picture": "animal_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 41,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "p20",
+        "picture": "boy_c-stand",
+        "x": 83,
         "y": 18,
-        "h": 15,
+        "h": 29,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Kala", "Nag", "काला", "नाग"],
+        "on": ["Little Toomai", "छोटा टूमाई"],
         "by": 1.2,
         "acts": [
           {
@@ -156,17 +139,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-mallet",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-moon",
+        "x": 71,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["mallet"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -175,13 +156,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p22",
-        "picture": "man-low",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 31,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -199,10 +182,10 @@
       },
       {
         "id": "p21",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_c-stand",
+        "x": 33,
         "y": 18,
-        "h": 15,
+        "h": 33,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -215,17 +198,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
-        "picture": "thing-string",
-        "x": 42,
+        "picture": "thing-mallet",
+        "x": 21,
+        "h": 13,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["string"],
+        "on": ["mallet"],
         "by": 2.4,
         "acts": [
           {
@@ -234,13 +215,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "p21",
-        "picture": "animal-act",
+        "picture": "animal_c-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 39,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -258,10 +241,10 @@
       },
       {
         "id": "p20",
-        "picture": "boy-stand",
-        "x": 60,
+        "picture": "boy_c-stand",
+        "x": 83,
         "y": 18,
-        "h": 43,
+        "h": 28,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -274,32 +257,30 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-moon",
+        "x": 71,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["moon"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
   "cast": [
     {
-      "id": "p21",
-      "picture": "animal-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Kala", "Nag", "काला", "नाग"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p20",
-      "picture": "boy-stand",
+      "picture": "boy_c-stand",
       "x": 60,
       "y": 18,
       "h": 43,
@@ -317,8 +298,27 @@
       "idle": ["look", "nod"]
     },
     {
+      "id": "p21",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kala", "Nag", "काला", "नाग"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p22",
-      "picture": "man-stand",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -337,7 +337,7 @@
     },
     {
       "id": "p23",
-      "picture": "man_b-stand",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -358,7 +358,7 @@
   "answer": [
     {
       "id": "p20",
-      "picture": "boy-stand",
+      "picture": "boy_c-stand",
       "x": 4,
       "y": 18,
       "h": 43,
@@ -378,6 +378,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-tom-tom",
+  "hint": "thing-drum",
   "art": {}
 }

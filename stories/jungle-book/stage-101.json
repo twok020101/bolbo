@@ -4,9 +4,9 @@
       {
         "id": "thing",
         "picture": "thing-cave-mouth",
-        "x": 29,
-        "y": 18,
+        "x": 44,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["cave", "mouth", "गुफा", "gupha"],
         "by": 2.4,
@@ -20,35 +20,35 @@
       },
       {
         "id": "p5",
-        "picture": "animal_c-stand",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
+        "id": "p25",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 56,
         "y": 18,
-        "h": 15,
+        "h": 16,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Mother", "मदर"],
+        "on": ["Tabaqui", "तबाक़ी"],
         "by": 1.2,
         "acts": [
           {
@@ -63,9 +63,9 @@
       {
         "id": "thing",
         "picture": "thing-bone",
-        "x": 29,
-        "y": 18,
+        "x": 32,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["bone"],
         "by": 2.4,
@@ -78,21 +78,21 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p2",
+        "id": "p25",
         "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 16,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -100,14 +100,14 @@
       },
       {
         "id": "p5",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "picture": "animal-stand",
+        "x": 45,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "फादर"],
+        "on": ["Father", "पिता"],
         "by": 1.2,
         "acts": [
           {
@@ -122,9 +122,9 @@
       {
         "id": "thing",
         "picture": "thing-bone",
-        "x": 29,
-        "y": 18,
+        "x": 36,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["bone", "हड्डी", "haddi"],
         "by": 2.4,
@@ -137,11 +137,11 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p2",
+        "id": "p25",
         "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 17,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -158,15 +158,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p5",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "id": "p6",
+        "picture": "animal_b-stand",
+        "x": 48,
         "y": 18,
-        "h": 15,
+        "h": 24,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "फादर"],
+        "on": ["Mother", "माँ"],
         "by": 1.2,
         "acts": [
           {
@@ -181,9 +181,9 @@
       {
         "id": "thing",
         "picture": "thing-foot",
-        "x": 29,
-        "y": 18,
+        "x": 40,
         "h": 13,
+        "y": 18,
         "enter": "drop",
         "on": ["foot", "पैर", "pair"],
         "by": 2.4,
@@ -197,10 +197,10 @@
       },
       {
         "id": "p6",
-        "picture": "animal-low",
+        "picture": "animal_b-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 25,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -217,15 +217,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p5",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "id": "p25",
+        "picture": "animal-stand",
+        "x": 52,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "फादर"],
+        "on": ["Tabaqui", "तबाक़ी"],
         "by": 1.2,
         "acts": [
           {
@@ -238,28 +238,11 @@
     ],
     "scene_5": [
       {
-        "id": "thing",
-        "picture": "thing-thickets",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["thickets"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p5",
-        "picture": "animal_c-stand",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 20,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -277,14 +260,14 @@
       },
       {
         "id": "p6",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "animal_b-stand",
+        "x": 54,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Mother", "मदर"],
+        "on": ["Mother", "माँ"],
         "by": 1.2,
         "acts": [
           {
@@ -293,20 +276,37 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-moon",
+        "x": 42,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["moon"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
   "cast": [
     {
       "id": "p5",
-      "picture": "animal_c-stand",
+      "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 17,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Father", "फादर"],
+      "on": ["Father", "पिता"],
       "by": 1.2,
       "acts": [
         {
@@ -317,15 +317,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
+      "id": "p25",
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 17,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Shere", "Khan", "शेर", "खान"],
+      "on": ["Tabaqui", "तबाक़ी"],
       "by": 1.2,
       "acts": [
         {
@@ -337,14 +337,33 @@
     },
     {
       "id": "p6",
-      "picture": "animal-stand",
+      "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 20,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Mother", "मदर"],
+      "on": ["Mother", "माँ"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p2",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 16,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Shere", "Khan", "शेर", "खान"],
       "by": 1.2,
       "acts": [
         {
@@ -358,20 +377,20 @@
   "answer": [
     {
       "id": "p5",
-      "picture": "animal_c-stand",
+      "picture": "animal-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 20,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

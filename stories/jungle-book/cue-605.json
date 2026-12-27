@@ -3,19 +3,23 @@
     "hi": "The elephant turned, without a sound, took three strides back to the boy in the moonlight, put down his trunk, swung him up to his neck, and almost before Little Toomai had settled his knees, slipped into the forest.",
     "en": "The elephant turned, without a sound, took three strides back to the boy in the moonlight, put down his trunk, swung him up to his neck, and almost before Little Toomai had settled his knees, slipped into the forest."
   },
+  "soFar": {
+    "hi": "रात को काला नाग ने जंगल से एक पुकार सुनी और अपनी रस्सी तोड़ दी। छोटे टूमाई ने उसे धीरे से पुकारा, और हाथी ने उसे अपनी पीठ पर बिठा लिया।",
+    "en": "At night Kala Nag heard a call from the forest and broke his rope. Little Toomai whispered to him, and the elephant lifted him onto his back."
+  },
   "start": {
-    "en": "So there’s this little boy, and his elephant…",
-    "hi": "तो एक छोटा लड़का था, और उसका हाथी…"
+    "en": "So that night the boy plays his little drum…",
+    "hi": "तो उस रात लड़का अपना छोटा सा ढोल बजाता है…"
   },
   "question": {
-    "en": "What did you bring home from a trip and still keep?",
-    "hi": "सफ़र से लाई हुई कौन-सी चीज़ आपने आज भी सँभालकर रखी है?"
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
   },
   "names": [
-    "Kala Nag",
-    "काला नाग",
     "Little Toomai",
     "छोटा टूमाई",
+    "Kala Nag",
+    "काला नाग",
     "Big Toomai",
     "बड़ा टूमाई",
     "Petersen Sahib",
@@ -29,7 +33,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Little Toomai hears his mother sing a lullaby about the great God Shiv to his small brother in the camp hut.",
+      "when": "Little Toomai hears his mother sing his baby brother to sleep in the hut.",
       "keywords": [
         "lullaby",
         "hut",

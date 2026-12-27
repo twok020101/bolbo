@@ -3,23 +3,29 @@
     "hi": "“Go!”",
     "en": "“Go!”"
   },
+  "soFar": {
+    "hi": "एक छोटा सा इंसानी बच्चा बेख़ौफ़ भेड़ियों की गुफा में चला आया। शेर खान उसे माँग रहा था, पर माँ भेड़िया ने बाघ को भगा दिया और बच्चे को रख लिया।",
+    "en": "A small human child walked into the wolves’ cave without any fear. Shere Khan wanted him, but Mother Wolf drove the tiger away and kept the boy."
+  },
   "start": {
-    "en": "So there’s this wolf family, and…",
-    "hi": "तो एक भेड़ियों का परिवार है, और…"
+    "en": "So there’s this lame tiger, hunting right near the cave…",
+    "hi": "तो एक लँगड़ा बाघ है, जो गुफा के पास ही शिकार ढूँढ़ रहा है…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
   },
   "names": [
     "Shere Khan",
     "शेर खान",
-    "Father Wolf",
-    "फादर वुल्फ",
     "Mother Wolf",
-    "मदर वुल्फ",
-    "Pack Council",
-    "पैक काउंसिल"
+    "माँ भेड़िया",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Mowgli",
+    "मोगली",
+    "Pack",
+    "झुंड"
   ],
   "scenes": [
     {
@@ -43,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Father Wolf finds a man's cub after Shere Khan burns his feet on a campfire.",
+      "when": "Shere Khan burns his feet at a campfire, and Father Wolf finds a small human child.",
       "keywords": [
         "foot",
         "fire",

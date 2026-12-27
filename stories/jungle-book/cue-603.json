@@ -3,23 +3,27 @@
     "hi": "“Come to me when thou hast seen the elephants dance, and then I will let thee go into all the Keddahs.”",
     "en": "“Come to me when thou hast seen the elephants dance, and then I will let thee go into all the Keddahs.”"
   },
+  "soFar": {
+    "hi": "पीटर्सन साहिब ने लड़के को एक सिक्का दिया और मुस्कुराकर कहा कि जब वह हाथियों को नाचते देख ले, तब शिकार पर आए। यह आज तक किसी ने नहीं देखा।",
+    "en": "Petersen Sahib gave the boy a coin and said with a smile that he may go to the hunts once he has seen the elephants dance. Nobody has ever seen that."
+  },
   "start": {
-    "en": "So Big Toomai was really mad at Little Toomai, and he…",
-    "hi": "तो बिग टूमाई छोटे टूमाई पर बहुत गुस्सा था, और वो…"
+    "en": "So Big Toomai is really angry with his son…",
+    "hi": "तो बड़ा टूमाई अपने बेटे से बहुत नाराज़ है…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "What did you buy with the first money of your own?",
+    "hi": "अपने पहले पैसों से आपने क्या ख़रीदा था?"
   },
   "names": [
-    "Petersen Sahib",
-    "पीटर्सन साहिब",
+    "Big Toomai",
+    "बड़ा टूमाई",
     "Little Toomai",
     "छोटा टूमाई",
     "Kala Nag",
     "काला नाग",
-    "Big Toomai",
-    "बड़ा टूमाई",
+    "Petersen Sahib",
+    "पीटर्सन साहिब",
     "Machua Appa",
     "मचुआ अप्पा"
   ],
@@ -64,7 +68,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Petersen Sahib arrives on Pudmini and pays the men while Big Toomai and Little Toomai go to the clerk.",
+      "when": "Petersen Sahib comes on his elephant Pudmini and pays the men, and Big Toomai is there.",
       "keywords": [
         "horse",
         "money",
@@ -83,7 +87,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Machua Appa points out Little Toomai to Petersen Sahib who asks about the boy throwing a rope in the Keddah.",
+      "when": "Machua Appa points at Little Toomai, the boy who threw a rope to the men among the wild elephants.",
       "keywords": [
         "rope",
         "enclosure",

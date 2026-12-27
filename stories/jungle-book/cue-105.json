@@ -3,6 +3,10 @@
     "hi": "“Oh, Shere Khan, never was a blacker hunting than that frog-hunt of thine ten years ago!”",
     "en": "“Oh, Shere Khan, never was a blacker hunting than that frog-hunt of thine ten years ago!”"
   },
+  "soFar": {
+    "hi": "सरदार अकेला बूढ़ा हो रहा है, और शेर खान जवान भेड़ियों को मोगली के ख़िलाफ़ भड़का रहा है। बघीरा ने मोगली से कहा कि वह गाँव से आग ले आए।",
+    "en": "Akela, the leader, is getting old, and Shere Khan is turning the young wolves against Mowgli. Bagheera told the boy to get fire from the village."
+  },
   "start": {
     "en": "So there’s this boy living with the wolf pack…",
     "hi": "तो एक लड़का है जो भेड़ियों के साथ रह रहा है…"
@@ -11,18 +15,7 @@
     "en": "Where did you keep your treasures as a child?",
     "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
   },
-  "names": [
-    "Mowgli",
-    "मोगली",
-    "Bagheera",
-    "बघेरा",
-    "Shere Khan",
-    "शेर खान",
-    "Pack Council",
-    "पैक काउंसिल",
-    "Mother Wolf",
-    "मदर वुल्फ"
-  ],
+  "names": ["Shere Khan", "शेर खान", "Mowgli", "मोगली", "Bagheera", "बघीरा", "Pack", "झुंड", "Akela", "अकेला"],
   "scenes": [
     {
       "id": "scene_1",

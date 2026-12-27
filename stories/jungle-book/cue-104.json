@@ -3,25 +3,29 @@
     "hi": "Mowgli obeyed faithfully.",
     "en": "Mowgli obeyed faithfully."
   },
+  "soFar": {
+    "hi": "मोगली भेड़ियों के बीच बड़ा हुआ। बघीरा ने उसे चढ़ना और शिकार करना सिखाया, पर वह गाय बैल नहीं मार सकता, क्योंकि एक बैल ने उसकी जान बचाई थी।",
+    "en": "Mowgli grew up as a wolf. Bagheera taught him to climb and hunt, but he may never kill cattle, because a bull once bought his life."
+  },
   "start": {
     "en": "So there’s this boy growing up in the jungle, and…",
     "hi": "तो एक लड़का जंगल में बड़ा हो रहा है, और…"
   },
   "question": {
-    "en": "Which piece of clothing would you never give away?",
-    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
   },
   "names": [
-    "Bagheera",
-    "बघेरा",
     "Mowgli",
     "मोगली",
-    "Pack Council",
-    "पैक काउंसिल",
-    "Father Wolf",
-    "फादर वुल्फ",
     "Shere Khan",
-    "शेर खान"
+    "शेर खान",
+    "Akela",
+    "अकेला",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Bagheera",
+    "बघीरा"
   ],
   "scenes": [
     {

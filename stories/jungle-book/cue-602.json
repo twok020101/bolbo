@@ -3,15 +3,19 @@
     "hi": "Kala Nag saw him, caught him in his trunk, and handed him up to Big Toomai, who slapped him then and there, and put him back on the post.",
     "en": "Kala Nag saw him, caught him in his trunk, and handed him up to Big Toomai, who slapped him then and there, and put him back on the post."
   },
+  "soFar": {
+    "hi": "छोटा टूमाई दस साल का है और एक दिन अपने पिता की तरह काला नाग को चलाएगा। एक रात वह जंगली हाथियों के बीच घुस गया, ताकि एक आदमी को रस्सी दे सके।",
+    "en": "Little Toomai is ten and will ride Kala Nag one day, like his father. One night he slipped in among the wild elephants to give a man his rope."
+  },
   "start": {
-    "en": "So there’s this boy and his father…",
-    "hi": "तो एक लड़का था और उसके पिता…"
+    "en": "So there’s this boy who isn’t scared of elephants at all…",
+    "hi": "तो एक लड़का है जो हाथियों से ज़रा भी नहीं डरता…"
   },
   "question": {
-    "en": "Which piece of clothing would you never give away?",
-    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
   },
-  "names": ["Kala Nag", "काला नाग", "Little Toomai", "छोटा टूमाई", "Big Toomai", "बड़ा टूमाई"],
+  "names": ["Big Toomai", "बड़ा टूमाई", "Little Toomai", "छोटा टूमाई", "Kala Nag", "काला नाग"],
   "scenes": [
     {
       "id": "scene_1",

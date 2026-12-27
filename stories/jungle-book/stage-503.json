@@ -2,28 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-dust",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["dust", "धूल", "dhool"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p17",
         "picture": "animal_b-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -41,8 +24,8 @@
       },
       {
         "id": "p18",
-        "picture": "boy_c-stand",
-        "x": 60,
+        "picture": "boy_b-stand",
+        "x": 63,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -57,17 +40,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
-        "picture": "thing-stick",
-        "x": 42,
+        "picture": "thing-dust",
+        "x": 48,
+        "h": 16,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["stick"],
+        "on": ["dust", "धूल", "dhool"],
         "by": 2.4,
         "acts": [
           {
@@ -76,13 +57,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p17",
         "picture": "animal_b-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -99,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "boy_c-stand",
+        "id": "p32",
+        "picture": "man-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Teddy", "टेडी"],
+        "on": ["father", "पिता"],
         "by": 1.2,
         "acts": [
           {
@@ -116,15 +99,32 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-stick",
+        "x": 38,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["stick"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
       {
         "id": "thing",
         "picture": "thing-wall",
-        "x": 52,
+        "x": 32,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["wall"],
         "by": 2.4,
@@ -137,11 +137,11 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p17",
-        "picture": "animal_b-stand",
-        "x": 10,
+        "id": "p31",
+        "picture": "animal_c-stand",
+        "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -156,32 +156,34 @@
           }
         ],
         "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p17",
+        "picture": "animal_b-stand",
+        "x": 56,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Rikki", "रिक्की"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
       }
     ],
     "scene_4": [
       {
-        "id": "thing",
-        "picture": "thing-brick",
-        "x": 52,
+        "id": "p29",
+        "picture": "animal-act",
+        "x": 2,
         "y": 18,
-        "h": 24,
-        "enter": "drop",
-        "on": ["brick"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p17",
-        "picture": "animal_b-act",
-        "x": 10,
-        "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -196,17 +198,34 @@
           }
         ],
         "idle": ["nod", "lean", "look"]
-      }
-    ],
-    "scene_5": [
+      },
+      {
+        "id": "p30",
+        "picture": "animal_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 30,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Nagaina", "नगैना"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
       {
         "id": "thing",
-        "picture": "thing-water-jar",
-        "x": 42,
+        "picture": "thing-brick",
+        "x": 39,
+        "h": 16,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["water", "jar"],
+        "on": ["brick"],
         "by": 2.4,
         "acts": [
           {
@@ -215,13 +234,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
-        "id": "p17",
-        "picture": "animal_b-stand",
+        "id": "p29",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -238,15 +259,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "boy_c-stand",
-        "x": 60,
+        "id": "p17",
+        "picture": "animal_b-stand",
+        "x": 56,
         "y": 18,
-        "h": 43,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Teddy", "टेडी"],
+        "on": ["Rikki", "रिक्की"],
         "by": 1.2,
         "acts": [
           {
@@ -255,6 +276,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-water-jar",
+        "x": 33,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["water", "jar"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -264,7 +302,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -280,7 +318,7 @@
     },
     {
       "id": "p18",
-      "picture": "boy_c-stand",
+      "picture": "boy_b-stand",
       "x": 60,
       "y": 18,
       "h": 43,
@@ -288,6 +326,82 @@
       "flip": true,
       "enter": "right",
       "on": ["Teddy", "टेडी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p32",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["father", "पिता"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p31",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 18,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Chuchundra", "छछूंदर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p29",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 34,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Nag", "नाग"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p30",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 30,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Nagaina", "नगैना"],
       "by": 1.2,
       "acts": [
         {
@@ -304,17 +418,17 @@
       "picture": "animal_b-stand",
       "x": 4,
       "y": 18,
-      "h": 15,
+      "h": 22,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

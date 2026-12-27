@@ -3,15 +3,19 @@
     "hi": "He, too, must have run away from some camp in the hills about.",
     "en": "He, too, must have run away from some camp in the hills about."
   },
+  "soFar": {
+    "hi": "काला नाग लड़के को पहाड़ी पर जंगल के बीच एक खुली जगह ले गया। पेड़ों के बीच से एक के बाद एक हाथी आ रहे हैं, जंगली भी और पालतू भी।",
+    "en": "Kala Nag carried the boy up a hill to a wide open place in the forest. More and more elephants come out of the trees, wild ones and tame ones."
+  },
   "start": {
-    "en": "So there’s this boy and his elephant…",
-    "hi": "तो एक लड़का था और उसका हाथी…"
+    "en": "So the elephant walks into the forest with the boy on his back…",
+    "hi": "तो हाथी लड़के को पीठ पर बिठाकर जंगल में चल पड़ता है…"
   },
   "question": {
-    "en": "What do you look for first in a new place?",
-    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
   },
-  "names": ["Little Toomai", "छोटा टूमाई", "Kala Nag", "काला नाग", "Petersen Sahib", "पीटर्सन साहिब"],
+  "names": ["Kala Nag", "काला नाग", "Little Toomai", "छोटा टूमाई", "Petersen Sahib", "पीटर्सन साहिब"],
   "scenes": [
     {
       "id": "scene_1",

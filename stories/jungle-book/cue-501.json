@@ -3,19 +3,23 @@
     "hi": "But Teddy’s mother wouldn’t think of anything so awful.",
     "en": "But Teddy’s mother wouldn’t think of anything so awful."
   },
+  "soFar": {
+    "hi": "यह एक और कहानी है, रिक्की टिक्की नाम के नेवले की। बाढ़ उसे एक बग़ीचे में बहा लाई, एक परिवार ने उसे बचाया, और अब वह टेडी के तकिए पर सोता है।",
+    "en": "This is another story, about a mongoose named Rikki-tikki. A flood washed him into a garden, a family saved him, and now he sleeps on the boy Teddy’s pillow."
+  },
   "start": {
     "en": "So there’s this wild little mongoose, and…",
-    "hi": "तो एक छोटा सा जंगली नेवला था, और…"
+    "hi": "तो एक छोटा सा जंगली नेवला है, और…"
   },
   "question": {
-    "en": "What is your favourite place at home?",
-    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+    "en": "Which animal often came to your home?",
+    "hi": "आपके घर अक्सर कौन-सा जानवर आता था?"
   },
-  "names": ["Teddy", "टेडी", "Rikki", "रिक्की", "Darzee", "दरज़ी"],
+  "names": ["Rikki", "रिक्की", "Nag", "नाग", "Teddy", "टेडी", "father", "पिता", "Darzee", "दरज़ी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Red-Eye calls to Nag at a hole and Rikki-tikki fights the snakes with help from Darzee and Chuchundra.",
+      "when": "Rikki-tikki fights a great war against the cobras in a garden, with a little help from his friends.",
       "keywords": [
         "hole",
         "snakes",

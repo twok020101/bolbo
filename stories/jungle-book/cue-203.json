@@ -3,15 +3,19 @@
     "hi": "So, bounding and crashing and whooping and yelling, the whole tribe of Bandar-log swept along the tree-roads with Mowgli their prisoner.",
     "en": "So, bounding and crashing and whooping and yelling, the whole tribe of Bandar-log swept along the tree-roads with Mowgli their prisoner."
   },
+  "soFar": {
+    "hi": "मोगली सो रहा था कि बंदर उसे उठाकर पेड़ों के ऊपर ऊपर से ले भागे। बालू और बघीरा उनका पीछा नहीं कर पाए।",
+    "en": "While Mowgli slept, the monkeys grabbed him and carried him away through the treetops. Baloo and Bagheera could not follow them."
+  },
   "start": {
     "en": "So there’s this time when the monkeys…",
     "hi": "तो एक बार बंदरों ने…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "Which tree do you remember from your childhood?",
+    "hi": "बचपन का कौन-सा पेड़ आपको आज भी याद है?"
   },
-  "names": ["Mowgli", "मोगली", "Bagheera", "बघेरा", "Baloo", "भालू"],
+  "names": ["Baloo", "बालू", "monkey", "बंदर", "Mowgli", "मोगली", "Bagheera", "बघीरा"],
   "scenes": [
     {
       "id": "scene_1",

@@ -4,7 +4,7 @@
       {
         "id": "p3",
         "picture": "boy-low",
-        "x": 4,
+        "x": 2,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "old_man-stand",
-        "x": 60,
+        "id": "p6",
+        "picture": "animal_b-stand",
+        "x": 42,
         "y": 18,
-        "h": 52,
+        "h": 27,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pack", "Council", "पैक", "काउंसिल"],
+        "on": ["Mother", "Wolf", "माँ", "भेड़िया"],
         "by": 1.2,
         "acts": [
           {
@@ -44,28 +44,11 @@
     ],
     "scene_2": [
       {
-        "id": "thing",
-        "picture": "thing-bamboo-slivers",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["bamboo", "slivers"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p4",
-        "picture": "animal_b-act",
+        "picture": "animal_c-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -84,9 +67,9 @@
       {
         "id": "p3",
         "picture": "boy-stand",
-        "x": 60,
+        "x": 76,
         "y": 18,
-        "h": 43,
+        "h": 39,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -99,17 +82,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_3": [
+      },
       {
         "id": "thing",
-        "picture": "thing-empty-feet",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-moon",
+        "x": 64,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["empty", "feet"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -118,7 +99,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
         "id": "p3",
         "picture": "boy-low",
@@ -141,15 +124,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
+        "id": "p1",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 25,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Shere", "Khan", "शेर", "खान"],
+        "on": ["Pack", "झुंड"],
         "by": 1.2,
         "acts": [
           {
@@ -158,17 +141,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-rattling-skin",
-        "x": 29,
+        "picture": "thing-moon",
+        "x": 22,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
-        "on": ["rattling", "skin"],
+        "on": ["moon"],
         "by": 2.4,
         "acts": [
           {
@@ -177,7 +158,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p3",
         "picture": "boy-stand",
@@ -189,26 +172,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p4",
+        "id": "p9",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Bagheera", "बघेरा"],
+        "on": ["Gray", "Brother", "ग्रे", "ब्रदर"],
         "by": 1.2,
         "acts": [
           {
@@ -217,6 +200,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-moon",
+        "x": 20,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["moon"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -241,11 +241,87 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p8",
-      "picture": "man-stand",
-      "x": 60,
+      "id": "p6",
+      "picture": "animal_b-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mother", "Wolf", "माँ", "भेड़िया"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 14,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bagheera", "बघीरा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 19,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Pack", "झुंड"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p9",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Gray", "Brother", "ग्रे", "ब्रदर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 21,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -260,72 +336,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p1",
-      "picture": "old_man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 52,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Pack", "Council", "पैक", "काउंसिल"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p6",
-      "picture": "animal-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Mother", "Wolf", "मदर", "वुल्फ"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p2",
-      "picture": "animal-stand",
+      "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 16,
       "rod": true,
       "flip": true,
       "enter": "right",
       "on": ["Shere", "Khan", "शेर", "खान"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p4",
-      "picture": "animal_b-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Bagheera", "बघेरा"],
       "by": 1.2,
       "acts": [
         {
@@ -348,17 +367,17 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-bamboo-slivers",
+  "hint": "thing-moon",
   "art": {}
 }

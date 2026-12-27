@@ -3,6 +3,10 @@
     "hi": "The dawn was beginning to break when Mowgli went down the hillside alone, to meet those mysterious things that are called men.",
     "en": "The dawn was beginning to break when Mowgli went down the hillside alone, to meet those mysterious things that are called men."
   },
+  "soFar": {
+    "hi": "जलती टहनी से मोगली ने शेर खान और भेड़ियों को भगाया और अकेला को बचा लिया। वह ज़िंदगी में पहली बार रोया, और अब इंसानों के बीच रहने जा रहा है।",
+    "en": "With a burning branch Mowgli drove away Shere Khan and the wolves and saved Akela. He cried for the first time in his life, and now he goes to live with people."
+  },
   "start": {
     "en": "So there’s this boy who has to say goodbye to his wolf family…",
     "hi": "तो एक लड़का है जिसे अपने भेड़िया परिवार को अलविदा कहना पड़ता है…"
@@ -14,14 +18,14 @@
   "names": [
     "Mowgli",
     "मोगली",
+    "Akela",
+    "अकेला",
     "Shere Khan",
     "शेर खान",
-    "Bagheera",
-    "बघेरा",
-    "Pack Council",
-    "पैक काउंसिल",
-    "Father Wolf",
-    "फादर वुल्फ"
+    "Pack",
+    "झुंड",
+    "Mother Wolf",
+    "माँ भेड़िया"
   ],
   "scenes": [
     {

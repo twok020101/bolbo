@@ -3,15 +3,28 @@
     "hi": "“Are there not enough beetles and frogs in the tanks that he must eat Man, and on our ground too!”",
     "en": "“Are there not enough beetles and frogs in the tanks that he must eat Man, and on our ground too!”"
   },
+  "soFar": {
+    "hi": "एक गुफा में भेड़ियों का परिवार रहता है। तबाक़ी सियार ने बताया कि लँगड़ा बाघ शेर खान अब यहाँ शिकार करेगा, और आज रात वह इंसान के पीछे है।",
+    "en": "A wolf family lives in a cave. Tabaqui the jackal told them that Shere Khan, a lame tiger, wants to hunt here, and tonight he is hunting a man."
+  },
   "start": {
     "en": "So there’s this wolf family in a cave…",
     "hi": "तो एक भेड़ियों का परिवार एक गुफा में था…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
   },
-  "names": ["Father Wolf", "फादर वुल्फ", "Shere Khan", "शेर खान", "Mother Wolf", "मदर वुल्फ"],
+  "names": [
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Tabaqui",
+    "तबाक़ी",
+    "Mother Wolf",
+    "माँ भेड़िया",
+    "Shere Khan",
+    "शेर खान"
+  ],
   "scenes": [
     {
       "id": "scene_1",

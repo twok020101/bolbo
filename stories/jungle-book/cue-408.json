@@ -3,15 +3,19 @@
     "hi": "Of course it was not all done at once, for the seals are not very clever, and they need a long time to turn things over in their minds, but year after year more seals went away from Novastoshnah, and Lukannon, and the other nurseries, to the quiet, sheltered beaches where Kotick sits all the summer through, getting bigger and fatter and stronger each year, while the holluschickie play around him, in that sea where no man comes.",
     "en": "Of course it was not all done at once, for the seals are not very clever, and they need a long time to turn things over in their minds, but year after year more seals went away from Novastoshnah, and Lukannon, and the other nurseries, to the quiet, sheltered beaches where Kotick sits all the summer through, getting bigger and fatter and stronger each year, while the holluschickie play around him, in that sea where no man comes."
   },
+  "soFar": {
+    "hi": "किसी ने कोटिक का यक़ीन नहीं किया, तो वह सबसे लड़ा, और उसका बूढ़ा पिता भी साथ लड़ा। फिर हज़ारों सील उसके पीछे सुरक्षित किनारे पर चली गईं।",
+    "en": "Nobody believed Kotick, so he fought them all, and his old father fought beside him. Then thousands of seals followed him to the safe beach."
+  },
   "start": {
-    "en": "So there’s this young seal who…",
-    "hi": "तो एक सील था जो…"
+    "en": "So now he has to make the others believe him…",
+    "hi": "तो अब उसे बाक़ी सीलों को यक़ीन दिलाना है…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "Which animal are you most like?",
+    "hi": "आप सबसे ज़्यादा किस जानवर जैसे हैं?"
   },
-  "names": ["Kotick", "कोटिक", "Sea Catch", "सी कैच", "Matkah", "मतका"],
+  "names": ["Kotick", "कोटिक", "Sea Catch", "सी कैच", "Matkah", "मतका", "Sea Cow", "समुद्री गाय"],
   "scenes": [
     {
       "id": "scene_1",
