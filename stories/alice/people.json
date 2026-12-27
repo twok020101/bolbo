@@ -4,7 +4,12 @@
     "latin": "Alice",
     "hindi": "एलिस",
     "shape": "girl",
-    "looks": "a girl of seven in a light blue frock with a white apron, long fair hair, white stockings and black shoes"
+    "looks": "a girl of seven in a light blue frock with a white apron, long fair hair, white stockings and black shoes",
+    "wide": {
+      "stand": 0.37,
+      "act": 0.66,
+      "low": 0.42
+    }
   },
   {
     "id": "p2",
@@ -12,28 +17,50 @@
     "hindi": "सफ़ेद ख़रगोश",
     "shape": "animal",
     "looks": "a white rabbit with pink eyes that stands on its back legs, in a waistcoat with a pocket for its watch",
-    "h": 30
+    "h": 30,
+    "wide": {
+      "stand": 0.29,
+      "act": 0.64,
+      "low": 0.36
+    }
   },
   {
     "id": "p3",
     "latin": "sister",
     "hindi": "बहन",
     "shape": "girl",
-    "looks": "an older girl in a long plain dress with her hair tied back, a book in her lap"
+    "looks": "an older girl in a long plain dress with her hair tied back, a book in her lap",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.37,
+      "low": 0.68
+    }
   },
   {
     "id": "p4",
     "latin": "Dinah",
     "hindi": "डाइना",
     "shape": "animal",
-    "looks": "a plump house cat with soft dark fur and a white chest"
+    "looks": "a plump house cat with soft dark fur and a white chest",
+    "wide": {
+      "stand": 1.11,
+      "act": 1.33,
+      "low": 1.36
+    },
+    "h": 17
   },
   {
     "id": "p5",
     "latin": "Mouse",
     "hindi": "चूहा",
     "shape": "animal",
-    "looks": "a small brown furred creature with twitching whiskers and tiny pink eyes"
+    "looks": "a small brown furred creature with twitching whiskers and tiny pink eyes",
+    "wide": {
+      "stand": 1.54,
+      "act": 1.57,
+      "low": 1.57
+    },
+    "h": 20
   },
   {
     "id": "p6",
@@ -47,28 +74,51 @@
     "latin": "Duchess",
     "hindi": "डचेस",
     "shape": "old_woman",
-    "looks": "a stout older woman in a frilled purple dress with a large lace collar"
+    "looks": "a stout older woman in a frilled purple dress with a large lace collar",
+    "wide": {
+      "stand": 0.39,
+      "act": 0.43,
+      "low": 0.65
+    }
   },
   {
     "id": "p8",
     "latin": "Dodo",
     "hindi": "डोडो",
     "shape": "bird",
-    "looks": "a plump bird with wet and draggled feathers clinging close to its body"
+    "looks": "a plump bird with wet and draggled feathers clinging close to its body",
+    "wide": {
+      "stand": 0.76,
+      "act": 0.77,
+      "low": 0.8
+    },
+    "h": 34
   },
   {
     "id": "p9",
     "latin": "Lory",
     "hindi": "लोरी",
     "shape": "bird",
-    "looks": "a small bird with dishevelled feathers and a sulky expression on its face"
+    "looks": "a small bird with dishevelled feathers and a sulky expression on its face",
+    "wide": {
+      "stand": 1.07,
+      "act": 1.2,
+      "low": 1.17
+    },
+    "h": 26
   },
   {
     "id": "p10",
     "latin": "Bill",
     "hindi": "बिल",
     "shape": "animal",
-    "looks": "a small green lizard in a brown waistcoat with a long thin tail"
+    "looks": "a small green lizard in a brown waistcoat with a long thin tail",
+    "wide": {
+      "stand": 0.82,
+      "act": 0.85,
+      "low": 0.84
+    },
+    "h": 36
   },
   {
     "id": "p11",
@@ -82,70 +132,124 @@
     "latin": "Pigeon",
     "hindi": "कबूतर",
     "shape": "bird",
-    "looks": "a grey and white feathered bird with a small sharp beak and a plump round body"
+    "looks": "a grey and white feathered bird with a small sharp beak and a plump round body",
+    "wide": {
+      "stand": 0.75,
+      "act": 0.92,
+      "low": 0.85
+    },
+    "h": 28
   },
   {
     "id": "p13",
     "latin": "Father William",
     "hindi": "फादर विलियम",
     "shape": "old_man",
-    "looks": "an old man with a long white beard and a black top hat and a long blue coat"
+    "looks": "an old man with a long white beard and a black top hat and a long blue coat",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.4,
+      "low": 0.64
+    }
   },
   {
     "id": "p14",
     "latin": "Footman",
     "hindi": "दरबान",
     "shape": "man",
-    "looks": "a man in a dark blue coat with white ruffles and a powdered wig that curls all over his head"
+    "looks": "a man in a dark blue coat with white ruffles and a powdered wig that curls all over his head",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.4,
+      "low": 0.67
+    }
   },
   {
     "id": "p15",
     "latin": "Queen",
     "hindi": "रानी",
     "shape": "woman",
-    "looks": "a tall woman in a bright red dress with a golden crown and a stern expression on her face"
+    "looks": "a tall woman in a bright red dress with a golden crown and a stern expression on her face",
+    "wide": {
+      "stand": 0.34,
+      "act": 0.38,
+      "low": 0.57
+    }
   },
   {
     "id": "p16",
     "latin": "March Hare",
     "hindi": "मार्च ख़रगोश",
     "shape": "animal",
-    "looks": "a tall thin rabbit wearing a brown waistcoat and a pocket watch with long ears that twitch"
+    "looks": "a tall thin rabbit wearing a brown waistcoat and a pocket watch with long ears that twitch",
+    "wide": {
+      "stand": 0.39,
+      "act": 0.53,
+      "low": 0.61
+    },
+    "h": 46
   },
   {
     "id": "p17",
     "latin": "Hatter",
     "hindi": "हैटर",
     "shape": "man",
-    "looks": "a tall man in a tall black hat with a wide brim and a long unkempt grey beard"
+    "looks": "a tall man in a tall black hat with a wide brim and a long unkempt grey beard",
+    "wide": {
+      "stand": 0.24,
+      "act": 0.36,
+      "low": 0.6
+    }
   },
   {
     "id": "p18",
     "latin": "Dormouse",
     "hindi": "डॉर्मूस",
     "shape": "animal",
-    "looks": "a small brown furry animal wearing a tiny white nightcap and a frilly pink dress"
+    "looks": "a small brown furry animal wearing a tiny white nightcap and a frilly pink dress",
+    "wide": {
+      "stand": 1.17,
+      "act": 1.12,
+      "low": 1.23
+    },
+    "h": 22
   },
   {
     "id": "p19",
     "latin": "King",
     "hindi": "राजा",
     "shape": "man",
-    "looks": "a man in a long dark royal coat with a heavy gold crown and a thick white beard"
+    "looks": "a man in a long dark royal coat with a heavy gold crown and a thick white beard",
+    "wide": {
+      "stand": 0.36,
+      "act": 0.38,
+      "low": 0.65
+    }
   },
   {
     "id": "p20",
     "latin": "Cheshire Cat",
     "hindi": "चेशायर बिल्ली",
     "shape": "animal",
-    "looks": "a grinning cat with bright green eyes and a long striped tail made of soft orange and white fur"
+    "looks": "a grinning cat with bright green eyes and a long striped tail made of soft orange and white fur",
+    "wide": {
+      "stand": 1.31,
+      "act": 1.33,
+      "low": 1.31
+    },
+    "h": 26
   },
   {
     "id": "p21",
     "latin": "Five",
     "hindi": "पाँच",
     "shape": "man",
-    "looks": "a small man in a plain brown work coat with a round red face and messy dark hair"
+    "looks": "a small man in a plain brown work coat with a round red face and messy dark hair",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.38,
+      "low": 0.51
+    }
   },
   {
     "id": "p22",
@@ -159,62 +263,113 @@
     "latin": "Seven",
     "hindi": "सात",
     "shape": "man",
-    "looks": "a thin man in a faded blue smock with a long pointed nose and wild grey hair"
+    "looks": "a thin man in a faded blue smock with a long pointed nose and wild grey hair",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.38,
+      "low": 0.51
+    }
   },
   {
     "id": "p24",
     "latin": "Two",
     "hindi": "दो",
     "shape": "man",
-    "looks": "a short stout man in a green jacket with a round bald head and a thick brown beard"
+    "looks": "a short stout man in a green jacket with a round bald head and a thick brown beard",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.38,
+      "low": 0.51
+    }
   },
   {
     "id": "p25",
     "latin": "Mock Turtle",
     "hindi": "मॉक टर्टल",
     "shape": "old_man",
-    "looks": "a green and brown turtle with a very sad face and a long tail"
+    "looks": "a green and brown turtle with a very sad face and a long tail",
+    "wide": {
+      "stand": 0.59,
+      "act": 0.64,
+      "low": 0.68
+    },
+    "h": 44
   },
   {
     "id": "p26",
     "latin": "Gryphon",
     "hindi": "ग्रिफ़िन",
     "shape": "animal",
-    "looks": "a large bird with the head and wings of an eagle and the body of a lion"
+    "looks": "a large bird with the head and wings of an eagle and the body of a lion",
+    "wide": {
+      "stand": 0.97,
+      "act": 0.97,
+      "low": 0.96
+    },
+    "h": 44
   },
   {
     "id": "p27",
     "latin": "Owl",
     "hindi": "उल्लू",
     "shape": "bird",
-    "looks": "a round brown owl with big yellow eyes and tufted ears"
+    "looks": "a round brown owl with big yellow eyes and tufted ears",
+    "wide": {
+      "stand": 0.8,
+      "act": 0.9,
+      "low": 0.98
+    },
+    "h": 26
   },
   {
     "id": "p28",
     "latin": "Panther",
     "hindi": "पेंथर",
     "shape": "animal",
-    "looks": "a large black cat with yellow eyes and a long tail that twitches when it is angry"
+    "looks": "a large black cat with yellow eyes and a long tail that twitches when it is angry",
+    "wide": {
+      "stand": 1.64,
+      "act": 1.86,
+      "low": 1.9
+    },
+    "h": 24
   },
   {
     "id": "p29",
     "latin": "Caterpillar",
     "hindi": "इल्ली",
     "shape": "animal",
-    "looks": "a large blue caterpillar with many small feet and a calm sleepy face"
+    "looks": "a large blue caterpillar with many small feet and a calm sleepy face",
+    "wide": {
+      "stand": 0.66,
+      "act": 0.73,
+      "low": 0.9
+    },
+    "h": 34
   },
   {
     "id": "p30",
     "latin": "Cook",
     "hindi": "रसोइया",
     "shape": "woman",
-    "looks": "a stout woman in a grey dress and a stained white apron with untidy hair"
+    "looks": "a stout woman in a grey dress and a stained white apron with untidy hair",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.39,
+      "low": 0.57
+    }
   },
   {
     "id": "p31",
     "latin": "Puppy",
     "hindi": "पिल्ला",
     "shape": "animal",
-    "looks": "an enormous playful puppy with large round eyes and soft brown fur"
+    "looks": "an enormous playful puppy with large round eyes and soft brown fur",
+    "wide": {
+      "stand": 0.93,
+      "act": 0.94,
+      "low": 1.03
+    },
+    "h": 44
   }
 ]

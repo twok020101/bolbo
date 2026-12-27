@@ -25,7 +25,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 62,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-tears",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["tears", "आँसू", "aansoo"],
         "by": 2.4,
@@ -71,11 +71,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-creature",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["creature"],
         "by": 2.4,
@@ -124,7 +124,7 @@
         "picture": "man-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 54,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -143,9 +143,9 @@
       {
         "id": "p52",
         "picture": "woman_b-stand",
-        "x": 60,
+        "x": 68,
         "y": 18,
-        "h": 53,
+        "h": 51,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-whisper",
-        "x": 37,
+        "x": 56,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["whisper"],
         "by": 2.4,
@@ -183,7 +183,7 @@
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 54,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -202,9 +202,9 @@
       {
         "id": "p34",
         "picture": "woman_b-stand",
-        "x": 60,
+        "x": 70,
         "y": 18,
-        "h": 53,
+        "h": 51,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-dress",
-        "x": 37,
+        "x": 58,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["dress", "पोशाक", "poshaak"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-chair",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["chair", "कुर्सी", "kursi"],
         "by": 2.4,

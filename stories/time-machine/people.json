@@ -4,35 +4,60 @@
     "latin": "Time Traveller",
     "hindi": "समय यात्री",
     "shape": "man",
-    "looks": "a clever man with bright grey eyes and a pale face, in a dark evening coat with a white shirt"
+    "looks": "a clever man with bright grey eyes and a pale face, in a dark evening coat with a white shirt",
+    "wide": {
+      "stand": 0.24,
+      "act": 0.35,
+      "low": 0.61
+    }
   },
   {
     "id": "p2",
     "latin": "Filby",
     "hindi": "फ़िल्बी",
     "shape": "man",
-    "looks": "a man with red hair who loves to argue, in a brown evening suit"
+    "looks": "a man with red hair who loves to argue, in a brown evening suit",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.39,
+      "low": 0.65
+    }
   },
   {
     "id": "p3",
     "latin": "Medical Man",
     "hindi": "डॉक्टर",
     "shape": "man",
-    "looks": "an older gentleman with a grey beard, in a black coat with a watch chain"
+    "looks": "an older gentleman with a grey beard, in a black coat with a watch chain",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.37,
+      "low": 0.66
+    }
   },
   {
     "id": "p4",
     "latin": "Psychologist",
     "hindi": "मनोवैज्ञानिक",
     "shape": "man",
-    "looks": "a thin quiet man with round glasses, in a dark grey suit"
+    "looks": "a thin quiet man with round glasses, in a dark grey suit",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.35,
+      "low": 0.62
+    }
   },
   {
     "id": "p5",
     "latin": "Provincial Mayor",
     "hindi": "मेयर",
     "shape": "man",
-    "looks": "a stout country gentleman with side whiskers, in a tight waistcoat"
+    "looks": "a stout country gentleman with side whiskers, in a tight waistcoat",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.39,
+      "low": 0.68
+    }
   },
   {
     "id": "p6",
@@ -46,14 +71,24 @@
     "latin": "Editor",
     "hindi": "संपादक",
     "shape": "man",
-    "looks": "a man in a dark wool suit with a grey beard and spectacles"
+    "looks": "a man in a dark wool suit with a grey beard and spectacles",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.39,
+      "low": 0.63
+    }
   },
   {
     "id": "p8",
     "latin": "Journalist",
     "hindi": "पत्रकार",
     "shape": "man",
-    "looks": "a man in a tweed jacket with a pipe and a hat on his head"
+    "looks": "a man in a tweed jacket with a pipe and a hat on his head",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.38,
+      "low": 0.65
+    }
   },
   {
     "id": "p9",
@@ -67,34 +102,63 @@
     "latin": "Weena",
     "hindi": "वीना",
     "shape": "girl",
-    "looks": "a small child wearing a simple brown dress with loose dark hair falling to her shoulders"
+    "looks": "a small child wearing a simple brown dress with loose dark hair falling to her shoulders",
+    "wide": {
+      "stand": 0.35,
+      "act": 0.69,
+      "low": 0.42
+    },
+    "h": 38
   },
   {
     "id": "p11",
     "latin": "Morlocks",
     "hindi": "मोरलॉक",
     "shape": "old_man",
-    "looks": "pale creatures in tattered grey rags with large dark eyes and white hair"
+    "looks": "pale creatures in tattered grey rags with large dark eyes and white hair",
+    "wide": {
+      "stand": 0.63,
+      "act": 0.75,
+      "low": 0.62
+    },
+    "h": 46
   },
   {
     "id": "p12",
     "latin": "Eloi",
     "hindi": "एलॉय",
     "shape": "girl",
-    "looks": "a small slender person with curly golden hair in a short purple tunic and sandals"
+    "looks": "a small slender person with curly golden hair in a short purple tunic and sandals",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.73,
+      "low": 0.36
+    },
+    "h": 42
   },
   {
     "id": "p13",
     "latin": "Crab",
     "hindi": "केकड़ा",
     "shape": "animal",
-    "looks": "a giant dark red crab with long feelers and huge claws"
+    "looks": "a giant dark red crab with long feelers and huge claws",
+    "wide": {
+      "stand": 1.15,
+      "act": 1.19,
+      "low": 1.17
+    },
+    "h": 44
   },
   {
     "id": "p14",
     "latin": "Watchett",
     "hindi": "वाचेट",
     "shape": "woman",
-    "looks": "an old housekeeper in a long grey dress and a white apron"
+    "looks": "an old housekeeper in a long grey dress and a white apron",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.37,
+      "low": 0.65
+    }
   }
 ]

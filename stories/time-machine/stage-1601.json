@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-room",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["room"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-pipe",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pipe", "पाइप", "paip"],
         "by": 2.4,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 69,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-flowers",
-        "x": 37,
-        "y": 18,
+        "x": 54,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["flowers", "फूल", "phool"],
         "by": 2.4,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-lamp",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["lamp"],
         "by": 2.4,
@@ -319,7 +319,7 @@
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 38,
       "rod": true,
       "flip": true,
       "enter": "right",

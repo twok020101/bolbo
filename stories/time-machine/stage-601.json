@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-portal",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["portal"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-heap",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["heap"],
         "by": 2.4,
@@ -107,7 +107,7 @@
         "picture": "girl_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 42,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -124,9 +124,9 @@
       {
         "id": "thing",
         "picture": "thing-costume",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["costume"],
         "by": 2.4,
@@ -165,8 +165,8 @@
         "id": "thing",
         "picture": "thing-seat",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["seat"],
         "by": 2.4,
@@ -205,8 +205,8 @@
         "id": "thing",
         "picture": "thing-sunset",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["sunset"],
         "by": 2.4,
@@ -245,7 +245,7 @@
       "picture": "girl_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 42,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -272,11 +272,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

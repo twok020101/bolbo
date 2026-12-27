@@ -25,7 +25,7 @@
       {
         "id": "p2",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-sleeve",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["sleeve"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-boots",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["boots"],
         "by": 2.4,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 68,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-slip",
-        "x": 37,
-        "y": 18,
+        "x": 53,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["slip"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p9",
         "picture": "man-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-letters",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["letters"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-pipe",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pipe"],
         "by": 2.4,
@@ -405,11 +405,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

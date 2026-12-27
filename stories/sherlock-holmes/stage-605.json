@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-pipe",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pipe"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-bag",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bag"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-ledger",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["ledger"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p18",
         "picture": "man-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-sponge",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["sponge"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-pillow",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pillow"],
         "by": 2.4,
@@ -405,11 +405,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

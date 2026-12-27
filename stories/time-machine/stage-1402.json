@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-salt-dead-sea",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["salt", "dead", "sea", "समुद्र", "samudra"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-white-flakes",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["white", "flakes"],
         "by": 2.4,
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-black-object",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["black", "object", "काली", "kaali"],
         "by": 2.4,
@@ -146,8 +146,8 @@
         "id": "thing",
         "picture": "thing-white-peaks",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["white", "peaks"],
         "by": 2.4,
@@ -186,8 +186,8 @@
         "id": "thing",
         "picture": "thing-tentacles",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["tentacles"],
         "by": 2.4,
@@ -234,11 +234,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

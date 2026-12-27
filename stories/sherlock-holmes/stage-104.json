@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-landau",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["landau"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p2",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-bell",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bell"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-cigar-shaped-roll",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cigar", "shaped", "roll"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p2",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-hat",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["hat"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-ulster",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["ulster"],
         "by": 2.4,

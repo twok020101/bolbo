@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-bronze-cupola",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["bronze", "cupola"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-scrap-of-paper",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["scrap", "of", "paper"],
         "by": 2.4,
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-telephone-wires",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["telephone", "wires"],
         "by": 2.4,
@@ -146,8 +146,8 @@
         "id": "thing",
         "picture": "thing-crematoria",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["crematoria"],
         "by": 2.4,
@@ -187,7 +187,7 @@
         "picture": "girl_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 42,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -204,9 +204,9 @@
       {
         "id": "thing",
         "picture": "thing-metalwork-sandals",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["metalwork", "sandals"],
         "by": 2.4,
@@ -245,7 +245,7 @@
       "picture": "girl_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 42,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -272,11 +272,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

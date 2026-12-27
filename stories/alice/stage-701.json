@@ -2,23 +2,6 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-arm-chair",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["arm", "chair"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "girl-stand",
         "x": 2,
@@ -29,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -42,9 +25,9 @@
       {
         "id": "p16",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 46,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,6 +40,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-arm-chair",
+        "x": 31,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["arm", "chair"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-writing-desk",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["writing", "desk"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-watch",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["watch"],
         "by": 2.4,
@@ -183,7 +183,7 @@
         "picture": "animal_b-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 46,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -245,7 +245,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 46,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -283,7 +283,7 @@
       "picture": "animal_c-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 20,
       "rod": true,
       "flip": true,
       "enter": "right",

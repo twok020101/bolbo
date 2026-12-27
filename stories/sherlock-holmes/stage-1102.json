@@ -4,7 +4,7 @@
       {
         "id": "p41",
         "picture": "man_b-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -25,9 +25,9 @@
       {
         "id": "thing",
         "picture": "thing-jewel-case",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["jewel", "case", "जवाहरात", "jawharaat"],
         "by": 2.4,
@@ -84,9 +84,9 @@
       {
         "id": "thing",
         "picture": "thing-allowance",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["allowance"],
         "by": 2.4,
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-character",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["character"],
         "by": 2.4,
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-coronet",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["coronet", "मुकुट", "mukut"],
         "by": 2.4,
@@ -261,9 +261,9 @@
       {
         "id": "thing",
         "picture": "thing-key",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["key"],
         "by": 2.4,
@@ -386,11 +386,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-lamp",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["lamp"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p25",
         "picture": "man-stand",
-        "x": 60,
+        "x": 67,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-door",
-        "x": 37,
-        "y": 18,
+        "x": 52,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["door"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-corridors",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["corridors"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p25",
         "picture": "man-stand",
-        "x": 60,
+        "x": 67,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-piston",
-        "x": 37,
-        "y": 18,
+        "x": 52,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["piston"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-trough",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["trough", "नाली", "naali"],
         "by": 2.4,

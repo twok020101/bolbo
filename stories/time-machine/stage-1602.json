@@ -25,7 +25,7 @@
       {
         "id": "p7",
         "picture": "man-stand",
-        "x": 60,
+        "x": 64,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-lamp",
-        "x": 37,
-        "y": 18,
+        "x": 50,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["lamp"],
         "by": 2.4,
@@ -85,8 +85,8 @@
         "id": "thing",
         "picture": "thing-camera",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["camera", "कैमरा", "camera"],
         "by": 2.4,
@@ -103,7 +103,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -124,9 +124,9 @@
       {
         "id": "thing",
         "picture": "thing-paper",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["paper"],
         "by": 2.4,
@@ -165,8 +165,8 @@
         "id": "thing",
         "picture": "thing-glass",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["glass"],
         "by": 2.4,
@@ -205,8 +205,8 @@
         "id": "thing",
         "picture": "thing-skylight",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["skylight"],
         "by": 2.4,
@@ -291,11 +291,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

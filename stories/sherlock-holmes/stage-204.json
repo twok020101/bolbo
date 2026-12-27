@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-offices",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["offices"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p5",
         "picture": "old_man-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-pipe",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pipe", "पाइप", "pipe"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-hat",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["hat"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p2",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-board",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["board"],
         "by": 2.4,
@@ -240,7 +240,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 4,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,

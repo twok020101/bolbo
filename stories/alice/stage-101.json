@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -24,8 +24,8 @@
       },
       {
         "id": "p3",
-        "picture": "girl-stand",
-        "x": 66,
+        "picture": "girl_b-stand",
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-book",
-        "x": 40,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["book", "किताब", "kitab"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-pocket-watch",
-        "x": 40,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["watch", "घड़ी", "ghadi"],
         "by": 2.4,
@@ -122,7 +122,7 @@
       {
         "id": "p1",
         "picture": "girl-act",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-rabbit-hole",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["hole", "tunnel", "well", "बिल", "सुरंग", "कुएँ", "surang", "kuen"],
         "by": 2.4,
@@ -161,7 +161,7 @@
     "shelves": [
       {
         "id": "p1",
-        "picture": "girl-act",
+        "picture": "girl-stand",
         "x": 10,
         "y": 18,
         "h": 43,
@@ -170,11 +170,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "jump",
             "by": 2
           },
           {
-            "move": "jump",
+            "move": "look",
             "by": 5
           }
         ],
@@ -184,8 +184,8 @@
         "id": "thing",
         "picture": "thing-marmalade-jar",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["jar", "marmalade", "jam", "मुरब्बा", "मुरब्बे", "मर्तबान", "जैम", "murabba", "martaban"],
         "by": 2.4,
@@ -210,11 +210,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -224,8 +224,8 @@
         "id": "thing",
         "picture": "thing-globe",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["earth", "धरती", "पृथ्वी", "dharti", "prithvi"],
         "by": 2.4,

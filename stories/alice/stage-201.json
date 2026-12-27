@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-telescope",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["telescope"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-key",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["key"],
         "by": 2.4,
@@ -81,23 +81,6 @@
       }
     ],
     "scene_3": [
-      {
-        "id": "thing",
-        "picture": "thing-fan",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["fan", "पंख", "pankh"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p2",
         "picture": "animal-act",
@@ -137,6 +120,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-fan",
+        "x": 34,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["fan", "पंख", "pankh"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_4": [
@@ -165,8 +165,8 @@
         "id": "thing",
         "picture": "thing-ringlets",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["ringlets"],
         "by": 2.4,
@@ -205,8 +205,8 @@
         "id": "thing",
         "picture": "thing-scale",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["scale"],
         "by": 2.4,
@@ -291,11 +291,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

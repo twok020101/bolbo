@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-sealed-jar",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["sealed", "jar", "जार", "jar"],
         "by": 2.4,
@@ -44,7 +44,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -65,9 +65,9 @@
       {
         "id": "thing",
         "picture": "thing-steatite-monster",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["steatite", "monster", "पत्थर", "patthar"],
         "by": 2.4,
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-dynamite-cartridges",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["dynamite", "cartridges"],
         "by": 2.4,
@@ -147,7 +147,7 @@
         "picture": "girl-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 38,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -164,9 +164,9 @@
       {
         "id": "thing",
         "picture": "thing-fruit-trees",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["fruit", "trees"],
         "by": 2.4,
@@ -205,7 +205,7 @@
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 38,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -224,7 +224,7 @@
       "picture": "old_man-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 33,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -251,11 +251,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

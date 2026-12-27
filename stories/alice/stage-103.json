@@ -5,8 +5,8 @@
         "id": "thing",
         "picture": "thing-table",
         "x": 30,
-        "y": 18,
         "h": 36,
+        "y": 18,
         "enter": "drop",
         "acts": [
           {
@@ -22,8 +22,8 @@
         "id": "thing",
         "picture": "thing-bottle",
         "x": 30,
-        "y": 18,
         "h": 36,
+        "y": 18,
         "enter": "drop",
         "acts": [
           {
@@ -39,8 +39,8 @@
         "id": "thing",
         "picture": "thing-key",
         "x": 30,
-        "y": 18,
         "h": 36,
+        "y": 18,
         "enter": "drop",
         "acts": [
           {
