@@ -18,6 +18,7 @@ export { actor } from './actor.ts';
 export { card, drawingOf } from './card.ts';
 export { move } from './motion.ts';
 export { musicOn, setMusic } from './music.ts';
+export { type Speech, speak } from './speak.ts';
 
 export type Lamp = 'haldi' | 'guava' | 'parrot' | 'monsoon';
 

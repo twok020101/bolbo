@@ -85,7 +85,7 @@ const sizedJson = atMost(64_000);
 export const sized = createMiddleware(async (c, next) => {
   const { path } = c.req;
   if (path.endsWith('/voice')) return sizedVoice(c, next);
-  if (path.includes('/pieces/')) return sizedPiece(c, next);
+  if (path.includes('/pieces/') || path.endsWith('/hear')) return sizedPiece(c, next);
   if (path.includes('/chapters/')) return sizedChapter(c, next);
   return path === '/api/books' ? sizedList(c, next) : sizedJson(c, next);
 });
@@ -108,7 +108,8 @@ export const oneLine = (letters: number) =>
 
 /* How often */
 
-type Limit = 'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS' | 'WATCHED';
+type Limit =
+  'NEW_PEOPLE' | 'UPLOADS' | 'TAPS' | 'TRANSLATIONS' | 'NEW_BOOKS' | 'CHAPTERS' | 'WATCHED' | 'TALKS';
 
 /** An IPv6 home has billions of addresses, so it is counted by the first half, which is the home. */
 function network(c: Context): string {

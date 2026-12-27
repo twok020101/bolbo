@@ -18,4 +18,14 @@ export const LANGUAGES = {
 
 export type Language = keyof typeof LANGUAGES;
 
+/**
+ * The language of something typed by someone who talks in `now`. Only other letters say so: many people type Hindi in
+ * Latin ones.
+ */
+export function typedIn(text: string, now: Language): Language {
+  const isIn = (lang: Language) => new RegExp(`\\p{Script=${LANGUAGES[lang].script}}`, 'u').test(text);
+  if (isIn(now)) return now;
+  return (Object.keys(LANGUAGES) as Language[]).find((lang) => lang !== 'en' && isIn(lang)) ?? now;
+}
+
 export const isLanguage = (lang: string): lang is Language => Object.hasOwn(LANGUAGES, lang);

@@ -24,6 +24,8 @@ export type Price = { purse: 'sarvam' | 'draw'; most: number; seconds: number };
 export const PRICE = {
   /** Two Saaras calls for one piece. */
   hear: { purse: 'sarvam', most: 50, seconds: 6 },
+  /** One Saaras call for one turn of a talk. */
+  hearTalk: { purse: 'sarvam', most: 25, seconds: 10 },
   /** One question to 105B or Prism. */
   ask: { purse: 'sarvam', most: 5, seconds: 3 },
   readAloud: { purse: 'sarvam', most: 60, seconds: 6 },

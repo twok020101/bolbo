@@ -25,6 +25,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 | Shelf | Go on with a book, or choose one | आगे पढ़िए / Read on. On a first visit: यहाँ से शुरू कीजिए / Start here |
 | Read | Read | none on a page. At the end of a section: अब आप सुनाइए / Now you tell it |
 | Tell | Talk | the yellow voice button |
+| Talk with someone from the book | Say something to them | the yellow voice button |
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
 | Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / Phir kya hua? |
@@ -44,7 +45,7 @@ It must feel like a book, and everything that a reading app can do must be in si
 - **A highlight** is a stroke behind the words in one of four colours: haldi, guava, parrot, monsoon. A tap on it opens the card, to change or remove it. All of them are in Contents, under My highlights, and the first three stand on the Tell screen as a reminder.
 - **A bookmark** is a `ribbon` that drops out of the top of the page once, and from then on turns with its leaf. One tap on Bookmark brings it, another takes it back.
 - **Translate** chooses the language of the page. **Text** has four sizes, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
-- **The end of a section** is a page of its own, with a small kite and two buttons of the same height: Now you tell it, and Read on. Telling is an offer, never a gate.
+- **The end of a section** is a page of its own, with a small kite and three buttons of the same height: Now you tell it, Read on, and Talk with someone from the book. Telling is an offer, never a gate.
 - Someone who comes from a video lands where it stopped. One slip says so and tells the book until there in two or three sentences, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
 - An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
@@ -93,6 +94,14 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - **A file** can be dropped anywhere on the shelf. A dashed line around the window says so while it is held there.
 - **The words** say computer, not phone, to whoever has a mouse.
 - `useWide()` in `web/design/parts/wide.ts` is only for what is another element on a laptop. What merely looks different is at the end of the part's own stylesheet.
+
+## Talking with someone from the book
+- They stand in the middle, whole, without a rod, and what they say is on paper above them, with its tip to them. The words are `font-ui`: they are not the writer's.
+- They lean in while you talk, look away while they think, and sway with their own voice. They stop talking when you begin.
+- Only what was said last is on the screen. It is a talk, not a list of messages.
+- They speak the language that you speak, and change with you. Typing is always one tap away.
+- "An AI voice. This talk isn't kept." stands under the first greeting.
+- They never praise you, never test you, and say goodbye by themselves after six turns. Then the page's own buttons are there again.
 
 ## Motion
 Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a change in place, `t-enter` for something arriving, `t-settle` for something with weight. `e-flick` starts fast and lands softly, `e-swing` is a thing hanging or walking, `e-leave` is a thing going away.

@@ -7,9 +7,9 @@ import { today } from './common.ts';
 export type Pot = 'public' | 'judge' | 'testing';
 /**
  * What serves everyone has pots of its own: one for translations, of the shelf and of what people say, and one for
- * voices in other languages. A third is for uploads.
+ * voices in other languages. A third is for uploads, and a fourth for talks with someone from a book.
  */
-export type SharedPot = 'translation' | 'voices' | 'uploads';
+export type SharedPot = 'translation' | 'voices' | 'uploads' | 'talks';
 
 export type Purse = `${'sarvam' | 'draw'}:${Pot | SharedPot}`;
 
