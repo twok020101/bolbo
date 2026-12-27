@@ -71,7 +71,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Talk with a character: write down what you say, answer as they would, keep the talk safe, say it aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4`, `sarvam-105b-conversations`, `sarvam-prism`, `bulbul:v4-flash` |
 | Read the photographed pages of a paper book | [Sarvam](https://docs.sarvam.ai/doc-ai/parse/overview) | Document AI (Sarvam Vision) |
-| Tell the story so far to someone who comes back to a book | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash` |
+| Tell the story so far to someone who comes back to a book | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b-conversations`, with `sarvam-105b` as a fallback, and `bulbul:v4-flash` |
 | Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
 | Read a book aloud, or a typed telling | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |

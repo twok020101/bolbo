@@ -9,4 +9,6 @@ it('asks in the language of the page, and only about what was read', () => {
   const hindi = { before: 'ऐलिस एक गड्ढे में गिर गई।', now: 'अब वह नीचे पहुँच गई है।' };
   expect(answer.safeParse(hindi).success).toBe(true);
   expect(answer.safeParse({ ...hindi, now: 'Now she is at the bottom.' }).success).toBe(false);
+  expect(answer.safeParse({ ...hindi, now: 'अब narrator नीचे पहुँच गया है।' }).success).toBe(false);
+  expect(answer.safeParse({ ...hindi, now: 'अब वह NASA के दफ़्तर में है।' }).success).toBe(true);
 });
