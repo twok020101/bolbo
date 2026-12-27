@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Thing } from '../../../shared/telling.ts';
 import { card, drawingOf } from '../../stage/stage.ts';
 import './card.css';
@@ -9,7 +9,8 @@ const PATIENCE = 8000;
 const READ = 1100;
 
 /**
- * What they named, on paper. A line circles it while it is drawn, and it turns over when the drawing comes.
+ * What they named, on paper. It turns over to our own drawing of it if we have one, while a line circles it until theirs
+ * is there.
  * `thing` is undefined until we know what it is.
  */
 export function AnswerCard({ said, thing }: { said: string; thing?: Thing }) {
@@ -23,11 +24,12 @@ export function AnswerCard({ said, thing }: { said: string; thing?: Thing }) {
     return () => clearTimeout(timer);
   }, []);
 
+  const paper = useMemo(() => card(word), [word]);
+  useEffect(() => box.current?.replaceChildren(paper.el), [paper]);
+
   useEffect(() => {
-    const paper = card(word);
     let turn: ReturnType<typeof setTimeout> | undefined;
     let left = false;
-    box.current?.replaceChildren(paper.el);
     drawingOf(thing).then((picture) => {
       if (left || !picture) return;
       paper.draw(picture);
@@ -37,7 +39,7 @@ export function AnswerCard({ said, thing }: { said: string; thing?: Thing }) {
       left = true;
       clearTimeout(turn);
     };
-  }, [word, thing?.picture]);
+  }, [paper, thing?.name, thing?.picture]);
 
   return (
     <div class="b-answer">

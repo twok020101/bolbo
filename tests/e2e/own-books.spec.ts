@@ -295,7 +295,7 @@ test('a book that leaves the shelf leaves our server, and its videos keep their 
   await page.unrouteAll();
   await button(page, trouble.again).click();
   await button(page, shelf.sure.yes).click();
-  await expect(page.getByRole('listitem')).toHaveCount(7);
+  await expect(page.getByRole('listitem')).toHaveCount(6);
   expect(await onServer(page)).toEqual([]);
   expect((await page.request.get(`/api/books/${id}`)).status()).toBe(404);
 

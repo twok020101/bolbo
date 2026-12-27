@@ -2,15 +2,20 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { TellingView } from '../shared/api.ts';
 import type { Telling } from '../shared/telling.ts';
 import { api } from './api.ts';
+import { useLang } from './session.ts';
 import { newStore } from './store.ts';
 import { AS_TOLD, type Choice, choiceIn } from './subtitles.ts';
 import { useWork } from './wait.ts';
 
 /**
  * A reel that speaks another language. In a voice like a person's, nobody hears that without asking for it: each of their
- * reels begins with the real voice, each time. An AI storyteller goes on in the language that was chosen last.
+ * reels begins with the real voice, each time. An AI storyteller speaks the language of the app, until they choose
+ * another one, and then goes on in that.
  */
-const spoken = newStore<Choice>(AS_TOLD);
+const spoken = newStore<Choice | undefined>(undefined);
+
+/** The first reel waits this long for a voice that may be there already. In milliseconds. */
+const PATIENCE = 1500;
 
 type Voice = {
   /** What to play. */
@@ -21,6 +26,8 @@ type Voice = {
   making?: Choice;
   /** It couldn't be made. */
   failed: boolean;
+  /** The reel should not start yet, or it would have to start again in another voice. */
+  waits: boolean;
   hear: (next: Choice) => void;
 };
 
@@ -29,6 +36,8 @@ export function useVoice({ telling, teller, likeness }: TellingView, isNear: boo
   const [chosen, setChosen] = useState<Choice>(AS_TOLD);
   const [wanted, setWanted] = useState<Choice>(AS_TOLD);
   const { busy, why, run } = useWork();
+  /** Nobody could get the first reel ready before it was on the screen. */
+  const [isPatient, setPatient] = useState(!isNear);
 
   const make = (next: Choice) => {
     setWanted(next);
@@ -41,12 +50,22 @@ export function useVoice({ telling, teller, likeness }: TellingView, isNear: boo
     if (teller.ai) spoken.set(next);
     make(next);
   };
-  const last = spoken.use();
+  const app = useLang();
+  const last = spoken.use() ?? app;
   const first = likeness && teller.ai ? choiceIn(telling, last) : AS_TOLD;
   // The teller may take it back while someone listens. What an AI storyteller says is made before its reel is here.
   useEffect(() => {
-    if (wanted !== first && (isNear || !likeness)) make(first);
+    if (wanted !== first && (isNear || isPatient || !likeness)) make(first);
   }, [isNear, likeness, first]);
+  const waits = isPatient && chosen !== first && why === undefined;
+  useEffect(() => {
+    if (!waits) return setPatient(false);
+    const giveUp = setTimeout(() => {
+      make(AS_TOLD);
+      setPatient(false);
+    }, PATIENCE);
+    return () => clearTimeout(giveUp);
+  }, [waits]);
   const now = likeness ? chosen : AS_TOLD;
   const audible = useMemo(
     () =>
@@ -55,5 +74,12 @@ export function useVoice({ telling, teller, likeness }: TellingView, isNear: boo
         : { ...telling, audio: { ...telling.audio, url: api.voiceAddress(telling.id, now) } },
     [telling, now],
   );
-  return { telling: audible, now, making: busy ? wanted : undefined, failed: why !== undefined, hear };
+  return {
+    telling: audible,
+    now,
+    making: busy ? wanted : undefined,
+    failed: why !== undefined,
+    waits,
+    hear,
+  };
 }

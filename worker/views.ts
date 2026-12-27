@@ -13,18 +13,24 @@ import { bookFor } from './stories.ts';
 
 /** Null while it isn't finished. `name` is the teller's name today, not the one it was made with. */
 export async function film(media: R2Bucket, id: string, name: string): Promise<Telling | null> {
-  const [saved, thing, cast] = await Promise.all([
+  const [saved, drawn, named, cast] = await Promise.all([
     readJson(media, id, 'telling'),
     readJson(media, id, 'thing'),
+    readJson(media, id, 'named'),
     readJson(media, id, 'cast'),
   ]);
   if (!saved) return null;
+  const thing = drawn ?? saved.thing;
   return {
     ...saved,
     by: name,
     audio: { ...saved.audio, url: `/api/media/${id}/voice` },
-    thing:
-      thing?.state === 'ready' ? { ...thing, picture: `/api/media/${id}/picture` } : (thing ?? saved.thing),
+    thing: thing && {
+      ...thing,
+      // The first tellings were saved without it.
+      name: named?.name || undefined,
+      picture: thing.state === 'ready' ? `/api/media/${id}/picture` : undefined,
+    },
     look: saved.look && { ...saved.look, cast: cast ? castAddresses(id, cast) : undefined },
   };
 }

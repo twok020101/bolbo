@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Marble</title>
+  <circle cx="90" cy="90" r="78" fill="#bcdde0"/>
+  <path d="M34 122Q30 74 74 64T140 40Q152 74 112 92T62 148Q44 142 34 122Z" fill="#1f7f7c" stroke-width="5"/>
+  <path d="M58 128Q56 98 90 88T138 58Q136 84 106 98T78 140Q66 138 58 128Z" fill="#f6c445" stroke-width="5"/>
+  <path d="M40 66Q50 44 72 34" stroke="#fffaf0" stroke-width="10"/>
+  <circle cx="90" cy="90" r="78"/>
+</svg>

@@ -50,7 +50,8 @@ const placeOf = (letter: string) => (letter.charCodeAt(0) - FIRST) % PLACES;
 export function inOwnLetters(lang: Language, text: string): string {
   const { script } = LANGUAGES[lang];
   const at = ALPHABETS.indexOf(script);
-  if (at < 0) return text;
+  // The full stop of Hindi, copied into English.
+  if (at < 0) return text.replace(/\s*।/g, '.');
   const isOwn = new RegExp(`\\p{Script=${script}}`, 'u');
   const twinOf = (letter: string) => String.fromCharCode(FIRST + at * PLACES + placeOf(letter));
   const isSouth = at >= ALPHABETS.indexOf('Tamil');

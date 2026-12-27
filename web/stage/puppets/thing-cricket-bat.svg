@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 210" width="160" height="210" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cricket bat</title>
+  <path d="M118 8 136 20 116 58 98 47Z" fill="#c62a1e"/>
+  <path d="M112 20 128 30M105 33 121 43" stroke-width="5"/>
+  <path d="M94 42 124 60Q128 72 120 88L70 184Q58 200 40 190T24 160L74 66Q82 48 94 42Z" fill="#f7e6bf"/>
+  <path d="M118 62 124 66Q126 76 118 90L70 184Q62 196 48 193 62 184 70 168Z" fill="#cf9350" stroke="none"/>
+  <path d="M80 78 100 90M56 124 78 136" fill="#95501f" stroke="#c62a1e" stroke-width="8"/>
+</svg>

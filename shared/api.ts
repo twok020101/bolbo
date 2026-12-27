@@ -133,6 +133,27 @@ export type AskAloud = Omit<AskWord, 'word' | 'page'> & {
   /** Of that sentence, where another voice begins inside it. Otherwise 0. */
   letter?: number;
 };
+/** One line of a talk with someone from a book. `me` is the reader. */
+export type Talked = { by: 'me' | 'them'; text: string };
+/** What was said until now, the oldest first. Empty when they have only sat down. */
+export type TalkOn = {
+  lang: Language;
+  /** The language in which they read what we retold. */
+  page?: string;
+  talk: Talked[];
+};
+/** What Saaras heard, and in which language. `text` is '' when nobody said anything. */
+export type HeardTalk = { text: string; lang?: Language };
+export type Reply = {
+  says: string;
+  lang: Language;
+  /** An MP3 in base64. Missing when the voice could not be made. */
+  sound?: string;
+  /** They said goodbye. */
+  isOver: boolean;
+  /** Bolbo itself says this, because the reader may need a person who is near. */
+  isCare?: true;
+};
 
 /** What starts an upload, or goes on with it. The title and the author are in the language of the book. */
 export type NewBook = {

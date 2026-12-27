@@ -9,6 +9,7 @@ import { feed } from './routes/feed.ts';
 import { make } from './routes/make.ts';
 import { me } from './routes/me.ts';
 import { media } from './routes/media.ts';
+import { meet } from './routes/meet.ts';
 import { pages } from './routes/pages.ts';
 import { people } from './routes/people.ts';
 import { tellings } from './routes/tellings.ts';
@@ -27,6 +28,7 @@ app.on('POST', '/api/books/:id/sections/:n/:what', (c, next) =>
   limited(c.req.param('what') === 'aloud' ? 'LISTENING' : 'TRANSLATIONS')(c, next),
 );
 app.on('POST', '/api/tellings/:id/:what{subtitles|voices}/:lang', limited('TRANSLATIONS'));
+app.use('/api/meet/*', limited('TALKS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));
 app.on('PUT', '/api/books/:id/chapters/:n', limited('CHAPTERS'));
 
@@ -36,6 +38,7 @@ app.route('/api', make);
 app.route('/api/tellings', tellings);
 app.route('/api/books', uploads);
 app.route('/api/books', books);
+app.route('/api/meet', meet);
 app.route('/api/feed', feed);
 app.route('/api/people', people);
 app.route('/api/family', family);

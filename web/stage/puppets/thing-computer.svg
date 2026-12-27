@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Computer</title>
+  <path d="M40 10H180Q190 10 190 20V116H30V20Q30 10 40 10Z" fill="#2b2226"/>
+  <path d="M44 24H176V104H44Z" fill="#bcdde0" stroke-width="5"/>
+  <path d="M30 116H190L214 148Q216 160 204 160H16Q4 160 6 148Z" fill="#a9a6a0"/>
+  <path d="M48 128H172M40 140H180" stroke-width="5"/>
+  <path d="M58 60 90 36" stroke="#fffaf0" stroke-width="7"/>
+</svg>

@@ -12,8 +12,14 @@ export const TELLER = 'teller';
 /** The teller's answer to the question: always the last line. */
 export const ANSWER = 'answer';
 
-/** The one thing named in the answer. It starts as a word on a card, and turns over when the drawing is ready. */
-export type Thing = { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+/** The one thing named in the answer. It starts as a word on a card, and turns over to a drawing. */
+export type Thing = {
+  said: string;
+  state: 'drawing' | 'ready' | 'word';
+  picture?: string;
+  /** What it is in plain English. The stage has drawings of its own for much of what people name. */
+  name?: string;
+};
 
 /** The feeling of a whole telling. */
 export type Mood = 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';

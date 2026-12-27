@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 200" width="170" height="200" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bell</title>
+  <path d="M70 24Q70 8 85 8T100 24" stroke-width="9"/>
+  <circle cx="85" cy="176" r="16" fill="#95501f"/>
+  <path d="M85 22Q136 26 138 92 138 134 160 158H10Q32 134 32 92 34 26 85 22Z" fill="#f6c445"/>
+  <path d="M110 32Q138 48 138 92 138 134 160 158H118Q124 90 110 32Z" fill="#eaa42a" stroke="none"/>
+  <path d="M85 22Q136 26 138 92 138 134 160 158H10Q32 134 32 92 34 26 85 22Z"/>
+  <path d="M26 140H144" stroke-width="5"/>
+  <path d="M54 82Q56 58 68 48" stroke="#fffaf0" stroke-width="8"/>
+</svg>

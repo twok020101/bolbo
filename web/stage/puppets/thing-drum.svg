@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Drum</title>
+  <path d="M44 24Q110-2 176 24V140Q110 168 44 140Z" fill="#e2701c"/>
+  <path d="M44 34 92 146M92 14 44 134M92 14 128 152M128 14 92 146M128 14 176 134M176 34 128 152" stroke="#fffaf0" stroke-width="6"/>
+  <path d="M44 24Q110-2 176 24V140Q110 168 44 140Z"/>
+  <ellipse cx="44" cy="82" rx="26" ry="60" fill="#f7e6bf"/>
+  <ellipse cx="44" cy="82" rx="12" ry="30" fill="#2b2226"/>
+  <path d="M176 22Q200 40 200 82T176 142" fill="#95501f"/>
+</svg>

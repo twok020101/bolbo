@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Electric fan</title>
+  <path d="M80 150H100V200H80Z" fill="#a9a6a0"/>
+  <path d="M40 198H140Q150 212 134 214H46Q30 212 40 198Z" fill="#1f7f7c"/>
+  <circle cx="90" cy="88" r="78" fill="#bcdde0"/>
+  <path d="M90 88Q60 20 104 20 132 40 90 88ZM90 88Q164 80 148 122 116 142 90 88ZM90 88Q42 146 24 104 32 68 90 88Z" fill="#1f7f7c" stroke-width="5"/>
+  <circle cx="90" cy="88" r="78"/>
+  <circle cx="90" cy="88" r="14" fill="#f6c445"/>
+  <path d="M90 10V30M90 146V166M12 88H32M148 88H168" stroke-width="4"/>
+</svg>

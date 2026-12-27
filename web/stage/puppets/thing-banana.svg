@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Banana</title>
+  <path d="M168 10 184 16 180 44Q176 128 98 152 48 166 14 140L18 124Q66 132 104 104 148 72 164 36Z" fill="#f6c445"/>
+  <path d="M20 136Q82 144 126 108 160 78 172 40" stroke-width="5"/>
+  <path d="M168 10 184 16 181 32 165 28Z" fill="#5c2c14"/>
+  <path d="M14 140 18 124 30 127 26 146Z" fill="#5c2c14" stroke-width="5"/>
+</svg>

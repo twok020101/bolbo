@@ -3,6 +3,7 @@ import { type Chapter, sentencesOf } from '../../shared/book.ts';
 import { CASTS, nameOf } from '../../shared/casts.ts';
 import { LANGUAGES, type Language } from '../../shared/languages.ts';
 import { speechIn } from '../../shared/speech.ts';
+import type { Guest } from '../../shared/story.ts';
 import { voiceFor } from '../../worker/make/narrator.ts';
 
 const speech = (...sentences: string[]) =>
@@ -67,6 +68,27 @@ describe('who talks in our books', () => {
         expect(voiceFor('alice', lang, who)).toContain(`_${code}_`);
       expect(voiceFor('alice', lang, 'a man')).not.toBe(voiceFor('alice', lang));
     }
+  });
+
+  it('sounds the same to whoever talks with them', () => {
+    const guests = Object.entries(
+      import.meta.glob<Guest[]>('../../stories/*/guests.json', { eager: true, import: 'default' }),
+    ).flatMap(([path, all]) => {
+      const book = path.split('/')[3] ?? '';
+      const cast = CASTS[book] ?? {};
+      return all.flatMap(({ name, voice }) => {
+        const who = Object.keys(cast).find((known) => name.en.toLowerCase().includes(known.toLowerCase()));
+        return who ? [{ book, who, voice }] : [];
+      });
+    });
+    expect(guests.map(({ who }) => who)).toEqual(
+      expect.arrayContaining(['Alice', 'White Rabbit', 'Meer', 'Begum', 'Sherlock Holmes']),
+    );
+    for (const { book, who, voice } of guests)
+      expect({ who, hi: voiceFor(book, 'hi', who), en: voiceFor(book, 'en', who) }).toEqual({
+        who,
+        ...voice,
+      });
   });
 
   it('is on the page by name, in Hindi or in English', () => {

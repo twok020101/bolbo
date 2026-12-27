@@ -572,9 +572,12 @@ test.describe('an AI storyteller', () => {
     await lands(page, 'Kabir AI');
     await link(page, say.language).click();
     const languages = reel(page).getByRole('group', { name: say.watchIn }).getByRole('button');
-    // It was told in Hindi, so that is the first one.
+    // It was told in Hindi, so that is the first one. It speaks the language of the app from the start.
     await expect(languages).toHaveCount(Object.keys(LANGUAGES).length);
-    await expect(languages.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(languages.first()).toHaveAttribute('aria-pressed', 'false');
+    await expect(languages.filter({ hasText: 'English' })).toHaveAttribute('aria-pressed', 'true');
+    expect(asked).toContain(`POST /api/tellings/${ids[0]}/voices/en`);
+    expect(asked).not.toContain(`GET /api/media/${ids[0]}/voice`);
     await choose(page, 'বাংলা');
     await expect.poll(() => asked).toContain(`GET /api/media/${ids[0]}/voice-bn`);
     await expect(reel(page).locator('.b-cap')).toHaveAttribute('lang', 'bn');

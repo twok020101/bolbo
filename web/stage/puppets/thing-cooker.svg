@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 180" width="210" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cooker</title>
+  <path d="M126 62H204V80H126Z" fill="#2b2226"/>
+  <path d="M16 74H140V144Q140 170 114 170H42Q16 170 16 144Z" fill="#a9a6a0"/>
+  <path d="M8 58H148V78H8Z" fill="#fffaf0"/>
+  <path d="M36 58Q40 34 78 34T120 58Z" fill="#a9a6a0"/>
+  <path d="M70 16H86V34H70Z" fill="#c62a1e"/>
+  <path d="M62 8Q56 2 62-4M94 10Q102 4 96-4" stroke="#fffaf0" stroke-width="6"/>
+  <path d="M36 98V136" stroke="#fffaf0" stroke-width="8"/>
+</svg>

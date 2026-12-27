@@ -1,5 +1,5 @@
 import { type Book, type Chapter, sectionOf } from '../shared/book.ts';
-import type { Character, Cue, Part } from '../shared/story.ts';
+import type { Character, Cue, Guest, Part } from '../shared/story.ts';
 import { isUpload } from '../shared/upload.ts';
 import { ownsBook } from './db/books.ts';
 import type { Bindings } from './env.ts';
@@ -14,6 +14,7 @@ const books = import.meta.glob<Book>('../stories/*/book.json', { eager: true, im
 const cues = import.meta.glob<Cue>('../stories/*/{part,cue}-*.json', { eager: true, import: 'default' });
 const chapters = import.meta.glob<Chapter>('../stories/*/chapter-*.json', { import: 'default' });
 
+const guests = import.meta.glob<Guest[]>('../stories/*/guests.json', { eager: true, import: 'default' });
 const casts = import.meta.glob<Character[]>('../stories/*/cast.json', { eager: true, import: 'default' });
 /** As data addresses, which is how FLUX takes them. */
 const sheets = import.meta.glob<string>('../stories/*/cast-*.jpg', {
@@ -62,6 +63,9 @@ export async function cueOf(env: Bindings, id: string, n: number): Promise<Cue |
   if (!book || !sectionOf(book, n)?.tellable) return;
   return cues[`../stories/${id}/part-${n}.json`] ?? cues[`../stories/${id}/cue-${n}.json`];
 }
+
+/** Who can be talked with. Nobody in an uploaded book. */
+export const guestsOf = (story: string): Guest[] => guests[`../stories/${story}/guests.json`] ?? [];
 
 /** The characters that are redrawn for each teller. None for a story whose puppets are the same for everyone. */
 export const castOf = (story: string): Character[] => casts[`../stories/${story}/cast.json`] ?? [];

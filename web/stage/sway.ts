@@ -17,7 +17,9 @@ export type Sway = {
   step(t: number, dt: number, side: number): void;
 };
 
-export function swayOf({ words, audio }: Telling): Sway {
+type Voice = Pick<Telling, 'words'> & { audio: Pick<Telling['audio'], 'loud'> };
+
+export function swayOf({ words, audio }: Voice): Sway {
   const calm = still();
   let who: HTMLElement | undefined;
   let lean = 0;

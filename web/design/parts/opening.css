@@ -10,6 +10,26 @@
   top: calc(22px + env(safe-area-inset-top));
   height: 34px;
 }
+/* Like the words under a video. */
+.b-open .what {
+  display: grid;
+  gap: 6px;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 17px / 1.45 var(--font-ui);
+}
+/* Too low for both languages. They come back with the one that is chosen. */
+@media (max-height: 640px) {
+  .b-open .what:has(p + p) {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .b-open .what {
+    display: none;
+  }
+}
 .b-open .foot {
   display: grid;
   gap: 14px;

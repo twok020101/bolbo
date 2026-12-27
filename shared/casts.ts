@@ -2,7 +2,8 @@ import type { Language } from './languages.ts';
 
 /**
  * Who talks in the books of our shelf, and with which of Sarvam's voices. `Block.who` has these names. Nobody here:
- * whoever tells the story, such as Watson, because the narrator is their voice.
+ * whoever tells the story, such as Watson, because the narrator is their voice. Someone in the book's `guests.json` has
+ * the same voices there.
  */
 
 export type Part = {
@@ -20,7 +21,7 @@ const BROTHERS: Cast = {
   'Elder brother': {
     is: 'man',
     hindi: 'भाई साहब',
-    voices: { hi: 'advait_hi_character', en: 'kalpit_en_edtech' },
+    voices: { hi: 'aditya_hi_conversational', en: 'aditya_hi_conversational' },
   },
 };
 
@@ -30,9 +31,9 @@ export const CASTS: Record<string, Cast> = {
     'White Rabbit': {
       is: 'man',
       hindi: 'सफ़ेद ख़रगोश',
-      voices: { en: 'ojas_en_social', hi: 'vaibhav_hi_social' },
+      voices: { en: 'ojas_en_social', hi: 'kunal_hi_kids' },
     },
-    Mouse: { is: 'man', hindi: 'चूहा', voices: { en: 'kalpit_en_edtech', hi: 'kunal_hi_kids' } },
+    Mouse: { is: 'man', hindi: 'चूहा', voices: { en: 'kalpit_en_edtech', hi: 'vaibhav_hi_social' } },
     Dodo: { is: 'man', hindi: 'डोडो', voices: { en: 'sarang_en_narration', hi: 'mahesh_hi_documentary' } },
     Caterpillar: { is: 'man', hindi: 'इल्ली', voices: { en: 'rustom_en_suspense', hi: 'mukul_hi_suspense' } },
     Pigeon: { is: 'woman', hindi: 'कबूतरी', voices: { en: 'payal_en_edtech', hi: 'sarika_hi_conversation' } },
@@ -63,9 +64,9 @@ export const CASTS: Record<string, Cast> = {
     'Sherlock Holmes': {
       is: 'man',
       hindi: 'शरलॉक होम्स',
-      voices: { en: 'sarang_en_narration', hi: 'anand_hi_documentary' },
+      voices: { en: 'rustom_en_suspense', hi: 'mukul_hi_suspense' },
     },
-    Lestrade: { is: 'man', hindi: 'लेस्ट्रेड', voices: { en: 'kalpit_en_edtech', hi: 'mukul_hi_suspense' } },
+    Lestrade: { is: 'man', hindi: 'लेस्ट्रेड', voices: { en: 'kalpit_en_edtech', hi: 'anand_hi_documentary' } },
     'King of Bohemia': {
       is: 'man',
       hindi: 'बोहेमिया के राजा',
@@ -82,21 +83,25 @@ export const CASTS: Record<string, Cast> = {
     'Time Traveller': {
       is: 'man',
       hindi: 'समय यात्री',
-      voices: { en: 'sarang_en_narration', hi: 'mahesh_hi_documentary' },
+      voices: { en: 'girish_en_documentary', hi: 'mahesh_hi_documentary' },
     },
     'Medical Man': {
       is: 'man',
       hindi: 'डॉक्टर',
-      voices: { en: 'girish_en_documentary', hi: 'anand_hi_documentary' },
+      voices: { en: 'sarang_en_narration', hi: 'anand_hi_documentary' },
     },
     Psychologist: {
       is: 'man',
       hindi: 'मनोवैज्ञानिक',
       voices: { en: 'rustom_en_suspense', hi: 'mukul_hi_suspense' },
     },
-    Filby: { is: 'man', hindi: 'फ़िल्बी', voices: { en: 'kalpit_en_edtech', hi: 'mohit_hi_conversational' } },
-    Editor: { is: 'man', hindi: 'संपादक', voices: { en: 'sunny_en_social', hi: 'sunny_hi_reels' } },
-    Journalist: { is: 'man', hindi: 'पत्रकार', voices: { en: 'ojas_en_social', hi: 'vaibhav_hi_social' } },
+    Filby: { is: 'man', hindi: 'फ़िल्बी', voices: { en: 'sunny_en_social', hi: 'vaibhav_hi_social' } },
+    Editor: { is: 'man', hindi: 'संपादक', voices: { en: 'kalpit_en_edtech', hi: 'sunny_hi_reels' } },
+    Journalist: {
+      is: 'man',
+      hindi: 'पत्रकार',
+      voices: { en: 'ojas_en_social', hi: 'mohit_hi_conversational' },
+    },
     'Provincial Mayor': {
       is: 'man',
       hindi: 'मेयर',
@@ -105,12 +110,12 @@ export const CASTS: Record<string, Cast> = {
     ...OTHERS,
   },
   'shatranj-ke-khiladi': {
-    Mirza: { is: 'man', hindi: 'मिर्जा', voices: { hi: 'shubh_hi_stories_mixed', en: 'sarang_en_narration' } },
-    Meer: { is: 'man', hindi: 'मीर', voices: { hi: 'ashok_hi_character', en: 'rustom_en_suspense' } },
+    Mirza: { is: 'man', hindi: 'मिर्जा', voices: { hi: 'ashok_hi_character', en: 'ashok_hi_character' } },
+    Meer: { is: 'man', hindi: 'मीर', voices: { hi: 'advait_hi_character', en: 'advait_hi_character' } },
     Begum: {
       is: 'woman',
       hindi: 'बेगम',
-      voices: { hi: 'ritu_hi_conversation', en: 'simran_en_conversation' },
+      voices: { hi: 'shilpa_hi_narration', en: 'shilpa_hi_narration' },
     },
     'Meer’s wife': {
       is: 'woman',

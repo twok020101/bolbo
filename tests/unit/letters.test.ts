@@ -13,6 +13,7 @@ it.each<[Language, wrong: string, right: string]>([
   ['bn', 'वह', 'বহ'],
   ['ml', 'मुँह', 'മുംഹ'],
   ['te', 'ख़रगोश', 'ఖరగోశ'],
+  ['en', 'He was seventeen।', 'He was seventeen.'],
 ])('in %s puts %s into its own letters', (lang, wrong, right) => {
   expect(inOwnLetters(lang, wrong)).toBe(right);
 });

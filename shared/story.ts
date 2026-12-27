@@ -71,6 +71,24 @@ export type Person = {
   looks: string;
 };
 
+/** guests.json: who can be met after a section, to talk with. Only people whom someone wrote about, never a real person. */
+export type Guest = {
+  /** The one in people.json, where there is one. */
+  id: string;
+  name: Both;
+  /** A picture of theirs, named as in stage-N.json, and how tall they are. */
+  picture: string;
+  h: number;
+  /** Sarvam's voice for English, and the one for all the languages of India. */
+  voice: Both;
+  /** For the model: who they are, and how they talk. */
+  who: string;
+  manner: string;
+  /** Where they are in the book. Missing when they are in all of it. */
+  chapters?: number[];
+  sections?: number[];
+};
+
 /** cast.json: the characters that are redrawn the way each teller sees them. */
 export type Character = {
   /** The id of its actors in stage-N.json. */

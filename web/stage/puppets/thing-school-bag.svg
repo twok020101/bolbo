@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>School bag</title>
+  <path d="M66 28Q66 8 90 8T114 28" stroke-width="9"/>
+  <path d="M18 116Q4 118 8 176H24M162 116Q176 118 172 176H156" fill="#95501f"/>
+  <path d="M22 70Q22 26 90 26T158 70V186Q158 202 142 202H38Q22 202 22 186Z" fill="#2f5fa5"/>
+  <path d="M22 70Q22 26 90 26T158 70V96Q90 122 22 96Z" fill="#c62a1e"/>
+  <path d="M40 128H140V188H40Z" fill="#f6c445"/>
+  <path d="M40 146H140" stroke-width="5"/>
+  <path d="M80 100H100V122H80Z" fill="#fffaf0" stroke-width="5"/>
+  <path d="M84 146H96V160H84Z" fill="#a9a6a0" stroke-width="5"/>
+</svg>

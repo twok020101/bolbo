@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 220" width="150" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ice cream</title>
+  <path d="M30 100 75 212 120 100Z" fill="#cf9350"/>
+  <path d="M46 140 104 104M58 172 112 124M104 140 46 104M92 172 38 124" stroke="#95501f" stroke-width="5"/>
+  <path d="M30 100 75 212 120 100Z"/>
+  <circle cx="75" cy="60" r="52" fill="#f59bb2"/>
+  <path d="M18 82Q18 112 38 112T56 100Q64 122 80 118T94 102Q112 118 124 104T132 82Q100 100 75 98T18 82Z" fill="#f59bb2"/>
+  <circle cx="88" cy="12" r="11" fill="#c62a1e" stroke-width="5"/>
+  <path d="M40 52Q44 34 60 26" stroke="#fffaf0" stroke-width="9"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Laddu</title>
+  <circle cx="62" cy="92" r="38" fill="#f6c445"/>
+  <circle cx="138" cy="92" r="38" fill="#f6c445"/>
+  <circle cx="100" cy="48" r="38" fill="#f6c445"/>
+  <path d="M84 30 88 34M108 40 112 44M92 56 96 60M118 60 114 64M46 78 50 82M70 90 74 94M124 82 128 86M148 92 152 96M52 104 56 108M134 108 138 112" stroke="#e2701c" stroke-width="8"/>
+  <path d="M8 112H192Q180 154 100 154T8 112Z" fill="#a9a6a0"/>
+  <path d="M22 128Q100 142 178 128" stroke="#fffaf0" stroke-width="6"/>
+</svg>
