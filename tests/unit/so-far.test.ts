@@ -17,5 +17,6 @@ it('asks in the language of the page, and only about what was read', () => {
   const isRefused = (line_3: string) => !answer.safeParse({ ...hindi, line_3 }).success;
   expect(isRefused('I ran after a kite with the other boys.')).toBe(true);
   expect(isRefused('भाई साहब फ़ेल हुए और narrator पास हो गया।')).toBe(true);
+  expect(answer.safeParse({ ...hindi, line_1: 'वे हरदम पढ़ते थे और मैं खेलता था।' }).success).toBe(false);
   expect(isRefused('फिर एक कबूतर ने उसे')).toBe(true);
 });
