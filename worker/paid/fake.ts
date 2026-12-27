@@ -183,7 +183,6 @@ const ABOUT_BOOK: Record<string, string> = {
   hindi_in_latin: 'diya, ghar, raat, raasta',
   start_english: 'So there was this house…',
   start_hindi: 'तो एक घर था…',
-  i_is_in_english: 'nobody',
   who_in_english: 'You are a girl who mends coats.',
   manner_in_english: 'quick and curious',
   question_english: 'What did you always carry in your pocket?',

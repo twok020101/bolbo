@@ -5,9 +5,12 @@ import {
   didTheyLive,
   type Sound,
   SURE_THEY_LIVED,
-  whoAreThey,
+  type Teller,
+  whoIsIt,
+  whoTellsIt,
 } from '../prompts/book.ts';
 import { isNarrator, peopleIn } from './characters.ts';
+import { isWrittenIn } from './language.ts';
 import { dressed, TALL } from './puppets.ts';
 
 /** Makes the people of a section someone to talk with. scripts/try-guests.ts uses this too, so nothing here is kept. */
@@ -29,53 +32,96 @@ export async function guestsIn(
   everyone: Person[],
 ): Promise<Guest[]> {
   const read = text.map((sentences) => sentences.join('')).join('\n');
-  const people = withTeller(peopleIn(read, everyone).slice(0, MOST_ASKED), read);
-  if (people.length === 0) return [];
-  const names = people.map((person) => `${calledIn(read, person)}, ${KIND[person.shape]}`);
+  const found = peopleIn(read, everyone);
+  // In many Hindi books nothing marks what people say, so there “I” can be any of them.
+  const isTold = found.some(isNarrator) || (isWrittenIn('en', read) && saysI(read));
+  const people = found.filter((person) => !isNarrator(person)).slice(0, MOST_ASKED);
+  const names = people.map((person) => `${inText(read, person)}, probably ${KIND[person.shape]}`);
   const state = Object.fromEntries(names.map((name, i) => [`person_${i + 1}`, `${name}, in “${title}”`]));
-  const [answer, lived] = await Promise.all([
-    ask(`guests-${n}`, whoAreThey(names, read)),
-    prism(state, didTheyLive(people.length)),
+  const [teller, lived, ...described] = await Promise.all([
+    isTold ? ask(`guests-${n}-teller`, whoTellsIt(read)) : null,
+    people.length ? prism(state, didTheyLive(people.length)) : [],
+    ...names.map((name, i) => ask(`guests-${n}-${people[i]?.id}`, whoIsIt(name, read))),
   ]);
-  if (!answer || !lived) return [];
-  // In some books nothing marks what people say, so “I” can be any of them.
-  const teller =
-    saysI(read) && !/^(?:nobody|no one|none)\b/i.test(answer.i_is_in_english.trim())
-      ? plain(answer.i_is_in_english)
-      : '';
+  if (!lived) return [];
 
-  const isInvented = (i: number) => lived.slice(i * 2, i * 2 + 2).every((chance) => chance < SURE_THEY_LIVED);
-  const cast = people
-    .map((person, i) => ({ person, is: answer[`person_${i + 1}`], isInvented: isInvented(i) }))
-    .filter((one): one is Role => one.isInvented && one.is?.there === 'is_there');
-  // Someone with a name may be the one who tells it. Then “I” is nobody else.
-  const isTold = !teller || cast.some(({ person, is }) => !isNarrator(person) && is.tells_it === 'yes');
-  const chosen = cast.filter(({ person }) => !(isTold && person === TELLER)).slice(0, MOST);
+  const isTeller = (person: Person) => teller !== null && isCalled(person, teller.name_in_the_text);
+  const others = people.flatMap((person, i): Role[] => {
+    const is = described[i];
+    const isInvented = lived.slice(i * 2, i * 2 + 2).every((chance) => chance < SURE_THEY_LIVED);
+    if (!is || is.there !== 'is_there' || !isInvented || isTeller(person)) return [];
+    const shape = shapeOf(person, is);
+    return [{ id: person.id, name: nameOf(read, person), person, shape, is, who: whoIs(is, teller) }];
+  });
+  const [first, ...rest] = others;
+  // Whoever tells it comes after the one who is named most.
+  const roles = [
+    first,
+    teller && roleOf(teller, read, found.find(isNarrator), people.find(isTeller)),
+    ...rest,
+  ];
+
   const pictureOf = dressed(everyone);
   const taken: string[] = [];
-  return chosen.map(({ person, is }) => {
-    // Nobody has seen the one who tells it, but how they sound says enough.
-    const shape = person === TELLER ? is.sounds_like : person.shape;
-    const voice = voiceFor(shape, is.sounds_like, taken);
-    taken.push(voice.hi);
-    return {
-      id: person.id,
-      name: nameOf(read, person),
-      picture: pictureOf({ ...person, shape }, 'stand'),
-      h: Math.max(TALL[shape], SMALLEST),
-      voice,
-      who: whoIs(person, is, teller),
-      manner: plain(is.manner_in_english),
-    };
-  });
+  return roles
+    .filter((role) => role != null)
+    .slice(0, MOST)
+    .map(({ id, name, person, shape, is, who }) => {
+      const voice = voiceFor(shape, is.sounds_like, taken);
+      taken.push(voice.hi);
+      return {
+        id,
+        name,
+        picture: pictureOf({ ...person, shape }, 'stand'),
+        h: Math.max(TALL[shape], SMALLEST),
+        voice,
+        who,
+        manner: plain(is.manner_in_english),
+      };
+    });
 }
-type Role = { person: Person; is: Described; isInvented: true };
 
-/** In English nobody finds the one who tells it, as “I” is no name. They come after whoever is named most. */
-const TELLER: Person = { id: 'teller', latin: 'narrator', hindi: 'मैं', shape: 'man', looks: '' };
-function withTeller(people: Person[], read: string): Person[] {
-  if (!saysI(read) || people.some(isNarrator)) return people;
-  return [...people.slice(0, 1), TELLER, ...people.slice(1)];
+type Role = {
+  id: string;
+  name: Both;
+  person: Person;
+  shape: Shape;
+  is: Pick<Described, 'sounds_like' | 'manner_in_english'>;
+  who: string;
+};
+
+const NOBODY: Person = { id: 'teller', latin: 'narrator', hindi: 'मैं', shape: 'man', looks: '' };
+
+/** `known` is the narrator of a Hindi book, and `named` the one with their name, whom others call so. */
+function roleOf(is: Teller, read: string, known?: Person, named?: Person): Role {
+  const person = named ?? known ?? NOBODY;
+  const { name_in_the_text: called, name_in_hindi: hindi } = is;
+  const isNamed = NAME.test(called) && read.includes(called) && called !== 'मैं';
+  const own = isNamed ? { en: called, hi: isWrittenIn('hi', hindi) ? hindi.trim() : called } : WHO_TELLS;
+  return {
+    id: person.id,
+    name: named ? nameOf(read, named) : own,
+    person,
+    // Nobody has seen the one who tells it, but how they sound says enough.
+    shape: named?.shape ?? known?.shape ?? is.sounds_like,
+    is,
+    who: `${plain(is.who_in_english)}. You tell all of this yourself: the “I” in it is you`,
+  };
+}
+/** Not a whole sentence, and not “unknown”. */
+const NAME = /^(?!unknown)[\p{L}\p{M}][\p{L}\p{M} .'’-]{1,29}$/iu;
+const isCalled = ({ latin, hindi }: Person, name: string): boolean =>
+  NAME.test(name) &&
+  [latin, hindi].some((own) => ` ${own} `.includes(` ${name} `) || ` ${name} `.includes(` ${own} `));
+
+/** As the text has it. A model that was asked for Heera didn't find हीरा. */
+const inText = (read: string, person: Person): string =>
+  read.includes(person.hindi) ? person.hindi : nameOf(read, person).en;
+
+/** By their name alone, Father Wolf was a man. */
+function shapeOf({ shape }: Person, { body }: Described): Shape {
+  if (body === 'human' || !isSound(shape)) return shape;
+  return body === 'spirit' ? 'being' : body;
 }
 
 /** For the model. Without it, a farmer became his wife. */
@@ -90,10 +136,6 @@ const KIND: Record<Shape, string> = {
   bird: 'a bird',
   being: 'a being',
 };
-const calledIn = (read: string, person: Person): string => {
-  if (person === TELLER) return 'the one who tells it and says “I”';
-  return isNarrator(person) ? person.hindi : nameOf(read, person).en;
-};
 
 /** In percent of the stage, as in guests.json. A mouse that talks has to be seen. */
 const SMALLEST = 26;
@@ -104,7 +146,6 @@ const SMALLEST = 26;
 const WHO_TELLS: Both = { hi: 'कहानी के ‘मैं’', en: 'the storyteller' };
 
 function nameOf(read: string, person: Person): Both {
-  if (isNarrator(person)) return WHO_TELLS;
   const { latin, hindi, shape } = person;
   // The model writes some of them small.
   const en = latin === 'someone' ? hindi : latin.replace(/(?<![\p{L}’'])\p{Ll}/gu, (l) => l.toUpperCase());
@@ -130,22 +171,18 @@ const plain = (words: string) =>
     .replace(/^you are /i, '')
     .replace(/[.\s]+$/, '');
 
-/** `teller` is who says “I” there. Told only that it is somebody else, the big brother spoke as the little one. */
-function whoIs(person: Person, { who_in_english, tells_it }: Described, teller: string): string {
+/** Told only that “I” is somebody else, the big brother spoke as the little one. */
+function whoIs({ who_in_english }: Described, teller: Teller | null): string {
   const who = plain(who_in_english);
-  if (isNarrator(person) || (teller && tells_it === 'yes')) {
-    return `${who}. You tell all of this yourself: the “I” in it is you`;
-  }
   if (!teller) return who;
-  return `${who}. All of this is told by ${teller}: the “I” in it is always that one, and never you`;
+  return `${who}. All of this is told by ${plain(teller.who_in_english)}. The “I” in it is always that one, and never you`;
 }
 
 /** What people say to each other, in quotation marks. */
 const SPOKEN = /“[^”]*”|"[^"]*"|‘[^’]*’(?!\p{L})/gu;
 /** Somebody in the story tells it. */
 const saysI = (read: string): boolean =>
-  (read.replace(SPOKEN, ' ').match(/(?<![\p{L}\p{M}])(?:I|मैं|मैंने|मुझे|मेरे|मेरा|मेरी)(?![\p{L}\p{M}])/gu) ?? [])
-    .length > 2;
+  (read.replace(SPOKEN, ' ').match(/(?<![\p{L}\p{M}])I(?![\p{L}\p{M}])/gu) ?? []).length > 2;
 
 /* How they sound */
 

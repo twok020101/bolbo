@@ -126,36 +126,56 @@ ${ONLY_A_BOOK}`,
 export const SOUNDS = ['woman', 'man', 'girl', 'boy', 'old_woman', 'old_man'] as const;
 export type Sound = (typeof SOUNDS)[number];
 
+/** Its own words are never an example: 105B gave a boy of nine from the question to every book. */
+const HOW = `sounds_like: whose voice would fit, by age, also for an animal. old_man and old_woman only from about sixty
+- who_in_english: age or work, place in the family, and what they want or fear right here, 10 to 30 words. It goes on after “You are”, so begin with “a”, “an” or “the”
+- manner_in_english: how they talk and what they care about, 8 to 20 words. It goes on after “You are” too, so begin with a word such as shy or loud, and say “your”, not “his” or “her”
+Take all of it from this part. If you know the story from elsewhere, say nothing of what comes later.
+${ONLY_A_BOOK}`;
+
 const Described = z.strictObject({
   there: z.enum(['is_there', 'only_spoken_of', 'not_someone']),
-  tells_it: z.enum(['no', 'yes']),
+  body: z.enum(['human', 'animal', 'bird', 'spirit']),
   sounds_like: z.enum(SOUNDS),
   who_in_english: z.string(),
   manner_in_english: z.string(),
 });
 export type Described = z.infer<typeof Described>;
-export type AllDescribed = { i_is_in_english: string; [person: `person_${number}`]: Described };
 
-/** Who are these people, for someone who has to speak as one of them? Only from what was read, or they give it away. */
-export const whoAreThey = (people: string[], section: string): Question<AllDescribed> => ({
-  system: `Below is a part of a story, and some who are in it. An actor will play one of them, for a reader who has \
-read only until there.
-- i_is_in_english: who says “I” or मैं where nobody is quoted, and what happens to them, 5 to 20 words: a boy of nine who runs off to play and is scolded for it. When nobody in the story tells it, write nobody
-Then for each person:
-- there: is_there if they do or say something in this part. only_spoken_of if others only talk about them. not_someone for a place, an inn, a ship or a word
-- tells_it: yes only for the one who says that “I”. Otherwise no
-- sounds_like: whose voice would fit, also for an animal
-- who_in_english: age, work or place in the family, and what they want or fear right here, 10 to 30 words. It goes on after “You are”, so begin with “a” or “the”: a girl of seven who followed a rabbit down a hole
-- manner_in_english: how they talk and what they care about, 8 to 20 words. It goes on after “You are” too: curious and polite, a little proud of what you learned at school
-Take care who does what: a master is not his wife, and one brother is not the other. Take all of it from this part. If \
-you know the story from elsewhere, say nothing of what comes later.
-${ONLY_A_BOOK}`,
-  said: { ...each('person', people, (i) => people[i] ?? ''), part: section },
-  answer: z.strictObject({
-    i_is_in_english: z.string(),
-    ...each('person', people, () => Described),
-  }) as z.ZodType<AllDescribed>,
-  tokens: 120 + people.length * 170,
+/**
+ * Who is this, for an actor who has to speak as them? Only from what was read, or they give it away. Asked about one at
+ * a time: with four in one question, Sherlock Holmes was described as his doctor.
+ */
+export const whoIsIt = (person: string, section: string): Question<Described> => ({
+  system: `Below is a part of a story, and one person or animal in it. An actor will play them, for a reader who has \
+read only until there. Say who they are:
+- there: is_there if they do or say something in this part. only_spoken_of if others only talk about them. not_someone if it is the name of a place, an inn, a ship or a word
+- body: animal for a beast, bird for a bird, spirit for a ghost or a magic thing, also when it talks. Otherwise human
+- ${HOW}`,
+  said: { person, part: section },
+  answer: Described,
+  tokens: 220,
+});
+
+const Teller = z.strictObject({
+  name_in_the_text: z.string(),
+  name_in_hindi: z.string(),
+  sounds_like: z.enum(SOUNDS),
+  who_in_english: z.string(),
+  manner_in_english: z.string(),
+});
+export type Teller = z.infer<typeof Teller>;
+
+/** And who is the one who says “I”? */
+export const whoTellsIt = (section: string): Question<Teller> => ({
+  system: `Below is a part of a story that someone in it tells. They call themselves “I” or मैं where nobody is quoted. An \
+actor will play this one, for a reader who has read only until there. Say who they are:
+- name_in_the_text: what others call them there, copied exactly, one to three words. When nobody names them: unknown
+- name_in_hindi: that name in Hindi letters, as it sounds, or unknown
+- ${HOW}`,
+  said: { part: section },
+  answer: Teller,
+  tokens: 260,
 });
 
 /** Asked of Prism about each of them, because 105B took Sherlock Holmes for a real person. */
@@ -169,8 +189,8 @@ export const didTheyLive = (count: number): Record<string, string> =>
       [`holy_${i}`, `Is person_${i} a god, a goddess, a prophet or a saint whom people pray to?`],
     ]),
   );
-/** From this chance of a yes, nobody plays them. */
-export const SURE_THEY_LIVED = 0.5;
+/** From this chance of a yes, nobody plays them. Hanuman got 0.4, and nobody who is made up more than 0.1. */
+export const SURE_THEY_LIVED = 0.3;
 
 /** Asked of Prism before anyone tells a section of an uploaded book. */
 export const isItForTelling = {
