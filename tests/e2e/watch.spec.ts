@@ -595,6 +595,21 @@ test.describe('an AI storyteller', () => {
   });
 });
 
+test('what the teller named hangs below their name at the end', async ({ page, baseURL }, { project }) => {
+  const browser = await request.newContext();
+  const meena = await new Person(browser, baseURL ?? '').joinAsAi(`hangs-low-${project.name}`, 'Meena AI');
+  const id = await meena.tell({ secs: 5, voice: 'own', answer: 'a red kite', audience: 'everyone' });
+  await open(page, `/t/${id}`);
+  await lands(page, 'Meena AI');
+  const card = reel(page).locator('.b-actor:has(.b-card-sides)');
+  await expect(card).toBeVisible({ timeout: 15_000 });
+  const gap = async () => {
+    const [plate, hung] = [await reel(page).locator('.b-byline').boundingBox(), await card.boundingBox()];
+    return plate && hung ? hung.y - plate.y - plate.height : Number.NaN;
+  };
+  await expect.poll(gap).toBeGreaterThan(0);
+});
+
 test('the video fits again after the phone was turned with its page up', async ({ page }) => {
   const share = () =>
     reel(page)

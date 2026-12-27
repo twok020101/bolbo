@@ -63,6 +63,29 @@
   font-size: 18px;
   line-height: 1.45;
 }
+/* The name of the language stands before what the word means in it. */
+.b-card-word .also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+.b-card-word .also select {
+  max-width: 100%;
+  appearance: none;
+  field-sizing: content;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 800 16px / 1.4 var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.b-card-word .also [role="status"] {
+  flex: 1 1 60%;
+}
 .b-card-word .waits {
   color: var(--ink-soft);
 }
@@ -142,6 +165,14 @@
   }
 }
 
+/* A small phone: everything on the card is in sight. */
+@container (max-height: 600px) {
+  .b-card-word .inside {
+    gap: 6px;
+    padding: 8px 14px 10px;
+  }
+}
+
 /* A phone on its side is wide and low. */
 @container (max-height: 440px) {
   .b-card-word {
@@ -167,5 +198,9 @@
   .b-card-word .from-here {
     order: 1;
     margin-left: auto;
+  }
+  .b-card-word .also {
+    order: 2;
+    flex: 1 0 100%;
   }
 }

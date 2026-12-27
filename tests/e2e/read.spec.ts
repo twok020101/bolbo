@@ -450,6 +450,26 @@ test('a tap on a word says what it means, and its sentence can be read in anothe
   await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
 });
 
+test('a word is explained in one more language, for every word from then on', async ({ page }) => {
+  await open(page, 'alice/101');
+  const line = page.getByText('Alice was beginning to get very tired');
+  await line.tap({ position: { x: 120, y: 8 } });
+  await expect(card(page).locator('.meaning p')).toHaveText(/^[a-z ]+$/i);
+  const also = card(page).getByRole('combobox', { name: say.also });
+  await expect(also.getByRole('option')).toHaveCount(Object.keys(LANGUAGES).length);
+  await also.selectOption({ label: 'தமிழ்' });
+  const inTamil = card(page).locator('p[lang="ta"]');
+  await expect(inTamil).toHaveText(/^[\p{Script=Tamil} ]+$/u);
+  await expect(card(page).locator('p[lang="en"]')).toBeVisible();
+
+  await page.reload();
+  await line.tap({ position: { x: 20, y: 8 } });
+  await expect(card(page).getByRole('strong')).toHaveText('Alice');
+  await expect(inTamil).toHaveText(/^[\p{Script=Tamil} ]+$/u);
+  await also.selectOption('');
+  await expect(inTamil).toBeHidden();
+});
+
 test('the first page that someone opens says how it works, once', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'en'));
   await page.goto('/read/alice/101');
