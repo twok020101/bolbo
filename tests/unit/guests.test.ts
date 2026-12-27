@@ -48,6 +48,15 @@ describe('what someone from a book says', () => {
     expect(said).toContain(`Reader: ${order}`);
   });
 
+  it('says आप to a reader in Hindi, or the other model is asked', () => {
+    const { read, said } = ask([], 'hi');
+    expect(said.split('\n').at(-1)).toContain('always say आप');
+    expect(read('आपको क्या लगता है?')).toBe('आपको क्या लगता है?');
+    expect(read('क्या तुम्हें डर लगा?')).toBeNull();
+    expect(read('तुम कहाँ थे?')).toBeNull();
+    expect(read('यह तूफ़ान जैसा था।')).toBe('यह तूफ़ान जैसा था।');
+  });
+
   it('hears last who they are, because somebody else may tell the pages', () => {
     const { said } = ask([them('Hello.'), me('Hello!')]);
     expect(said.indexOf('You are Alice, a girl of seven')).toBeGreaterThan(said.indexOf('Reader: Hello!'));

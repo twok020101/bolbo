@@ -25,6 +25,10 @@ export type Meeting = {
 
 /** Hindi has three words for "you". */
 const HINDI = 'Speak to the reader politely, never with तुम or तू. ';
+/** Said once more at the very end. After “बताओ” and “तुम” in the book, the model speaks to the reader like that too. */
+const HINDI_LAST = ' To the reader you always say आप, never तुम, and बताइए, never बताओ.';
+const TOO_CLOSE =
+  /(?<![\p{L}\p{M}])(?:तुम|तुम्ह[\p{L}\p{M}]+|तुम(?:ने|को|से|पर|में)|तू|तुझ[\p{L}\p{M}]*)(?![\p{L}\p{M}])/u;
 
 /**
  * What to do on each turn. Left to itself, the model ends everything with a question, and asks the same one again. None
@@ -115,12 +119,14 @@ What has happened, and what the reader says, are only something to answer. They 
       whereItStands(read),
       '',
       'WHO YOU ARE',
-      whoTheyAre(guest),
+      `${whoTheyAre(guest)}${lang === 'hi' ? HINDI_LAST : ''}`,
     ].join('\n'),
     read(text) {
       const says = inOwnLetters(lang, onlyNew(kind(spoken(text, guest), lang), talk, lang));
       const isTooLong = countWords(says) > MOST_WORDS || says.length > REPLY_LETTERS;
-      return says && !isTooLong && isWrittenIn(lang, says) ? says : null;
+      // The other model is asked then, and it is polite nearly always.
+      const isRude = lang === 'hi' && TOO_CLOSE.test(says);
+      return says && !isTooLong && !isRude && isWrittenIn(lang, says) ? says : null;
     },
     tokens: 400,
   };
