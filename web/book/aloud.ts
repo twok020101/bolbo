@@ -4,6 +4,7 @@ import {
   chapterOf,
   comparePoints,
   nextSection,
+  type Point,
   type Spot,
   sectionAt,
   sectionOf,
@@ -16,11 +17,11 @@ import { sharedAudio } from '../stage/player.ts';
 import { type Why, whyOf } from '../wait.ts';
 import { withBook } from './sent.ts';
 import { endOf, slicesOf } from './slices.ts';
-import type { Stretch } from './taken.ts';
+import { type Stretch, spotOf } from './taken.ts';
 import { heardIn, timesOf, wordsOf } from './timing.ts';
 
 /**
- * A voice that reads a book aloud, from any sentence to the end of what they are to tell. It asks for one breath after the
+ * A voice that reads a book aloud, from any word to the end of what they are to tell. It asks for one breath after the
  * other, so it begins at once, and always has the next one ready.
  */
 
@@ -50,6 +51,8 @@ const [REST, PARAGRAPH] = [0.12, 0.45];
 const EARLY = 0.06;
 /** So many breaths are asked for before they are needed. In a talk each is short. */
 const AHEAD = 3;
+/** Where a word begins is not known exactly, so a voice that starts there starts a little before it. In seconds. */
+const LEAD = 0.1;
 /** Of Sarvam's sound, so that it need not be worked out again. */
 const RATE = 24_000;
 
@@ -65,6 +68,8 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
   let clip: Clip | undefined;
   /** The number of the word that was said last. */
   let word = -1;
+  /** The number of the word at which they wanted it to begin. */
+  let first = 0;
   let pace = 1;
   let frame = 0;
   /** Whoever finds another number here is too late. */
@@ -118,16 +123,23 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
     if (state !== 'on') return;
     frame = requestAnimationFrame(tick);
     // Until the sound is there, and while it jumps, its time means nothing.
-    if (!clip || audio.readyState < 2 || audio.seeking) return;
+    if (audio.readyState >= 2 && !audio.seeking) mark();
+  };
+  const mark = () => {
+    if (!clip) return;
     const now = clip.said.findLastIndex(({ s }) => s <= audio.currentTime + EARLY * pace);
     const said = clip.said[now];
-    if (now === word || !said) return;
+    if (now === word || now < first || !said) return;
     word = now;
     on.word(said);
   };
+  /** Nothing is marked while the phone is locked. The voice went on, and may have been stopped there. */
+  const onSeen = () => {
+    if (!document.hidden && state === 'paused') mark();
+  };
 
-  /** Reads on from there, or from the sentence `spot` in it. */
-  const read = async (next: Place, spot?: Spot) => {
+  /** Reads on from there, or from the word at `point` in it. */
+  const read = async (next: Place, point?: Point) => {
     run++;
     const mine = run;
     place = next;
@@ -141,13 +153,19 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
       audio.src = found.url;
       audio.defaultPlaybackRate = pace;
       audio.playbackRate = pace;
-      const start = spot && found.said.find(({ word }) => comparePoints(word.from, [...spot, 0]) >= 0);
-      if (start && start !== found.said[0]) {
+      first = point
+        ? Math.max(
+            0,
+            found.said.findIndex(({ word }) => comparePoints(word.to, point) > 0),
+          )
+        : 0;
+      const start = found.said[first];
+      if (start && first > 0) {
         // An iPhone forgets a place that was set before it knew how long the file is.
         audio.addEventListener(
           'loadedmetadata',
           () => {
-            audio.currentTime = start.s;
+            audio.currentTime = Math.max(0, start.s - LEAD);
           },
           { once: true },
         );
@@ -207,6 +225,7 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
     place = clip = undefined;
     audio.removeEventListener('ended', onEnded);
     audio.removeEventListener('pause', onPause);
+    document.removeEventListener('visibilitychange', onSeen);
     // The videos have the same <audio>.
     audio.pause();
     audio.removeAttribute('src');
@@ -219,15 +238,17 @@ export function newAloud(book: Book, chapter: number, lang: Language, blocks: ()
 
   return {
     /** Call inside a tap, after unlock(). */
-    from(spot: Spot) {
+    from(point: Point) {
+      const spot = spotOf(point);
       const section = sectionAt(book, chapter, spot);
       if (!section) return;
       audio.pause();
       audio.addEventListener('ended', onEnded);
       audio.addEventListener('pause', onPause);
-      const i = breathAt(breathsIn(section.n), spot);
+      document.addEventListener('visibilitychange', onSeen);
+      const i = breathAt(breathsIn(section.n), point);
       const next = i < 0 ? following({ n: section.n, i: Number.MAX_SAFE_INTEGER - 1 }) : { n: section.n, i };
-      if (next) void read(next, spot);
+      if (next) void read(next, point);
       else on.end(spot);
     },
     pause,

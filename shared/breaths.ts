@@ -1,4 +1,4 @@
-import { compareSpots, type Point, type Spot } from './book.ts';
+import { comparePoints, type Point, type Spot } from './book.ts';
 import { speechIn } from './speech.ts';
 
 /**
@@ -67,8 +67,8 @@ function cut({
 }
 
 /** The breath that says this place, or the first one after it. -1 when there is none. */
-export const breathAt = (breaths: Breath[], spot: Spot): number =>
+export const breathAt = (breaths: Breath[], point: Point): number =>
   breaths.findIndex(({ pieces }) => {
     const last = pieces.at(-1);
-    return last !== undefined && compareSpots([last.at[0], last.at[1]], spot) >= 0;
+    return last && comparePoints([last.at[0], last.at[1], last.at[2] + last.text.length], point) > 0;
   });

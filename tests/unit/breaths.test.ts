@@ -27,10 +27,10 @@ describe('what a voice says in one go', () => {
 
   it('is found by any place in it, or before it', () => {
     const breaths = breathsOf(placed([['Down. ', 'Down. ', LONG, 'Up.'], ['* * *'], ['Out.']]));
-    expect(breathAt(breaths, [0, 1])).toBe(0);
-    expect(breathAt(breaths, [1, 0])).toBe(2);
+    expect(breathAt(breaths, [0, 1, 0])).toBe(0);
+    expect(breathAt(breaths, [1, 0, 0])).toBe(2);
     // After the last sentence of a section.
-    expect(breathAt(breaths, [2, 1])).toBe(-1);
+    expect(breathAt(breaths, [2, 1, 0])).toBe(-1);
   });
 
   it('says every word of a real chapter once, and little enough to begin soon', () => {
@@ -54,6 +54,13 @@ describe('a voice for each of them', () => {
       startOf(breath),
       textIn(breath),
     ]);
+
+  it('is found by any word that it says', () => {
+    const breaths = breathsOf([
+      { at: [3, 0], sentences: ['“Who?” said Alice; “not me.” '], who: ['Alice', 'Alice'] },
+    ]);
+    expect([0, 8, 21].map((letter) => breathAt(breaths, [3, 0, letter]))).toEqual([0, 1, 2]);
+  });
 
   it('begins and ends in the middle of a sentence', () => {
     expect(said(['“Oh! ', 'Who?” said Alice; “not me.” ', 'She ran.'], ['Alice', 'Alice'])).toEqual([
