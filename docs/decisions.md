@@ -106,7 +106,7 @@ flowchart LR
 - Two things come back: a section whose end they saw, and a word whose meaning they read. Three of each at a time at most. `web/book/again.ts` decides.
 - Someone from the book asks about the section. The reader answers in their own words and in any language, Saaras writes it down, and Prism says whether the meaning is there. Then the one who asked tells it, and the writer's own sentence stands below.
 - 105B prepares two questions for each section in one request, with the number of the sentence that has the answer. It can't make up a quotation, because we take the sentence from the book.
-- They are made once for everyone, with their voices. So only the check of an answer costs something each time, about 5 paise.
+- They are made once for everyone, with their voices. So only the check of an answer costs something each time, 5 paise at most.
 - When Prism can't be asked, it comes back tomorrow. Nobody is told that they were wrong.
 - Before the question changes, run `scripts/try-recall.ts`.
 
