@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "हल्कू ने प्रसन्न-मुख से कहा—रात की ठण्ड में यहाँ सोना तो न पड़ेगा।",
+    "en": "हल्कू ने प्रसन्न-मुख से कहा—रात की ठण्ड में यहाँ सोना तो न पड़ेगा।"
+  },
+  "start": {
+    "en": "So there’s this guy named Halku, and…",
+    "hi": "तो एक Halku नाम का आदमी है, और…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Halku sits by the fire and worries about animals ruining his field while Jabara barks.",
+      "keywords": [
+        "fire",
+        "field",
+        "worries",
+        "barks",
+        "आग",
+        "खेत",
+        "चिंता",
+        "भौंकता",
+        "aag",
+        "khet",
+        "chinta",
+        "bhauktā",
+        "blanket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Halku stays by the fire while Jabara barks at the nilgais in the field.",
+      "keywords": [
+        "fire",
+        "field",
+        "nilgais",
+        "barks",
+        "आग",
+        "खेत",
+        "नीलगाय",
+        "भौंकता",
+        "aag",
+        "khet",
+        "nilgāy",
+        "bhauktā",
+        "ashes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Munni scolds Halku about the ruined field and they see Jabara lying under a tree.",
+      "keywords": [
+        "tree",
+        "scolds",
+        "ruined",
+        "lying",
+        "पेड़",
+        "डांटती",
+        "बर्बाद",
+        "लेटता",
+        "peṛ",
+        "ḍāṇṭtī",
+        "barbād",
+        "leṭtā",
+        "bedsheet"
+      ]
+    }
+  ]
+}

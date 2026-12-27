@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "वह फिर कूदा और अलाव के इस पार आ गया।",
+    "en": "वह फिर कूदा और अलाव के इस पार आ गया।"
+  },
+  "start": {
+    "en": "So this guy Halku wakes up in the cold night…",
+    "hi": "तो यह हल्कु ठंडी रात में उठ जाता है…"
+  },
+  "question": {
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+  },
+  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Halku wakes up and hides his head between his knees to escape the cold night air.",
+      "keywords": [
+        "knees",
+        "night",
+        "cold",
+        "head",
+        "घुटने",
+        "रात",
+        "ठंड",
+        "सिर",
+        "ghutne",
+        "raat",
+        "thand",
+        "sir",
+        "blood"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Halku makes a broom and walks to the garden with burning cow dung while Jabara follows him.",
+      "keywords": [
+        "broom",
+        "garden",
+        "dung",
+        "walk",
+        "झाड़ू",
+        "बगीचा",
+        "गोबर",
+        "चलना",
+        "jhadu",
+        "bageecha",
+        "gobar",
+        "chalna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Halku builds a large pile of leaves and lights a fire to warm himself in the dark garden.",
+      "keywords": [
+        "leaves",
+        "fire",
+        "pile",
+        "dark",
+        "पत्ते",
+        "आग",
+        "ढेर",
+        "अँधेरा",
+        "patte",
+        "aag",
+        "dher",
+        "andhera"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Jabara jumps over the fire and then back again while Halku challenges him to do it.",
+      "keywords": [
+        "fire",
+        "jump",
+        "challenge",
+        "again",
+        "आग",
+        "कूद",
+        "चुनौती",
+        "फिर",
+        "aag",
+        "kood",
+        "chunauti",
+        "phir"
+      ]
+    }
+  ]
+}

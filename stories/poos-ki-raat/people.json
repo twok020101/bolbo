@@ -1,0 +1,23 @@
+[
+  {
+    "id": "p1",
+    "latin": "Halku",
+    "hindi": "हल्कू",
+    "shape": "man",
+    "looks": "a heavy man with a bulky frame wearing a dark thick blanket and old clothes"
+  },
+  {
+    "id": "p2",
+    "latin": "Munni",
+    "hindi": "मुन्नी",
+    "shape": "woman",
+    "looks": "a woman in simple clothes with a stern face and tight eyebrows"
+  },
+  {
+    "id": "p3",
+    "latin": "Jabara",
+    "hindi": "जबरा",
+    "shape": "animal",
+    "looks": "a small dog with a cold body and a wagging tail"
+  }
+]

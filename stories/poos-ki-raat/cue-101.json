@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "कर्तव्य उसके हृदय में अरमान की भाँति उछल रहा था।",
+    "en": "कर्तव्य उसके हृदय में अरमान की भाँति उछल रहा था।"
+  },
+  "start": {
+    "en": "So there’s this guy named Halku, and…",
+    "hi": "तो हल्कू नाम का एक आदमी है, और…"
+  },
+  "question": {
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
+  },
+  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Halku asks Munni to give the money to Sahna so he can breathe easy.",
+      "keywords": [
+        "money",
+        "breath",
+        "ask",
+        "give",
+        "पैसा",
+        "सांस",
+        "पूछना",
+        "देना",
+        "paisa",
+        "saans",
+        "puchna",
+        "dena",
+        "broom"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Munni gives the money to Halku after he asks what he will get scolded for.",
+      "keywords": [
+        "scold",
+        "money",
+        "ask",
+        "get",
+        "डांट",
+        "पैसा",
+        "पूछना",
+        "पाना",
+        "daant",
+        "paisa",
+        "puchna",
+        "paana"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Halku and Jabara shiver in the cold night on the field without a blanket.",
+      "keywords": [
+        "cold",
+        "night",
+        "field",
+        "shiver",
+        "ठंड",
+        "रात",
+        "खेत",
+        "कांपना",
+        "thand",
+        "raat",
+        "khet",
+        "kaampna",
+        "blanket"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Halku offers Jabara a chillum of tobacco to pass the cold night.",
+      "keywords": [
+        "chillum",
+        "tobacco",
+        "pass",
+        "offer",
+        "चिलम",
+        "तंबाकू",
+        "गुजारना",
+        "देना",
+        "tambaku",
+        "guzaarna",
+        "dena"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Jabara barks at a sound outside while Halku holds him in his lap for warmth.",
+      "keywords": [
+        "bark",
+        "sound",
+        "lap",
+        "warmth",
+        "भौंकना",
+        "आवाज़",
+        "गोद",
+        "गर्मी",
+        "bhookna",
+        "aawaz",
+        "god",
+        "garmi",
+        "doghouse"
+      ]
+    }
+  ]
+}
