@@ -41,7 +41,7 @@ export default defineConfig({
       NEW_BOOKS: bindings.rateLimit({ namespace: '26122505', simple: { limit: 10, period: 60 } }),
       CHAPTERS: bindings.rateLimit({ namespace: '26122506', simple: { limit: 600, period: 60 } }),
       WATCHED: bindings.rateLimit({ namespace: '26122507', simple: { limit: 600, period: 60 } }),
-      LISTENING: bindings.rateLimit({ namespace: '26122508', simple: { limit: 120, period: 60 } }),
+      LISTENING: bindings.rateLimit({ namespace: '26122509', simple: { limit: 120, period: 60 } }),
     },
   },
 });
