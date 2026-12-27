@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "“Oh mother, mother, cannot you see your poor children, how unhappy we are, and how we are starved by our cruel step-mother?”",
+    "en": "“Oh mother, mother, cannot you see your poor children, how unhappy we are, and how we are starved by our cruel step-mother?”"
+  },
+  "start": {
+    "en": "So there’s this king with seven daughters, and…",
+    "hi": "तो एक राजा था जिसकी सात बेटियाँ थीं, और…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": [
+    "Raja",
+    "राजा",
+    "Balna",
+    "बलना",
+    "Princess Labam",
+    "राजकुमारी लाबम",
+    "Prince",
+    "राजकुमार",
+    "Princesses",
+    "राजकुमारियाँ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja has seven daughters and the youngest Balna warns about a widow taking fire.",
+      "keywords": [
+        "daughters",
+        "fire",
+        "widow",
+        "warns",
+        "बेटियां",
+        "आग",
+        "विधवा",
+        "चेतावनी",
+        "betiyan",
+        "aag",
+        "vidhwa",
+        "chetawani",
+        "hearth"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The widow throws mud into the dinner and the Raja suspects carelessness instead of malice.",
+      "keywords": [
+        "mud",
+        "dinner",
+        "throws",
+        "suspects",
+        "कीचड़",
+        "खाना",
+        "फेंका",
+        "शक",
+        "keechad",
+        "khana",
+        "phenka",
+        "shak",
+        "dishes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Raja watches through a wall hole and Balna scolds the widow for taking wood.",
+      "keywords": [
+        "wall",
+        "hole",
+        "watches",
+        "scolds",
+        "दीवार",
+        "छेद",
+        "देखा",
+        "डांटा",
+        "deewar",
+        "chhed",
+        "dekha",
+        "daanta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The widow admits tricking the family and the Raja marries her as his Ranee.",
+      "keywords": [
+        "tricking",
+        "admits",
+        "marries",
+        "ranee",
+        "धोखा",
+        "स्वीकार",
+        "शादी",
+        "रानी",
+        "dhokha",
+        "swikaar",
+        "shaadi",
+        "rani",
+        "mud"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The new Ranee starves the seven Princesses and they cry at their mother's tomb.",
+      "keywords": [
+        "starves",
+        "princesses",
+        "cry",
+        "tomb",
+        "भूखा",
+        "राजकुमारियां",
+        "रोना",
+        "कब्र",
+        "bhukha",
+        "rajkumariyan",
+        "rona",
+        "kabr",
+        "bread"
+      ]
+    }
+  ]
+}

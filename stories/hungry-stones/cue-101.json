@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "I looked back, but there was no one.",
+    "en": "I looked back, but there was no one."
+  },
+  "start": {
+    "en": "So there’s this guy who goes back to…",
+    "hi": "तो एक आदमी है जो कलकत्ता वापस जाता है…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": ["Persian", "फ़ारसी", "English", "अंग्रेज़", "Karim Khan", "करीम खान"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and his kinsman return to Calcutta and meet a strange man on a train.",
+      "keywords": [
+        "train",
+        "calcutta",
+        "stranger",
+        "return",
+        "ट्रेन",
+        "कलकत्ता",
+        "अजनबी",
+        "वापसी",
+        "kalcutta",
+        "ajnabi",
+        "wapasi"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator and his kinsman listen to the man quote science and the Vedas in a waiting room.",
+      "keywords": [
+        "waiting",
+        "room",
+        "quote",
+        "science",
+        "प्रतीक्षा",
+        "कमरा",
+        "उद्धरण",
+        "विज्ञान",
+        "pratiksha",
+        "kamra",
+        "uddharan",
+        "vigyan",
+        "table"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator becomes a cotton duty collector at Barich and describes the lonely marble palace there.",
+      "keywords": [
+        "collector",
+        "cotton",
+        "barich",
+        "palace",
+        "संग्राहक",
+        "कपास",
+        "बारीच",
+        "महल",
+        "sangrahak",
+        "kapas",
+        "mahal"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator stays in the lonely palace and feels a weird fascination and dread about the place.",
+      "keywords": [
+        "palace",
+        "lonely",
+        "dread",
+        "fascination",
+        "महल",
+        "अकेलापन",
+        "डर",
+        "आकर्षण",
+        "mahal",
+        "akelapan",
+        "dar",
+        "akarshan",
+        "fountains"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator sits by the water and hears a footfall on the steps behind him with no one there.",
+      "keywords": [
+        "water",
+        "footfall",
+        "steps",
+        "silence",
+        "पानी",
+        "पैरों",
+        "सीढ़ियाँ",
+        "चुप्पी",
+        "paani",
+        "pairon",
+        "seedhiyan",
+        "chuppi",
+        "arm",
+        "chair"
+      ]
+    }
+  ]
+}

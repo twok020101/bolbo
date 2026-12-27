@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "Whereupon the king expressed his sorrow for having sent him away, and all was joy and peace again.",
+    "en": "Whereupon the king expressed his sorrow for having sent him away, and all was joy and peace again."
+  },
+  "start": {
+    "en": "So there’s this king and queen who…",
+    "hi": "तो एक राजा और रानी थे जो…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": ["young man", "युवक", "Brahman", "ब्राह्मण", "snake", "सर्प", "Brahmani", "ब्रह्माणी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The queen loses her pearl rosary and the king orders a jogi executed but the prince escapes the country.",
+      "keywords": [
+        "pearl",
+        "rosary",
+        "king",
+        "jogi",
+        "मोती",
+        "माला",
+        "राजा",
+        "योगी",
+        "moti",
+        "mala",
+        "raja",
+        "yogi"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince offers to marry the princess instead of the potter's son and goes to the palace.",
+      "keywords": [
+        "prince",
+        "palace",
+        "marriage",
+        "potter",
+        "राजकुमार",
+        "महल",
+        "विवाह",
+        "कुम्हार",
+        "rajkumar",
+        "mahal",
+        "vivah",
+        "kumhar",
+        "garments"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The prince kills two Shahmars that emerge from the princess's nostrils to save himself.",
+      "keywords": [
+        "nostrils",
+        "snakes",
+        "kill",
+        "save",
+        "नथुने",
+        "सांप",
+        "मारना",
+        "बचाना",
+        "nathune",
+        "saanp",
+        "maarna",
+        "bachana"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The prince visits his brother-in-law and later returns home to heal his blind parents.",
+      "keywords": [
+        "brother in law",
+        "home",
+        "blind",
+        "parents",
+        "साला",
+        "घर",
+        "अंधा",
+        "माता पिता",
+        "sala",
+        "ghar",
+        "andha",
+        "mata pita",
+        "elephants"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The prince restores his parents' sight and tells them about the Brahmani's advice.",
+      "keywords": [
+        "sight",
+        "heal",
+        "advice",
+        "brahmani",
+        "दृष्टि",
+        "इलाज",
+        "सलाह",
+        "ब्राह्मणी",
+        "drishti",
+        "ilaaj",
+        "salaah",
+        "rupees"
+      ]
+    }
+  ]
+}

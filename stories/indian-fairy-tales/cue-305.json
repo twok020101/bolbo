@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "So saying, he went away.",
+    "en": "So saying, he went away."
+  },
+  "start": {
+    "en": "So there’s this magician, and he sees…",
+    "hi": "तो एक जादूगर है, और वो देखता है…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": [
+    "Magician",
+    "जादूगर",
+    "Balna",
+    "बलना",
+    "Malee",
+    "माली",
+    "Prince",
+    "राजकुमार",
+    "Princess Labam",
+    "राजकुमारी लाबम"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Magician sees a little girl in his garden and asks her identity, then plans to send her to the tower with flowers.",
+      "keywords": [
+        "garden",
+        "flowers",
+        "tower",
+        "identity",
+        "बगीचा",
+        "फूल",
+        "टावर",
+        "पहचान",
+        "bagicha",
+        "phool",
+        "pehchan"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The boy ties a ring to a nosegay and throws it to Balna, who finds it on the floor.",
+      "keywords": [
+        "ring",
+        "nosegay",
+        "floor",
+        "throws",
+        "अंगूठी",
+        "गुच्छा",
+        "जमीन",
+        "फेंका",
+        "anguthi",
+        "guchcha",
+        "jameen",
+        "phenka"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Balna tells her son about her imprisonment and the Prince advises her to pretend to marry the Magician.",
+      "keywords": [
+        "imprisonment",
+        "son",
+        "marry",
+        "advises",
+        "बंदी",
+        "बेटा",
+        "शादी",
+        "सलाह",
+        "bandi",
+        "beta",
+        "shaadi",
+        "salah",
+        "tower"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Balna questions the Magician about his immortality and power before agreeing to marry him.",
+      "keywords": [
+        "immortality",
+        "power",
+        "questions",
+        "marry",
+        "अमरता",
+        "शक्ति",
+        "पूछा",
+        "विवाह",
+        "amarta",
+        "shakti",
+        "pucha",
+        "vivah",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Magician reveals the parrot secret and the Prince leaves to get the parrot while Balna delays the wedding.",
+      "keywords": [
+        "parrot",
+        "secret",
+        "wedding",
+        "delays",
+        "तोता",
+        "रहस्य",
+        "विवाह",
+        "देरी",
+        "tota",
+        "rahasya",
+        "vivah",
+        "deri",
+        "cage"
+      ]
+    }
+  ]
+}

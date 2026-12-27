@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "This he laid near the princess’s bed, and then his little bed carried him back to the old woman’s house.",
+    "en": "This he laid near the princess’s bed, and then his little bed carried him back to the old woman’s house."
+  },
+  "start": {
+    "en": "So this prince is trying to get to a princess…",
+    "hi": "तो यह राजकुमार एक राजकुमारी तक पहुँचने की कोशिश कर रहा है…"
+  },
+  "question": {
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
+  },
+  "names": ["Raja", "राजा", "Princess Labam", "राजकुमारी लाबम"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja's son finds four fakirs arguing over magical items in a jungle.",
+      "keywords": [
+        "items",
+        "jungle",
+        "arguing",
+        "fakirs",
+        "वस्तुएँ",
+        "जंगल",
+        "बहस",
+        "साधु",
+        "vastuein",
+        "jangal",
+        "bahas",
+        "sadhu",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Raja's son tricks the fakirs to steal the bed and other items to reach Princess Labam.",
+      "keywords": [
+        "bed",
+        "trick",
+        "items",
+        "princess",
+        "बिस्तर",
+        "चाल",
+        "वस्तुएँ",
+        "राजकुमारी",
+        "bistar",
+        "chaal",
+        "vastuein",
+        "rajkumari",
+        "arrow"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Raja's son asks an old woman for shelter and uses the bag to get dinner.",
+      "keywords": [
+        "bag",
+        "dinner",
+        "shelter",
+        "old",
+        "थैला",
+        "भोजन",
+        "आश्रय",
+        "बूढ़ी",
+        "thaila",
+        "bhojan",
+        "aashray",
+        "budhi",
+        "plate"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Raja's son shows the old woman the bowl and learns about Princess Labam's light.",
+      "keywords": [
+        "bowl",
+        "light",
+        "old",
+        "woman",
+        "कटोरा",
+        "प्रकाश",
+        "बुढ़िया",
+        "महिला",
+        "katora",
+        "prakash",
+        "budhiya",
+        "mahila",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Raja's son uses the bed to reach Princess Labam's room and leaves betel-leaf.",
+      "keywords": [
+        "bed",
+        "room",
+        "leaf",
+        "betel",
+        "बिस्तर",
+        "कक्ष",
+        "पत्ता",
+        "पान",
+        "bistar",
+        "kaksh",
+        "patta",
+        "paan"
+      ]
+    }
+  ]
+}

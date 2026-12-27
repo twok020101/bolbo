@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "She had had no other child.",
+    "en": "She had had no other child."
+  },
+  "start": {
+    "en": "So there’s this guy who goes back to his village and then…",
+    "hi": "तो एक आदमी है जो अपने गाँव वापस आता है और फिर…"
+  },
+  "question": {
+    "en": "What would you take along to a place nobody has ever seen?",
+    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+  },
+  "names": ["Raicharan", "रायचरण", "Master", "मास्टर", "Phailna", "फ़ैलना", "Ba", "बा", "Anukul", "अनुकूल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan returns to his village and his wife gives birth to a son and dies.",
+      "keywords": [
+        "village",
+        "son",
+        "dies",
+        "birth",
+        "गाँव",
+        "बेटा",
+        "मौत",
+        "जन्म",
+        "gaon",
+        "beta",
+        "maut",
+        "janm",
+        "doorway"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Phailna begins to talk and Raicharan believes he is the reborn little Master.",
+      "keywords": [
+        "talks",
+        "reborn",
+        "master",
+        "believes",
+        "बोलता",
+        "पुनर्जन्म",
+        "मालिक",
+        "मानता",
+        "bolta",
+        "punarjanm",
+        "malik",
+        "maanta",
+        "waistcoat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Raicharan feels remorse and spoils Phailna with expensive items and isolation.",
+      "keywords": [
+        "remorse",
+        "spoils",
+        "isolation",
+        "items",
+        "पछतावा",
+        "बिगाड़ता",
+        "अकेलापन",
+        "चीज़ें",
+        "pachtava",
+        "bigadta",
+        "akelapan",
+        "cheezein",
+        "go",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Raicharan moves to Calcutta to support Phailna's education and Phailna grows up.",
+      "keywords": [
+        "calcutta",
+        "education",
+        "moves",
+        "grows",
+        "कलकत्ता",
+        "पढ़ाई",
+        "जाता",
+        "बड़ा",
+        "padhai",
+        "jaata",
+        "bada",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Raicharan leaves his job in Calcutta to visit Anukul in Baraset after his employer complains.",
+      "keywords": [
+        "job",
+        "complains",
+        "visit",
+        "baraset",
+        "नौकरी",
+        "शिकायत",
+        "मिलने",
+        "बरसात",
+        "naukri",
+        "shikayat",
+        "milne",
+        "barasat",
+        "money"
+      ]
+    }
+  ]
+}

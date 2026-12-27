@@ -1,0 +1,107 @@
+{
+  "last": {
+    "hi": "I laughed in great glee at my curious illusion, as I sat over the newspaper at my camp-table, lighted by the kerosene lamp.",
+    "en": "I laughed in great glee at my curious illusion, as I sat over the newspaper at my camp-table, lighted by the kerosene lamp."
+  },
+  "start": {
+    "en": "So this guy is just sitting there one evening, and he hears…",
+    "hi": "तो एक आदमी शाम को बैठा है, और उसे सुनाई देता है…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": ["Srijut So", "सृजित सो"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator sits and hears invisible maidens rush down steps toward a river in a summer evening.",
+      "keywords": [
+        "steps",
+        "river",
+        "maidens",
+        "evening",
+        "सीढ़ियाँ",
+        "नदी",
+        "कन्याएँ",
+        "शाम",
+        "seedhiyan",
+        "nadi",
+        "kanyaein",
+        "shaam"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator strains to hear invisible forms but only hears cicadas and a wind gust before the vision vanishes.",
+      "keywords": [
+        "cicadas",
+        "wind",
+        "vision",
+        "forms",
+        "झींगुर",
+        "हवा",
+        "दृष्टि",
+        "आकार",
+        "jhingur",
+        "hawa",
+        "drishti",
+        "aakaar",
+        "curtain"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator fears madness, orders a dinner, and later feels drawn back to the silent palace before finishing a report.",
+      "keywords": [
+        "madness",
+        "dinner",
+        "palace",
+        "report",
+        "पागलपन",
+        "भोजन",
+        "महल",
+        "रिपोर्ट",
+        "paagalpan",
+        "bhojan",
+        "mahal",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator enters a vast dark hall and hears many strange sounds from fountains and birds while standing between pillars.",
+      "keywords": [
+        "hall",
+        "pillars",
+        "fountains",
+        "birds",
+        "हॉल",
+        "स्तंभ",
+        "फव्वारे",
+        "पक्षी",
+        "stambh",
+        "fawware",
+        "pakshi"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator laughs at his illusion of being a salaryman and then reads a newspaper by a kerosene lamp.",
+      "keywords": [
+        "salaryman",
+        "newspaper",
+        "lamp",
+        "laughter",
+        "नौकर",
+        "अखबार",
+        "दीवा",
+        "हँसी",
+        "naukar",
+        "akhbaar",
+        "diwa",
+        "hansi"
+      ]
+    }
+  ]
+}

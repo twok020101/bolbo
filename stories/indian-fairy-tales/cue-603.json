@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "In a minute, without knowing the cause, the poor Brahman found himself in the dark dungeon.",
+    "en": "In a minute, without knowing the cause, the poor Brahman found himself in the dark dungeon."
+  },
+  "start": {
+    "en": "So Gangazara finally makes it back home and…",
+    "hi": "तो गांगज़ारा आखिरकार अपने घर वापस आ गया और…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": [
+    "tiger",
+    "बाघ",
+    "Gangazara",
+    "गंगाज़रा",
+    "Manikkasari",
+    "माणिक्यसरी",
+    "Ujjaini",
+    "उज्जैनी",
+    "Brahman",
+    "ब्राह्मण"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Gangazara returns home and meets the tiger-king who brings a crown.",
+      "keywords": [
+        "crown",
+        "tiger",
+        "home",
+        "return",
+        "मुकुट",
+        "बाघ",
+        "घर",
+        "वापस",
+        "mukut",
+        "baagh",
+        "ghar",
+        "waapas"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Gangazara examines the crown and then leaves the tiger-king to continue his journey south.",
+      "keywords": [
+        "crown",
+        "examine",
+        "south",
+        "leave",
+        "मुकुट",
+        "जांच",
+        "दक्षिण",
+        "प्रस्थान",
+        "mukut",
+        "jaanch",
+        "dakshin",
+        "prasthan",
+        "jewels"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Gangazara plans to have the crown melted by Manikkasari in Ujjaini before going home.",
+      "keywords": [
+        "crown",
+        "melt",
+        "plan",
+        "मुकुट",
+        "पिघलाना",
+        "उज्जैन",
+        "योजना",
+        "mukut",
+        "pighlaana",
+        "ujjain",
+        "yojana",
+        "bundle"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Gangazara shows the crown to Manikkasari and then goes to bathe in the river.",
+      "keywords": [
+        "crown",
+        "show",
+        "river",
+        "bathe",
+        "मुकुट",
+        "दिखाना",
+        "नदी",
+        "स्नान",
+        "mukut",
+        "dikhaana",
+        "nadi",
+        "snaan"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Manikkasari hides the crown and falsely accuses Gangazara of murdering the king to the prince.",
+      "keywords": [
+        "crown",
+        "hide",
+        "accuse",
+        "murder",
+        "मुकुट",
+        "छिपाना",
+        "आरोप",
+        "हत्या",
+        "mukut",
+        "chhipaana",
+        "aarop",
+        "hatya",
+        "garments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "Afterwards, as soon as could be, the vizier’s son married the old farmer’s daughter; and a most happy marriage it was.",
+    "en": "Afterwards, as soon as could be, the vizier’s son married the old farmer’s daughter; and a most happy marriage it was."
+  },
+  "start": {
+    "en": "So there’s this old farmer and a young man…",
+    "hi": "तो एक बूढ़ा किसान और एक नौजवान था…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": ["young man", "युवक", "old farmer", "बूढ़ा किसान"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The old farmer and the young man cross a stream near a cemetery and the old farmer invites the young man to stay at his house.",
+      "keywords": [
+        "stream",
+        "cemetery",
+        "house",
+        "cross",
+        "धारा",
+        "कब्रिस्तान",
+        "घर",
+        "पार",
+        "dhara",
+        "kabristan",
+        "ghar",
+        "paar",
+        "shoes"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The farmer's daughter explains the young man's strange questions about carrying, corn, and a clasp knife to the old farmer.",
+      "keywords": [
+        "questions",
+        "corn",
+        "knife",
+        "explains",
+        "सवाल",
+        "मक्का",
+        "चाकू",
+        "समझाती",
+        "sawal",
+        "makka",
+        "chaku",
+        "samjhati"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The farmer's daughter praises the young man's wisdom about the stream and the city and the old farmer agrees to find him.",
+      "keywords": [
+        "praises",
+        "city",
+        "stream",
+        "agrees",
+        "तारीफ",
+        "शहर",
+        "धारा",
+        "सहमत",
+        "tareef",
+        "shahar",
+        "dhara",
+        "sahmat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "A servant delivers a present and a coded message to the young man but steals food and is later caught and punished.",
+      "keywords": [
+        "servant",
+        "present",
+        "steals",
+        "message",
+        "नौकर",
+        "उपहार",
+        "चुराता",
+        "संदेश",
+        "naukar",
+        "uphar",
+        "churata",
+        "sandesh",
+        "basket"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The young man returns to his country to save his father and then marries the farmer's daughter after the vizier is saved.",
+      "keywords": [
+        "returns",
+        "father",
+        "marries",
+        "saved",
+        "वापस",
+        "पिता",
+        "शादी",
+        "बचाया",
+        "wapas",
+        "shadi",
+        "bachaya",
+        "pit"
+      ]
+    }
+  ]
+}

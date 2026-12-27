@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "Thus advising, the hungry tiger went away without waiting for an answer.",
+    "en": "Thus advising, the hungry tiger went away without waiting for an answer."
+  },
+  "start": {
+    "en": "So there’s this guy named Gangazara…",
+    "hi": "तो गंगाज़रा नाम का एक आदमी था…"
+  },
+  "question": {
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+  },
+  "names": ["tiger", "बाघ", "Gangazara", "गंगाज़रा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A soothsayer writes a horoscope for Gangazara and leaves his estate to the elder son.",
+      "keywords": [
+        "horoscope",
+        "estate",
+        "son",
+        "writes",
+        "फलफल",
+        "संपत्ति",
+        "पुत्र",
+        "लिखता",
+        "phalphal",
+        "sampatti",
+        "putra",
+        "likhta"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Gangazara travels through a desert and his chombu runs out of water.",
+      "keywords": [
+        "desert",
+        "water",
+        "chombu",
+        "travels",
+        "रेगिस्तान",
+        "पानी",
+        "चोंबू",
+        "यात्रा",
+        "registan",
+        "pani",
+        "yatra"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Gangazara finds a ruined well and a talking tiger king asks to be lifted out.",
+      "keywords": [
+        "well",
+        "tiger",
+        "ruined",
+        "asks",
+        "कुआँ",
+        "बाघ",
+        "टूटा",
+        "मांगता",
+        "kuaan",
+        "baagh",
+        "toota",
+        "maangta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Gangazara lifts the tiger out and the tiger warns him about a trapped goldsmith.",
+      "keywords": [
+        "lifts",
+        "trapped",
+        "goldsmith",
+        "warns",
+        "उठाता",
+        "फंसा",
+        "सुनार",
+        "चेतावनी",
+        "uthaata",
+        "phansa",
+        "sunaar",
+        "chetaavani",
+        "vessel"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The tiger king explains the other creatures in the well and warns against goldsmiths.",
+      "keywords": [
+        "creatures",
+        "explains",
+        "warns",
+        "goldsmiths",
+        "जीव",
+        "समझाता",
+        "चेतावनी",
+        "सुनार",
+        "jeev",
+        "samjhaata",
+        "chetaavani",
+        "sunaar",
+        "string"
+      ]
+    }
+  ]
+}

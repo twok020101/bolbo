@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "But to me the wedding feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child.",
+    "en": "But to me the wedding feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child."
+  },
+  "start": {
+    "en": "So there’s this guy, Rahmun, the Cabuliwallah…",
+    "hi": "तो एक कैबुलिवाला था, राहुमन…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": ["Mini", "मिनी", "Rahmun", "रहमुन", "Cabuliwallah", "काबुलीवाला"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rahmun is imprisoned and years pass before he appears at the narrator's house during Mini's wedding preparations.",
+      "keywords": [
+        "jail",
+        "years",
+        "house",
+        "wedding",
+        "जेल",
+        "साल",
+        "घर",
+        "शादी",
+        "saal",
+        "ghar",
+        "shaadi",
+        "pipes"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rahmun the Cabuliwallah visits the narrator after being released from jail on the day of Mini's wedding.",
+      "keywords": [
+        "release",
+        "visit",
+        "jail",
+        "day",
+        "रिहाई",
+        "मुलाकात",
+        "जेल",
+        "दिन",
+        "rihaai",
+        "mulaakaat",
+        "din",
+        "big",
+        "loose",
+        "robe"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Rahmun asks to see Mini and offers her fruits before the narrator sends him away from the wedding house.",
+      "keywords": [
+        "fruits",
+        "see",
+        "away",
+        "preparations",
+        "फल",
+        "देखना",
+        "दूर",
+        "तैयारी",
+        "phal",
+        "dekhna",
+        "door",
+        "taiyaari"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rahmun shows a handprint of his daughter and meets the grown bride Mini before the wedding ceremony continues.",
+      "keywords": [
+        "handprint",
+        "bride",
+        "ceremony",
+        "continues",
+        "हाथ",
+        "दुल्हन",
+        "रस्म",
+        "जारी",
+        "haath",
+        "dulhan",
+        "rasm",
+        "jaari"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator gives Rahmun money to return to his daughter after Mini leaves the room following their brief meeting.",
+      "keywords": [
+        "money",
+        "return",
+        "daughter",
+        "leaves",
+        "पैसा",
+        "वापस",
+        "बेटी",
+        "जाती",
+        "paisa",
+        "waapas",
+        "beti",
+        "jaati",
+        "bank",
+        "note"
+      ]
+    }
+  ]
+}

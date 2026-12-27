@@ -1,0 +1,79 @@
+{
+  "last": {
+    "hi": "During the day I would go to my work worn and tired, cursing the bewitching night and her empty dreams, but as night came my daily life with its bonds and shackles of work would appear a petty, false, ludicrous vanity.",
+    "en": "During the day I would go to my work worn and tired, cursing the bewitching night and her empty dreams, but as night came my daily life with its bonds and shackles of work would appear a petty, false, ludicrous vanity."
+  },
+  "start": {
+    "en": "So there’s this dream sequence in a palace…",
+    "hi": "तो इस सपने में एक महल के अंदर…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": ["Persian", "फ़ारसी", "Meher Ali", "मेहर अली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator lies in a side-room and is beckoned by an unseen woman through a palace.",
+      "keywords": [
+        "palace",
+        "side room",
+        "beckoned",
+        "unseen",
+        "महल",
+        "प्रकोष्ठ",
+        "बुलाया",
+        "अदृश्य",
+        "mahal",
+        "kaksh",
+        "bulaya",
+        "adrisya",
+        "camp",
+        "bedstead"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator follows an Arab girl through dark palace passages in a dream.",
+      "keywords": [
+        "passages",
+        "dream",
+        "dark",
+        "girl",
+        "गलियारे",
+        "सपना",
+        "अंधेरा",
+        "लड़की",
+        "galiyare",
+        "sapna",
+        "andhera",
+        "ladki"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The guide points to a screen where a eunuch and a hidden woman sit in a room.",
+      "keywords": ["screen", "eunuch", "hidden", "room", "पर्दा", "छिपी", "कमरा", "parda", "chhipi", "kamra"]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator wakes on his camp-bedstead to find Meher Ali crying on the road outside.",
+      "keywords": [
+        "camp bedstead",
+        "wakes",
+        "crying",
+        "road",
+        "बिस्तर",
+        "जागा",
+        "रोता",
+        "सड़क",
+        "bistar",
+        "jaaga",
+        "rota",
+        "sadak",
+        "decanter"
+      ]
+    }
+  ]
+}

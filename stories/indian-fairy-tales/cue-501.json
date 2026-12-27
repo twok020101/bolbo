@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”",
+    "en": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”"
+  },
+  "start": {
+    "en": "So there’s this story about a tiger…",
+    "hi": "तो एक कहानी है एक बाघ की…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": ["Brahman", "ब्राह्मण", "tiger", "बाघ", "jackal", "गीदड़"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A tiger is caught in a trap and a Brahman opens the cage door to help him but gets captured instead.",
+      "keywords": [
+        "cage",
+        "door",
+        "trap",
+        "tiger",
+        "पिंजरा",
+        "दरवाजा",
+        "जाल",
+        "बाघ",
+        "pinjra",
+        "darwaza",
+        "jaal",
+        "baagh"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Brahman asks a pipal tree, a buffalo, and a road for their opinions on his situation.",
+      "keywords": [
+        "peepal",
+        "road",
+        "buffalo",
+        "opinion",
+        "पीपल",
+        "सड़क",
+        "भैंसा",
+        "राय",
+        "sadak",
+        "bhainsa",
+        "raay",
+        "branches"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Brahman meets a jackal who asks him to retell the story and then they return to the cage.",
+      "keywords": [
+        "jackal",
+        "story",
+        "return",
+        "cage",
+        "लोमड़ी",
+        "कहानी",
+        "वापसी",
+        "पिंजरा",
+        "lomri",
+        "kahani",
+        "vaapsi",
+        "pinjra",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The tiger demands dinner and the Brahman retells the whole story to the jackal to buy time.",
+      "keywords": [
+        "dinner",
+        "time",
+        "retell",
+        "whole",
+        "खाना",
+        "समय",
+        "पूरा",
+        "सुनाना",
+        "khaana",
+        "samay",
+        "poora",
+        "sunana",
+        "yarn"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The tiger tries to explain how he got in the cage but the jackal tricks him into going back inside.",
+      "keywords": [
+        "tricks",
+        "inside",
+        "explain",
+        "cage",
+        "धोखा",
+        "अंदर",
+        "समझाना",
+        "पिंजरा",
+        "dhokha",
+        "andar",
+        "samjhana",
+        "pinjra",
+        "door"
+      ]
+    }
+  ]
+}

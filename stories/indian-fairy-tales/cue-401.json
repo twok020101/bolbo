@@ -1,0 +1,76 @@
+{
+  "last": {
+    "hi": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”",
+    "en": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”"
+  },
+  "start": {
+    "en": "So there’s this old Brahmin man, and he…",
+    "hi": "तो एक बूढ़ा ब्राह्मण था, और वह…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Brahman", "ब्राह्मण", "Somasarman", "सोमसार्मण"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Brahman Svabhavakripana hangs a pot of rice on a wall peg and plans to sell it for goats.",
+      "keywords": [
+        "pot",
+        "rice",
+        "wall",
+        "sell",
+        "बर्तन",
+        "चावल",
+        "दीवार",
+        "बेचना",
+        "bartan",
+        "chawal",
+        "deewar",
+        "bechna",
+        "of"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Brahman dreams of buying cows and eventually getting a house where a girl will bear Somasarman.",
+      "keywords": [
+        "cows",
+        "house",
+        "girl",
+        "dream",
+        "गाय",
+        "घर",
+        "लड़की",
+        "सपना",
+        "gaay",
+        "ghar",
+        "ladki",
+        "sapna",
+        "with",
+        "four",
+        "wings"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The old man kicks his wife in a dream and breaks the pot, covering himself in rice.",
+      "keywords": [
+        "kick",
+        "wife",
+        "pot",
+        "break",
+        "लात",
+        "पत्नी",
+        "बर्तन",
+        "तोड़ना",
+        "laat",
+        "patni",
+        "bartan",
+        "todna",
+        "book"
+      ]
+    }
+  ]
+}

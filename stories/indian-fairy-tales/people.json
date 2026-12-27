@@ -1,0 +1,240 @@
+[
+  {
+    "id": "p1",
+    "latin": "Raja",
+    "hindi": "राजा",
+    "shape": "man",
+    "looks": "a man wearing a long red coat and a tall black hat with a white feather"
+  },
+  {
+    "id": "p2",
+    "latin": "Princess Labam",
+    "hindi": "राजकुमारी लाबम",
+    "shape": "girl",
+    "looks": "a young woman in a bright golden dress with a red veil and long dark hair"
+  },
+  {
+    "id": "p3",
+    "latin": "Rajas",
+    "hindi": "राजास",
+    "shape": "man",
+    "looks": "a man in a green tunic and brown boots with a short white beard"
+  },
+  {
+    "id": "p4",
+    "latin": "Hiraman",
+    "hindi": "हिरमन",
+    "shape": "animal",
+    "looks": "a large green bird with bright yellow wings and a curved red beak"
+  },
+  {
+    "id": "p5",
+    "latin": "Granny",
+    "hindi": "दादी",
+    "shape": "old_woman",
+    "looks": "an old woman wearing a simple cotton saree and a grey bun of hair"
+  },
+  {
+    "id": "p6",
+    "latin": "Jackal",
+    "hindi": "सियार",
+    "shape": "animal",
+    "looks": "a lean yellowish wild dog with a bushy tail and pointed ears"
+  },
+  {
+    "id": "p7",
+    "latin": "Vulture",
+    "hindi": "गिद्ध",
+    "shape": "animal",
+    "looks": "a large dark bird with a bald head and wide outstretched wings"
+  },
+  {
+    "id": "p8",
+    "latin": "Eagle",
+    "hindi": "गरुड़",
+    "shape": "animal",
+    "looks": "a huge powerful bird with golden brown feathers and a sharp curved beak"
+  },
+  {
+    "id": "p9",
+    "latin": "Princesses",
+    "hindi": "राजकुमारियाँ",
+    "shape": "girl",
+    "looks": "young women wearing long silk gowns and gold jewelry in their dark braided hair"
+  },
+  {
+    "id": "p10",
+    "latin": "Magician",
+    "hindi": "जादूगर",
+    "shape": "man",
+    "looks": "a man in a long black robe with a tall pointed hat and a long white beard"
+  },
+  {
+    "id": "p11",
+    "latin": "Balna",
+    "hindi": "बलना",
+    "shape": "girl",
+    "looks": "a young woman in a simple cotton sari with her hair in a neat dark bun"
+  },
+  {
+    "id": "p12",
+    "latin": "Prince",
+    "hindi": "राजकुमार",
+    "shape": "boy",
+    "looks": "a young man in a bright orange tunic and a jeweled turban with a feather"
+  },
+  {
+    "id": "p13",
+    "latin": "Ranee",
+    "hindi": "रानी",
+    "shape": "woman",
+    "looks": "a middle aged woman in a heavy red velvet dress and a gold crown with pearls"
+  },
+  {
+    "id": "p14",
+    "latin": "Malee",
+    "hindi": "माली",
+    "shape": "girl",
+    "looks": "a young woman in a green cotton dress with a flower garland in her loose brown hair"
+  },
+  {
+    "id": "p15",
+    "latin": "Brahman",
+    "hindi": "ब्राह्मण",
+    "shape": "man",
+    "looks": "a man in simple white cotton clothes with a thin grey beard and tired eyes"
+  },
+  {
+    "id": "p16",
+    "latin": "Somasarman",
+    "hindi": "सोमसार्मण",
+    "shape": "boy",
+    "looks": "a small boy in a bright yellow dhoti with a tuft of black hair and bare feet"
+  },
+  {
+    "id": "p17",
+    "latin": "narrator",
+    "hindi": "मैं",
+    "shape": "old_man",
+    "looks": "a shadowy figure in dark loose robes with a long white beard and a bent back"
+  },
+  {
+    "id": "p18",
+    "latin": "tiger",
+    "hindi": "बाघ",
+    "shape": "animal",
+    "looks": "large striped yellow and black fur with sharp teeth and claws"
+  },
+  {
+    "id": "p19",
+    "latin": "jackal",
+    "hindi": "गीदड़",
+    "shape": "animal",
+    "looks": "small greyish brown fur with a bushy tail and pointed ears"
+  },
+  {
+    "id": "p20",
+    "latin": "Gangazara",
+    "hindi": "गंगाज़रा",
+    "shape": "man",
+    "looks": "a man in a simple white dhoti and a loose cotton shawl, with a small unkempt beard and tired eyes"
+  },
+  {
+    "id": "p21",
+    "latin": "Ujjaini",
+    "hindi": "उज्जैनी",
+    "shape": "man",
+    "looks": "a young man wearing a faded turban and a dusty ochre robe, with a thin frame and sun-browned skin"
+  },
+  {
+    "id": "p22",
+    "latin": "Soothsayer",
+    "hindi": "भविष्यवक्ता",
+    "shape": "old_man",
+    "looks": "an old man in a worn saffron robe with a long white beard, holding a palm-leaf manuscript and a wooden staff"
+  },
+  {
+    "id": "p23",
+    "latin": "Manikkasari",
+    "hindi": "माणिक्यसरी",
+    "shape": "woman",
+    "looks": "a young woman in a bright red silk sari with gold borders, her dark hair braided with jasmine flowers and silver pins"
+  },
+  {
+    "id": "p24",
+    "latin": "Ganesa",
+    "hindi": "गणेश",
+    "shape": "being",
+    "looks": "a stout being with an elephant head and a large curved trunk, wearing a yellow dhoti and a string of rudraksha beads around his broad belly"
+  },
+  {
+    "id": "p25",
+    "latin": "young man",
+    "hindi": "युवक",
+    "shape": "man",
+    "looks": "simple clothes, no special description of hair or size"
+  },
+  {
+    "id": "p26",
+    "latin": "snake",
+    "hindi": "सर्प",
+    "shape": "animal",
+    "looks": "serpent, no specific colour or size given"
+  },
+  {
+    "id": "p27",
+    "latin": "cat",
+    "hindi": "बिल्ली",
+    "shape": "animal",
+    "looks": "small domestic cat, no specific colour or size given"
+  },
+  {
+    "id": "p28",
+    "latin": "dog",
+    "hindi": "कुत्ता",
+    "shape": "animal",
+    "looks": "domestic dog, no specific colour or size given"
+  },
+  {
+    "id": "p29",
+    "latin": "Brahmani",
+    "hindi": "ब्रह्माणी",
+    "shape": "old_man",
+    "looks": "a poor blind old man wearing a white dhoti and a simple cotton shawl with a long white beard"
+  },
+  {
+    "id": "p30",
+    "latin": "old farmer",
+    "hindi": "बूढ़ा किसान",
+    "shape": "old_man",
+    "looks": "old man in simple white paijamas and no shoes"
+  },
+  {
+    "id": "p31",
+    "latin": "Sun",
+    "hindi": "सूर्य",
+    "shape": "old_man",
+    "looks": "a golden glowing orb wearing a bright yellow robe and a crown of fiery red hair"
+  },
+  {
+    "id": "p32",
+    "latin": "Wind",
+    "hindi": "हवा",
+    "shape": "old_man",
+    "looks": "a tall figure in a flowing white shirt and grey trousers with long untamed brown hair"
+  },
+  {
+    "id": "p33",
+    "latin": "Moon",
+    "hindi": "चाँद",
+    "shape": "old_woman",
+    "looks": "a pale silver lady in a soft blue dress and a veil of white hair falling to her waist"
+  },
+  {
+    "id": "p34",
+    "latin": "Star",
+    "hindi": "तारा",
+    "shape": "old_woman",
+    "looks": "a small twinkling being in a dark purple cloak and a cap of short grey hair"
+  }
+]

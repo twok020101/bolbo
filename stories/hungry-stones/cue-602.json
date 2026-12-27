@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "“Ali,” he said, “I would have thrashed that old father-in-law, but my hands are bound!”",
+    "en": "“Ali,” he said, “I would have thrashed that old father-in-law, but my hands are bound!”"
+  },
+  "start": {
+    "en": "So there’s this little girl and this fruit seller…",
+    "hi": "तो एक छोटी बच्ची है और एक फल वाला…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": [
+    "Cabuliwallah",
+    "काबुलीवाला",
+    "Mini",
+    "मिनी",
+    "Rahmun",
+    "रहमुन",
+    "English",
+    "अंग्रेज़",
+    "Meher Ali",
+    "मेहर अली"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mini asks the Cabuliwallah about the father-in-law's house and they laugh together.",
+      "keywords": [
+        "house",
+        "laughter",
+        "question",
+        "vendor",
+        "घर",
+        "हँसी",
+        "सवाल",
+        "विक्रेता",
+        "ghar",
+        "hansi",
+        "sawal",
+        "vikreta",
+        "fist"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator imagines foreign lands while seeing the Cabuliwallah in the street.",
+      "keywords": [
+        "street",
+        "imagination",
+        "foreign",
+        "lands",
+        "सड़क",
+        "कल्पना",
+        "विदेशी",
+        "देश",
+        "sadak",
+        "kalpana",
+        "videshi",
+        "desh",
+        "firearms"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mini's mother fears the Cabuliwallah and asks the narrator about child kidnapping.",
+      "keywords": [
+        "mother",
+        "fear",
+        "kidnapping",
+        "child",
+        "माँ",
+        "डर",
+        "अपहरण",
+        "बच्चा",
+        "maa",
+        "dar",
+        "apaharan",
+        "baccha",
+        "thieves"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rahmun visits Mini before leaving and the narrator sees him arrested by policemen.",
+      "keywords": [
+        "arrest",
+        "police",
+        "visit",
+        "goodbye",
+        "गिरफ़्तारी",
+        "पुलिस",
+        "विज़िट",
+        "विदा",
+        "giraphtari",
+        "vida",
+        "proof",
+        "sheets"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rahmun is arrested and Mini asks him about the father-in-law's house again.",
+      "keywords": [
+        "police",
+        "arrest",
+        "question",
+        "house",
+        "पुलिस",
+        "गिरफ़्तारी",
+        "सवाल",
+        "घर",
+        "giraphtari",
+        "sawal",
+        "ghar"
+      ]
+    }
+  ]
+}

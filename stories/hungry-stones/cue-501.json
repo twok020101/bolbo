@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "This was the famous Island of Cards, where lived the Ace and King and Queen and Knave, with the Nines and Tens and all the other Members—according to the Rules.",
+    "en": "This was the famous Island of Cards, where lived the Ace and King and Queen and Knave, with the Nines and Tens and all the other Members—according to the Rules."
+  },
+  "start": {
+    "en": "So there’s this kingdom of cards, and everyone’s just…",
+    "hi": "तो एक राज्य है ताश का, और वहां सब बस…"
+  },
+  "question": {
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+  },
+  "names": ["Prince", "प्रिंस", "Son", "बेटा", "Queen", "रानी", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Kings and Queens live on a lonely island in a distant sea with strict caste rules.",
+      "keywords": [
+        "island",
+        "sea",
+        "castes",
+        "strict",
+        "द्वीप",
+        "समुद्र",
+        "नियम",
+        "अकेला",
+        "dweep",
+        "samudra",
+        "niyam",
+        "akela",
+        "regulations"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The citizens of the Kingdom of Cards move listlessly and gaze at the sky without making any noise.",
+      "keywords": [
+        "cards",
+        "kingdom",
+        "sky",
+        "listlessly",
+        "पत्ते",
+        "राज्य",
+        "आकाश",
+        "निर्जीव",
+        "patte",
+        "rajya",
+        "aakash",
+        "nirjeev"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The young Prince sits by his sorrowing mother on the seashore and asks her to tell a story.",
+      "keywords": [
+        "seashore",
+        "mother",
+        "prince",
+        "story",
+        "समुद्र तट",
+        "माँ",
+        "युवक",
+        "कहानी",
+        "samudra tat",
+        "maa",
+        "yuvak",
+        "kahani",
+        "net"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Son of the Merchant bids the Prince goodbye and the Prince decides to travel with him and the Son of the Kotwal.",
+      "keywords": [
+        "merchant",
+        "kotwal",
+        "travel",
+        "goodbye",
+        "व्यापारी",
+        "चौकीदार",
+        "यात्रा",
+        "विदाई",
+        "vyapari",
+        "chowkidar",
+        "yatra",
+        "vidai",
+        "story"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Three Companions sail on twelve ships, load them with goods, and then a tempest sinks the ships on the Island of Cards.",
+      "keywords": [
+        "ships",
+        "goods",
+        "tempest",
+        "sinks",
+        "जहाज़",
+        "सामान",
+        "तूफ़ान",
+        "डूबा",
+        "jahaz",
+        "saaman",
+        "toofan",
+        "dooba"
+      ]
+    }
+  ]
+}

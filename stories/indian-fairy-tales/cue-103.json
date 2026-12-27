@@ -1,0 +1,89 @@
+{
+  "last": {
+    "hi": "“If he cannot do this he shall die.”",
+    "en": "“If he cannot do this he shall die.”"
+  },
+  "start": {
+    "en": "So the next morning, the servants find the betel-leaf, and then…",
+    "hi": "तो अगली सुबह नौकरों को वो पान का पत्ता मिलता है, और फिर…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": ["Raja", "राजा", "Princess Labam", "राजकुमारी लाबम", "Hiraman", "हिरमन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The next morning the servants find the betel-leaf and the old woman tells the prince to leave.",
+      "keywords": [
+        "servants",
+        "betel leaf",
+        "old",
+        "woman",
+        "नौकर",
+        "पान",
+        "दादी",
+        "कहती",
+        "naukar",
+        "paan",
+        "dadi",
+        "kahati",
+        "bag"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince uses his bag to get a shawl and places it on the sleeping princess.",
+      "keywords": [
+        "bag",
+        "shawl",
+        "sleeping",
+        "princess",
+        "थैला",
+        "शॉल",
+        "सोती",
+        "राजकुमारी",
+        "thaila",
+        "soti",
+        "rajkumari"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The prince asks for a ring and the princess wakes up and talks to him.",
+      "keywords": [
+        "ring",
+        "wakes",
+        "talks",
+        "prince",
+        "अंगूठी",
+        "जागती",
+        "बात",
+        "राजकुमार",
+        "anguthi",
+        "jagti",
+        "baat",
+        "rajkumar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The king challenges the prince to crush mustard seed or be killed.",
+      "keywords": [
+        "king",
+        "crush",
+        "mustard",
+        "seed",
+        "राजा",
+        "कुचल",
+        "सरसों",
+        "बीज",
+        "raja",
+        "kuchal",
+        "sarson",
+        "beej"
+      ]
+    }
+  ]
+}

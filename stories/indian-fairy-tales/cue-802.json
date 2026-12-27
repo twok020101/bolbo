@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "The holy man bade her prostrate herself before him, and when she had remained in this position for about three hours, he told her to rise and go, for she was cured.",
+    "en": "The holy man bade her prostrate herself before him, and when she had remained in this position for about three hours, he told her to rise and go, for she was cured."
+  },
+  "start": {
+    "en": "So there’s this prince who ends up…",
+    "hi": "तो एक राजकुमार है जो आखिर में…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["dog", "कुत्ता", "young man", "युवक", "Brahman", "ब्राह्मण", "Brahmani", "ब्रह्माणी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The prince tells his father about meeting a woman and buying paper, then gets banished and stays at a man's house.",
+      "keywords": [
+        "paper",
+        "banished",
+        "house",
+        "prince",
+        "कागज",
+        "निर्वासित",
+        "घर",
+        "राजकुमार",
+        "kaagaz",
+        "nirvaasit",
+        "ghar",
+        "raajkumar",
+        "matting"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince asks for a sword and tells a story about a merchant and his dog to a man who tried to kill him.",
+      "keywords": [
+        "sword",
+        "story",
+        "merchant",
+        "dog",
+        "तलवार",
+        "कहानी",
+        "व्यापारी",
+        "कुत्ता",
+        "taalwaar",
+        "kahani",
+        "vyaapaari",
+        "kutta"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The dog leads the merchant to the thieves' hiding place and the stolen goods are recovered.",
+      "keywords": [
+        "thieves",
+        "hiding",
+        "goods",
+        "recovered",
+        "चोर",
+        "छिपाव",
+        "सामान",
+        "वापस",
+        "chor",
+        "chhipaav",
+        "saamaan",
+        "vaapas",
+        "shirt"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The merchant kills his dog to avoid debt but then reads a letter and feels great grief.",
+      "keywords": [
+        "letter",
+        "debt",
+        "kills",
+        "grief",
+        "पत्र",
+        "कर्ज",
+        "मारता",
+        "दुख",
+        "patra",
+        "karz",
+        "maarta",
+        "dukh",
+        "collar"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The prince disguises himself as a jogi and cures a king's ill wife by having her prostrate before him.",
+      "keywords": [
+        "disguise",
+        "jogi",
+        "wife",
+        "prostrate",
+        "वेश",
+        "योगी",
+        "पत्नी",
+        "सिर झुकाना",
+        "vesh",
+        "yogi",
+        "patni",
+        "sir jhukana",
+        "tree"
+      ]
+    }
+  ]
+}

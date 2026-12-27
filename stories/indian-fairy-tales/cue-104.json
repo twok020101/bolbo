@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick.",
+    "en": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick."
+  },
+  "start": {
+    "en": "So there’s this prince who really wants to marry the princess, and…",
+    "hi": "तो एक राजकुमार था जो राजकुमारी से शादी करना चाहता था, और…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Raja", "राजा", "Rajas", "राजास", "Princess Labam", "राजकुमारी लाबम"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja's son tells an old woman he wants to marry the princess, and the king orders him to crush mustard seed oil.",
+      "keywords": [
+        "oil",
+        "crush",
+        "seed",
+        "king",
+        "तेल",
+        "कुचलना",
+        "बीज",
+        "राजा",
+        "tel",
+        "kuchalna",
+        "beej",
+        "raja",
+        "mustard"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince asks the Ant-Raja to help crush the mustard seed oil before the king kills him.",
+      "keywords": [
+        "ant",
+        "help",
+        "crush",
+        "oil",
+        "चींटी",
+        "मदद",
+        "कुचलना",
+        "तेल",
+        "cheenti",
+        "madad",
+        "kuchalna",
+        "tel"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Raja's son asks his tiger to fight the king's two demons so he can marry the princess.",
+      "keywords": [
+        "tiger",
+        "fight",
+        "demons",
+        "king",
+        "बाघ",
+        "लड़ना",
+        "राक्षस",
+        "राजा",
+        "baagh",
+        "ladna",
+        "rakshas",
+        "raja",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Raja's son uses his little bed to reach the sky and beat the king's kettle-drum.",
+      "keywords": [
+        "bed",
+        "sky",
+        "beat",
+        "drum",
+        "बिस्तर",
+        "आकाश",
+        "पीटना",
+        "ढोल",
+        "bistar",
+        "aakash",
+        "peetna",
+        "dhol"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The princess gives the prince a hair to split a thick tree trunk with a wax hatchet so they can marry.",
+      "keywords": [
+        "hair",
+        "split",
+        "tree",
+        "hatchet",
+        "बाल",
+        "फाड़ना",
+        "पेड़",
+        "कुल्हाड़ी",
+        "baal",
+        "phaadna",
+        "ped",
+        "kulhaadi"
+      ]
+    }
+  ]
+}

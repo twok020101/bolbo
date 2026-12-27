@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "Whereupon he tore open Drumikin and gobbled up Lambikin.",
+    "en": "Whereupon he tore open Drumikin and gobbled up Lambikin."
+  },
+  "start": {
+    "en": "So there’s this little lamb who’s heading to his grandmother’s place, and…",
+    "hi": "तो एक छोटा मेमना अपनी दादी के घर जा रहा है, और…"
+  },
+  "question": {
+    "en": "What did you wear as a child to dress up as somebody else?",
+    "hi": "बचपन में भेस बदलने के लिए आपने क्या पहना था?"
+  },
+  "names": ["Granny", "दादी", "Jackal", "सियार", "Vulture", "गिद्ध", "Eagle", "गरुड़"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Lambikin meets a Jackal and a Vulture on his way to Granny's house.",
+      "keywords": [
+        "jackal",
+        "vulture",
+        "path",
+        "meets",
+        "लोमड़ी",
+        "गिद्ध",
+        "रास्ता",
+        "मिलता",
+        "lomdi",
+        "giddh",
+        "rasta",
+        "milta",
+        "legs"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Lambikin reaches Granny's house and asks to be put in the corn-bin to get fat.",
+      "keywords": [
+        "granny",
+        "house",
+        "corn",
+        "bin",
+        "दादी",
+        "घर",
+        "मक्का",
+        "कोठी",
+        "dadi",
+        "ghar",
+        "makka",
+        "kothi"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Granny makes a drumikin from his brother's skin and Lambikin sits inside it.",
+      "keywords": [
+        "skin",
+        "drum",
+        "sits",
+        "inside",
+        "चमड़ी",
+        "ढोल",
+        "बैठता",
+        "अंदर",
+        "chamdi",
+        "dhol",
+        "baithta",
+        "andar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Lambikin in the drumikin tricks the Jackal but the Jackal tears it open and eats him.",
+      "keywords": [
+        "tears",
+        "eats",
+        "tricks",
+        "open",
+        "फाड़ता",
+        "खाता",
+        "धोखा",
+        "तोड़",
+        "phaadta",
+        "khta",
+        "dhokha",
+        "tod",
+        "skin"
+      ]
+    }
+  ]
+}
