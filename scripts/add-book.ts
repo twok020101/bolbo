@@ -8,6 +8,7 @@ import type { Block, Book } from '../shared/book.ts';
 import { cutBook, type Kind, sectionWords } from '../shared/sections.ts';
 import { sentenceStarts } from '../shared/sentences.ts';
 import type { Both } from '../shared/story.ts';
+import { withQuotes } from '../worker/make/quotes.ts';
 import { writeBook } from './book-files.ts';
 import { openImporter } from './importer.ts';
 import { misprints } from './misprints.ts';
@@ -19,11 +20,17 @@ type About = {
   original: NonNullable<Book['original']>;
   /** Of a collection, only the stories with these names. */
   only?: string[];
+  /** The first letter of each story is a drawing, and the file has it in a paragraph of its own. */
+  drawnLetters?: true;
 };
 
 const freeLibrary: Both = {
   hi: 'पूरी किताब, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से',
   en: 'The whole book, from a free library of old books',
+};
+const fromCollection: Both = {
+  hi: 'इस किताब की कुछ कहानियाँ, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से',
+  en: 'Some stories of this book, from a free library of old books',
 };
 const wikisource: Both = { hi: 'पूरी कहानी, विकिस्रोत से', en: 'The whole story, from Wikisource' };
 const premchand: Both = { hi: 'मुंशी प्रेमचंद', en: 'Munshi Premchand' };
@@ -59,6 +66,84 @@ const books: Record<string, About> = {
     kind: 'story',
     original: { url: encodeURI('https://hi.wikisource.org/wiki/शतरंज_के_खिलाड़ी'), label: wikisource },
   },
+  'do-bailon-ki-katha': {
+    title: { hi: 'दो बैलों की कथा', en: 'Do Bailon ki Katha' },
+    author: premchand,
+    kind: 'story',
+    original: {
+      url: encodeURI('https://hi.wikisource.org/wiki/प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/दो_बैलों_की_कथा'),
+      label: wikisource,
+    },
+  },
+  'namak-ka-daroga': {
+    title: { hi: 'नमक का दारोगा', en: 'Namak ka Daroga' },
+    author: premchand,
+    kind: 'story',
+    original: { url: encodeURI('https://hi.wikisource.org/wiki/सप्तसरोज/नमक_का_दारोगा'), label: wikisource },
+  },
+  'poos-ki-raat': {
+    title: { hi: 'पूस की रात', en: 'Poos ki Raat' },
+    author: premchand,
+    kind: 'story',
+    original: { url: encodeURI('https://hi.wikisource.org/wiki/मानसरोवर_१/पूस_की_रात'), label: wikisource },
+  },
+  'hungry-stones': {
+    title: { hi: 'भूखे पत्थर और दूसरी कहानियाँ', en: 'The Hungry Stones and Other Stories' },
+    author: { hi: 'रवींद्रनाथ टैगोर', en: 'Rabindranath Tagore' },
+    kind: 'story',
+    original: { url: 'https://www.gutenberg.org/ebooks/2518', label: fromCollection },
+    // The others are about gods and worship, or stand on them.
+    only: [
+      'The Home-Coming',
+      'The Hungry Stones',
+      'Once There Was a King',
+      'My Lord, the Baby',
+      'The Kingdom of Cards',
+      'The Babus of Nayanjore',
+      'Living or Dead?',
+      'The Cabuliwallah',
+    ],
+  },
+  'jungle-book': {
+    title: { hi: 'जंगल बुक', en: 'The Jungle Book' },
+    author: { hi: 'रुडयार्ड किपलिंग', en: 'Rudyard Kipling' },
+    kind: 'children',
+    original: { url: 'https://www.gutenberg.org/ebooks/236', label: fromCollection },
+    // Without the songs between them, one of which is about a god.
+    only: [
+      'Mowgli’s Brothers',
+      'Kaa’s Hunting',
+      '“Tiger! Tiger!”',
+      'The White Seal',
+      '“Rikki-Tikki-Tavi”',
+      'Toomai of the Elephants',
+      'Her Majesty’s Servants',
+    ],
+  },
+  'indian-fairy-tales': {
+    title: { hi: 'भारत की परी कथाएँ', en: 'Indian Fairy Tales' },
+    author: { hi: 'जोसेफ़ जेकब्स', en: 'Joseph Jacobs' },
+    kind: 'children',
+    original: { url: 'https://www.gutenberg.org/ebooks/7128', label: fromCollection },
+    // None of those about the Buddha or a god.
+    only: [
+      'How the Raja’s Son won the Princess Labam',
+      'The Lambikin',
+      'Punchkin',
+      'The Broken Pot',
+      'The Magic Fiddle',
+      'The Tiger, the Brahman, and the Jackal',
+      'The Soothsayer’s Son',
+      'The Charmed Ring',
+      'A Lac of Rupees for a Bit of Advice',
+      'The Son of Seven Queens',
+      'The Boy who had a Moon on his Forehead and a Star on his Chin',
+      'Why the Fish Laughed',
+      'How Sun, Moon, and Wind went out to Dinner',
+      'The Pigeon and the Crow',
+    ],
+    drawnLetters: true,
+  },
 };
 
 function stop(why: string): never {
@@ -87,6 +172,19 @@ function corrected(chapters: Block[][], id: string, lang: string): Block[][] {
     }),
   );
 }
+
+/** "Tiger! Tiger!" stays as it is, and "Why the Fish Laughed." loses its full stop. */
+const named = (title: string) => withQuotes(title).replace(/(?<=\p{L})\.$/u, '');
+
+/** Puts a first letter that was drawn back in front of its story. */
+function withFirstLetter(blocks: Block[], lang: string): Block[] {
+  const [letter, next, ...rest] = blocks;
+  if (letter?.t.length !== 1 || !next) return blocks;
+  return [withText({ k: next.k, t: '' }, `${letter.t}${next.t}`, lang), ...rest];
+}
+
+/** Every mark takes the place of one other, so nothing else in the block moves. */
+const asPrinted = (blocks: Block[]) => blocks.map((block) => ({ ...block, t: withQuotes(block.t) }));
 
 function withText({ k, em }: Block, t: string, lang: string): Block {
   if (em) stop(`Correcting this would move its italics: ${t}`);
@@ -122,13 +220,14 @@ if (existsSync(`${folder}/book.json`)) {
   for (const n of old.chapters.keys()) rmSync(`${folder}/chapter-${n + 1}.json`, { force: true });
 }
 
-const { lang, chapters: all } = await openFile(file);
-const { only } = about;
+const { lang, chapters: found } = await openFile(file);
+const all = found.map((chapter) => ({ ...chapter, title: named(chapter.title) }));
+const { only, drawnLetters } = about;
 const missing = only?.filter((title) => !all.some((chapter) => chapter.title === title)) ?? [];
 if (missing.length > 0) stop(`Not in this file: ${missing.join(', ')}`);
 const chosen = only ? all.filter(({ title }) => only.includes(title)) : all;
 const texts = corrected(
-  chosen.map(({ blocks }) => blocks),
+  chosen.map(({ blocks }) => asPrinted(drawnLetters ? withFirstLetter(blocks, lang) : blocks)),
   id,
   lang,
 );
