@@ -1,13 +1,16 @@
 import { expect, it } from 'vitest';
 import { type Actor, type Person, SHAPES, type Shape, type Stage } from '../../shared/story.ts';
 import { pictureOf } from '../../web/stage/files.ts';
-import { CLOTHES, stageOf } from '../../worker/make/puppets.ts';
+import { CLOTHES, stageOf, WIDE } from '../../worker/make/puppets.ts';
 
+const POSES = ['stand', 'act', 'low'] as const;
 const puppets = import.meta.glob<string>(
   ['../../web/stage/puppets/*.webp', '../../stories/*/pictures/p*.webp', '!../../**/*.shadow.webp'],
   { eager: true, import: 'default', query: '?inline' },
 );
-const stages = import.meta.glob<Stage>('../../stories/*/stage-1??.json', { eager: true, import: 'default' });
+const stages = import.meta.glob<Stage>('../../stories/*/stage-*0?.json', { eager: true, import: 'default' });
+
+const books = import.meta.glob<Person[]>('../../stories/*/people.json', { eager: true, import: 'default' });
 
 /** Its width as a part of its height, which a WebP with see-through parts says in bytes 24 to 29. */
 function ratioOf(path: string): number {
@@ -89,9 +92,24 @@ it('changes the pose of someone who does the same again', () => {
 it.each(SHAPES.flatMap((shape) => CLOTHES.map((clothes) => shape + clothes)))(
   '%s is drawn in every pose',
   (who) => {
-    for (const pose of ['stand', 'act', 'low']) {
+    for (const pose of POSES) {
       expect(puppets).toHaveProperty([`../../web/stage/puppets/${who}-${pose}.webp`]);
       expect(pictureOf('no-story', `${who}-${pose}.shadow`)).toContain(`-${pose}.shadow`);
     }
   },
 );
+
+it.each(SHAPES)('the plain %s is as wide as we think', (shape) => {
+  for (const pose of POSES)
+    expect(ratioOf(`../../web/stage/puppets/${shape}-${pose}.webp`)).toBeCloseTo(WIDE[shape][pose], 1);
+});
+
+it.each(Object.entries(books))('%s says how wide its own drawings are', (file, people) => {
+  const folder = file.replace('people.json', 'pictures');
+  for (const { id, wide } of people)
+    for (const pose of POSES) {
+      const path = `${folder}/${id}-${pose}.webp`;
+      if (path in puppets) expect(ratioOf(path), path).toBeCloseTo(wide?.[pose] ?? 0, 1);
+      else expect(wide, `${path} is missing`).toBeUndefined();
+    }
+});
