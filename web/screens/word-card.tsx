@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Block, type Book, type Section, sectionAt } from '../../shared/book.ts';
 import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
 import { api } from '../api.ts';
+import { keepWord } from '../book/again.ts';
 import { boxesOf } from '../book/bands.ts';
 import { COLOURS, type Colour } from '../book/kept.ts';
 import { isSent, useWaiting, withBook } from '../book/sent.ts';
@@ -196,6 +197,7 @@ function Meaning({ word, children, ...asked }: MeaningProps) {
   );
 }
 
+/** `onFound` only for the language of the app. */
 type InLanguageProps = Asked & { word: Word; to: Language; onFound?: () => void };
 
 function InLanguage({ word: { word, letter, from, to: end }, to, onFound, ...asked }: InLanguageProps) {
@@ -224,6 +226,13 @@ function InLanguage({ word: { word, letter, from, to: end }, to, onFound, ...ask
         onFound?.();
       },
     );
+
+  // It comes back on another day, in the language of the app.
+  useEffect(() => {
+    if (!meaning || !onFound) return;
+    const sentence = textOf(blocks, wholeSentences({ from, to: end }));
+    keepWord(book.id, { word, sentence, lang, meaning });
+  }, [meaning]);
 
   const isFree = isSent(book);
   useEffect(() => {

@@ -36,7 +36,7 @@ const HARMFUL = 0.7;
 const TALKERS = ['sarvam-105b-conversations', 'sarvam-105b'] as const;
 
 /** Talks are paid from a pot of their own. The judges have theirs, and use this one when it is empty. */
-const talkWork = (env: Bindings, { pot }: Person, book: string): BookWork => ({
+export const talkWork = (env: Bindings, { pot }: Person, book: string): BookWork => ({
   env,
   book,
   pots: pot === 'public' ? ['talks'] : [pot, 'talks'],
@@ -139,7 +139,7 @@ async function hello(
 }
 
 /** Undefined when Bulbul fails: then the words are only read. */
-async function voiceOf(
+export async function voiceOf(
   work: BookWork,
   turn: string,
   { voice }: Pick<Guest, 'voice'>,
@@ -156,7 +156,7 @@ async function voiceOf(
   return sound ?? undefined;
 }
 
-const asksPrism = (work: BookWork, name: string, state: object, questions: Record<string, string>) =>
+export const asksPrism = (work: BookWork, name: string, state: object, questions: Record<string, string>) =>
   paid(work, {
     name,
     price: PRICE.ask,
@@ -183,7 +183,7 @@ const CARE = {
   en: 'Let’s stop here for a moment. What you said matters more than any story. Please talk to someone close to you now. Tele MANAS listens day and night, free, on 14416. If you are in danger, call 112.',
 };
 
-async function care(work: BookWork, turn: string, lang: Language): Promise<Reply> {
+export async function care(work: BookWork, turn: string, lang: Language): Promise<Reply> {
   const own = lang === 'en' ? 'en' : 'hi';
   const voice = { hi: 'roopa_hi_companion', en: 'roopa_hi_companion' };
   const sound = await voiceOf(work, `${turn}:care`, { voice }, CARE[own], own);

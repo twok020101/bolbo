@@ -1,6 +1,7 @@
 import type { Book, Chapter } from '../../shared/book.ts';
 import { cutBook, sectionWords } from '../../shared/sections.ts';
 import { newStore } from '../store.ts';
+import type { OpenedBook } from './epub.ts';
 
 /** The books that someone brought themselves. They are kept on this phone, in its own small database. */
 
@@ -103,9 +104,13 @@ const nameOf = (file: File) =>
 export async function addBook(file: File): Promise<Book> {
   const { readEpub } = await import('./epub.ts');
   const opened = await readEpub(file);
+  return putOnShelf({ ...opened, title: opened.title || nameOf(file) });
+}
+
+export async function putOnShelf(opened: OpenedBook): Promise<Book> {
   const texts: Chapter[] = opened.chapters.map(({ blocks }) => ({ blocks }));
   const words = opened.chapters.reduce((sum, chapter) => sum + chapter.words, 0);
-  const title = opened.title || nameOf(file);
+  const { title } = opened;
   const book: Saved = {
     id: `u_${crypto.randomUUID().replaceAll('-', '')}`,
     title: { hi: title, en: title },

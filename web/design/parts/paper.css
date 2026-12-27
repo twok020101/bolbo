@@ -1,0 +1,66 @@
+/* Photos of the pages of a paper book, and what they are written in. */
+.b-choice {
+  display: grid;
+  gap: 6px;
+  padding: 20px 24px 0;
+  font-weight: 800;
+  font-size: 18px;
+}
+.b-choice select {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 19px / 1.4 var(--font-ui);
+}
+.b-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 12px 16px;
+  padding: 20px 24px 0;
+  list-style: none;
+}
+.b-photos li {
+  display: grid;
+  justify-items: center;
+}
+.b-photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  object-fit: cover;
+}
+/* The one that is being read is marked like the part they are on. */
+.b-photos [data-now="true"] img {
+  outline: 6px solid var(--yellow);
+}
+.b-photos button:disabled {
+  text-decoration: none;
+}
+.b-paper-pages .b-scroll > .b-btn {
+  margin: 16px 24px 24px;
+}
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-paper-pages :is(.b-prompt, .b-choice, .b-photos) {
+    padding-inline: 0;
+  }
+  .b-screen.b-paper-pages:not(.b-full) > :not(.b-top, dialog) {
+    width: 560px;
+  }
+  .b-screen.b-paper-pages:not(.b-full) > .b-flap {
+    width: var(--fold-width);
+    margin-top: 16px;
+  }
+  .b-photos {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .b-paper-pages .b-scroll > .b-btn {
+    margin: 12px 0 0;
+  }
+}

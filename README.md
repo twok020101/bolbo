@@ -18,7 +18,11 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 ## How it works
 
-1. **Read** one of seven books, or bring your own EPUB. It is opened on your phone and stays there, until you say yes to sending it so that you can tell or translate it. You turn leaves of paper, two pages at a time on a laptop. Tap a word to see what it means, also in your own language, drag over words to highlight or translate them, leave a bookmark, or read the whole page in another language. Tap Listen and a Sarvam voice reads to you, in any of them: each word lights up as it is said, and the pages turn by themselves. In the books on the shelf, Alice, the Hatter or Mirza each speak with a voice of their own. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of seven books, bring your own EPUB, or photograph the pages of a paper book, which Sarvam then reads. You turn leaves of paper, two pages at a time on a laptop. A book is cut into sections, and each one ends with your turn.
+   - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
+   - Read the whole page in any of the 11 languages.
+   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. Alice, the Hatter, Holmes and everyone else who talks in our books has a voice of their own.
+   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -26,6 +30,8 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
 
 **Talk with a character.** At the end of a section in one of our books, someone from it is there to talk to, by voice, in the language you speak. They know the story only as far as you have read, so they can't give anything away.
+
+**What you remember.** After a day, and again after 3, 7 and 21 days, someone from the book asks you about what you read. You answer in your own words, in any language, and then they tell it their way. Words whose meaning you looked up come back too. There are no points and no marks.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
 
@@ -62,6 +68,8 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Hear how a telling feels, and check it before everyone can see it | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-prism` |
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Talk with a character: write down what you say, answer as they would, keep the talk safe, say it aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4`, `sarvam-105b-conversations`, `sarvam-prism`, `bulbul:v4-flash` |
+| Read the photographed pages of a paper book | [Sarvam](https://docs.sarvam.ai/doc-ai/parse/overview) | Document AI (Sarvam Vision) |
+| Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
 | Read a book aloud, or a typed telling | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
@@ -121,6 +129,8 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-aloud.ts <folder> [language] [section] [x8] [voice=…]` | Reads the start of a section aloud with the real Sarvam and compares when each word lights up with when Saaras hears it. Needs ffmpeg or a Mac. About Rs 2 for a language |
 | `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud |
+| `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
+| `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
 
 ## Set up your keys

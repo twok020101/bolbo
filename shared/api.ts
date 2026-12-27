@@ -155,6 +155,23 @@ export type Reply = {
   isCare?: true;
 };
 
+/** One question about a section that was read, asked by someone from the book, and what they tell once it is answered. */
+export type Recall = {
+  asks: string;
+  tells: string;
+  /** Where the book says it, in the writer's words. */
+  line: string;
+  /** Both as an MP3 in base64. Missing when the voice could not be made. */
+  sound?: { asks: string; tells: string };
+};
+/** Whether they still knew it, for when it is asked again. Nobody is shown this. */
+export type Recalled = { knew: boolean; care?: Reply };
+
+/** A heading, a paragraph or a quotation of a paper page. */
+export type PaperLine = { k: 'h2' | 'p' | 'quote'; t: string };
+/** What Sarvam read on one photo. No lines when there are no words on it. */
+export type ReadPhoto = { lines: PaperLine[] };
+
 /** What starts an upload, or goes on with it. The title and the author are in the language of the book. */
 export type NewBook = {
   /** Made by the phone, which knows the book by it too. */

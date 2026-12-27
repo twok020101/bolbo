@@ -54,14 +54,14 @@ function toldBy(text: string, [from, to]: Piece, cast: Cast): string | undefined
   if (isInside && text.slice(from, to).split(' ').length <= 3) return NARRATOR;
 }
 
+/** Whole words only: there is a cat in "Caterpillar". */
+const isNamed = (name: string, answer: string) =>
+  new RegExp(`(?<![\\p{L}\\p{M}])${name}(?![\\p{L}\\p{M}])`, 'iu').test(answer);
+
 const nameIn = (answer: string, cast: Cast): string | undefined =>
   Object.keys(cast)
     .toSorted((a, b) => b.length - a.length)
-    .find((name) =>
-      [name, ALSO[name], cast[name]?.hindi].some(
-        (known) => known && answer.toLowerCase().includes(known.toLowerCase()),
-      ),
-    );
+    .find((name) => [name, ALSO[name], cast[name]?.hindi].some((known) => known && isNamed(known, answer)));
 
 const whoTalks = (title: string, names: string[], text: string, count: number): LinesQuestion<string[]> => ({
   system: `These are paragraphs of the book ${title}. In each one that begins with a number in brackets, such as [3], \

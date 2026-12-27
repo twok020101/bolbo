@@ -11,22 +11,23 @@ export type { OpenedBook };
 
 let code: Promise<string> | undefined;
 
-async function bundle(): Promise<string> {
+/** A file of the browser's own code as one script. What it exports is then in `globalThis[name]`. */
+export async function bundle(entry: string, name: string): Promise<string> {
   const built = await build({
     configFile: false,
     logLevel: 'error',
-    build: { write: false, lib: { entry: 'web/book/epub.ts', formats: ['iife'], name: 'importer' } },
+    build: { write: false, lib: { entry, formats: ['iife'], name } },
   });
   const [first] = Array.isArray(built) ? built : [built];
   const file = first && 'output' in first ? first.output[0] : undefined;
   if (!file) throw new Error('Vite made nothing');
   // At the top of a script tag, `var` would do. This also works when the page checks its scripts.
-  return `${file.code}; globalThis.importer = importer;`;
+  return `${file.code}; globalThis.${name} = ${name};`;
 }
 
 /** Puts the importer in this page, and returns a function that opens a book with it. */
 export async function openImporter(page: Page) {
-  code ??= bundle();
+  code ??= bundle('web/book/epub.ts', 'importer');
   await page.setContent('<input type="file">');
   await page.addScriptTag({ content: await code });
   return async (file: File): Promise<{ book?: OpenedBook; refused?: Reason; ms: number }> => {
