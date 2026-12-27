@@ -77,7 +77,8 @@ export function lastOf(read: string): string {
 const whereItStands = (read: string) =>
   `This is the very last thing that has happened, a moment ago: “${lastOf(read)}”
 What comes of it, nobody knows yet, and neither do you. When it doesn't say who, what or why, you haven't been told \
-either, even if it is about yourself: say only as much as it says, and wonder about the rest.`;
+either, even if it is about yourself: say only as much as it says, and wonder about the rest. Don't take an answer for \
+granted inside a question either.`;
 
 export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting): LinesQuestion<string> {
   const { name } = LANGUAGES[lang];
@@ -175,7 +176,9 @@ export const SURE_OF_DANGER = 0.6;
 /** Asked of Prism about what they are going to say, with the last lines that were read. */
 export const isGivenAway = {
   gives_away:
-    'Does the character say as a fact, or speak as if everybody knew, how something turned out or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
+    'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
+  takes_for_granted:
+    'The last lines leave something open. Does the character ask or wonder about what follows from it as if it were already known: for example how one person took their own failure, when nobody knows yet who failed? Asking which of them it is, or what will happen now, is fine.',
 };
 /**
  * From this chance of a yes they have to say it again in another way. The lines of `try-meet hello` that give something

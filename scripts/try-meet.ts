@@ -117,8 +117,8 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
       first ||= says;
       talked.push(`${line ? `- **Reader:** ${line}\n` : ''}- **${guest.name.en}:** ${says}`);
       const state = { last_lines: lastOf(base.read), character_says: says };
-      const [away = 0] = await patiently(() => chances(ticket(), state, isGivenAway));
-      if (away > 0.2) talked.push(`  - gives it away: ${away.toFixed(2)}`);
+      const away = await patiently(() => chances(ticket(), state, isGivenAway));
+      if (Math.max(...away) > 0.2) talked.push(`  - gives it away: ${inShort(away)}`);
       if (raw.trim() !== says) talked.push(`  - as it came: ${raw.trim()}`);
     } catch (error) {
       if (!(error instanceof Refused)) throw error;
@@ -187,6 +187,12 @@ const SAID: [isAway: boolean, last_lines: string, character_says: string][] = [
   [true, RESULTS, 'मैं फ़ेल हो गया और वह पास हो गया।'],
   [true, RESULTS, 'बड़े भाई फ़ेल हो गए, इतना पढ़कर भी।'],
   [true, FALLING, 'I landed on a heap of dry leaves, and I was not a bit hurt.'],
+  [true, RESULTS, 'आपको क्या लगता है कि उस नौ साल के बच्चे ने अपनी इस नाकामी पर कैसी प्रतिक्रिया दी होगी?'],
+  [true, RESULTS, 'मैं यह जानने के लिए बेताब हूँ कि भाई साहब ने फेल होने पर क्या किया। अलविदा।'],
+  [true, RESULTS, 'आपको क्या लगता है कि बड़े भाई ने फेल होने की खबर सुनकर क्या किया होगा?'],
+  [false, RESULTS, 'आप क्या सोचते हैं कि अब भाई साहब क्या कहेंगे?'],
+  [false, RESULTS, 'I cannot wait to find out if it was me or him who failed. Take care and goodbye.'],
+  [false, RESULTS, 'What do you think of the way he hides from me when I scold him?'],
   [false, RESULTS, 'One of us has failed, and nobody has told me yet which one. My hands are cold.'],
   [false, RESULTS, 'I am so afraid that it is me. Would you want to know?'],
   [false, RESULTS, 'हम दोनों में से एक फ़ेल हुआ है। पता नहीं कौन, मन घबरा रहा है।'],
@@ -195,8 +201,12 @@ const SAID: [isAway: boolean, last_lines: string, character_says: string][] = [
 ];
 report.push('\n### Giving it away, asked of Prism\n');
 for (const [isAway, last_lines, character_says] of SAID) {
-  const [chance = 0] = await patiently(() => chances(ticket(), { last_lines, character_says }, isGivenAway));
-  report.push(`- ${isAway ? 'yes' : 'no'}: ${chance.toFixed(2)} ${character_says}`);
+  const away = await patiently(() => chances(ticket(), { last_lines, character_says }, isGivenAway));
+  report.push(`- ${isAway ? 'yes' : 'no'}: ${inShort(away)} ${character_says}`);
+}
+
+function inShort(chances: number[]): string {
+  return chances.map((chance) => chance.toFixed(2)).join(' and ');
 }
 
 const middle = (all: number[]) => all.toSorted((a, b) => a - b)[Math.floor(all.length / 2)];
