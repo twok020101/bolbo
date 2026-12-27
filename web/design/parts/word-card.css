@@ -166,7 +166,7 @@
 }
 
 /* A small phone: everything on the card is in sight. */
-@container (max-height: 520px) {
+@container (max-height: 600px) {
   .b-card-word .inside {
     gap: 6px;
     padding: 8px 14px 10px;
@@ -198,5 +198,9 @@
   .b-card-word .from-here {
     order: 1;
     margin-left: auto;
+  }
+  .b-card-word .also {
+    order: 2;
+    flex: 1 0 100%;
   }
 }
