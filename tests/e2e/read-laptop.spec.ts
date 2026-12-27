@@ -1,5 +1,5 @@
-import { devices, expect, type Locator, type Page, test } from '@playwright/test';
 import { words } from '../../web/words.ts';
+import { devices, expect, type Locator, type Page, test } from './test.ts';
 
 /** An open book with a mouse and room for two pages. */
 

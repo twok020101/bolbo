@@ -1,6 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
 import { openImporter } from '../../scripts/importer.ts';
 import { makeEpub } from './made-up-book.ts';
+import { expect, type Page, test } from './test.ts';
 
 /** Enough words for a chapter. Every sentence is a little different. */
 const prose = (name: string) =>

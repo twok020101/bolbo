@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test.ts';
 
 test('the app opens with a choice of language', async ({ page }) => {
   await page.goto('/');
