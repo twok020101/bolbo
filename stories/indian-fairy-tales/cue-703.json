@@ -1,109 +1,112 @@
 {
   "last": {
-    "hi": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be.",
-    "en": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be."
+    "hi": "Whereupon the king expressed his sorrow for having sent him away, and all was joy and peace again.",
+    "en": "Whereupon the king expressed his sorrow for having sent him away, and all was joy and peace again."
+  },
+  "soFar": {
+    "hi": "राजकुमार फिर रात भर जागता है, दो साँपों को मारता है और एक राजकुमारी से शादी करता है। वह घर लौटता है, और उसके माता पिता फिर देखने लगते हैं।",
+    "en": "The prince stays awake once more, kills two snakes and marries a princess. He comes home rich, and his parents, blind from crying, can see again."
   },
   "start": {
-    "en": "So this merchant’s son comes back to find…",
-    "hi": "तो एक व्यापारी का बेटा जब वापस आया और देखा…"
+    "en": "So they think that the prince is a thief…",
+    "hi": "तो सब सोचते हैं कि राजकुमार चोर है…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
   },
-  "names": ["cat", "बिल्ली", "dog", "कुत्ता", "Raja", "राजा"],
+  "names": ["Raja", "राजा", "Prince", "राजकुमार", "snake", "साँप", "Brahman", "ब्राह्मण", "Brahmani", "ब्राह्मणी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The merchant's son returns to find his house and wife gone and nearly kills himself before the cat and dog offer to help.",
+      "when": "The queen loses her pearls next to him, and the king thinks that he is a thief, but he gets away.",
       "keywords": [
-        "house",
-        "wife",
-        "cat",
-        "dog",
-        "घर",
-        "पत्नी",
-        "बिल्ली",
-        "कुत्ता",
-        "ghar",
-        "patni",
-        "billi",
-        "kutta",
-        "ring"
+        "pearl",
+        "rosary",
+        "king",
+        "jogi",
+        "मोती",
+        "माला",
+        "राजा",
+        "योगी",
+        "moti",
+        "mala",
+        "raja",
+        "yogi"
       ]
     },
     {
       "id": "scene_2",
-      "when": "The cat and princess discuss the ring being inside the ogress while the cat plots to trick a rat into retrieving it.",
+      "when": "A potter’s son must marry a princess whose husbands all die on the first night, and the prince goes instead.",
       "keywords": [
-        "ring",
-        "ogress",
-        "rat",
-        "trick",
-        "अंगूठी",
-        "राक्षसी",
-        "चूहा",
-        "चाल",
-        "anguthi",
-        "rakshasi",
-        "chuha",
-        "chaal"
+        "prince",
+        "palace",
+        "marriage",
+        "potter",
+        "राजकुमार",
+        "महल",
+        "विवाह",
+        "कुम्हार",
+        "rajkumar",
+        "mahal",
+        "vivah",
+        "kumhar",
+        "garments"
       ]
     },
     {
       "id": "scene_3",
-      "when": "The rats retrieve the ring from the sleeping ogress and the dog drops it into a stream where a fish swallows it.",
+      "when": "He stays awake, and at night two snakes come out, and he kills them.",
       "keywords": [
-        "ring",
-        "ogress",
-        "stream",
-        "fish",
-        "अंगूठी",
-        "राक्षसी",
-        "धारा",
-        "मछली",
-        "anguthi",
-        "rakshasi",
-        "dhara",
-        "machhli",
-        "lamb"
+        "nostrils",
+        "snakes",
+        "kill",
+        "save",
+        "नथुने",
+        "सांप",
+        "मारना",
+        "बचाना",
+        "nathune",
+        "saanp",
+        "maarna",
+        "bachana"
       ]
     },
     {
       "id": "scene_4",
-      "when": "The cat hides inside a dead lamb to catch a bird that can force the fish king to return the ring.",
+      "when": "The king is very happy and gives him half of everything, and the prince travels home with elephants.",
       "keywords": [
-        "lamb",
-        "bird",
-        "fish",
-        "hide",
-        "मेमना",
-        "पक्षी",
-        "मछली",
-        "छिपना",
-        "memna",
-        "pakshi",
-        "machhli",
-        "chhipna"
+        "brother in law",
+        "home",
+        "blind",
+        "parents",
+        "साला",
+        "घर",
+        "अंधा",
+        "माता पिता",
+        "sala",
+        "ghar",
+        "andha",
+        "mata pita",
+        "elephants"
       ]
     },
     {
       "id": "scene_5",
-      "when": "The dog demands the ring again and drops it to a kite which the cat later kills to recover the ring for their master.",
+      "when": "His parents went blind because they cried so much for him, and when he touches their eyes they can see again.",
       "keywords": [
-        "ring",
-        "kite",
-        "kill",
-        "dog",
-        "अंगूठी",
-        "चील",
-        "मारना",
-        "कुत्ता",
-        "anguthi",
-        "cheel",
-        "maarna",
-        "kutta",
-        "tree"
+        "sight",
+        "heal",
+        "advice",
+        "brahmani",
+        "दृष्टि",
+        "इलाज",
+        "सलाह",
+        "ब्राह्मणी",
+        "drishti",
+        "ilaaj",
+        "salaah",
+        "rupees"
       ]
     }
   ]

@@ -3,19 +3,23 @@
     "hi": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”",
     "en": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”"
   },
+  "soFar": {
+    "hi": "एक बोलने वाला तोता राजकुमार को सुंदर राजकुमारी लाबम के बारे में बताता है। वह उसे ढूँढ़ने निकलता है, और रास्ते में चींटियों और एक बाघ की मदद करता है।",
+    "en": "A talking parrot tells a prince about the beautiful Princess Labam, and he rides off to find her. On the way he feeds some ants and takes a thorn out of a tiger’s foot."
+  },
   "start": {
     "en": "So there’s this prince who goes out hunting and…",
     "hi": "तो एक राजकुमार है जो शिकार पर गया और…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
   },
-  "names": ["Raja", "राजा", "Princess Labam", "राजकुमारी लाबम", "Hiraman", "हिरमन"],
+  "names": ["Hiraman", "हीरामन", "Labam", "लाबम", "Prince", "राजकुमार", "parrot", "तोता", "Raja", "राजा"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Raja's son hunts and shoots a talking parrot named Hiraman in a jungle.",
+      "when": "The Raja’s son goes hunting in the jungle and shoots at some parrots, and one of them, Hiraman, can talk.",
       "keywords": [
         "gun",
         "forest",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The prince asks the parrots about Princess Labam and then lies ill at home.",
+      "when": "The parrots tell him that nobody is as beautiful as Princess Labam, and he wants to find her.",
       "keywords": [
         "prince",
         "illness",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The prince gets fine clothes and a horse from his father to find Princess Labam.",
+      "when": "The Raja gives his son a horse and fine clothes, and he rides away to look for her.",
       "keywords": [
         "clothes",
         "horse",
@@ -69,7 +73,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The prince finds ants in his sweetmeats and then removes a thorn from a tiger.",
+      "when": "He gives his sweets to some hungry ants, and then he meets a tiger with a thorn in his foot.",
       "keywords": [
         "ants",
         "sweets",
@@ -88,7 +92,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The tiger hides the prince from his wife after the prince removes a thorn.",
+      "when": "He cuts the thorn out, and the tiger promises to come whenever the prince needs him.",
       "keywords": [
         "wife",
         "hides",

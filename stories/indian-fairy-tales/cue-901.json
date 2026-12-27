@@ -1,108 +1,73 @@
 {
   "last": {
-    "hi": "However, he kept his thoughts to himself.",
-    "en": "However, he kept his thoughts to himself."
+    "hi": "(And that is why the moon’s light is so soft, and cool, and beautiful even to this day.)",
+    "en": "(And that is why the moon’s light is so soft, and cool, and beautiful even to this day.)"
   },
   "start": {
-    "en": "So there’s this king and queen, and a fish…",
-    "hi": "तो एक राजा और रानी हैं, और एक मछली…"
+    "en": "So Sun, Moon and Wind go out to dinner…",
+    "hi": "तो सूरज, चाँद और हवा दावत में जाते हैं…"
   },
   "question": {
-    "en": "Where did you hide in hide-and-seek?",
-    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+    "en": "What would you bring someone who is sad?",
+    "hi": "कोई उदास हो, तो आप उसके लिए क्या ले जाएँगे?"
   },
-  "names": ["young man", "युवक", "old farmer", "बूढ़ा किसान"],
+  "names": ["Moon", "चाँद", "Sun", "सूरज", "Star", "तारा", "Wind", "हवा"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "A fisherwoman shows a fish to the queen, who gets angry and the king questions her about the laughing fish.",
+      "when": "Sun, Moon and Wind go out to a big dinner, and their mother Star waits for them at home.",
       "keywords": [
-        "fish",
-        "queen",
-        "anger",
-        "questions",
-        "मछली",
-        "रानी",
-        "गुस्सा",
-        "सवाल",
-        "machhli",
-        "rani",
-        "gussa",
-        "sawal",
-        "basket"
+        "lightning",
+        "thunder",
+        "dining",
+        "home",
+        "बिजली",
+        "गरज",
+        "भोजन",
+        "घर",
+        "bijli",
+        "garaj",
+        "bhojan",
+        "ghar",
+        "plate"
       ]
     },
     {
       "id": "scene_2",
-      "when": "The king orders the vizier to explain the fish laughter within six months or face death.",
+      "when": "Sun and Wind come back and have brought her nothing.",
       "keywords": [
-        "order",
-        "vizier",
-        "months",
-        "death",
-        "आदेश",
-        "वज़ीर",
-        "महीने",
-        "मौत",
-        "aadesh",
-        "wazir",
-        "mahine",
-        "maut",
-        "affairs"
+        "empty",
+        "return",
+        "mother",
+        "brought",
+        "खाली",
+        "वापस",
+        "माँ",
+        "लाया",
+        "khali",
+        "wapas",
+        "maa",
+        "laya",
+        "eye"
       ]
     },
     {
       "id": "scene_3",
-      "when": "The young man travels with the old farmer and offers to give each other a lift.",
+      "when": "Moon has kept some of every dish for her mother, and so everyone loves the cool bright moonlight.",
       "keywords": [
-        "travels",
-        "farmer",
-        "lift",
-        "old",
-        "यात्रा",
-        "किसान",
-        "लिफ्ट",
-        "बूढ़ा",
-        "yatra",
-        "kisan",
-        "boodha",
-        "village"
-      ]
-    },
-    {
-      "id": "scene_4",
-      "when": "The young man gives the old farmer a knife to buy horses and they walk through a bazaar.",
-      "keywords": [
-        "knife",
-        "horses",
-        "bazaar",
-        "walk",
-        "चाकू",
-        "घोड़े",
-        "बाज़ार",
-        "चलना",
-        "chaku",
-        "ghode",
-        "chalna"
-      ]
-    },
-    {
-      "id": "scene_5",
-      "when": "The young man calls a large populated city a cemetery and they receive food at a real cemetery.",
-      "keywords": [
-        "city",
-        "cemetery",
-        "food",
-        "populated",
-        "शहर",
-        "कब्रिस्तान",
-        "खाना",
-        "आबादी",
-        "shahar",
-        "kabristan",
-        "khana",
-        "aabadi",
-        "chapatis"
+        "curse",
+        "bless",
+        "remember",
+        "alone",
+        "शाप",
+        "आशीर्वाद",
+        "याद",
+        "अकेली",
+        "shaap",
+        "aashirwad",
+        "yaad",
+        "akeli",
+        "nail"
       ]
     }
   ]

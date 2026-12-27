@@ -3,30 +3,34 @@
     "hi": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter.",
     "en": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter."
   },
+  "soFar": {
+    "hi": "बलना को ढूँढ़ने वाले सब पत्थर बन जाते हैं। उसका बेटा बड़ा होकर निकलता है, और मालिन उसे लड़की के कपड़े पहनाकर मदद करती है।",
+    "en": "Everyone who looks for Balna is turned into stone. When her son is big, he goes after them, and the gardener’s wife helps him and dresses him as a girl."
+  },
   "start": {
-    "en": "So there’s this baby crying all alone…",
-    "hi": "तो एक बच्चा रो रहा था अकेला…"
+    "en": "So the baby is left all alone…",
+    "hi": "तो बच्चा बिल्कुल अकेला रह जाता है…"
   },
   "question": {
-    "en": "What have you kept from someone who went away?",
-    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
   },
   "names": [
-    "Malee",
-    "माली",
+    "sisters",
+    "बहनें",
     "Prince",
     "राजकुमार",
+    "Malee’s wife",
+    "मालिन",
     "Magician",
     "जादूगर",
     "Raja",
-    "राजा",
-    "Princess Labam",
-    "राजकुमारी लाबम"
+    "राजा"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The six elder Princesses find the baby crying alone and Balna missing after the Fakir and dog disappear.",
+      "when": "The sisters find the baby alone, and Balna is gone, and her husband and his brothers do not come back either.",
       "keywords": [
         "crying",
         "baby",
@@ -45,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Balna's son hears the family history and sets out to find his lost parents and uncles.",
+      "when": "Balna’s son grows up, hears what happened and sets out to find his parents.",
       "keywords": [
         "history",
         "parents",
@@ -64,7 +68,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Malee's wife warns the Prince about the enchanter who turned people into stones and trees.",
+      "when": "The gardener’s wife tells him that a magician turned all those men into stones and keeps a lady in a tower.",
       "keywords": [
         "enchanter",
         "stones",
@@ -83,7 +87,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Prince asks the Malee's wife to help him stay and she disguises him in a saree.",
+      "when": "He asks her to help him, and she dresses him up as a girl in a sari.",
       "keywords": [
         "disguises",
         "saree",

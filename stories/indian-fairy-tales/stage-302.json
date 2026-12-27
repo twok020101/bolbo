@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p9",
-        "picture": "girl_b-low",
+        "picture": "woman_b-low",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -25,7 +25,7 @@
       {
         "id": "p13",
         "picture": "woman-stand",
-        "x": 60,
+        "x": 63,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-pomelo-tree",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-tree",
+        "x": 48,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["pomelo", "tree", "पेड़", "ped"],
+        "on": ["tree"],
         "by": 2.4,
         "acts": [
           {
@@ -62,10 +62,10 @@
     "scene_2": [
       {
         "id": "p11",
-        "picture": "girl_c-stand",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -83,14 +83,14 @@
       },
       {
         "id": "p9",
-        "picture": "girl_b-stand",
+        "picture": "woman_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Princesses", "राजकुमारियाँ"],
+        "on": ["sisters", "बहनें"],
         "by": 1.2,
         "acts": [
           {
@@ -102,12 +102,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-pomelo",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-mango",
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["pomelo"],
+        "on": ["mango"],
         "by": 2.4,
         "acts": [
           {
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -161,12 +161,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-water",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-tree",
+        "x": 46,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["water"],
+        "on": ["tree"],
         "by": 2.4,
         "acts": [
           {
@@ -180,10 +180,10 @@
     "scene_4": [
       {
         "id": "p9",
-        "picture": "girl_b-stand",
+        "picture": "woman_b-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -221,11 +221,11 @@
       {
         "id": "thing",
         "picture": "thing-cake",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["cake", "केक", "cake"],
+        "on": ["cake"],
         "by": 2.4,
         "acts": [
           {
@@ -239,53 +239,15 @@
   },
   "cast": [
     {
-      "id": "p2",
-      "picture": "girl-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p9",
-      "picture": "girl_b-stand",
+      "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Princesses", "राजकुमारियाँ"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p12",
-      "picture": "boy-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Prince", "राजकुमार"],
+      "on": ["sisters", "बहनें"],
       "by": 1.2,
       "acts": [
         {
@@ -315,6 +277,25 @@
       "idle": ["look", "nod"]
     },
     {
+      "id": "p11",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Balna", "बलना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p1",
       "picture": "man-stand",
       "x": 60,
@@ -334,15 +315,34 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p11",
-      "picture": "girl_c-stand",
+      "id": "p12",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Balna", "बलना"],
+      "on": ["Prince", "राजकुमार"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p14",
+      "picture": "woman_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Malee’s", "wife", "मालिन"],
       "by": 1.2,
       "acts": [
         {
@@ -356,26 +356,26 @@
   "answer": [
     {
       "id": "p9",
-      "picture": "girl_b-stand",
+      "picture": "woman_b-stand",
       "x": 4,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-pomelo-tree",
+  "hint": "thing-tree",
   "art": {}
 }

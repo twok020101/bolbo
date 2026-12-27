@@ -2,36 +2,36 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p25",
-        "picture": "man-stand",
+        "id": "p23",
+        "picture": "old_man-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man-stand",
+        "id": "p28",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Brahman", "ब्राह्मण"],
+        "on": ["young", "man", "नौजवान"],
         "by": 1.2,
         "acts": [
           {
@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-matting",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-shoe",
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["matting"],
+        "on": ["shoe"],
         "by": 2.4,
         "acts": [
           {
@@ -61,36 +61,36 @@
     ],
     "scene_2": [
       {
-        "id": "p25",
-        "picture": "man-stand",
+        "id": "p29",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "id": "p23",
+        "picture": "old_man-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["dog", "कुत्ता"],
+        "on": ["old", "farmer"],
         "by": 1.2,
         "acts": [
           {
@@ -103,93 +103,17 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-shirt",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["shirt"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p28",
-        "picture": "animal_c-act",
+        "id": "p23",
+        "picture": "old_man-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
-            "by": 2
-          },
-          {
-            "move": "jump",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p25",
-        "picture": "man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["young", "man", "युवक"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
-      {
-        "id": "thing",
-        "picture": "thing-collar",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["collar"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p25",
-        "picture": "man-act",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "wag",
+            "move": "nod",
             "by": 2
           },
           {
@@ -200,15 +124,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "id": "p29",
+        "picture": "woman_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["dog", "कुत्ता"],
+        "on": ["farmer’s", "daughter", "बेटी"],
         "by": 1.2,
         "acts": [
           {
@@ -217,13 +141,30 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-stick",
+        "x": 30,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["stick"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
-    "scene_5": [
+    "scene_4": [
       {
-        "id": "p25",
-        "picture": "man-stand",
-        "x": 2,
+        "id": "p28",
+        "picture": "man_b-stand",
+        "x": 10,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -242,15 +183,55 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man-stand",
-        "x": 60,
+        "id": "thing",
+        "picture": "thing-basket",
+        "x": 52,
+        "h": 24,
+        "y": 18,
+        "enter": "drop",
+        "on": ["basket"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p28",
+        "picture": "man_b-act",
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "creep",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p29",
+        "picture": "woman_c-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Brahman", "ब्राह्मण"],
+        "on": ["farmer’s", "daughter", "बेटी"],
         "by": 1.2,
         "acts": [
           {
@@ -262,12 +243,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-tree",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-pit",
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["tree"],
+        "on": ["pit"],
         "by": 2.4,
         "acts": [
           {
@@ -281,53 +262,34 @@
   },
   "cast": [
     {
+      "id": "p23",
+      "picture": "old_man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["old", "farmer"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p28",
-      "picture": "animal_c-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["dog", "कुत्ता"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p25",
-      "picture": "man-stand",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["young", "man", "युवक"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p15",
-      "picture": "man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Brahman", "ब्राह्मण"],
+      "on": ["young", "man", "नौजवान"],
       "by": 1.2,
       "acts": [
         {
@@ -339,14 +301,14 @@
     },
     {
       "id": "p29",
-      "picture": "old_man_c-stand",
+      "picture": "woman_c-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Brahmani", "ब्रह्माणी"],
+      "on": ["farmer’s", "daughter", "बेटी"],
       "by": 1.2,
       "acts": [
         {
@@ -359,27 +321,27 @@
   ],
   "answer": [
     {
-      "id": "p25",
-      "picture": "man-stand",
+      "id": "p23",
+      "picture": "old_man-stand",
       "x": 4,
       "y": 18,
-      "h": 56,
+      "h": 52,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-matting",
+  "hint": "thing-shoe",
   "art": {}
 }

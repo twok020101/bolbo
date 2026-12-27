@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "man-low",
+        "id": "p12",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -24,14 +24,14 @@
       },
       {
         "id": "p4",
-        "picture": "animal-stand",
-        "x": 55,
+        "picture": "bird-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 24,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Hiraman", "हिरमन"],
+        "on": ["parrot", "तोता"],
         "by": 1.2,
         "acts": [
           {
@@ -44,11 +44,11 @@
     ],
     "scene_2": [
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p4",
+        "picture": "bird-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 24,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -65,15 +65,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "girl-stand",
+        "id": "p12",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
+        "on": ["Prince", "राजकुमार"],
         "by": 1.2,
         "acts": [
           {
@@ -86,9 +86,9 @@
       {
         "id": "thing",
         "picture": "thing-bed",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bed", "बिस्तर", "bistar"],
         "by": 2.4,
@@ -113,26 +113,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "girl-stand",
+        "id": "p12",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
+        "on": ["Prince", "राजकुमार"],
         "by": 1.2,
         "acts": [
           {
@@ -145,11 +145,11 @@
       {
         "id": "thing",
         "picture": "thing-horse",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["horse", "घोड़ा", "ghoda"],
+        "on": ["horse"],
         "by": 2.4,
         "acts": [
           {
@@ -162,53 +162,36 @@
     ],
     "scene_4": [
       {
-        "id": "thing",
-        "picture": "thing-handkerchief",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["handkerchief"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p12",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p4",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "p17",
+        "picture": "animal_c-stand",
+        "x": 28,
         "y": 18,
-        "h": 15,
+        "h": 33,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Hiraman", "हिरमन"],
+        "on": ["tiger", "बाघ"],
         "by": 1.2,
         "acts": [
           {
@@ -217,15 +200,32 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-laddu",
+        "x": 16,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["laddu"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_5": [
       {
-        "id": "p4",
-        "picture": "animal-low",
+        "id": "p17",
+        "picture": "animal_c-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -242,15 +242,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 60,
+        "id": "p12",
+        "picture": "man_c-stand",
+        "x": 72,
         "y": 18,
-        "h": 56,
+        "h": 54,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Raja", "राजा"],
+        "on": ["Prince", "राजकुमार"],
         "by": 1.2,
         "acts": [
           {
@@ -264,6 +264,44 @@
   },
   "cast": [
     {
+      "id": "p12",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Prince", "राजकुमार"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "bird-stand",
+      "x": 60,
+      "y": 18,
+      "h": 24,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["parrot", "तोता"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p1",
       "picture": "man-stand",
       "x": 60,
@@ -272,7 +310,26 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Raja", "राजा"],
+      "on": ["Raja"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p17",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["tiger", "बाघ"],
       "by": 1.2,
       "acts": [
         {
@@ -284,10 +341,10 @@
     },
     {
       "id": "p2",
-      "picture": "girl-stand",
+      "picture": "woman-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -302,15 +359,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p4",
+      "id": "p3",
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 24,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Hiraman", "हिरमन"],
+      "on": ["Ant", "king", "चींटियों"],
       "by": 1.2,
       "acts": [
         {
@@ -323,8 +380,8 @@
   ],
   "answer": [
     {
-      "id": "p1",
-      "picture": "man-stand",
+      "id": "p12",
+      "picture": "man_c-stand",
       "x": 4,
       "y": 18,
       "h": 56,

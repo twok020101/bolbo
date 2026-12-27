@@ -405,7 +405,7 @@ export const misprints: Record<string, [wrong: string | RegExp, right: string][]
     [/^THE CHARMED RING$/, ''],
     // The first word is a drawing too.
     [/^a country there was a Raja/, 'In a country there was a Raja'],
-    [/^A(?=soothsayer when|merchant started|poor blind)/, 'A '],
+    [/^A(?=merchant started|poor blind)/, 'A '],
   ],
   'hungry-stones': [
     [/(?<=\b(?:said|answered|proverb)); (?=“)/g, ': '],

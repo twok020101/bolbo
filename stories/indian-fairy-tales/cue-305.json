@@ -3,30 +3,34 @@
     "hi": "So saying, he went away.",
     "en": "So saying, he went away."
   },
+  "soFar": {
+    "hi": "बलना का बेटा मीनार में अपनी माँ को ढूँढ़ लेता है। वह जादूगर से उसका राज़ पूछती है, और वह बताता है कि उसकी जान दूर जंगल के एक हरे तोते में है।",
+    "en": "Balna’s son finds his mother in the tower. She asks the magician for his secret, and he says that his life is in a green parrot in a jungle far away."
+  },
   "start": {
     "en": "So there’s this magician, and he sees…",
     "hi": "तो एक जादूगर है, और वो देखता है…"
   },
   "question": {
-    "en": "What did you hide so well that you never found it again?",
-    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
   },
   "names": [
     "Magician",
     "जादूगर",
-    "Balna",
-    "बलना",
-    "Malee",
-    "माली",
+    "Malee’s wife",
+    "मालिन",
     "Prince",
     "राजकुमार",
-    "Princess Labam",
-    "राजकुमारी लाबम"
+    "Balna",
+    "बलना",
+    "parrot",
+    "तोता"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Magician sees a little girl in his garden and asks her identity, then plans to send her to the tower with flowers.",
+      "when": "The magician sees the girl in his garden and sends her to the tower with flowers for the lady.",
       "keywords": [
         "garden",
         "flowers",
@@ -43,7 +47,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The boy ties a ring to a nosegay and throws it to Balna, who finds it on the floor.",
+      "when": "The boy ties his mother’s ring to the flowers and throws them to her.",
       "keywords": [
         "ring",
         "nosegay",
@@ -61,7 +65,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Balna tells her son about her imprisonment and the Prince advises her to pretend to marry the Magician.",
+      "when": "Balna knows her son, and he tells her to say yes to the magician and ask him about his secret.",
       "keywords": [
         "imprisonment",
         "son",
@@ -80,7 +84,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Balna questions the Magician about his immortality and power before agreeing to marry him.",
+      "when": "Balna asks the magician if he can ever die.",
       "keywords": [
         "immortality",
         "power",
@@ -99,7 +103,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The Magician reveals the parrot secret and the Prince leaves to get the parrot while Balna delays the wedding.",
+      "when": "He tells her that his life is in a green parrot, far away in a jungle, under six jars of water.",
       "keywords": [
         "parrot",
         "secret",

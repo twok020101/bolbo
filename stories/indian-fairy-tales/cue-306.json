@@ -3,19 +3,23 @@
     "hi": "And as to the rest of the world, every one went to his own house.",
     "en": "And as to the rest of the world, every one went to his own house."
   },
+  "soFar": {
+    "hi": "चीलें राजकुमार को हरे तोते तक ले जाती हैं। जादूगर को पत्थर बने सब लोगों को जगाना पड़ता है, फिर वह तोते के साथ मर जाता है, और बलना आज़ाद है।",
+    "en": "Eagles carry the prince to the green parrot. The magician has to wake all the stone people, and then he dies with his parrot, and Balna is free."
+  },
   "start": {
-    "en": "So this prince goes off to this jungle…",
-    "hi": "तो यह राजकुमार एक जंगल में गया…"
+    "en": "So this prince has to find a green parrot…",
+    "hi": "तो इस राजकुमार को एक हरा तोता ढूँढ़ना है…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
   },
-  "names": ["Prince", "राजकुमार", "Magician", "जादूगर", "Raja", "राजा", "Balna", "बलना", "Rajas", "राजास"],
+  "names": ["Prince", "राजकुमार", "Eagle", "चील", "parrot", "तोता", "Magician", "जादूगर", "Balna", "बलना"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Prince travels to a jungle, kills a serpent, and receives two young eagles as servants from the old eagles.",
+      "when": "The Prince kills a snake and saves two young eagles, and they become his friends.",
       "keywords": [
         "jungle",
         "serpent",
@@ -32,7 +36,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Prince rides the eagles to a palm tree circle, topples water vessels, and seizes a green parrot while genii sleep.",
+      "when": "The eagles carry him over the palm trees, and he takes the parrot in its cage.",
       "keywords": [
         "palm",
         "vessels",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Prince returns the eagles home, then plays with a parrot at the Magician's palace and refuses to give it away.",
+      "when": "He stands in front of the magician with the parrot, and the magician begs for it.",
       "keywords": [
         "palace",
         "parrot",
@@ -69,7 +73,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Prince demands the Magician free imprisoned princes, then tears a wing from the parrot and the Magician loses an arm.",
+      "when": "The magician must first turn all the stones back into people.",
       "keywords": [
         "wing",
         "arm",
@@ -88,7 +92,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The Prince removes the parrot's remaining wings and legs, kills the bird, and the Magician dies while Balna is freed.",
+      "when": "The parrot dies, and the magician falls down dead, and Balna is free and goes home with her family.",
       "keywords": [
         "wings",
         "legs",

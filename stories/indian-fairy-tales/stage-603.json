@@ -2,28 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-crown",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["crown", "मुकुट", "mukut"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p20",
+        "id": "p18",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -40,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
+        "id": "p20",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 56,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["tiger", "बाघ"],
+        "on": ["cat", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -57,80 +40,38 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 44,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
       {
-        "id": "thing",
-        "picture": "thing-jewels",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["jewels"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p20",
-        "picture": "man_b-stand",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p18",
         "picture": "animal_b-stand",
-        "x": 55,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["tiger", "बाघ"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      }
-    ],
-    "scene_3": [
-      {
-        "id": "p20",
-        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 24,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
@@ -141,7 +82,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
+        "id": "p36",
         "picture": "woman_b-stand",
         "x": 60,
         "y": 18,
@@ -149,7 +90,7 @@
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Manikkasari", "माणिक्यसरी"],
+        "on": ["golden", "princess", "सुनहरी", "राजकुमारी"],
         "by": 1.2,
         "acts": [
           {
@@ -161,12 +102,71 @@
       },
       {
         "id": "thing",
-        "picture": "thing-bundle",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-ring",
+        "x": 39,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["bundle"],
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p37",
+        "picture": "animal_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p35",
+        "picture": "woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["ogress", "राक्षसी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 33,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
         "by": 2.4,
         "acts": [
           {
@@ -180,69 +180,10 @@
     "scene_4": [
       {
         "id": "p20",
-        "picture": "man_b-stand",
+        "picture": "animal_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p23",
-        "picture": "woman_b-stand",
-        "x": 60,
-        "y": 18,
-        "h": 53,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Manikkasari", "माणिक्यसरी"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-river",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["river", "नदी", "nadi"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_5": [
-      {
-        "id": "p23",
-        "picture": "woman_b-low",
-        "x": 2,
-        "y": 18,
-        "h": 53,
+        "h": 21,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -259,15 +200,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p20",
-        "picture": "man_b-stand",
-        "x": 60,
+        "id": "p21",
+        "picture": "animal_c-stand",
+        "x": 51,
         "y": 18,
-        "h": 56,
+        "h": 24,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Gangazara", "गंगाज़रा"],
+        "on": ["dog", "कुत्ता"],
         "by": 1.2,
         "acts": [
           {
@@ -279,12 +220,71 @@
       },
       {
         "id": "thing",
-        "picture": "thing-garments",
-        "x": 37,
+        "picture": "thing-ring",
+        "x": 39,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["garments"],
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p21",
+        "picture": "animal_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 27,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
+        "picture": "animal_b-stand",
+        "x": 55,
+        "y": 18,
+        "h": 23,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["cat", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 43,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
         "by": 2.4,
         "acts": [
           {
@@ -299,14 +299,14 @@
   "cast": [
     {
       "id": "p18",
-      "picture": "animal_b-stand",
-      "x": 55,
+      "picture": "man_b-stand",
+      "x": 60,
       "y": 18,
-      "h": 15,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["tiger", "बाघ"],
+      "on": ["merchant’s", "son", "सौदागर", "बेटा"],
       "by": 1.2,
       "acts": [
         {
@@ -318,14 +318,14 @@
     },
     {
       "id": "p20",
-      "picture": "man_b-stand",
-      "x": 60,
+      "picture": "animal_b-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 23,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Gangazara", "गंगाज़रा"],
+      "on": ["cat", "बिल्ली"],
       "by": 1.2,
       "acts": [
         {
@@ -336,7 +336,7 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p23",
+      "id": "p36",
       "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
@@ -344,7 +344,45 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Manikkasari", "माणिक्यसरी"],
+      "on": ["golden", "princess", "सुनहरी", "राजकुमारी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p37",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["rat", "चूहा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p35",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["ogress", "राक्षसी"],
       "by": 1.2,
       "acts": [
         {
@@ -356,33 +394,14 @@
     },
     {
       "id": "p21",
-      "picture": "man_c-stand",
-      "x": 60,
+      "picture": "animal_c-stand",
+      "x": 55,
       "y": 18,
-      "h": 56,
+      "h": 22,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Ujjaini", "उज्जैनी"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p15",
-      "picture": "man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Brahman", "ब्राह्मण"],
+      "on": ["dog", "कुत्ता"],
       "by": 1.2,
       "acts": [
         {
@@ -395,7 +414,7 @@
   ],
   "answer": [
     {
-      "id": "p20",
+      "id": "p18",
       "picture": "man_b-stand",
       "x": 4,
       "y": 18,
@@ -416,6 +435,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-crown",
+  "hint": "thing-ring",
   "art": {}
 }

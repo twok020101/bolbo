@@ -3,19 +3,34 @@
     "hi": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick.",
     "en": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick."
   },
+  "soFar": {
+    "hi": "चींटियाँ तेल निकालती हैं, बाघ राक्षसों को हराता है, और राजकुमारी का एक बाल पेड़ काट देता है। इस तरह दोनों की शादी हो जाती है।",
+    "en": "The ants press the oil, the tiger beats the demons, the bed flies to the drum in the sky, and one hair of the princess cuts the tree. So the two can marry."
+  },
   "start": {
-    "en": "So there’s this prince who really wants to marry the princess, and…",
-    "hi": "तो एक राजकुमार था जो राजकुमारी से शादी करना चाहता था, और…"
+    "en": "So the king gives him one hard task after another…",
+    "hi": "तो राजा उसे एक के बाद एक मुश्किल काम देता है…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
   },
-  "names": ["Raja", "राजा", "Rajas", "राजास", "Princess Labam", "राजकुमारी लाबम"],
+  "names": [
+    "Raja",
+    "राजा",
+    "Prince",
+    "राजकुमार",
+    "Ant king",
+    "चींटियों का राजा",
+    "tiger",
+    "बाघ",
+    "demon",
+    "राक्षस"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Raja's son tells an old woman he wants to marry the princess, and the king orders him to crush mustard seed oil.",
+      "when": "The king gives the prince the mustard seed and says that he will die if he fails.",
       "keywords": [
         "oil",
         "crush",
@@ -34,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The prince asks the Ant-Raja to help crush the mustard seed oil before the king kills him.",
+      "when": "The prince thinks of the Ant king, and all the ants come and press out the oil for him.",
       "keywords": [
         "ant",
         "help",
@@ -52,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Raja's son asks his tiger to fight the king's two demons so he can marry the princess.",
+      "when": "Then he must fight two demons, and his friend the tiger comes and kills them.",
       "keywords": [
         "tiger",
         "fight",
@@ -71,7 +86,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Raja's son uses his little bed to reach the sky and beat the king's kettle-drum.",
+      "when": "Then he flies up into the sky on his bed and beats the king’s drum there.",
       "keywords": [
         "bed",
         "sky",
@@ -89,7 +104,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The princess gives the prince a hair to split a thick tree trunk with a wax hatchet so they can marry.",
+      "when": "At last he must cut a thick tree with a hatchet of wax, and the princess gives him one of her hairs, and it works.",
       "keywords": [
         "hair",
         "split",

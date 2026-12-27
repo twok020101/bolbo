@@ -3,30 +3,23 @@
     "hi": "And her daughter said, “I will watch.”",
     "en": "And her daughter said, “I will watch.”"
   },
+  "soFar": {
+    "hi": "उनकी माँ की क़ब्र पर फलों का एक पेड़ उगता है और बहनों का पेट भरता है। रानी उसे कटवा देती है, पर फिर वहाँ उन्हें मीठी मलाई मिलती है।",
+    "en": "A fruit tree grows on their mother’s grave and feeds the sisters. The queen has it cut down, but then they find sweet cream cake by the grave."
+  },
   "start": {
-    "en": "So there’s this queen and her seven daughters…",
-    "hi": "तो एक रानी थी, और उसकी सात बेटियां…"
+    "en": "So the seven sisters are always hungry, and then…",
+    "hi": "तो सातों बहनें हमेशा भूखी रहती हैं, और फिर…"
   },
   "question": {
-    "en": "What did you hide so well that you never found it again?",
-    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
   },
-  "names": [
-    "Princess Labam",
-    "राजकुमारी लाबम",
-    "Princesses",
-    "राजकुमारियाँ",
-    "Prince",
-    "राजकुमार",
-    "Ranee",
-    "रानी",
-    "Raja",
-    "राजा"
-  ],
+  "names": ["sisters", "बहनें", "Ranee", "रानी", "Balna", "बलना", "Raja", "राजा", "Prince", "राजकुमार"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The seven Princesses eat pomeloes from a tree growing out of their mother's grave while the Ranee questions their health.",
+      "when": "A tree full of sweet fruit grows out of the grave, and the sisters eat from it every day.",
       "keywords": [
         "tree",
         "grave",
@@ -45,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Balna and her sisters invite the Prudhan's daughter to eat a pomelo after she watches them at the grave.",
+      "when": "The Ranee’s own daughter comes to watch them, and Balna gives her a fruit.",
       "keywords": [
         "invitation",
         "sisters",
@@ -64,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Ranee orders the Raja to uproot the pomelo tree and boil it to cure her fake headache.",
+      "when": "The Ranee says that her head hurts and that only this tree, cut down and boiled, will help her.",
       "keywords": [
         "order",
         "tree",
@@ -83,7 +76,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Princesses find a cream-like cake in a tank by the Ranee's tomb and eat it while the Ranee wonders about their health.",
+      "when": "Then a small tank by the grave fills with cream cake, and the sisters eat that.",
       "keywords": [
         "tank",
         "cake",

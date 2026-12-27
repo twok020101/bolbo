@@ -1,107 +1,125 @@
 {
   "last": {
-    "hi": "Thus advising, the hungry tiger went away without waiting for an answer.",
-    "en": "Thus advising, the hungry tiger went away without waiting for an answer."
+    "hi": "And so the cat did, and they both lived very comfortably till their master came again and joined them.",
+    "en": "And so the cat did, and they both lived very comfortably till their master came again and joined them."
+  },
+  "soFar": {
+    "hi": "सौदागर का बेटा अपना सारा पैसा देकर एक कुत्ते, एक बिल्ली और एक साँप को बचाता है। साँप एक राजा का बेटा है और उसे जादुई अँगूठी दिलाने ले जाता है।",
+    "en": "A merchant’s son spends all his money to save a dog, a cat and a snake. The snake is a king’s son, and takes him along to ask for a magic ring."
   },
   "start": {
-    "en": "So there’s this guy named Gangazara…",
-    "hi": "तो गंगाज़रा नाम का एक आदमी था…"
+    "en": "So this man spends all his money on three animals…",
+    "hi": "तो एक आदमी अपना सारा पैसा तीन जानवरों पर लगा देता है…"
   },
   "question": {
-    "en": "What do you eat on a long train journey?",
-    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+    "en": "What did you buy with the first money of your own?",
+    "hi": "अपने पहले पैसों से आपने क्या ख़रीदा था?"
   },
-  "names": ["tiger", "बाघ", "Gangazara", "गंगाज़रा"],
+  "names": [
+    "Indrasha",
+    "इंद्राशा",
+    "merchant’s son",
+    "सौदागर का बेटा",
+    "dog",
+    "कुत्ता",
+    "merchant",
+    "सौदागर",
+    "snake",
+    "साँप"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "A soothsayer writes a horoscope for Gangazara and leaves his estate to the elder son.",
+      "when": "A merchant’s son spends all his money to save a dog, a cat and a snake.",
       "keywords": [
-        "horoscope",
-        "estate",
-        "son",
-        "writes",
-        "फलफल",
-        "संपत्ति",
-        "पुत्र",
-        "लिखता",
-        "phalphal",
-        "sampatti",
-        "putra",
-        "likhta"
+        "money",
+        "dog",
+        "cat",
+        "snake",
+        "पैसा",
+        "कुत्ता",
+        "बिल्ली",
+        "साँप",
+        "paisa",
+        "kutta",
+        "billi",
+        "saanp",
+        "rupees"
       ]
     },
     {
       "id": "scene_2",
-      "when": "Gangazara travels through a desert and his chombu runs out of water.",
+      "when": "His father is angry and sends him to live in the stables.",
       "keywords": [
-        "desert",
-        "water",
-        "chombu",
-        "travels",
-        "रेगिस्तान",
-        "पानी",
-        "चोंबू",
-        "यात्रा",
-        "registan",
-        "pani",
-        "yatra"
+        "home",
+        "father",
+        "stables",
+        "scold",
+        "घर",
+        "पिता",
+        "तबेला",
+        "डांट",
+        "ghar",
+        "pita",
+        "tabela",
+        "daant"
       ]
     },
     {
       "id": "scene_3",
-      "when": "Gangazara finds a ruined well and a talking tiger king asks to be lifted out.",
+      "when": "The animals live with him in the straw and love him very much.",
       "keywords": [
-        "well",
-        "tiger",
-        "ruined",
-        "asks",
+        "live",
+        "spring",
+        "ring",
+        "pot",
+        "रहना",
         "कुआँ",
-        "बाघ",
-        "टूटा",
-        "मांगता",
+        "अंगूठी",
+        "बर्तन",
+        "rahna",
         "kuaan",
-        "baagh",
-        "toota",
-        "maangta"
+        "anguthi",
+        "bartan",
+        "bed"
       ]
     },
     {
       "id": "scene_4",
-      "when": "Gangazara lifts the tiger out and the tiger warns him about a trapped goldsmith.",
+      "when": "The snake is the son of a king and tells him to ask his father for his ring, his pot and his spoon.",
       "keywords": [
-        "lifts",
-        "trapped",
-        "goldsmith",
-        "warns",
-        "उठाता",
-        "फंसा",
-        "सुनार",
-        "चेतावनी",
-        "uthaata",
-        "phansa",
-        "sunaar",
-        "chetaavani",
-        "vessel"
+        "water",
+        "wait",
+        "food",
+        "people",
+        "पानी",
+        "इंतजार",
+        "खाना",
+        "लोग",
+        "paani",
+        "intezaar",
+        "khana",
+        "log",
+        "spring"
       ]
     },
     {
       "id": "scene_5",
-      "when": "The tiger king explains the other creatures in the well and warns against goldsmiths.",
+      "when": "He jumps into the water after the snake, and the dog and the cat wait for him.",
       "keywords": [
-        "creatures",
-        "explains",
-        "warns",
-        "goldsmiths",
-        "जीव",
-        "समझाता",
-        "चेतावनी",
-        "सुनार",
-        "jeev",
-        "samjhaata",
-        "chetaavani",
-        "sunaar",
-        "string"
+        "ring",
+        "spring",
+        "spoon",
+        "sacred",
+        "अंगूठी",
+        "झरना",
+        "चम्मच",
+        "पुण्य",
+        "anguthi",
+        "jharna",
+        "chammach",
+        "punya",
+        "water"
       ]
     }
   ]

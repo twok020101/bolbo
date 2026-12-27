@@ -1,109 +1,112 @@
 {
   "last": {
-    "hi": "That day she laid in a great store of provisions, sufficient to last them all for a long time.",
-    "en": "That day she laid in a great store of provisions, sufficient to last them all for a long time."
+    "hi": "However, he kept his thoughts to himself.",
+    "en": "However, he kept his thoughts to himself."
+  },
+  "soFar": {
+    "hi": "एक मछली रानी पर हँसती है, और वज़ीर को इसका कारण ढूँढ़ना है। उसका बेटा सफ़र पर निकलता है और ऐसी अजीब बातें कहता है कि किसान उसे पागल समझता है।",
+    "en": "A fish laughs at the queen, and the vizier must find out why, or die. His son goes on a journey and says such odd things that an old farmer thinks he is mad."
   },
   "start": {
-    "en": "So there’s this young man who has to leave…",
-    "hi": "तो एक नौजवान है जिसे अपने घर से जाना पड़ता है…"
+    "en": "So there’s this fish, and it laughs…",
+    "hi": "तो एक मछली है, और वह हँस पड़ती है…"
   },
   "question": {
-    "en": "What do you miss most when you are far from home?",
-    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
   },
-  "names": ["Brahman", "ब्राह्मण", "young man", "युवक", "Brahmani", "ब्रह्माणी"],
+  "names": ["Ranee", "रानी", "Raja", "राजा", "young man", "नौजवान", "old farmer", "बूढ़ा किसान"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The young man leaves his blind parents to seek work in a foreign country after his mother asks him to return.",
+      "when": "The queen wants to buy a fish, and the fish laughs out loud, and she is very angry.",
       "keywords": [
-        "parents",
-        "foreign",
-        "work",
-        "return",
-        "माता पिता",
-        "विदेशी",
-        "काम",
-        "वापस",
-        "mata pita",
-        "videshi",
-        "kaam",
-        "wapas",
-        "bundle"
+        "fish",
+        "queen",
+        "anger",
+        "questions",
+        "मछली",
+        "रानी",
+        "गुस्सा",
+        "सवाल",
+        "machhli",
+        "rani",
+        "gussa",
+        "sawal",
+        "basket"
       ]
     },
     {
       "id": "scene_2",
-      "when": "The merchant takes the Brahman to the king who hires him to guard a new golden temple and pays him yearly.",
+      "when": "The king tells his vizier to find out in six months why the fish laughed, or he will die.",
       "keywords": [
-        "merchant",
-        "king",
-        "golden",
-        "temple",
-        "व्यापारी",
-        "राजा",
-        "सुनहरा",
-        "मंदिर",
-        "vyapari",
-        "raja",
-        "sunhara",
-        "mandir"
+        "order",
+        "vizier",
+        "months",
+        "death",
+        "आदेश",
+        "वज़ीर",
+        "महीने",
+        "मौत",
+        "aadesh",
+        "wazir",
+        "mahine",
+        "maut",
+        "affairs"
       ]
     },
     {
       "id": "scene_3",
-      "when": "The Brahman's wife finds her husband at the golden temple and refuses to return home to her starving parents.",
+      "when": "The vizier’s son goes on a journey, and he asks an old farmer: Shall we give each other a lift?",
       "keywords": [
-        "wife",
-        "golden",
-        "temple",
-        "starving",
-        "पत्नी",
-        "सुनहरा",
-        "मंदिर",
-        "भूखा",
-        "patni",
-        "sunhara",
-        "mandir",
-        "bhukha",
-        "rupee"
+        "travels",
+        "farmer",
+        "lift",
+        "old",
+        "यात्रा",
+        "किसान",
+        "लिफ्ट",
+        "बूढ़ा",
+        "yatra",
+        "kisan",
+        "boodha",
+        "village"
       ]
     },
     {
       "id": "scene_4",
-      "when": "The Brahman writes three pieces of advice on a scrap of paper and gives it to his wife to take to the king.",
+      "when": "He gives the farmer his knife and tells him to come back with two horses, and the farmer thinks that he is mad.",
       "keywords": [
-        "paper",
-        "advice",
-        "wife",
-        "king",
-        "कागज",
-        "सलाह",
-        "पत्नी",
-        "राजा",
-        "kagaz",
-        "salah",
-        "patni",
-        "raja"
+        "knife",
+        "horses",
+        "bazaar",
+        "walk",
+        "चाकू",
+        "घोड़े",
+        "बाज़ार",
+        "चलना",
+        "chaku",
+        "ghode",
+        "chalna"
       ]
     },
     {
       "id": "scene_5",
-      "when": "The Brahmani eventually gets the money for the advice by reading it to the king's son after the king rejects it.",
+      "when": "He calls a big city a graveyard, and a graveyard a city.",
       "keywords": [
-        "money",
-        "son",
-        "reading",
-        "advice",
-        "पैसा",
-        "पुत्र",
-        "पढ़ना",
-        "सलाह",
-        "paisa",
-        "putra",
-        "padhna",
-        "salah",
-        "provisions"
+        "city",
+        "cemetery",
+        "food",
+        "populated",
+        "शहर",
+        "कब्रिस्तान",
+        "खाना",
+        "आबादी",
+        "shahar",
+        "kabristan",
+        "khana",
+        "aabadi",
+        "chapatis"
       ]
     }
   ]

@@ -1,102 +1,122 @@
 {
   "last": {
-    "hi": "He reached Benares, and lived there for more than ten years, and quite forgot the tiger, serpent, rat, and goldsmith.",
-    "en": "He reached Benares, and lived there for more than ten years, and quite forgot the tiger, serpent, rat, and goldsmith."
+    "hi": "Seeing no escape from the difficulty, she consented on the condition that he would wait one month for her.",
+    "en": "Seeing no escape from the difficulty, she consented on the condition that he would wait one month for her."
+  },
+  "soFar": {
+    "hi": "अँगूठी से उसे एक घर और सुनहरे बालों वाली पत्नी मिलती है। पर एक राक्षसी उसे चुरा लेती है, और एक राजकुमार पत्नी और घर दोनों को अपने महल में बुला लेता है।",
+    "en": "The ring gives him a house and a wife with golden hair. But an ogress steals it, and a prince wishes the wife and the house to his own palace."
   },
   "start": {
-    "en": "So there’s this guy who pulls a snake out of a well, and then…",
-    "hi": "तो एक आदमी है जो कुएँ से एक साँप निकालता है, और फिर…"
+    "en": "So he gets this magic ring, and…",
+    "hi": "तो उसे एक जादुई अँगूठी मिलती है, और…"
   },
   "question": {
-    "en": "What did you climb as a child, though you weren’t allowed to?",
-    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+    "en": "What would you never sell, whatever it brought?",
+    "hi": "कौन-सी चीज़ आप किसी भी दाम पर नहीं बेचेंगे?"
   },
   "names": [
-    "Gangazara",
-    "गंगाज़रा",
-    "tiger",
-    "बाघ",
-    "Soothsayer",
-    "भविष्यवक्ता",
-    "Ujjaini",
-    "उज्जैनी",
-    "Manikkasari",
-    "माणिक्यसरी"
+    "Indrasha",
+    "इंद्राशा",
+    "Raja",
+    "राजा",
+    "merchant’s son",
+    "सौदागर का बेटा",
+    "golden princess",
+    "सुनहरी राजकुमारी",
+    "Prince",
+    "राजकुमार"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Gangazara lifts a serpent from a well and then recalls a prophecy while a rat appears.",
+      "when": "The snake king thanks him and gives him the magic ring, the pot and the spoon.",
       "keywords": [
-        "serpent",
-        "well",
-        "rat",
-        "prophecy",
-        "साँप",
-        "कुआँ",
-        "चूहा",
-        "भविष्यवाणी",
-        "saanp",
-        "kuan",
-        "chooha",
-        "bhavishyavani",
-        "vessel"
+        "ring",
+        "pot",
+        "spoon",
+        "safety",
+        "अंगूठी",
+        "बर्तन",
+        "चम्मच",
+        "सुरक्षित",
+        "anguthi",
+        "bartan",
+        "chammach",
+        "surakshit"
       ]
     },
     {
       "id": "scene_2",
-      "when": "The Nagaraja leaves after warning Gangazara, and a rat is lifted from the well.",
+      "when": "The ring gives him a fine house and a princess with golden hair, and they marry.",
       "keywords": [
-        "serpent",
-        "well",
-        "rat",
-        "warning",
-        "नागराज",
-        "कुआँ",
-        "चूहा",
-        "चेतावनी",
-        "nagaraj",
-        "kuan",
-        "chooha",
-        "chetavani"
+        "house",
+        "princess",
+        "reed",
+        "hair",
+        "घर",
+        "राजकुमारी",
+        "सरकंडा",
+        "बाल",
+        "ghar",
+        "rajkumari",
+        "sarkanda",
+        "baal"
       ]
     },
     {
       "id": "scene_3",
-      "when": "Gangazara releases a goldsmith from the well after hearing the rat's warning.",
+      "when": "A prince finds one of her golden hairs in the river and falls ill with love, and an ogress promises to help him.",
       "keywords": [
-        "goldsmith",
-        "well",
-        "rat",
-        "release",
-        "सुनार",
-        "कुआँ",
-        "चूहा",
-        "मुक्त",
-        "sunar",
-        "kuan",
-        "chooha",
-        "mukt",
-        "vessel"
+        "bee",
+        "ogress",
+        "love",
+        "hair",
+        "मधुमक्खी",
+        "राक्षसी",
+        "प्रेम",
+        "बाल",
+        "madhumakkhi",
+        "rakshasi",
+        "prem",
+        "baal",
+        "stick"
       ]
     },
     {
       "id": "scene_4",
-      "when": "Gangazara listens to the goldsmith and then travels to Benares.",
+      "when": "The ogress pretends to be the princess’s aunt, and steals the magic ring.",
       "keywords": [
-        "goldsmith",
-        "travel",
-        "benares",
-        "listen",
-        "सुनार",
-        "यात्रा",
-        "बनारस",
-        "सुनो",
-        "sunar",
-        "yatra",
-        "banaras",
-        "suno",
-        "street"
+        "ring",
+        "precious",
+        "thing",
+        "deceives",
+        "अंगूठी",
+        "कीमती",
+        "वस्तु",
+        "धोखा",
+        "anguthi",
+        "keemti",
+        "vastu",
+        "dhokha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The prince wishes the princess and her house to his palace, but she asks him to wait for one month.",
+      "keywords": [
+        "ring",
+        "palace",
+        "marry",
+        "month",
+        "अंगूठी",
+        "महल",
+        "विवाह",
+        "महीना",
+        "anguthi",
+        "mahal",
+        "vivah",
+        "mahina"
       ]
     }
   ]

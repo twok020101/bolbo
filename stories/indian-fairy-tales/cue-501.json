@@ -3,19 +3,23 @@
     "hi": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”",
     "en": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”"
   },
+  "soFar": {
+    "hi": "एक आदमी बाघ को पिंजरे से निकालता है, और बाघ उसी को खाना चाहता है। गीदड़ नासमझ बनता है, बाघ दिखाने को अंदर जाता है, और दरवाज़ा बंद हो जाता है।",
+    "en": "A man lets a tiger out of a cage, and the tiger wants to eat him. The jackal acts stupid until the tiger jumps back in to show him, and then he shuts the door."
+  },
   "start": {
-    "en": "So there’s this story about a tiger…",
-    "hi": "तो एक कहानी है एक बाघ की…"
+    "en": "So there’s this tiger in a cage, and he says…",
+    "hi": "तो एक बाघ पिंजरे में बंद है, और वह कहता है…"
   },
   "question": {
-    "en": "Where did you keep your treasures as a child?",
-    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
   },
-  "names": ["Brahman", "ब्राह्मण", "tiger", "बाघ", "jackal", "गीदड़"],
+  "names": ["tiger", "बाघ", "Brahman", "ब्राह्मण", "jackal", "गीदड़"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "A tiger is caught in a trap and a Brahman opens the cage door to help him but gets captured instead.",
+      "when": "A tiger in a cage begs a Brahman to open the door, and when he is out, he wants to eat him.",
       "keywords": [
         "cage",
         "door",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Brahman asks a pipal tree, a buffalo, and a road for their opinions on his situation.",
+      "when": "The Brahman asks a tree, a buffalo and the road if that is fair, and they all say that nobody is ever thankful.",
       "keywords": [
         "peepal",
         "road",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Brahman meets a jackal who asks him to retell the story and then they return to the cage.",
+      "when": "The jackal says that he does not understand and wants to hear it all again at the cage.",
       "keywords": [
         "jackal",
         "story",
@@ -70,7 +74,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The tiger demands dinner and the Brahman retells the whole story to the jackal to buy time.",
+      "when": "The Brahman explains it again and again, and the tiger gets very angry.",
       "keywords": [
         "dinner",
         "time",
@@ -89,7 +93,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The tiger tries to explain how he got in the cage but the jackal tricks him into going back inside.",
+      "when": "The tiger jumps back into the cage to show how it was, and the jackal shuts the door.",
       "keywords": [
         "tricks",
         "inside",

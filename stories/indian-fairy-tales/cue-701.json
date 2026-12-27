@@ -1,110 +1,113 @@
 {
   "last": {
-    "hi": "And so the cat did, and they both lived very comfortably till their master came again and joined them.",
-    "en": "And so the cat did, and they both lived very comfortably till their master came again and joined them."
+    "hi": "That day she laid in a great store of provisions, sufficient to last them all for a long time.",
+    "en": "That day she laid in a great store of provisions, sufficient to last them all for a long time."
+  },
+  "soFar": {
+    "hi": "घर से दूर एक ग़रीब आदमी अपनी भूखी पत्नी के लिए काग़ज़ पर तीन सलाहें लिखता है। राजा उसे नहीं ख़रीदता, पर उसका बेटा ख़रीद लेता है।",
+    "en": "A poor man far from home writes three pieces of advice on paper for his hungry wife to sell. The king laughs at it, but his son buys it."
   },
   "start": {
-    "en": "So there’s this prince who starts with some money and then…",
-    "hi": "तो एक राजकुमार था जो कुछ पैसे लेकर शुरू करता है और फिर…"
+    "en": "So there’s this poor man who leaves home…",
+    "hi": "तो एक ग़रीब आदमी घर छोड़कर निकलता है…"
   },
   "question": {
-    "en": "What do you eat or drink to calm down after a quarrel?",
-    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
+    "en": "What came by post that made you really happy?",
+    "hi": "डाक से आई कौन-सी चीज़ पाकर आप बहुत ख़ुश हुए थे?"
   },
-  "names": ["cat", "बिल्ली", "snake", "सर्प", "dog", "कुत्ता", "young man", "युवक", "Raja", "राजा"],
+  "names": ["Brahman", "ब्राह्मण", "Brahmani", "ब्राह्मणी", "merchant", "सौदागर", "Prince", "राजकुमार"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Raja's son starts with money and buys a dog, a cat, and a snake to save them from being killed.",
+      "when": "A poor Brahman leaves his old blind parents and his wife to find work far away.",
       "keywords": [
-        "money",
-        "dog",
-        "cat",
-        "snake",
-        "पैसा",
-        "कुत्ता",
-        "बिल्ली",
-        "साँप",
-        "paisa",
-        "kutta",
-        "billi",
-        "saanp",
-        "rupees"
+        "parents",
+        "foreign",
+        "work",
+        "return",
+        "माता पिता",
+        "विदेशी",
+        "काम",
+        "वापस",
+        "mata pita",
+        "videshi",
+        "kaam",
+        "wapas",
+        "bundle"
       ]
     },
     {
       "id": "scene_2",
-      "when": "The young man returns home with no money and his father scolds him and banishes him to the stables.",
+      "when": "A merchant sends him to the king, and he looks after the king’s golden temple.",
       "keywords": [
-        "home",
-        "father",
-        "stables",
-        "scold",
-        "घर",
-        "पिता",
-        "तबेला",
-        "डांट",
-        "ghar",
-        "pita",
-        "tabela",
-        "daant"
+        "merchant",
+        "king",
+        "golden",
+        "temple",
+        "व्यापारी",
+        "राजा",
+        "सुनहरा",
+        "मंदिर",
+        "vyapari",
+        "raja",
+        "sunhara",
+        "mandir"
       ]
     },
     {
       "id": "scene_3",
-      "when": "The young man lives with the dog, cat, and snake who tell him the snake is the son of Raja Indrasha.",
+      "when": "His wife comes to look for him, because there is no rice left in the house.",
       "keywords": [
-        "live",
-        "spring",
-        "ring",
-        "pot",
-        "रहना",
-        "कुआँ",
-        "अंगूठी",
-        "बर्तन",
-        "rahna",
-        "kuaan",
-        "anguthi",
-        "bartan",
-        "bed"
+        "wife",
+        "golden",
+        "temple",
+        "starving",
+        "पत्नी",
+        "सुनहरा",
+        "मंदिर",
+        "भूखा",
+        "patni",
+        "sunhara",
+        "mandir",
+        "bhukha",
+        "rupee"
       ]
     },
     {
       "id": "scene_4",
-      "when": "The snake tells the young man about a sacred spring and the ring, pot, and spoon to ask for from Raja Indrasha.",
+      "when": "He writes three pieces of advice on some paper and tells her that a king will pay a lot for it.",
       "keywords": [
-        "water",
-        "wait",
-        "food",
-        "people",
-        "पानी",
-        "इंतजार",
-        "खाना",
-        "लोग",
-        "paani",
-        "intezaar",
-        "khana",
-        "log",
-        "spring"
+        "paper",
+        "advice",
+        "wife",
+        "king",
+        "कागज",
+        "सलाह",
+        "पत्नी",
+        "राजा",
+        "kagaz",
+        "salah",
+        "patni",
+        "raja"
       ]
     },
     {
       "id": "scene_5",
-      "when": "The young man dives into the water while the dog and cat wait and the cat gets food from people.",
+      "when": "The king does not want the paper, but his son the prince buys it from her.",
       "keywords": [
-        "ring",
-        "spring",
-        "spoon",
-        "sacred",
-        "अंगूठी",
-        "झरना",
-        "चम्मच",
-        "पुण्य",
-        "anguthi",
-        "jharna",
-        "chammach",
-        "punya",
-        "water"
+        "money",
+        "son",
+        "reading",
+        "advice",
+        "पैसा",
+        "पुत्र",
+        "पढ़ना",
+        "सलाह",
+        "paisa",
+        "putra",
+        "padhna",
+        "salah",
+        "provisions"
       ]
     }
   ]

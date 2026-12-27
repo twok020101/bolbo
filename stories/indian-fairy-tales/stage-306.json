@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p12",
-        "picture": "boy-low",
-        "x": 4,
+        "picture": "man_c-low",
+        "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p11",
-        "picture": "girl_c-stand",
+        "id": "p8",
+        "picture": "bird_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 34,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Balna", "बलना"],
+        "on": ["Eagle", "चील"],
         "by": 1.2,
         "acts": [
           {
@@ -45,35 +45,35 @@
     "scene_2": [
       {
         "id": "p12",
-        "picture": "boy-stand",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p11",
-        "picture": "girl_c-stand",
+        "id": "p4",
+        "picture": "bird-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 24,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Balna", "बलना"],
+        "on": ["parrot", "तोता"],
         "by": 1.2,
         "acts": [
           {
@@ -86,9 +86,9 @@
       {
         "id": "thing",
         "picture": "thing-cloak",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cloak"],
         "by": 2.4,
@@ -104,10 +104,10 @@
     "scene_3": [
       {
         "id": "p12",
-        "picture": "boy-stand",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -125,7 +125,7 @@
       },
       {
         "id": "p10",
-        "picture": "man_c-stand",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -145,9 +145,9 @@
       {
         "id": "thing",
         "picture": "thing-parrot",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["parrot", "तोता", "tota"],
         "by": 2.4,
@@ -163,10 +163,10 @@
     "scene_4": [
       {
         "id": "p12",
-        "picture": "boy-act",
+        "picture": "man_c-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -184,7 +184,7 @@
       },
       {
         "id": "p10",
-        "picture": "man_c-stand",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -204,9 +204,9 @@
       {
         "id": "thing",
         "picture": "thing-wand",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["wand"],
         "by": 2.4,
@@ -222,10 +222,10 @@
     "scene_5": [
       {
         "id": "p12",
-        "picture": "boy-stand",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -243,10 +243,10 @@
       },
       {
         "id": "p11",
-        "picture": "girl_c-stand",
+        "picture": "woman_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -263,9 +263,9 @@
       {
         "id": "thing",
         "picture": "thing-tower",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["tower"],
         "by": 2.4,
@@ -282,10 +282,10 @@
   "cast": [
     {
       "id": "p12",
-      "picture": "boy-stand",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -300,8 +300,46 @@
       "idle": ["look", "nod"]
     },
     {
+      "id": "p8",
+      "picture": "bird_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 34,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Eagle", "चील"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "bird-stand",
+      "x": 60,
+      "y": 18,
+      "h": 24,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["parrot", "तोता"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p10",
-      "picture": "man_c-stand",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -309,6 +347,25 @@
       "flip": true,
       "enter": "right",
       "on": ["Magician", "जादूगर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p11",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Balna", "बलना"],
       "by": 1.2,
       "acts": [
         {
@@ -336,63 +393,25 @@
         }
       ],
       "idle": ["look", "nod"]
-    },
-    {
-      "id": "p11",
-      "picture": "girl_c-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Balna", "बलना"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p3",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Rajas", "राजास"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
       "id": "p12",
-      "picture": "boy-stand",
+      "picture": "man_c-stand",
       "x": 4,
       "y": 18,
-      "h": 43,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p12",
-        "picture": "boy-low",
+        "id": "p9",
+        "picture": "woman_b-low",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,30 +23,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "girl-stand",
-        "x": 60,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-servants",
-        "x": 37,
-        "y": 18,
+        "x": 70,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["servants"],
         "by": 2.4,
@@ -61,11 +42,11 @@
     ],
     "scene_2": [
       {
-        "id": "p11",
-        "picture": "girl_c-low",
-        "x": 10,
+        "id": "p12",
+        "picture": "man_c-low",
+        "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,11 +63,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p9",
+        "picture": "woman_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["sisters", "बहनें"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-tower",
-        "x": 52,
+        "x": 44,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["tower"],
         "by": 2.4,
@@ -102,10 +102,10 @@
     "scene_3": [
       {
         "id": "p14",
-        "picture": "girl-low",
+        "picture": "woman_b-low",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -123,10 +123,10 @@
       },
       {
         "id": "p12",
-        "picture": "boy-stand",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-house",
-        "x": 37,
-        "y": 18,
+        "x": 45,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["house"],
         "by": 2.4,
@@ -161,10 +161,10 @@
     "scene_4": [
       {
         "id": "p12",
-        "picture": "boy-low",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -182,14 +182,14 @@
       },
       {
         "id": "p14",
-        "picture": "girl-stand",
+        "picture": "woman_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Malee", "माली"],
+        "on": ["Malee’s", "wife", "मालिन"],
         "by": 1.2,
         "acts": [
           {
@@ -201,12 +201,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-saree",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-flower",
+        "x": 44,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["saree", "साड़ी", "sadi"],
+        "on": ["flower"],
         "by": 2.4,
         "acts": [
           {
@@ -220,15 +220,15 @@
   },
   "cast": [
     {
-      "id": "p14",
-      "picture": "girl-stand",
+      "id": "p9",
+      "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Malee", "माली"],
+      "on": ["sisters", "बहनें"],
       "by": 1.2,
       "acts": [
         {
@@ -240,10 +240,10 @@
     },
     {
       "id": "p12",
-      "picture": "boy-stand",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -258,8 +258,27 @@
       "idle": ["look", "nod"]
     },
     {
+      "id": "p14",
+      "picture": "woman_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Malee’s", "wife", "मालिन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p10",
-      "picture": "man_c-stand",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -296,30 +315,11 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
-      "picture": "girl-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p11",
-      "picture": "girl_c-stand",
+      "picture": "woman_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -332,15 +332,34 @@
         }
       ],
       "idle": ["look", "nod"]
+    },
+    {
+      "id": "p32",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["fakir", "फ़कीर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
-      "id": "p12",
-      "picture": "boy-stand",
+      "id": "p9",
+      "picture": "woman_b-stand",
       "x": 4,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "voice": true,
       "enter": "left",

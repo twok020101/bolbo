@@ -3,30 +3,23 @@
     "hi": "At hearing which they let him go without further questioning.",
     "en": "At hearing which they let him go without further questioning."
   },
+  "soFar": {
+    "hi": "राजा बेटियों को जंगल में छोड़ देता है, और सात राजकुमार उनसे शादी करते हैं। फिर एक जादूगर बलना को कुत्ता बनाकर उसके बच्चे से दूर ले जाता है।",
+    "en": "The king leaves his daughters in the jungle, and seven princes marry them. Later a magician turns Balna into a little dog and takes her away from her baby."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So the sisters are left alone in the jungle…",
+    "hi": "तो बहनें जंगल में अकेली रह जाती हैं…"
   },
   "question": {
-    "en": "Where did you keep your treasures as a child?",
-    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
   },
-  "names": [
-    "Prince",
-    "राजकुमार",
-    "Princess Labam",
-    "राजकुमारी लाबम",
-    "Princesses",
-    "राजकुमारियाँ",
-    "Balna",
-    "बलना",
-    "Raja",
-    "राजा"
-  ],
+  "names": ["Balna", "बलना", "Ranee", "रानी", "Raja", "राजा", "sisters", "बहनें", "Prince", "राजकुमार"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Balna and the Princesses eat cream cake while the step-mother's daughter visits and the Ranee demands the Princesses' blood.",
+      "when": "The Ranee finds out again and has the grave destroyed, and she wants the Raja to kill his daughters.",
       "keywords": [
         "cake",
         "blood",
@@ -43,7 +36,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Raja finds the Princesses crying by the grave ruins and then leaves them in the jungle after cooking rice.",
+      "when": "The Raja takes his daughters into the jungle, and when they fall asleep he leaves them there.",
       "keywords": [
         "ruins",
         "jungle",
@@ -60,12 +53,12 @@
     },
     {
       "id": "scene_3",
-      "when": "Seven Princes find the seven Princesses crying in the jungle and each Prince takes one Princess home to marry.",
+      "when": "Seven princes find the seven sisters and marry them, and Balna marries the youngest.",
       "keywords": ["princes", "jungle", "marry", "राजकुमार", "जंगल", "शादी", "rajkumar", "shadi", "horse"]
     },
     {
       "id": "scene_4",
-      "when": "Balna rocks her baby's cradle while a Magician disguised as a Fakir enters the palace seeking her.",
+      "when": "Balna sits by her baby’s cradle, and a fakir comes to her door.",
       "keywords": [
         "cradle",
         "baby",
@@ -83,7 +76,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The Magician turns Balna into a little black dog and leads her away after she refuses to marry him.",
+      "when": "He is a magician and wants to marry her, and when she says no, he turns her into a little black dog.",
       "keywords": [
         "dog",
         "magician",

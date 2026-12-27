@@ -2,28 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-cage",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["cage", "पिंजरा", "pinjra"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p15",
-        "picture": "man-low",
+        "id": "p17",
+        "picture": "animal_c-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 34,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -40,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "animal_b-stand",
-        "x": 55,
+        "id": "p15",
+        "picture": "man-stand",
+        "x": 71,
         "y": 18,
-        "h": 15,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["tiger", "बाघ"],
+        "on": ["Brahman", "ब्राह्मण"],
         "by": 1.2,
         "acts": [
           {
@@ -57,6 +40,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-cage",
+        "x": 59,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["cage", "पिंजरा", "pinjra"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -71,11 +71,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -83,12 +83,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-branches",
+        "picture": "thing-tree",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["branches"],
+        "on": ["tree"],
         "by": 2.4,
         "acts": [
           {
@@ -101,28 +101,11 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-water",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["water"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p19",
-        "picture": "animal_c-stand",
+        "id": "p6",
+        "picture": "animal_b-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 28,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -156,17 +139,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-yarn",
-        "x": 29,
+        "picture": "thing-water",
+        "x": 41,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
-        "on": ["yarn"],
+        "on": ["water"],
         "by": 2.4,
         "acts": [
           {
@@ -175,13 +156,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p15",
         "picture": "man-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 39,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -198,15 +181,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p19",
+        "id": "p17",
         "picture": "animal_c-stand",
-        "x": 55,
+        "x": 44,
         "y": 18,
-        "h": 15,
+        "h": 25,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["jackal", "गीदड़"],
+        "on": ["tiger", "बाघ"],
         "by": 1.2,
         "acts": [
           {
@@ -215,17 +198,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
-        "picture": "thing-door",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-yarn",
+        "x": 32,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["door"],
+        "on": ["yarn"],
         "by": 2.4,
         "acts": [
           {
@@ -234,13 +215,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
-        "id": "p18",
-        "picture": "animal_b-act",
+        "id": "p17",
+        "picture": "animal_c-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 28,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -257,11 +240,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p19",
-        "picture": "animal_c-stand",
-        "x": 55,
+        "id": "p6",
+        "picture": "animal_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 21,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -274,10 +257,46 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-locked-door",
+        "x": 48,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["locked", "door"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
   "cast": [
+    {
+      "id": "p17",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["tiger", "बाघ"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p15",
       "picture": "man-stand",
@@ -298,30 +317,11 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p18",
+      "id": "p6",
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["tiger", "बाघ"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p19",
-      "picture": "animal_c-stand",
-      "x": 55,
-      "y": 18,
-      "h": 15,
+      "h": 24,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -338,11 +338,11 @@
   ],
   "answer": [
     {
-      "id": "p15",
-      "picture": "man-stand",
+      "id": "p17",
+      "picture": "animal_c-stand",
       "x": 4,
       "y": 18,
-      "h": 56,
+      "h": 24,
       "rod": true,
       "voice": true,
       "enter": "left",

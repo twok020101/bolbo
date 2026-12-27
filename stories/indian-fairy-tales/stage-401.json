@@ -23,32 +23,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "old_man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["narrator", "मैं"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-pot-of-rice",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-bowl",
+        "x": 70,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["pot", "of", "rice", "बर्तन", "bartan"],
+        "on": ["bowl"],
         "by": 2.4,
         "acts": [
           {
@@ -71,11 +52,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -83,14 +64,14 @@
       },
       {
         "id": "p16",
-        "picture": "boy_b-stand",
+        "picture": "boy-stand",
         "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Somasarman", "सोमसार्मण"],
+        "on": ["Somasarman", "सोमशर्मा"],
         "by": 1.2,
         "acts": [
           {
@@ -102,12 +83,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-house-with-four-wings",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-house",
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["house", "with", "four", "wings", "घर", "ghar"],
+        "on": ["house"],
         "by": 2.4,
         "acts": [
           {
@@ -120,11 +101,11 @@
     ],
     "scene_3": [
       {
-        "id": "p17",
-        "picture": "old_man-act",
-        "x": 2,
+        "id": "p15",
+        "picture": "man-act",
+        "x": 10,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,32 +122,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Brahman", "ब्राह्मण"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-book",
-        "x": 37,
+        "picture": "thing-bowl",
+        "x": 52,
+        "h": 24,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["book"],
+        "on": ["bowl"],
         "by": 2.4,
         "acts": [
           {
@@ -179,25 +141,6 @@
     ]
   },
   "cast": [
-    {
-      "id": "p17",
-      "picture": "old_man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 52,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["narrator", "मैं"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
     {
       "id": "p15",
       "picture": "man-stand",
@@ -219,14 +162,14 @@
     },
     {
       "id": "p16",
-      "picture": "boy_b-stand",
+      "picture": "boy-stand",
       "x": 60,
       "y": 18,
       "h": 43,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Somasarman", "सोमसार्मण"],
+      "on": ["Somasarman", "सोमशर्मा"],
       "by": 1.2,
       "acts": [
         {
@@ -260,6 +203,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-pot-of-rice",
+  "hint": "thing-bowl",
   "art": {}
 }

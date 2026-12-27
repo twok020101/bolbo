@@ -3,10 +3,10 @@
     "scene_1": [
       {
         "id": "p10",
-        "picture": "man_c-low",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 55,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -24,14 +24,14 @@
       },
       {
         "id": "p14",
-        "picture": "girl-stand",
-        "x": 60,
+        "picture": "woman_b-stand",
+        "x": 70,
         "y": 18,
-        "h": 43,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Malee", "माली"],
+        "on": ["Malee’s", "wife", "मालिन"],
         "by": 1.2,
         "acts": [
           {
@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-flowers",
-        "x": 37,
+        "picture": "thing-flower",
+        "x": 58,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["flowers", "फूल", "phool"],
+        "on": ["flower"],
         "by": 2.4,
         "acts": [
           {
@@ -62,10 +62,10 @@
     "scene_2": [
       {
         "id": "p12",
-        "picture": "boy-act",
+        "picture": "man_c-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -83,10 +83,10 @@
       },
       {
         "id": "p11",
-        "picture": "girl_c-stand",
+        "picture": "woman_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -103,11 +103,11 @@
       {
         "id": "thing",
         "picture": "thing-ring",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["ring", "अंगूठी", "anguthi"],
+        "on": ["ring"],
         "by": 2.4,
         "acts": [
           {
@@ -121,10 +121,10 @@
     "scene_3": [
       {
         "id": "p11",
-        "picture": "girl_c-stand",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -142,10 +142,10 @@
       },
       {
         "id": "p12",
-        "picture": "boy-stand",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-tower",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["tower"],
         "by": 2.4,
@@ -180,10 +180,10 @@
     "scene_4": [
       {
         "id": "p11",
-        "picture": "girl_c-stand",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -201,7 +201,7 @@
       },
       {
         "id": "p10",
-        "picture": "man_c-stand",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-water",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["water"],
         "by": 2.4,
@@ -239,10 +239,10 @@
     "scene_5": [
       {
         "id": "p10",
-        "picture": "man_c-low",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 54,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -260,10 +260,10 @@
       },
       {
         "id": "p11",
-        "picture": "girl_c-stand",
-        "x": 60,
+        "picture": "woman_c-stand",
+        "x": 70,
         "y": 18,
-        "h": 43,
+        "h": 51,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-cage",
-        "x": 37,
+        "x": 58,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["cage"],
         "by": 2.4,
@@ -299,7 +299,7 @@
   "cast": [
     {
       "id": "p10",
-      "picture": "man_c-stand",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -317,34 +317,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p11",
-      "picture": "girl_c-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Balna", "बलना"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
       "id": "p14",
-      "picture": "girl-stand",
+      "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Malee", "माली"],
+      "on": ["Malee’s", "wife", "मालिन"],
       "by": 1.2,
       "acts": [
         {
@@ -356,10 +337,10 @@
     },
     {
       "id": "p12",
-      "picture": "boy-stand",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -374,15 +355,34 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
-      "picture": "girl-stand",
+      "id": "p11",
+      "picture": "woman_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Princess", "Labam", "राजकुमारी", "लाबम"],
+      "on": ["Balna", "बलना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "bird-stand",
+      "x": 60,
+      "y": 18,
+      "h": 24,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["parrot", "तोता"],
       "by": 1.2,
       "acts": [
         {
@@ -396,7 +396,7 @@
   "answer": [
     {
       "id": "p10",
-      "picture": "man_c-stand",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -416,6 +416,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-flowers",
+  "hint": "thing-flower",
   "art": {}
 }

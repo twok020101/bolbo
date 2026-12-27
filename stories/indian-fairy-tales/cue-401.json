@@ -3,19 +3,23 @@
     "hi": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”",
     "en": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”"
   },
+  "soFar": {
+    "hi": "एक ग़रीब आदमी सपना देखता है कि चावल की हाँडी उसे अमीर बना देगी। सपने में वह लात मारता है, और हाँडी टूट जाती है।",
+    "en": "A poor man dreams that his pot of rice will make him rich, with goats, cows, a house and a son. In his dream he kicks, and the pot breaks."
+  },
   "start": {
-    "en": "So there’s this old Brahmin man, and he…",
-    "hi": "तो एक बूढ़ा ब्राह्मण था, और वह…"
+    "en": "So there’s this poor man with a pot of rice…",
+    "hi": "तो एक ग़रीब आदमी है, जिसके पास चावल की एक हाँडी है…"
   },
   "question": {
-    "en": "Which piece of clothing would you never give away?",
-    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
   },
-  "names": ["Brahman", "ब्राह्मण", "Somasarman", "सोमसार्मण"],
+  "names": ["Svabhavakripana", "स्वभावकृपण", "Brahman", "ब्राह्मण", "Somasarman", "सोमशर्मा"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Brahman Svabhavakripana hangs a pot of rice on a wall peg and plans to sell it for goats.",
+      "when": "A poor Brahman hangs a pot of rice over his bed and dreams that he will sell it and buy goats.",
       "keywords": [
         "pot",
         "rice",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Brahman dreams of buying cows and eventually getting a house where a girl will bear Somasarman.",
+      "when": "Then he will have cows and a big house and a wife and a son with the name Somasarman.",
       "keywords": [
         "cows",
         "house",
@@ -55,7 +59,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The old man kicks his wife in a dream and breaks the pot, covering himself in rice.",
+      "when": "In his dream he kicks out with his foot and breaks the pot, and all the rice falls on him.",
       "keywords": [
         "kick",
         "wife",

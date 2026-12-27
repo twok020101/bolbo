@@ -1,119 +1,124 @@
 {
   "last": {
-    "hi": "In a minute, without knowing the cause, the poor Brahman found himself in the dark dungeon.",
-    "en": "In a minute, without knowing the cause, the poor Brahman found himself in the dark dungeon."
+    "hi": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be.",
+    "en": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be."
+  },
+  "soFar": {
+    "hi": "बिल्ली, कुत्ता और एक चूहा राक्षसी से अँगूठी वापस ले आते हैं। कुत्ता उसे दो बार खो देता है, पर आख़िर में आदमी को पत्नी और घर दोनों मिल जाते हैं।",
+    "en": "The cat, the dog and a rat get the ring back from the ogress. The dog loses it twice on the way, but in the end the man has his wife and his house again."
   },
   "start": {
-    "en": "So Gangazara finally makes it back home and…",
-    "hi": "तो गांगज़ारा आखिरकार अपने घर वापस आ गया और…"
+    "en": "So this merchant’s son comes back to find…",
+    "hi": "तो एक व्यापारी का बेटा जब वापस आया और देखा…"
   },
   "question": {
-    "en": "Where did you keep your treasures as a child?",
-    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+    "en": "What did you once find in an old bag or pocket?",
+    "hi": "किसी पुराने बैग या जेब में आपको अचानक क्या मिला था?"
   },
   "names": [
-    "tiger",
-    "बाघ",
-    "Gangazara",
-    "गंगाज़रा",
-    "Manikkasari",
-    "माणिक्यसरी",
-    "Ujjaini",
-    "उज्जैनी",
-    "Brahman",
-    "ब्राह्मण"
+    "merchant’s son",
+    "सौदागर का बेटा",
+    "cat",
+    "बिल्ली",
+    "golden princess",
+    "सुनहरी राजकुमारी",
+    "rat",
+    "चूहा",
+    "ogress",
+    "राक्षसी"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Gangazara returns home and meets the tiger-king who brings a crown.",
+      "when": "The merchant’s son comes home, and his house and his wife are gone, and the cat and the dog want to help him.",
       "keywords": [
-        "crown",
-        "tiger",
-        "home",
-        "return",
-        "मुकुट",
-        "बाघ",
+        "house",
+        "wife",
+        "cat",
+        "dog",
         "घर",
-        "वापस",
-        "mukut",
-        "baagh",
+        "पत्नी",
+        "बिल्ली",
+        "कुत्ता",
         "ghar",
-        "waapas"
+        "patni",
+        "billi",
+        "kutta",
+        "ring"
       ]
     },
     {
       "id": "scene_2",
-      "when": "Gangazara examines the crown and then leaves the tiger-king to continue his journey south.",
+      "when": "The cat finds the princess, and she says that the ogress has swallowed the ring.",
       "keywords": [
-        "crown",
-        "examine",
-        "south",
-        "leave",
-        "मुकुट",
-        "जांच",
-        "दक्षिण",
-        "प्रस्थान",
-        "mukut",
-        "jaanch",
-        "dakshin",
-        "prasthan",
-        "jewels"
+        "ring",
+        "ogress",
+        "rat",
+        "trick",
+        "अंगूठी",
+        "राक्षसी",
+        "चूहा",
+        "चाल",
+        "anguthi",
+        "rakshasi",
+        "chuha",
+        "chaal"
       ]
     },
     {
       "id": "scene_3",
-      "when": "Gangazara plans to have the crown melted by Manikkasari in Ujjaini before going home.",
+      "when": "At night a rat puts its tail into the ogress’s throat, and she coughs, and the ring falls out.",
       "keywords": [
-        "crown",
-        "melt",
-        "plan",
-        "मुकुट",
-        "पिघलाना",
-        "उज्जैन",
-        "योजना",
-        "mukut",
-        "pighlaana",
-        "ujjain",
-        "yojana",
-        "bundle"
+        "ring",
+        "ogress",
+        "stream",
+        "fish",
+        "अंगूठी",
+        "राक्षसी",
+        "धारा",
+        "मछली",
+        "anguthi",
+        "rakshasi",
+        "dhara",
+        "machhli",
+        "lamb"
       ]
     },
     {
       "id": "scene_4",
-      "when": "Gangazara shows the crown to Manikkasari and then goes to bathe in the river.",
+      "when": "The dog drops the ring into the river, and a fish swallows it, but the cat gets it back with a trick.",
       "keywords": [
-        "crown",
-        "show",
-        "river",
-        "bathe",
-        "मुकुट",
-        "दिखाना",
-        "नदी",
-        "स्नान",
-        "mukut",
-        "dikhaana",
-        "nadi",
-        "snaan"
+        "lamb",
+        "bird",
+        "fish",
+        "hide",
+        "मेमना",
+        "पक्षी",
+        "मछली",
+        "छिपना",
+        "memna",
+        "pakshi",
+        "machhli",
+        "chhipna"
       ]
     },
     {
       "id": "scene_5",
-      "when": "Manikkasari hides the crown and falsely accuses Gangazara of murdering the king to the prince.",
+      "when": "The dog drops it once more, and a bird takes it, but at last they bring it home, and everyone is happy again.",
       "keywords": [
-        "crown",
-        "hide",
-        "accuse",
-        "murder",
-        "मुकुट",
-        "छिपाना",
-        "आरोप",
-        "हत्या",
-        "mukut",
-        "chhipaana",
-        "aarop",
-        "hatya",
-        "garments"
+        "ring",
+        "kite",
+        "kill",
+        "dog",
+        "अंगूठी",
+        "चील",
+        "मारना",
+        "कुत्ता",
+        "anguthi",
+        "cheel",
+        "maarna",
+        "kutta",
+        "tree"
       ]
     }
   ]
