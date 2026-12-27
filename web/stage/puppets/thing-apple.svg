@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" width="180" height="190" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Apple</title>
+  <path d="M90 52Q88 26 100 8" stroke-width="9"/>
+  <path d="M98 34Q118 4 156 14 146 46 98 40Z" fill="#6b9a34"/>
+  <path d="M90 54Q132 30 158 62 180 104 144 158 124 188 90 174 56 188 36 158 0 104 22 62 48 30 90 54Z" fill="#c62a1e"/>
+  <path d="M34 98Q36 78 50 68" stroke="#fffaf0" stroke-width="10"/>
+</svg>

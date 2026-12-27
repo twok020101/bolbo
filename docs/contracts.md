@@ -18,7 +18,8 @@ export type Telling = {
   words: Word[];                                  // captions
   lines: { from: number; to: number; scene: string }[];   // word numbers; 'teller' = big words
   answerAt?: number;                              // when the answer starts; missing if skipped
-  thing?: { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+  thing?: { said: string; name?: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+                                                  // name: what it is in English, to find our own drawing of it
   look?: {                                        // missing in older videos and family answers: as before
     mood: 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';   // light, weather and music
     size: { [character: string]: 'towering' | 'small' };

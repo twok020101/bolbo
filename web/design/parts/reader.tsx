@@ -134,10 +134,13 @@ const Arrow = ({ name, onClick, children }: { name: string; onClick: () => void;
 export const SectionEnd = ({
   after: [block, sentence],
   what,
+  line,
   children,
 }: {
   after: Spot;
   what: string;
+  /** What that means. */
+  line?: string | undefined;
   children: ComponentChildren;
 }) => (
   <>
@@ -146,7 +149,10 @@ export const SectionEnd = ({
     </div>
     <section class="b-end" data-end={`${block}.${sentence}`} lang={useLang()}>
       <KitePicture />
-      <p>{what}</p>
+      <p>
+        {what}
+        {line && <small>{line}</small>}
+      </p>
       {children}
     </section>
   </>

@@ -41,6 +41,9 @@ export function Shelf() {
   const isLooking = !own && last !== null && isUpload(last);
   const first = reading ?? (isLooking ? undefined : bookOf(FIRST));
 
+  // Their own book can only be removed from down here.
+  const others = all.filter((book) => book !== first || isUpload(book.id));
+
   const { sure } = text.shelf;
   const remove = (book: Book) =>
     work.run(
@@ -55,7 +58,7 @@ export function Shelf() {
   return (
     <section class="b-screen b-full b-shelf">
       <Places now="books" />
-      <Heading>{text.places.books}</Heading>
+      <Heading note={text.shelf.what}>{text.places.books}</Heading>
       {work.why ? (
         <TryAgain why={work.why} onAgain={work.forget} />
       ) : (
@@ -97,9 +100,9 @@ export function Shelf() {
             </Button>
           </div>
         )}
-        <h2>{text.shelf.all}</h2>
+        <h2>{text.shelf.more}</h2>
         <Books>
-          {all.map((book) => (
+          {others.map((book) => (
             <BookTile
               key={book.id}
               book={book}

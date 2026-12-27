@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 170" width="210" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Radio</title>
+  <path d="M150 44 188 6" stroke-width="7"/>
+  <path d="M22 44H188Q200 44 200 56V148Q200 160 188 160H22Q10 160 10 148V56Q10 44 22 44Z" fill="#c62a1e"/>
+  <path d="M36 44Q36 18 62 18H118Q144 18 144 44" stroke-width="9"/>
+  <circle cx="62" cy="104" r="36" fill="#f7e6bf"/>
+  <path d="M40 92H84M36 104H88M40 116H84" stroke-width="5"/>
+  <path d="M114 66H184V94H114Z" fill="#fffaf0"/>
+  <path d="M150 66V94" stroke="#c62a1e" stroke-width="6"/>
+  <circle cx="130" cy="126" r="14" fill="#f6c445"/>
+  <circle cx="168" cy="126" r="14" fill="#f6c445"/>
+</svg>

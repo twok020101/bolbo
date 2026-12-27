@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Sun</title>
+  <path d="M100 6 116 40H84ZM100 194 84 160H116ZM6 100 40 84V116ZM194 100 160 116V84ZM34 34 68 46 46 68ZM166 166 132 154 154 132ZM166 34 154 68 132 46ZM34 166 46 132 68 154Z" fill="#e2701c" stroke-width="5"/>
+  <circle cx="100" cy="100" r="52" fill="#f6c445"/>
+  <path d="M68 90Q72 72 88 66" stroke="#fffaf0" stroke-width="8"/>
+</svg>

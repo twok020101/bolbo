@@ -58,7 +58,7 @@ describe('from a voice to a telling', () => {
     expect(scenesOf(telling)).toEqual([...IN_STORY_ORDER, ANSWER]);
     expect(telling).toMatchObject({ v: 1, lang: 'hi-IN', by: '', answerAt: 20 });
     expect(telling.audio).toMatchObject({ secs: 28, voice: 'own', loud: '0123456789' });
-    expect(telling.thing).toEqual({ said: 'cricket', state: 'drawing' });
+    expect(telling.thing).toEqual({ said: 'cricket', name: 'cricket bat', state: 'drawing' });
     expect(telling.words.filter(({ w }) => isFiller(w))).toEqual([]);
   });
 
@@ -211,7 +211,7 @@ describe('never a dead end', () => {
       { w: 'आम', s: 20, e: expect.closeTo(21.5, 0) },
       { w: 'खाना', s: expect.closeTo(21.5, 0), e: 24 },
     ]);
-    expect(telling.thing).toEqual({ said: 'आम', state: 'drawing' });
+    expect(telling.thing).toEqual({ said: 'आम', name: 'mango', state: 'drawing' });
   });
 
   it('a person in the answer is never drawn', async () => {
@@ -226,7 +226,12 @@ describe('drawing', () => {
 
   it('draws the thing once', async () => {
     const { id } = await tellIt();
-    const ready = { said: 'cricket', state: 'ready', picture: `/api/media/${id}/picture` };
+    const ready = {
+      said: 'cricket',
+      name: 'cricket bat',
+      state: 'ready',
+      picture: `/api/media/${id}/picture`,
+    };
     expect(await draw(id)).toEqual(ready);
     expect(await draw(id)).toEqual(ready);
     expect(await spent('draw:testing')).toBe(1);
@@ -237,8 +242,12 @@ describe('drawing', () => {
   it('keeps their word on its card when drawing fails, and can try again', async () => {
     trouble.set('flux', 'refused');
     const { id } = await tellIt();
-    expect(await draw(id)).toEqual({ said: 'cricket', state: 'word' });
-    expect(await readJson(env.MEDIA, id, 'thing')).toEqual({ said: 'cricket', state: 'word' });
+    expect(await draw(id)).toEqual({ said: 'cricket', name: 'cricket bat', state: 'word' });
+    expect(await readJson(env.MEDIA, id, 'thing')).toEqual({
+      said: 'cricket',
+      name: 'cricket bat',
+      state: 'word',
+    });
     trouble.clear();
     expect((await draw(id)).state).toBe('ready');
   });
@@ -247,7 +256,7 @@ describe('drawing', () => {
     const { id } = await tellIt({ answerText: 'कुछ नहीं' });
     expect(await draw(id)).toEqual({ said: '', state: 'word' });
     await env.DB.prepare(`UPDATE pots SET enabled=0 WHERE id='draw:testing'`).run();
-    expect(await draw((await tellIt()).id)).toEqual({ said: 'cricket', state: 'word' });
+    expect(await draw((await tellIt()).id)).toEqual({ said: 'cricket', name: 'cricket bat', state: 'word' });
     expect(await spent('draw:testing')).toBe(0);
   });
 

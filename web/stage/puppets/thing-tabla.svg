@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="220" height="160" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Tabla</title>
+  <path d="M12 48H94L86 138Q52 156 20 138Z" fill="#cf9350"/>
+  <path d="M104 52H208Q216 146 156 148T104 52Z" fill="#a9a6a0"/>
+  <ellipse cx="53" cy="46" rx="42" ry="17" fill="#fffaf0"/>
+  <ellipse cx="156" cy="50" rx="54" ry="20" fill="#fffaf0"/>
+  <ellipse cx="53" cy="46" rx="17" ry="7" fill="#2b2226"/>
+  <ellipse cx="162" cy="52" rx="21" ry="8" fill="#2b2226"/>
+  <path d="M20 66 34 138 46 66 58 142 70 66 80 138 90 66" stroke="#fffaf0" stroke-width="5"/>
+</svg>

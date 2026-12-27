@@ -6,6 +6,7 @@ import { removeIfGone } from '../delete.ts';
 import type { Bindings } from '../env.ts';
 import { readJson, writeJsonOnce } from '../files.ts';
 import { PRICE } from '../paid/index.ts';
+import { askInLines } from '../paid/sarvam.ts';
 import { howToCaption, type InTurn } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
@@ -42,13 +43,30 @@ export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Langua
     { env, telling: row, pots: ['translation'] },
     // It is for everyone, so three failures only stop it for today.
     `${name}:${today()}`,
-    howToCaption(spoken, lang, names),
+    (ticket, model) =>
+      captionsOf(spoken, (lines) => askInLines(ticket, model, howToCaption(lines, lang, names))),
     () => savedSubtitles(env, row.id, lang),
     (answer) => writeJsonOnce(env.MEDIA, row.id, name, { lang, ...timed(telling, lines, answer) }),
     PRICE.translate,
   );
   await removeIfGone(env, row.id);
   return made;
+}
+
+/**
+ * When 105B joins two lines, it numbers those after them one too low, and nothing in the answer shows where: only the
+ * last line is missing. So then it is asked again in two halves, until nothing is missing or a line stands alone.
+ */
+async function captionsOf(lines: string[], ask: (lines: string[]) => Promise<InTurn>): Promise<InTurn> {
+  const said = await ask(lines);
+  if (lines.length < 2 || said.every((line) => line !== null)) return said;
+  const half = Math.ceil(lines.length / 2);
+  const again = await Promise.all(
+    [lines.slice(0, half), lines.slice(half)].map((some) =>
+      captionsOf(some, ask).catch(() => some.map(() => null)),
+    ),
+  );
+  return again.flat();
 }
 
 /** For a telling that everyone may see from now on. What fails is made for the first person who asks for it. */

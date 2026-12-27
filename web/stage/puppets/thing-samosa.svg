@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Samosa</title>
+  <path d="M98 10Q108 8 114 20L188 142Q194 160 174 164 100 180 26 164 6 160 12 142L84 20Q90 10 98 10Z" fill="#cf9350"/>
+  <path d="M100 12Q86 70 26 164" stroke-width="5"/>
+  <path d="M116 24 188 142Q194 160 174 164 142 172 108 172 156 120 116 24Z" fill="#b9731a" stroke="none"/>
+  <path d="M98 10Q108 8 114 20L188 142Q194 160 174 164 100 180 26 164 6 160 12 142L84 20Q90 10 98 10Z"/>
+  <path d="M40 152Q58 158 76 158" stroke="#fffaf0" stroke-width="6"/>
+</svg>

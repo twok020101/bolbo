@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Football</title>
+  <circle cx="90" cy="90" r="80" fill="#fffaf0"/>
+  <path d="M154 44A80 80 0 0 1 62 165 96 96 0 0 0 154 44Z" fill="#f7e6bf" stroke="none"/>
+  <path d="M90 58 121 80 109 116H71L59 80Z" fill="#2b2226"/>
+  <path d="M90 58V26M121 80 152 70M109 116 128 144M71 116 52 144M59 80 28 70" stroke-width="5"/>
+  <path d="M70 13 90 27 110 13Q90 6 70 13ZM168 72 153 70 147 38Q164 54 168 72ZM142 150 128 143 98 169Q124 168 142 150ZM38 150 52 143 82 169Q56 168 38 150ZM12 72 27 70 33 38Q16 54 12 72Z" fill="#2b2226" stroke-width="5"/>
+  <circle cx="90" cy="90" r="80"/>
+</svg>

@@ -212,12 +212,14 @@
   min-height: var(--flap-height);
   font-size: 22px;
 }
-.b-end p + p {
-  text-indent: 0;
+.b-end p small {
+  display: block;
+  font-size: 17px;
 }
 /* The fold stays inside the page's margins here, so its sides lean less. */
 .b-end .b-flap {
   --lean: 28px;
+  width: 100%;
 }
 /* A phone on its side has room for the buttons, next to each other, and a link. The foot says that it is their turn. */
 @container (max-height: 440px) {
@@ -237,6 +239,10 @@
     padding-inline: 8px;
     font-size: 18px;
     line-height: 1.3;
+  }
+  .b-end > .b-flap {
+    --lean: 12px;
+    padding-inline: 14px;
   }
 }
 /* Large text, and the browser's own bars: a button that doesn't fit any more gets the next page to itself. */
