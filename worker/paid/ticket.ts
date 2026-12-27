@@ -35,5 +35,14 @@ export const asJson = (headers: Record<string, string>, body: object): RequestIn
   body: JSON.stringify(body),
 });
 
+export function toBase64(file: ArrayBuffer): string {
+  const bytes = new Uint8Array(file);
+  let text = '';
+  // All at once would be more arguments than a function takes.
+  for (let at = 0; at < bytes.length; at += 8192)
+    text += String.fromCharCode(...bytes.subarray(at, at + 8192));
+  return btoa(text);
+}
+
 export const fromBase64 = (text: string): ArrayBuffer =>
   Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0)).buffer;

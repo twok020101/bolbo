@@ -13,6 +13,7 @@ it.each<Route>([
   { at: 'read', story: 'kabuliwala', part: 2 },
   { at: 'read', story: 'kabuliwala', part: 2, from: '7e1c' },
   { at: 'tell', story: 'kabuliwala', part: 1 },
+  { at: 'meet', story: 'alice', part: 101 },
   { at: 'watch' },
   { at: 'watch', id: '7e1c' },
   { at: 'me' },

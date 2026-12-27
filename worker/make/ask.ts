@@ -7,7 +7,10 @@ import { orNull, Refused } from '../refused.ts';
 /** For an answer that takes more than one question. */
 type Asks<Answer> = (ticket: Ticket, model: Model) => Promise<Answer>;
 
-/** Asks 105B, and the smaller model when it fails. Refuses when both did, for the reason that the last one gave. */
+/**
+ * Asks 105B, and the smaller model when it fails, unless `models` has another order. Refuses when both did, for the reason
+ * that the last one gave.
+ */
 export async function askInTurn<Answer, Result>(
   work: Work | BookWork,
   step: string,
@@ -15,9 +18,10 @@ export async function askInTurn<Answer, Result>(
   saved: () => Promise<Result | null>,
   save: (answer: Answer) => Promise<Result>,
   price: Price = PRICE.ask,
+  models: readonly Model[] = MODELS,
 ): Promise<Result> {
   let refusal = new Refused('failed');
-  for (const model of MODELS) {
+  for (const model of models) {
     try {
       return await paid(work, {
         name: `${step}:${model}`,

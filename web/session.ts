@@ -29,6 +29,12 @@ const AGREED = 'bolbo-consent';
 export const hasAgreed = () => localStorage.getItem(AGREED) === String(CONSENT);
 export const agree = () => localStorage.setItem(AGREED, String(CONSENT));
 
+const AGREED_TO_TALK = 'bolbo-talk-consent';
+
+/** To send what they say to someone in a book. Whoever agreed to send a whole telling has agreed to this too. */
+export const hasAgreedToTalk = () => hasAgreed() || localStorage.getItem(AGREED_TO_TALK) === '1';
+export const agreeToTalk = () => localStorage.setItem(AGREED_TO_TALK, '1');
+
 /** Where they are in the book they read last. Undefined before the first one. */
 export function readingNow(): Route | undefined {
   const story = lastBook();

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "p1",
+    "name": {
+      "hi": "मिर्ज़ा सज्जाद अली",
+      "en": "Mirza Sajjad Ali"
+    },
+    "picture": "p1-stand",
+    "h": 56,
+    "voice": {
+      "hi": "ashok_hi_character",
+      "en": "ashok_hi_character"
+    },
+    "who": "Mirza Sajjad Ali, a nobleman of old Lucknow who lives for chess, a man",
+    "manner": "courtly and lazy, with the sweet manners of Lucknow, and you have an excuse for everything that keeps you at the chessboard"
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "मीर रौशन अली",
+      "en": "Meer Raushan Ali"
+    },
+    "picture": "p2-stand",
+    "h": 56,
+    "voice": {
+      "hi": "advait_hi_character",
+      "en": "advait_hi_character"
+    },
+    "who": "Meer Raushan Ali, a nobleman of old Lucknow and Mirza’s partner at chess, a man",
+    "manner": "courtly, touchy about your honour and your family’s name, and sure that you play better than Mirza"
+  },
+  {
+    "id": "p3",
+    "name": {
+      "hi": "बेगम साहिबा",
+      "en": "the Begum"
+    },
+    "picture": "p3-stand",
+    "h": 53,
+    "voice": {
+      "hi": "shilpa_hi_narration",
+      "en": "shilpa_hi_narration"
+    },
+    "who": "Mirza’s wife, the Begum, a woman",
+    "manner": "sharp-tongued and funny, tired of chess and of Meer, who sits in your house all day",
+    "sections": [101]
+  }
+]

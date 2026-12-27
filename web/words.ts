@@ -206,6 +206,21 @@ const hi = {
       unreadable: 'यह फ़ोन रिकॉर्डिंग नहीं खोल पाया।',
     } satisfies Record<MicProblem, string>,
   },
+  /** Talking with someone from the book. */
+  meet: {
+    one: (name: string) => `${name} से बात कीजिए`,
+    some: 'किरदारों से बात कीजिए',
+    who: 'किससे बात करेंगे?',
+    wait: 'बस एक पल…',
+    thinking: 'सोचने दीजिए…',
+    mine: 'आप:',
+    honest: 'यह AI की आवाज़ है। बातचीत कहीं नहीं रखी जाती।',
+    agree:
+      'मेरी उम्र 18 साल या उससे ज़्यादा है। जवाब के लिए मेरी आवाज़ और मेरे शब्द Sarvam AI को भेजे जाएँगे। Bolbo इन्हें नहीं रखता।',
+    type: 'लिखकर बात कीजिए',
+    aloud: 'बोलकर बात कीजिए',
+    call: (number: string) => `${number} पर फ़ोन कीजिए`,
+  },
   answer: {
     type: 'लिखकर बताइए',
     skip: 'रहने दीजिए',
@@ -515,6 +530,20 @@ const en: typeof hi = {
       busy: 'Another app is using the microphone.',
       unreadable: 'This phone couldn’t open its recording.',
     },
+  },
+  meet: {
+    one: (name) => `Talk with ${name}`,
+    some: 'Talk with the characters',
+    who: 'Who would you like to talk with?',
+    wait: 'One moment…',
+    thinking: 'Let me think…',
+    mine: 'You:',
+    honest: 'An AI voice. This talk isn’t kept.',
+    agree:
+      'I’m 18 or older. My voice and my words will be sent to Sarvam AI to get an answer. Bolbo doesn’t keep them.',
+    type: 'Type instead',
+    aloud: 'Talk instead',
+    call: (number) => `Call ${number}`,
   },
   answer: {
     type: 'Type it',
