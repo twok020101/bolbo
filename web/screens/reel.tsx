@@ -61,7 +61,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
     telling: voice.telling,
     subtitles,
     place,
-    quiet,
+    quiet: quiet || voice.waits,
     lamp,
     label: `${name}, ${what}`,
     onPlay: () => {
