@@ -82,7 +82,7 @@ for (const name of sections.length ? sections : ['alice-101', 'bade-bhai-sahab-o
         .slice(0, piece.at(-1)?.block)
         .map((sentences) => sentences.map((sentence) => `${translated.next().value ?? sentence} `));
     }
-    const speaker = voice ?? narratorFor(lang);
+    const speaker = voice ?? narratorFor(id, lang);
     const all: number[] = [];
     const breaths = breathsOf(placedFrom(section.from, blocks)).slice(0, most);
     for (const [i, breath] of breaths.entries()) {

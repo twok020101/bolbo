@@ -29,7 +29,7 @@ export async function sayBreath(
   );
   if (!breath) return;
   const text = wordsIn(breath);
-  const speaker = narratorFor(lang);
+  const speaker = narratorFor(work.book, lang);
   const language = languageIn(lang, text);
   const { MEDIA } = work.env;
   const name = `aloud-${await hashed([speaker, language, text].join('\n'))}` as const;
