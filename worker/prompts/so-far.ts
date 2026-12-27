@@ -42,7 +42,7 @@ export function whatHappened(
     system: `Someone reads the book “${title}” and has not opened it for some days. Below is what they have read. Remind \
 them of it as a good friend would who sits beside them, so that they can read on at once. Say it in four short \
 sentences, each of 15 words at most:
-- began: how it began. Who is it about, and what do they want?
+- began: what someone did or wanted at the beginning. Begin with them, never with the words “the story”.
 - next: the most important thing that happened after that.
 - lately: what went wrong or changed in the last part of what they read.
 - now: how things stand in the last lines. It begins with the word for “now” and names whom it is about.
