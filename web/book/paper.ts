@@ -10,6 +10,8 @@ import { refuse } from './refuse.ts';
 const ENDS = /[.!?।॥…:;]["'”’»)\]]*$/u;
 /** A word that was cut at the end of the page. */
 const CUT = /(\p{Ll})[-\u00ad]$/u;
+/** Here the hyphen can belong to the word, so it stays. */
+const CUT_WITHOUT_SMALL_LETTERS = /\p{Lo}\p{M}*-$/u;
 /** In letters. */
 const LONGEST_TITLE = 120;
 
@@ -26,7 +28,9 @@ export function paperBook(pages: PaperLine[][], lang: string, named: string): Op
       const isCut = CUT.test(last.t) && /^\p{Ll}/u.test(first.t);
       lines[lines.length - 1] = {
         k: last.k,
-        t: isCut ? last.t.slice(0, -1) + first.t : `${last.t} ${first.t}`,
+        t: isCut
+          ? last.t.slice(0, -1) + first.t
+          : `${last.t}${CUT_WITHOUT_SMALL_LETTERS.test(last.t) ? '' : ' '}${first.t}`,
       };
       lines.push(...rest);
     } else lines.push(...page);

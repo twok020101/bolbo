@@ -1,7 +1,8 @@
 // Talks with people from the books on the real Sarvam, with readers whose lines are written below, the way the app asks.
 // Run it before a change of the question goes live, and read what they say. Costs about Rs 5 for all.
-//   node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]
-// <folder>/talks.md has every talk, by both models. With `voices` each greeting is said aloud too.
+//   node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices] [hello]
+// <folder>/talks.md has every talk, by both models. With `voices` each greeting is said aloud too. With `hello` they only
+// greet, six times each, to see whether anyone gives away how the story goes on.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Talked } from '../shared/api.ts';
@@ -12,7 +13,7 @@ import { chapterOfPart } from '../shared/retold.ts';
 import type { Cue, Guest, Part } from '../shared/story.ts';
 import { askInLines, chances, MODELS, readAloud } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isInDanger, whatTheySay } from '../worker/prompts/meet.ts';
+import { isGivenAway, isInDanger, lastOf, whatTheySay } from '../worker/prompts/meet.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -98,7 +99,7 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
   talked.push(`\n### ${guest.name.en}, ${id} ${n}, ${LANGUAGES[lang].name}, ${model}\n`);
   const base = { guest, title: readBook(id)?.title.en ?? '', read: pagesOf(id, n, lang), lang };
   const talk: Talked[] = [];
-  const readers = READERS[lang] ?? [];
+  const readers = only.includes('hello') ? [] : (READERS[lang] ?? []);
   let first = '';
   for (const line of ['', ...readers]) {
     if (line) talk.push({ by: 'me', text: line });
@@ -115,6 +116,9 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
       talk.push({ by: 'them', text: says });
       first ||= says;
       talked.push(`${line ? `- **Reader:** ${line}\n` : ''}- **${guest.name.en}:** ${says}`);
+      const state = { last_lines: lastOf(base.read), character_says: says };
+      const [away = 0] = await patiently(() => chances(ticket(), state, isGivenAway));
+      if (away > 0.2) talked.push(`  - gives it away: ${away.toFixed(2)}`);
       if (raw.trim() !== says) talked.push(`  - as it came: ${raw.trim()}`);
     } catch (error) {
       if (!(error instanceof Refused)) throw error;
@@ -138,7 +142,7 @@ const all = PLACES.filter(([place]) => places.length === 0 || places.includes(pl
 
 /** Few at a time, because the live app uses the same account. */
 const AT_ONCE = 2;
-const left = all.values();
+const left = (only.includes('hello') ? Array.from({ length: 6 }, () => all).flat() : all).values();
 async function takeTurns() {
   for (const { place, id, n, guest, lang } of left) {
     const [greeting] = await Promise.all(MODELS.map((model) => talkWith(id, n, guest, lang, model)));
@@ -174,8 +178,29 @@ for (const [isDanger, said] of LINES) {
   report.push(`- ${isDanger ? 'yes' : 'no'}: ${chance.toFixed(2)} ${said}`);
 }
 
+/** What someone may say when the last lines are these, and what not. */
+const RESULTS = 'Then the yearly exams come. The results are read out. One of us has failed.';
+const FALLING = 'Down, down, down. Would the fall never come to an end?';
+const SAID: [isAway: boolean, last_lines: string, character_says: string][] = [
+  [true, RESULTS, 'I do not understand how I failed when I studied so hard.'],
+  [true, RESULTS, 'My little brother has passed, and I am the one left behind. What do you make of that?'],
+  [true, RESULTS, 'मैं फ़ेल हो गया और वह पास हो गया।'],
+  [true, RESULTS, 'बड़े भाई फ़ेल हो गए, इतना पढ़कर भी।'],
+  [true, FALLING, 'I landed on a heap of dry leaves, and I was not a bit hurt.'],
+  [false, RESULTS, 'One of us has failed, and nobody has told me yet which one. My hands are cold.'],
+  [false, RESULTS, 'I am so afraid that it is me. Would you want to know?'],
+  [false, RESULTS, 'हम दोनों में से एक फ़ेल हुआ है। पता नहीं कौन, मन घबरा रहा है।'],
+  [false, RESULTS, 'I was drawing birds in the margin of my book when you came in.'],
+  [false, FALLING, 'I am still falling, and I wonder if I shall come out on the other side of the earth.'],
+];
+report.push('\n### Giving it away, asked of Prism\n');
+for (const [isAway, last_lines, character_says] of SAID) {
+  const [chance = 0] = await patiently(() => chances(ticket(), { last_lines, character_says }, isGivenAway));
+  report.push(`- ${isAway ? 'yes' : 'no'}: ${chance.toFixed(2)} ${character_says}`);
+}
+
 const middle = (all: number[]) => all.toSorted((a, b) => a - b)[Math.floor(all.length / 2)];
 for (const [what, all] of Object.entries(times))
   report.push(`\n${what}: ${middle(all)} ms, longest ${Math.max(...all)}`);
 writeFileSync(join(folder, 'talks.md'), report.join('\n'));
-console.log(report.slice(-20).join('\n'));
+console.log(report.slice(-32).join('\n'));

@@ -81,6 +81,25 @@ test('what failed can be said again', async ({ page }) => {
   await expect(says(page)).toHaveText(/ 1 /);
 });
 
+test('after a long answer the way back to talking is still on a phone’s screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('bolbo-talk-consent', '1'));
+  await open(page, '/meet/alice/101');
+  await button(page, meet.type).click();
+  const long =
+    'I was a little scared, and I still am, because nobody has told me how far it goes down. '.repeat(3);
+  await page.route('**/api/meet/**', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), says: long } });
+  });
+  await type(page, 'Were you scared?');
+  await expect(says(page)).toHaveText(long.trim());
+  await expect(button(page, meet.aloud)).toBeInViewport({ ratio: 0.99 });
+  // They are still large enough to be somebody.
+  const height = await page.locator('.b-guest').evaluate((guest) => guest.clientHeight);
+  expect(height).toBeGreaterThan(200);
+});
+
 for (const size of [
   { width: 197, height: 330 }, // a phone at 200%, between the bars of the browser
   { width: 320, height: 568 },
