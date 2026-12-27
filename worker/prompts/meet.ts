@@ -47,9 +47,9 @@ just happened to you.`;
   const answer = `You have greeted them already. First answer what the reader said last, directly and in your own way. If they told you something about \
 themselves, show that you heard it.`;
   if (isLast) {
-    return `${answer} This is the last thing you say: say, as to a friend who has to leave, that you liked \
-sitting together, name one thing you can't wait to \
-find out, and say goodbye the way people really do in this language. Ask nothing.`;
+    return `${answer} They have to go now, so this is the last thing you say. You would have liked them to stay a \
+little longer: tell them warmly that you enjoyed their company, name one thing you can't wait to find out, and say \
+goodbye the way people really do in this language. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
@@ -58,7 +58,7 @@ find out, and say goodbye the way people really do in this language. Ask nothing
 /** Said last. After pages that somebody else tells, the model takes that one's “I” for its own. */
 const whoTheyAre = ({ who, name }: Guest) =>
   `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
-felt there is theirs, not yours.`;
+felt there is theirs, not yours. The reader is a visitor whom you have just met, and nobody from above.`;
 
 export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting): LinesQuestion<string> {
   const { name } = LANGUAGES[lang];
