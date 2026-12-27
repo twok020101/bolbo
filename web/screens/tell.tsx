@@ -70,6 +70,7 @@ function Telling({ book, part }: { book: Book; part: number }) {
           fold={step.fold ?? false}
           onDone={setStep}
           onProblem={(why) => setStep({ at: 'type', why })}
+          onWrite={write}
           onClose={toPage}
         />
       );

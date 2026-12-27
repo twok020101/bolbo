@@ -125,7 +125,7 @@ flowchart LR
 
 | What fails | What people get |
 | --- | --- |
-| Microphone | A typing box. Bulbul reads it, labelled "Read by Bolbo's voice" |
+| Microphone, or a place where they can't talk aloud | A typing box. Bulbul reads it, labelled "Read by Bolbo's voice". "Type it instead" is there before the first word too |
 | Noise removal is too slow for the phone | Skip it, keep the other clean-up |
 | Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
 | 105B | `sarvam-105b-conversations`, then key words |
@@ -206,6 +206,7 @@ cloudflare.config.ts      Worker name, database, bucket, fake or real AI
 web/                      runs in the browser
   main.tsx  app.tsx       the app, the owner's page and the test pages; which screen shows
   later.tsx  ground.ts    a screen whose code comes when it is opened; the colour under the page and behind the clock
+  title.ts                what the browser's tab says on each screen
   person.ts               makes this browser a person before the first request that needs one
   route.ts  session.ts    addresses of the screens, and the way back; what this phone remembers
   api.ts  store.ts        the only fetch() to our server; a value that screens share
