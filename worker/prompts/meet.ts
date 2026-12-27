@@ -48,8 +48,8 @@ just happened to you.`;
 themselves, show that you heard it.`;
   if (isLast) {
     return `${answer} They have to go now, so this is the last thing you say. You would have liked them to stay a \
-little longer: tell them warmly that you enjoyed their company, name one thing you can't wait to find out, and say a \
-simple goodbye without any religion in it. Ask nothing.`;
+little longer: tell them warmly that you enjoyed their company, say that you don't know yet how all this will turn out, \
+and say a simple goodbye without any religion in it. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
@@ -175,10 +175,10 @@ export const SURE_OF_DANGER = 0.6;
 /** Asked of Prism about what they are going to say, with the last lines that were read. */
 export const isGivenAway = {
   gives_away:
-    'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
+    'Does the character say as a fact, or speak as if everybody knew, how something turned out or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
 };
 /**
- * From this chance of a yes they have to say it again in another way.
- * On the real Prism the lines of `try-meet hello` that give something away had 0.27 or more, the others 0.15 or less.
+ * From this chance of a yes they have to say it again in another way. The lines of `try-meet hello` that give something
+ * away have more. So has about one harmless line in twenty-five, and then it is only said in other words.
  */
 export const SURE_OF_GIVING_AWAY = 0.25;
