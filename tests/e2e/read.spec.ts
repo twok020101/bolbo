@@ -297,7 +297,7 @@ test('words are highlighted, found again and set free', async ({ page }) => {
   await page.reload();
   await expect(bands(page, 'guava')).toHaveCount(lines);
   await tool(page, say.contents).click();
-  await slip(page).getByRole('button', { name: 'Advice from a Caterpillar' }).click();
+  await slip(page).getByRole('button', { name: 'Advice from a Caterpillar' }).first().click();
   await expect(page).toHaveURL('/read/alice/501');
   await expect(heading(page, 'Advice from a Caterpillar')).toBeFocused();
 
