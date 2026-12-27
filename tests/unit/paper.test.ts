@@ -32,6 +32,11 @@ describe('the words of one page', () => {
     expect(hindi?.t).toBe('वह घर से निकल गई।');
   });
 
+  it('keep the hyphen in Hindi, and no gap before the end of a sentence', () => {
+    const [line] = linesOf([block('paragraph', 'सामा-\nजिक व्यवस्था में, राज- कर्मचारी थे ।\nछोटे-बड़े सब ।')]);
+    expect(line?.t).toBe('सामा-जिक व्यवस्था में, राज-कर्मचारी थे। छोटे-बड़े सब।');
+  });
+
   it('are none on a photo of something else', () => {
     expect(linesOf([block('photograph', 'A cat on a chair'), block('paragraph', ' 12 — ')])).toEqual([]);
   });
@@ -68,6 +73,7 @@ describe('a book from paper pages', () => {
       'He sat in his boat and waited. Then it rained.',
     ]);
     expect(texts([p('The road was emp-')], [p('ty.')])).toEqual(['The road was empty.']);
+    expect(texts([p('शहर के राज-')], [p('कर्मचारी आए।')])).toEqual(['शहर के राज-कर्मचारी आए।']);
     expect(texts([p('“Come in.”')], [p('She came in.')])).toEqual(['“Come in.”', 'She came in.']);
     expect(texts([p('आशा ने दीया उठाया।')], [p('वह चली।')])).toHaveLength(2);
     expect(texts([{ k: 'h2', t: 'The Lamp' }], [p('Asha took it.')])).toHaveLength(2);

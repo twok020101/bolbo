@@ -176,5 +176,8 @@ export const isGivenAway = {
   gives_away:
     'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
 };
-/** From this chance of a yes they have to say it again in another way. */
-export const SURE_OF_GIVING_AWAY = 0.5;
+/**
+ * From this chance of a yes they have to say it again in another way.
+ * On the real Prism the lines of `try-meet hello` that give something away had 0.27 or more, the others 0.15 or less.
+ */
+export const SURE_OF_GIVING_AWAY = 0.25;
