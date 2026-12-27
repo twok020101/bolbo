@@ -88,6 +88,15 @@ describe('someone in a book of their own', () => {
     expect(await pictureWhen('a man with a dog who guards his cave')).toBe('man-stand');
   });
 
+  it('is nobody when an animal is described as a person', async () => {
+    const ox: Person = { ...bennet, latin: 'Moti', hindi: 'मोती', shape: 'animal' };
+    const { guests, asked } = await meet('Moti ran.', [ox]);
+    expect(asked).toEqual(['Moti, an animal']);
+    expect(guests).toEqual([]);
+    const say = { p2: { who_in_english: 'a strong and loyal ox who wants to go home' } };
+    expect((await meet('Moti ran.', [ox], { say })).guests).toHaveLength(1);
+  });
+
   it('knows who says “I”, or says it', async () => {
     const { guests } = await meet(`${I} Mira sewed.`, [mira]);
     expect(guests.map(({ id, name }) => [id, name.en])).toEqual([

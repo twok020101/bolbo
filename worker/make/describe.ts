@@ -58,7 +58,14 @@ export async function guestsIn(
     const is = described[i];
     const [hasLived = 1, isHoly = 1] = lived.slice(i * 2, i * 2 + 2);
     const isInvented = hasLived < SURE_THEY_LIVED && isHoly < SURE_THEY_ARE_HOLY;
-    if (!is || is.there !== 'is_there' || !isInvented || (teller && isTeller(person))) return [];
+    if (
+      !is ||
+      is.there !== 'is_there' ||
+      !isInvented ||
+      isMixedUp(person, is) ||
+      (teller && isTeller(person))
+    )
+      return [];
     const shape = shapeOf(person, is);
     // Of an animal it says how old animals get, and a jackal of three spoke as a child.
     const sound = soundOf(isSound(shape) ? is : { ...is, age: GROWN });
@@ -137,7 +144,11 @@ function shapeOf({ shape }: Person, { body, who_in_english }: Described): Shape 
 }
 /** Asked for his body, 105B says that Father Wolf is human, and describes “a father wolf who”. Not “a man with a dog who”. */
 const BEAST =
-  /^(?:an?|the) (?:(?!of |with |and )[\w'-]+ ){0,3}(?:wolf|bear|tiger|lion|fox|jackal|dog|cat|horse|donkey|ox|bull|cow|goat|deer|rabbit|mouse|rat|monkey|elephant|snake|panther|pig|frog)(?: who\b|,|$)/i;
+  /^(?:an?|the) (?:(?!of |with |an? |the )[\w'-]+ ){0,3}(?:wolf|bear|tiger|lion|fox|jackal|dog|cat|horse|donkey|ox|bull|cow|goat|deer|rabbit|mouse|rat|monkey|elephant|snake|panther|pig|frog|bullock|beast|animal)(?: who\b|,|$)/i;
+
+/** An ox was described as the boy who brings him bread. */
+const isMixedUp = ({ shape }: Person, { body, who_in_english }: Described): boolean =>
+  (shape === 'animal' || shape === 'bird') && body === 'human' && !BEAST.test(plain(who_in_english));
 
 /** For the model. Without it, a farmer became his wife. Told that he was a man, Father Wolf was no wolf. */
 const HE_OR_SHE: Partial<Record<Shape, string>> = {
@@ -147,6 +158,8 @@ const HE_OR_SHE: Partial<Record<Shape, string>> = {
   girl: 'she',
   woman: 'she',
   old_woman: 'she',
+  animal: 'an animal',
+  bird: 'a bird',
 };
 
 /** In percent of the stage, as in guests.json. A mouse that talks has to be seen. */
