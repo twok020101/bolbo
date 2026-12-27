@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import type { Block, Book, Spot } from '../../shared/book.ts';
+import type { Block, Book } from '../../shared/book.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import { type Aloud, type AloudState, newAloud, type Said } from '../book/aloud.ts';
 import { type Box, boxesOf, paintSpoken } from '../book/bands.ts';
 import { after } from '../book/leaves.ts';
+import type { Point } from '../book/taken.ts';
 import { unlock } from '../stage/player.ts';
 import type { usePages } from './pages.ts';
 
@@ -59,7 +60,7 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
     [book, chapter, lang],
   );
 
-  const from = (spot: Spot) => {
+  const from = (point: Point) => {
     if (!isLanguage(lang)) return;
     unlock();
     clear();
@@ -72,7 +73,7 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
       end: (last) => latest.current.pages.follow(after(last)),
     });
     aloud.current.setPace(pace);
-    aloud.current.from(spot);
+    aloud.current.from(point);
   };
 
   return {
@@ -86,7 +87,7 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
     start() {
       if (state && pages.isHeard()) return aloud.current?.goOn();
       const [first] = pages.spots();
-      if (first) from(first);
+      if (first) from([...first, 0]);
     },
     nextPace() {
       const next = PACES[(PACES.indexOf(pace) + 1) % PACES.length] ?? 1;

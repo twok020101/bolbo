@@ -102,6 +102,64 @@ test('a tap on a word stops the voice, and it can read on from there', async ({ 
   expect(Number(asked[0]?.split('.')[0])).toBe(2);
 });
 
+test('it reads on from the word itself, not from where its sentence begins', async ({ page }) => {
+  await open(page, 'alice/101');
+  const box = await page.locator('[data-b="0"] [data-s="0"]').first().boundingBox();
+  if (!box) throw new Error('No sentence');
+  // In the third line of the first sentence.
+  const at = { x: box.x + 60, y: box.y + box.height * 0.6 };
+  await page.touchscreen.tap(at.x, at.y);
+  const first = page.evaluate(
+    () =>
+      new Promise<DOMRect>((done) => {
+        const layer = document.querySelector('.b-book > .b-leaves > .b-spoken');
+        if (!layer) return;
+        new MutationObserver((_, all) => {
+          const word = layer.querySelector('[data-colour="saying"]');
+          if (!word) return;
+          all.disconnect();
+          done(word.getBoundingClientRect().toJSON());
+        }).observe(layer, { childList: true });
+      }),
+  );
+  await button(page, say.fromHere).click();
+  const { left, right, top, bottom } = await first;
+  expect(left).toBeLessThanOrEqual(at.x);
+  expect(right).toBeGreaterThanOrEqual(at.x);
+  expect(top).toBeLessThanOrEqual(at.y);
+  expect(bottom).toBeGreaterThanOrEqual(at.y);
+});
+
+test('stopped while the phone was locked, it shows the word where it stopped', async ({ page }) => {
+  await page.addInitScript(() => {
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      addEventListener('call', () => this.pause(), { once: true });
+      return play.call(this);
+    };
+  });
+  await open(page, 'alice/101');
+  await button(page, say.listen).click();
+  await expect(saying(page)).toHaveCount(1);
+  const place = () => saying(page).getAttribute('style');
+  await page.evaluate(() => {
+    // Nothing is drawn while the phone is locked, and the sound goes on.
+    window.requestAnimationFrame = () => 0;
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+  });
+  await page.waitForTimeout(300);
+  const before = await place();
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => dispatchEvent(new Event('call')));
+  expect(await place()).toBe(before);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(button(page, say.listen)).toBeVisible();
+  expect(await place()).not.toBe(before);
+});
+
 test('a page in another language has a voice too, and another one when the language changes', async ({
   page,
 }) => {
