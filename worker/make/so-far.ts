@@ -7,6 +7,7 @@ import type { Bindings, Person } from '../env.ts';
 import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { priceFor } from '../paid/index.ts';
+import { MODELS } from '../paid/sarvam.ts';
 import { spoken } from '../prompts/recall.ts';
 import { inOneText, type SoFar, whatHappened } from '../prompts/so-far.ts';
 import { Refused } from '../refused.ts';
@@ -25,8 +26,8 @@ import { askAbout, check, kindOf, startOf } from './tellable.ts';
  * anything away. Everyone who stopped at the same paragraph gets the same.
  */
 
-/** The one for talks was more exact about who did what. */
-const TELLERS = ['sarvam-105b-conversations', 'sarvam-105b'] as const;
+/** Tried on both: 105B mixed up fewer people in English, and the one for talks wrote better in other languages. */
+const tellersIn = (lang: Language) => (lang === 'en' ? MODELS : MODELS.toReversed());
 
 /** Raised when the question changes. */
 const EDITION = 1;
@@ -112,7 +113,7 @@ export async function soFar(
     async () => (await readBookFile(MEDIA, book.id, name)) as SoFar | null,
     async (answer) => (await saveBookFile(MEDIA, book.id, name, answer)) as SoFar,
     priceFor(text.length, question.tokens),
-    TELLERS,
+    tellersIn(lang),
   );
   const says = withQuotes(inOwnLetters(lang, spoken(inOneText(told))));
   const speaker = voiceFor(book.id, lang);
