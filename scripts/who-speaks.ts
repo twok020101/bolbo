@@ -14,12 +14,23 @@ import { readBook } from './book-files.ts';
 import { keyOf } from './looks.ts';
 
 /** What the books call them too. */
-const ALSO: Record<string, string> = {
-  'White Rabbit': 'Rabbit',
-  'Cheshire Cat': 'Cat',
-  'Sherlock Holmes': 'Holmes',
-  'King of Bohemia': 'King',
-  'Medical Man': 'Doctor',
+const ALSO: Record<string, string[]> = {
+  'Ant King': ['Ant-Raja', 'king of the ants'],
+  Anukul: ['master'],
+  Bishamber: ['uncle'],
+  'Cheshire Cat': ['Cat'],
+  'Cobra Nag': ['Nag'],
+  'Farmer’s Daughter': ['girl', 'daughter'],
+  'King of Bohemia': ['King'],
+  Magician: ['Punchkin'],
+  'Medical Man': ['Doctor'],
+  'Merchant’s Son': ['son of the merchant'],
+  Prince: ['Raja’s son'],
+  Raja: ['king'],
+  Rahmun: ['Cabuliwallah'],
+  'Sherlock Holmes': ['Holmes'],
+  'White Rabbit': ['Rabbit'],
+  'Young Man': ['youth'],
 };
 const VERBS =
   'said|cried|replied|asked|answered|remarked|exclaimed|thought|shouted|repeated|added|continued|began|interrupted|whispered|observed|screamed|inquired|murmured|growled|grumbled|sighed|sobbed|muttered|roared|ejaculated|pleaded|persisted|suggested|returned|went on|yelled|sang|gasped|laughed|called|says|squeaked|panted|snapped|chuckled';
@@ -34,15 +45,15 @@ type Talk = { block: number; speech: Piece[]; told: (string | undefined)[]; mode
 /** What the words around a piece of speech say about who it is. Undefined when they don't. */
 function toldBy(text: string, [from, to]: Piece, cast: Cast): string | undefined {
   const names = Object.entries(cast).flatMap(([name, { hindi }]) =>
-    [name, ALSO[name], hindi].filter(Boolean),
+    [name, ...(ALSO[name] ?? []), hindi].filter(Boolean),
   );
-  const any = `(?:[Tt]he |poor |old |Mr\\. )*(${names.join('|')})`;
+  const any = `(?:the |his |her |poor |old |Mr\\. )*(${names.join('|')})`;
   const before = text.slice(0, from);
   const after = text.slice(to).split('“')[0] ?? '';
   const named =
-    after.match(new RegExp(`^\\W*(?:${VERBS})(?: \\w+ly)? ${any}\\b`)) ??
-    after.match(new RegExp(`^\\W*${any} (?:\\w+ly )?(?:${VERBS})\\b`)) ??
-    before.match(new RegExp(`${any} (?:\\w+ly )?(?:${VERBS})\\b[^.!?“”]{0,80}[,:]\\s*$`)) ??
+    after.match(new RegExp(`^\\W*(?:${VERBS})(?: \\w+ly)? ${any}\\b`, 'i')) ??
+    after.match(new RegExp(`^\\W*${any} (?:\\w+ly )?(?:${VERBS})\\b`, 'i')) ??
+    before.match(new RegExp(`${any} (?:\\w+ly )?(?:${VERBS})\\b[^.!?“”]{0,80}[,:]\\s*$`, 'i')) ??
     before.match(new RegExp(`^(?:[Tt]he )?(${names.join('|')})(?:जी)?(?: ने कहा| बोले| बोलीं)?\\s?—`));
   if (named?.[1]) return nameIn(named[1], cast);
   const isI = new RegExp(`^\\W*(?:(?:${VERBS}) I|I (?:${VERBS}))\\b`);
@@ -61,7 +72,9 @@ const isNamed = (name: string, answer: string) =>
 const nameIn = (answer: string, cast: Cast): string | undefined =>
   Object.keys(cast)
     .toSorted((a, b) => b.length - a.length)
-    .find((name) => [name, ALSO[name], cast[name]?.hindi].some((known) => known && isNamed(known, answer)));
+    .find((name) =>
+      [name, ...(ALSO[name] ?? []), cast[name]?.hindi].some((known) => known && isNamed(known, answer)),
+    );
 
 const whoTalks = (title: string, names: string[], text: string, count: number): LinesQuestion<string[]> => ({
   system: `These are paragraphs of the book ${title}. In each one that begins with a number in brackets, such as [3], \

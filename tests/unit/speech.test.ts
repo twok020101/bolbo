@@ -75,9 +75,10 @@ describe('who talks in our books', () => {
       import.meta.glob<Guest[]>('../../stories/*/guests.json', { eager: true, import: 'default' }),
     ).flatMap(([path, all]) => {
       const book = path.split('/')[3] ?? '';
-      const cast = CASTS[book] ?? {};
+      // The longest first: there is a prince in "princess".
+      const cast = Object.keys(CASTS[book] ?? {}).toSorted((a, b) => b.length - a.length);
       return all.flatMap(({ name, voice }) => {
-        const who = Object.keys(cast).find((known) => name.en.toLowerCase().includes(known.toLowerCase()));
+        const who = cast.find((known) => name.en.toLowerCase().includes(known.toLowerCase()));
         return who ? [{ book, who, voice }] : [];
       });
     });
