@@ -55,3 +55,20 @@ export class Finger {
     await this.touch('touchEnd');
   }
 }
+
+/** The middle of a word on the page. */
+export const middleOf = (sentence: Locator, word: string) =>
+  sentence.evaluate((element, word): [number, number] => {
+    const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const text = texts.currentNode as Text;
+      const at = text.data.indexOf(word);
+      if (at < 0) continue;
+      const range = document.createRange();
+      range.setStart(text, at);
+      range.setEnd(text, at + word.length);
+      const { x, y, width, height } = range.getBoundingClientRect();
+      return [x + width / 2, y + height / 2];
+    }
+    throw new Error(`no ${word} here`);
+  }, word);

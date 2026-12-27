@@ -56,9 +56,10 @@ export function WordCard(props: Props) {
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
   const fromHere = onListen && (
-    <button type="button" class="from-here" onClick={onListen}>
+    <button type="button" class="from-here" aria-label={read.fromHere} onClick={onListen}>
       <Icon is="listen" isFull />
-      {read.fromHere}
+      <span>{read.fromHere}</span>
+      <span class="short">{read.listen}</span>
     </button>
   );
   return (
@@ -95,9 +96,11 @@ export function WordCard(props: Props) {
 }
 
 /** Between the card and what it is about, and the room it likes to have. In pixels. */
-const [AWAY, ENOUGH] = [12, 250];
+const [AWAY, ENOUGH] = [12, 290];
 /** Of the words, at most. */
 const LINE = 50;
+/** Below the last thing on the card, at most. */
+const EDGE = 16;
 /** Between the card and the side of the page. */
 const SIDE = 8;
 
@@ -139,11 +142,30 @@ function Card({ label, taken, paper, sheet, laid, onLost, children }: CardProps)
     style.top = isBelow ? `${page.height - room}px` : 'auto';
     style.bottom = isBelow ? 'auto' : `${page.height - room}px`;
     card.current.dataset.at = isBelow ? 'below' : 'above';
+    card.current.toggleAttribute('data-tight', room < ENOUGH);
     style.setProperty('--tip', `${Math.max(16, Math.min(width - 16, middle - from))}px`);
   }, [taken, laid]);
+
+  // Nothing else on a phone shows that a card goes on.
+  const inside = useRef<HTMLDivElement>(null);
+  const [isMore, setMore] = useState(false);
+  const look = () => {
+    const { scrollHeight = 0, scrollTop = 0, clientHeight = 0 } = inside.current ?? {};
+    setMore(scrollHeight - scrollTop - clientHeight > EDGE);
+  };
+  useLayoutEffect(look, [taken, laid]);
+  useEffect(() => {
+    if (!inside.current) return;
+    const watcher = new MutationObserver(look);
+    watcher.observe(inside.current, { childList: true, characterData: true, subtree: true });
+    return () => watcher.disconnect();
+  }, []);
   return (
     <aside class="b-card-word" ref={card} aria-label={label}>
-      <div class="inside">{children}</div>
+      <div class="inside" ref={inside} onScroll={look}>
+        {children}
+      </div>
+      {isMore && <span class="more" />}
     </aside>
   );
 }
@@ -176,20 +198,23 @@ function Meaning({ word, children, ...asked }: MeaningProps) {
       <InLanguage key={own} {...asked} word={word} to={own} onFound={() => setKnown(true)} />
       {isKnown && (
         <div class="also">
-          <select
-            aria-label={read.also}
-            value={second ?? ''}
-            onChange={({ currentTarget: { value } }) => setAlso(isLanguage(value) ? value : undefined)}
-          >
-            <option value="">{second ? '–' : read.also}</option>
-            {(Object.keys(LANGUAGES) as Language[])
-              .filter((lang) => lang !== own)
-              .map((lang) => (
-                <option key={lang} value={lang} lang={lang}>
-                  {LANGUAGES[lang].own}
-                </option>
-              ))}
-          </select>
+          <label>
+            <span lang={second}>{second ? LANGUAGES[second].own : read.also}</span>
+            <select
+              aria-label={read.also}
+              value={second ?? ''}
+              onChange={({ currentTarget: { value } }) => setAlso(isLanguage(value) ? value : undefined)}
+            >
+              <option value="">{second ? '–' : read.also}</option>
+              {(Object.keys(LANGUAGES) as Language[])
+                .filter((lang) => lang !== own)
+                .map((lang) => (
+                  <option key={lang} value={lang} lang={lang}>
+                    {LANGUAGES[lang].own}
+                  </option>
+                ))}
+            </select>
+          </label>
           {second && <InLanguage key={second} {...asked} word={word} to={second} />}
         </div>
       )}

@@ -73,17 +73,37 @@ test('it rests, and goes on from the same word, as fast as they like', async ({ 
   await expect(saying(page)).toHaveCount(0);
 });
 
-test('everyone in the story has a voice, and their name stands below while they talk', async ({ page }) => {
-  await listenIn(page);
-  await open(page, 'shatranj-ke-khiladi/104');
-  const who = page.locator('.b-listen .who');
-  await button(page, say.listen).click();
-  await expect(saying(page)).toHaveCount(1);
-  // First the narrator, who needs no name.
-  await expect(who).toHaveCount(0);
-  await expect(who).toHaveText('Mirza', { timeout: 15_000 });
-  await expect(who).toHaveText('Meer', { timeout: 15_000 });
-});
+/** Where everything else on the line below the page begins. A name must not move it. */
+const besideWho = (page: Page) =>
+  page
+    .locator('.b-foot')
+    .evaluate((foot) =>
+      [...foot.querySelectorAll('button, [role="status"]')].flatMap((part) =>
+        part.checkVisibility({ visibilityProperty: true }) ? part.getBoundingClientRect().x : [],
+      ),
+    );
+
+for (const [where, width, height] of [
+  ['a phone', 412, 839],
+  ['a phone on its side', 734, 330],
+  ['a laptop', 1280, 800],
+] as const)
+  test(`everyone in the story has a voice, and their name stands below while they talk: ${where}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await listenIn(page);
+    await open(page, 'shatranj-ke-khiladi/104');
+    const who = page.locator('.b-listen .who');
+    await button(page, say.listen).click();
+    await expect(saying(page)).toHaveCount(1);
+    // First the narrator, who needs no name.
+    await expect(who).toHaveCount(0);
+    const left = await besideWho(page);
+    await expect(who).toHaveText('Mirza', { timeout: 15_000 });
+    expect(await besideWho(page)).toEqual(left);
+    await expect(who).toHaveText('Meer', { timeout: 15_000 });
+  });
 
 test('someone who turns to another page can look around, and listen from there', async ({ page }) => {
   await open(page, 'alice/101');

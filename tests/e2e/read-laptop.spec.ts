@@ -1,5 +1,6 @@
 import { words } from '../../web/words.ts';
-import { devices, expect, type Locator, type Page, test } from './test.ts';
+import { middleOf } from './hands.ts';
+import { devices, expect, type Page, test } from './test.ts';
 
 /** An open book with a mouse and room for two pages. */
 
@@ -22,23 +23,6 @@ async function open(page: Page, path: string, hint = 'seen') {
   await expect(page.getByRole('heading').first()).toBeFocused();
   await page.evaluate(() => document.fonts.ready);
 }
-
-/** The middle of a word on the page. */
-const middleOf = (sentence: Locator, word: string) =>
-  sentence.evaluate((element, word): [number, number] => {
-    const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    while (texts.nextNode()) {
-      const text = texts.currentNode as Text;
-      const at = text.data.indexOf(word);
-      if (at < 0) continue;
-      const range = document.createRange();
-      range.setStart(text, at);
-      range.setEnd(text, at + word.length);
-      const { x, y, width, height } = range.getBoundingClientRect();
-      return [x + width / 2, y + height / 2];
-    }
-    throw new Error(`no ${word} here`);
-  }, word);
 
 const isStill = (page: Page) => expect(page.locator('.b-flip')).toHaveCount(0);
 

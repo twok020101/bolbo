@@ -27,7 +27,7 @@ const BROTHERS: Cast = {
 
 export const CASTS: Record<string, Cast> = {
   alice: {
-    Alice: { is: 'woman', hindi: 'ऐलिस', voices: { en: 'nupur_en_kids', hi: 'chhavi_hi_kids' } },
+    Alice: { is: 'woman', hindi: 'एलिस', voices: { en: 'nupur_en_kids', hi: 'chhavi_hi_kids' } },
     'White Rabbit': {
       is: 'man',
       hindi: 'सफ़ेद ख़रगोश',

@@ -53,8 +53,15 @@
     opacity: 0.25;
   }
 }
+/* A name comes and goes in the middle of a paragraph, and nothing beside it moves. */
+.b-listen:has(.pace) {
+  flex: 0 0 340px;
+}
 /* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
-@container (max-width: 460px) {
+@container (max-width: 899px) or (max-height: 440px) {
+  .b-listen:has(.pace) {
+    flex: 0 1 auto;
+  }
   .b-listen:has(.pace) ~ [role="status"] {
     position: absolute;
     visibility: hidden;
