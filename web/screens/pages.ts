@@ -179,7 +179,17 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     // The book's typeface is only asked for once there are words, and comes after them. Safari doesn't say when.
     const watcher = new ResizeObserver(() => leaves.current?.isStale() && lay());
     for (const element of [scroller.current, ...sheet.current.children]) watcher.observe(element);
-    return () => watcher.disconnect();
+    // The lines may stay where they were with it, but its letters are not as high, and neither is what is behind them.
+    let isHere = true;
+    const { fontFamily } = getComputedStyle(sheet.current);
+    document.fonts.load(`20px ${fontFamily}`, sheet.current.textContent.slice(0, 200)).then(
+      (loaded) => isHere && loaded.length > 0 && setLaid((count) => count + 1),
+      () => undefined, // without a connection the phone's own letters stay
+    );
+    return () => {
+      isHere = false;
+      watcher.disconnect();
+    };
   }, [blocks, lang, size]);
 
   /** Any place in the book. */

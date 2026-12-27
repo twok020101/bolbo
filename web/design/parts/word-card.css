@@ -160,4 +160,12 @@
   .b-card-word .meaning strong {
     font-size: 21px;
   }
+  /* What it means stands beside the word, and the button after both. */
+  .b-card-word .meaning .top {
+    display: contents;
+  }
+  .b-card-word .from-here {
+    order: 1;
+    margin-left: auto;
+  }
 }

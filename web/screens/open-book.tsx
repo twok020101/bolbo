@@ -322,7 +322,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                   (() =>
                     consent.first(() => {
                       clear();
-                      voice.from(spotOf(taken.stretch.from));
+                      voice.from(taken.stretch.from);
                     }))
                 }
                 first={consent.first}
