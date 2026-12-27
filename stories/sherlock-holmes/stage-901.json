@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "man-low",
+        "id": "p2",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,127 +23,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "old_man_b-stand",
-        "x": 66,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Colonel", "Openshaw", "कर्नल", "ओपनशॉ"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-newspapers",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["newspapers"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_2": [
-      {
         "id": "p1",
         "picture": "man-stand",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p22",
-        "picture": "man_b-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Henry", "Baker", "हेनरी", "बेकर"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-books",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["books"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_3": [
-      {
-        "id": "p28",
-        "picture": "man-stand",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -161,8 +43,126 @@
       },
       {
         "id": "thing",
+        "picture": "thing-newspapers",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["newspapers"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p2",
+        "picture": "man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p25",
+        "picture": "man-stand",
+        "x": 60,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Hatherley", "हैदरली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-books",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["books"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p25",
+        "picture": "man-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p2",
+        "picture": "man_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Watson", "वॉटसन"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
         "picture": "thing-card",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -179,8 +179,8 @@
     ],
     "scene_4": [
       {
-        "id": "p1",
-        "picture": "man-low",
+        "id": "p2",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -200,9 +200,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-handkerchief",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -238,8 +238,8 @@
     ],
     "scene_5": [
       {
-        "id": "p1",
-        "picture": "man-act",
+        "id": "p2",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -259,9 +259,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -280,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-cab",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,10 +296,69 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Watson", "वॉटसन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
       "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p25",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Hatherley", "हैदरली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
       "h": 56,

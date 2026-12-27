@@ -3,23 +3,29 @@
     "hi": "“What can I do?”",
     "en": "“What can I do?”"
   },
+  "soFar": {
+    "hi": "होम्स सारी रात बैठा सोचता रहा। फिर वह गीला स्पंज लेकर जेल गया, भिखारी बून का चेहरा पोंछा, और मैल के नीचे से नेविल सेंट क्लेयर निकला।",
+    "en": "Holmes sat up all night and smoked. Then he took a wet sponge to prison, washed the face of the beggar Boone, and under the dirt was Neville St. Clair."
+  },
   "start": {
     "en": "So there’s this guy who stays up all night…",
     "hi": "तो एक आदमी है जो पूरी रात जागता रहा…"
   },
   "question": {
-    "en": "What object did you use to cover your face as a kid?",
-    "hi": "आप बचपन में अपना चेहरा छिपाने के लिए कौन सी चीज़ इस्तेमाल करते थे?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Neville St. Clair",
-    "नेविल सेंट क्लेयर",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
+    "Bradstreet",
+    "ब्रैडस्ट्रीट",
     "Hugh Boone",
-    "ह्यूग बून"
+    "ह्यूग बून",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर"
   ],
   "scenes": [
     {

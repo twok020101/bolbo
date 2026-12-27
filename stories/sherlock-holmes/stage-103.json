@@ -2,9 +2,9 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 2,
+        "id": "p2",
+        "picture": "man_b-stand",
+        "x": 10,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -23,30 +23,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
-        "picture": "woman_c-stand",
-        "x": 66,
-        "y": 18,
-        "h": 53,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Briony", "Lodge", "ब्रायोनी", "लॉज"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-fire",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["fire"],
         "by": 2.4,
@@ -71,26 +52,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p3",
-        "picture": "woman-stand",
-        "x": 66,
+        "id": "p2",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Irene", "Adler", "आइरीन", "एडलर"],
+        "on": ["Watson", "वॉटसन"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +84,7 @@
       {
         "id": "thing",
         "picture": "thing-pockets",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -141,15 +122,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
-        "picture": "woman_c-stand",
-        "x": 66,
+        "id": "p2",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Briony", "Lodge", "ब्रायोनी", "लॉज"],
+        "on": ["Watson", "वॉटसन"],
         "by": 1.2,
         "acts": [
           {
@@ -162,7 +143,7 @@
       {
         "id": "thing",
         "picture": "thing-windows",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -189,11 +170,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
@@ -202,7 +183,7 @@
       {
         "id": "p3",
         "picture": "woman-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -221,7 +202,7 @@
       {
         "id": "thing",
         "picture": "thing-watch",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -238,11 +219,11 @@
     ],
     "scene_5": [
       {
-        "id": "p6",
-        "picture": "woman_c-stand",
+        "id": "p37",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -261,7 +242,7 @@
       {
         "id": "p3",
         "picture": "woman-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -280,7 +261,7 @@
       {
         "id": "thing",
         "picture": "thing-cab",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,10 +277,88 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Watson", "वॉटसन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
       "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p3",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Irene", "Adler", "आइरीन", "एडलर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p37",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Godfrey", "Norton", "गॉडफ़्री", "नॉर्टन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -308,11 +367,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "nod",
+          "move": "lean",
           "by": 2
         },
         {
-          "move": "lean",
+          "move": "wag",
           "by": 5
         }
       ],

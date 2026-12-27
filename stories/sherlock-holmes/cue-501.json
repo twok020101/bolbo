@@ -3,15 +3,28 @@
     "hi": "With a boy’s curiosity I have peeped through the keyhole, but I was never able to see more than such a collection of old trunks and bundles as would be expected in such a room.",
     "en": "With a boy’s curiosity I have peeped through the keyhole, but I was never able to see more than such a collection of old trunks and bundles as would be expected in such a room."
   },
+  "soFar": {
+    "hi": "तूफ़ानी रात में नौजवान जॉन ओपनशॉ होम्स के पास आया। वह अपने चाचा इलायस की कहानी सुनाता है, जो अमेरिका से अमीर होकर लौटे और अकेले, डरे हुए रहते थे।",
+    "en": "On a stormy night young John Openshaw came to Holmes. He tells of his uncle Elias, who came back from America rich, and lived alone and afraid."
+  },
   "start": {
     "en": "So there’s this guy, and he’s telling…",
     "hi": "तो एक आदमी है, जो अपने परिवार की…"
   },
   "question": {
-    "en": "What old object did you find hidden in your house?",
-    "hi": "आप के घर में छिपी कौन सी पुरानी चीज़ आपको मिली थी?"
+    "en": "What do you love to eat when it rains?",
+    "hi": "बारिश में आपको क्या खाना अच्छा लगता है?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "John Openshaw", "जॉन ओपनशॉ"],
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "John Openshaw",
+    "जॉन ओपनशॉ",
+    "Elias Openshaw",
+    "इलायस ओपनशॉ"
+  ],
   "scenes": [
     {
       "id": "scene_1",

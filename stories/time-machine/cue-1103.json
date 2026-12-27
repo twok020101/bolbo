@@ -3,15 +3,19 @@
     "hi": "They had never impressed me as being very strong, and I hoped to find my bar of iron not altogether inadequate for the work.",
     "en": "They had never impressed me as being very strong, and I hoped to find my bar of iron not altogether inadequate for the work."
   },
+  "soFar": {
+    "hi": "अब उसके पास माचिस है, जलने वाला कपूर है और लोहे का डंडा भी। कल वह सफ़ेद मूर्ति खोलना चाहता है, पर उससे पहले रात है।",
+    "en": "Now he has matches, camphor that burns well, and an iron bar. Tomorrow he wants to open the White Sphinx, but first comes the night."
+  },
   "start": {
     "en": "So there’s this guy exploring a strange place and…",
     "hi": "तो एक आदमी एक अजीब जगह में घूम रहा है और…"
   },
   "question": {
-    "en": "What object did you find in your own old school bag?",
-    "hi": "आप ने अपने पुराने स्कूल बैग में कौन सी चीज़ पाई थी?"
+    "en": "What did you once find in an old bag or pocket?",
+    "hi": "किसी पुराने बैग या जेब में आपको अचानक क्या मिला था?"
   },
-  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

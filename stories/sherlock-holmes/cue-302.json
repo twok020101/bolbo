@@ -3,15 +3,21 @@
     "hi": "“It missed him, then?”",
     "en": "“It missed him, then?”"
   },
+  "soFar": {
+    "hi": "एंजेल उसे एक नाच में मिला, जब सौतेला पिता बाहर था। वह अपना नाम भी टाइप करता था, काला चश्मा पहनता था और धीमे बोलता था। जल्द ही शादी का दिन तय हो गया।",
+    "en": "She met Mr. Angel at a ball while her stepfather was away. He typed even his name, wore dark glasses and spoke very softly. Soon the wedding day was set."
+  },
   "start": {
     "en": "So there’s this young lady who comes to…",
-    "hi": "तो एक जवान लड़की है जो आती है…"
+    "hi": "तो एक लड़की है जो आती है…"
   },
   "question": {
-    "en": "What old object did you find in your school bag?",
-    "hi": "आपने अपने स्कूल बैग में कौन सी पुरानी चीज़ पाई थी?"
+    "en": "What do you wear when you want to look your best?",
+    "hi": "सबसे अच्छा दिखना हो, तो आप क्या पहनते हैं?"
   },
   "names": [
+    "Miss Sutherland",
+    "मिस सदरलैंड",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Hosmer Angel",
@@ -19,9 +25,7 @@
     "James Windibank",
     "जेम्स विंडिबैंक",
     "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Miss Sutherland",
-    "मिस सदरलैंड"
+    "डॉक्टर वॉटसन"
   ],
   "scenes": [
     {

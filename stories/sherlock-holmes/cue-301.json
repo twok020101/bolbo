@@ -3,25 +3,29 @@
     "hi": "“They got £ 4700 for the goodwill and interest, which wasn’t near as much as father could have got if he had been alive.”",
     "en": "“They got £ 4700 for the goodwill and interest, which wasn’t near as much as father could have got if he had been alive.”"
   },
+  "soFar": {
+    "hi": "मिस सदरलैंड मदद के लिए होम्स के पास आई है। जिससे उसकी शादी होनी थी, वह होसमेर एंजेल ग़ायब हो गया है, और उसका सौतेला पिता कुछ नहीं करता।",
+    "en": "Miss Sutherland has come to Holmes for help. The man she wanted to marry, Mr. Hosmer Angel, has disappeared, and her stepfather does nothing about it."
+  },
   "start": {
     "en": "So there’s this guy, and he’s talking to…",
     "hi": "तो एक आदमी है, जो अपने दोस्त के साथ…"
   },
   "question": {
-    "en": "What old object did you hide from your parents?",
-    "hi": "आप ने अपने माता-पिता से कौन सी पुरानी चीज़ छुपाई थी?"
+    "en": "Which thing in your home says the most about you?",
+    "hi": "आपके घर की कौन-सी चीज़ आपके बारे में सबसे ज़्यादा बताती है?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "James Windibank",
-    "जेम्स विंडिबैंक",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
     "Miss Sutherland",
     "मिस सदरलैंड",
-    "Miss Mary",
-    "मिस मैरी",
-    "Irene Adler",
-    "आइरीन एडलर"
+    "James Windibank",
+    "जेम्स विंडिबैंक",
+    "Hosmer Angel",
+    "होसमेर एंजेल"
   ],
   "scenes": [
     {

@@ -3,15 +3,19 @@
     "hi": "“That’s enough about lessons,” the Gryphon interrupted in a very decided tone: “tell her something about the games now.”",
     "en": "“That’s enough about lessons,” the Gryphon interrupted in a very decided tone: “tell her something about the games now.”"
   },
+  "soFar": {
+    "hi": "मॉक टर्टल ने समंदर के अपने स्कूल के बारे में बताया, जहाँ पढ़ाई हर दिन छोटी होती जाती थी। अब वह और ग्रिफ़िन वहाँ के खेलों की बात करना चाहते हैं।",
+    "en": "The Mock Turtle told of his school in the sea, where lessons got shorter every day. Now he and the Gryphon want to talk about the games there."
+  },
   "start": {
-    "en": "So there was this funny sea school…",
-    "hi": "तो एक अजीब सी समंदर की स्कूल थी…"
+    "en": "So there was this funny school under the sea…",
+    "hi": "तो समंदर के अंदर एक अजीब सा स्कूल था…"
   },
   "question": {
-    "en": "What object did you hide to avoid a strict teacher?",
-    "hi": "आप ने किसी सख्त टीचर से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What was in your school bag, apart from books?",
+    "hi": "किताबों के अलावा आपके स्कूल के बैग में क्या रहता था?"
   },
-  "names": ["Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Gryphon", "ग्रिफ़िन", "Tortoise", "कछुआ"],
+  "names": ["Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Gryphon", "ग्रिफ़िन"],
   "scenes": [
     {
       "id": "scene_1",

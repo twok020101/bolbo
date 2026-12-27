@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p18",
-        "picture": "old_man_b-low",
-        "x": 2,
+        "id": "p25",
+        "picture": "man-low",
+        "x": 10,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,30 +23,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-lamp",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["lamp"],
         "by": 2.4,
@@ -61,11 +42,11 @@
     ],
     "scene_2": [
       {
-        "id": "p1",
-        "picture": "man-act",
-        "x": 10,
+        "id": "p48",
+        "picture": "woman_c-act",
+        "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,11 +63,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p25",
+        "picture": "man-stand",
+        "x": 60,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Hatherley", "हैदरली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-candle",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["candle"],
         "by": 2.4,
@@ -101,7 +101,7 @@
     ],
     "scene_3": [
       {
-        "id": "p27",
+        "id": "p24",
         "picture": "man_c-act",
         "x": 2,
         "y": 18,
@@ -122,15 +122,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+        "on": ["Hatherley", "हैदरली"],
         "by": 1.2,
         "acts": [
           {
@@ -143,7 +143,7 @@
       {
         "id": "thing",
         "picture": "thing-lantern",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -160,7 +160,7 @@
     ],
     "scene_4": [
       {
-        "id": "p1",
+        "id": "p25",
         "picture": "man-stand",
         "x": 10,
         "y": 18,
@@ -200,7 +200,7 @@
     ],
     "scene_5": [
       {
-        "id": "p1",
+        "id": "p25",
         "picture": "man-low",
         "x": 2,
         "y": 18,
@@ -221,15 +221,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "old_man_b-stand",
-        "x": 66,
+        "id": "p1",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Colonel", "Openshaw", "कर्नल", "ओपनशॉ"],
+        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
         "by": 1.2,
         "acts": [
           {
@@ -242,7 +242,7 @@
       {
         "id": "thing",
         "picture": "thing-book",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -258,13 +258,91 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p25",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Hatherley", "हैदरली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p48",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Elise", "एलीज़"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p24",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Lysander", "Stark", "लायसैंडर", "स्टार्क"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p18",
-      "picture": "old_man_b-stand",
+      "id": "p25",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p14",
-        "picture": "girl-act",
+        "id": "p1",
+        "picture": "man-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p10",
+        "picture": "girl-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Morlocks", "मोरलॉक"],
+        "on": ["Weena", "वीना"],
         "by": 1.2,
         "acts": [
           {
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-river",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,11 +61,11 @@
     ],
     "scene_2": [
       {
-        "id": "p14",
-        "picture": "girl-stand",
+        "id": "p1",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p10",
+        "picture": "girl-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Morlocks", "मोरलॉक"],
+        "on": ["Weena", "वीना"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-turf",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -120,11 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "p14",
-        "picture": "girl-stand",
-        "x": 10,
+        "id": "p1",
+        "picture": "man-stand",
+        "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,11 +141,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p10",
+        "picture": "girl-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Weena", "वीना"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-jacket",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["jacket", "जैकेट", "jacket"],
         "by": 2.4,
@@ -160,7 +179,7 @@
     ],
     "scene_4": [
       {
-        "id": "p16",
+        "id": "p1",
         "picture": "man-low",
         "x": 2,
         "y": 18,
@@ -181,9 +200,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
+        "id": "p10",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -202,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-star",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -218,13 +237,72 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
     {
-      "id": "p14",
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
       "picture": "girl-stand",
-      "x": 4,
+      "x": 60,
       "y": 18,
       "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Weena", "वीना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p11",
+      "picture": "old_man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Morlocks", "मोरलॉक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 4,
+      "y": 18,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

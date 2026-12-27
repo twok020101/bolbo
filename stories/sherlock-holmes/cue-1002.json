@@ -3,25 +3,29 @@
     "hi": "“Some of the general public were present, then?”",
     "en": "“Some of the general public were present, then?”"
   },
+  "soFar": {
+    "hi": "लॉर्ड सेंट साइमन कहता है कि दुल्हन गिरजाघर तक ख़ुश थी। वहाँ उसके फूल गिरे, एक आदमी ने उठाकर दिए, और फिर वह बदल गई।",
+    "en": "Lord St. Simon says that his bride was cheerful until the church. There she dropped her flowers, a gentleman gave them back, and then she was changed."
+  },
   "start": {
     "en": "So there’s this lord who just got married, and…",
     "hi": "तो एक अमीर आदमी है जिसकी अभी शादी हुई है, और…"
   },
   "question": {
-    "en": "What object did you look for when you lost something at home?",
-    "hi": "आप घर पर कोई चीज़ खोने पर क्या ढूँढते थे?"
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
   },
   "names": [
     "Lord St. Simon",
     "लॉर्ड सेंट साइमन",
+    "Hatty Doran",
+    "हैटी डोरन",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Aloysius Doran",
-    "एलॉयसियस डोरन",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "King of Bohemia",
-    "बोहेमिया का राजा"
+    "Aloysius Doran",
+    "एलॉयसियस डोरन"
   ],
   "scenes": [
     {

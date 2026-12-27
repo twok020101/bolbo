@@ -3,15 +3,30 @@
     "hi": "“If you will have the goodness to touch the bell, Doctor, we will begin another investigation, in which, also a bird will be the chief feature.”",
     "en": "“If you will have the goodness to touch the bell, Doctor, we will begin another investigation, in which, also a bird will be the chief feature.”"
   },
+  "soFar": {
+    "hi": "राइडर ने पत्थर चुराया, इल्ज़ाम नलसाज़ पर डाला और उसे ग़लत हंस में छिपा दिया। वह इतना रोया कि होम्स ने उसे जाने दिया। आख़िर क्रिसमस जो है।",
+    "en": "Ryder stole the stone, let the plumber take the blame and hid it in the wrong goose. He cried so much that Holmes let him run. It is Christmas, after all."
+  },
   "start": {
-    "en": "So there was this kid who did something…",
-    "hi": "तो एक बच्चा था जिसने कुछ किया…"
+    "en": "So there was this man who had done something…",
+    "hi": "तो एक आदमी था जिसने कुछ कर दिया था…"
   },
   "question": {
-    "en": "What object did you hide to blame a friend?",
-    "hi": "आपने किसी दोस्त को फंसाने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Horner", "हॉर्नर", "Dr. Watson", "डॉक्टर वॉटसन"],
+  "names": [
+    "James Ryder",
+    "जेम्स राइडर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Horner",
+    "हॉर्नर",
+    "Breckinridge",
+    "ब्रेकिनरिज",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन"
+  ],
   "scenes": [
     {
       "id": "scene_1",

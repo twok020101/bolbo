@@ -3,13 +3,17 @@
     "hi": "But then, where could it be?",
     "en": "But then, where could it be?"
   },
+  "soFar": {
+    "hi": "चाँदनी में उसने नीचे घास की ओर देखा, और टाइम मशीन ग़ायब थी। किसी ने उसे हटाया होगा, क्योंकि हैंडल के बिना वह समय में जा नहीं सकती।",
+    "en": "In the moonlight he looked down at the lawn, and the time machine was gone. Someone must have moved it, but it cannot have left without its levers."
+  },
   "start": {
     "en": "So there’s this guy in the moonlight, and he’s looking for his…",
     "hi": "तो एक आदमी है जो चांद की रोशनी में अपने…"
   },
   "question": {
-    "en": "What was the first thing you looked for when you lost your keys?",
-    "hi": "जब आप अपनी कोई कीमती चीज़ खो देते हैं, तो आप सबसे पहले क्या ढूँढते हैं?"
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
   },
   "names": ["Time Traveller", "समय यात्री"],
   "scenes": [

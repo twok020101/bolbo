@@ -3,15 +3,19 @@
     "hi": "And very little doses I found they were before long, for I never met people more indolent or more easily fatigued.",
     "en": "And very little doses I found they were before long, for I never met people more indolent or more easily fatigued."
   },
+  "soFar": {
+    "hi": "उसने छोटे लोगों के साथ फल खाए और उनके शब्द सीखने लगा। पर वे बच्चों जैसे हैं: कुछ ही मिनटों में सिखाते-सिखाते थक जाते हैं।",
+    "en": "He ate fruit with the little people and began to learn their words. But they are like children: after a few minutes they are tired of teaching him."
+  },
   "start": {
     "en": "So this is how it went…",
     "hi": "तो हुआ यूँ कि…"
   },
   "question": {
-    "en": "What object did you look at when you first entered a new room?",
-    "hi": "आप किसी नई जगह में पहली बार घुसते समय किस चीज़ को देखते थे?"
+    "en": "What do you offer a guest first?",
+    "hi": "मेहमान के आते ही आप सबसे पहले क्या पेश करते हैं?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

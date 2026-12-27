@@ -3,15 +3,19 @@
     "hi": "Imagine her surprise, when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”",
     "en": "Imagine her surprise, when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”"
   },
+  "soFar": {
+    "hi": "हैटर और रसोइया को कुछ काम का पता नहीं था। एलिस फिर बड़ी होने लगी है, और अब जिस गवाह का नाम पुकारा गया, वह ख़ुद एलिस है।",
+    "en": "The Hatter and the cook knew nothing useful. Alice has begun to grow again, and the next witness who is called is Alice herself."
+  },
   "start": {
     "en": "So there’s this court scene where everyone is…",
     "hi": "तो इस कोर्ट वाले सीन में सब लोग…"
   },
   "question": {
-    "en": "What object did you hide when you were scared of getting scolded?",
-    "hi": "जब आप डांट से डरते थे, तो आपने कौन सी चीज़ छुपाई थी?"
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
   },
-  "names": ["Hatter", "हैटर", "King", "किंग", "Dormouse", "डॉर्मूस", "Alice", "एलिस", "Queen", "रानी"],
+  "names": ["Alice", "एलिस", "Dormouse", "डॉर्मूस", "Hatter", "हैटर", "King", "राजा", "Cook", "रसोइया"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,15 +3,19 @@
     "hi": "“I am so very tired of being all alone here!”",
     "en": "“I am so very tired of being all alone here!”"
   },
+  "soFar": {
+    "hi": "केक खाकर एलिस कमरे से भी लंबी हो गई और इतना रोई कि आँसुओं का तालाब बन गया। अब उसके हाथ में ख़रगोश का पंखा है, और उसे समझ नहीं आता कि वह कौन है।",
+    "en": "The cake made Alice taller than a room, and she cried a whole pool of tears. Now she holds the White Rabbit’s fan and no longer knows who she is."
+  },
   "start": {
     "en": "So there’s this girl who suddenly gets…",
     "hi": "तो एक लड़की है जो अचानक बहुत…"
   },
   "question": {
-    "en": "What was the biggest object you ever outgrew at home?",
-    "hi": "आप के घर में आप किस सबसे बड़ी चीज़ से बड़े हो गए थे?"
+    "en": "What cheers you up on a bad day?",
+    "hi": "बुरे दिन में कौन-सी चीज़ आपका मन अच्छा कर देती है?"
   },
-  "names": ["Alice", "एलिस", "Mabel", "मेबेल", "White Rabbit", "सफ़ेद ख़रगोश", "Duchess", "डचेस"],
+  "names": ["Alice", "एलिस", "White Rabbit", "सफ़ेद ख़रगोश", "Mabel", "मेबेल"],
   "scenes": [
     {
       "id": "scene_1",

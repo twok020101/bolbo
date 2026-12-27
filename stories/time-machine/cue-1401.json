@@ -3,15 +3,19 @@
     "hi": "Dozens of them seemed to be crawling here and there, in the sombre light, among the foliated sheets of intense green.",
     "en": "Dozens of them seemed to be crawling here and there, in the sombre light, among the foliated sheets of intense green."
   },
+  "soFar": {
+    "hi": "वह और भी दूर भविष्य में चला गया। एक सूने तट पर, विशाल लाल सूरज के नीचे, बड़े-बड़े केकड़े उसकी ओर रेंगे, और वह वहाँ से भी भागा।",
+    "en": "He flew on into the far future. On a dead beach under a huge red sun giant crabs crawled up to him, and he fled once more."
+  },
   "start": {
     "en": "So this guy builds this time machine, and…",
     "hi": "तो एक आदमी ने यह टाइम मशीन बनाई…"
   },
   "question": {
-    "en": "What object did you see when you were lost?",
-    "hi": "आप खो गए थे तब आपने क्या चित्र वाली चीज़ देखी थी?"
+    "en": "Which animal makes you run away?",
+    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
   },
-  "names": ["Time Traveller", "समय यात्री", "Very Young Man", "नौजवान"],
+  "names": ["Time Traveller", "समय यात्री", "Crab", "केकड़ा"],
   "scenes": [
     {
       "id": "scene_1",

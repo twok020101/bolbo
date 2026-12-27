@@ -3,25 +3,29 @@
     "hi": "“And, I say, Peterson, just buy a goose on your way back and leave it here with me, for we must have one to give to this gentleman in place of the one which your family is now devouring.”",
     "en": "“And, I say, Peterson, just buy a goose on your way back and leave it here with me, for we must have one to give to this gentleman in place of the one which your family is now devouring.”"
   },
+  "soFar": {
+    "hi": "हंस के अंदर वह नीला पत्थर मिला, जो एक अमीर महिला के यहाँ से चोरी हुआ था। एक नलसाज़ जेल में है। होम्स ने टोपी के मालिक के लिए अख़बार में सूचना दी।",
+    "en": "In the goose was the blue stone that was stolen from a countess. A plumber is in prison for it. Holmes put a notice in the papers for the owner of the hat."
+  },
   "start": {
     "en": "So there’s this detective, and he finds…",
     "hi": "तो एक जासूस है, और उसे एक…"
   },
   "question": {
-    "en": "What was the first thing you searched for when you lost your keys?",
-    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो सबसे पहले क्या ढूँढा था आप?"
+    "en": "What did you once find in an old bag or pocket?",
+    "hi": "किसी पुराने बैग या जेब में आपको अचानक क्या मिला था?"
   },
   "names": [
-    "Horner",
-    "हॉर्नर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
     "Peterson",
     "पीटरसन",
+    "Horner",
+    "हॉर्नर",
     "Henry Baker",
-    "हेनरी बेकर",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "हेनरी बेकर"
   ],
   "scenes": [
     {

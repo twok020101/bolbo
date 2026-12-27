@@ -121,6 +121,27 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

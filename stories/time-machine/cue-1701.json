@@ -8,10 +8,10 @@
     "hi": "तो एक आदमी है जो बहुत पीछे समय में चला गया…"
   },
   "question": {
-    "en": "What object did you find in an old box at home?",
-    "hi": "आप को घर में किसी पुराने बक्से में कौन सी चीज़ मिली थी?"
+    "en": "What can be seen in your favourite old photograph?",
+    "hi": "आपकी सबसे प्यारी पुरानी तस्वीर में क्या दिखता है?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना"],
   "scenes": [
     {
       "id": "scene_1",

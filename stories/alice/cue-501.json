@@ -3,15 +3,19 @@
     "hi": "Her chin was pressed so closely against her foot, that there was hardly room to open her mouth; but she did it at last, and managed to swallow a morsel of the lefthand bit.",
     "en": "Her chin was pressed so closely against her foot, that there was hardly room to open her mouth; but she did it at last, and managed to swallow a morsel of the lefthand bit."
   },
+  "soFar": {
+    "hi": "इल्ली ने एलिस से पूछा कि तुम कौन हो, और वह बता नहीं पाई। उसके मशरूम का एक हिस्सा उसे लंबा करता है और दूसरा छोटा।",
+    "en": "The Caterpillar asked Alice who she was, and she could not say. One side of its mushroom makes her taller, the other side smaller."
+  },
   "start": {
     "en": "So there’s this girl and a weird…",
     "hi": "तो एक लड़की है और एक अजीब…"
   },
   "question": {
-    "en": "What object did you hide to get your own way?",
-    "hi": "आप ने अपनी बात मनवाने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "Which thing in your home says the most about you?",
+    "hi": "आपके घर की कौन-सी चीज़ आपके बारे में सबसे ज़्यादा बताती है?"
   },
-  "names": ["Alice", "एलिस", "Father William", "फादर विलियम"],
+  "names": ["Caterpillar", "इल्ली", "Alice", "एलिस", "Father William", "फादर विलियम"],
   "scenes": [
     {
       "id": "scene_1",
@@ -53,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Father William recites a poem to his son about his youthful feats and then stops.",
+      "when": "Alice recites a poem about old Father William, who still stands on his head and turns somersaults.",
       "keywords": [
         "recites",
         "poem",

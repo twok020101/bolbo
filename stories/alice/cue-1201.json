@@ -3,15 +3,19 @@
     "hi": "“You must have meant some mischief, or else you’d have signed your name like an honest man.”",
     "en": "“You must have meant some mischief, or else you’d have signed your name like an honest man.”"
   },
+  "soFar": {
+    "hi": "एलिस से पूरी जूरी उलट गई, और उसने कहा कि उसे कुछ नहीं पता। फिर सफ़ेद ख़रगोश को एक काग़ज़ पर कविता मिली, और राजा उसे सबूत कहता है।",
+    "en": "Alice tipped over the whole jury and said that she knew nothing. Then the White Rabbit found a paper with a poem, and the King calls it proof."
+  },
   "start": {
     "en": "So there’s this girl in a big court…",
     "hi": "तो एक लड़की है एक बड़ी अदालत में…"
   },
   "question": {
-    "en": "What object did you see when you were lost?",
-    "hi": "जब आप खो गए थे, तो आप क्या देखते थे?"
+    "en": "What did you once fall off as a child?",
+    "hi": "बचपन में आप किस चीज़ से गिरे थे?"
   },
-  "names": ["King", "किंग", "Alice", "एलिस", "White Rabbit", "सफ़ेद ख़रगोश", "Majesty", "मजेस्टी", "Queen", "रानी"],
+  "names": ["Alice", "एलिस", "Bill", "बिल", "White Rabbit", "सफ़ेद ख़रगोश", "King", "राजा", "Queen", "रानी"],
   "scenes": [
     {
       "id": "scene_1",

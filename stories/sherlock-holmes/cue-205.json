@@ -3,23 +3,29 @@
     "hi": "Suddenly my eyes caught the glint of a light.",
     "en": "Suddenly my eyes caught the glint of a light."
   },
+  "soFar": {
+    "hi": "एक पुलिसवाले और बैंक के मालिक के साथ वे बैंक के अँधेरे तहख़ाने में, सोने की पेटियों के बीच बैठे हैं। चोर किसी भी पल आ सकते हैं।",
+    "en": "With a policeman and a bank director they are sitting in the dark cellar of a bank, among boxes of gold. The thieves must come any minute."
+  },
   "start": {
     "en": "So there’s this plan to catch some thieves…",
     "hi": "तो ये लोग रात में कुछ चोरों को पकड़ने की योजना बना रहे हैं…"
   },
   "question": {
-    "en": "What object did you hide under your bed when you were scared?",
-    "hi": "जब आप डरे हुए थे, तो आपने अपने बिस्तर के नीचे कौन सी वस्तु छिपाई थी?"
+    "en": "What do you look at again and again while you wait?",
+    "hi": "इंतज़ार करते हुए आप बार-बार किस चीज़ को देखते हैं?"
   },
   "names": [
+    "John Clay",
+    "जॉन क्ले",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Jones",
+    "जोन्स",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Merryweather",
-    "मेरीवेदर",
-    "Jones",
-    "जोन्स",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "मेरीवेदर"
   ],
   "scenes": [
     {

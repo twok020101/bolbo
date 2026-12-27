@@ -3,15 +3,19 @@
     "hi": "“Indirectly it may be of value, you know; you have only to put it into words to gain the reputation of being excellent company for the remainder of your existence.”",
     "en": "“Indirectly it may be of value, you know; you have only to put it into words to gain the reputation of being excellent company for the remainder of your existence.”"
   },
+  "soFar": {
+    "hi": "वहाँ नक़ली सिक्के बनते थे। हैदरली के ही लैंप से घर में आग लगी, और गिरोह भाग निकला। उसका अँगूठा गया, पर सुनाने को एक कहानी मिल गई।",
+    "en": "They made false coins there. Hatherley’s own lamp had set the house on fire, and the gang got away. He lost a thumb, but he has a story to tell."
+  },
   "start": {
     "en": "So there’s this map, and Holmes and the others…",
     "hi": "तो एक नक्शा है, और होम्स और बाकी लोग…"
   },
   "question": {
-    "en": "What object did you use to mark a spot on a map at home?",
-    "hi": "आप ने घर पर नक्शे पर जगह बताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "Which place near your home feels like another world?",
+    "hi": "आपके घर के पास कौन-सी जगह दूसरी दुनिया जैसी लगती है?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Hatherley", "हैदरली"],
+  "names": ["Bradstreet", "ब्रैडस्ट्रीट", "Sherlock Holmes", "शरलॉक होम्स", "Hatherley", "हैदरली"],
   "scenes": [
     {
       "id": "scene_1",

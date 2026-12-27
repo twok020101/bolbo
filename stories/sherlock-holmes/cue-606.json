@@ -3,25 +3,29 @@
     "hi": "“I think, Watson, that if we drive to Baker Street we shall just be in time for breakfast.”",
     "en": "“I think, Watson, that if we drive to Baker Street we shall just be in time for breakfast.”"
   },
+  "soFar": {
+    "hi": "सेंट क्लेयर भीख से इतना कमाता था, जितना नौकरी से नहीं, और पत्नी को कभी नहीं बताया। पुलिस ने उसे छोड़ दिया, पर ह्यूग बून अब कभी नहीं दिखना चाहिए।",
+    "en": "St. Clair earned more by begging than by honest work, and he never told his wife. The police let him go, but Hugh Boone must never be seen again."
+  },
   "start": {
     "en": "So there’s this guy who dresses up as…",
     "hi": "तो एक आदमी है जो खुद को एक…"
   },
   "question": {
-    "en": "What object did you hide to play a trick?",
-    "hi": "आपने कोई चालाकी करने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
   },
   "names": [
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Lascar",
     "लास्कर",
+    "Bradstreet",
+    "ब्रैडस्ट्रीट",
     "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Neville St. Clair",
-    "नेविल सेंट क्लेयर",
-    "Hugh Boone",
-    "ह्यूग बून"
+    "डॉक्टर वॉटसन"
   ],
   "scenes": [
     {

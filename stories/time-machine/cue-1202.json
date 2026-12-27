@@ -3,26 +3,19 @@
     "hi": "But at last I emerged upon a small open space, and as I did so, a Morlock came blundering towards me, and past me, and went on straight into the fire!",
     "en": "But at last I emerged upon a small open space, and as I did so, a Morlock came blundering towards me, and past me, and went on straight into the fire!"
   },
+  "soFar": {
+    "hi": "वह अपनी आग के पास सो गया, और मोरलॉक उस पर टूट पड़े। तभी पहली आग आ पहुँची: पूरा जंगल जल रहा है और सब भाग रहे हैं। वीना कहीं नहीं है।",
+    "en": "He fell asleep by his fire, and the Morlocks were upon him. Then his first fire came: the whole wood is burning, and everyone runs. Weena is gone."
+  },
   "start": {
-    "en": "So the time traveler is in a dark forest…",
+    "en": "So the time traveller is in a dark forest…",
     "hi": "तो टाइम ट्रैवलर एक घने अंधेरे जंगल में है…"
   },
   "question": {
-    "en": "What object did you hide under your bed to feel safe?",
-    "hi": "सुरक्षित महसूस करने के लिए आप अपने बिस्तर के नीचे कौन सी चीज़ छिपाते थे?"
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
   },
-  "names": [
-    "Morlocks",
-    "मोरलॉक",
-    "Weena",
-    "वीना",
-    "Very Young Man",
-    "नौजवान",
-    "Time Traveller",
-    "समय यात्री",
-    "Pal",
-    "पाल"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Weena", "वीना"],
   "scenes": [
     {
       "id": "scene_1",

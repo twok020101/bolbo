@@ -3,15 +3,19 @@
     "hi": "This did not seem to encourage the witness at all: he kept shifting from one foot to the other, looking uneasily at the Queen, and in his confusion he bit a large piece out of his teacup instead of the bread-and-butter.",
     "en": "This did not seem to encourage the witness at all: he kept shifting from one foot to the other, looking uneasily at the Queen, and in his confusion he bit a large piece out of his teacup instead of the bread-and-butter."
   },
+  "soFar": {
+    "hi": "रानी की मिठाइयाँ चोरी हो गईं, और गुलाम पर मुक़दमा चल रहा है। राजा जज है, और हैटर हाथ में चाय का प्याला लिए गवाही देने आया।",
+    "en": "The Knave is on trial because the Queen’s tarts were stolen. The King is the judge, and the Hatter came as a witness with a teacup in his hand."
+  },
   "start": {
     "en": "So there’s this trial going on in a court…",
     "hi": "तो इस कोर्ट में एक मुकदमा चल रहा है…"
   },
   "question": {
-    "en": "What object did you use to write on a slate at school?",
-    "hi": "आपने स्कूल में स्लेट पर लिखने के लिए कौन सी चीज़ इस्तेमाल की थी?"
+    "en": "What do you draw on paper when you are bored?",
+    "hi": "बोर होने पर आप काग़ज़ पर क्या बनाते हैं?"
   },
-  "names": ["King", "किंग", "Alice", "एलिस", "Hatter", "हैटर", "White Rabbit", "सफ़ेद ख़रगोश", "Queen", "रानी"],
+  "names": ["King", "राजा", "Queen", "रानी", "Alice", "एलिस", "Bill", "बिल", "Hatter", "हैटर"],
   "scenes": [
     {
       "id": "scene_1",

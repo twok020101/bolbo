@@ -3,24 +3,19 @@
     "hi": "I should like, however, to understand a little more clearly what it is that you wish me to do.’",
     "en": "I should like, however, to understand a little more clearly what it is that you wish me to do.’"
   },
+  "soFar": {
+    "hi": "एक दुबले-पतले कर्नल ने हैदरली को एक रात के काम के बहुत सारे पैसे देने चाहे: एक ख़राब मशीन देखनी है, और किसी से एक शब्द नहीं कहना।",
+    "en": "A thin colonel offered Hatherley fifty guineas for one night’s work: to look at a broken press, and never to say a word about it."
+  },
   "start": {
     "en": "So this guy Hatherley goes to meet Holmes…",
-    "hi": "तो यह हदरले होम्स से मिलने गया…"
+    "hi": "तो यह हैदरली होम्स से मिलने गया…"
   },
   "question": {
-    "en": "What object did you hide to keep a secret?",
-    "hi": "आप ने राज़ रखने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "Which machine at home could you not live without?",
+    "hi": "घर की किस मशीन के बिना आपका काम नहीं चलता?"
   },
-  "names": [
-    "Hatherley",
-    "हैदरली",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ",
-    "Lysander Stark",
-    "लायसैंडर स्टार्क"
-  ],
+  "names": ["Hatherley", "हैदरली", "Sherlock Holmes", "शरलॉक होम्स", "Lysander Stark", "लायसैंडर स्टार्क"],
   "scenes": [
     {
       "id": "scene_1",

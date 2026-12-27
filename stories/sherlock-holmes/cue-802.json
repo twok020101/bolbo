@@ -3,21 +3,27 @@
     "hi": "“I do not know whether the spotted handkerchiefs which so many of them wear over their heads might have suggested the strange adjective which she used.”",
     "en": "“I do not know whether the spotted handkerchiefs which so many of them wear over their heads might have suggested the strange adjective which she used.”"
   },
+  "soFar": {
+    "hi": "दो साल पहले एक रात उसकी बहन बंद कमरे से निकली और मर गई। उसके आख़िरी शब्द थे: धब्बेदार पट्टी! और उससे पहले उसे एक सीटी सुनाई देती थी।",
+    "en": "Two years ago her sister ran out of her locked room at night and died. Her last words were: the speckled band! And before that she had heard a whistle."
+  },
   "start": {
     "en": "So there’s this doctor who marries a lady…",
     "hi": "तो एक डॉक्टर है जो एक महिला से शादी करता है…"
   },
   "question": {
-    "en": "What object did you hide to avoid his anger?",
-    "hi": "आपने उसकी डांट से बचने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
   },
   "names": [
     "Grimesby Roylott",
     "ग्राइम्सबी रॉयलॉट",
+    "Miss Stoner",
+    "मिस स्टोनर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Stoner",
-    "मिस स्टोनर"
+    "Julia",
+    "जूलिया"
   ],
   "scenes": [
     {

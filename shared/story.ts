@@ -69,6 +69,8 @@ export type Person = {
   shape: Shape;
   /** For the artist, in English: clothes and hair, or fur and size. */
   looks: string;
+  /** How tall their own drawing stands, in percent of the stage. Only for someone who isn't as tall as their shape. */
+  h?: number;
 };
 
 /** guests.json: who can be met after a section, to talk with. Only people whom someone wrote about, never a real person. */

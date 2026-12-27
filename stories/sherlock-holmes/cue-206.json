@@ -3,30 +3,34 @@
     "hi": "“‘L’homme c’est rien—l’œuvre c’est tout,’ as Gustave Flaubert wrote to George Sand.”",
     "en": "“‘L’homme c’est rien—l’œuvre c’est tout,’ as Gustave Flaubert wrote to George Sand.”"
   },
+  "soFar": {
+    "hi": "संघ बस एक चाल थी, ताकि विल्सन दुकान से बाहर रहे और उसका नौकर बैंक तक सुरंग खोद ले। होम्स ने उसे पकड़ लिया, और सोना बच गया।",
+    "en": "The League was only a trick to keep Wilson out of his shop, while his helper dug a tunnel to the bank. Holmes caught him, and the gold is safe."
+  },
   "start": {
     "en": "So there was this crazy plan to rob…",
     "hi": "तो एक बहुत ही अजीब योजना थी बैंक लूटने की…"
   },
   "question": {
-    "en": "What object did you hide when you broke a small rule at home?",
-    "hi": "जब आप घर पर कोई छोटा नियम तोड़ते थे, तो आप क्या चीज़ छिपाते थे?"
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
   },
   "names": [
+    "John Clay",
+    "जॉन क्ले",
+    "Vincent Spaulding",
+    "विंसेंट स्पॉल्डिंग",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Jones",
     "जोन्स",
     "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Jabez Wilson",
-    "जाबेज़ विल्सन",
-    "Merryweather",
-    "मेरीवेदर"
+    "डॉक्टर वॉटसन"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Sherlock Holmes and John Clay break into a bank cellar through a tunnel and are caught by Holmes and Jones.",
+      "when": "John Clay comes up through the floor of the bank cellar from a tunnel, and Holmes and Jones catch him.",
       "keywords": [
         "tunnel",
         "cellar",

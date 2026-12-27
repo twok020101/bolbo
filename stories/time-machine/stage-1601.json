@@ -25,7 +25,7 @@
       {
         "id": "p3",
         "picture": "man_c-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-room",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -82,9 +82,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p8",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p7",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-pipe",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-flowers",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -200,15 +200,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "girl-stand",
-        "x": 66,
+        "id": "p3",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Weena", "वीना"],
+        "on": ["Medical", "Man", "डॉक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-lamp",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -237,6 +237,103 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p3",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Medical", "Man", "डॉक्टर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Editor", "संपादक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Journalist", "पत्रकार"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Weena", "वीना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

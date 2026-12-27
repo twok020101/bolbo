@@ -3,15 +3,19 @@
     "hi": "I fancied that if I could solve their puzzles I should find myself in possession of powers that might be of use against the Morlocks.",
     "en": "I fancied that if I could solve their puzzles I should find myself in possession of powers that might be of use against the Morlocks."
   },
+  "soFar": {
+    "hi": "हरा महल एक पुराना अजायबघर है। वे विशाल हड्डियों और ज़ंग लगी मशीनों के पास से गुज़रते हैं, और हॉल नीचे अँधेरे में उतरता जाता है।",
+    "en": "The green palace is an old museum. They walk past giant bones and rusty machines, and the hall leads down into the dark."
+  },
   "start": {
     "en": "So there’s this guy, and he walks into…",
     "hi": "तो एक आदमी है, और वह एक टूटे हुए महल में जाता है…"
   },
   "question": {
-    "en": "What old object did you find in a dusty corner at home?",
-    "hi": "आप ने घर के किसी पुराने कोने में कौन सी वस्तु पाई थी?"
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
   },
-  "names": ["Pal", "पाल", "Weena", "वीना", "Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,13 +3,17 @@
     "hi": "This strange, wild story seemed to have come to us from amid the mad elements—blown in upon us like a sheet of sea-weed in a gale—and now to have been reabsorbed by them once more.",
     "en": "This strange, wild story seemed to have come to us from amid the mad elements—blown in upon us like a sheet of sea-weed in a gale—and now to have been reabsorbed by them once more."
   },
+  "soFar": {
+    "hi": "चिट्ठी के तीन दिन बाद जॉन के पिता मर गए, और अब ख़ुद जॉन को पाँच बीज मिले हैं। होम्स ने कहा: आज ही वह काग़ज़ धूपघड़ी पर रख दो, और बचकर रहना।",
+    "en": "John’s father died three days after his letter, and now John has five pips himself. Holmes told him to put a paper on the sundial tonight, and be careful."
+  },
   "start": {
     "en": "So there was this guy, and he had…",
     "hi": "तो एक आदमी था, और उसके पास…"
   },
   "question": {
-    "en": "What object did you hide to keep it safe?",
-    "hi": "आपने सुरक्षित रखने के लिए कौन सी वस्तु छिपाई थी?"
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
   },
   "names": ["Sherlock Holmes", "शरलॉक होम्स", "John Openshaw", "जॉन ओपनशॉ"],
   "scenes": [

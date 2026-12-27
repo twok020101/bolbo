@@ -3,25 +3,29 @@
     "hi": "“It is equally certain, too, that whatever her sins are, they will soon receive a more than sufficient punishment.”",
     "en": "“It is equally certain, too, that whatever her sins are, they will soon receive a more than sufficient punishment.”"
   },
+  "soFar": {
+    "hi": "बर्फ़ के निशानों ने होम्स को सब बता दिया: मैरी ने खिड़की से मुकुट सर जॉर्ज को दिया था। अब बैंकर को अपने ही बेटे से माफ़ी माँगनी है।",
+    "en": "The tracks in the snow told Holmes everything: Mary gave the crown to Sir George at the window. Now the banker must beg his own son to forgive him."
+  },
   "start": {
     "en": "So there’s this detective guy, and he…",
     "hi": "तो इस जासूस के साथ एक बात हुई…"
   },
   "question": {
-    "en": "What object did you see left behind in the snow once?",
-    "hi": "आप ने कभी बर्फ में कोई कौन सी चीज़ छूटते हुए देखी है?"
+    "en": "Which animal often came to your home?",
+    "hi": "आपके घर अक्सर कौन-सा जानवर आता था?"
   },
   "names": [
-    "Sir George",
-    "सर जॉर्ज",
-    "George Burnwell",
-    "जॉर्ज बर्नवेल",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Mary",
-    "मिस मैरी",
     "Arthur",
-    "आर्थर"
+    "आर्थर",
+    "George Burnwell",
+    "जॉर्ज बर्नवेल",
+    "Holder",
+    "होल्डर",
+    "Mary Holder",
+    "मैरी होल्डर"
   ],
   "scenes": [
     {

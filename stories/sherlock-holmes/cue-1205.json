@@ -3,23 +3,27 @@
     "hi": "I turned the key gently in the lock, opened the door, and slipped through.",
     "en": "I turned the key gently in the lock, opened the door, and slipped through."
   },
+  "soFar": {
+    "hi": "आईने के एक टुकड़े से उसने सड़क पर एक आदमी को ताकते देखा। एक दराज़ में ठीक उसके जैसे बाल रखे थे। और अब वह घर के बंद हिस्से में खड़ी है।",
+    "en": "With a bit of mirror she saw a man watching from the road. In a drawer lay hair just like hers. And now she stands in the locked part of the house."
+  },
   "start": {
     "en": "So there’s this governess working at a big house…",
-    "hi": "तो एक गवर्नेंस थी जो एक बड़े घर में काम करती थी…"
+    "hi": "तो एक गवर्नेस थी जो एक बड़े घर में काम करती थी…"
   },
   "question": {
-    "en": "What object did you hide to avoid getting in trouble?",
-    "hi": "आप मुसीबत से बचने के लिए किस चीज़ को छिपाते थे?"
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
   },
   "names": [
-    "Miss Rucastle",
-    "मिस रुकास्टल",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
+    "Miss Hunter",
+    "मिस हंटर",
+    "Rucastle",
+    "रुकास्टल",
     "Toller",
     "टोलर",
-    "Miss Hunter",
-    "मिस हंटर"
+    "Sherlock Holmes",
+    "शरलॉक होम्स"
   ],
   "scenes": [
     {

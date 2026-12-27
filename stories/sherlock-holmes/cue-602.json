@@ -3,23 +3,27 @@
     "hi": "One singular point which struck her quick feminine eye was that although he wore some dark coat, such as he had started to town in, he had on neither collar nor necktie.",
     "en": "One singular point which struck her quick feminine eye was that although he wore some dark coat, such as he had started to town in, he had on neither collar nor necktie."
   },
+  "soFar": {
+    "hi": "वह बूढ़ा होम्स था। वह नेविल सेंट क्लेयर को ढूँढ़ रहा है। उसकी पत्नी ने उसे अड्डे के ऊपर एक खिड़की पर देखा था, और फिर किसी ने उसे खींच लिया।",
+    "en": "The old man was Holmes. He is looking for Neville St. Clair, whose wife saw him by chance at a window above the den, waving, and then he was pulled back."
+  },
   "start": {
     "en": "So there’s this old man in a den…",
     "hi": "तो एक अफीम के अड्डे में एक बूढ़ा…"
   },
   "question": {
-    "en": "What object did you hide to play a trick?",
-    "hi": "आपने घर में मज़ाक के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What did you use for your best prank?",
+    "hi": "अपनी सबसे मज़ेदार शरारत में आपने क्या इस्तेमाल किया था?"
   },
   "names": [
-    "Neville St. Clair",
-    "नेविल सेंट क्लेयर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "John Openshaw",
-    "जॉन ओपनशॉ",
+    "Mrs. St. Clair",
+    "मिसेज़ सेंट क्लेयर",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर",
     "Lascar",
     "लास्कर"
   ],

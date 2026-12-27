@@ -3,15 +3,19 @@
     "hi": "I looked at little Weena sleeping beside me, her face white and starlike under the stars, and forthwith dismissed the thought.",
     "en": "I looked at little Weena sleeping beside me, her face white and starlike under the stars, and forthwith dismissed the thought."
   },
+  "soFar": {
+    "hi": "उन्होंने रात एक खुली पहाड़ी पर बिताई। तारों के नीचे उसे समझ आया कि नीचे उसने किसका मांस देखा था, और वीना को देखकर वह काँप उठा।",
+    "en": "They spent the night on an open hill. Under the stars he understood what meat he had seen below, and he looked at Weena and shivered."
+  },
   "start": {
     "en": "So the time traveller is walking through this dark valley with Weena…",
     "hi": "तो वह टाइम ट्रैवलर इस अंधेरी घाटी में वीना के साथ चल रहा है…"
   },
   "question": {
-    "en": "What object did you look for when you got lost at home?",
-    "hi": "जब आप घर पर खो गए थे, तो आप क्या ढूँढ रहे थे?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
-  "names": ["Weena", "वीना", "Morlocks", "मोरलॉक", "Fear", "डर"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

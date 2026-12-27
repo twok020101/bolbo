@@ -25,7 +25,7 @@
       {
         "id": "p9",
         "picture": "bird_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 18,
         "rod": true,
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-ring",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,11 +61,28 @@
     ],
     "scene_2": [
       {
-        "id": "p10",
-        "picture": "man-low",
+        "id": "thing",
+        "picture": "thing-book",
+        "x": 42,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": ["book"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p5",
+        "picture": "animal_c-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -84,7 +101,7 @@
       {
         "id": "p9",
         "picture": "bird_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 18,
         "rod": true,
@@ -99,23 +116,6 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-book",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["book"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-course",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -202,7 +202,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-circle",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -261,7 +261,7 @@
       {
         "id": "p8",
         "picture": "bird-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 18,
         "rod": true,
@@ -280,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-box",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,6 +296,84 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p9",
+      "picture": "bird_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 18,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Lory", "लोरी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p5",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mouse", "चूहा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "bird-stand",
+      "x": 60,
+      "y": 18,
+      "h": 18,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Dodo", "डोडो"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

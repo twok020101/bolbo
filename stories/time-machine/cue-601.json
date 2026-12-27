@@ -3,15 +3,19 @@
     "hi": "And the harvest was what I saw!",
     "en": "And the harvest was what I saw!"
   },
+  "soFar": {
+    "hi": "एक पहाड़ी से उसे टूटे महल और एक बहुत बड़ा बगीचा दिखा, पर छोटे घर कहीं नहीं। उसे लगता है कि जीवन इतना सुरक्षित हो गया कि लोग कमज़ोर पड़ गए।",
+    "en": "From a hill he saw palaces in ruins and one great garden, but no small houses. He thinks that life became so safe that people grew weak."
+  },
   "start": {
-    "en": "So there’s this time traveler who just walked out of a great hall and…",
+    "en": "So there’s this time traveller who just walked out of a great hall and…",
     "hi": "तो एक समय यात्री है जो एक बड़े हॉल से बाहर निकलकर…"
   },
   "question": {
-    "en": "What object did you see on a hill when you looked at the sunset?",
-    "hi": "आप सूर्यास्त देखते समय पहाड़ी पर कौन सी वस्तु देखते थे?"
+    "en": "Which place near your home feels like another world?",
+    "hi": "आपके घर के पास कौन-सी जगह दूसरी दुनिया जैसी लगती है?"
   },
-  "names": ["Nature", "प्रकृति"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

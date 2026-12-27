@@ -3,15 +3,19 @@
     "hi": "The box must have leaked before it was lost.",
     "en": "The box must have leaked before it was lost."
   },
+  "soFar": {
+    "hi": "आग की रोशनी में अंधे मोरलॉक सारी रात उसके आसपास लड़खड़ाते रहे। वीना उसे फिर नहीं मिली। उसकी जेब में अब भी कुछ तीलियाँ हैं।",
+    "en": "All night the blind Morlocks stumbled around him in the light of the fire. He never found Weena. In his pocket there are still a few loose matches."
+  },
   "start": {
-    "en": "So the time traveler is in this dark place…",
+    "en": "So the time traveller is in this dark place…",
     "hi": "तो समय यात्री इस अंधेरी जगह में है…"
   },
   "question": {
-    "en": "What object did you look for when you lost your way at home?",
-    "hi": "आप घर पर रास्ता भटकने पर क्या चीज़ ढूँढते थे?"
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
   },
-  "names": ["Weena", "वीना", "Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री", "Pal", "पाल"],
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Weena", "वीना"],
   "scenes": [
     {
       "id": "scene_1",

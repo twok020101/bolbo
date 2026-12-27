@@ -3,25 +3,29 @@
     "hi": "A short railway journey and a shorter walk brought us to Fairbank, the modest residence of the great financier.",
     "en": "A short railway journey and a shorter walk brought us to Fairbank, the modest residence of the great financier."
   },
+  "soFar": {
+    "hi": "रात को आर्थर के हाथों में मुकुट मिला, मुड़ा हुआ, और तीन रत्न ग़ायब। आर्थर कुछ नहीं बोलता और जेल में है। होम्स को नहीं लगता कि चोर वही है।",
+    "en": "At night he found Arthur with the crown in his hands, bent, and three jewels gone. Arthur says nothing and is in prison. Holmes does not think he did it."
+  },
   "start": {
     "en": "So the father wakes up in the middle of the night and…",
     "hi": "तो रात के अँधेरे में पिता अचानक जागता है और…"
   },
   "question": {
-    "en": "What object did you hide to avoid getting in trouble?",
-    "hi": "आपने मुसीबत से बचने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
   },
   "names": [
     "Arthur",
     "आर्थर",
+    "Holder",
+    "होल्डर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Mary",
-    "मिस मैरी",
-    "Miss Holder",
-    "मिस होल्डर",
-    "Sir George",
-    "सर जॉर्ज"
+    "Mary Holder",
+    "मैरी होल्डर",
+    "George Burnwell",
+    "जॉर्ज बर्नवेल"
   ],
   "scenes": [
     {

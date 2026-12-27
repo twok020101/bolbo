@@ -4,7 +4,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -23,11 +23,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p12",
+        "picture": "girl_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Eloi", "एलॉय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-portals",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["portals"],
         "by": 2.4,
@@ -44,7 +63,7 @@
       {
         "id": "p1",
         "picture": "man-act",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -63,11 +82,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p12",
+        "picture": "girl_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Eloi", "एलॉय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-blocks",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["blocks"],
         "by": 2.4,
@@ -84,7 +122,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,11 +141,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p12",
+        "picture": "girl_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Eloi", "एलॉय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-cushions",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["cushions", "गद्दे", "gadde"],
         "by": 2.4,
@@ -124,7 +181,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -143,11 +200,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p12",
+        "picture": "girl_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Eloi", "एलॉय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-husk",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["husk"],
         "by": 2.4,
@@ -164,7 +240,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -183,11 +259,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p12",
+        "picture": "girl_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Eloi", "एलॉय"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-sounds",
-        "x": 52,
+        "x": 37,
         "y": 18,
-        "h": 24,
+        "h": 16,
         "enter": "drop",
         "on": ["sounds"],
         "by": 2.4,
@@ -201,6 +296,46 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p12",
+      "picture": "girl_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Eloi", "एलॉय"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

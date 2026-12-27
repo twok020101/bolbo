@@ -3,30 +3,23 @@
     "hi": "I could not see how things were kept going.",
     "en": "I could not see how things were kept going."
   },
+  "soFar": {
+    "hi": "हर तरफ़ गहरे कुएँ हैं, जिनसे बड़े इंजन जैसी आवाज़ आती है। न कोई बूढ़ा दिखता है, न क़ब्र, न कारख़ाना। तो ये सारी चीज़ें कौन बनाता है?",
+    "en": "Everywhere there are deep wells with a sound like a big engine. He sees no old people, no graves and no workshops. Who makes all these things?"
+  },
   "start": {
-    "en": "So the narrator is walking around and he sees…",
-    "hi": "तो कहानी में आगे वो घूमता है और देखता है…"
+    "en": "So the time traveller is walking around, and he sees…",
+    "hi": "तो आगे वो घूमता है और देखता है…"
   },
   "question": {
-    "en": "What object did you find in an empty room at home?",
-    "hi": "आप घर में किसी खाली कमरे में कौन सी चीज़ मिली थी?"
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
   },
-  "names": [
-    "Time Traveller",
-    "समय यात्री",
-    "Filby",
-    "फ़िल्बी",
-    "Medical Man",
-    "डॉक्टर",
-    "Psychologist",
-    "मनोवैज्ञानिक",
-    "Provincial Mayor",
-    "मेयर"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator climbs hills and sees abundant buildings, wells, and nature around the Thames valley.",
+      "when": "The Time Traveller climbs hills and sees abundant buildings, wells, and nature around the Thames valley.",
       "keywords": [
         "hills",
         "buildings",
@@ -46,7 +39,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator throws paper into a well and connects the wells to tall towers and ventilation.",
+      "when": "The Time Traveller throws paper into a well and connects the wells to tall towers and ventilation.",
       "keywords": [
         "paper",
         "well",
@@ -64,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator admits he learned little about drains, bells, and conveyance in the future world.",
+      "when": "The Time Traveller admits he learned little about drains, bells, and conveyance in the future world.",
       "keywords": [
         "drains",
         "bells",
@@ -84,7 +77,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The narrator notes the absence of aged people and wonders about hidden cemeteries beyond his explorations.",
+      "when": "The Time Traveller notes the absence of aged people and wonders about hidden cemeteries beyond his explorations.",
       "keywords": [
         "aged",
         "cemeteries",
@@ -103,7 +96,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The narrator explores palaces and cannot find machinery or signs of work among the people.",
+      "when": "The Time Traveller explores palaces and cannot find machinery or signs of work among the people.",
       "keywords": [
         "palaces",
         "machinery",

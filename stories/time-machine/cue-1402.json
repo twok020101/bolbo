@@ -3,19 +3,23 @@
     "hi": "But a terrible dread of lying helpless in that remote and awful twilight sustained me while I clambered upon the saddle.",
     "en": "But a terrible dread of lying helpless in that remote and awful twilight sustained me while I clambered upon the saddle."
   },
+  "soFar": {
+    "hi": "तीन करोड़ साल बाद सूरज बुझ रहा है, और सब अँधेरा, ठंडा और चुप है। लाल पानी में कोई गोल चीज़ उछली, और वह वापस मुड़ गया।",
+    "en": "Thirty million years from now the sun is dying, and it is dark, cold and still. Something round hopped in the red water, and he turned back."
+  },
   "start": {
     "en": "So this guy travels through time and sees…",
     "hi": "तो यह आदमी समय में यात्रा करता है और देखता है…"
   },
   "question": {
-    "en": "What was the last object you saw in the dark?",
-    "hi": "अँधेरे में आपने आखिरी कौन सी चीज़ देखी थी?"
+    "en": "What do you take out first when winter comes?",
+    "hi": "सर्दी आते ही आप सबसे पहले क्या निकालते हैं?"
   },
-  "names": ["Silent Man", "मौन व्यक्ति"],
+  "names": ["Time Traveller", "समय यात्री"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The man travels through time and sees the dying earth with its red sun and sea.",
+      "when": "The Time Traveller travels through time and sees the dying earth with its red sun and sea.",
       "keywords": [
         "sun",
         "sea",
@@ -35,7 +39,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The man stops after millions of years to see snow falling on the red beach.",
+      "when": "The Time Traveller stops after millions of years to see snow falling on the red beach.",
       "keywords": [
         "snow",
         "beach",
@@ -55,7 +59,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The man looks for life and sees a black object before an eclipse begins.",
+      "when": "The Time Traveller looks for life and sees a black object before an eclipse begins.",
       "keywords": [
         "object",
         "black",
@@ -73,7 +77,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The man experiences darkness and snow as the eclipse completely covers the sun.",
+      "when": "The Time Traveller experiences darkness and snow as the eclipse completely covers the sun.",
       "keywords": [
         "darkness",
         "snow",
@@ -93,7 +97,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The man feels horror and sees a round tentacled thing in the red water.",
+      "when": "The Time Traveller feels horror and sees a round tentacled thing in the red water.",
       "keywords": ["tentacle", "round", "water", "red", "टेंटेकल", "गोल", "पानी", "लाल", "gol", "paani", "laal"]
     }
   ]

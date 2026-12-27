@@ -3,13 +3,17 @@
     "hi": "Alice led the way, and the whole party swam to the shore.",
     "en": "Alice led the way, and the whole party swam to the shore."
   },
+  "soFar": {
+    "hi": "पंखे से एलिस फिर छोटी हो गई और अपने ही आँसुओं में गिर पड़ी। वहाँ एक चूहा भी तैर रहा था, और अब दोनों भीगे हुए जानवरों के साथ किनारे जा रहे हैं।",
+    "en": "The fan made Alice small again, and she fell into her own tears. A Mouse swam there too, and now they are leading a crowd of wet animals to the shore."
+  },
   "start": {
     "en": "So this girl gets really tiny and then…",
     "hi": "तो यह लड़की बहुत छोटी हो जाती है और फिर…"
   },
   "question": {
-    "en": "What object did you look for when you were lost?",
-    "hi": "जब आप खो गए थे, तो आप क्या ढूँढ रहे थे?"
+    "en": "Which animal often came to your home?",
+    "hi": "आपके घर अक्सर कौन-सा जानवर आता था?"
   },
   "names": ["Alice", "एलिस", "Mouse", "चूहा", "White Rabbit", "सफ़ेद ख़रगोश", "Dinah", "डाइना"],
   "scenes": [

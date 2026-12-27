@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p34",
+        "id": "p30",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "woman_b-stand",
-        "x": 66,
+        "id": "p41",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Mary", "मैरी"],
+        "on": ["Holder", "होल्डर"],
         "by": 1.2,
         "acts": [
           {
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-coronet",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,7 +61,7 @@
     ],
     "scene_2": [
       {
-        "id": "p34",
+        "id": "p41",
         "picture": "man_b-act",
         "x": 2,
         "y": 18,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
+        "id": "p30",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+        "on": ["Arthur", "आर्थर"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-beryls",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -120,7 +120,7 @@
     ],
     "scene_3": [
       {
-        "id": "p34",
+        "id": "p41",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-cell",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -200,15 +200,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p34",
+        "id": "p41",
         "picture": "man_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Arthur", "आर्थर"],
+        "on": ["Holder", "होल्डर"],
         "by": 1.2,
         "acts": [
           {
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-fire",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -259,15 +259,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p34",
+        "id": "p41",
         "picture": "man_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Arthur", "आर्थर"],
+        "on": ["Holder", "होल्डर"],
         "by": 1.2,
         "acts": [
           {
@@ -280,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-residence",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,9 +296,106 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p30",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Arthur", "आर्थर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p41",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Holder", "होल्डर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p31",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mary", "मैरी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p32",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["George", "Burnwell", "जॉर्ज", "बर्नवेल"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p34",
+      "id": "p30",
       "picture": "man_b-stand",
       "x": 4,
       "y": 18,

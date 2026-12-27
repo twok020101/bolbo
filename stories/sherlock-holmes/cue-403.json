@@ -3,25 +3,29 @@
     "hi": "I did not wonder at Lestrade’s opinion, and yet I had so much faith in Sherlock Holmes’ insight that I could not lose hope as long as every fresh fact seemed to strengthen his conviction of young McCarthy’s innocence.",
     "en": "I did not wonder at Lestrade’s opinion, and yet I had so much faith in Sherlock Holmes’ insight that I could not lose hope as long as every fresh fact seemed to strengthen his conviction of young McCarthy’s innocence."
   },
+  "soFar": {
+    "hi": "मिस टर्नर को यक़ीन है कि जेम्स बेक़सूर है। उसके पिता चाहते थे कि दोनों शादी करें, पर लड़की के पिता नहीं माने। होम्स जेल में जेम्स से मिलने गया है।",
+    "en": "Miss Turner is sure that James is innocent. His father wanted the two to marry, and her own father was against it. Holmes has gone to see James in prison."
+  },
   "start": {
     "en": "So there’s this mystery at the station…",
     "hi": "तो स्टेशन पर एक अजीब सा मामला है…"
   },
   "question": {
-    "en": "What object did you search for when you lost your keys?",
-    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो आप क्या ढूँढते थे?"
+    "en": "What would you bring someone who is sad?",
+    "hi": "कोई उदास हो, तो आप उसके लिए क्या ले जाएँगे?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Lestrade",
     "लेस्ट्रेड",
-    "James Windibank",
-    "जेम्स विंडिबैंक",
+    "Alice Turner",
+    "ऐलिस टर्नर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
     "McCarthy",
-    "मैकार्थी",
-    "Miss Turner",
-    "मिस टर्नर"
+    "मैकार्थी"
   ],
   "scenes": [
     {

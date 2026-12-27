@@ -3,26 +3,19 @@
     "hi": "And why had they taken my Time Machine?",
     "en": "And why had they taken my Time Machine?"
   },
+  "soFar": {
+    "hi": "रातें और अँधेरी होती जा रही हैं, और वीना डरी हुई है। वह उसे उठाकर दूर एक हरे महल की ओर चलता है। वीना ने उसकी जेब में दो सफ़ेद फूल रख दिए हैं।",
+    "en": "The nights are getting darker, and Weena is afraid. He carries her towards a green palace far away. She has put two white flowers in his pocket."
+  },
   "start": {
-    "en": "So the time traveler is really starting to get scared…",
+    "en": "So the time traveller is really starting to get scared…",
     "hi": "तो टाइम ट्रैवलर को अब बहुत डर लगने लगा है…"
   },
   "question": {
-    "en": "What object did you use to make a small shelter at home?",
-    "hi": "आप ने घर पर एक छोटा सा छप्पर बनाने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
   },
-  "names": [
-    "Morlocks",
-    "मोरलॉक",
-    "Weena",
-    "वीना",
-    "Fear",
-    "डर",
-    "Time Traveller",
-    "समय यात्री",
-    "Eloi",
-    "एलॉय"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

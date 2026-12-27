@@ -3,25 +3,27 @@
     "hi": "“For example, how did you deduce that this man was intellectual?”",
     "en": "“For example, how did you deduce that this man was intellectual?”"
   },
+  "soFar": {
+    "hi": "सड़क के झगड़े में एक आदमी की पुरानी टोपी और क्रिसमस की हंस छूट गई। सिर्फ़ टोपी देखकर होम्स बता देता है: वह समझदार है, पहले अमीर था, अब ग़रीब।",
+    "en": "A man lost his old hat and his Christmas goose in a street fight. From the hat alone Holmes tells who he is: clever, once rich, now poor."
+  },
   "start": {
     "en": "So there’s this detective, and his friend…",
     "hi": "तो एक जासूस है, और उसका एक दोस्त…"
   },
   "question": {
-    "en": "What object did you look at closely at home?",
-    "hi": "घर पर आप किस चीज़ को ध्यान से देखते थे?"
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
   },
   "names": [
-    "Peterson",
-    "पीटरसन",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Henry Baker",
-    "हेनरी बेकर",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "Irene Adler",
-    "आइरीन एडलर"
+    "Peterson",
+    "पीटरसन",
+    "Henry Baker",
+    "हेनरी बेकर"
   ],
   "scenes": [
     {

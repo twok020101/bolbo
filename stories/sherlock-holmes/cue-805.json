@@ -3,23 +3,27 @@
     "hi": "“Good-bye, and be brave, for if you will do what I have told you, you may rest assured that we shall soon drive away the dangers that threaten you.”",
     "en": "“Good-bye, and be brave, for if you will do what I have told you, you may rest assured that we shall soon drive away the dangers that threaten you.”"
   },
+  "soFar": {
+    "hi": "कमरे में घंटी की रस्सी से कोई घंटी नहीं बजती, एक छेद डॉक्टर के कमरे में खुलता है, और पलंग फ़र्श से जड़ा है। आज रात होम्स ख़ुद वहाँ इंतज़ार करेगा।",
+    "en": "In the bedroom a bell-rope rings no bell, a small hole leads to the doctor’s room, and the bed is fixed to the floor. Tonight Holmes will wait there himself."
+  },
   "start": {
     "en": "So there’s this girl who’s really scared…",
     "hi": "तो एक लड़की बहुत डरी हुई थी…"
   },
   "question": {
-    "en": "What old object did you find hidden in your own room?",
-    "hi": "आप के कमरे में कौन सी पुरानी चीज़ छिपी मिली थी?"
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
   },
   "names": [
-    "Miss Stoner",
-    "मिस स्टोनर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Grimesby Roylott",
-    "ग्राइम्सबी रॉयलॉट",
+    "Miss Stoner",
+    "मिस स्टोनर",
     "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "डॉक्टर वॉटसन",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट"
   ],
   "scenes": [
     {

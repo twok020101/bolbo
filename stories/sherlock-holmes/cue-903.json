@@ -3,28 +3,23 @@
     "hi": "I paced up and down the room, humming a tune under my breath to keep up my spirits and feeling that I was thoroughly earning my fifty-guinea fee.",
     "en": "I paced up and down the room, humming a tune under my breath to keep up my spirits and feeling that I was thoroughly earning my fifty-guinea fee."
   },
+  "soFar": {
+    "hi": "आधी रात को कर्नल उसे बंद गाड़ी में एक अँधेरे, चुप घर में ले गया। अब हैदरली एक कमरे में अकेला बैठा है, और दरवाज़ा धीरे-धीरे खुलता है।",
+    "en": "At midnight the colonel took him in a closed carriage to a dark, silent house. Now Hatherley waits alone in a room, and the door slowly opens."
+  },
   "start": {
     "en": "So there was this engineer who got a…",
     "hi": "तो एक इंजीनियर था जिसे एक…"
   },
   "question": {
-    "en": "What object did you see when you first walked into an unknown room?",
-    "hi": "आप जब किसी अनजान कमरे में पहली बार गए तो आपने कौन सी चीज़ देखी थी?"
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
   },
-  "names": [
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ",
-    "Lysander Stark",
-    "लायसैंडर स्टार्क",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "Hatherley",
-    "हैदरली"
-  ],
+  "names": ["Lysander Stark", "लायसैंडर स्टार्क", "Hatherley", "हैदरली", "Sherlock Holmes", "शरलॉक होम्स"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Colonel Openshaw tells Hatherley about a secret fuller's-earth deposit and a broken hydraulic press at Eyford.",
+      "when": "Colonel Stark tells Hatherley about a secret fuller's-earth deposit and a broken hydraulic press at Eyford.",
       "keywords": [
         "earth",
         "press",

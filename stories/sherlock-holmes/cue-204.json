@@ -3,23 +3,29 @@
     "hi": "He waved his hand, turned on his heel, and disappeared in an instant among the crowd.",
     "en": "He waved his hand, turned on his heel, and disappeared in an instant among the crowd."
   },
+  "soFar": {
+    "hi": "होम्स ने विल्सन के नौकर के घुटने देखे और फ़ुटपाथ को ठोका। वह कहता है कि आज रात एक बड़ा अपराध होगा, और वॉटसन अपनी पिस्तौल ले आए।",
+    "en": "Holmes looked at the knees of Wilson’s helper and tapped on the pavement. He says that a big crime will happen tonight, and Watson should bring his gun."
+  },
   "start": {
     "en": "So this is how it went…",
     "hi": "तो हुआ यूँ कि…"
   },
   "question": {
-    "en": "What object did you hide to test someone’s honesty?",
-    "hi": "आपकी ईमानदारी परखने के लिए आपने कौन सी चीज़ छिपाई थी?"
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
   },
   "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
     "Jabez Wilson",
     "जाबेज़ विल्सन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Vincent Spaulding",
+    "विंसेंट स्पॉल्डिंग",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "King of Bohemia",
-    "बोहेमिया का राजा"
+    "Duncan Ross",
+    "डंकन रॉस"
   ],
   "scenes": [
     {

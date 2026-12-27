@@ -3,25 +3,29 @@
     "hi": "In spite of the attempts of the friends to hush the matter up, so much public attention has now been drawn to it that no good purpose can be served by affecting to disregard what is a common subject for conversation.",
     "en": "In spite of the attempts of the friends to hush the matter up, so much public attention has now been drawn to it that no good purpose can be served by affecting to disregard what is a common subject for conversation."
   },
+  "soFar": {
+    "hi": "अमीर अमेरिकी लड़की हैटी डोरन की शादी लॉर्ड सेंट साइमन से हुई, और वह अपनी ही शादी की दावत से ग़ायब हो गई। लॉर्ड ने होम्स से उसे ढूँढ़ने को कहा है।",
+    "en": "The rich American Hatty Doran married Lord St. Simon, and vanished from her own wedding breakfast. The lord has asked Holmes to find her."
+  },
   "start": {
     "en": "So there’s this lord who just got married…",
     "hi": "तो एक लॉर्ड है जिसकी अभी शादी हुई…"
   },
   "question": {
-    "en": "What object did you look for when you lost something at home?",
-    "hi": "जब आप घर में कुछ खो देते थे, तो आप क्या ढूँढते थे?"
+    "en": "What do you quickly put away when guests come?",
+    "hi": "मेहमान आ जाएँ, तो आप झटपट क्या हटा देते हैं?"
   },
   "names": [
-    "Lord St. Simon",
-    "लॉर्ड सेंट साइमन",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Aloysius Doran",
-    "एलॉयसियस डोरन",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "Lestrade",
-    "लेस्ट्रेड"
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन",
+    "Aloysius Doran",
+    "एलॉयसियस डोरन",
+    "Hatty Doran",
+    "हैटी डोरन"
   ],
   "scenes": [
     {

@@ -3,15 +3,28 @@
     "hi": "“Now, I wonder who the deuce that could have been.”",
     "en": "“Now, I wonder who the deuce that could have been.”"
   },
+  "soFar": {
+    "hi": "सब चिल्लाए कि आग लगी, और आइरीन अपनी सबसे प्यारी चीज़ की ओर भागी: होम्स को तस्वीर की जगह पता चल गई। दरवाज़े पर किसी नौजवान ने उसे नाम लेकर शुभ रात्रि कहा।",
+    "en": "Everyone shouted fire, and Irene ran to what she loves most: so Holmes knows where the photograph is. At his door a young man wished him good night by name."
+  },
   "start": {
     "en": "So Holmes and Watson are walking back…",
     "hi": "तो होम्स और वॉटसन वापस जा रहे हैं…"
   },
   "question": {
-    "en": "What object did you hide to play a prank?",
-    "hi": "आपने मज़ाक के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "King of Bohemia", "बोहेमिया का राजा", "Majesty", "मजेस्टी"],
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Irene Adler",
+    "आइरीन एडलर",
+    "King of Bohemia",
+    "बोहेमिया का राजा"
+  ],
   "scenes": [
     {
       "id": "scene_1",

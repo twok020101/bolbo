@@ -40,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "animal_c-stand",
+        "id": "p16",
+        "picture": "animal_b-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["March", "Hare", "मार्च", "खरगोश"],
+        "on": ["March", "Hare", "मार्च", "ख़रगोश"],
         "by": 1.2,
         "acts": [
           {
@@ -82,9 +82,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p19",
-        "picture": "man-stand",
-        "x": 66,
+        "id": "p17",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-writing-desk",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -120,11 +120,51 @@
     ],
     "scene_3": [
       {
+        "id": "p17",
+        "picture": "man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Alice", "एलिस"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-watch",
-        "x": 29,
+        "x": 37,
         "y": 18,
-        "h": 13,
+        "h": 16,
         "enter": "drop",
         "on": ["watch"],
         "by": 2.4,
@@ -135,52 +175,12 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p1",
-        "picture": "girl-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p20",
-        "picture": "animal-stand",
-        "x": 55,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Dormouse", "डॉर्मूस"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
       }
     ],
     "scene_4": [
       {
-        "id": "p17",
-        "picture": "animal_c-act",
+        "id": "p16",
+        "picture": "animal_b-act",
         "x": 2,
         "y": 18,
         "h": 15,
@@ -200,9 +200,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p19",
-        "picture": "man-stand",
-        "x": 66,
+        "id": "p17",
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -220,6 +220,84 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p16",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["March", "Hare", "मार्च", "ख़रगोश"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p17",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Hatter", "हैटर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p18",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Dormouse", "डॉर्मूस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

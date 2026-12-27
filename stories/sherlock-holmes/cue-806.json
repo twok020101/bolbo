@@ -3,13 +3,17 @@
     "hi": "Twelve struck, and one and two and three, and still we sat waiting silently for whatever might befall.",
     "en": "Twelve struck, and one and two and three, and still we sat waiting silently for whatever might befall."
   },
+  "soFar": {
+    "hi": "मिस स्टोनर ने खिड़की में दीया रखा, और होम्स और वॉटसन चुपके से अंदर आ गए। वे अँधेरे कमरे में बिना आवाज़ के बैठे हैं। घड़ी में तीन बजते हैं।",
+    "en": "Miss Stoner put a lamp in the window, and Holmes and Watson crept in. They are sitting in the dark bedroom without a sound. The clock strikes three."
+  },
   "start": {
     "en": "So there’s this creepy old manor house…",
-    "hi": "तो एक बहुत ही डरावना पुराना हवेली है…"
+    "hi": "तो एक बहुत ही डरावनी पुरानी हवेली है…"
   },
   "question": {
-    "en": "What object did you hide under your bed when you were scared?",
-    "hi": "जब आप डरे हुए थे, तो आप अपने बिस्तर के नीचे कौन सी चीज़ छिपाते थे?"
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
   },
   "names": [
     "Sherlock Holmes",

@@ -3,15 +3,19 @@
     "hi": "Upon my left arm I carried my little one, in my right hand I had my iron bar.",
     "en": "Upon my left arm I carried my little one, in my right hand I had my iron bar."
   },
+  "soFar": {
+    "hi": "उन्हें एक अँधेरे जंगल से गुज़रना था, और मोरलॉक पीछे लग गए। उन्हें रोकने के लिए उसने पीछे आग जलाई, और वह फैल रही है।",
+    "en": "They had to go through a dark wood, and the Morlocks came after them. He lit a fire behind him to stop them, and it is spreading."
+  },
   "start": {
-    "en": "So the time traveler and Weena are walking…",
+    "en": "So the time traveller and Weena are walking…",
     "hi": "तो टाइम ट्रैवलर और वीना जा रहे हैं…"
   },
   "question": {
-    "en": "What object did you hide behind to stay safe?",
-    "hi": "आप सुरक्षित छिपने के लिए किस चीज़ के पीछे गए थे?"
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
   },
-  "names": ["Weena", "वीना", "Morlocks", "मोरलॉक", "Pal", "पाल"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

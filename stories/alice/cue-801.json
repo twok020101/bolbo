@@ -3,15 +3,19 @@
     "hi": "So she stood still where she was, and waited.",
     "en": "So she stood still where she was, and waited."
   },
+  "soFar": {
+    "hi": "बगीचे में ताश के तीन पत्ते सफ़ेद गुलाबों को लाल रँग रहे थे। तभी रानी अपने पूरे दरबार के साथ आई, और वे मुँह के बल लेट गए।",
+    "en": "In the garden three playing cards were painting white roses red. Then the Queen came with her whole court, and they threw themselves on the ground."
+  },
   "start": {
     "en": "So there’s this girl, and she’s watching…",
     "hi": "तो एक लड़की है, और वो देख रही है…"
   },
   "question": {
-    "en": "What object did you hide to avoid a fight?",
-    "hi": "आप ने झगड़ा टालने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
   },
-  "names": ["Five", "पाँच", "Alice", "एलिस", "Queen", "रानी", "Seven", "सात", "Two", "दो"],
+  "names": ["Five", "पाँच", "Seven", "सात", "Two", "दो", "Alice", "एलिस", "Queen", "रानी"],
   "scenes": [
     {
       "id": "scene_1",

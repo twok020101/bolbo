@@ -3,25 +3,29 @@
     "hi": "I caught Filby’s eye over the shoulder of the Medical Man, and he winked at me solemnly.",
     "en": "I caught Filby’s eye over the shoulder of the Medical Man, and he winked at me solemnly."
   },
+  "soFar": {
+    "hi": "टाइम मशीन का एक छोटा नमूना सबके सामने ग़ायब हो गया। फिर उसने अपनी वर्कशॉप में बड़ी मशीन दिखाई: उससे वह ख़ुद सफ़र करना चाहता है।",
+    "en": "A small model of a time machine vanished before everyone’s eyes. Then he showed them the big one in his workshop: with it he wants to travel himself."
+  },
   "start": {
     "en": "So there was this guy with a very…",
     "hi": "तो एक आदमी था जिसके पास एक बहुत…"
   },
   "question": {
-    "en": "What object did you hide to surprise someone?",
-    "hi": "आप ने किसी को चौंकाने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What have you tried to repair yourself?",
+    "hi": "कौन-सी चीज़ आपने ख़ुद ठीक करने की कोशिश की है?"
   },
   "names": [
     "Time Traveller",
     "समय यात्री",
-    "Psychologist",
-    "मनोवैज्ञानिक",
-    "Medical Man",
-    "डॉक्टर",
     "Filby",
     "फ़िल्बी",
-    "Provincial Mayor",
-    "मेयर"
+    "Medical Man",
+    "डॉक्टर",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Very Young Man",
+    "नौजवान"
   ],
   "scenes": [
     {

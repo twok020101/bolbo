@@ -3,26 +3,19 @@
     "hi": "Then she went to work nibbling at the mushroom (she had kept a piece of it in her pocket) till she was about a foot high: then she walked down the little passage: and then—she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains.",
     "en": "Then she went to work nibbling at the mushroom (she had kept a piece of it in her pocket) till she was about a foot high: then she walked down the little passage: and then—she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains."
   },
+  "soFar": {
+    "hi": "बदतमीज़ चाय पार्टी से तंग आकर एलिस चली गई। एक पेड़ के दरवाज़े से वह फिर उसी हॉल में पहुँची, और आख़िर उस सुंदर बगीचे में आ गई।",
+    "en": "Alice had enough of the rude tea party and walked away. Through a door in a tree she came to the hall again, and at last into the beautiful garden."
+  },
   "start": {
     "en": "So there’s this girl in a strange place, and…",
     "hi": "तो एक लड़की है एक अजीब सी जगह पर, और…"
   },
   "question": {
-    "en": "What object did you use to settle a silly argument at home?",
-    "hi": "आप ने घर पर किसी फालतू बहस को शांत करने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What did you refuse to eat as a child?",
+    "hi": "बचपन में आप क्या खाने से मना कर देते थे?"
   },
-  "names": [
-    "Alice",
-    "एलिस",
-    "Dormouse",
-    "डॉर्मूस",
-    "Hatter",
-    "हैटर",
-    "March Hare",
-    "मार्च खरगोश",
-    "sister",
-    "बहन"
-  ],
+  "names": ["Hatter", "हैटर", "Alice", "एलिस", "Dormouse", "डॉर्मूस", "March Hare", "मार्च ख़रगोश"],
   "scenes": [
     {
       "id": "scene_1",

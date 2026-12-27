@@ -3,23 +3,27 @@
     "hi": "We are but preventing her from injuring another.",
     "en": "We are but preventing her from injuring another."
   },
+  "soFar": {
+    "hi": "आइरीन एडलर की शादी हो गई, और गवाह बना ख़ुद होम्स। अब पादरी के भेस में वह उसके घर में घायल पड़ा है, और वॉटसन इशारे का इंतज़ार कर रहा है।",
+    "en": "Irene Adler has married, and Holmes of all people was the witness. Now, dressed as a priest, he lies hurt in her house, and Watson waits for his sign."
+  },
   "start": {
     "en": "So there’s this guy who has to…",
     "hi": "तो एक आदमी है जिसे मजबूरी में…"
   },
   "question": {
-    "en": "What object did you hide to avoid a chore?",
-    "hi": "आप ने काम से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What do you eat first at a wedding?",
+    "hi": "शादी की दावत में आप सबसे पहले क्या खाते हैं?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Briony Lodge",
-    "ब्रायोनी लॉज",
     "Irene Adler",
     "आइरीन एडलर",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
+    "Godfrey Norton",
+    "गॉडफ़्री नॉर्टन",
     "King of Bohemia",
     "बोहेमिया का राजा"
   ],

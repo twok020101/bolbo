@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
+        "id": "p45",
         "picture": "man-low",
         "x": 2,
         "y": 18,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Hatherley", "हैदरली"],
+        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
         "by": 1.2,
         "acts": [
           {
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-map",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -71,20 +71,20 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-circle",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -141,9 +141,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-smoke",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -179,7 +179,7 @@
     ],
     "scene_4": [
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
         "x": 2,
         "y": 18,
@@ -202,7 +202,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-window",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -259,9 +259,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p28",
+        "id": "p25",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -280,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-thumb",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,9 +296,68 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p45",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bradstreet", "ब्रैडस्ट्रीट"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p25",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Hatherley", "हैदरली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p45",
       "picture": "man-stand",
       "x": 4,
       "y": 18,

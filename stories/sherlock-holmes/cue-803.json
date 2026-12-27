@@ -3,23 +3,27 @@
     "hi": "“But what in the name of the devil!”",
     "en": "“But what in the name of the devil!”"
   },
+  "soFar": {
+    "hi": "अब मिस स्टोनर को बहन के कमरे में सोना पड़ रहा है, और कल रात उसने वही सीटी सुनी। होम्स आज उस घर में आएगा, और किसी को पता नहीं चलना चाहिए।",
+    "en": "Now Miss Stoner must sleep in her sister’s room, and last night she heard the same whistle. Holmes will come to the house today, and nobody may know."
+  },
   "start": {
     "en": "So there’s this young lady who came to…",
-    "hi": "तो एक जवान लड़की आई थी जो…"
+    "hi": "तो एक लड़की आई थी जो…"
   },
   "question": {
-    "en": "What object did you hide from a strict adult at home?",
-    "hi": "आप ने घर में किसी सख्त बड़े से कौन सी चीज़ छुपाई थी?"
+    "en": "What lies next to your bed at night?",
+    "hi": "रात को आपके बिस्तर के पास क्या रखा रहता है?"
   },
   "names": [
+    "Miss Stoner",
+    "मिस स्टोनर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
     "Grimesby Roylott",
-    "ग्राइम्सबी रॉयलॉट",
-    "Miss Stoner",
-    "मिस स्टोनर"
+    "ग्राइम्सबी रॉयलॉट"
   ],
   "scenes": [
     {

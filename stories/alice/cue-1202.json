@@ -8,10 +8,10 @@
     "hi": "तो एक लड़की है एक अजीब जगह में…"
   },
   "question": {
-    "en": "What object did you hide to avoid a scolding?",
-    "hi": "आपने डांट से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
-  "names": ["Alice", "एलिस", "King", "किंग", "Queen", "रानी", "sister", "बहन", "White Rabbit", "सफ़ेद ख़रगोश"],
+  "names": ["White Rabbit", "सफ़ेद ख़रगोश", "King", "राजा", "Knave", "गुलाम", "Queen", "रानी", "Alice", "एलिस"],
   "scenes": [
     {
       "id": "scene_1",

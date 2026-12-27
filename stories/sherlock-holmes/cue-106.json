@@ -3,25 +3,27 @@
     "hi": "And when he speaks of Irene Adler, or when he refers to her photograph, it is always under the honourable title of the woman.",
     "en": "And when he speaks of Irene Adler, or when he refers to her photograph, it is always under the honourable title of the woman."
   },
+  "soFar": {
+    "hi": "आइरीन एडलर होम्स से भी तेज़ निकली। वह अपने पति और उस तस्वीर के साथ चली गई, और होम्स के पास बस उसकी एक फ़ोटो रह गई, जिसने उसे हराया।",
+    "en": "Irene Adler was cleverer than Holmes. She left with her husband and the photograph, and he kept only a picture of her, the woman who beat him."
+  },
   "start": {
     "en": "So there’s this king who desperately needs…",
     "hi": "तो एक राजा है जो बहुत बेताब है…"
   },
   "question": {
-    "en": "What object did you hide to keep a secret?",
-    "hi": "आप ने कोई राज छिपाने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What can be seen in your favourite old photograph?",
+    "hi": "आपकी सबसे प्यारी पुरानी तस्वीर में क्या दिखता है?"
   },
   "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
     "King of Bohemia",
     "बोहेमिया का राजा",
-    "Majesty",
-    "मजेस्टी",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
     "Irene Adler",
     "आइरीन एडलर",
-    "Briony Lodge",
-    "ब्रायोनी लॉज"
+    "Godfrey Norton",
+    "गॉडफ़्री नॉर्टन"
   ],
   "scenes": [
     {

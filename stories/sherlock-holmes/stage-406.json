@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p40",
+        "picture": "old_man_c-stand",
         "x": 4,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,9 +23,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
+        "id": "p11",
         "picture": "man_b-stand",
-        "x": 62,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,7 +44,7 @@
     ],
     "scene_2": [
       {
-        "id": "p14",
+        "id": "p11",
         "picture": "man_b-stand",
         "x": 2,
         "y": 18,
@@ -65,15 +65,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
+        "id": "p40",
+        "picture": "old_man_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+        "on": ["Turner", "टर्नर"],
         "by": 1.2,
         "acts": [
           {
@@ -86,7 +86,7 @@
       {
         "id": "thing",
         "picture": "thing-coat",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -103,8 +103,8 @@
     ],
     "scene_3": [
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p11",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -113,26 +113,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p11",
+        "id": "p39",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["James", "Windibank", "जेम्स", "विंडिबैंक"],
+        "on": ["James", "जेम्स"],
         "by": 1.2,
         "acts": [
           {
@@ -145,7 +145,7 @@
       {
         "id": "thing",
         "picture": "thing-cigar",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -162,11 +162,11 @@
     ],
     "scene_4": [
       {
-        "id": "p1",
-        "picture": "man-act",
+        "id": "p40",
+        "picture": "old_man_c-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -184,14 +184,14 @@
       },
       {
         "id": "p11",
-        "picture": "man-stand",
-        "x": 66,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["James", "Windibank", "जेम्स", "विंडिबैंक"],
+        "on": ["McCarthy", "मैकार्थी"],
         "by": 1.2,
         "acts": [
           {
@@ -204,7 +204,7 @@
       {
         "id": "thing",
         "picture": "thing-cloak",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -242,15 +242,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "woman_c-stand",
-        "x": 66,
+        "id": "p40",
+        "picture": "old_man_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 53,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Miss", "Turner", "मिस", "टर्नर"],
+        "on": ["Turner", "टर्नर"],
         "by": 1.2,
         "acts": [
           {
@@ -263,7 +263,7 @@
       {
         "id": "thing",
         "picture": "thing-statement",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -279,13 +279,110 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p40",
+      "picture": "old_man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Turner", "टर्नर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p11",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["McCarthy", "मैकार्थी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p39",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["James", "जेम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
       "picture": "man-stand",
-      "x": 4,
+      "x": 60,
       "y": 18,
       "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p12",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "ऐलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p40",
+      "picture": "old_man_c-stand",
+      "x": 4,
+      "y": 18,
+      "h": 52,
       "rod": true,
       "voice": true,
       "enter": "left",

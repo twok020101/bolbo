@@ -3,28 +3,34 @@
     "hi": "Old Turner lived for seven months after our interview, but he is now dead; and there is every prospect that the son and daughter may come to live happily together in ignorance of the black cloud which rests upon their past.",
     "en": "Old Turner lived for seven months after our interview, but he is now dead; and there is every prospect that the son and daughter may come to live happily together in ignorance of the black cloud which rests upon their past."
   },
+  "soFar": {
+    "hi": "टर्नर कभी ऑस्ट्रेलिया में लुटेरा था, और मैकार्थी इसी राज़ पर पलता था, जब तक उसने टर्नर की बेटी भी नहीं माँग ली। जेम्स छूट गया, और सच किसी को पता नहीं चला।",
+    "en": "Turner had been a robber in Australia. McCarthy lived on that secret, and in the end he wanted Turner’s daughter for his son. James goes free."
+  },
   "start": {
     "en": "So there was this gold convoy that…",
     "hi": "तो एक सोने की गाड़ियों का काफिला था जो…"
   },
   "question": {
-    "en": "What object did you hide to keep something safe?",
-    "hi": "आपने किसी चीज को सुरक्षित रखने के लिए कौन सी वस्तु छिपाई थी?"
+    "en": "What would you never sell, whatever it brought?",
+    "hi": "कौन-सी चीज़ आप किसी भी दाम पर नहीं बेचेंगे?"
   },
   "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
+    "Turner",
+    "टर्नर",
     "McCarthy",
     "मैकार्थी",
-    "James Windibank",
-    "जेम्स विंडिबैंक",
-    "Miss Turner",
-    "मिस टर्नर"
+    "James McCarthy",
+    "जेम्स मैकार्थी",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Alice Turner",
+    "ऐलिस टर्नर"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator and his gang attack a gold convoy and later spare the wagon driver McCarthy.",
+      "when": "John Turner and his gang attack a gold convoy and later spare the wagon driver McCarthy.",
       "keywords": [
         "gold",
         "convoy",
@@ -42,7 +48,7 @@
     },
     {
       "id": "scene_2",
-      "when": "McCarthy and his son come to live on the narrator's land and demand his daughter Alice.",
+      "when": "McCarthy and his son come to live on Turner's land and he demands Turner's daughter for his son.",
       "keywords": [
         "land",
         "son",
@@ -61,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator waits behind a tree and overhears McCarthy urging his son to marry Alice.",
+      "when": "Turner waits behind a tree with a cigar and overhears McCarthy urging his son to marry Turner's daughter.",
       "keywords": [
         "tree",
         "overhear",
@@ -80,7 +86,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The narrator strikes down McCarthy to protect his daughter and then flees into the woods.",
+      "when": "Turner strikes down McCarthy to protect his daughter and then has to go back for the cloak that he dropped.",
       "keywords": [
         "strikes",
         "daughter",

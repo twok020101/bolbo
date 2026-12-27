@@ -3,21 +3,27 @@
     "hi": "“Bring me the books, Bill,” said he.",
     "en": "“Bring me the books, Bill,” said he."
   },
+  "soFar": {
+    "hi": "टोपी के मालिक को पत्थर का कुछ पता नहीं था। हंस एक सराय से आई थी, और सराय में बाज़ार के एक दुकानदार से, जो पूछने पर भड़क जाता है।",
+    "en": "The owner of the hat knew nothing of the stone. His goose came from an inn, and the inn had it from a seller at the market, who gets angry when he is asked."
+  },
   "start": {
     "en": "So there’s this detective, and he’s looking at…",
     "hi": "तो एक जासूस है, जो एक नीले पत्थर को देख रहा है…"
   },
   "question": {
-    "en": "What object did you search for when you lost your keys?",
-    "hi": "जब आप अपनी चाबियाँ खो गए थे, तो आप क्या ढूँढ रहे थे?"
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Henry Baker",
-    "हेनरी बेकर",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
+    "Henry Baker",
+    "हेनरी बेकर",
+    "Breckinridge",
+    "ब्रेकिनरिज",
     "Horner",
     "हॉर्नर"
   ],

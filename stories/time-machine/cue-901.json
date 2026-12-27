@@ -3,15 +3,19 @@
     "hi": "But, so soon as I struck a match in order to see them, they fled incontinently, vanishing into dark gutters and tunnels, from which their eyes glared at me in the strangest fashion.",
     "en": "But, so soon as I struck a match in order to see them, they fled incontinently, vanishing into dark gutters and tunnels, from which their eyes glared at me in the strangest fashion."
   },
+  "soFar": {
+    "hi": "वीना रोती रही, फिर भी वह एक कुएँ में उतर गया। नीचे उसने माचिस जलाई, और तीन सफ़ेद जीव रोशनी से भाग गए।",
+    "en": "Although Weena wept, he climbed down one of the wells. At the bottom he lit a match, and three white creatures fled from the light."
+  },
   "start": {
     "en": "So the time traveller is really scared about…",
     "hi": "तो टाइम ट्रैवलर को बहुत डर लग रहा है…"
   },
   "question": {
-    "en": "What object did you use to look down a dark hole at home?",
-    "hi": "आप घर पर किसी अंधेरे गड्ढे में देखने के लिए कौन सी चीज़ इस्तेमाल करते थे?"
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
   },
-  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Morlocks", "मोरलॉक", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

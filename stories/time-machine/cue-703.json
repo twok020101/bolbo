@@ -3,15 +3,19 @@
     "hi": "Yet a certain feeling, you may understand, tethered me in a circle of a few miles round the point of my arrival.",
     "en": "Yet a certain feeling, you may understand, tethered me in a circle of a few miles round the point of my arrival."
   },
+  "soFar": {
+    "hi": "उसने काँसे के दरवाज़ों को ख़ूब पीटा, पर किसी ने मदद नहीं की। तो उसने तय किया कि सब्र रखेगा और इस दुनिया को समझेगा।",
+    "en": "He hammered on the bronze doors, and nobody would help him. So he decided to be patient and to learn how this world works."
+  },
   "start": {
     "en": "So there’s this guy who goes to the future and…",
     "hi": "तो एक आदमी भविष्य में जाता है और…"
   },
   "question": {
-    "en": "What object did you look for when you first entered a new place?",
-    "hi": "आप ने किसी नई जगह पर सबसे पहले कौन सी चीज़ ढूँढी थी?"
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

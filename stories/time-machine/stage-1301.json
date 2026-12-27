@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 2,
+        "id": "p1",
+        "picture": "man-stand",
+        "x": 10,
         "y": 18,
-        "h": 52,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,30 +23,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Time", "Traveller", "समय", "यात्री"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-metal-seat",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["metal", "seat", "धातु", "dhatu"],
         "by": 2.4,
@@ -63,7 +44,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 2,
+        "x": 10,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -82,30 +63,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 66,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Morlocks", "मोरलॉक"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-security",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["security", "सुरक्षा", "suraksha"],
         "by": 2.4,
@@ -122,7 +84,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 2,
+        "x": 10,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -130,41 +92,22 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 66,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Morlocks", "मोरलॉक"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-matches",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["matches"],
         "by": 2.4,
@@ -200,9 +143,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
+        "id": "p11",
         "picture": "old_man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -221,7 +164,7 @@
       {
         "id": "thing",
         "picture": "thing-bronze-panels",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -259,9 +202,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
+        "id": "p11",
         "picture": "old_man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -280,7 +223,7 @@
       {
         "id": "thing",
         "picture": "thing-levers",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,13 +239,72 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
     {
-      "id": "p15",
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p11",
       "picture": "old_man-stand",
-      "x": 4,
+      "x": 60,
       "y": 18,
       "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Morlocks", "मोरलॉक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Weena", "वीना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 4,
+      "y": 18,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

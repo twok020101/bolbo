@@ -3,21 +3,25 @@
     "hi": "“In this way I am no doubt indirectly responsible for Dr. Grimesby Roylott’s death, and I cannot say that it is likely to weigh very heavily upon my conscience.”",
     "en": "“In this way I am no doubt indirectly responsible for Dr. Grimesby Roylott’s death, and I cannot say that it is likely to weigh very heavily upon my conscience.”"
   },
+  "soFar": {
+    "hi": "धब्बेदार पट्टी एक साँप था, जिसे डॉक्टर रॉयलॉट रात में छेद से भेजता था। होम्स ने उसे छड़ी से मारा, तो वह लौटकर डॉक्टर को ही डस गया।",
+    "en": "The speckled band was a snake that Dr. Roylott sent through the hole at night. Holmes hit it with his stick, and it went back and killed the doctor."
+  },
   "start": {
     "en": "So there was this deadly snake in the…",
     "hi": "तो इस कहानी में एक बहुत ही…"
   },
   "question": {
-    "en": "What was the scariest pet you ever saw?",
-    "hi": "आप ने अपने घर में सबसे डरावना कौन सा जानवर देखा था?"
+    "en": "Which animal makes you run away?",
+    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Grimesby Roylott",
-    "ग्राइम्सबी रॉयलॉट",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
+    "Grimesby Roylott",
+    "ग्राइम्सबी रॉयलॉट",
     "Miss Stoner",
     "मिस स्टोनर"
   ],
@@ -81,7 +85,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Watson explains how he deduced the snake was used to kill through the ventilator.",
+      "when": "Holmes explains to Watson how he worked out that a snake came through the ventilator and down to the bed.",
       "keywords": [
         "ventilation",
         "deduced",
@@ -100,7 +104,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Holmes describes how he trained the snake and caused Roylott's death.",
+      "when": "Holmes tells how Roylott trained the snake with a whistle and a saucer of milk, and how it turned on him.",
       "keywords": [
         "trained",
         "death",

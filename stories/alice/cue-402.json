@@ -3,15 +3,19 @@
     "hi": "“If I eat one of these cakes,” she thought, “it’s sure to make some change in my size; and as it can’t possibly make me larger, it must make me smaller, I suppose.”",
     "en": "“If I eat one of these cakes,” she thought, “it’s sure to make some change in my size; and as it can’t possibly make me larger, it must make me smaller, I suppose.”"
   },
+  "soFar": {
+    "hi": "ख़रगोश और उसके साथियों ने एलिस को निकालना चाहा, और उसने बिल को चिमनी से ऊपर उड़ा दिया। उनके कंकड़ केक बन गए, और अब वह एक खाने वाली है।",
+    "en": "The Rabbit and his friends tried to get Alice out, and she kicked Bill the Lizard up the chimney. Their pebbles turned into cakes, and she is about to eat one."
+  },
   "start": {
     "en": "So there’s this girl in a strange place, and…",
     "hi": "तो एक लड़की अजीब सी जगह पर है, और…"
   },
   "question": {
-    "en": "What object did you hide when you broke a rule at home?",
-    "hi": "जब आपने घर पर कोई नियम तोड़ा तो आपने कौन सी चीज़ छिपाई थी?"
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
   },
-  "names": ["Alice", "एलिस", "Bill", "बिल", "White Rabbit", "सफ़ेद ख़रगोश", "Dinah", "डाइना"],
+  "names": ["Alice", "एलिस", "White Rabbit", "सफ़ेद ख़रगोश", "Bill", "बिल", "Dinah", "डाइना"],
   "scenes": [
     {
       "id": "scene_1",
@@ -68,7 +72,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Alice kicks Bill the animal down the chimney and then threatens to set Dinah on the group below.",
+      "when": "Alice kicks Bill the Lizard up the chimney and then threatens to set Dinah on the group below.",
       "keywords": [
         "chimney",
         "animal",

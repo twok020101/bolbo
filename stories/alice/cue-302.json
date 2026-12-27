@@ -3,15 +3,19 @@
     "hi": "In a little while, however, she again heard a little pattering of footsteps in the distance, and she looked up eagerly, half hoping that the Mouse had changed his mind, and was coming back to finish his story.",
     "en": "In a little while, however, she again heard a little pattering of footsteps in the distance, and she looked up eagerly, half hoping that the Mouse had changed his mind, and was coming back to finish his story."
   },
+  "soFar": {
+    "hi": "चूहा अपनी कहानी सुनाते-सुनाते नाराज़ होकर चला गया। फिर एलिस ने अपनी बिल्ली की बात की, और सारे पक्षी भाग गए। अब वह अकेली है और किसी के क़दम सुनाई देते हैं।",
+    "en": "The Mouse told its story and went off angry. Then Alice spoke of her cat, and all the birds left. Now she is alone and hears footsteps."
+  },
   "start": {
-    "en": "So there was this little white mouse…",
-    "hi": "तो एक छोटा सा सफेद चूहा था…"
+    "en": "So there was this little mouse…",
+    "hi": "तो एक छोटा सा चूहा था…"
   },
   "question": {
-    "en": "What object did you hide to avoid getting scolded?",
-    "hi": "आप किस चीज़ को छिपाते थे जब आपको डांट पड़नी हो?"
+    "en": "Which animal are you most like?",
+    "hi": "आप सबसे ज़्यादा किस जानवर जैसे हैं?"
   },
-  "names": ["Alice", "एलिस", "Mouse", "चूहा", "Dinah", "डाइना", "Lory", "लोरी"],
+  "names": ["Alice", "एलिस", "Mouse", "चूहा", "Lory", "लोरी", "Dinah", "डाइना"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,19 +3,25 @@
     "hi": "“There is as much sense in Hafiz as in Horace, and as much knowledge of the world.”",
     "en": "“There is as much sense in Hafiz as in Horace, and as much knowledge of the world.”"
   },
+  "soFar": {
+    "hi": "एंजेल असल में ख़ुद सौतेला पिता था, भेस बदलकर। वह लड़की का पैसा घर में रखना चाहता था। क़ानून उसे सज़ा नहीं दे सकता, पर होम्स के कोड़े से डरकर वह भाग गया।",
+    "en": "Mr. Angel was the stepfather himself in disguise. He wanted to keep her money in the house. No law can punish him, but he ran when Holmes went for the whip."
+  },
   "start": {
     "en": "So there was this girl who got this…",
     "hi": "तो एक लड़की थी जिसे एक…"
   },
   "question": {
-    "en": "What object did you hide to avoid your strict teacher?",
-    "hi": "आप ने अपने सख्त टीचर से बचने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "James Windibank",
     "जेम्स विंडिबैंक",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
     "Hosmer Angel",
     "होसमेर एंजेल",
     "Miss Sutherland",

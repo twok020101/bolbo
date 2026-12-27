@@ -3,25 +3,29 @@
     "hi": "After a time we ceased to do that, and looked only at the Time Traveller’s face.",
     "en": "After a time we ceased to do that, and looked only at the Time Traveller’s face."
   },
+  "soFar": {
+    "hi": "खाने के बाद उसने कहा कि चार बजे से अब तक उसने आठ दिन जी लिए। सबने वादा किया कि बीच में नहीं टोकेंगे, और अब वह अपनी कहानी शुरू करता है।",
+    "en": "After dinner he said that he had lived eight days since four o’clock. They promised not to interrupt, and now he begins his story."
+  },
   "start": {
     "en": "So this is how it went…",
     "hi": "तो हुआ यूँ कि…"
   },
   "question": {
-    "en": "What object did you draw to pass the time when you were stuck indoors?",
-    "hi": "जब आप घर के अंदर फंसे थे, तो आपने समय बिताने के लिए क्या बनाया था?"
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
   },
   "names": [
-    "Time Traveller",
-    "समय यात्री",
+    "Medical Man",
+    "डॉक्टर",
     "Editor",
     "संपादक",
-    "Silent Man",
-    "मौन व्यक्ति",
+    "Time Traveller",
+    "समय यात्री",
     "Journalist",
     "पत्रकार",
-    "Medical Man",
-    "डॉक्टर"
+    "Silent Man",
+    "मौन व्यक्ति"
   ],
   "scenes": [
     {

@@ -3,15 +3,30 @@
     "hi": "The Cat’s head began fading away the moment he was gone, and, by the time he had come back with the Duchess, it had entirely disappeared; so the King and the executioner ran wildly up and down looking for it, while the rest of the party went back to the game.",
     "en": "The Cat’s head began fading away the moment he was gone, and, by the time he had come back with the Duchess, it had entirely disappeared; so the King and the executioner ran wildly up and down looking for it, while the rest of the party went back to the game."
   },
+  "soFar": {
+    "hi": "राजा बिल्ली का सिर कटवाना चाहता था, पर उसका सिर ही था, धड़ नहीं। वे बहस करते रहे और डचेस को बुलवाया, तब तक वह ग़ायब हो गई।",
+    "en": "The King wanted the Cat’s head cut off, but it had only a head and no body. While they argued and sent for the Duchess, it faded away."
+  },
   "start": {
     "en": "So the King and Queen are arguing with…",
     "hi": "तो राजा और रानी बिल्ली के साथ बहस कर रहे हैं…"
   },
   "question": {
-    "en": "What object did you hide to avoid getting scolded?",
-    "hi": "जब आप शरारत कर रहे थे, तो आप किस चीज़ को छिपाते थे?"
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
   },
-  "names": ["Alice", "एलिस", "King", "किंग", "Queen", "रानी", "Cheshire Cat", "चेशायर बिल्ली", "Duchess", "डचेस"],
+  "names": [
+    "Queen",
+    "रानी",
+    "Cheshire Cat",
+    "चेशायर बिल्ली",
+    "Alice",
+    "एलिस",
+    "King",
+    "राजा",
+    "Duchess",
+    "डचेस"
+  ],
   "scenes": [
     {
       "id": "scene_1",

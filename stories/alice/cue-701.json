@@ -3,15 +3,19 @@
     "hi": "“Which is just the case with mine,” said the Hatter.",
     "en": "“Which is just the case with mine,” said the Hatter."
   },
+  "soFar": {
+    "hi": "एलिस मार्च ख़रगोश, हैटर और एक ऊँघते हुए चूहे के साथ चाय पर बैठी। वे पहेलियाँ पूछते हैं, और हैटर की घड़ी दिन बताती है, समय नहीं।",
+    "en": "Alice sat down to tea with the March Hare, the Hatter and a sleepy Dormouse. They ask riddles, and the Hatter’s watch tells the day but not the hour."
+  },
   "start": {
     "en": "So there’s this girl at a very odd tea party, and…",
     "hi": "तो एक लड़की है एक अजीब सी चाय की पार्टी में, और…"
   },
   "question": {
-    "en": "What object did you break by accident at home?",
-    "hi": "आप के घर पर गलती से कौन सी चीज़ टूटी थी?"
+    "en": "What do you drink when you talk with friends for hours?",
+    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
   },
-  "names": ["Alice", "एलिस", "March Hare", "मार्च खरगोश", "Hatter", "हैटर", "Dormouse", "डॉर्मूस"],
+  "names": ["Alice", "एलिस", "March Hare", "मार्च ख़रगोश", "Hatter", "हैटर", "Dormouse", "डॉर्मूस"],
   "scenes": [
     {
       "id": "scene_1",

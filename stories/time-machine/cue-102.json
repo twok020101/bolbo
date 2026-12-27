@@ -3,23 +3,27 @@
     "hi": "“Some sleight-of-hand trick or other,” said the Medical Man, and Filby tried to tell us about a conjuror he had seen at Burslem, but before he had finished his preface the Time Traveller came back, and Filby’s anecdote collapsed.",
     "en": "“Some sleight-of-hand trick or other,” said the Medical Man, and Filby tried to tell us about a conjuror he had seen at Burslem, but before he had finished his preface the Time Traveller came back, and Filby’s anecdote collapsed."
   },
+  "soFar": {
+    "hi": "टाइम ट्रैवलर कहता है कि इंसान समय में भी सफ़र कर सकता है। दोस्त हँसे, तो वह अपना प्रयोग लाने गया, और बस लौट ही रहा है।",
+    "en": "The Time Traveller says that people could travel in time too. His friends laughed, so he went to fetch his experiment, and he is just coming back."
+  },
   "start": {
-    "en": "So I was reading this part where…",
-    "hi": "तो मैं यह हिस्सा पढ़ रहा था जहाँ…"
+    "en": "So they were all sitting together, and he said…",
+    "hi": "तो सब साथ बैठे थे, और उसने कहा…"
   },
   "question": {
-    "en": "What object did you use to mark your place in a book at home?",
-    "hi": "घर पर किताब में अपनी जगह बचाने के लिए आप किस चीज़ का इस्तेमाल करते थे?"
+    "en": "What would you show someone from a thousand years ago?",
+    "hi": "हज़ार साल पहले का कोई इंसान मिले, तो आप उसे क्या दिखाएँगे?"
   },
   "names": [
     "Time Traveller",
     "समय यात्री",
-    "Filby",
-    "फ़िल्बी",
-    "Psychologist",
-    "मनोवैज्ञानिक",
     "Medical Man",
     "डॉक्टर",
+    "Psychologist",
+    "मनोवैज्ञानिक",
+    "Filby",
+    "फ़िल्बी",
     "Very Young Man",
     "नौजवान"
   ],

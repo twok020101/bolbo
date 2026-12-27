@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p6",
-        "picture": "man_c-low",
+        "id": "p1",
+        "picture": "man-low",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -42,8 +42,8 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
-        "picture": "man_c-stand",
+        "id": "p1",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -63,15 +63,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p14",
+        "picture": "woman-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Morlocks", "मोरलॉक"],
+        "on": ["Watchett", "वाचेट"],
         "by": 1.2,
         "acts": [
           {
@@ -84,7 +84,7 @@
       {
         "id": "thing",
         "picture": "thing-bench",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -101,9 +101,9 @@
     ],
     "scene_3": [
       {
-        "id": "p6",
-        "picture": "man_c-act",
-        "x": 2,
+        "id": "p1",
+        "picture": "man-act",
+        "x": 10,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -122,30 +122,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p18",
-        "picture": "man_b-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Pal", "पाल"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-timepiece",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["timepiece"],
         "by": 2.4,
@@ -159,10 +140,50 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p14",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Watchett", "वाचेट"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p6",
-      "picture": "man_c-stand",
+      "id": "p1",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
       "h": 56,

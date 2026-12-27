@@ -3,15 +3,19 @@
     "hi": "“It’s enough to drive one crazy!”",
     "en": "“It’s enough to drive one crazy!”"
   },
+  "soFar": {
+    "hi": "एक दरबान डचेस के लिए रानी की चिट्ठी लाया। एलिस के लिए किसी ने दरवाज़ा नहीं खोला और अंदर से प्लेटें उड़ती आईं, तो उसने ख़ुद दरवाज़ा खोल लिया।",
+    "en": "A footman brought the Duchess a letter from the Queen. Nobody opened for Alice, and plates came flying out, so she opened the door herself."
+  },
   "start": {
     "en": "So there’s this girl at a big house…",
     "hi": "तो एक लड़की है एक बड़े घर में…"
   },
   "question": {
-    "en": "What was the first object you hid to avoid a scolding?",
-    "hi": "जब आपको डांट से बचना था, तो आपने सबसे पहले कौन सी चीज़ छुपाई थी?"
+    "en": "What came by post that made you really happy?",
+    "hi": "डाक से आई कौन-सी चीज़ पाकर आप बहुत ख़ुश हुए थे?"
   },
-  "names": ["Footman", "लिवरी वाला नौकर", "Alice", "एलिस", "Duchess", "डचेस", "Queen", "रानी", "Fish", "मछली"],
+  "names": ["Footman", "दरबान", "Alice", "एलिस", "Duchess", "डचेस", "Queen", "रानी"],
   "scenes": [
     {
       "id": "scene_1",

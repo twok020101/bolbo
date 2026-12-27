@@ -3,24 +3,19 @@
     "hi": "“The body exhibited no traces of violence, and there can be no doubt that the deceased had been the victim of an unfortunate accident, which should have the effect of calling the attention of the authorities to the condition of the riverside landing-stages.’”",
     "en": "“The body exhibited no traces of violence, and there can be no doubt that the deceased had been the victim of an unfortunate accident, which should have the effect of calling the attention of the authorities to the condition of the riverside landing-stages.’”"
   },
+  "soFar": {
+    "hi": "वे तीन अक्षर अमेरिका के एक ख़ूनी गुप्त गिरोह का नाम हैं। होम्स कुछ कर पाता, उससे पहले ही जॉन ओपनशॉ नदी में डूबा मिला।",
+    "en": "The letters stand for the Ku Klux Klan, a secret band of killers from America. Before Holmes could help, John Openshaw was found drowned in the river."
+  },
   "start": {
     "en": "So there’s this letter that they get…",
     "hi": "तो एक चिट्ठी आती है जो उन्हें मिलती है…"
   },
   "question": {
-    "en": "What was the last object you hid to keep it safe?",
-    "hi": "आप ने सुरक्षित रखने के लिए आखिरी बार कौन सी चीज़ छिपाई थी?"
+    "en": "What would you send to a friend far away?",
+    "hi": "दूर रहने वाले दोस्त को आप क्या भेजेंगे?"
   },
-  "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "John Openshaw",
-    "जॉन ओपनशॉ",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ"
-  ],
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Dr. Watson", "डॉक्टर वॉटसन", "John Openshaw", "जॉन ओपनशॉ"],
   "scenes": [
     {
       "id": "scene_1",

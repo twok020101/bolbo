@@ -3,15 +3,19 @@
     "hi": "‘Fine hospitality,’ said I, ‘to a man who has travelled innumerable years to see you.’",
     "en": "‘Fine hospitality,’ said I, ‘to a man who has travelled innumerable years to see you.’"
   },
+  "soFar": {
+    "hi": "वह सालों को चीरता हुआ निकला, और दिन-रात मिलकर एक धुँधली रोशनी बन गए। रुकते ही मशीन पलट गई, और वह ओलों की बारिश में घास पर जा गिरा।",
+    "en": "He raced through the years, and days and nights became one grey light. When he stopped, the machine turned over, and he sat on the grass in a hailstorm."
+  },
   "start": {
-    "en": "So the time traveler is in his lab, and…",
+    "en": "So the time traveller is in his lab, and…",
     "hi": "तो टाइम ट्रैवलर अपनी लैब में है, और…"
   },
   "question": {
-    "en": "What object did you look at when you were in a hurry?",
-    "hi": "जब आप जल्दी में थे, तो आपने किस चीज़ को देखा था?"
+    "en": "What was the first thing you learned to ride or drive?",
+    "hi": "आपने सबसे पहले क्या चलाना सीखा था?"
   },
-  "names": ["Time Traveller", "समय यात्री", "Friday", "शुक्रवार", "Thursday", "गुरुवार"],
+  "names": ["Time Traveller", "समय यात्री", "Watchett", "वाचेट"],
   "scenes": [
     {
       "id": "scene_1",

@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p15",
-        "picture": "man_b-low",
+        "id": "p14",
+        "picture": "man-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -25,7 +25,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-letter",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p14",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Footman", "लिवरी", "वाला", "नौकर"],
+        "on": ["Footman", "दरबान"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-plate",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -120,8 +120,8 @@
     ],
     "scene_3": [
       {
-        "id": "p15",
-        "picture": "man_b-stand",
+        "id": "p14",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-door",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -178,10 +178,88 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p14",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Footman", "दरबान"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "old_woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 49,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Duchess", "डचेस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p15",
-      "picture": "man_b-stand",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Queen", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p14",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
       "h": 56,

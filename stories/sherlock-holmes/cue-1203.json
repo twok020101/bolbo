@@ -3,25 +3,27 @@
     "hi": "As the daughter could not have been less than twenty, I can quite imagine that her position must have been uncomfortable with her father’s young wife.",
     "en": "As the daughter could not have been less than twenty, I can quite imagine that her position must have been uncomfortable with her father’s young wife."
   },
+  "soFar": {
+    "hi": "तार आ गया: कृपया आइए, मेरी समझ में कुछ नहीं आ रहा। होम्स और वॉटसन ट्रेन से पहुँचे, और मिस हंटर उस घर और रुकास्टल के बारे में बताने लगती है।",
+    "en": "The telegram came: please come, I am at my wits’ end. Holmes and Watson took the train, and Miss Hunter begins to tell of the house and of Mr. Rucastle."
+  },
   "start": {
     "en": "So Holmes gets a message and then…",
     "hi": "तो होम्स को एक तार मिलता है और फिर…"
   },
   "question": {
-    "en": "What did you pack in your bag for a long trip?",
-    "hi": "आप ने लंबी यात्रा के लिए अपने बैग में क्या रखा था?"
+    "en": "What would you take along to a place nobody has ever seen?",
+    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Rucastle",
-    "मिस रुकास्टल",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "Henry Baker",
-    "हेनरी बेकर",
-    "Lord St. Simon",
-    "लॉर्ड सेंट साइमन"
+    "Miss Hunter",
+    "मिस हंटर",
+    "Rucastle",
+    "रुकास्टल"
   ],
   "scenes": [
     {

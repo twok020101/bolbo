@@ -3,15 +3,19 @@
     "hi": "I took my hands from the machine.",
     "en": "I took my hands from the machine."
   },
+  "soFar": {
+    "hi": "वह बहुत दूर भविष्य में है। सामने पत्थर की एक विशाल सफ़ेद मूर्ति है, और एक छोटा, सुंदर, कोमल आदमी उसकी ओर आ रहा है।",
+    "en": "He is far, far in the future. Before him stands a huge white sphinx of stone, and a small, beautiful, gentle man comes towards him."
+  },
   "start": {
     "en": "So there’s this guy stuck in a hailstorm…",
-    "hi": "तो एक आदमी है जो ओले में फँस गया है…"
+    "hi": "तो एक आदमी है जो ओलों में फँस गया है…"
   },
   "question": {
-    "en": "What object did you hide to feel safe during a storm?",
-    "hi": "आपने सुरक्षित महसूस करने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What do you love to eat when it rains?",
+    "hi": "बारिश में आपको क्या खाना अच्छा लगता है?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

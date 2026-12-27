@@ -3,15 +3,28 @@
     "hi": "“I can do nothing for myself.”",
     "en": "“I can do nothing for myself.”"
   },
+  "soFar": {
+    "hi": "देर रात वॉटसन अपनी जान-पहचान की एक औरत के पति को अफ़ीम के अड्डे से लाने गया। वहाँ एक बूढ़े ने फुसफुसाकर कहा: आगे निकलो, फिर मुड़कर देखना।",
+    "en": "Late at night Watson went to an opium den to fetch a friend’s husband. As he left, an old man by the fire whispered to him: walk past me, then look back."
+  },
   "start": {
     "en": "So there was this doctor, and a lady…",
     "hi": "तो एक डॉक्टर था, और एक औरत…"
   },
   "question": {
-    "en": "What object did you see in a dark room at home?",
-    "hi": "आप ने घर में किसी अँधेरे कमरे में कौन सी चीज़ देखी थी?"
+    "en": "What do you offer a guest first?",
+    "hi": "मेहमान के आते ही आप सबसे पहले क्या पेश करते हैं?"
   },
-  "names": ["Dr. Watson", "डॉक्टर वॉटसन", "James Windibank", "जेम्स विंडिबैंक"],
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Kate Whitney",
+    "केट व्हिटनी",
+    "Lascar",
+    "लास्कर",
+    "Isa Whitney",
+    "आइसा व्हिटनी"
+  ],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,15 +3,19 @@
     "hi": "For I am naturally inventive, as you know.",
     "en": "For I am naturally inventive, as you know."
   },
+  "soFar": {
+    "hi": "धूल में मोरलॉक के पैरों के निशान थे। उसने एक मशीन का डंडा तोड़कर हथियार बनाया, फिर सूखी माचिस की पूरी डिब्बी मिली और वह ख़ुशी से नाच उठा।",
+    "en": "There were footprints of Morlocks in the dust. He broke off a lever as a club, and then he found a whole box of dry matches and danced for joy."
+  },
   "start": {
-    "en": "So there’s this time traveler with a little…",
+    "en": "So there’s this time traveller with a little…",
     "hi": "तो एक समय यात्री है एक छोटी सी…"
   },
   "question": {
-    "en": "What toy did you hide when you were alone at home?",
-    "hi": "जब आप घर पर अकेले थे तो आपने कौन सी चीज़ छिपाई थी?"
+    "en": "What should still be there in a thousand years?",
+    "hi": "हज़ार साल बाद भी आप कौन-सी चीज़ देखना चाहेंगे?"
   },
-  "names": ["Weena", "वीना", "Very Young Man", "नौजवान", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

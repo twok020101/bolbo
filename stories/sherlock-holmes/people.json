@@ -29,261 +29,352 @@
   },
   {
     "id": "p5",
-    "latin": "Majesty",
-    "hindi": "मजेस्टी",
-    "shape": "woman",
-    "looks": "a woman in a dark heavy velvet dress with a long black silk ribbon in her dark hair"
-  },
-  {
-    "id": "p6",
-    "latin": "Briony Lodge",
-    "hindi": "ब्रायोनी लॉज",
-    "shape": "woman",
-    "looks": "a young woman in a long dark blue travelling coat with a small black hat and a white lace collar"
-  },
-  {
-    "id": "p7",
     "latin": "Jabez Wilson",
     "hindi": "जाबेज़ विल्सन",
     "shape": "old_man",
     "looks": "a very stout florid-faced elderly gentleman with fiery red hair wearing a brown coat and grey trousers"
   },
   {
-    "id": "p8",
+    "id": "p6",
     "latin": "Jones",
     "hindi": "जोन्स",
     "shape": "man",
     "looks": "a tall thin man in a dark frock coat with a high collar and a silk hat"
   },
   {
-    "id": "p9",
+    "id": "p7",
     "latin": "Merryweather",
     "hindi": "मेरीवेदर",
     "shape": "man",
     "looks": "a serious man in a heavy woollen overcoat with a bushy white beard and round spectacles"
   },
   {
-    "id": "p10",
+    "id": "p8",
     "latin": "Hosmer Angel",
     "hindi": "होसमेर एंजेल",
     "shape": "man",
     "looks": "a young man in a dark overcoat and a tall silk hat, with a pale face and nervous hands"
   },
   {
-    "id": "p11",
+    "id": "p9",
     "latin": "James Windibank",
     "hindi": "जेम्स विंडिबैंक",
     "shape": "man",
     "looks": "a man in a heavy tweed suit with a brown beard and a sharp grey eye"
   },
   {
-    "id": "p12",
+    "id": "p10",
     "latin": "Miss Sutherland",
     "hindi": "मिस सदरलैंड",
     "shape": "woman",
     "looks": "a young woman in a long dark dress with a black veil and a small straw bonnet"
   },
   {
-    "id": "p13",
-    "latin": "Miss Mary",
-    "hindi": "मिस मैरी",
-    "shape": "woman",
-    "looks": "a young woman in a white cotton gown with loose brown hair and a simple ribbon at her throat"
-  },
-  {
-    "id": "p14",
+    "id": "p11",
     "latin": "McCarthy",
     "hindi": "मैकार्थी",
     "shape": "man",
-    "looks": "a tall man in a dark heavy overcoat with a long grey travelling cloak and a close fitting cloth cap"
+    "looks": "a tall man of sixty in a grey country coat with a grizzled beard"
   },
   {
-    "id": "p15",
-    "latin": "Miss Turner",
-    "hindi": "मिस टर्नर",
+    "id": "p12",
+    "latin": "Alice Turner",
+    "hindi": "ऐलिस टर्नर",
     "shape": "woman",
     "looks": "a young woman in a simple dark travelling dress with a small straw hat and a light coloured parasol"
   },
   {
-    "id": "p16",
+    "id": "p13",
     "latin": "Lestrade",
     "hindi": "लेस्ट्रेड",
     "shape": "man",
     "looks": "a short stout man in a heavy woollen overcoat with a thick scarf and a leather satchel"
   },
   {
-    "id": "p17",
+    "id": "p14",
     "latin": "John Openshaw",
     "hindi": "जॉन ओपनशॉ",
     "shape": "man",
     "looks": "a man in a dark woollen coat with a heavy beard and tired eyes"
   },
   {
-    "id": "p18",
-    "latin": "Colonel Openshaw",
-    "hindi": "कर्नल ओपनशॉ",
+    "id": "p15",
+    "latin": "Elias Openshaw",
+    "hindi": "इलायस ओपनशॉ",
     "shape": "old_man",
     "looks": "an older officer in a red military coat with a gold braided hat and a stiff white collar"
   },
   {
-    "id": "p19",
+    "id": "p16",
     "latin": "Neville St. Clair",
     "hindi": "नेविल सेंट क्लेयर",
     "shape": "man",
     "looks": "a man in a dark suit with a brown beard and a top hat"
   },
   {
-    "id": "p20",
+    "id": "p17",
     "latin": "Lascar",
     "hindi": "लास्कर",
     "shape": "man",
     "looks": "a man in a loose white shirt and a turban with a weathered face"
   },
   {
-    "id": "p21",
+    "id": "p18",
     "latin": "Hugh Boone",
     "hindi": "ह्यूग बून",
     "shape": "man",
     "looks": "a man in a ragged brown coat with a red face and a missing finger"
   },
   {
-    "id": "p22",
+    "id": "p19",
     "latin": "Henry Baker",
     "hindi": "हेनरी बेकर",
     "shape": "man",
     "looks": "a man in a dark wool overcoat and a brown felt hat with a worn leather brim"
   },
   {
-    "id": "p23",
+    "id": "p20",
     "latin": "Horner",
     "hindi": "हॉर्नर",
     "shape": "man",
     "looks": "a tall man in a heavy black greatcoat with a fur collar and polished leather boots"
   },
   {
-    "id": "p24",
+    "id": "p21",
     "latin": "Peterson",
     "hindi": "पीटरसन",
     "shape": "man",
     "looks": "a stout man in a short blue uniform with brass buttons and a peaked cap with a leather strap"
   },
   {
-    "id": "p25",
+    "id": "p22",
     "latin": "Grimesby Roylott",
     "hindi": "ग्राइम्सबी रॉयलॉट",
     "shape": "man",
     "looks": "a heavy built man with a fierce face and a top hat of black felt"
   },
   {
-    "id": "p26",
+    "id": "p23",
     "latin": "Miss Stoner",
     "hindi": "मिस स्टोनर",
     "shape": "woman",
     "looks": "a young woman in a dark travelling dress with a long veil and trembling hands"
   },
   {
-    "id": "p27",
+    "id": "p24",
     "latin": "Lysander Stark",
     "hindi": "लायसैंडर स्टार्क",
     "shape": "man",
     "looks": "a dark woollen coat with brass buttons and a tall black top hat on his head"
   },
   {
-    "id": "p28",
+    "id": "p25",
     "latin": "Hatherley",
     "hindi": "हैदरली",
     "shape": "man",
     "looks": "a grey tweed suit with a leather satchel and a pale face with dark hair"
   },
   {
-    "id": "p29",
+    "id": "p26",
     "latin": "Lord St. Simon",
     "hindi": "लॉर्ड सेंट साइमन",
     "shape": "man",
     "looks": "a man in a dark tailcoat and top hat with a pale face and thin brown hair"
   },
   {
-    "id": "p30",
+    "id": "p27",
     "latin": "Frank",
     "hindi": "फ्रैंक",
     "shape": "man",
     "looks": "a young man in a brown tweed suit with a light beard and short dark hair"
   },
   {
-    "id": "p31",
+    "id": "p28",
     "latin": "Aloysius Doran",
     "hindi": "एलॉयसियस डोरन",
     "shape": "man",
     "looks": "a stout man in a black frock coat with a red face and grey side whiskers"
   },
   {
-    "id": "p32",
-    "latin": "Pa",
-    "hindi": "पा",
-    "shape": "old_man",
-    "looks": "an old man in a loose brown coat with a long white beard and tired eyes"
-  },
-  {
-    "id": "p33",
+    "id": "p29",
     "latin": "Flora Millar",
     "hindi": "फ्लोरा मिलर",
     "shape": "woman",
     "looks": "a young woman in a dark green dress with red hair and a pale face"
   },
   {
-    "id": "p34",
+    "id": "p30",
     "latin": "Arthur",
     "hindi": "आर्थर",
     "shape": "man",
-    "looks": "a portly man in a black frock-coat with a massive strongly marked face and shining hat"
+    "looks": "a slim young man with dark hair in a white shirt and dark trousers"
   },
   {
-    "id": "p35",
-    "latin": "Miss Holder",
-    "hindi": "मिस होल्डर",
+    "id": "p31",
+    "latin": "Mary Holder",
+    "hindi": "मैरी होल्डर",
     "shape": "woman",
-    "looks": "a woman in a rich sombre dress with a grief-stricken face and well-cut grey trousers"
+    "looks": "a pale young woman with dark hair and dark eyes in a plain grey dress"
   },
   {
-    "id": "p36",
-    "latin": "Sir George",
-    "hindi": "सर जॉर्ज",
-    "shape": "man",
-    "looks": "a tall imposing man in neat brown gaiters and a commanding figure with a strongly marked face"
-  },
-  {
-    "id": "p37",
+    "id": "p32",
     "latin": "George Burnwell",
     "hindi": "जॉर्ज बर्नवेल",
     "shape": "man",
     "looks": "a man in a black frock-coat with shining hat and brown gaiters running with gesticulating hands"
   },
   {
-    "id": "p38",
-    "latin": "Miss Rucastle",
-    "hindi": "मिस रुकास्टल",
+    "id": "p33",
+    "latin": "Alice Rucastle",
+    "hindi": "ऐलिस रुकास्टल",
     "shape": "woman",
-    "looks": "a woman in a dark dress with a high collar and a long black veil over her hair"
+    "looks": "a thin pale young woman with short chestnut hair in an old blue dress"
   },
   {
-    "id": "p39",
+    "id": "p34",
     "latin": "Miss Hunter",
     "hindi": "मिस हंटर",
     "shape": "woman",
     "looks": "a young woman in a brown walking dress with a small straw hat and a light blue parasol"
   },
   {
-    "id": "p40",
+    "id": "p35",
     "latin": "Toller",
     "hindi": "टोलर",
     "shape": "man",
     "looks": "a tall man in a heavy brown coat with a rough beard and a flat cap pulled low over his forehead"
   },
   {
-    "id": "p41",
+    "id": "p36",
     "latin": "Miss Stoper",
     "hindi": "मिस स्टोपर",
     "shape": "woman",
     "looks": "a middle aged woman in a grey silk gown with a tight bun of grey hair and small round spectacles"
+  },
+  {
+    "id": "p37",
+    "latin": "Godfrey Norton",
+    "hindi": "गॉडफ़्री नॉर्टन",
+    "shape": "man",
+    "looks": "a handsome dark man with a moustache in a black coat"
+  },
+  {
+    "id": "p38",
+    "latin": "Vincent Spaulding",
+    "hindi": "विंसेंट स्पॉल्डिंग",
+    "shape": "man",
+    "looks": "a small stout quick man with no beard in a brown shop coat"
+  },
+  {
+    "id": "p39",
+    "latin": "James McCarthy",
+    "hindi": "जेम्स मैकार्थी",
+    "shape": "man",
+    "looks": "a young man with brown hair in a grey country suit"
+  },
+  {
+    "id": "p40",
+    "latin": "Turner",
+    "hindi": "टर्नर",
+    "shape": "old_man",
+    "looks": "a big bent old man with a tangled beard and a walking stick in a dark coat"
+  },
+  {
+    "id": "p41",
+    "latin": "Holder",
+    "hindi": "होल्डर",
+    "shape": "man",
+    "looks": "a tall portly man of fifty in a black frock-coat, a shining hat and neat brown gaiters"
+  },
+  {
+    "id": "p42",
+    "latin": "Mrs. St. Clair",
+    "hindi": "मिसेज़ सेंट क्लेयर",
+    "shape": "woman",
+    "looks": "a small fair-haired woman in a light dress with pink trimmings"
+  },
+  {
+    "id": "p43",
+    "latin": "Isa Whitney",
+    "hindi": "आइसा व्हिटनी",
+    "shape": "man",
+    "looks": "a pale man with untidy hair and drooping eyes in a crumpled dark suit"
+  },
+  {
+    "id": "p44",
+    "latin": "Kate Whitney",
+    "hindi": "केट व्हिटनी",
+    "shape": "woman",
+    "looks": "a woman in a dark dress with a black veil"
+  },
+  {
+    "id": "p45",
+    "latin": "Bradstreet",
+    "hindi": "ब्रैडस्ट्रीट",
+    "shape": "man",
+    "looks": "a tall stout officer in a peaked cap and a frogged jacket"
+  },
+  {
+    "id": "p46",
+    "latin": "James Ryder",
+    "hindi": "जेम्स राइडर",
+    "shape": "man",
+    "looks": "a small nervous man with a thin face and whiskers in a long grey coat and a red cravat"
+  },
+  {
+    "id": "p47",
+    "latin": "Breckinridge",
+    "hindi": "ब्रेकिनरिज",
+    "shape": "man",
+    "looks": "a tall market seller with a sharp face and side-whiskers in a striped apron"
+  },
+  {
+    "id": "p48",
+    "latin": "Elise",
+    "hindi": "एलीज़",
+    "shape": "woman",
+    "looks": "a pretty young woman with dark hair in a long shining dark dress, holding a lamp"
+  },
+  {
+    "id": "p49",
+    "latin": "Ferguson",
+    "hindi": "फ़र्ग्युसन",
+    "shape": "man",
+    "looks": "a short thick man with a fluffy beard and a double chin in a brown coat"
+  },
+  {
+    "id": "p50",
+    "latin": "Hatty Doran",
+    "hindi": "हैटी डोरन",
+    "shape": "woman",
+    "looks": "a slim young woman with black hair and dark eyes in a white silk wedding dress"
+  },
+  {
+    "id": "p51",
+    "latin": "Rucastle",
+    "hindi": "रुकास्टल",
+    "shape": "man",
+    "looks": "a very stout smiling man with a heavy chin and glasses in a dark waistcoat"
+  },
+  {
+    "id": "p52",
+    "latin": "Mrs. Toller",
+    "hindi": "मिसेज़ टोलर",
+    "shape": "woman",
+    "looks": "a tall strong woman with a sour face in a black dress and an apron"
+  },
+  {
+    "id": "p53",
+    "latin": "Duncan Ross",
+    "hindi": "डंकन रॉस",
+    "shape": "man",
+    "looks": "a small man with bright red hair in a black office coat"
+  },
+  {
+    "id": "p54",
+    "latin": "Julia",
+    "hindi": "जूलिया",
+    "shape": "woman",
+    "looks": "a young woman with hair that begins to whiten in a long white nightgown and a shawl"
   }
 ]

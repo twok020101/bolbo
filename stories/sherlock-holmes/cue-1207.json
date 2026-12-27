@@ -8,20 +8,20 @@
     "hi": "तो होम्स और वॉटसन इस अजीब जगह पर पहुँचते हैं, और…"
   },
   "question": {
-    "en": "What object did you hide to keep your things safe?",
-    "hi": "जब आप अपनी चीज़ें सुरक्षित रखना चाहते थे, तो आपने कौन सी चीज़ छिपाई थी?"
+    "en": "If you had one wish, what would you ask for?",
+    "hi": "एक इच्छा पूरी हो सके, तो आप कौन-सी चीज़ माँगेंगे?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
     "Miss Hunter",
     "मिस हंटर",
-    "Miss Rucastle",
-    "मिस रुकास्टल",
-    "Toller",
-    "टोलर",
+    "Rucastle",
+    "रुकास्टल",
     "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "डॉक्टर वॉटसन",
+    "Mrs. Toller",
+    "मिसेज़ टोलर"
   ],
   "scenes": [
     {

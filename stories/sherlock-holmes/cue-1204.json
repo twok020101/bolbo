@@ -3,28 +3,34 @@
     "hi": "After an hour or so, Mr. Rucastle suddenly remarked that it was time to commence the duties of the day, and that I might change my dress and go to little Edward in the nursery.",
     "en": "After an hour or so, Mr. Rucastle suddenly remarked that it was time to commence the duties of the day, and that I might change my dress and go to little Edward in the nursery."
   },
+  "soFar": {
+    "hi": "मिस हंटर को एक नीली पोशाक पहनकर खिड़की की ओर पीठ करके बैठना पड़ा। फिर रुकास्टल इतने मज़ेदार क़िस्से सुनाता रहा कि वह हँसते-हँसते थक गई।",
+    "en": "Miss Hunter had to put on a blue dress and sit with her back to the window. Then Mr. Rucastle told funny stories until she was tired of laughing."
+  },
   "start": {
     "en": "So there’s this new governess, and the family…",
-    "hi": "तो एक नई गवर्नेंस है, और इस परिवार में…"
+    "hi": "तो एक नई गवर्नेस है, और इस परिवार में…"
   },
   "question": {
-    "en": "What object did you hide to avoid chores at home?",
-    "hi": "आप घर में काम से बचने के लिए कौन सी चीज़ छिपाते थे?"
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
   },
   "names": [
-    "Miss Rucastle",
-    "मिस रुकास्टल",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
     "Miss Hunter",
     "मिस हंटर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
     "Toller",
-    "टोलर"
+    "टोलर",
+    "Mrs. Toller",
+    "मिसेज़ टोलर",
+    "Rucastle",
+    "रुकास्टल"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Miss Rucastle shows her secret sorrow and spoiled child to the narrator.",
+      "when": "Miss Hunter notices that Mrs. Rucastle hides a secret sorrow and is often in tears.",
       "keywords": [
         "tears",
         "child",
@@ -42,7 +48,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator describes the spoiled child and Mr. Holmes wants more details.",
+      "when": "Miss Hunter describes the spoiled little boy who likes to hurt small creatures.",
       "keywords": [
         "anger",
         "questions",
@@ -61,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Miss Hunter describes the servants and Mr. Rucastle whispers to his wife.",
+      "when": "Miss Hunter describes the Tollers, who are the servants, and Mrs. Rucastle whispers to her husband.",
       "keywords": [
         "servants",
         "table",

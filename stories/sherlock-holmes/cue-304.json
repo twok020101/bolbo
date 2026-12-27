@@ -3,23 +3,27 @@
     "hi": "“Come in!”",
     "en": "“Come in!”"
   },
+  "soFar": {
+    "hi": "होम्स ने देखा कि एंजेल की हर चिट्ठी टाइप की हुई है, नाम तक। उसने सौतेले पिता विंडिबैंक को चिट्ठी लिखी, और अब वह आ पहुँचा है।",
+    "en": "Holmes noticed that all of Mr. Angel’s letters are typed, even the name. He wrote to the stepfather, Mr. Windibank, and now he has come."
+  },
   "start": {
     "en": "So there’s this detective guy, and he’s…",
     "hi": "तो एक जासूस है, और वो…"
   },
   "question": {
-    "en": "What object did you notice first in your room today?",
-    "hi": "आज आप ने अपने कमरे में सबसे पहले कौन सी चीज़ देखी?"
+    "en": "What is always in your pocket or your bag?",
+    "hi": "आपकी जेब या बैग में हमेशा क्या रहता है?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Hosmer Angel",
-    "होसमेर एंजेल",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
     "James Windibank",
     "जेम्स विंडिबैंक",
+    "Hosmer Angel",
+    "होसमेर एंजेल",
     "Miss Sutherland",
     "मिस सदरलैंड"
   ],

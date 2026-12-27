@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p23",
-        "picture": "man_c-low",
+        "id": "p21",
+        "picture": "man-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,9 +23,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p25",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p23",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-brush",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,8 +61,8 @@
     ],
     "scene_2": [
       {
-        "id": "p26",
-        "picture": "man_c-stand",
+        "id": "p24",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -82,9 +82,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
-        "picture": "man_c-stand",
-        "x": 66,
+        "id": "p21",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-onions",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -159,10 +159,126 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p21",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Five", "पाँच"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p23",
       "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Seven", "सात"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p24",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Two"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p15",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Queen", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p19",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["King", "राजा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p21",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
       "h": 56,

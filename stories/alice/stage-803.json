@@ -2,7 +2,24 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p16",
+        "id": "thing",
+        "picture": "thing-hand",
+        "x": 29,
+        "y": 18,
+        "h": 13,
+        "enter": "drop",
+        "on": ["hand"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p15",
         "picture": "woman_c-act",
         "x": 2,
         "y": 18,
@@ -23,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "girl-stand",
-        "x": 66,
+        "id": "p20",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 43,
+        "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Alice", "एलिस"],
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -40,23 +57,6 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-hand",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["hand"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -101,51 +101,11 @@
     ],
     "scene_3": [
       {
-        "id": "p1",
-        "picture": "girl-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "jump",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p21",
-        "picture": "man_b-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["King", "किंग"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-arch",
-        "x": 40,
+        "x": 29,
         "y": 18,
-        "h": 16,
+        "h": 13,
         "enter": "drop",
         "on": ["arch"],
         "by": 2.4,
@@ -156,6 +116,46 @@
           }
         ],
         "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p19",
+        "picture": "man_c-act",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "jump",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
       }
     ],
     "scene_4": [
@@ -170,20 +170,20 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
+        "id": "p15",
         "picture": "woman_c-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -202,7 +202,7 @@
       {
         "id": "thing",
         "picture": "thing-head",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -218,9 +218,106 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p15",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Queen", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p20",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p19",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["King", "राजा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "old_woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 49,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Duchess", "डचेस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p16",
+      "id": "p15",
       "picture": "woman_c-stand",
       "x": 4,
       "y": 18,

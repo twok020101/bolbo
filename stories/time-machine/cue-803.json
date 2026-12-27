@@ -3,15 +3,19 @@
     "hi": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry.",
     "en": "It blundered against a block of granite, staggered aside, and in a moment was hidden in a black shadow beneath another pile of ruined masonry."
   },
+  "soFar": {
+    "hi": "एक अँधेरे खंडहर में दो आँखें उस पर चमकीं। उसका हाथ किसी नरम चीज़ से लगा, और बंदर जैसा एक छोटा सफ़ेद जीव धूप में से भाग निकला।",
+    "en": "In a dark ruin two eyes shone at him. He touched something soft, and a small white creature like an ape ran past him into the sunlight."
+  },
   "start": {
     "en": "So there’s this guy who wakes up early…",
     "hi": "तो एक आदमी सुबह जल्दी उठकर…"
   },
   "question": {
-    "en": "What object did you use to block the bright sunlight?",
-    "hi": "जब बहुत तेज धूप थी, तो आप किस चीज से अपनी आंखें बचाते थे?"
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
   },
-  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री"],
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,15 +3,19 @@
     "hi": "As I went with them the memory of my confident anticipations of a profoundly grave and intellectual posterity came, with irresistible merriment, to my mind.",
     "en": "As I went with them the memory of my confident anticipations of a profoundly grave and intellectual posterity came, with irresistible merriment, to my mind."
   },
+  "soFar": {
+    "hi": "भविष्य के लोग छोटे और बच्चों जैसे मिलनसार हैं। उसने अपनी मशीन के हैंडल निकाल लिए, और वे उसे फूल पहनाकर एक बड़े हॉल में ले गए।",
+    "en": "The people of the future are small and friendly, like children. He took the levers off his machine, and they put flowers on him and led him to a great hall."
+  },
   "start": {
-    "en": "So the time traveler meets these future people…",
+    "en": "So the time traveller meets these future people…",
     "hi": "तो टाइम ट्रैवलर इन भविष्य के लोगों से मिलता है…"
   },
   "question": {
-    "en": "What object did you hide when you were being checked by your parents?",
-    "hi": "जब आपकी जाँच हो रही थी, तब आपने कौन सी चीज़ छिपाई थी?"
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

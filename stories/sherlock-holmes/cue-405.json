@@ -3,25 +3,29 @@
     "hi": "Black Jack of Ballarat was the name I went under, and our party is still remembered in the colony as the Ballarat Gang.",
     "en": "Black Jack of Ballarat was the name I went under, and our party is still remembered in the colony as the Ballarat Gang."
   },
+  "soFar": {
+    "hi": "पैरों के निशानों से होम्स क़ातिल को जान गया: लंबा, बाएँ हाथ वाला, लँगड़ाता हुआ, जो कभी ऑस्ट्रेलिया में सोना खोदता था। अभी-अभी बूढ़ा टर्नर अंदर आया है।",
+    "en": "From the footprints Holmes knows the murderer: tall, left-handed, with a limp, and once a gold digger in Australia. Old Mr. Turner has just come in."
+  },
   "start": {
     "en": "So there’s this detective solving a murder…",
     "hi": "तो एक जासूस है जो एक मर्डर की गुत्थी सुलझा रहा है…"
   },
   "question": {
-    "en": "What object did you use to mark a trail in the mud?",
-    "hi": "आप ने कीचड़ में रास्ता दिखाने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "McCarthy",
-    "मैकार्थी",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
     "Lestrade",
     "लेस्ट्रेड",
-    "Miss Turner",
-    "मिस टर्नर",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "Turner",
+    "टर्नर",
+    "McCarthy",
+    "मैकार्थी"
   ],
   "scenes": [
     {

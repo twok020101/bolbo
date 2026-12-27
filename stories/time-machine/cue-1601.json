@@ -3,25 +3,29 @@
     "hi": "Solid to the touch—for I put out my hand and felt the rail of it—and with brown spots and smears upon the ivory, and bits of grass and moss upon the lower parts, and one rail bent awry.",
     "en": "Solid to the touch—for I put out my hand and felt the rail of it—and with brown spots and smears upon the ivory, and bits of grass and moss upon the lower parts, and one rail bent awry."
   },
+  "soFar": {
+    "hi": "उसकी कहानी पर किसी को पूरा यक़ीन नहीं। पर मेज़ पर उसकी जेब से निकले दो अजीब सफ़ेद फूल हैं, और कोई नहीं जानता कि वे किस क़िस्म के हैं।",
+    "en": "Nobody quite believes his story. But on the table lie two strange white flowers from his pocket, and nobody knows what kind they are."
+  },
   "start": {
     "en": "So there’s this guy with a time machine, and…",
     "hi": "तो एक आदमी है जिसके पास टाइम मशीन है, और…"
   },
   "question": {
-    "en": "What object did you hide when a guest visited your home?",
-    "hi": "जब कोई मेहमान घर आया था, तब आप ने कौन सी चीज़ छिपा दी थी?"
+    "en": "What is always in your pocket or your bag?",
+    "hi": "आपकी जेब या बैग में हमेशा क्या रहता है?"
   },
   "names": [
     "Time Traveller",
     "समय यात्री",
     "Medical Man",
     "डॉक्टर",
-    "Psychologist",
-    "मनोवैज्ञानिक",
     "Editor",
     "संपादक",
     "Journalist",
-    "पत्रकार"
+    "पत्रकार",
+    "Weena",
+    "वीना"
   ],
   "scenes": [
     {
@@ -81,7 +85,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Time Traveller searches for his machine and the group follows him into the corridor.",
+      "when": "The Time Traveller goes to look at his machine with a lamp and the group follows him into the corridor.",
       "keywords": [
         "machine",
         "searches",

@@ -2,23 +2,6 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-neck",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["neck", "गर्दन", "gardan"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "girl-act",
         "x": 2,
@@ -40,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "animal_b-stand",
-        "x": 55,
+        "id": "p12",
+        "picture": "bird_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pigeon", "पिज़न"],
+        "on": ["Pigeon", "कबूतर"],
         "by": 1.2,
         "acts": [
           {
@@ -57,17 +40,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
-        "picture": "thing-roots",
-        "x": 44,
+        "picture": "thing-neck",
+        "x": 37,
         "y": 18,
-        "h": 12,
+        "h": 16,
         "enter": "drop",
-        "on": ["roots"],
+        "on": ["neck", "गर्दन", "gardan"],
         "by": 2.4,
         "acts": [
           {
@@ -76,13 +57,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
-        "id": "p13",
-        "picture": "animal_b-stand",
+        "id": "p12",
+        "picture": "bird_c-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -101,7 +84,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -116,17 +99,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_3": [
+      },
       {
         "id": "thing",
-        "picture": "thing-egg",
-        "x": 29,
+        "picture": "thing-roots",
+        "x": 37,
         "y": 18,
-        "h": 13,
+        "h": 16,
         "enter": "drop",
-        "on": ["egg"],
+        "on": ["roots"],
         "by": 2.4,
         "acts": [
           {
@@ -135,7 +116,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -158,15 +141,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "animal_b-stand",
-        "x": 55,
+        "id": "p12",
+        "picture": "bird_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 18,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Pigeon", "पिज़न"],
+        "on": ["Pigeon", "कबूतर"],
         "by": 1.2,
         "acts": [
           {
@@ -175,6 +158,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-egg",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["egg"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_4": [
@@ -258,6 +258,46 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p12",
+      "picture": "bird_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 18,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Pigeon", "कबूतर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

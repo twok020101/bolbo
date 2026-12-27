@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p18",
+        "id": "p15",
         "picture": "old_man_b-stand",
         "x": 2,
         "y": 18,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
+        "id": "p14",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+        "on": ["John", "जॉन"],
         "by": 1.2,
         "acts": [
           {
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-envelope",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,7 +61,7 @@
     ],
     "scene_2": [
       {
-        "id": "p17",
+        "id": "p14",
         "picture": "man-low",
         "x": 2,
         "y": 18,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 66,
+        "id": "p15",
+        "picture": "old_man_b-stand",
+        "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+        "on": ["Elias", "इलायस"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-box",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -120,7 +120,7 @@
     ],
     "scene_3": [
       {
-        "id": "p18",
+        "id": "p15",
         "picture": "old_man_b-stand",
         "x": 4,
         "y": 18,
@@ -141,9 +141,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
+        "id": "p14",
         "picture": "man-stand",
-        "x": 62,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,7 +162,7 @@
     ],
     "scene_4": [
       {
-        "id": "p17",
+        "id": "p14",
         "picture": "man-low",
         "x": 2,
         "y": 18,
@@ -185,7 +185,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -204,7 +204,7 @@
       {
         "id": "thing",
         "picture": "thing-notebooks",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -221,7 +221,7 @@
     ],
     "scene_5": [
       {
-        "id": "p17",
+        "id": "p14",
         "picture": "man-stand",
         "x": 2,
         "y": 18,
@@ -244,7 +244,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -263,7 +263,7 @@
       {
         "id": "thing",
         "picture": "thing-envelope",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -279,9 +279,68 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p15",
+      "picture": "old_man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Elias", "इलायस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p14",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["John", "जॉन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Sherlock", "Holmes", "शरलॉक", "होम्स"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p18",
+      "id": "p15",
       "picture": "old_man_b-stand",
       "x": 4,
       "y": 18,

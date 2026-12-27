@@ -3,15 +3,28 @@
     "hi": "Of course I never doubted for a moment that my first duty was now to him, and I determined to do just whatever he might direct.",
     "en": "Of course I never doubted for a moment that my first duty was now to him, and I determined to do just whatever he might direct."
   },
+  "soFar": {
+    "hi": "दुल्हन ज़िंदा है। बहुत पहले उसने फ़्रैंक से शादी की थी, फिर सुना कि वह मर गया। और अपनी दूसरी शादी में, गिरजाघर में, उसने उसे सामने की क़तार में देखा।",
+    "en": "The bride is alive. Long ago she married Frank, and then she heard that he was dead. In the church, at her second wedding, she saw him in the first row."
+  },
   "start": {
     "en": "So there’s this lord who’s getting married, and…",
     "hi": "तो एक अमीर आदमी की शादी की बात है, और…"
   },
   "question": {
-    "en": "What old object did you find hidden in your room?",
-    "hi": "आप के कमरे में छुपकर कौन सी पुरानी चीज़ मिली थी?"
+    "en": "Which dish takes you straight back to your childhood?",
+    "hi": "कौन-सा खाना आपको सीधे बचपन में ले जाता है?"
   },
-  "names": ["Frank", "फ्रैंक", "Lord St. Simon", "लॉर्ड सेंट साइमन", "Pa", "पा", "Sherlock Holmes", "शरलॉक होम्स"],
+  "names": [
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन",
+    "Hatty Doran",
+    "हैटी डोरन",
+    "Frank",
+    "फ्रैंक"
+  ],
   "scenes": [
     {
       "id": "scene_1",

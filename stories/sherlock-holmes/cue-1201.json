@@ -3,26 +3,19 @@
     "hi": "At last the little money which I had saved began to run short, and I was at my wit’s end as to what I should do.",
     "en": "At last the little money which I had saved began to run short, and I was at my wit’s end as to what I should do."
   },
+  "soFar": {
+    "hi": "होम्स शिकायत कर रहा था कि उसे अब बेकार के मामले ही मिलते हैं। तभी मिस हंटर आई: उसे बच्चे सँभालने की एक बहुत अजीब नौकरी मिल रही है।",
+    "en": "Holmes was complaining that he only gets silly cases. Then Miss Hunter came in: she has been offered a very strange job as a governess."
+  },
   "start": {
-    "en": "So there’s this governess who just arrived at…",
-    "hi": "तो एक गवर्निस है जो अभी-अभी वहां पहुंची है…"
+    "en": "So there’s this letter from a governess…",
+    "hi": "तो एक गवर्नेस की चिट्ठी आई है…"
   },
   "question": {
-    "en": "What object did you see in a weird place at home?",
-    "hi": "आप के घर में किसी अजीब जगह पर कौन सी चीज़ देखी थी?"
+    "en": "What did you play with on long, boring afternoons?",
+    "hi": "लंबी, उबाऊ दोपहरों में आप किस चीज़ से खेलते थे?"
   },
-  "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "King of Bohemia",
-    "बोहेमिया का राजा",
-    "Miss Sutherland",
-    "मिस सदरलैंड",
-    "Miss Mary",
-    "मिस मैरी"
-  ],
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Dr. Watson", "डॉक्टर वॉटसन", "Miss Hunter", "मिस हंटर"],
   "scenes": [
     {
       "id": "scene_1",

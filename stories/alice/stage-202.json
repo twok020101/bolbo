@@ -4,7 +4,7 @@
       {
         "id": "p1",
         "picture": "girl-low",
-        "x": 2,
+        "x": 10,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -23,23 +23,21 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "animal-stand",
-        "x": 55,
+        "id": "thing",
+        "picture": "thing-key",
+        "x": 52,
         "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
-        "by": 1.2,
+        "h": 24,
+        "enter": "drop",
+        "on": ["key"],
+        "by": 2.4,
         "acts": [
           {
-            "move": "look",
-            "by": 3.5
+            "move": "wag",
+            "by": 5
           }
         ],
-        "idle": ["look", "nod"]
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -279,6 +277,84 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p5",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mouse", "चूहा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p2",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 30,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Dinah", "डाइना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",
@@ -302,6 +378,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-fan",
+  "hint": "thing-key",
   "art": {}
 }

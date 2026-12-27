@@ -3,25 +3,29 @@
     "hi": "“We lunch at Swindon, and I see that we shall be there in twenty minutes.”",
     "en": "“We lunch at Swindon, and I see that we shall be there in twenty minutes.”"
   },
+  "soFar": {
+    "hi": "सब मानते हैं कि बाप को जेम्स मैकार्थी ने ही मारा। जेम्स कहता है कि उसने पिता को मरते हुए पाया, और उनके आख़िरी शब्द किसी चूहे के बारे में थे।",
+    "en": "Everyone thinks that young James McCarthy killed his father. He says that he found him dying, and that his last words were something about a rat."
+  },
   "start": {
     "en": "So there’s this murder case, and the main…",
     "hi": "तो इस मर्डर केस में, मुख्य…"
   },
   "question": {
-    "en": "What object did you see first when you entered your room?",
-    "hi": "जब आप अपने कमरे में गए तो सबसे पहले आपने कौन सी चीज़ देखी?"
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
   },
   "names": [
     "McCarthy",
     "मैकार्थी",
-    "Lestrade",
-    "लेस्ट्रेड",
+    "James McCarthy",
+    "जेम्स मैकार्थी",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Turner",
-    "मिस टर्नर",
-    "James Windibank",
-    "जेम्स विंडिबैंक"
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lestrade",
+    "लेस्ट्रेड"
   ],
   "scenes": [
     {

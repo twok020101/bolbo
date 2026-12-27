@@ -3,30 +3,34 @@
     "hi": "“Draw your chair up and hand me my violin, for the only problem we have still to solve is how to while away these bleak autumnal evenings.”",
     "en": "“Draw your chair up and hand me my violin, for the only problem we have still to solve is how to while away these bleak autumnal evenings.”"
   },
+  "soFar": {
+    "hi": "वह फ़्रैंक के साथ चली गई, और होम्स ने एक होटल के बिल से दोनों को ढूँढ़ लिया। लॉर्ड सेंट साइमन दावत के लिए नहीं रुका, और होम्स ने अपना वायलिन उठा लिया।",
+    "en": "She ran away with Frank, and Holmes found them through a hotel bill. Lord St. Simon would not stay for supper, and Holmes picked up his violin."
+  },
   "start": {
     "en": "So there was this lady who suddenly ran off with…",
     "hi": "तो एक औरत थी जो अचानक अपने पति को छोड़ कर चली गई…"
   },
   "question": {
-    "en": "What object did you hide when you played a prank at home?",
-    "hi": "आप ने घर पर शरारत करते समय कौन सी चीज़ छिपाई थी?"
+    "en": "What do you drink when you talk with friends for hours?",
+    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
   },
   "names": [
-    "Lord St. Simon",
-    "लॉर्ड सेंट साइमन",
+    "Hatty Doran",
+    "हैटी डोरन",
     "Frank",
     "फ्रैंक",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Pa",
-    "पा",
-    "Lestrade",
-    "लेस्ट्रेड"
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Lord St. Simon",
+    "लॉर्ड सेंट साइमन"
   ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The woman runs away with Frank after seeing him and they go to lodgings in Gordon Square.",
+      "when": "Hatty tells how she ran away with Frank after seeing him at her wedding, and how they went to lodgings in Gordon Square.",
       "keywords": [
         "lodgings",
         "square",
@@ -45,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Frank and the woman hide her wedding clothes and then meet Lord St. Simon with Holmes.",
+      "when": "Frank and Hatty hid her wedding clothes, and then Holmes brought them to meet Lord St. Simon.",
       "keywords": [
         "wedding",
         "hiding",

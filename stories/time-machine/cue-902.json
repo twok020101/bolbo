@@ -3,15 +3,19 @@
     "hi": "Then, for a time, I was insensible.",
     "en": "Then, for a time, I was insensible."
   },
+  "soFar": {
+    "hi": "नीचे उसे मशीनें, एक मेज़ और ताज़ा मांस दिखा। अँधेरे में मोरलॉक ने उसे पकड़ लिया, और वह मुश्किल से ऊपर आया। अब बस चार तीलियाँ बची हैं।",
+    "en": "Below he saw machines, a table and fresh meat. The Morlocks grabbed him in the dark, and he only just got back up. He has four matches left."
+  },
   "start": {
-    "en": "So the time traveler goes into this huge dark cave and sees…",
+    "en": "So the time traveller goes into this huge dark cave and sees…",
     "hi": "तो टाइम ट्रैवलर इस बहुत बड़ी अंधेरी गुफा में जाता है और देखता है…"
   },
   "question": {
-    "en": "What object did you look for when the lights went out at home?",
-    "hi": "घर में बत्ती जाने पर आप क्या चीज़ ढूँढते थे?"
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
   },
-  "names": ["Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री", "Nature", "प्रकृति", "Weena", "वीना"],
+  "names": ["Morlocks", "मोरलॉक", "Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

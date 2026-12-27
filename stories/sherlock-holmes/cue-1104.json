@@ -3,23 +3,27 @@
     "hi": "He cut a slice of beef from the joint upon the sideboard, sandwiched it between two rounds of bread, and thrusting this rude meal into his pocket he started off upon his expedition.",
     "en": "He cut a slice of beef from the joint upon the sideboard, sandwiched it between two rounds of bread, and thrusting this rude meal into his pocket he started off upon his expedition."
   },
+  "soFar": {
+    "hi": "होम्स ने घर के चारों ओर की बर्फ़ और खिड़कियाँ देखीं, और मैरी यह सब देखती रही। अब वह आवारा आदमी के भेस में फिर बाहर गया है।",
+    "en": "Holmes looked at the snow around the house and at the windows, and Mary saw him do it. Now he has gone out again, dressed as a tramp."
+  },
   "start": {
     "en": "So there’s this guy who has to…",
     "hi": "तो एक आदमी है जिसे अपनी…"
   },
   "question": {
-    "en": "What object did you hide when you broke a rule?",
-    "hi": "जब आप कोई नियम तोड़ते थे, तो आप क्या चीज़ छिपाते थे?"
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
   },
   "names": [
+    "Mary Holder",
+    "मैरी होल्डर",
+    "Holder",
+    "होल्डर",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Holder",
-    "मिस होल्डर",
     "Arthur",
     "आर्थर",
-    "Miss Mary",
-    "मिस मैरी",
     "Dr. Watson",
     "डॉक्टर वॉटसन"
   ],

@@ -3,15 +3,19 @@
     "hi": "Even now, does not an East-end worker live in such artificial conditions as practically to be cut off from the natural surface of the earth?",
     "en": "Even now, does not an East-end worker live in such artificial conditions as practically to be cut off from the natural surface of the earth?"
   },
+  "soFar": {
+    "hi": "वह सफ़ेद जीव एक कुएँ में उतर गया। यानी इंसान की दो जातियाँ बन गई हैं: ऊपर एलॉय, और ज़मीन के नीचे काम करने वाले मोरलॉक।",
+    "en": "The white creature climbed down a well. So there are two kinds of people: the Eloi above, and the Morlocks, who work under the ground."
+  },
   "start": {
     "en": "So there’s this guy who follows a weird…",
     "hi": "तो एक आदमी है जो एक अजीब…"
   },
   "question": {
-    "en": "What object did you use to see in a dark place at home?",
-    "hi": "आप घर में अंधेरे में देखने के लिए किस चीज़ का इस्तेमाल किया था?"
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
   },
-  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना"],
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Eloi", "एलॉय", "Weena", "वीना"],
   "scenes": [
     {
       "id": "scene_1",

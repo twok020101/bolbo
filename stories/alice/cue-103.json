@@ -3,13 +3,17 @@
     "hi": "However, this bottle was not marked “poison,” so Alice ventured to taste it, and finding it very nice, (it had, in fact, a sort of mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and hot buttered toast,) she very soon finished it off.",
     "en": "However, this bottle was not marked “poison,” so Alice ventured to taste it, and finding it very nice, (it had, in fact, a sort of mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and hot buttered toast,) she very soon finished it off."
   },
+  "soFar": {
+    "hi": "एलिस को सोने की एक छोटी चाबी और एक सुंदर बगीचे का दरवाज़ा मिला, पर वह उसके लिए बहुत बड़ी थी। इसलिए उसने एक बोतल से कुछ पी लिया।",
+    "en": "Alice found a tiny golden key and a door to a lovely garden, but she was too big for it. So she drank from a bottle that said DRINK ME."
+  },
   "start": {
     "en": "So there’s this girl in a strange place, and…",
     "hi": "तो एक लड़की है एक अजीब सी जगह में, और…"
   },
   "question": {
-    "en": "What did you draw to pass the time when you were bored at home?",
-    "hi": "जब आप घर पर बोर हुए तो आपने क्या बनाया था?"
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
   },
   "names": ["Alice", "एलिस"],
   "scenes": [

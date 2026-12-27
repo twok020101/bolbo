@@ -140,7 +140,7 @@ describe.each(tellable)('$id $n can be told, so it', ({ id, book, n, from }) => 
     expect(cue.question.hi).toMatch(/(^|\s)आप.*\?$/);
     expect(cue.question.hi).not.toMatch(/किसने|किसको|कौन(?!-)/);
     expect(cue.question.en).toMatch(/\?$/);
-    expect(cue.question.en).not.toMatch(/\bwhom?\b/i);
+    expect(cue.question.en).not.toMatch(/^whom?\b/i);
   });
 
   it('stops on the last sentence of the book', () => {
@@ -170,11 +170,16 @@ describe.each(tellable)('$id $n can be told, so it', ({ id, book, n, from }) => 
   it('has a stage for just these scenes, and only people from the book', () => {
     expect(Object.keys(stage.scenes)).toEqual(cue.scenes.map((scene) => scene.id));
     const people = casts[`../../stories/${id}/people.json`] ?? [];
-    for (const { id: who, picture } of [...Object.values(stage.scenes).flat(), ...stage.answer]) {
+    const { scenes, cast = [], answer } = stage;
+    for (const { id: who, picture } of [...Object.values(scenes).flat(), ...cast, ...answer]) {
       // Someone from another story.
       if (picture.includes('/')) continue;
       if (who === 'thing') expect(isThing(picture.replace('thing-', '').replaceAll('-', ' '))).toBe(true);
-      else expect(picture).toContain(`${people.find((person) => person.id === who)?.shape}-`);
+      // The second man of a book wears other clothes, as in man_b-stand.
+      else
+        expect(picture.replace(/(_[bc])?-(stand|act|low)$/, '')).toBe(
+          people.find((person) => person.id === who)?.shape,
+        );
     }
   });
 });

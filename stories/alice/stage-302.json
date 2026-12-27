@@ -63,7 +63,7 @@
       {
         "id": "thing",
         "picture": "thing-knot",
-        "x": 44,
+        "x": 42,
         "y": 18,
         "h": 12,
         "enter": "drop",
@@ -101,7 +101,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -143,7 +143,7 @@
       {
         "id": "p9",
         "picture": "bird_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 18,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-cat",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -179,26 +179,9 @@
     ],
     "scene_4": [
       {
-        "id": "thing",
-        "picture": "thing-footsteps",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["footsteps", "कदम", "kadam"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 2,
+        "x": 10,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -217,26 +200,102 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p4",
-        "picture": "animal_b-stand",
-        "x": 55,
+        "id": "thing",
+        "picture": "thing-footsteps",
+        "x": 52,
         "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Dinah", "डाइना"],
-        "by": 1.2,
+        "h": 24,
+        "enter": "drop",
+        "on": ["footsteps", "कदम", "kadam"],
+        "by": 2.4,
         "acts": [
           {
-            "move": "look",
-            "by": 3.5
+            "move": "wag",
+            "by": 5
           }
         ],
-        "idle": ["look", "nod"]
+        "idle": ["wag", "hop"]
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p5",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mouse", "चूहा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p9",
+      "picture": "bird_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 18,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Lory", "लोरी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Dinah", "डाइना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

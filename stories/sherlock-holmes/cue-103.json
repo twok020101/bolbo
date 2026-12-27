@@ -3,15 +3,28 @@
     "hi": "Half a guinea if you do it in twenty minutes!’",
     "en": "Half a guinea if you do it in twenty minutes!’"
   },
+  "soFar": {
+    "hi": "साईस के भेस में होम्स ने आइरीन एडलर के बारे में पता किया: एक वकील अक्सर उससे मिलने आता है। आज वह गाड़ी में भागा, और वह भी तुरंत उसके पीछे निकली।",
+    "en": "Dressed as a groom, Holmes found out about Irene Adler: a lawyer visits her often. Today he rushed away in a cab, and she drove off right after him."
+  },
   "start": {
     "en": "So there’s this guy, and his friend…",
     "hi": "तो एक आदमी है, और उसका दोस्त…"
   },
   "question": {
-    "en": "What object did you hide to play a trick?",
-    "hi": "आप ने मज़ाक के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What did you bring home from a trip and still keep?",
+    "hi": "सफ़र से लाई हुई कौन-सी चीज़ आपने आज भी सँभालकर रखी है?"
   },
-  "names": ["Briony Lodge", "ब्रायोनी लॉज", "Irene Adler", "आइरीन एडलर", "Sherlock Holmes", "शरलॉक होम्स"],
+  "names": [
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Irene Adler",
+    "आइरीन एडलर",
+    "Godfrey Norton",
+    "गॉडफ़्री नॉर्टन"
+  ],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,25 +3,29 @@
     "hi": "I passed round the garden without seeing anything more than random tracks, which I took to be the police; but when I got into the stable lane a very long and complex story was written in the snow in front of me.",
     "en": "I passed round the garden without seeing anything more than random tracks, which I took to be the police; but when I got into the stable lane a very long and complex story was written in the snow in front of me."
   },
+  "soFar": {
+    "hi": "होम्स ने तीनों खोए रत्न मेज़ पर रख दिए। आर्थर बेक़सूर है: वह असली चोर से मुकुट छीनने को लड़ा था। और मैरी सर जॉर्ज बर्नवेल के साथ भाग गई है।",
+    "en": "Holmes put the three lost jewels on the table. Arthur is innocent: he fought the real thief for the crown. And Mary has run away with Sir George Burnwell."
+  },
   "start": {
     "en": "So there was this rich man who came…",
     "hi": "तो एक अमीर आदमी आया जो…"
   },
   "question": {
-    "en": "What object did you search for when you lost your keys?",
-    "hi": "जब आप अपनी चाबियाँ खो देते थे, तो आप क्या ढूँढते थे?"
+    "en": "What should still be there in a thousand years?",
+    "hi": "हज़ार साल बाद भी आप कौन-सी चीज़ देखना चाहेंगे?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Miss Mary",
-    "मिस मैरी",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "Holder",
+    "होल्डर",
     "Arthur",
     "आर्थर",
-    "Miss Holder",
-    "मिस होल्डर",
-    "Sir George",
-    "सर जॉर्ज"
+    "George Burnwell",
+    "जॉर्ज बर्नवेल"
   ],
   "scenes": [
     {

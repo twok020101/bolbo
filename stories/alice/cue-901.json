@@ -3,15 +3,19 @@
     "hi": "“Take your choice!”",
     "en": "“Take your choice!”"
   },
+  "soFar": {
+    "hi": "डचेस अचानक बहुत प्यार से मिली और हर बात में सीख ढूँढ़ती रही। फिर रानी आई और बोली: जाओ, या सिर कटवाओ। वह चली गई।",
+    "en": "The Duchess was suddenly friendly and found a moral in everything. Then the Queen came and gave her a choice: go, or lose your head. She went."
+  },
   "start": {
     "en": "So the Duchess and Alice are walking together, and…",
     "hi": "तो डचेस और ऐलिस साथ में जा रहे हैं, और…"
   },
   "question": {
-    "en": "What object did you hide to avoid a scolding?",
-    "hi": "आपने डांट से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What do you eat or drink to calm down after a quarrel?",
+    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
   },
-  "names": ["Alice", "एलिस", "Duchess", "डचेस", "Queen", "रानी"],
+  "names": ["Duchess", "डचेस", "Alice", "एलिस", "Queen", "रानी"],
   "scenes": [
     {
       "id": "scene_1",

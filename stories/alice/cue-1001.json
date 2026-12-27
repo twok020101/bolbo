@@ -3,15 +3,19 @@
     "hi": "The adventures first,” said the Gryphon in an impatient tone: “explanations take such a dreadful time.”",
     "en": "The adventures first,” said the Gryphon in an impatient tone: “explanations take such a dreadful time.”"
   },
+  "soFar": {
+    "hi": "मॉक टर्टल और ग्रिफ़िन ने एलिस के चारों ओर झींगों वाला नाच किया और उसके पैर कुचल दिए। अब वे उसके कारनामे सुनना चाहते हैं।",
+    "en": "The Mock Turtle and the Gryphon danced the Lobster Quadrille around Alice and stepped on her toes. Now they want to hear her adventures."
+  },
   "start": {
     "en": "So there’s this sea dance going on…",
     "hi": "तो वहां समंदर में एक अजीब सा डांस चल रहा था…"
   },
   "question": {
-    "en": "What object did you use to pretend to dance with at home?",
-    "hi": "आप घर पर डांस की नकल करने के लिए किस चीज़ का इस्तेमाल करते थे?"
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
   },
-  "names": ["Alice", "एलिस", "Gryphon", "ग्रिफ़िन", "Mock Turtle", "मॉक टर्टल", "Two", "दो"],
+  "names": ["Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Gryphon", "ग्रिफ़िन"],
   "scenes": [
     {
       "id": "scene_1",

@@ -4,7 +4,7 @@
       {
         "id": "p1",
         "picture": "girl-low",
-        "x": 2,
+        "x": 10,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -23,30 +23,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p21",
-        "picture": "man_b-stand",
-        "x": 66,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["King", "किंग"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
         "picture": "thing-jury-box",
-        "x": 40,
+        "x": 52,
         "y": 18,
-        "h": 16,
+        "h": 24,
         "enter": "drop",
         "on": ["jury", "box", "पेटी", "peti"],
         "by": 2.4,
@@ -88,26 +69,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p35",
-        "picture": "animal_c-stand",
+        "id": "p10",
+        "picture": "animal-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Lizard", "छिपकली"],
+        "on": ["Bill", "बिल"],
         "by": 1.2,
         "acts": [
           {
@@ -122,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-note-book",
-        "x": 44,
+        "x": 42,
         "y": 18,
         "h": 12,
         "enter": "drop",
@@ -141,7 +122,7 @@
         "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 30,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -158,15 +139,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p21",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p19",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["King", "किंग"],
+        "on": ["King", "राजा"],
         "by": 1.2,
         "acts": [
           {
@@ -181,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-paper",
-        "x": 44,
+        "x": 42,
         "y": 18,
         "h": 12,
         "enter": "drop",
@@ -200,7 +181,7 @@
         "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 30,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -217,15 +198,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p16",
-        "picture": "woman_c-stand",
-        "x": 66,
+        "id": "p19",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Queen", "रानी"],
+        "on": ["King", "राजा"],
         "by": 1.2,
         "acts": [
           {
@@ -240,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-verses",
-        "x": 44,
+        "x": 42,
         "y": 18,
         "h": 12,
         "enter": "drop",
@@ -259,7 +240,7 @@
         "picture": "animal-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 30,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -276,15 +257,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p33",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p19",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Majesty", "मजेस्टी"],
+        "on": ["King", "राजा"],
         "by": 1.2,
         "acts": [
           {
@@ -296,6 +277,122 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bill", "बिल"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p2",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 30,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["White", "Rabbit", "सफ़ेद", "ख़रगोश"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p19",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["King", "राजा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p15",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Queen", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p22",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Knave", "गुलाम"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

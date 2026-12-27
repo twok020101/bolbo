@@ -3,23 +3,27 @@
     "hi": "“She had small round, hanging gold earrings, and a general air of being fairly well-to-do in a vulgar, comfortable, easy-going way.”",
     "en": "“She had small round, hanging gold earrings, and a general air of being fairly well-to-do in a vulgar, comfortable, easy-going way.”"
   },
+  "soFar": {
+    "hi": "गिरजाघर जाते हुए एंजेल एक गाड़ी में बैठा, और जब गाड़ी पहुँची तो ख़ाली थी। वह हमेशा उसका इंतज़ार करेगी, पर होम्स कहता है कि उसे भूल जाओ।",
+    "en": "On the way to church Mr. Angel got into a cab, and when it arrived, it was empty. She means to wait for him for ever, and Holmes advises her to forget him."
+  },
   "start": {
     "en": "So there was this woman who came to…",
     "hi": "तो एक औरत आई जो अपने मंगेतर के बारे में…"
   },
   "question": {
-    "en": "What object did you look for when you lost something important at home?",
-    "hi": "जब आप घर पर कुछ खो देते थे, तो आप क्या ढूँढते थे?"
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
   },
   "names": [
+    "Miss Sutherland",
+    "मिस सदरलैंड",
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "Hosmer Angel",
-    "होसमेर एंजेल",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
-    "King of Bohemia",
-    "बोहेमिया का राजा"
+    "Hosmer Angel",
+    "होसमेर एंजेल"
   ],
   "scenes": [
     {

@@ -3,26 +3,19 @@
     "hi": "I found myself in the same grey light and tumult I have already described.",
     "en": "I found myself in the same grey light and tumult I have already described."
   },
+  "soFar": {
+    "hi": "मूर्ति के दरवाज़े खुले मिले, और अंदर उसकी मशीन थी। यह जाल था: अँधेरे में मोरलॉक ने उसे पकड़ लिया, पर उसने हैंडल लगाया और निकल गया।",
+    "en": "The doors of the Sphinx stood open, and inside was his machine. It was a trap: in the dark the Morlocks seized him, but he got the lever on and was gone."
+  },
   "start": {
-    "en": "So the time traveler is back in his…",
+    "en": "So the time traveller is back in his…",
     "hi": "तो टाइम ट्रैवलर अपनी पीली धातु की सीट पर वापस आ गया…"
   },
   "question": {
-    "en": "What object did you hide to feel safe at home?",
-    "hi": "घर में सुरक्षित महसूस करने के लिए आपने कौन सी चीज़ छिपाई थी?"
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
   },
-  "names": [
-    "Morlocks",
-    "मोरलॉक",
-    "Time Traveller",
-    "समय यात्री",
-    "Very Young Man",
-    "नौजवान",
-    "Nature",
-    "प्रकृति",
-    "Weena",
-    "वीना"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक", "Weena", "वीना"],
   "scenes": [
     {
       "id": "scene_1",

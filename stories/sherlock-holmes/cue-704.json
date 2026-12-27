@@ -3,25 +3,29 @@
     "hi": "“What a shrimp it is, to be sure!”",
     "en": "“What a shrimp it is, to be sure!”"
   },
+  "soFar": {
+    "hi": "एक घबराया हुआ छोटा आदमी भी उसी हंस को ढूँढ़ रहा था। होम्स उसे घर लाया और नीला पत्थर दिखा दिया। वह जेम्स राइडर है, और उसी होटल में काम करता है।",
+    "en": "A nervous little man was asking for the same goose. Holmes took him home and showed him the blue stone. His name is James Ryder, and he works at the hotel."
+  },
   "start": {
     "en": "So there’s this missing goose, and Holmes is…",
-    "hi": "तो एक खोई हुई हंस है, और होम्स है…"
+    "hi": "तो एक हंस खो गया है, और होम्स…"
   },
   "question": {
-    "en": "What object did you look for when you lost your keys at home?",
-    "hi": "आप घर पर अपनी चाबियां खोने पर क्या खोजते थे?"
+    "en": "Which thing do you lose most often at home?",
+    "hi": "घर में आपकी कौन-सी चीज़ सबसे ज़्यादा खोती है?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
+    "Breckinridge",
+    "ब्रेकिनरिज",
+    "James Ryder",
+    "जेम्स राइडर",
     "Dr. Watson",
     "डॉक्टर वॉटसन",
     "Henry Baker",
-    "हेनरी बेकर",
-    "King of Bohemia",
-    "बोहेमिया का राजा",
-    "James Windibank",
-    "जेम्स विंडिबैंक"
+    "हेनरी बेकर"
   ],
   "scenes": [
     {

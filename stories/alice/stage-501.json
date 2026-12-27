@@ -2,11 +2,28 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "girl-stand",
+        "id": "thing",
+        "picture": "thing-hookah",
+        "x": 42,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": ["hookah"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p29",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "William", "फादर", "विलियम"],
+        "on": ["Alice", "एलिस"],
         "by": 1.2,
         "acts": [
           {
@@ -40,15 +57,17 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "thing",
-        "picture": "thing-hookah",
-        "x": 40,
+        "picture": "thing-mushroom",
+        "x": 29,
         "y": 18,
-        "h": 16,
+        "h": 13,
         "enter": "drop",
-        "on": ["hookah"],
+        "on": ["mushroom"],
         "by": 2.4,
         "acts": [
           {
@@ -57,9 +76,7 @@
           }
         ],
         "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -71,26 +88,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p29",
+        "picture": "animal-stand",
+        "x": 55,
         "y": 18,
-        "h": 52,
+        "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "William", "फादर", "विलियम"],
+        "on": ["Caterpillar", "इल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -99,28 +116,11 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-mushroom",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["mushroom"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
       {
-        "id": "p14",
+        "id": "p13",
         "picture": "old_man-low",
         "x": 2,
         "y": 18,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-box",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -179,11 +179,28 @@
     ],
     "scene_4": [
       {
-        "id": "p14",
-        "picture": "old_man-stand",
+        "id": "thing",
+        "picture": "thing-mushroom",
+        "x": 42,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": ["mushroom"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p29",
+        "picture": "animal-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -202,7 +219,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -217,15 +234,17 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "thing",
         "picture": "thing-mushroom",
-        "x": 40,
+        "x": 42,
         "y": 18,
-        "h": 16,
+        "h": 12,
         "enter": "drop",
-        "on": ["mushroom"],
+        "on": ["mushroom", "मशरूम", "mushroom"],
         "by": 2.4,
         "acts": [
           {
@@ -234,15 +253,13 @@
           }
         ],
         "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_5": [
+      },
       {
-        "id": "p1",
-        "picture": "girl-act",
+        "id": "p29",
+        "picture": "animal-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 15,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -259,15 +276,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "old_man-stand",
-        "x": 66,
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 60,
         "y": 18,
-        "h": 52,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Father", "William", "फादर", "विलियम"],
+        "on": ["Alice", "एलिस"],
         "by": 1.2,
         "acts": [
           {
@@ -276,33 +293,75 @@
           }
         ],
         "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-mushroom",
-        "x": 40,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["mushroom", "मशरूम", "mushroom"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p29",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Caterpillar", "इल्ली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
       "picture": "girl-stand",
-      "x": 4,
+      "x": 60,
       "y": 18,
       "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p13",
+      "picture": "old_man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Father", "William", "फादर", "विलियम"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p29",
+      "picture": "animal-stand",
+      "x": 4,
+      "y": 18,
+      "h": 15,
       "rod": true,
       "voice": true,
       "enter": "left",

@@ -3,15 +3,28 @@
     "hi": "He answered that the name was new to him.",
     "en": "He answered that the name was new to him."
   },
+  "soFar": {
+    "hi": "आठ हफ़्ते विल्सन को एक विश्वकोश की नक़ल करने के पैसे मिले। फिर दरवाज़े पर लिखा मिला: संघ बंद हो गया। और वहाँ किसी ने उसका नाम तक नहीं सुना।",
+    "en": "For eight weeks Wilson was paid to copy out an encyclopaedia. Then a note hung on the door: the League is no more. And nobody there has ever heard of it."
+  },
   "start": {
     "en": "So there was this guy who got a very…",
     "hi": "तो एक आदमी था जिसे एक बहुत…"
   },
   "question": {
-    "en": "What object did you use to pass the time when you were stuck at home?",
-    "hi": "जब आप घर पर फँसे थे, तो आप ने समय बिताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What stands on your table while you work?",
+    "hi": "काम करते समय आपकी मेज़ पर क्या रखा रहता है?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Jabez Wilson", "जाबेज़ विल्सन"],
+  "names": [
+    "Jabez Wilson",
+    "जाबेज़ विल्सन",
+    "Duncan Ross",
+    "डंकन रॉस",
+    "Vincent Spaulding",
+    "विंसेंट स्पॉल्डिंग",
+    "Sherlock Holmes",
+    "शरलॉक होम्स"
+  ],
   "scenes": [
     {
       "id": "scene_1",

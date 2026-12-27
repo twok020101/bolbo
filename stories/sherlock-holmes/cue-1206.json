@@ -3,25 +3,29 @@
     "hi": "“At that hour we shall be with you, and it will not be long before we solve the mystery.”",
     "en": "“At that hour we shall be with you, and it will not be long before we solve the mystery.”"
   },
+  "soFar": {
+    "hi": "बंद दरवाज़े के पीछे कुछ हिला, और वह भागकर सीधे रुकास्टल से जा टकराई। होम्स को लगता है कि वहाँ कोई क़ैद है। सात बजे सब वहीं मिलेंगे।",
+    "en": "Something moved behind the barred door, and she ran straight into Mr. Rucastle. Holmes thinks that somebody is locked up there. They will meet at seven."
+  },
   "start": {
     "en": "So there was this woman running down the hall…",
     "hi": "तो एक औरत थी जो भागते हुए हॉल में आई…"
   },
   "question": {
-    "en": "What did you feed a hungry pet at home?",
-    "hi": "आप घर पर किसी भूखे पालतू जानवर को क्या खिलाते थे?"
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
   },
   "names": [
-    "Miss Rucastle",
-    "मिस रुकास्टल",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
+    "Miss Hunter",
+    "मिस हंटर",
+    "Rucastle",
+    "रुकास्टल",
     "Toller",
     "टोलर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
     "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Miss Hunter",
-    "मिस हंटर"
+    "डॉक्टर वॉटसन"
   ],
   "scenes": [
     {

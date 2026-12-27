@@ -3,24 +3,19 @@
     "hi": "I went about, however, with a heart which was full of forebodings.",
     "en": "I went about, however, with a heart which was full of forebodings."
   },
+  "soFar": {
+    "hi": "चाचा को एक चिट्ठी मिली, जिसमें संतरे के पाँच बीज और तीन अक्षर थे। सात हफ़्ते बाद वे मर गए। और फिर जॉन के पिता को भी पाँच बीज मिले।",
+    "en": "His uncle got a letter with five orange pips and the letters K.K.K. Seven weeks later he was dead. And then John’s father got five pips too."
+  },
   "start": {
     "en": "So there’s this uncle who gets a letter…",
-    "hi": "तो इस अंकल को एक चिट्ठी मिलती है…"
+    "hi": "तो एक चाचा हैं, जिन्हें एक चिट्ठी मिलती है…"
   },
   "question": {
-    "en": "What object did you hide when you were scared as a kid?",
-    "hi": "जब आप डरे हुए थे तब आपने घर में कौन सी चीज़ छिपा दी थी?"
+    "en": "What came by post that made you really happy?",
+    "hi": "डाक से आई कौन-सी चीज़ पाकर आप बहुत ख़ुश हुए थे?"
   },
-  "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "John Openshaw",
-    "जॉन ओपनशॉ",
-    "Miss Mary",
-    "मिस मैरी",
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ"
-  ],
+  "names": ["Elias Openshaw", "इलायस ओपनशॉ", "John Openshaw", "जॉन ओपनशॉ", "Sherlock Holmes", "शरलॉक होम्स"],
   "scenes": [
     {
       "id": "scene_1",

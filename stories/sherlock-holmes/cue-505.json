@@ -3,24 +3,19 @@
     "hi": "We did at last hear that somewhere far out in the Atlantic a shattered stern-post of a boat was seen swinging in the trough of a wave, with the letters “L. S.” carved upon it, and that is all which we shall ever know of the fate of the Lone Star.",
     "en": "We did at last hear that somewhere far out in the Atlantic a shattered stern-post of a boat was seen swinging in the trough of a wave, with the letters “L. S.” carved upon it, and that is all which we shall ever know of the fate of the Lone Star."
   },
+  "soFar": {
+    "hi": "होम्स ने पाँच बीज उस जहाज़ के कप्तान को वापस भेजे, जिसने यह सब किया था। पर वे उसे कभी नहीं मिले: तूफ़ान में उसका जहाज़ समंदर में डूब गया।",
+    "en": "Holmes sent five pips back to the captain of the ship Lone Star. But the captain never got them: a storm sank his ship in the Atlantic."
+  },
   "start": {
     "en": "So there’s this detective and his friend…",
     "hi": "तो एक जासूस है और उसका एक दोस्त…"
   },
   "question": {
-    "en": "What object did you look at while waiting for something to happen?",
-    "hi": "आप ने इंतज़ार करते समय किस चीज़ को देखा था?"
+    "en": "What cheers you up on a bad day?",
+    "hi": "बुरे दिन में कौन-सी चीज़ आपका मन अच्छा कर देती है?"
   },
-  "names": [
-    "Dr. Watson",
-    "डॉक्टर वॉटसन",
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "James Windibank",
-    "जेम्स विंडिबैंक",
-    "John Openshaw",
-    "जॉन ओपनशॉ"
-  ],
+  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Dr. Watson", "डॉक्टर वॉटसन", "John Openshaw", "जॉन ओपनशॉ"],
   "scenes": [
     {
       "id": "scene_1",

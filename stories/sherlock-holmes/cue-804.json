@@ -3,23 +3,27 @@
     "hi": "“Now, would you have the kindness to go into your room and bar your shutters?”",
     "en": "“Now, would you have the kindness to go into your room and bar your shutters?”"
   },
+  "soFar": {
+    "hi": "डॉक्टर रॉयलॉट धमकाने आया, लोहे की छड़ मोड़ी और चला गया; होम्स ने उसे फिर सीधा कर दिया। अब वह और वॉटसन उस पुराने घर में हैं, और डॉक्टर बाहर है।",
+    "en": "Dr. Roylott stormed in, bent an iron poker and left; Holmes bent it straight again. Now he and Watson are at the old house, and the doctor is out."
+  },
   "start": {
     "en": "So this doctor guy just storms into the room and…",
     "hi": "तो यह डॉक्टर बस कमरे में घुस आता है और…"
   },
   "question": {
-    "en": "What was the scariest object in your old school?",
-    "hi": "आप के पुराने स्कूल में सबसे डरावनी चीज़ क्या थी?"
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
   },
   "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
     "Grimesby Roylott",
     "ग्राइम्सबी रॉयलॉट",
-    "Miss Stoner",
-    "मिस स्टोनर",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
     "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "डॉक्टर वॉटसन",
+    "Miss Stoner",
+    "मिस स्टोनर"
   ],
   "scenes": [
     {

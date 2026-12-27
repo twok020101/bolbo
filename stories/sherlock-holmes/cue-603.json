@@ -3,23 +3,29 @@
     "hi": "“I confess that I cannot recall any case within my experience which looked at the first glance so simple and yet which presented such difficulties.”",
     "en": "“I confess that I cannot recall any case within my experience which looked at the first glance so simple and yet which presented such difficulties.”"
   },
+  "soFar": {
+    "hi": "कमरे में पुलिस को बस भिखारी ह्यूग बून और सेंट क्लेयर के कपड़े मिले। उसका कोट नदी में पड़ा था, और जेबों में सैकड़ों सिक्के भरे थे।",
+    "en": "In the room the police found only the beggar Hugh Boone and St. Clair’s clothes. His coat lay in the river, with hundreds of pennies in the pockets."
+  },
   "start": {
     "en": "So the woman runs into the den and…",
     "hi": "तो वह औरत अफीम के अड्डे में भागती है और…"
   },
   "question": {
-    "en": "What object did you hide to keep it safe?",
-    "hi": "आप ने सुरक्षित रखने के लिए कौन सी वस्तु छिपाई थी?"
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
   },
   "names": [
-    "Neville St. Clair",
-    "नेविल सेंट क्लेयर",
+    "Mrs. St. Clair",
+    "मिसेज़ सेंट क्लेयर",
     "Lascar",
     "लास्कर",
     "Hugh Boone",
     "ह्यूग बून",
-    "Dr. Watson",
-    "डॉक्टर वॉटसन"
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Neville St. Clair",
+    "नेविल सेंट क्लेयर"
   ],
   "scenes": [
     {
@@ -44,7 +50,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The inspector examines the rooms and finds Neville St. Clair's clothes and bloodstains.",
+      "when": "The police examine the rooms and find Neville St. Clair's clothes and bloodstains.",
       "keywords": [
         "clothes",
         "bloodstains",

@@ -3,15 +3,30 @@
     "hi": "“Come on!”",
     "en": "“Come on!”"
   },
+  "soFar": {
+    "hi": "एक ग्रिफ़िन एलिस को मॉक टर्टल के पास ले गया। वह समंदर किनारे एक चट्टान पर बैठा आहें भरता है, और अब अपनी कहानी सुनाना चाहता है।",
+    "en": "A Gryphon took Alice to the Mock Turtle. He sits on a rock by the sea and sighs, and now he wants to tell his story."
+  },
   "start": {
     "en": "So the Queen orders some executions and then…",
     "hi": "तो रानी कुछ लोगों को मरवाने का हुक्म देती है और फिर…"
   },
   "question": {
-    "en": "What object did you hide to avoid a strict teacher?",
-    "hi": "आप ने किसी सख्त टीचर से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "What would you bring someone who is sad?",
+    "hi": "कोई उदास हो, तो आप उसके लिए क्या ले जाएँगे?"
   },
-  "names": ["Alice", "एलिस", "Queen", "रानी", "Gryphon", "ग्रिफ़िन", "Mock Turtle", "मॉक टर्टल", "King", "किंग"],
+  "names": [
+    "Queen",
+    "रानी",
+    "Alice",
+    "एलिस",
+    "Gryphon",
+    "ग्रिफ़िन",
+    "Mock Turtle",
+    "मॉक टर्टल",
+    "Duchess",
+    "डचेस"
+  ],
   "scenes": [
     {
       "id": "scene_1",

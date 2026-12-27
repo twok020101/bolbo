@@ -3,15 +3,19 @@
     "hi": "Very simple was my explanation, and plausible enough—as most wrong theories are!",
     "en": "Very simple was my explanation, and plausible enough—as most wrong theories are!"
   },
+  "soFar": {
+    "hi": "उसे लगता है कि इंसान ने प्रकृति को जीत लिया, और अब लड़ने को कुछ बचा ही नहीं। वह ख़ुद कहता है: यह सोच आसान थी, और ग़लत भी।",
+    "en": "He believes that people have conquered nature and have nothing left to fight for. He warns us: his idea was simple, and wrong."
+  },
   "start": {
     "en": "So the time traveller was looking at the future…",
-    "hi": "तो टाइम ट्रेवलर भविष्य को देख रहा था…"
+    "hi": "तो टाइम ट्रैवलर भविष्य को देख रहा था…"
   },
   "question": {
-    "en": "What object did you find when you cleaned your room?",
-    "hi": "जब आप घर साफ कर रहे थे तो आपको कौन सी चीज़ मिली?"
+    "en": "Which tree do you remember from your childhood?",
+    "hi": "बचपन का कौन-सा पेड़ आपको आज भी याद है?"
   },
-  "names": ["Time Traveller", "समय यात्री", "Nature", "प्रकृति", "Very Young Man", "नौजवान"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",
@@ -35,7 +39,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Time Traveller observes that future people have eliminated diseases and struggle in a social paradise.",
+      "when": "The Time Traveller sees that future people have no diseases and no struggle in their splendid shelters.",
       "keywords": [
         "diseases",
         "paradise",

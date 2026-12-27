@@ -3,15 +3,19 @@
     "hi": "But how it got there was a different problem.",
     "en": "But how it got there was a different problem."
   },
+  "soFar": {
+    "hi": "वह सारी रात पागलों की तरह ढूँढ़ता रहा। सुबह घास पर निशान मिले: उसकी मशीन सफ़ेद मूर्ति के नीचे काँसे के चबूतरे के अंदर है।",
+    "en": "He searched all night like a madman. In the morning he found marks in the grass: his machine is inside the bronze base of the White Sphinx."
+  },
   "start": {
-    "en": "So the time traveler is running through…",
+    "en": "So the time traveller is running through…",
     "hi": "तो टाइम ट्रैवलर झाड़ियों में भाग रहा है…"
   },
   "question": {
-    "en": "What object did you hide in your room as a child?",
-    "hi": "आप बचपन में अपने कमरे में क्या चीज़ छिपाते थे?"
+    "en": "Which thing do you lose most often at home?",
+    "hi": "घर में आपकी कौन-सी चीज़ सबसे ज़्यादा खोती है?"
   },
-  "names": ["Time Traveller", "समय यात्री"],
+  "names": ["Time Traveller", "समय यात्री", "Eloi", "एलॉय"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,15 +3,19 @@
     "hi": "“You just read it for yourself, sir.”",
     "en": "“You just read it for yourself, sir.”"
   },
+  "soFar": {
+    "hi": "आग जैसे लाल बालों वाला दुकानदार जाबेज़ विल्सन एक अख़बार लेकर होम्स के पास आया। उसमें लाल बालों वालों का एक संघ बहुत आसान काम के अच्छे पैसे दे रहा है।",
+    "en": "Jabez Wilson, a shopkeeper with fiery red hair, came to Holmes with a newspaper. In it a Red-headed League offers good money for very easy work."
+  },
   "start": {
     "en": "So there’s this guy with bright red hair…",
     "hi": "तो इस आदमी के बाल एकदम लाल हैं…"
   },
   "question": {
-    "en": "What object did you search for when you lost something at home?",
-    "hi": "घर में कुछ खोने पर आप क्या ढूँढते थे?"
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
   },
-  "names": ["Sherlock Holmes", "शरलॉक होम्स", "Jabez Wilson", "जाबेज़ विल्सन", "Dr. Watson", "डॉक्टर वॉटसन"],
+  "names": ["Dr. Watson", "डॉक्टर वॉटसन", "Sherlock Holmes", "शरलॉक होम्स", "Jabez Wilson", "जाबेज़ विल्सन"],
   "scenes": [
     {
       "id": "scene_1",

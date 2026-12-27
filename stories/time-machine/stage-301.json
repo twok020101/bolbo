@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p1",
-        "picture": "man-low",
+        "id": "p2",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p3",
+        "picture": "man_c-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Filby", "फ़िल्बी"],
+        "on": ["Medical", "Man", "डॉक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-time-machine",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,8 +61,8 @@
     ],
     "scene_2": [
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p3",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p3",
-        "picture": "man_c-stand",
-        "x": 66,
+        "id": "p7",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Medical", "Man", "डॉक्टर"],
+        "on": ["Editor", "संपादक"],
         "by": 1.2,
         "acts": [
           {
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-paper",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -130,11 +130,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
@@ -143,7 +143,7 @@
       {
         "id": "p3",
         "picture": "man_c-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,7 +162,7 @@
       {
         "id": "thing",
         "picture": "thing-door",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -200,9 +200,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p8",
-        "picture": "man_b-stand",
-        "x": 66,
+        "id": "p7",
+        "picture": "man-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,7 +221,7 @@
       {
         "id": "thing",
         "picture": "thing-glass",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -238,7 +238,7 @@
     ],
     "scene_5": [
       {
-        "id": "p1",
+        "id": "p7",
         "picture": "man-act",
         "x": 2,
         "y": 18,
@@ -261,13 +261,13 @@
       {
         "id": "p8",
         "picture": "man_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Editor", "संपादक"],
+        "on": ["Journalist", "पत्रकार"],
         "by": 1.2,
         "acts": [
           {
@@ -280,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-socks",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -296,10 +296,126 @@
       }
     ]
   },
-  "answer": [
+  "cast": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Filby", "फ़िल्बी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p3",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Medical", "Man", "डॉक्टर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Editor", "संपादक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
     {
       "id": "p1",
       "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Time", "Traveller", "समय", "यात्री"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Journalist", "पत्रकार"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Psychologist", "मनोवैज्ञानिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p2",
+      "picture": "man_b-stand",
       "x": 4,
       "y": 18,
       "h": 56,

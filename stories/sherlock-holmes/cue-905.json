@@ -3,17 +3,23 @@
     "hi": "“Well, every moment now is precious, so if you feel equal to it we shall go down to Scotland Yard at once as a preliminary to starting for Eyford.”",
     "en": "“Well, every moment now is precious, so if you feel equal to it we shall go down to Scotland Yard at once as a preliminary to starting for Eyford.”"
   },
+  "soFar": {
+    "hi": "कर्नल ने उसे अंदर बंद करके मशीन चला दी। उस औरत ने उसे निकाला, और जब वह खिड़की से लटका था, एक वार से उसका अँगूठा कट गया। यही उसकी कहानी है।",
+    "en": "The colonel locked him in and started the press. The woman helped him out, and as he hung from a window, a blow took off his thumb. That is his story."
+  },
   "start": {
     "en": "So there’s this crazy trap and a woman…",
     "hi": "तो एक अजीब मशीन है और एक औरत…"
   },
   "question": {
-    "en": "What object did you hide under to play hide and seek?",
-    "hi": "आप छुपने के लिए किस चीज़ के नीचे छुपते थे?"
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
   },
   "names": [
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ",
+    "Hatherley",
+    "हैदरली",
+    "Elise",
+    "एलीज़",
     "Lysander Stark",
     "लायसैंडर स्टार्क",
     "Sherlock Holmes",
@@ -22,7 +28,7 @@
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Sherlock Holmes is trapped in a machine and sees a beam of light.",
+      "when": "Hatherley is trapped in the press as the ceiling comes down, and by his lamp he sees a gap of light.",
       "keywords": [
         "light",
         "machine",
@@ -40,7 +46,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Holmes escapes through a panel and is pulled by a woman into a corridor.",
+      "when": "Hatherley escapes through a panel and a woman pulls him into a corridor.",
       "keywords": [
         "panel",
         "corridor",
@@ -58,7 +64,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Stark attacks Holmes with a cleaver as he jumps from a window.",
+      "when": "Stark attacks Hatherley with a cleaver as he hangs from a window.",
       "keywords": [
         "cleaver",
         "window",
@@ -77,7 +83,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Holmes faints in a hedge and wakes to find the station nearby.",
+      "when": "Hatherley faints in a garden and wakes by a hedge to find the station nearby.",
       "keywords": [
         "hedge",
         "faints",
@@ -95,7 +101,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Holmes tells his story to Holmes and they read a missing person ad.",
+      "when": "Hatherley tells his story to Holmes, who reads out the advertisement of another missing engineer.",
       "keywords": [
         "story",
         "ad",

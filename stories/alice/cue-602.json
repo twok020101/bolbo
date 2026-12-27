@@ -3,15 +3,30 @@
     "hi": "This time there could be no mistake about it: it was neither more nor less than a pig, and she felt that it would be quite absurd for her to carry it further.",
     "en": "This time there could be no mistake about it: it was neither more nor less than a pig, and she felt that it would be quite absurd for her to carry it further."
   },
+  "soFar": {
+    "hi": "काली मिर्च से भरे रसोईघर में डचेस ने अपना बच्चा एलिस की तरफ़ फेंका और रानी के साथ खेलने चली गई। और वह बच्चा सूअर बन गया।",
+    "en": "In a kitchen full of pepper the Duchess threw her baby to Alice and went to play croquet with the Queen. And the baby turned into a pig."
+  },
   "start": {
     "en": "So there’s this crazy kitchen with a cook…",
     "hi": "तो एक अजीब सा रसोईघर है जहाँ एक रसोइया है…"
   },
   "question": {
-    "en": "What object did you hide to stop yourself from eating snacks?",
-    "hi": "आपने घर पर स्नैक्स खाने से खुद को रोकने के लिए कौन सी चीज़ छिपाई थी?"
+    "en": "What makes your whole house smell good when it is cooked?",
+    "hi": "क्या बनता है, तो आपका पूरा घर महक उठता है?"
   },
-  "names": ["Alice", "एलिस", "Duchess", "डचेस", "Footman", "लिवरी वाला नौकर", "Queen", "रानी"],
+  "names": [
+    "Cook",
+    "रसोइया",
+    "Alice",
+    "एलिस",
+    "Duchess",
+    "डचेस",
+    "Footman",
+    "दरबान",
+    "Cheshire Cat",
+    "चेशायर बिल्ली"
+  ],
   "scenes": [
     {
       "id": "scene_1",

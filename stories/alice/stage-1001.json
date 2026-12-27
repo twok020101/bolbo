@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p27",
+        "id": "p25",
         "picture": "old_man_b-low",
         "x": 2,
         "y": 18,
@@ -25,7 +25,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -44,7 +44,7 @@
       {
         "id": "thing",
         "picture": "thing-flapper",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -61,7 +61,7 @@
     ],
     "scene_2": [
       {
-        "id": "p27",
+        "id": "p25",
         "picture": "old_man_b-act",
         "x": 2,
         "y": 18,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -103,7 +103,7 @@
       {
         "id": "thing",
         "picture": "thing-forepaws",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -122,24 +122,66 @@
       {
         "id": "thing",
         "picture": "thing-shingle",
-        "x": 30,
+        "x": 29,
         "y": 18,
-        "h": 36,
+        "h": 13,
         "enter": "drop",
+        "on": ["shingle"],
+        "by": 2.4,
         "acts": [
           {
             "move": "wag",
-            "by": 2
+            "by": 5
           }
         ],
         "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p25",
+        "picture": "old_man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 52,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 55,
+        "y": 18,
+        "h": 15,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Gryphon", "ग्रिफ़िन"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
       }
     ],
     "scene_4": [
       {
         "id": "thing",
         "picture": "thing-crumbs",
-        "x": 44,
+        "x": 42,
         "y": 18,
         "h": 12,
         "enter": "drop",
@@ -154,8 +196,8 @@
         "idle": ["wag", "hop"]
       },
       {
-        "id": "p28",
-        "picture": "animal_c-low",
+        "id": "p26",
+        "picture": "animal_b-low",
         "x": 2,
         "y": 18,
         "h": 15,
@@ -177,7 +219,7 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -217,9 +259,9 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p27",
+        "id": "p25",
         "picture": "old_man_b-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -238,7 +280,7 @@
       {
         "id": "thing",
         "picture": "thing-shoes",
-        "x": 40,
+        "x": 37,
         "y": 18,
         "h": 16,
         "enter": "drop",
@@ -254,9 +296,68 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p25",
+      "picture": "old_man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mock", "Turtle", "मॉक", "टर्टल"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p26",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Gryphon", "ग्रिफ़िन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
-      "id": "p27",
+      "id": "p25",
       "picture": "old_man_b-stand",
       "x": 4,
       "y": 18,

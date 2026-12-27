@@ -3,26 +3,19 @@
     "hi": "And turning such schemes over in my mind I pursued our way towards the building which my fancy had chosen as our dwelling.",
     "en": "And turning such schemes over in my mind I pursued our way towards the building which my fancy had chosen as our dwelling."
   },
+  "soFar": {
+    "hi": "मोरलॉक एलॉय को मवेशियों की तरह पालते हैं। उसे एक सुरक्षित जगह चाहिए, एक हथियार, और कुछ ऐसा जिससे सफ़ेद मूर्ति के दरवाज़े टूट सकें।",
+    "en": "The Morlocks keep the Eloi like cattle. He needs a safe place, a weapon, and something to break open the doors of the White Sphinx."
+  },
   "start": {
-    "en": "So the time traveler had this really…",
+    "en": "So the time traveller had this really…",
     "hi": "तो टाइम ट्रैवलर के साथ ये…"
   },
   "question": {
-    "en": "What object did you use to build a small fort at home?",
-    "hi": "आप ने घर पर छोटी सी किलेबंदी बनाने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
   },
-  "names": [
-    "Morlocks",
-    "मोरलॉक",
-    "Weena",
-    "वीना",
-    "Eloi",
-    "एलॉय",
-    "Time Traveller",
-    "समय यात्री",
-    "Fear",
-    "डर"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Weena", "वीना", "Eloi", "एलॉय", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

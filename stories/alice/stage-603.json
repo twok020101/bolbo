@@ -40,15 +40,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "animal_c-stand",
+        "id": "p20",
+        "picture": "animal-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["March", "Hare", "मार्च", "खरगोश"],
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -99,15 +99,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "animal_c-stand",
+        "id": "p20",
+        "picture": "animal-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["March", "Hare", "मार्च", "खरगोश"],
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -158,15 +158,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "animal_c-stand",
+        "id": "p20",
+        "picture": "animal-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["March", "Hare", "मार्च", "खरगोश"],
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -217,15 +217,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p17",
-        "picture": "animal_c-stand",
+        "id": "p20",
+        "picture": "animal-stand",
         "x": 55,
         "y": 18,
         "h": 15,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["March", "Hare", "मार्च", "खरगोश"],
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
         "by": 1.2,
         "acts": [
           {
@@ -277,6 +277,84 @@
       }
     ]
   },
+  "cast": [
+    {
+      "id": "p1",
+      "picture": "girl-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Alice", "एलिस"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p20",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p16",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 15,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["March", "Hare", "मार्च", "ख़रगोश"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p15",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Queen", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
   "answer": [
     {
       "id": "p1",

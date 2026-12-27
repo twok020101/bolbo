@@ -3,25 +3,29 @@
     "hi": "“I am much mistaken if we do not hear from her before many days are past.”",
     "en": "“I am much mistaken if we do not hear from her before many days are past.”"
   },
+  "soFar": {
+    "hi": "नौकरी में ज़रूरत से ज़्यादा पैसे हैं, पर उसे अपने लंबे बाल काटने होंगे और एक ख़ास पोशाक पहननी होगी। वह जा रही है, और तार मिलते ही होम्स आ जाएगा।",
+    "en": "The job pays far too well, but she must cut off her long hair and wear a certain dress. She is going, and Holmes will come if she sends a telegram."
+  },
   "start": {
     "en": "So this woman goes to an agency for…",
     "hi": "तो एक महिला एक एजेंसी में काम के लिए गई…"
   },
   "question": {
-    "en": "What object did you look at when you were nervous in an interview?",
-    "hi": "जब आप घबराए थे, तो आपने किस वस्तु को देखा था?"
+    "en": "What was in your school bag, apart from books?",
+    "hi": "किताबों के अलावा आपके स्कूल के बैग में क्या रहता था?"
   },
   "names": [
-    "Sherlock Holmes",
-    "शरलॉक होम्स",
-    "Miss Stoper",
-    "मिस स्टोपर",
-    "Miss Rucastle",
-    "मिस रुकास्टल",
     "Miss Hunter",
     "मिस हंटर",
-    "Colonel Openshaw",
-    "कर्नल ओपनशॉ"
+    "Miss Stoper",
+    "मिस स्टोपर",
+    "Rucastle",
+    "रुकास्टल",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Alice Rucastle",
+    "ऐलिस रुकास्टल"
   ],
   "scenes": [
     {

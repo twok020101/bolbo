@@ -3,21 +3,27 @@
     "hi": "Having measured these very carefully from seven or eight different points, Holmes desired to be led to the court-yard, from which we all followed the winding track which led to Boscombe Pool.",
     "en": "Having measured these very carefully from seven or eight different points, Holmes desired to be led to the court-yard, from which we all followed the winding track which led to Boscombe Pool."
   },
+  "soFar": {
+    "hi": "जेम्स मिस टर्नर से प्यार करता है, पर उसने छिपकर किसी और से शादी कर ली थी, जो अब उसे छोड़ गई। होम्स ने जूते देखे और अब तालाब की ओर जा रहा है।",
+    "en": "James loves Miss Turner, but he once married a barmaid in secret. The barmaid has now left him. Holmes asked for their boots and is walking to the pool."
+  },
   "start": {
     "en": "So there’s this mystery with a young man…",
     "hi": "तो एक नौजवान लड़का है, और एक…"
   },
   "question": {
-    "en": "What object did you hide to avoid chores at home?",
-    "hi": "आप ने घर में छिपने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
   },
   "names": [
     "Sherlock Holmes",
     "शरलॉक होम्स",
-    "McCarthy",
-    "मैकार्थी",
-    "Miss Turner",
-    "मिस टर्नर",
+    "Dr. Watson",
+    "डॉक्टर वॉटसन",
+    "James McCarthy",
+    "जेम्स मैकार्थी",
+    "Alice Turner",
+    "ऐलिस टर्नर",
     "Lestrade",
     "लेस्ट्रेड"
   ],

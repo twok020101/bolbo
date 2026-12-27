@@ -3,15 +3,19 @@
     "hi": "She stretched herself up on tiptoe, and peeped over the edge of the mushroom, and her eyes immediately met those of a large blue caterpillar, that was sitting on the top with its arms folded, quietly smoking a long hookah, and taking not the smallest notice of her or of anything else.",
     "en": "She stretched herself up on tiptoe, and peeped over the edge of the mushroom, and her eyes immediately met those of a large blue caterpillar, that was sitting on the top with its arms folded, quietly smoking a long hookah, and taking not the smallest notice of her or of anything else."
   },
+  "soFar": {
+    "hi": "फिर से छोटी होकर एलिस भागी और एक बहुत बड़े पिल्ले से खेली। अब वह एक मशरूम के ऊपर झाँकती है, और वहाँ एक नीली इल्ली बैठी है।",
+    "en": "Small again, Alice ran away and played with a huge puppy. Now she looks over the edge of a mushroom, and a blue Caterpillar is sitting on it."
+  },
   "start": {
     "en": "So there was this girl who suddenly got…",
     "hi": "तो एक लड़की थी जो अचानक बहुत छोटी हो गई…"
   },
   "question": {
-    "en": "What small object did you hide when you were playing hide and seek?",
-    "hi": "जब आप छुपम-छुपाई खेल रहे थे, तो आपने कौन सी छोटी चीज़ छिपाई थी?"
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
   },
-  "names": ["Alice", "एलिस", "Bill", "बिल"],
+  "names": ["Alice", "एलिस", "Bill", "बिल", "Puppy", "पिल्ला", "Caterpillar", "इल्ली"],
   "scenes": [
     {
       "id": "scene_1",

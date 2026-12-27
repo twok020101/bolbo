@@ -3,25 +3,29 @@
     "hi": "“So they were,” said the Dormouse; “very ill.”",
     "en": "“So they were,” said the Dormouse; “very ill.”"
   },
+  "soFar": {
+    "hi": "हैटर का समय से झगड़ा हो गया, इसलिए उसके लिए हमेशा छह बजे हैं और हमेशा चाय चलती है। अब ऊँघता चूहा कुएँ में रहने वाली तीन बहनों की कहानी सुना रहा है।",
+    "en": "The Hatter quarrelled with Time, so for him it is always six o’clock and always tea. Now the Dormouse is telling of three sisters who live in a well."
+  },
   "start": {
     "en": "So there’s this guy with a really odd…",
     "hi": "तो एक आदमी है जो बहुत अजीब है…"
   },
   "question": {
-    "en": "What old object did you hide to avoid chores?",
-    "hi": "आप ने काम से बचने के लिए कौन सी पुरानी चीज़ छुपाई थी?"
+    "en": "What do you look at again and again while you wait?",
+    "hi": "इंतज़ार करते हुए आप बार-बार किस चीज़ को देखते हैं?"
   },
   "names": [
-    "Alice",
-    "एलिस",
     "Hatter",
     "हैटर",
     "Dormouse",
     "डॉर्मूस",
-    "March Hare",
-    "मार्च खरगोश",
+    "Alice",
+    "एलिस",
     "Queen",
-    "रानी"
+    "रानी",
+    "March Hare",
+    "मार्च ख़रगोश"
   ],
   "scenes": [
     {

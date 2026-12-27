@@ -3,15 +3,19 @@
     "hi": "Alice thought the whole thing very absurd, but they all looked so grave that she did not dare to laugh; and, as she could not think of anything to say, she simply bowed, and took the thimble, looking as solemn as she could.",
     "en": "Alice thought the whole thing very absurd, but they all looked so grave that she did not dare to laugh; and, as she could not think of anything to say, she simply bowed, and took the thimble, looking as solemn as she could."
   },
+  "soFar": {
+    "hi": "सूखने के लिए सारे जानवर गोल-गोल दौड़े, और डोडो ने कहा कि सब जीत गए। इनाम एलिस को देने पड़े।",
+    "en": "To get dry, all the animals ran in a circle, and the Dodo said that everyone had won. Alice had to give the prizes."
+  },
   "start": {
     "en": "So the Dodo had this really funny idea, and…",
     "hi": "तो डोडो के मन में एक बहुत ही अजीब सा खयाल आया, और…"
   },
   "question": {
-    "en": "What object did you use to mark your spot in a game at home?",
-    "hi": "आप ने घर पर किसी खेल में अपनी जगह पक्की करने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What have you won in your life?",
+    "hi": "आपने ज़िंदगी में कौन-सी चीज़ जीती है?"
   },
-  "names": ["Dodo", "डोडो", "Alice", "एलिस", "Mouse", "चूहा", "Lory", "लोरी", "Morcar", "मोर्कार"],
+  "names": ["Alice", "एलिस", "Lory", "लोरी", "Mouse", "चूहा", "Dodo", "डोडो"],
   "scenes": [
     {
       "id": "scene_1",

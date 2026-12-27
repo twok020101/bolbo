@@ -3,15 +3,28 @@
     "hi": "“His face fell immediately.”",
     "en": "“His face fell immediately.”"
   },
+  "soFar": {
+    "hi": "विल्सन का नौकर स्पॉल्डिंग उसे संघ के दफ़्तर ले गया। सड़क लाल बालों वाले आदमियों से भरी थी, पर चुना गया विल्सन, क्योंकि उसके बाल सबसे लाल थे।",
+    "en": "Wilson’s helper Spaulding took him to the League. The street was full of red-headed men, but Wilson was chosen because his hair was the reddest."
+  },
   "start": {
     "en": "So there was this guy who had a very…",
     "hi": "तो एक आदमी था जिसके पास बहुत सारे…"
   },
   "question": {
-    "en": "What object did you use to pass the time when you were waiting for something?",
-    "hi": "आप ने इंतज़ार करते समय समय बिताने के लिए कौन सी चीज़ का इस्तेमाल किया था?"
+    "en": "What did you buy with the first money of your own?",
+    "hi": "अपने पहले पैसों से आपने क्या ख़रीदा था?"
   },
-  "names": ["Jabez Wilson", "जाबेज़ विल्सन", "Sherlock Holmes", "शरलॉक होम्स"],
+  "names": [
+    "Jabez Wilson",
+    "जाबेज़ विल्सन",
+    "Sherlock Holmes",
+    "शरलॉक होम्स",
+    "Vincent Spaulding",
+    "विंसेंट स्पॉल्डिंग",
+    "Duncan Ross",
+    "डंकन रॉस"
+  ],
   "scenes": [
     {
       "id": "scene_1",

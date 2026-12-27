@@ -3,15 +3,19 @@
     "hi": "“I almost wish I’d gone to see the Hatter instead!”",
     "en": "“I almost wish I’d gone to see the Hatter instead!”"
   },
+  "soFar": {
+    "hi": "चेशायर बिल्ली ने एलिस से कहा कि यहाँ सब पागल हैं। वह ग़ायब हो गई और बस उसकी मुस्कान बची, और एलिस मार्च ख़रगोश के घर पहुँच गई।",
+    "en": "The Cheshire Cat told Alice that everyone here is mad. It vanished until only its grin was left, and she has reached the house of the March Hare."
+  },
   "start": {
     "en": "So there’s this girl, and she meets…",
     "hi": "तो एक लड़की है, जो एक बिल्ली से…"
   },
   "question": {
-    "en": "What object did you hide to avoid chores?",
-    "hi": "आप ने काम से बचने के लिए कौन सी चीज़ छुपाई थी?"
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
   },
-  "names": ["Alice", "एलिस", "March Hare", "मार्च खरगोश", "Queen", "रानी"],
+  "names": ["Alice", "एलिस", "Cheshire Cat", "चेशायर बिल्ली", "March Hare", "मार्च ख़रगोश", "Queen", "रानी"],
   "scenes": [
     {
       "id": "scene_1",

@@ -3,19 +3,23 @@
     "hi": "I washed, and dined, and now I am telling you the story.",
     "en": "I washed, and dined, and now I am telling you the story."
   },
+  "soFar": {
+    "hi": "वह अपनी ही वर्कशॉप में लौट आया। अख़बार कहता है कि दिन अब भी वही है, और उसे खाने पर बैठे मेहमानों की आवाज़ें आ रही हैं।",
+    "en": "He came home to his own workshop. The newspaper says it is still the same day, and he can hear his guests at dinner."
+  },
   "start": {
     "en": "So the time machine finally comes to a stop…",
     "hi": "तो टाइम मशीन आखिरकार रुकती है…"
   },
   "question": {
-    "en": "What object did you see when you came back home after a long trip?",
-    "hi": "जब आप घर वापस आए तो आपने कौन सी चीज़ देखी थी?"
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
   },
-  "names": ["Very Young Man", "नौजवान", "Morlocks", "मोरलॉक", "Pal", "पाल"],
+  "names": ["Time Traveller", "समय यात्री", "Watchett", "वाचेट"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Very Young Man returns in the time machine and sees familiar laboratory walls after slowing down.",
+      "when": "The Time Traveller returns in the time machine and sees familiar laboratory walls after slowing down.",
       "keywords": [
         "machine",
         "walls",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Very Young Man stops the machine and sees Mrs. Watchett and Hillyer moving backward in the laboratory.",
+      "when": "The Time Traveller stops the machine and sees Mrs. Watchett and Hillyer moving backward in the laboratory.",
       "keywords": [
         "machine",
         "backward",
@@ -51,7 +55,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Very Young Man limps through a passage and finds the Pall Mall Gazette on a table in the laboratory.",
+      "when": "The Time Traveller limps through a passage and finds the Pall Mall Gazette on a table in the laboratory.",
       "keywords": [
         "passage",
         "table",

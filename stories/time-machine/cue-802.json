@@ -3,15 +3,19 @@
     "hi": "I doubted my eyes.",
     "en": "I doubted my eyes."
   },
+  "soFar": {
+    "hi": "उसने वीना को डूबने से बचाया, और वह बच्चे की तरह हर जगह उसके साथ रहती है। उसे बस अँधेरे से डर लगता है। भोर में उसे पहाड़ी पर सफ़ेद आकृतियाँ दिखीं।",
+    "en": "He saved Weena from drowning, and she follows him everywhere like a child. She fears only the dark. At dawn he saw white shapes on the hill."
+  },
   "start": {
     "en": "So there’s this time traveller guy who…",
-    "hi": "तो एक टाइम ट्रेवलर है जो…"
+    "hi": "तो एक टाइम ट्रैवलर है जो…"
   },
   "question": {
-    "en": "What kind of flower did you first give to a friend?",
-    "hi": "आप ने अपने किसी दोस्त को सबसे पहले कौन सा फूल दिया था?"
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
   },
-  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Very Young Man", "नौजवान"],
+  "names": ["Weena", "वीना", "Time Traveller", "समय यात्री", "Morlocks", "मोरलॉक"],
   "scenes": [
     {
       "id": "scene_1",

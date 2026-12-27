@@ -3,15 +3,19 @@
     "hi": "“Beautiful, beautiful Soup!”",
     "en": "“Beautiful, beautiful Soup!”"
   },
+  "soFar": {
+    "hi": "एलिस ने जो भी कविता सुनाई, उसके शब्द ग़लत निकले। मॉक टर्टल सूप का गाना गा रहा था, तभी आवाज़ आई: मुक़दमा शुरू हो रहा है! और वे दौड़ पड़े।",
+    "en": "Whatever poem Alice tried, the words came out wrong. While the Mock Turtle sang of soup, someone called: The trial is beginning! And they ran."
+  },
   "start": {
     "en": "So there was this girl, and she kept…",
     "hi": "तो एक लड़की थी, और वह बार-बार…"
   },
   "question": {
-    "en": "What object did you hold while trying to memorize something?",
-    "hi": "आप ने कुछ याद करते समय कौन सी चीज़ पकड़ी थी?"
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
   },
-  "names": ["Gryphon", "ग्रिफ़िन", "Mock Turtle", "मॉक टर्टल", "Alice", "एलिस", "Soo", "सू", "Owl", "उल्लू"],
+  "names": ["Alice", "एलिस", "Mock Turtle", "मॉक टर्टल", "Gryphon", "ग्रिफ़िन", "Owl", "उल्लू", "Panther", "पेंथर"],
   "scenes": [
     {
       "id": "scene_1",

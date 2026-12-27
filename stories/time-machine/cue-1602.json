@@ -3,24 +3,19 @@
     "hi": "And, as everybody knows now, he has never returned.",
     "en": "And, as everybody knows now, he has never returned."
   },
+  "soFar": {
+    "hi": "अगले दिन वह कैमरा और थैला लेकर फिर निकला, और कहा कि आधे घंटे में लौट आएगा। इस बात को तीन साल हो गए।",
+    "en": "The next day he set off again, with a camera and a bag, and wanted to be back in half an hour. That was three years ago."
+  },
   "start": {
-    "en": "So the narrator goes back to the lab…",
-    "hi": "तो वो वापस अपनी लैब में गया…"
+    "en": "So his friend goes back to the lab…",
+    "hi": "तो उसका दोस्त लैब में वापस गया…"
   },
   "question": {
-    "en": "What object did you look for when it went missing?",
-    "hi": "जब कोई चीज़ खो गई थी, तो आप क्या ढूँढते थे?"
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
   },
-  "names": [
-    "Time Traveller",
-    "समय यात्री",
-    "Editor",
-    "संपादक",
-    "Richardson",
-    "रिचर्डसन",
-    "Medical Man",
-    "डॉक्टर"
-  ],
+  "names": ["Time Traveller", "समय यात्री", "Editor", "संपादक", "Medical Man", "डॉक्टर"],
   "scenes": [
     {
       "id": "scene_1",
