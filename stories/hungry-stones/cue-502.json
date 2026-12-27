@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "But the Prince said: “Comrades, these people resemble men, so I am going to find out, by shaking them upside down and outside in, whether they have a single drop of warm living blood left in their veins.”",
+    "en": "But the Prince said: “Comrades, these people resemble men, so I am going to find out, by shaking them upside down and outside in, whether they have a single drop of warm living blood left in their veins.”"
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Son", "बेटा", "Prince", "प्रिंस"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Three Companions appear and a Great Debate begins about their caste and clan.",
+      "keywords": [
+        "dispute",
+        "throne",
+        "assembly",
+        "shame",
+        "विवाद",
+        "सिंहासन",
+        "सभा",
+        "अपमान",
+        "vivad",
+        "sinhasan",
+        "sabha",
+        "apman",
+        "regulations"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Three Companions eat and drink while the debate continues and then stroll through the city.",
+      "keywords": [
+        "feast",
+        "market",
+        "walk",
+        "cup",
+        "भोज",
+        "बाजार",
+        "चलना",
+        "प्याला",
+        "bhoj",
+        "bazaar",
+        "chalna",
+        "pyala",
+        "vessel"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Prince laughs and the Son of the Merchant and the Son of the Kotwal want to leave.",
+      "keywords": [
+        "laughter",
+        "exit",
+        "prince",
+        "anger",
+        "हँसी",
+        "प्रस्थान",
+        "राजकुमार",
+        "क्रोध",
+        "hansi",
+        "prasthan",
+        "rajkumar",
+        "krodh",
+        "faces"
+      ]
+    }
+  ]
+}

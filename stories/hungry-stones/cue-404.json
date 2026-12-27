@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "There was no one there of the name of Raicharan.",
+    "en": "There was no one there of the name of Raicharan."
+  },
+  "start": {
+    "en": "So there’s this guy who comes back home…",
+    "hi": "तो एक आदमी है जो बहुत देर बाद घर आता है…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Raicharan", "रायचरण", "Anukul", "अनुकूल", "Master", "मास्टर", "Phailna", "फ़ैलना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Anukul meets his old servant Raicharan in the courtyard after a long day in court.",
+      "keywords": [
+        "day",
+        "court",
+        "servant",
+        "आंगन",
+        "दिन",
+        "दरबार",
+        "नौकर",
+        "aangan",
+        "din",
+        "darbar",
+        "naukar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Anukul and his wife wait for Raicharan to return with the boy Phailna on Sunday.",
+      "keywords": [
+        "sunday",
+        "wait",
+        "wife",
+        "boy",
+        "रविवार",
+        "प्रतीक्षा",
+        "पत्नी",
+        "लड़का",
+        "ravivar",
+        "pratiksha",
+        "patni",
+        "ladka",
+        "road"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Anukul refuses to let Raicharan stay after his wife forgives the old servant for stealing the boy.",
+      "keywords": [
+        "refuse",
+        "stay",
+        "forgive",
+        "stealing",
+        "अस्वीकार",
+        "ठहरना",
+        "क्षमा",
+        "चोरी",
+        "asweekar",
+        "thaharna",
+        "kshama",
+        "chori",
+        "feet"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Phailna asks Anukul to forgive Raicharan and the old servant leaves for good.",
+      "keywords": [
+        "forgive",
+        "leave",
+        "old",
+        "goodbye",
+        "माफ़",
+        "जाना",
+        "बुजुर्ग",
+        "विदाई",
+        "maaf",
+        "jaana",
+        "buzurg",
+        "vidai",
+        "money"
+      ]
+    }
+  ]
+}

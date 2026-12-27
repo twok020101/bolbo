@@ -1,0 +1,324 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p6",
+        "picture": "man_b-act",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "creep",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p8",
+        "picture": "old_woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 49,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Grannie", "दादी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-curtain",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["curtain"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p9",
+        "picture": "woman-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p8",
+        "picture": "old_woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 49,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Grannie", "दादी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-dishes",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["dishes"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p9",
+        "picture": "woman-low",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p6",
+        "picture": "man_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["narrator", "मैं"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-fan",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["fan", "पंखा", "pankha"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p6",
+        "picture": "man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p9",
+        "picture": "woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Mother", "माँ"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-seat",
+        "x": 37,
+        "y": 18,
+        "h": 16,
+        "enter": "drop",
+        "on": ["seat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p6",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["narrator", "मैं"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "old_woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 49,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Grannie", "दादी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p9",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mother", "माँ"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p6",
+      "picture": "man_b-stand",
+      "x": 4,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "lean",
+          "by": 2
+        },
+        {
+          "move": "wag",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-curtain",
+  "art": {}
+}

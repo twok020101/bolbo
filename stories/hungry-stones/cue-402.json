@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "It was impossible to reason with her after that.",
+    "en": "It was impossible to reason with her after that."
+  },
+  "start": {
+    "en": "So the little Master was up to something…",
+    "hi": "तो वो छोटा मास्टर कुछ शरारत कर रहा था…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Raicharan", "रायचरण", "Master", "मास्टर", "Anukul", "अनुकूल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan tries to distract the little Master from going to the flowers by pointing at a bird and pushing the go-cart away.",
+      "keywords": [
+        "bird",
+        "cart",
+        "flowers",
+        "push",
+        "पक्षी",
+        "गाड़ी",
+        "फूल",
+        "धकेलना",
+        "pakshi",
+        "gaadi",
+        "phool",
+        "dhakelna",
+        "go"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The little Master runs to the forbidden water and Raicharan returns to find him gone after picking up a small stick.",
+      "keywords": [
+        "water",
+        "stick",
+        "run",
+        "missing",
+        "पानी",
+        "लकड़ी",
+        "भागना",
+        "गायब",
+        "paani",
+        "lakdi",
+        "bhagna",
+        "gayab"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Raicharan cries out for the missing Master and his mistress sends men to search the Padma banks where he is found shouting in despair.",
+      "keywords": [
+        "bank",
+        "shout",
+        "search",
+        "despair",
+        "किनारा",
+        "चिल्लाना",
+        "खोज",
+        "निराशा",
+        "kinaara",
+        "chillana",
+        "khoj",
+        "niraasha",
+        "lanterns"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The mother suspects Raicharan of stealing the child and Anukul tries to reason with his wife while the mother offers money to get the baby back.",
+      "keywords": [
+        "money",
+        "mother",
+        "suspect",
+        "back",
+        "पैसा",
+        "माँ",
+        "शक",
+        "वापस",
+        "paisa",
+        "maa",
+        "shak",
+        "waapas"
+      ]
+    }
+  ]
+}

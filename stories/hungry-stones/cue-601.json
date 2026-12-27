@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "Then the Cabuliwallah, not to be behindhand, would take his turn: “Well, little one, and when are you going to the father-in-law’s house?”",
+    "en": "Then the Cabuliwallah, not to be behindhand, would take his turn: “Well, little one, and when are you going to the father-in-law’s house?”"
+  },
+  "start": {
+    "en": "So there’s this guy writing his book…",
+    "hi": "तो एक आदमी अपनी किताब लिख रहा था…"
+  },
+  "question": {
+    "en": "What do you drink when you talk with friends for hours?",
+    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
+  },
+  "names": ["Cabuliwallah", "काबुलीवाला", "Mini", "मिनी", "English", "अंग्रेज़", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mini interrupts the narrator while he is writing his novel to ask about language and family relations.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "novel"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mini runs to the window to see a Cabuliwallah while the narrator is working on his book.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Cabuliwallah enters and offers nuts to Mini who hides behind the narrator.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "boxes"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mini sits with the Cabuliwallah and receives an eight-anna bit that her mother scolds her for.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "bench"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mini and the Cabuliwallah share jokes about the bag and her future marriage.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "sari"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "He had then hastened to see her as soon as he found out where she was.",
+    "en": "He had then hastened to see her as soon as he found out where she was."
+  },
+  "start": {
+    "en": "So there’s this boy named Phatik, and…",
+    "hi": "तो एक लड़का था जिसका नाम फतिक था, और…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Phatik", "फ़ाटिक", "Makhan", "माखन", "Mother", "माँ", "Bishamber", "बिशंबर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Phatik and the village boys try to move a heavy log but Makhan sits on it and Phatik threatens him.",
+      "keywords": [
+        "log",
+        "threat",
+        "sit",
+        "boys",
+        "लकड़ी",
+        "धमकी",
+        "बैठना",
+        "लड़के",
+        "lakdi",
+        "dhamki",
+        "baithna",
+        "ladke"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The boys roll the log and Makhan along the ground while Phatik commands them to do so.",
+      "keywords": [
+        "roll",
+        "ground",
+        "log",
+        "command",
+        "लुढ़काना",
+        "ज़मीन",
+        "लकड़ी",
+        "आदेश",
+        "ludhkana",
+        "zameen",
+        "lakdi",
+        "aadesh",
+        "mast"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Makhan attacks Phatik and then a grey-haired stranger asks Phatik for directions to the Chakravorti house.",
+      "keywords": [
+        "attack",
+        "stranger",
+        "hair",
+        "directions",
+        "हमला",
+        "अजनबी",
+        "बाल",
+        "रास्ता",
+        "hamla",
+        "ajnabi",
+        "baal",
+        "rasta",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Phatik argues with his mother and Makhan about hitting Makhan before Phatik attacks Makhan again.",
+      "keywords": [
+        "argue",
+        "mother",
+        "hit",
+        "again",
+        "बहस",
+        "माँ",
+        "मारना",
+        "फिर",
+        "bahas",
+        "maa",
+        "phir",
+        "barge"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Phatik's mother beats Phatik and the grey-haired stranger reveals he is her brother Bishamber.",
+      "keywords": [
+        "beats",
+        "brother",
+        "reveals",
+        "mother",
+        "पीटती",
+        "भाई",
+        "खुलासा",
+        "माँ",
+        "peet ti",
+        "bhai",
+        "khulasa",
+        "maa",
+        "feet"
+      ]
+    }
+  ]
+}

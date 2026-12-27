@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "Then, O, thou flower of the desert, swept away by the blood-stained dazzling ocean of grandeur, with its foam of jealousy, its rocks and shoals of intrigue, on what shore of cruel death wast thou cast, or in what other land more splendid and more cruel?",
+    "en": "Then, O, thou flower of the desert, swept away by the blood-stained dazzling ocean of grandeur, with its foam of jealousy, its rocks and shoals of intrigue, on what shore of cruel death wast thou cast, or in what other land more splendid and more cruel?"
+  },
+  "start": {
+    "en": "So this guy wakes up in these weird old clothes…",
+    "hi": "तो एक आदमी उठता है और उसने अजीब से पुराने कपड़े पहने हैं…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": ["English", "अंग्रेज़", "Persian", "फ़ारसी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator dresses in old-fashioned clothes and searches rooms all night after a strange intoxication.",
+      "keywords": [
+        "attire",
+        "rooms",
+        "night",
+        "searches",
+        "कपड़े",
+        "कमरे",
+        "रात",
+        "खोज",
+        "kapde",
+        "kamre",
+        "raat",
+        "khoj",
+        "velvet",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator sees a Persian beauty in a mirror and chases her through dreamland alleys.",
+      "keywords": [
+        "mirror",
+        "beauty",
+        "alleys",
+        "chases",
+        "शीशा",
+        "सुंदरी",
+        "गलियां",
+        "पीछा",
+        "sheesha",
+        "sundari",
+        "galiyan",
+        "pichha",
+        "gold",
+        "slippers"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A wind puts out the light and the narrator lies down as a serpent coils around him before he rides out.",
+      "keywords": [
+        "wind",
+        "light",
+        "serpent",
+        "coils",
+        "हवा",
+        "रोशनी",
+        "सांप",
+        "लिपटी",
+        "hawa",
+        "roshni",
+        "saamp",
+        "lipati",
+        "english",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator hears sobs from below the bed and gives up his English coat and hat.",
+      "keywords": [
+        "sobs",
+        "bed",
+        "coat",
+        "hat",
+        "रोने",
+        "बिस्तर",
+        "कोट",
+        "टोपी",
+        "rone",
+        "bistar",
+        "topi",
+        "saddle"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator questions the origin of a beautiful slave girl in a desert and royal seraglio.",
+      "keywords": [
+        "slave",
+        "desert",
+        "seraglio",
+        "questions",
+        "दास",
+        "रेगिस्तान",
+        "हरम",
+        "पूछा",
+        "daas",
+        "registan",
+        "haram",
+        "pucha",
+        "golden",
+        "palanquin"
+      ]
+    }
+  ]
+}

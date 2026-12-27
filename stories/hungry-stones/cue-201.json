@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "Perhaps she had it in her mind that she would have no tiresome tutor on the morrow, while I should be obliged to be back to those stupid lessons.",
+    "en": "Perhaps she had it in her mind that she would have no tiresome tutor on the morrow, while I should be obliged to be back to those stupid lessons."
+  },
+  "start": {
+    "en": "So there’s this kid in Calcutta, and one evening…",
+    "hi": "तो कलकत्ता में एक लड़का था, और एक शाम…"
+  },
+  "question": {
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+  },
+  "names": ["Mother", "माँ", "Grannie", "दादी", "Ajatasatru", "अजातशत्रु", "English", "अंग्रेज़"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator explains how modern readers demand specific names for fairy tale kings instead of accepting vague ones.",
+      "keywords": [
+        "kings",
+        "names",
+        "fairy",
+        "tales",
+        "राजा",
+        "नाम",
+        "परी",
+        "कथा",
+        "raja",
+        "naam",
+        "pari",
+        "katha",
+        "spectacles"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The author lists three Ajatasatrus to satisfy the reader while admitting the first one is impossible to find details about.",
+      "keywords": [
+        "ajatasatru",
+        "three",
+        "list",
+        "details",
+        "अजातशत्रु",
+        "तीन",
+        "सूची",
+        "विवरण",
+        "teen",
+        "soochi",
+        "vivran",
+        "encyclopedia"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator recalls a flooded evening in Calcutta when he hoped his tutor would be kept away by the rain.",
+      "keywords": [
+        "calcutta",
+        "flooded",
+        "evening",
+        "rain",
+        "कलकत्ता",
+        "बाढ़",
+        "शाम",
+        "बारिश",
+        "baadh",
+        "shaam",
+        "baarish",
+        "lane"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The tutor arrives with an umbrella and the boy runs to his mother claiming a bad headache to avoid lessons.",
+      "keywords": [
+        "umbrella",
+        "headache",
+        "mother",
+        "lessons",
+        "छतरी",
+        "सिरदर्द",
+        "माँ",
+        "पाठ",
+        "chhatri",
+        "sirdard",
+        "maa",
+        "paath"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The mother tells the servant to send the tutor home, and the boy asks his grandmother for a story while they play cards.",
+      "keywords": [
+        "servant",
+        "cards",
+        "story",
+        "grandmother",
+        "नौकर",
+        "ताश",
+        "कहानी",
+        "दादी",
+        "naukar",
+        "taash",
+        "kahani",
+        "dadi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "The discussion that followed ended in a lifelong rupture between my theosophist kinsman and myself.",
+    "en": "The discussion that followed ended in a lifelong rupture between my theosophist kinsman and myself."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Meher Ali", "मेहर अली", "Karim Khan", "करीम खान", "Persian", "फ़ारसी", "English", "अंग्रेज़"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Meher Ali screams and the narrator moves to his office and then to a marble palace at twilight.",
+      "keywords": [
+        "screams",
+        "office",
+        "marble",
+        "twilight",
+        "चीख",
+        "कार्यालय",
+        "संगमरमर",
+        "गोधूलि",
+        "cheekh",
+        "karyalaya",
+        "sangmarmar",
+        "godhuli",
+        "ledgers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator wanders through dark rooms while a storm rages outside the marble palace.",
+      "keywords": [
+        "rooms",
+        "storm",
+        "dark",
+        "palace",
+        "कमरे",
+        "तूफान",
+        "अंधेरा",
+        "महल",
+        "kamre",
+        "toofan",
+        "andhera",
+        "mahal",
+        "guitar"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator discovers a dishevelled woman on the carpet during a storm and later sees Meher Ali crying out.",
+      "keywords": [
+        "carpet",
+        "dishevelled",
+        "storm",
+        "crying",
+        "कालीन",
+        "अव्यवस्थित",
+        "तूफान",
+        "रोना",
+        "kaleen",
+        "avyavasthit",
+        "toofan",
+        "rona"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator asks Meher Ali about the false claim and then questions Karim Khan about the palace curse.",
+      "keywords": [
+        "claim",
+        "curse",
+        "questions",
+        "palace",
+        "दावा",
+        "श्राप",
+        "प्रश्न",
+        "महल",
+        "dava",
+        "shraap",
+        "prashn",
+        "mahal",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator asks about release and then boards a train with an English gentleman before a lifelong rupture occurs.",
+      "keywords": [
+        "train",
+        "release",
+        "gentleman",
+        "rupture",
+        "ट्रेन",
+        "मुक्ति",
+        "अंग्रेज",
+        "विच्छेद",
+        "mukti",
+        "angrez",
+        "vichchhed",
+        "luggage"
+      ]
+    }
+  ]
+}

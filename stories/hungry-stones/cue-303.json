@@ -1,0 +1,89 @@
+{
+  "last": {
+    "hi": "Phatik very slowly turned his head and, without seeing anybody, said: “Mother, the holidays have come.”",
+    "en": "Phatik very slowly turned his head and, without seeing anybody, said: “Mother, the holidays have come.”"
+  },
+  "start": {
+    "en": "So this boy Phatik, he totally loses his…",
+    "hi": "तो इस लड़के फटिक के साथ हुआ कि वो अपना…"
+  },
+  "question": {
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+  },
+  "names": ["Phatik", "फ़ाटिक", "Bishamber", "बिशंबर", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Phatik loses his lesson-book and his aunt scolds him for it.",
+      "keywords": [
+        "book",
+        "aunt",
+        "scolds",
+        "lesson",
+        "किताब",
+        "चाची",
+        "डांट",
+        "पाठ",
+        "kitab",
+        "chachi",
+        "dant",
+        "path"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Phatik is found by police and taken to Bishamber who carries him inside.",
+      "keywords": [
+        "police",
+        "found",
+        "carried",
+        "inside",
+        "पुलिस",
+        "मिला",
+        "ले गए",
+        "अंदर",
+        "mila",
+        "le gaye",
+        "andar"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Phatik is delirious with fever and calls out for his mother.",
+      "keywords": [
+        "fever",
+        "delirious",
+        "mother",
+        "calls",
+        "बुखार",
+        "बेहोश",
+        "माँ",
+        "पुकार",
+        "bukhar",
+        "behosh",
+        "maa",
+        "pukar",
+        "pillow"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Phatik's mother arrives and Phatik says the holidays have come.",
+      "keywords": [
+        "mother",
+        "arrived",
+        "holidays",
+        "came",
+        "माँ",
+        "आई",
+        "छुट्टियाँ",
+        "maa",
+        "aayi",
+        "chhuttiyan",
+        "plumb",
+        "line"
+      ]
+    }
+  ]
+}

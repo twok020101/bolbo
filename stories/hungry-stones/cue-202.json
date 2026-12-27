@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "The princess went on waving her fan of peacock feathers, and the king finished his meal.",
+    "en": "The princess went on waving her fan of peacock feathers, and the king finished his meal."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": ["Grannie", "दादी", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator grabs Grannie and demands a story after Mother gives way.",
+      "keywords": [
+        "granny",
+        "demand",
+        "story",
+        "mother",
+        "दादी",
+        "मांग",
+        "कहानी",
+        "माँ",
+        "dadi",
+        "kahani",
+        "maa",
+        "curtain"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The king leaves for the forest and the queen grieves over their unmarried daughter.",
+      "keywords": [
+        "king",
+        "forest",
+        "queen",
+        "grief",
+        "राजा",
+        "जंगल",
+        "रानी",
+        "दुख",
+        "raja",
+        "jungle",
+        "rani",
+        "dukh",
+        "dishes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The queen prepares a feast and the princess fans the king upon his return.",
+      "keywords": [
+        "feast",
+        "fan",
+        "return",
+        "prepare",
+        "दावत",
+        "पंखा",
+        "वापसी",
+        "तैयारी",
+        "daavat",
+        "pankha",
+        "vaapasi",
+        "taiyaari"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The king learns the princess is his daughter and promises to marry her to the first man.",
+      "keywords": [
+        "daughter",
+        "marry",
+        "promise",
+        "first",
+        "बेटी",
+        "शादी",
+        "वादा",
+        "पहला",
+        "beti",
+        "shaadi",
+        "vaada",
+        "pehla",
+        "seat"
+      ]
+    }
+  ]
+}

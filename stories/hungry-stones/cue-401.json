@@ -1,0 +1,93 @@
+{
+  "last": {
+    "hi": "He was promoted from a horse into a groom.",
+    "en": "He was promoted from a horse into a groom."
+  },
+  "start": {
+    "en": "So there’s this guy who starts working as a servant…",
+    "hi": "तो एक आदमी है जो एक घर में नौकर बनकर काम करने आता है…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Raicharan", "रायचरण", "Anukul", "अनुकूल", "Ba", "बा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan comes to work as a servant in his master Anukul's house and nurses the baby.",
+      "keywords": [
+        "servant",
+        "house",
+        "baby",
+        "nurses",
+        "नौकर",
+        "घर",
+        "बच्चा",
+        "सेवा",
+        "naukar",
+        "ghar",
+        "bachcha",
+        "seva",
+        "reins"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Raicharan plays with the growing child and shows his antics to the mistress.",
+      "keywords": [
+        "antics",
+        "mistress",
+        "plays",
+        "child",
+        "शरारत",
+        "मालकिन",
+        "खेलता",
+        "बच्चा",
+        "sharaarat",
+        "maalikain",
+        "khelta",
+        "bachcha",
+        "waistcoat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Anukul buys items for the child and the rainy season floods the river area.",
+      "keywords": [
+        "items",
+        "river",
+        "rainy",
+        "floods",
+        "सामान",
+        "नदी",
+        "बारिश",
+        "बाढ़",
+        "saamaan",
+        "nadi",
+        "baarish",
+        "baadh",
+        "go",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Raicharan pulls the child in a go-cart to the riverbank where the child points at a tree.",
+      "keywords": [
+        "go cart",
+        "riverbank",
+        "tree",
+        "points",
+        "गाड़ी",
+        "नदीकिनारा",
+        "पेड़",
+        "इशारा",
+        "gaadi",
+        "nadikinaara",
+        "ped",
+        "ishaara"
+      ]
+    }
+  ]
+}
