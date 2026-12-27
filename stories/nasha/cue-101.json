@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "अगर वह अपनी बात पर अड़ता, तो मैं भी जिद पकड़ लेता।",
+    "en": "अगर वह अपनी बात पर अड़ता, तो मैं भी जिद पकड़ लेता।"
+  },
+  "start": {
+    "en": "So there’s this guy, and he goes to…",
+    "hi": "तो एक लड़का है, और वो अपने दोस्त के घर…"
+  },
+  "question": {
+    "en": "What do you eat or drink to calm down after a quarrel?",
+    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and Ishwari debate about landlords and the narrator insults them while Ishwari defends them.",
+      "keywords": [
+        "landlords",
+        "insult",
+        "debate",
+        "defend",
+        "मकानमालिक",
+        "अपमान",
+        "बहस",
+        "बचाव",
+        "makanmalik",
+        "apman",
+        "bahas",
+        "bachav",
+        "flower"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator decides to stay for the holidays and accepts Ishwari's invitation to his home to study.",
+      "keywords": [
+        "holidays",
+        "invitation",
+        "home",
+        "study",
+        "छुट्टियाँ",
+        "निमंत्रण",
+        "घर",
+        "पढ़ाई",
+        "chhuttiyan",
+        "nimantran",
+        "ghar",
+        "padhai",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Ishwari warns the narrator not to insult landlords at his home because it will upset his family.",
+      "keywords": [
+        "warn",
+        "family",
+        "upset",
+        "home",
+        "चेतावनी",
+        "परिवार",
+        "परेशान",
+        "घर",
+        "chetawani",
+        "parivar",
+        "pareshan",
+        "ghar",
+        "milk"
+      ]
+    }
+  ]
+}

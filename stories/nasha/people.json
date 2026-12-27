@@ -1,0 +1,30 @@
+[
+  {
+    "id": "p1",
+    "latin": "narrator",
+    "hindi": "मैं",
+    "shape": "boy",
+    "looks": "poor clerk in simple clothes, no special description of hair or face"
+  },
+  {
+    "id": "p2",
+    "latin": "ishwari",
+    "hindi": "ईश्वरी",
+    "shape": "boy",
+    "looks": "rich landlord's son in fine clothes, rides horses and travels in second class"
+  },
+  {
+    "id": "p3",
+    "latin": "riyasat ali",
+    "hindi": "रियासत अली",
+    "shape": "man",
+    "looks": "a muslim gentleman in a dark mirzai and chamraudha shoes"
+  },
+  {
+    "id": "p4",
+    "latin": "ramharakh",
+    "hindi": "रामहरख",
+    "shape": "man",
+    "looks": "a brahmin gentleman with surprised eyes"
+  }
+]

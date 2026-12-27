@@ -1,0 +1,72 @@
+{
+  "last": {
+    "hi": "और मेरा नशा अब कुछ-कुछ उतरता हुआ मालूम होता था।",
+    "en": "और मेरा नशा अब कुछ-कुछ उतरता हुआ मालूम होता था।"
+  },
+  "start": {
+    "en": "So the holidays are over, and they…",
+    "hi": "तो छुट्टियां खत्म हो गईं, और वो…"
+  },
+  "question": {
+    "en": "What do you eat or drink to calm down after a quarrel?",
+    "hi": "झगड़े के बाद मन शांत करने के लिए आप क्या खाते या पीते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and Ishwari return to Prayag in a crowded train after the holidays end.",
+      "keywords": [
+        "train",
+        "prayag",
+        "crowd",
+        "holidays",
+        "ट्रेन",
+        "प्रयाग",
+        "भीड़",
+        "छुट्टियाँ",
+        "bheed",
+        "chhuttiyan",
+        "return",
+        "ticket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator gets angry and slaps a man with a bundle in a crowded train.",
+      "keywords": [
+        "slap",
+        "bundle",
+        "anger",
+        "man",
+        "थप्पड़",
+        "गठरी",
+        "गुस्सा",
+        "आदमी",
+        "thappad",
+        "gathri",
+        "gussa",
+        "aadmi",
+        "big"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Passengers scold the narrator and Ishwari for fighting in the crowded train.",
+      "keywords": [
+        "scold",
+        "passengers",
+        "fight",
+        "train",
+        "डांट",
+        "यात्री",
+        "झगड़ा",
+        "ट्रेन",
+        "daant",
+        "yatri",
+        "jhagda",
+        "window"
+      ]
+    }
+  ]
+}

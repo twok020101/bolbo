@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "सुना, उस दिन ठाकुर ने खूब भंग पी और अपनी स्त्री को खूब पीटा और गाँव के महाजन से लड़ने पर तैयार हो गया।",
+    "en": "सुना, उस दिन ठाकुर ने खूब भंग पी और अपनी स्त्री को खूब पीटा और गाँव के महाजन से लड़ने पर तैयार हो गया।"
+  },
+  "start": {
+    "en": "So this guy gets treated like a…",
+    "hi": "तो इस लड़के को एक…"
+  },
+  "question": {
+    "en": "What do you drink when you talk with friends for hours?",
+    "hi": "दोस्तों से घंटों बातें करते हुए आप क्या पीते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी", "riyasat ali", "रियासत अली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Ishwari introduces the narrator to his family and makes him act like a rich guest while a barber massages his feet.",
+      "keywords": [
+        "barber",
+        "feet",
+        "massage",
+        "family",
+        "नाई",
+        "पैर",
+        "मालिश",
+        "परिवार",
+        "naai",
+        "pair",
+        "malish",
+        "parivar",
+        "elephant"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The narrator and Ishwari go inside to eat and a water carrier washes their feet before the meal.",
+      "keywords": [
+        "water",
+        "feet",
+        "meal",
+        "inside",
+        "पानी",
+        "पैर",
+        "खाना",
+        "अंदर",
+        "paani",
+        "pair",
+        "khana",
+        "andar",
+        "dhoti"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The narrator spends his days relaxing while servants wait on him, and he scolds a servant for failing to make his bed on time.",
+      "keywords": [
+        "bed",
+        "servant",
+        "scold",
+        "relaxing",
+        "बिस्तर",
+        "नौकर",
+        "डांट",
+        "आराम",
+        "bistar",
+        "naukar",
+        "daant",
+        "aaram"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The narrator angrily orders Riyasat Ali to light a lamp because the servant failed to do it, and a Thakur later asks about land reform.",
+      "keywords": [
+        "lamp",
+        "land",
+        "thakur",
+        "angry",
+        "दीया",
+        "ज़मीन",
+        "ठाकुर",
+        "गुस्सा",
+        "diya",
+        "zameen",
+        "gussa"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The narrator tells a Thakur that landlords will lose their land after independence and promises to make the Thakur his driver.",
+      "keywords": [
+        "driver",
+        "independence",
+        "land",
+        "ज़मींदार",
+        "ड्राइवर",
+        "स्वतंत्रता",
+        "ज़मीन",
+        "swatantrata",
+        "zameen",
+        "chair"
+      ]
+    }
+  ]
+}

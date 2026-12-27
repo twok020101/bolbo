@@ -1,0 +1,105 @@
+{
+  "last": {
+    "hi": "संभव है, ईश्वरी ने समझ लिया हो कि यह कितने पानी में है।",
+    "en": "संभव है, ईश्वरी ने समझ लिया हो कि यह कितने पानी में है।"
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी", "riyasat ali", "रियासत अली", "ramharakh", "रामहरख"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The narrator and Ishwari travel in second class and eat at the station before reaching their destination.",
+      "keywords": [
+        "train",
+        "platform",
+        "food",
+        "ticket",
+        "ट्रेन",
+        "स्टेशन",
+        "खाना",
+        "डिब्बा",
+        "station",
+        "khana",
+        "dabba",
+        "refreshment",
+        "room"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The train stops and the narrator argues with Ishwari about how the servants treat him.",
+      "keywords": [
+        "argument",
+        "servant",
+        "train",
+        "window",
+        "बहस",
+        "नौकर",
+        "ट्रेन",
+        "खिड़की",
+        "bahas",
+        "naukar",
+        "khidki"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The travelers arrive at the station and are met by Riyasat Ali and Ramharakh who carry their luggage.",
+      "keywords": [
+        "station",
+        "luggage",
+        "driver",
+        "car",
+        "स्टेशन",
+        "सामान",
+        "चालक",
+        "गाड़ी",
+        "saaman",
+        "chaalak",
+        "gaadi"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Riyasat Ali and Ramharakh discuss the narrator's simple clothes and his supposed wealthy background.",
+      "keywords": [
+        "clothes",
+        "wealth",
+        "servant",
+        "bag",
+        "कपड़े",
+        "अमीर",
+        "नौकर",
+        "बैग",
+        "kapde",
+        "ameer",
+        "naukar"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Riyasat Ali tells a story about a rich man and the narrator feels nervous about riding horses.",
+      "keywords": [
+        "story",
+        "horse",
+        "rich",
+        "nervous",
+        "कहानी",
+        "घोड़ा",
+        "अमीर",
+        "घबराहट",
+        "kahani",
+        "ghoda",
+        "ameer",
+        "ghabrahat"
+      ]
+    }
+  ]
+}
