@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "“Come to me when thou hast seen the elephants dance, and then I will let thee go into all the Keddahs.”",
+    "en": "“Come to me when thou hast seen the elephants dance, and then I will let thee go into all the Keddahs.”"
+  },
+  "start": {
+    "en": "So Big Toomai was really mad at Little Toomai, and he…",
+    "hi": "तो बिग टूमाई छोटे टूमाई पर बहुत गुस्सा था, और वो…"
+  },
+  "question": {
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+  },
+  "names": [
+    "Petersen Sahib",
+    "पीटर्सन साहिब",
+    "Little Toomai",
+    "छोटा टूमाई",
+    "Kala Nag",
+    "काला नाग",
+    "Big Toomai",
+    "बड़ा टूमाई",
+    "Machua Appa",
+    "मचुआ अप्पा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Big Toomai scolds Little Toomai for going elephant catching and mentions Petersen Sahib.",
+      "keywords": [
+        "scolding",
+        "elephants",
+        "men",
+        "master",
+        "डांट",
+        "हाथी",
+        "लोग",
+        "मालिक",
+        "daant",
+        "haathi",
+        "log",
+        "maalik",
+        "tent"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Big Toomai scolds Little Toomai and orders him to wash Kala Nag and check his feet.",
+      "keywords": [
+        "washing",
+        "feet",
+        "orders",
+        "nag",
+        "धोना",
+        "पैर",
+        "आदेश",
+        "नाग",
+        "dhona",
+        "pair",
+        "aadesh",
+        "naag",
+        "blankets"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Petersen Sahib arrives on Pudmini and pays the men while Big Toomai and Little Toomai go to the clerk.",
+      "keywords": [
+        "horse",
+        "money",
+        "clerk",
+        "camp",
+        "घोड़ा",
+        "पैसा",
+        "मुनीम",
+        "तंबू",
+        "ghoda",
+        "paisa",
+        "muneem",
+        "tambu",
+        "table"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Machua Appa points out Little Toomai to Petersen Sahib who asks about the boy throwing a rope in the Keddah.",
+      "keywords": [
+        "rope",
+        "enclosure",
+        "pointing",
+        "sahib",
+        "रस्सी",
+        "बाड़ा",
+        "इशारा",
+        "साहब",
+        "rassi",
+        "baada",
+        "ishaara",
+        "saahab"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Little Toomai answers Petersen Sahib about melons and is held by Kala Nag while Big Toomai scowls.",
+      "keywords": [
+        "melons",
+        "held",
+        "scowling",
+        "trunk",
+        "खरबूजा",
+        "पकड़ा",
+        "भुनभुनाना",
+        "सूंड",
+        "kharbooja",
+        "pakda",
+        "bhunbhunaana",
+        "soond"
+      ]
+    }
+  ]
+}

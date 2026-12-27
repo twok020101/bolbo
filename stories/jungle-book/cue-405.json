@@ -1,0 +1,89 @@
+{
+  "last": {
+    "hi": "He met with more adventures than can be told, and narrowly escaped being caught by the Basking Shark, and the Spotted Shark, and the Hammerhead, and he met all the untrustworthy ruffians that loaf up and down the seas, and the heavy polite fish, and the scarlet spotted scallops that are moored in one place for hundreds of years, and grow very proud of it; but he never met Sea Cow, and he never found an island that he could fancy.",
+    "en": "He met with more adventures than can be told, and narrowly escaped being caught by the Basking Shark, and the Spotted Shark, and the Hammerhead, and he met all the untrustworthy ruffians that loaf up and down the seas, and the heavy polite fish, and the scarlet spotted scallops that are moored in one place for hundreds of years, and grow very proud of it; but he never met Sea Cow, and he never found an island that he could fancy."
+  },
+  "start": {
+    "en": "So there’s this seal, and he’s trying to…",
+    "hi": "तो एक सील है, और वो ढूंढ रहा है…"
+  },
+  "question": {
+    "en": "Which thing do you lose most often at home?",
+    "hi": "घर में आपकी कौन-सी चीज़ सबसे ज़्यादा खोती है?"
+  },
+  "names": ["Kotick", "कोटिक", "Sea Vitch", "सी विच", "Sea Catch", "सी कैच", "Matkah", "मतका"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick wakes the walruses and asks Sea Vitch for a safe place away from men.",
+      "keywords": [
+        "sea",
+        "safe",
+        "place",
+        "वालरस",
+        "समुद्र",
+        "सुरक्षित",
+        "जगह",
+        "walrus",
+        "samudra",
+        "surakshit",
+        "jagah",
+        "tusks"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kotick calls Sea Vitch a clam-eater and the gulls join in mocking him.",
+      "keywords": [
+        "mocking",
+        "clam",
+        "eater",
+        "गुल",
+        "मज़ाक",
+        "सीप",
+        "खानेवाला",
+        "gul",
+        "mazaak",
+        "seep",
+        "khanewala"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick returns to Novastoshnah and his family tells him to grow up and accept the killing.",
+      "keywords": [
+        "family",
+        "killing",
+        "grow",
+        "accept",
+        "परिवार",
+        "हत्या",
+        "बड़ा",
+        "स्वीकार",
+        "parivaar",
+        "hatya",
+        "bada",
+        "sweekar",
+        "beach"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick leaves alone to search the Pacific for Sea Cow and a safe island.",
+      "keywords": [
+        "pacific",
+        "island",
+        "search",
+        "alone",
+        "प्रशांत",
+        "द्वीप",
+        "खोज",
+        "अकेला",
+        "dweep",
+        "khoj",
+        "akela",
+        "scallops"
+      ]
+    }
+  ]
+}

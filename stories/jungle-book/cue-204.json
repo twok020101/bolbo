@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "“He is always a little blind after he has changed his skin, and very quick to strike.”",
+    "en": "“He is always a little blind after he has changed his skin, and very quick to strike.”"
+  },
+  "start": {
+    "en": "So there’s this boy who gets kidnapped by monkeys, and…",
+    "hi": "तो एक लड़का है जो बंदरों के साथ फंस गया है, और…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Mowgli", "मोगली", "Pack Council", "पैक काउंसिल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli is carried by monkeys and calls out to Rann the Kite for help.",
+      "keywords": [
+        "monkeys",
+        "sky",
+        "cries",
+        "help",
+        "बंदर",
+        "आसमान",
+        "पुकार",
+        "मदद",
+        "bandar",
+        "aasman",
+        "pukaar",
+        "madad",
+        "branches"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rann watches the monkeys carry Mowgli while Baloo and Bagheera search below.",
+      "keywords": [
+        "birds",
+        "below",
+        "search",
+        "watch",
+        "चील",
+        "नीचे",
+        "खोज",
+        "देखना",
+        "cheel",
+        "neeche",
+        "khoj",
+        "dekhna",
+        "telescope"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Baloo and Bagheera argue about their failure to protect Mowgli from the monkeys.",
+      "keywords": [
+        "blame",
+        "failure",
+        "argue",
+        "protect",
+        "दोष",
+        "विफलता",
+        "बहस",
+        "रक्षा",
+        "dosh",
+        "vifalta",
+        "bahas",
+        "raksha",
+        "bark"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera discuss seeking Kaa the Rock Snake to rescue Mowgli from the monkeys.",
+      "keywords": [
+        "python",
+        "rescue",
+        "discuss",
+        "rocks",
+        "अजगर",
+        "बचाना",
+        "चर्चा",
+        "चट्टान",
+        "ajgar",
+        "bachana",
+        "charcha",
+        "chattan",
+        "forepaw"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Baloo and Bagheera find Kaa the Rock Python after he has shed his skin.",
+      "keywords": [
+        "skin",
+        "shed",
+        "find",
+        "python",
+        "त्वचा",
+        "उतारा",
+        "मिले",
+        "अजगर",
+        "twacha",
+        "utara",
+        "mile",
+        "ajgar",
+        "jacket"
+      ]
+    }
+  ]
+}

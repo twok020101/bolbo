@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "The other herd children, watching with the cattle half a mile away, hurried to the village as fast as their legs could carry them, crying that the buffaloes had gone mad and run away.",
+    "en": "The other herd children, watching with the cattle half a mile away, hurried to the village as fast as their legs could carry them, crying that the buffaloes had gone mad and run away."
+  },
+  "start": {
+    "en": "So there’s this boy leading buffaloes…",
+    "hi": "तो एक लड़का भैंसों को ले जा रहा था…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Akela",
+    "अकेला",
+    "Gray Brother",
+    "ग्रे भाई",
+    "Shere Khan",
+    "शेर खान",
+    "Rama",
+    "राम"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli leads buffaloes while Gray Brother watches and reports Shere Khan's plan to ambush him at the village gate.",
+      "keywords": [
+        "gate",
+        "ambush",
+        "herd",
+        "watch",
+        "दरवाजा",
+        "छुपना",
+        "झुंड",
+        "निगरानी",
+        "darwaza",
+        "chhupna",
+        "jhund",
+        "nigrani",
+        "plain"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli asks about Shere Khan's condition and plans a strategy with Gray Brother to use the buffaloes against him.",
+      "keywords": [
+        "strategy",
+        "condition",
+        "plan",
+        "attack",
+        "रणनीति",
+        "हालत",
+        "योजना",
+        "हमला",
+        "ranneeti",
+        "haalat",
+        "yojana",
+        "hamla",
+        "track"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli devises a plan to block the ravine and calls upon Akela to help cut the herd in two.",
+      "keywords": [
+        "ravine",
+        "block",
+        "cut",
+        "herd",
+        "खाई",
+        "रोको",
+        "काटो",
+        "झुंड",
+        "khaai",
+        "roko",
+        "kaato",
+        "jhund",
+        "head"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Akela and Gray Brother separate the herd while Mowgli rides Rama to direct the bulls toward the ravine.",
+      "keywords": [
+        "bulls",
+        "ride",
+        "separate",
+        "ravine",
+        "बैल",
+        "सवारी",
+        "अलग",
+        "खाई",
+        "bail",
+        "sawari",
+        "alag",
+        "khaai",
+        "back"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli directs the bulls into a thicket while Gray Brother holds the cows and the other herd children flee to the village.",
+      "keywords": [
+        "thicket",
+        "direct",
+        "hold",
+        "flee",
+        "झाड़ी",
+        "दिशा",
+        "पकड़ो",
+        "भागो",
+        "jhaadi",
+        "disha",
+        "pakado",
+        "bhago"
+      ]
+    }
+  ]
+}

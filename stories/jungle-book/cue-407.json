@@ -1,0 +1,72 @@
+{
+  "last": {
+    "hi": "He was six days going home, though he was not swimming slowly; and when he hauled out just above Sea Lion’s Neck the first person he met was the seal who had been waiting for him, and she saw by the look in his eyes that he had found his island at last.",
+    "en": "He was six days going home, though he was not swimming slowly; and when he hauled out just above Sea Lion’s Neck the first person he met was the seal who had been waiting for him, and she saw by the look in his eyes that he had found his island at last."
+  },
+  "start": {
+    "en": "So there’s this seal pup named Kotick, and he…",
+    "hi": "तो एक सील का बच्चा था नाम कोटिक, और वो…"
+  },
+  "question": {
+    "en": "Which place near your home feels like another world?",
+    "hi": "आपके घर के पास कौन-सी जगह दूसरी दुनिया जैसी लगती है?"
+  },
+  "names": ["Kotick", "कोटिक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick and Sea Cow swim through a dark underwater tunnel to a hidden sea cave.",
+      "keywords": [
+        "tunnel",
+        "cave",
+        "swim",
+        "dark",
+        "सुरंग",
+        "गुफा",
+        "तैरना",
+        "अंधेरा",
+        "surang",
+        "gufa",
+        "tairna",
+        "andhera"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kotick explores the safe beaches and counts sandy islands near the hidden tunnel.",
+      "keywords": [
+        "beach",
+        "sand",
+        "count",
+        "island",
+        "समुद्र तट",
+        "रेत",
+        "गिनना",
+        "द्वीप",
+        "samudra tat",
+        "ret",
+        "ginna",
+        "dweep"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick confirms the safe location and races back to meet the waiting seal.",
+      "keywords": [
+        "confirm",
+        "race",
+        "wait",
+        "seal",
+        "पुष्टि",
+        "दौड़",
+        "प्रतीक्षा",
+        "इंतज़ार",
+        "pushti",
+        "daud",
+        "pratiksha",
+        "intezaar",
+        "cliffs"
+      ]
+    }
+  ]
+}

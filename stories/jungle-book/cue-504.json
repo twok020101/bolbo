@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "Then Teddy’s mother came in with a very white face, and saw what was left of Nag, and Rikki-tikki dragged himself to Teddy’s bedroom and spent half the rest of the night shaking himself tenderly to find out whether he really was broken into forty pieces, as he fancied.",
+    "en": "Then Teddy’s mother came in with a very white face, and saw what was left of Nag, and Rikki-tikki dragged himself to Teddy’s bedroom and spent half the rest of the night shaking himself tenderly to find out whether he really was broken into forty pieces, as he fancied."
+  },
+  "start": {
+    "en": "So there’s this mongoose, and he decides to…",
+    "hi": "तो एक नेवला है, और वह सोचता है कि…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Rikki", "रिक्की", "Teddy", "टेडी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki plans to attack the sleeping snake Nag near the water jar.",
+      "keywords": [
+        "jar",
+        "water",
+        "sleep",
+        "attack",
+        "घड़ा",
+        "पानी",
+        "नींद",
+        "हमला",
+        "ghada",
+        "paani",
+        "neend",
+        "hamla"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rikki-tikki bites Nag's head and holds on while the snake thrashes around the bath.",
+      "keywords": [
+        "bite",
+        "head",
+        "bath",
+        "thrash",
+        "काटना",
+        "सिर",
+        "स्नान",
+        "तड़पना",
+        "kaatna",
+        "sir",
+        "snaan",
+        "tadapna",
+        "red",
+        "earthenware"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The big man shoots Nag and Rikki-tikki is picked up and then goes to Teddy's bedroom.",
+      "keywords": [
+        "gun",
+        "bedroom",
+        "pick",
+        "shoot",
+        "बंदूक",
+        "शयनकक्ष",
+        "उठाना",
+        "गोली",
+        "bandook",
+        "shayanakaksh",
+        "uthana",
+        "goli",
+        "shotgun"
+      ]
+    }
+  ]
+}

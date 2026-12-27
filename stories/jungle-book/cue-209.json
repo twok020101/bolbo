@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“Go and sleep, for the moon sets, and what follows it is not well that thou shouldst see.”",
+    "en": "“Go and sleep, for the moon sets, and what follows it is not well that thou shouldst see.”"
+  },
+  "start": {
+    "en": "So the monkeys all run away in terror…",
+    "hi": "तो सारे बंदर डर के मारे भाग गए…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Mowgli", "मोगली", "Bagheera", "बघेरा", "Baloo", "भालू"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The monkeys flee in terror after Kaa speaks, and Baloo breathes a deep breath of relief.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "branch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Bagheera and Kaa talk about the battle while Mowgli hoots from a summerhouse screen.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kaa smashes a marble wall to free Mowgli from a trap so he can hug Baloo and Bagheera.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "crack"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera check Mowgli for injuries and Kaa warns him about mistaking him for a monkey.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "lips"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli promises to share his kills with Kaa and the group prepares to leave before moonset.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "hands"
+      ]
+    }
+  ]
+}

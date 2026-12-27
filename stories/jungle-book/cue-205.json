@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“Illo, look up, Baloo of the Seeonee Wolf Pack!”",
+    "en": "“Illo, look up, Baloo of the Seeonee Wolf Pack!”"
+  },
+  "start": {
+    "en": "So Baloo and Bagheera go to see Kaa…",
+    "hi": "तो बालू और बघीरा गए का के पास…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Pack Council", "पैक काउंसिल"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Baloo and Bagheera ask Kaa to join their hunt for the man-cub while Kaa complains about his hunger and the forest.",
+      "keywords": [
+        "snakes",
+        "jungle",
+        "hunger",
+        "hunt",
+        "साँप",
+        "जंगल",
+        "भूख",
+        "शिकार",
+        "saanp",
+        "bhookh",
+        "shikaar",
+        "dried",
+        "well"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Baloo and Bagheera tease Kaa about his weight and his near fall while the monkeys insulted him.",
+      "keywords": [
+        "weight",
+        "fall",
+        "insult",
+        "monkeys",
+        "वजन",
+        "गिरना",
+        "अपमान",
+        "बंदर",
+        "vajan",
+        "girna",
+        "apmaan",
+        "bandar",
+        "tree"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Baloo and Bagheera tell Kaa that they are tracking the Bandar-log and that they have stolen the man-cub.",
+      "keywords": [
+        "stolen",
+        "tracking",
+        "man cub",
+        "चुराया",
+        "खोज",
+        "बन्दर",
+        "बच्चा",
+        "churaaya",
+        "khoj",
+        "bandar",
+        "bachcha",
+        "throat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera tell Kaa that the Bandar-log have stolen their man-cub and that they fear Kaa alone.",
+      "keywords": [
+        "stolen",
+        "fear",
+        "man cub",
+        "चुराया",
+        "डर",
+        "बन्दर",
+        "बच्चा",
+        "churaaya",
+        "darr",
+        "bandar",
+        "bachcha",
+        "jaws"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Baloo and Bagheera ask Kaa where the monkeys took the man-cub and Kaa says he does not hunt them.",
+      "keywords": [
+        "where",
+        "monkeys",
+        "took",
+        "did not",
+        "कहाँ",
+        "बन्दर",
+        "ले",
+        "नहीं",
+        "kahan",
+        "bandar",
+        "le",
+        "nahi",
+        "water",
+        "hole"
+      ]
+    }
+  ]
+}

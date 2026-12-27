@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "Kala Nag saw him, caught him in his trunk, and handed him up to Big Toomai, who slapped him then and there, and put him back on the post.",
+    "en": "Kala Nag saw him, caught him in his trunk, and handed him up to Big Toomai, who slapped him then and there, and put him back on the post."
+  },
+  "start": {
+    "en": "So there’s this boy and his father…",
+    "hi": "तो एक लड़का था और उसके पिता…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Kala Nag", "काला नाग", "Little Toomai", "छोटा टूमाई", "Big Toomai", "बड़ा टूमाई"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Big Toomai and Little Toomai discuss Kala Nag's bravery and Little Toomai's future role with the elephant goad.",
+      "keywords": [
+        "goad",
+        "trunk",
+        "future",
+        "camp",
+        "गोद",
+        "सूँड़",
+        "भविष्य",
+        "तंबू",
+        "god",
+        "soond",
+        "bhavishya",
+        "tambu",
+        "iron",
+        "ankus"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Little Toomai orders Kala Nag to lift his feet and predicts a future of royal processions.",
+      "keywords": [
+        "feet",
+        "procession",
+        "king",
+        "road",
+        "पैर",
+        "जुलूस",
+        "राजा",
+        "सड़क",
+        "pair",
+        "juloos",
+        "raja",
+        "sadak",
+        "gold",
+        "howdah"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Big Toomai complains about wild camp life and prefers the Cawnpore elephant lines instead.",
+      "keywords": [
+        "complaint",
+        "wild",
+        "life",
+        "शिकायत",
+        "लाइन",
+        "जंगली",
+        "जीवन",
+        "shikayat",
+        "line",
+        "junglee",
+        "jeevan",
+        "brick",
+        "elephant"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Little Toomai describes his favorite parts of the wild elephant camp and stockade drives.",
+      "keywords": [
+        "stockade",
+        "drive",
+        "forest",
+        "water",
+        "बाड़ा",
+        "हांका",
+        "जंगल",
+        "पानी",
+        "baada",
+        "haanka",
+        "jangal",
+        "paani"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Little Toomai shouts encouragement to Kala Nag during a stockade fight and slides down a post.",
+      "keywords": [
+        "shout",
+        "post",
+        "fight",
+        "slide",
+        "चिल्लाना",
+        "खंभा",
+        "लड़ाई",
+        "फिसलना",
+        "chillana",
+        "khambha",
+        "ladayi",
+        "phisalkar",
+        "loose",
+        "end"
+      ]
+    }
+  ]
+}

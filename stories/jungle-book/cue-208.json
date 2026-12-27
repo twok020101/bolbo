@@ -1,0 +1,91 @@
+{
+  "last": {
+    "hi": "“Run!”",
+    "en": "“Run!”"
+  },
+  "start": {
+    "en": "So there’s this huge fight going on…",
+    "hi": "तो यहाँ एक बहुत बड़ी लड़ाई चल रही है…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": ["Bagheera", "बघेरा", "Baloo", "भालू", "Mowgli", "मोगली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli watches Bagheera fight enemies while calling for Baloo to help him reach the water.",
+      "keywords": [
+        "water",
+        "tank",
+        "climb",
+        "call",
+        "पानी",
+        "टंकी",
+        "चढ़ना",
+        "पुकार",
+        "paani",
+        "chadhna",
+        "pukaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Baloo climbs up to fight monkeys and then hits them to protect Bagheera at the tank.",
+      "keywords": [
+        "monkeys",
+        "climb",
+        "hit",
+        "protect",
+        "बंदर",
+        "चढ़ना",
+        "मारना",
+        "रक्षा",
+        "bandar",
+        "chadhna",
+        "maarna",
+        "raksha",
+        "terrace"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Bagheera calls for Kaa's help while Baloo fights monkeys and Kaa coils to prepare for battle.",
+      "keywords": [
+        "coils",
+        "battle",
+        "call",
+        "fight",
+        "कुंडल",
+        "युद्ध",
+        "पुकार",
+        "लड़ना",
+        "kundal",
+        "yuddh",
+        "pukaar",
+        "ladna",
+        "coping",
+        "stone"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kaa strikes the crowd around Baloo with his heavy head and drives the monkeys away.",
+      "keywords": [
+        "strikes",
+        "head",
+        "crowd",
+        "drive",
+        "प्रहार",
+        "सिर",
+        "भीड़",
+        "भगाना",
+        "prahaar",
+        "sir",
+        "bheed",
+        "bhagana"
+      ]
+    }
+  ]
+}

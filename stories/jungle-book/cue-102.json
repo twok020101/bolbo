@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "“Go!”",
+    "en": "“Go!”"
+  },
+  "start": {
+    "en": "So there’s this wolf family, and…",
+    "hi": "तो एक भेड़ियों का परिवार है, और…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": [
+    "Shere Khan",
+    "शेर खान",
+    "Father Wolf",
+    "फादर वुल्फ",
+    "Mother Wolf",
+    "मदर वुल्फ",
+    "Pack Council",
+    "पैक काउंसिल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Shere Khan misses his charge and Mother Wolf comments on the failed attack.",
+      "keywords": [
+        "missed",
+        "attack",
+        "comment",
+        "charge",
+        "चूक",
+        "हमला",
+        "टिप्पणी",
+        "जिम्मेदारी",
+        "chook",
+        "hamla",
+        "tippani",
+        "jimmedari",
+        "branch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Father Wolf finds a man's cub after Shere Khan burns his feet on a campfire.",
+      "keywords": [
+        "foot",
+        "fire",
+        "cub",
+        "found",
+        "पैर",
+        "आग",
+        "बच्चा",
+        "मिला",
+        "pair",
+        "aag",
+        "bachcha",
+        "mila",
+        "campfire"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mother Wolf and Father Wolf examine the naked man's cub inside their cave.",
+      "keywords": [
+        "cave",
+        "examine",
+        "naked",
+        "cub",
+        "गुफा",
+        "जांच",
+        "नंगा",
+        "बच्चा",
+        "gufa",
+        "jaanch",
+        "nanga",
+        "bachcha",
+        "hide"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Shere Khan demands the man's cub at the cave entrance while Father Wolf refuses to surrender it.",
+      "keywords": [
+        "entrance",
+        "refuses",
+        "demands",
+        "surrender",
+        "प्रवेश",
+        "इनकार",
+        "मांग",
+        "समर्पण",
+        "pravesh",
+        "inkaar",
+        "maang",
+        "samarpan",
+        "head"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mother Wolf fiercely defends the man's cub from Shere Khan's demands to take it.",
+      "keywords": [
+        "fiercely",
+        "defends",
+        "demands",
+        "take",
+        "तीव्रता",
+        "बचाव",
+        "मांग",
+        "लेना",
+        "teevrata",
+        "bachav",
+        "maang",
+        "lena",
+        "caves"
+      ]
+    }
+  ]
+}

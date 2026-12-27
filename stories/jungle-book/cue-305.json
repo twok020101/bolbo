@@ -1,0 +1,103 @@
+{
+  "last": {
+    "hi": "Akela and Gray Brother ran to and fro nipping the buffaloes’ legs, and though the herd wheeled once to charge up the ravine again, Mowgli managed to turn Rama, and the others followed him to the wallows.",
+    "en": "Akela and Gray Brother ran to and fro nipping the buffaloes’ legs, and though the herd wheeled once to charge up the ravine again, Mowgli managed to turn Rama, and the others followed him to the wallows."
+  },
+  "start": {
+    "en": "So there’s this boy who decides to trap a tiger…",
+    "hi": "तो एक लड़का है जो एक बाघ को फंसाने की योजना बनाता है…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": [
+    "Shere Khan",
+    "शेर खान",
+    "Mowgli",
+    "मोगली",
+    "Akela",
+    "अकेला",
+    "Rama",
+    "राम",
+    "Pack Council",
+    "पैक काउंसिल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli plans a trap to catch Shere Khan using a herd of bulls and cows.",
+      "keywords": [
+        "bulls",
+        "cows",
+        "trap",
+        "herd",
+        "बैल",
+        "गायें",
+        "जाल",
+        "झुंड",
+        "bail",
+        "gaayen",
+        "jaal",
+        "jhund",
+        "ravine"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli shouts to Shere Khan and orders Akela to drive the herd down the ravine.",
+      "keywords": [
+        "shout",
+        "ravine",
+        "orders",
+        "drive",
+        "चिल्लाहट",
+        "खाई",
+        "आदेश",
+        "चलाना",
+        "chillaahat",
+        "khaai",
+        "aadesh",
+        "chalaana",
+        "peacock"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The buffalo herd charges down the ravine and Shere Khan tries to escape from the attack.",
+      "keywords": [
+        "charges",
+        "attack",
+        "escape",
+        "हमला",
+        "बचाव",
+        "भागना",
+        "दौड़",
+        "hamla",
+        "bachaav",
+        "bhaagna",
+        "daud",
+        "hoofs"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rama crashes into another herd and Mowgli and Akela try to separate the fighting buffaloes.",
+      "keywords": [
+        "crashes",
+        "fighting",
+        "separate",
+        "buffaloes",
+        "टकराना",
+        "लड़ाई",
+        "अलग",
+        "भैंस",
+        "takaraana",
+        "ladaai",
+        "alag",
+        "bhains",
+        "stick"
+      ]
+    }
+  ]
+}

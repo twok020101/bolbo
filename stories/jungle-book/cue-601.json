@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "When, after weeks and weeks of cautious driving of scattered elephants across the hills, the forty or fifty wild monsters were driven into the last stockade, and the big drop gate, made of tree trunks lashed together, jarred down behind them, Kala Nag, at the word of command, would go into that flaring, trumpeting pandemonium (generally at night, when the flicker of the torches made it difficult to judge distances), and, picking out the biggest and wildest tusker of the mob, would hammer him and hustle him into quiet while the men on the backs of the other elephants roped and tied the smaller ones.",
+    "en": "When, after weeks and weeks of cautious driving of scattered elephants across the hills, the forty or fifty wild monsters were driven into the last stockade, and the big drop gate, made of tree trunks lashed together, jarred down behind them, Kala Nag, at the word of command, would go into that flaring, trumpeting pandemonium (generally at night, when the flicker of the torches made it difficult to judge distances), and, picking out the biggest and wildest tusker of the mob, would hammer him and hustle him into quiet while the men on the backs of the other elephants roped and tied the smaller ones."
+  },
+  "start": {
+    "en": "So there’s this elephant who used to be really strong…",
+    "hi": "तो एक हाथी था जो पहले बहुत ताकतवर था…"
+  },
+  "question": {
+    "en": "What stands on your table while you work?",
+    "hi": "काम करते समय आपकी मेज़ पर क्या रखा रहता है?"
+  },
+  "names": ["Kala Nag", "काला नाग"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kala Nag recalls his past strength and forest life while working for the Indian Government.",
+      "keywords": [
+        "forest",
+        "strength",
+        "memory",
+        "government",
+        "जंगल",
+        "ताकत",
+        "याद",
+        "सरकार",
+        "jungle",
+        "taakat",
+        "yaad",
+        "sarkar",
+        "rope"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Radha Pyari tells Kala Nag that fear causes harm before he grows his full tusks.",
+      "keywords": [
+        "fear",
+        "harm",
+        "tusks",
+        "warning",
+        "डर",
+        "नुकसान",
+        "दाँत",
+        "चेतावनी",
+        "dar",
+        "nuksaan",
+        "daant",
+        "chetaavani"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kala Nag hauls teak in Moulmein and later helps catch wild elephants in the Garo hills.",
+      "keywords": [
+        "teak",
+        "haul",
+        "moulmein",
+        "hills",
+        "सागौन",
+        "ढोना",
+        "मौलमीन",
+        "पहाड़",
+        "saagaun",
+        "dhona",
+        "pahaad"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kala Nag enters a stockade to calm a wild tusker while men rope smaller elephants.",
+      "keywords": [
+        "stockade",
+        "rope",
+        "wild",
+        "calm",
+        "बाड़ा",
+        "रस्सी",
+        "जंगली",
+        "शांत",
+        "baada",
+        "rassi",
+        "junglee",
+        "shaant",
+        "gate"
+      ]
+    }
+  ]
+}

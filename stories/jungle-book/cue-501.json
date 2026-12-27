@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "But Teddy’s mother wouldn’t think of anything so awful.",
+    "en": "But Teddy’s mother wouldn’t think of anything so awful."
+  },
+  "start": {
+    "en": "So there’s this wild little mongoose, and…",
+    "hi": "तो एक छोटा सा जंगली नेवला था, और…"
+  },
+  "question": {
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+  },
+  "names": ["Teddy", "टेडी", "Rikki", "रिक्की", "Darzee", "दरज़ी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Red-Eye calls to Nag at a hole and Rikki-tikki fights the snakes with help from Darzee and Chuchundra.",
+      "keywords": [
+        "hole",
+        "snakes",
+        "fight",
+        "call",
+        "बिल",
+        "साँप",
+        "लड़ाई",
+        "पुकार",
+        "bil",
+        "saanp",
+        "ladai",
+        "pukaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "A flood washes a mongoose out of his burrow and he is found by a small boy and his mother.",
+      "keywords": [
+        "flood",
+        "burrow",
+        "boy",
+        "wash",
+        "बाढ़",
+        "बिल",
+        "लड़का",
+        "बहाया",
+        "baadh",
+        "bil",
+        "ladka",
+        "bahaya",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The family warms the mongoose in cotton wool and the boy Teddy touches the wild creature.",
+      "keywords": [
+        "cotton",
+        "wool",
+        "warm",
+        "touch",
+        "रुई",
+        "ऊन",
+        "गर्म",
+        "स्पर्श",
+        "ruai",
+        "oon",
+        "garm",
+        "sparsh"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rikki-tikki eats raw meat and roams through the big house to find out about everything.",
+      "keywords": [
+        "meat",
+        "house",
+        "roam",
+        "raw",
+        "मांस",
+        "घर",
+        "घूमना",
+        "कच्चा",
+        "maans",
+        "ghar",
+        "ghoomna",
+        "kachcha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki watches kerosene lamps and stays awake on Teddy's pillow through the night.",
+      "keywords": [
+        "lamps",
+        "pillow",
+        "awake",
+        "night",
+        "दीये",
+        "तकिया",
+        "जागना",
+        "रात",
+        "diye",
+        "takiya",
+        "jaagna",
+        "raat"
+      ]
+    }
+  ]
+}
