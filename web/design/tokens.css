@@ -15,6 +15,8 @@
   --marker-parrot: #DCEFB0;
   --marker-monsoon: #BFE6F5;
   --taken: #C9CDE8;  /* Behind words that were tapped or dragged over, while the card is open. */
+  --said: #E3F1FB;  /* Behind the sentence that a voice reads. */
+  --saying: #FFC61A;  /* Behind the word that it says: yellow, as in the captions, but dark at night, because the words stay as they are. */
   --ribbon: #B80F52;  /* The bookmark. */
   --board: #1A1F5C;  /* The cover of the open book on a laptop. */
   --crease: #D3DDEA;  /* The paper edge seen beside a Flap. Decoration only, no text on it. */
@@ -40,6 +42,8 @@
   --marker-parrot: #3F6B24;
   --marker-monsoon: #1F6E92;
   --taken: #5560A8;
+  --said: #2C3480;
+  --saying: #8F6200;
   --ribbon: #E8447F;
   --board: #3B4283;
   --crease: #3B4283;

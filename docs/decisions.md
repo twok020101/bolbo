@@ -54,6 +54,7 @@ flowchart LR
 | A section of it is told for the first time | The server prepares only that section, in 7 to 8 s (26 December, before people were asked for at the same time as the kind): 105B says what kind of book it is, Prism looks for scripture, sex and hate, and then the same questions as for the shelf give the start, the question, the scenes and the names. The stage has our plain puppets, our drawn things and large words. The second and third man of a book wear other colours than the first, and someone who leads two scenes in a row changes their pose, or at least how they move. No picture is paid for |
 | It is read | The last place, the highlights and the bookmarks stay on the phone. The address follows the page, and one press of back is the shelf |
 | Another language is chosen | The phone sends the book, the section and the language, never text. The server translates the section once, in pieces, and keeps it for everyone. What we retold has both languages already |
+| A voice reads it | One breath at a time: a sentence, or a few short ones of the same paragraph. The phone sends the place where it begins and the language of the page, Bulbul says it in about a second, and it is kept for everyone. Meanwhile the phone asks for the next one. Bulbul doesn't say when each word comes, so the phone works it out from the sound: the voice rests at commas and full stops, and between two rests longer words take longer. The voice stops where it is their turn to tell |
 | A section is told | From here it is like any telling. `n` of the section is `part` in addresses and in the database |
 
 **A book that someone brought**
@@ -134,11 +135,12 @@ flowchart LR
    | Everyone else's tellings | Rs 50 | Rs 300 |
    | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
-   | Videos that speak another language, about Rs 1.40 each | Rs 20 | Rs 50 |
+   | Videos that speak another language, about Rs 2 to 5 each | Rs 200 | Rs 450 |
+   | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 80 | Rs 250 |
    | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
-   About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
+   Together the limits are higher than the credits, so look at what Sarvam's own page says is left. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
 3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
@@ -157,7 +159,7 @@ flowchart LR
 - **Before any more real voices, tests included:** set Sarvam to "No retention" and turn training off. Its docs say it keeps data with no end date until the owner changes this, and the change doesn't cover older clips.
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
 - A book someone brings stays on their phone until they say yes to sending it, once for each book. The highlights, the bookmarks and the place never leave it. "Delete everything" also removes what they sent.
-- Sarvam gets the voice and words, the pages that someone asks to translate, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
+- Sarvam gets the voice and words, the pages that someone asks to translate or to hear, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
 - **A talk with someone from a book** is kept nowhere, not even in the log. The phone holds it until the screen closes. Sarvam gets the reader's voice, what was said until then and the pages. One tap agrees to that before the first word.
 - **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once, stops one that is still being made, and is never refused for doing too much. Phones ask again each time before they play one.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
@@ -198,9 +200,10 @@ web/                      runs in the browser
                           library (own books)  sent (to our server, after a yes)  met (books of others)
                           kept (place, highlights, bookmarks)  letters (size, night)
                           leaves (pages)  flip (a leaf that turns)  hands (finger, mouse)  taken (words)  bands (highlights)
-                          slices (a sentence in pieces)  translated (.ts)
+                          slices (a sentence in pieces)  translated
+                          aloud (a voice that reads)  timing (when it says each word) (.ts)
   screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
-                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  offer (.ts)
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  listen  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
                           steps.ts (what comes next)  mic.ts
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
@@ -217,7 +220,7 @@ worker/                   runs on Cloudflare
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles  likeness (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
-                          for books: section  lines (what 105B is sent)  translate  meaning  prepare  characters  puppets  pieces  simpler
+                          for books: section  lines (what 105B is sent)  translate  meaning  aloud  narrator (whose voice)  prepare  characters  puppets  pieces  simpler
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
   prompts/                book.ts (what a book is asked)
   paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
@@ -267,6 +270,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How a leaf turns | `web/book/flip.ts` folds it, `web/design/parts/flip.css` has its light and shadow, `web/screens/pages.ts` says when |
 | The card at a word, and highlights | `web/screens/word-card.tsx`; `web/book/bands.ts` paints them |
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
+| A voice that reads | `web/book/aloud.ts` plays it, `web/book/timing.ts` finds each word in the sound, `web/screens/listen.ts` lights it up and turns the page. `shared/breaths.ts` cuts the text, `worker/make/aloud.ts` has it said, and the voices are in `worker/make/narrator.ts`. Run `scripts/try-aloud.ts` before another voice goes live |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. The question is `howToSayIt` in `worker/prompts.ts`. Run `scripts/try-pages.ts` before a change of it goes live, because the tests can't see what Sarvam makes of it |
@@ -341,7 +345,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 3. `tests/unit/cut.test.ts`: captions still match after cuts. "आ", "तो" and "हाँ" are never cut.
 4. `tests/e2e/tell.spec.ts`: the whole path with a fake microphone; typing; a refused microphone; a dropped upload.
 
-`tests/e2e/read.spec.ts`: pages turn and none is out of reach at any size of letters, a place is kept, highlights, bookmarks, meanings, translation, another language. `tests/e2e/read-laptop.spec.ts`: two pages, the mouse and the keys. `tests/unit/importing.test.ts` and `tests/e2e/books.spec.ts`: books made to be difficult or harmful are opened or refused.
+`tests/e2e/read.spec.ts`: pages turn and none is out of reach at any size of letters, a place is kept, highlights, bookmarks, meanings, translation, another language. `tests/e2e/read-laptop.spec.ts`: two pages, the mouse and the keys. `tests/e2e/listen.spec.ts`: the voice, the word that lights up, and the pages that turn with it. `tests/unit/importing.test.ts` and `tests/e2e/books.spec.ts`: books made to be difficult or harmful are opened or refused.
 
 There are also tests for how sentences are split, the feed's order, whether every scene has its pictures, and each of the other screens in a phone-sized browser.
 

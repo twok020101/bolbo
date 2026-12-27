@@ -13,6 +13,7 @@ const [countHearts = ''] = lastOf('0005_watched.sql', 1);
 const [addVoices = '', lowerAgain = ''] = lastOf('0006_likeness.sql', 2);
 
 const [addTalks = ''] = lastOf('0009_talks.sql', 1);
+const [addReading = '', raiseVoices = ''] = lastOf('0010_reading.sql', 2);
 
 const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
 async function moved(used: number, cap: number) {
@@ -27,7 +28,8 @@ it('adds pots for translation and uploads, and lowers the public one', async () 
   expect(await pot('sarvam:public')).toMatchObject({ dayCap: 5000, totalCap: 30_000 });
   for (const id of ['sarvam:translation', 'sarvam:uploads'])
     expect(await pot(id)).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
-  expect(await pot('sarvam:voices')).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 5000 });
+  expect(await pot('sarvam:voices')).toMatchObject({ enabled: 1, dayCap: 20_000, totalCap: 45_000 });
+  expect(await pot('sarvam:reading')).toMatchObject({ enabled: 1, dayCap: 8000, totalCap: 25_000 });
   expect(await pot('sarvam:talks')).toMatchObject({ enabled: 1, dayCap: 15_000, totalCap: 40_000 });
 });
 
@@ -36,18 +38,31 @@ it('opens no new pot while the owner has stopped all spending', async () => {
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:uploads'`).run();
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:voices'`).run();
   await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:talks'`).run();
+  await env.DB.prepare(`DELETE FROM pots WHERE id='sarvam:reading'`).run();
   await env.DB.prepare('UPDATE pots SET enabled=0').run();
   await env.DB.batch([
     env.DB.prepare(addPot),
     env.DB.prepare(addUploads),
     env.DB.prepare(addVoices),
     env.DB.prepare(addTalks),
+    env.DB.prepare(addReading),
   ]);
   expect(await pot('sarvam:translation')).toMatchObject({ enabled: 0 });
   expect(await pot('sarvam:uploads')).toMatchObject({ enabled: 0 });
   expect(await pot('sarvam:voices')).toMatchObject({ enabled: 0 });
   expect(await pot('sarvam:talks')).toMatchObject({ enabled: 0 });
+  expect(await pot('sarvam:reading')).toMatchObject({ enabled: 0 });
   await env.DB.prepare('UPDATE pots SET enabled=1').run();
+});
+
+it.each([
+  ['raised', 30_000, 45_000],
+  ['left where the owner put it', 90_000, 90_000],
+  ['left closed', 0, 0],
+])('the limit for voices is %s', async (_, before, after) => {
+  await env.DB.prepare(`UPDATE pots SET total_cap=?1 WHERE id='sarvam:voices'`).bind(before).run();
+  await env.DB.prepare(raiseVoices).run();
+  expect(await pot('sarvam:voices')).toMatchObject({ totalCap: after });
 });
 
 it.each([

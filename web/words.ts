@@ -95,6 +95,10 @@ const hi = {
     translate: 'अनुवाद',
     letters: 'अक्षर',
     bookmark: 'बुकमार्क',
+    listen: 'सुनिए',
+    pause: 'रोकिए',
+    fromHere: 'यहाँ से सुनिए',
+    pace: (times: number) => `रफ़्तार ${times}`,
     page: (n: number, of: number) => `पन्ना ${n}, कुल ${of}`,
     back: 'पिछला पन्ना',
     on: 'अगला पन्ना',
@@ -151,7 +155,7 @@ const hi = {
     send: {
       first: 'यह किताब Bolbo को भेजें?',
       lines: [
-        'सुनाने और अनुवाद के लिए इसके शब्द चाहिए।',
+        'सुनाने, सुनने, अनुवाद के लिए इसके शब्द चाहिए।',
         'कोई और पाठक इसे नहीं खोल सकता।',
         'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
         'पोस्ट किए वीडियो जाँच के बाद दिखते हैं।',
@@ -429,6 +433,10 @@ const en: typeof hi = {
     translate: 'Translate',
     letters: 'Text',
     bookmark: 'Bookmark',
+    listen: 'Listen',
+    pause: 'Pause',
+    fromHere: 'Listen from here',
+    pace: (times) => `Speed ${times}`,
     page: (n, of) => `Page ${n} of ${of}`,
     back: 'Page back',
     on: 'Next page',
@@ -479,7 +487,7 @@ const en: typeof hi = {
     send: {
       first: 'Send this book to Bolbo?',
       lines: [
-        'Telling and translating need the book’s text.',
+        'Telling, listening and translating need its text.',
         'No other reader can open it.',
         'Sarvam’s AI reads parts of it.',
         'Videos you post wait for a check.',

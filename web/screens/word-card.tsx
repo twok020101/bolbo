@@ -10,6 +10,7 @@ import { isSame, type Stretch, spotOf, textOf, type Word, wholeSentences } from 
 import { otherThan, translate, translatedBlocks } from '../book/translated.ts';
 import { Button, Pair } from '../design/parts/buttons.tsx';
 import type { Consent } from '../design/parts/consent.tsx';
+import { Icon } from '../design/parts/icons.tsx';
 import '../design/parts/word-card.css';
 import { useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
@@ -34,6 +35,8 @@ type Props = {
   onHighlight: (colour: Colour) => void;
   onRemove: () => void;
   onTake: (stretch: Stretch) => void;
+  /** Has a voice read on from here, if there is one for this language. */
+  onListen: false | (() => void);
   /** The words have moved, and what was taken is on another page now. */
   onLost: () => void;
   /** Before anything that our server has to do. */
@@ -45,13 +48,24 @@ type Props = {
 };
 
 /** What one can do with a word or with more: read what it means, highlight it, see its sentence in another language. */
-export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove, onTake, ...rest }: Props) {
+export function WordCard(props: Props) {
+  const { taken, word, colour, isMarked, onHighlight, onRemove, onTake, onListen, ...rest } = props;
   const { read } = words[useLang()];
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
+  const fromHere = onListen && (
+    <button type="button" class="from-here" onClick={onListen}>
+      <Icon is="listen" isFull />
+      {read.fromHere}
+    </button>
+  );
   return (
     <Card {...rest} label={word?.word ?? read.highlight} taken={taken}>
-      {word && <Meaning key={String(word.from)} {...rest} word={word} />}
+      {word && (
+        <Meaning key={String(word.from)} {...rest} word={word}>
+          {fromHere}
+        </Meaning>
+      )}
       <div class="colours">
         <span>{read.highlight}</span>
         {COLOURS.map((each) => (
@@ -73,6 +87,7 @@ export function WordCard({ taken, word, colour, isMarked, onHighlight, onRemove,
       <Translated key={`${whole.from} ${whole.to}`} {...rest} taken={whole}>
         {!isWhole && <Button onClick={() => onTake(whole)}>{read.whole}</Button>}
       </Translated>
+      {!word && fromHere}
     </Card>
   );
 }
@@ -141,7 +156,9 @@ const MEANT = 250;
 /** Every answer costs money, and the same word may be tapped again. */
 const meanings = new Map<string, string>();
 
-function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word: Word }) {
+type MeaningProps = Asked & { word: Word; children: ComponentChildren };
+
+function Meaning({ word: { word, letter, from, to }, children, ...asked }: MeaningProps) {
   const own = useLang();
   const { read, trouble } = words[own];
   const { book, chapter, blocks, lang, first } = asked;
@@ -171,7 +188,10 @@ function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word:
 
   return (
     <div class="meaning">
-      <strong lang={lang}>{word}</strong>
+      <div class="top">
+        <strong lang={lang}>{word}</strong>
+        {children}
+      </div>
       <div role="status">
         {meaning ? (
           <p lang={own}>{meaning}</p>

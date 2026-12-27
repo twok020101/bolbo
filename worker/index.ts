@@ -23,7 +23,10 @@ app.on('PUT', ['/api/tellings/:id/pieces/:n', '/api/tellings/:id/voice'], limite
 app.use('/api/tellings/:id/:tap{heart|ask|report}', limited('TAPS'));
 // Every reel that leaves a screen sends one, and a whole room may be watching on the same Wi-Fi.
 app.on('PUT', '/api/tellings/:id/watched', limited('WATCHED'));
-app.use('/api/books/:id/sections/*', limited('TRANSLATIONS'));
+app.on('POST', '/api/books/:id/sections/:n', limited('TRANSLATIONS'));
+app.on('POST', '/api/books/:id/sections/:n/:what', (c, next) =>
+  limited(c.req.param('what') === 'aloud' ? 'LISTENING' : 'TRANSLATIONS')(c, next),
+);
 app.on('POST', '/api/tellings/:id/:what{subtitles|voices}/:lang', limited('TRANSLATIONS'));
 app.use('/api/meet/*', limited('TALKS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));

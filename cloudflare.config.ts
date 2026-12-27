@@ -42,6 +42,7 @@ export default defineConfig({
       CHAPTERS: bindings.rateLimit({ namespace: '26122506', simple: { limit: 600, period: 60 } }),
       WATCHED: bindings.rateLimit({ namespace: '26122507', simple: { limit: 600, period: 60 } }),
       TALKS: bindings.rateLimit({ namespace: '26122508', simple: { limit: 60, period: 60 } }),
+      LISTENING: bindings.rateLimit({ namespace: '26122509', simple: { limit: 120, period: 60 } }),
     },
   },
 });
