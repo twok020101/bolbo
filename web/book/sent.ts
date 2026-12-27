@@ -181,5 +181,5 @@ export async function removeAll(): Promise<void> {
 /** They are asked again before our server gets it. Until then the page is in the language of the book. */
 function forgetSent({ id }: Book): void {
   for (const name of preparing.keys()) if (name.startsWith(id)) preparing.delete(name);
-  keep(id, { sent: undefined, lang: undefined });
+  keep(id, { sent: undefined, lang: undefined, guests: undefined });
 }

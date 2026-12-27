@@ -77,7 +77,7 @@ export function dueIn(books: Book[]): Card[] {
     const kept: Kept = keptIn(book.id);
     for (const { n } of book.sections) {
       const again = kept.ends?.[n];
-      if (again && isDue(again) && guestsOf(book.id, n).length)
+      if (again && isDue(again) && guestsOf(book.id, n)?.length)
         sections.push({ kind: 'section', book, n, which: (again.times % 2) + 1 });
     }
     for (const one of kept.learnt ?? []) {

@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Reply, Talked } from '../../shared/api.ts';
-import { type Book, nextSection, sectionOf } from '../../shared/book.ts';
+import { type Book, chapterOf, nextSection, sectionOf } from '../../shared/book.ts';
+import type { Seen as Someone } from '../../shared/guests.ts';
 import { isLanguage, type Language, typedIn } from '../../shared/languages.ts';
-import type { Guest as Someone } from '../../shared/story.ts';
 import { api } from '../api.ts';
 import { useVoice, type Voice, voiceOf } from '../audio/turn.ts';
-import { keptIn } from '../book/kept.ts';
+import { findGuests } from '../book/guests.ts';
+import { keptIn, useKept } from '../book/kept.ts';
+import { isSent, useWaiting, withBook } from '../book/sent.ts';
 import { Button, Flap } from '../design/parts/buttons.tsx';
 import { Guest, Guests, Says } from '../design/parts/guest.tsx';
+import { Notice } from '../design/parts/notice.tsx';
 import { Ask, Foot, Prompt } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { Trouble, TryAgain } from '../design/parts/trouble.tsx';
-import { asPerson } from '../person.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
 import { guestsOf, useBook } from '../stories.ts';
-import { useWork } from '../wait.ts';
+import { useLoad, useWork } from '../wait.ts';
 import { words } from '../words.ts';
 import { type Mine, useSaying, wordsOf } from './saying.tsx';
 
@@ -24,14 +26,15 @@ type Props = { story: string; part: number };
 
 /** Someone from the book sits down with the reader. They know the story only until the page where the reader is. */
 export function Meet({ story, part }: Props) {
-  const lang = useLang();
   const book = useBook(story);
-  const guests = guestsOf(story, part);
-  const [chosen, choose] = useState(guests.length === 1 ? guests[0] : undefined);
-  const onClose = () => leave({ at: 'read', story, part });
-
-  if (!book) return <section class="b-screen" />;
-  if (book === 'gone' || !guests.length) {
+  useKept(story); // once somebody is found, they take the place of the search
+  // A book that they haven't sent leads to its page: it asks there.
+  const isUnsent = book !== undefined && book !== 'gone' && !isSent(book);
+  useEffect(() => {
+    if (isUnsent) go({ at: 'read', story, part }, { replace: true });
+  }, [isUnsent]);
+  if (!book || isUnsent) return <section class="b-screen" />;
+  if (book === 'gone' || !sectionOf(book, part)) {
     return (
       <section class="b-screen">
         <Closer onClose={() => leave({ at: 'books' })} />
@@ -39,13 +42,55 @@ export function Meet({ story, part }: Props) {
       </section>
     );
   }
+  const onClose = () => leave({ at: 'read', story, part });
+  const guests = guestsOf(story, part);
+  return guests?.length ? (
+    <WhoIsThere book={book} part={part} guests={guests} onClose={onClose} />
+  ) : (
+    <Find book={book} part={part} onClose={onClose} />
+  );
+}
+
+type FindProps = { book: Book; part: number; onClose: () => void };
+
+/** The first time in a book of their own, our server looks who is there. */
+function Find({ book, part, onClose }: FindProps) {
+  const { meet, read, trouble } = words[useLang()];
+  const { value, why, again } = useLoad(() => findGuests(book, part));
+  const isOffline = useWaiting();
+  const content = () => {
+    if (why) return <TryAgain why={why} onAgain={again} />;
+    if (value && !value.length) {
+      return (
+        <Notice what={meet.nobody[0]} now={meet.nobody[1]}>
+          <Button onClick={onClose}>{read.goOn}</Button>
+        </Notice>
+      );
+    }
+    return (
+      <Prompt sub={<span role="status">{isOffline ? trouble.offline.join(' ') : meet.wait}</span>}>
+        {meet.looking}
+      </Prompt>
+    );
+  };
+  return (
+    <section class="b-screen">
+      <Closer onClose={onClose} />
+      {content()}
+    </section>
+  );
+}
+
+function WhoIsThere({ book, part, guests, onClose }: FindProps & { guests: Someone[] }) {
+  const lang = useLang();
+  const [chosen, choose] = useState(guests.length === 1 ? guests[0] : undefined);
   if (chosen) return <TalkWith book={book} part={part} guest={chosen} onClose={onClose} />;
   return (
     <section class="b-screen">
       <Closer onClose={onClose} />
       <Prompt>{words[lang].meet.who}</Prompt>
       <Guests
-        story={story}
+        story={book.id}
         guests={guests}
         nameOf={({ name }) => name[lang]}
         onChoose={(guest) => {
@@ -102,7 +147,7 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
     setLast(mine);
     saying.setNote(undefined);
     void answering.run(
-      () => asPerson(() => answerTo(mine)),
+      () => withBook(book, chapterOf(part), () => answerTo(mine)),
       (answered) => {
         if (!answered) return saying.setNote(answer.notHeard);
         setTalk(answered.next);
