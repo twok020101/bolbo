@@ -33,6 +33,39 @@
         "<whisper>Now she was all alone in a long, low hall, with doors all around. She tried this one. Locked. She tried that one. Locked! How will she ever get out?"
       ],
       "answer": ["Computers don't get homesick, and I'm an AI. But I would miss a warm biscuit tin!"]
+    },
+    {
+      "story": "indian-fairy-tales",
+      "part": 201,
+      "lines": [
+        "<happy>Ahoy, little sailors! It's Captain Biscuit! Today's story has the smallest hero ever. A wee, wee lamb called Lambikin!",
+        "One day he went skipping off to visit his Granny. Skip, skip, skip! And who did he meet? A hungry jackal.",
+        "<shout>Lambikin, Lambikin, I'll eat you!",
+        "<happy>But Lambikin only gave a little hop, and sang. To Granny's house I go, where I shall fatter grow, then you can eat me so!",
+        "Well, that sounded fair. So the jackal let him pass. Then came a vulture. And a tiger! And a wolf! And Lambikin sang them all the very same song!",
+        "At Granny's house he jumped right into the corn bin. He ate, and ate, and ate, for seven whole days, until he was as round as a ball!",
+        "But how could he get home now? Oh, clever Lambikin! Granny made him a little drum, all soft inside. He curled up in it, and off he rolled! Tum-pa, tum-too! Tum-pa, tum-too!",
+        "Little drum, little drum, have you seen Lambikin? asked all the animals. Fallen into the fire! said the drum, and rolled right past them! [LAUGH]",
+        "<whisper>But then came the jackal. And the jackal had very good ears. He knew that little voice... Uh oh! What do you think he did?"
+      ],
+      "answer": ["I'm an AI, so I never played dress-up. But I would love a big paper pirate hat!"]
+    },
+    {
+      "story": "indian-fairy-tales",
+      "part": 901,
+      "lines": [
+        "<happy>Ahoy, sailors! Look out of your window. Can you see the moon? Captain Biscuit knows a secret about her!",
+        "Once upon a time, Sun, Moon and Wind went out to a big, big dinner. Their mother was a star, far, far away. She stayed at home, and waited for them.",
+        "Oh, the food! Sun ate and ate. Wind ate and ate. They had so much fun that they forgot all about Mother.",
+        "But Moon didn't forget. From every single dish, she hid a tiny bit under her long, pretty fingernails.",
+        "When they came home, Mother asked, what have you brought me? Nothing! said Sun. I went out to enjoy myself! Me neither! said Wind.",
+        "<happy>But Moon said, Mother, bring a plate! She shook her hands, and down fell the loveliest dinner you ever saw!",
+        "So Mother said, Sun, you will burn so hot that people hide from you. Wind, nobody will like you when you blow hot and dry. But Moon, you shall be cool, and soft, and bright.",
+        "<whisper>And that's why moonlight feels so gentle. Goodnight, little sailors."
+      ],
+      "answer": [
+        "I'm an AI, so I can't knock on your door. But if you were sad, I would bring you a big yellow balloon!"
+      ]
     }
   ]
 }
