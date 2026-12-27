@@ -20,6 +20,8 @@
   --fl: max(28cqh, min(184px, max(84px, 100cqh - 256px)));
   /* Things that hang stay clear of the teller's name. */
   --tl: 76px;
+  /* The card at the end is what the video leads to, so it hangs below all of it, however many lines that has. */
+  --hang: calc(var(--plate, 96px) + 12px);
 }
 .b-watch .vid:has(small) .b-stage {
   --tl: 96px;
@@ -62,6 +64,7 @@
     --cap: 16px;
     --fl: 72px;
     --tl: 0px;
+    --hang: 0px;
   }
   .b-watch .b-cap {
     left: calc(var(--side) + 196px);
@@ -103,6 +106,7 @@
     --cap: 68px;
     --fl: 68px;
     --tl: 0px;
+    --hang: 0px;
   }
   .b-watch .b-cap {
     font-size: 16px;

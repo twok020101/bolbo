@@ -1,6 +1,7 @@
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Block, type Book, type Section, sectionAt } from '../../shared/book.ts';
+import { isLanguage, LANGUAGES, type Language } from '../../shared/languages.ts';
 import { api } from '../api.ts';
 import { boxesOf } from '../book/bands.ts';
 import { COLOURS, type Colour } from '../book/kept.ts';
@@ -12,7 +13,7 @@ import { Button, Pair } from '../design/parts/buttons.tsx';
 import type { Consent } from '../design/parts/consent.tsx';
 import { Icon } from '../design/parts/icons.tsx';
 import '../design/parts/word-card.css';
-import { useLang } from '../session.ts';
+import { setAlso, useAlso, useLang } from '../session.ts';
 import { loadText } from '../stories.ts';
 import { useWork } from '../wait.ts';
 import { words } from '../words.ts';
@@ -158,26 +159,71 @@ const meanings = new Map<string, string>();
 
 type MeaningProps = Asked & { word: Word; children: ComponentChildren };
 
-function Meaning({ word: { word, letter, from, to }, children, ...asked }: MeaningProps) {
+/** In the language of the app, and in one more if they have chosen it. */
+function Meaning({ word, children, ...asked }: MeaningProps) {
   const own = useLang();
-  const { read, trouble } = words[own];
+  const also = useAlso();
+  const { read } = words[own];
+  const [isKnown, setKnown] = useState(() => isSent(asked.book));
+  const second = also === own ? undefined : also;
+  return (
+    <div class="meaning">
+      <div class="top">
+        <strong lang={asked.lang}>{word.word}</strong>
+        {children}
+      </div>
+      <InLanguage key={own} {...asked} word={word} to={own} onFound={() => setKnown(true)} />
+      {isKnown && (
+        <div class="also">
+          <select
+            aria-label={read.also}
+            value={second ?? ''}
+            onChange={({ currentTarget: { value } }) => setAlso(isLanguage(value) ? value : undefined)}
+          >
+            <option value="">{second ? '–' : read.also}</option>
+            {(Object.keys(LANGUAGES) as Language[])
+              .filter((lang) => lang !== own)
+              .map((lang) => (
+                <option key={lang} value={lang} lang={lang}>
+                  {LANGUAGES[lang].own}
+                </option>
+              ))}
+          </select>
+          {second && <InLanguage key={second} {...asked} word={word} to={second} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type InLanguageProps = Asked & { word: Word; to: Language; onFound?: () => void };
+
+function InLanguage({ word: { word, letter, from, to: end }, to, onFound, ...asked }: InLanguageProps) {
+  const { read, trouble } = words[useLang()];
   const { book, chapter, blocks, lang, first } = asked;
-  const n = sectionWith(asked, { from, to });
-  const name = [book.id, n, lang, from, own].join(' ');
-  // What we retold brings the meaning of its harder words.
-  const known = meaningAt(blocks[from[0]], from[1], letter) ?? meanings.get(name);
+  const n = sectionWith(asked, { from, to: end });
+  const name = [book.id, n, lang, from, to].join(' ');
+  // What we retold brings the meaning of its harder words, in its own language.
+  const told = onFound && meaningAt(blocks[from[0]], from[1], letter);
+  const known = told ?? meanings.get(name);
   const [meaning, setMeaning] = useState(known);
   const asking = useWork();
   const isOffline = useWaiting();
   const find = () =>
-    asking.run(async () => {
-      const [block, sentence] = from;
-      const answer = await withBook(book, chapter, () =>
-        api.meaning(book.id, n, { block, sentence, word, lang: own, page: lang }),
-      );
-      meanings.set(name, answer.meaning);
-      return answer.meaning;
-    }, setMeaning);
+    asking.run(
+      async () => {
+        const [block, sentence] = from;
+        const answer = await withBook(book, chapter, () =>
+          api.meaning(book.id, n, { block, sentence, word, lang: to, page: lang }),
+        );
+        meanings.set(name, answer.meaning);
+        return answer.meaning;
+      },
+      (found) => {
+        setMeaning(found);
+        onFound?.();
+      },
+    );
 
   const isFree = isSent(book);
   useEffect(() => {
@@ -187,14 +233,10 @@ function Meaning({ word: { word, letter, from, to }, children, ...asked }: Meani
   }, []);
 
   return (
-    <div class="meaning">
-      <div class="top">
-        <strong lang={lang}>{word}</strong>
-        {children}
-      </div>
+    <>
       <div role="status">
         {meaning ? (
-          <p lang={own}>{meaning}</p>
+          <p lang={told ? lang : to}>{meaning}</p>
         ) : asking.why ? (
           <p>{trouble[asking.why].join(' ')}</p>
         ) : isOffline ? (
@@ -206,7 +248,7 @@ function Meaning({ word: { word, letter, from, to }, children, ...asked }: Meani
       {!meaning && !isFree && !asking.busy && (
         <Button onClick={() => first(() => void find())}>{read.meaning(word)}</Button>
       )}
-    </div>
+    </>
   );
 }
 

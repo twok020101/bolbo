@@ -47,6 +47,27 @@ describe('what a voice says in one go', () => {
   });
 });
 
+describe('a long sentence', () => {
+  const partsOf = (text: string) =>
+    breathsOf(placed([[text]])).map((breath) => [startOf(breath), textIn(breath)]);
+
+  it('is said in parts, cut where something new begins, or after a comma', () => {
+    const first = `${'It went on and on '.repeat(8)}until it stopped; `;
+    const second = `${'then it went on, '.repeat(16)}`;
+    const rest = `${'and nobody knew why '.repeat(8)}at all.`;
+    const parts = partsOf(first + second + rest);
+    expect(parts[0]).toEqual(['0.0.0', first]);
+    expect(parts.map(([, text]) => text).join('')).toBe(first + second + rest);
+    for (const [, text = ''] of parts.slice(0, -1)) expect(text).toMatch(/[;,] $/);
+    for (const [, text = ''] of parts) expect(text.length).toBeGreaterThanOrEqual(120);
+    expect(parts[1]?.[0]).toBe(`0.0.${first.length}`);
+  });
+
+  it('stays whole when there is nowhere to breathe, or it isn’t long', () => {
+    for (const text of ['word '.repeat(90), `${'a, '.repeat(80)}`]) expect(partsOf(text)).toHaveLength(1);
+  });
+});
+
 describe('a voice for each of them', () => {
   const said = (sentences: string[], who: string[]) =>
     breathsOf([{ at: [3, 0], sentences, who }]).map((breath) => [
