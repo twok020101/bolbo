@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "The elephant turned, without a sound, took three strides back to the boy in the moonlight, put down his trunk, swung him up to his neck, and almost before Little Toomai had settled his knees, slipped into the forest.",
+    "en": "The elephant turned, without a sound, took three strides back to the boy in the moonlight, put down his trunk, swung him up to his neck, and almost before Little Toomai had settled his knees, slipped into the forest."
+  },
+  "soFar": {
+    "hi": "रात को काला नाग ने जंगल से एक पुकार सुनी और अपनी रस्सी तोड़ दी। छोटे टूमाई ने उसे धीरे से पुकारा, और हाथी ने उसे अपनी पीठ पर बिठा लिया।",
+    "en": "At night Kala Nag heard a call from the forest and broke his rope. Little Toomai whispered to him, and the elephant lifted him onto his back."
+  },
+  "start": {
+    "en": "So that night the boy plays his little drum…",
+    "hi": "तो उस रात लड़का अपना छोटा सा ढोल बजाता है…"
+  },
+  "question": {
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
+  },
+  "names": [
+    "Little Toomai",
+    "छोटा टूमाई",
+    "Kala Nag",
+    "काला नाग",
+    "Big Toomai",
+    "बड़ा टूमाई",
+    "Petersen Sahib",
+    "पीटर्सन साहिब"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Little Toomai gets a tom-tom and plays it for Kala Nag after the drivers leave the camp.",
+      "keywords": ["drum", "camp", "drivers", "ड्रम", "टोम टोम", "कैंप", "चालक", "chalak", "tom"]
+    },
+    {
+      "id": "scene_2",
+      "when": "Little Toomai hears his mother sing his baby brother to sleep in the hut.",
+      "keywords": [
+        "lullaby",
+        "hut",
+        "mother",
+        "brother",
+        "लोरी",
+        "झोपड़ी",
+        "माँ",
+        "भाई",
+        "lori",
+        "jhopdi",
+        "maa",
+        "bhai"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Little Toomai plays a drum and then sleeps while Kala Nag stands listening to the night wind.",
+      "keywords": [
+        "sleep",
+        "wind",
+        "night",
+        "stand",
+        "नींद",
+        "रात",
+        "हवा",
+        "खड़ा",
+        "neend",
+        "raat",
+        "hawa",
+        "khada",
+        "bamboo"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Big Toomai chains a new elephant and slips a grass string around Kala Nag after hearing a wild elephant call.",
+      "keywords": [
+        "chain",
+        "grass",
+        "string",
+        "wild",
+        "चेन",
+        "घास",
+        "धागा",
+        "जंगली",
+        "ghaas",
+        "dhaga",
+        "jangli",
+        "mallet"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Kala Nag breaks his coir string and Little Toomai rides him into the forest after Big Toomai goes to sleep.",
+      "keywords": [
+        "forest",
+        "coir",
+        "ride",
+        "break",
+        "जंगल",
+        "रस्सी",
+        "सवारी",
+        "तोड़",
+        "jungle",
+        "rassi",
+        "sawari",
+        "tod",
+        "string"
+      ]
+    }
+  ]
+}

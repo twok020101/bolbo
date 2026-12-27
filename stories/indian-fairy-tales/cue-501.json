@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”",
+    "en": "“Perfectly!” grinned the jackal, as he dexterously shut the door, “and if you will permit me to say so, I think matters will remain as they were!”"
+  },
+  "soFar": {
+    "hi": "एक आदमी बाघ को पिंजरे से निकालता है, और बाघ उसी को खाना चाहता है। गीदड़ नासमझ बनता है, बाघ दिखाने को अंदर जाता है, और दरवाज़ा बंद हो जाता है।",
+    "en": "A man lets a tiger out of a cage, and the tiger wants to eat him. The jackal acts stupid until the tiger jumps back in to show him, and then he shuts the door."
+  },
+  "start": {
+    "en": "So there’s this tiger in a cage, and he says…",
+    "hi": "तो एक बाघ पिंजरे में बंद है, और वह कहता है…"
+  },
+  "question": {
+    "en": "What did you take apart to see how it works?",
+    "hi": "कौन-सी चीज़ आपने यह देखने के लिए खोल डाली कि वह चलती कैसे है?"
+  },
+  "names": ["tiger", "बाघ", "Brahman", "ब्राह्मण", "jackal", "गीदड़"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A tiger in a cage begs a Brahman to open the door, and when he is out, he wants to eat him.",
+      "keywords": [
+        "cage",
+        "door",
+        "trap",
+        "tiger",
+        "पिंजरा",
+        "दरवाजा",
+        "जाल",
+        "बाघ",
+        "pinjra",
+        "darwaza",
+        "jaal",
+        "baagh"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Brahman asks a tree, a buffalo and the road if that is fair, and they all say that nobody is ever thankful.",
+      "keywords": [
+        "peepal",
+        "road",
+        "buffalo",
+        "opinion",
+        "पीपल",
+        "सड़क",
+        "भैंसा",
+        "राय",
+        "sadak",
+        "bhainsa",
+        "raay",
+        "branches"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The jackal says that he does not understand and wants to hear it all again at the cage.",
+      "keywords": [
+        "jackal",
+        "story",
+        "return",
+        "cage",
+        "लोमड़ी",
+        "कहानी",
+        "वापसी",
+        "पिंजरा",
+        "lomri",
+        "kahani",
+        "vaapsi",
+        "pinjra",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Brahman explains it again and again, and the tiger gets very angry.",
+      "keywords": [
+        "dinner",
+        "time",
+        "retell",
+        "whole",
+        "खाना",
+        "समय",
+        "पूरा",
+        "सुनाना",
+        "khaana",
+        "samay",
+        "poora",
+        "sunana",
+        "yarn"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The tiger jumps back into the cage to show how it was, and the jackal shuts the door.",
+      "keywords": [
+        "tricks",
+        "inside",
+        "explain",
+        "cage",
+        "धोखा",
+        "अंदर",
+        "समझाना",
+        "पिंजरा",
+        "dhokha",
+        "andar",
+        "samjhana",
+        "pinjra",
+        "door"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "He was promoted from a horse into a groom.",
+    "en": "He was promoted from a horse into a groom."
+  },
+  "soFar": {
+    "hi": "रायचरण नौकर है और अपने मालिक के छोटे बेटे को बहुत चाहता है। एक शाम वह उसे गाड़ी में नदी पर ले जाता है, और बच्चा एक फूल माँगता है।",
+    "en": "Raicharan is a servant and loves his master’s little son. One evening he takes the child to the river in a small cart, and the child wants a flower."
+  },
+  "start": {
+    "en": "So there’s this guy who starts working as a servant…",
+    "hi": "तो एक आदमी है जो एक घर में नौकर बनकर काम करने आता है…"
+  },
+  "question": {
+    "en": "What was your favourite toy?",
+    "hi": "आपका सबसे प्यारा खिलौना कौन-सा था?"
+  },
+  "names": [
+    "Padma",
+    "पद्मा",
+    "Raicharan",
+    "रायचरण",
+    "Anukul",
+    "अनुकूल",
+    "mistress",
+    "मालकिन",
+    "little Master",
+    "छोटे मालिक"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan comes to work in Anukul’s family as a boy, and later he looks after Anukul’s baby son.",
+      "keywords": [
+        "servant",
+        "house",
+        "baby",
+        "nurses",
+        "नौकर",
+        "घर",
+        "बच्चा",
+        "सेवा",
+        "naukar",
+        "ghar",
+        "bachcha",
+        "seva",
+        "reins"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Raicharan is so proud when the baby crawls and speaks that he tells his mistress all about it.",
+      "keywords": [
+        "antics",
+        "mistress",
+        "plays",
+        "child",
+        "शरारत",
+        "मालकिन",
+        "खेलता",
+        "बच्चा",
+        "sharaarat",
+        "maalikain",
+        "khelta",
+        "bachcha",
+        "waistcoat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Anukul buys the child a little cart, a satin coat and a gold cap, and they move near the river Padma.",
+      "keywords": [
+        "items",
+        "river",
+        "rainy",
+        "floods",
+        "सामान",
+        "नदी",
+        "बारिश",
+        "बाढ़",
+        "saamaan",
+        "nadi",
+        "baarish",
+        "baadh",
+        "go",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "One evening Raicharan pulls the child to the river in his cart, and the child points at a flower.",
+      "keywords": [
+        "go cart",
+        "riverbank",
+        "tree",
+        "points",
+        "गाड़ी",
+        "नदीकिनारा",
+        "पेड़",
+        "इशारा",
+        "gaadi",
+        "nadikinaara",
+        "ped",
+        "ishaara"
+      ]
+    }
+  ]
+}

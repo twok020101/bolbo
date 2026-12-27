@@ -4,7 +4,7 @@
       {
         "id": "p40",
         "picture": "old_man_c-stand",
-        "x": 4,
+        "x": 2,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -86,9 +86,9 @@
       {
         "id": "thing",
         "picture": "thing-coat",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["coat"],
         "by": 2.4,
@@ -145,9 +145,9 @@
       {
         "id": "thing",
         "picture": "thing-cigar",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cigar"],
         "by": 2.4,
@@ -204,9 +204,9 @@
       {
         "id": "thing",
         "picture": "thing-cloak",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cloak"],
         "by": 2.4,
@@ -244,7 +244,7 @@
       {
         "id": "p40",
         "picture": "old_man_c-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -263,9 +263,9 @@
       {
         "id": "thing",
         "picture": "thing-statement",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["statement"],
         "by": 2.4,

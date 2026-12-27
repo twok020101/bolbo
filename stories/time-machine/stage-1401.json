@@ -4,7 +4,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -25,9 +25,9 @@
       {
         "id": "thing",
         "picture": "thing-machine",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["machine", "मशीन", "machine"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-comet",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["comet"],
         "by": 2.4,
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-beach",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["beach", "समुद्रतट", "samudratat"],
         "by": 2.4,
@@ -122,28 +122,11 @@
     ],
     "scene_4": [
       {
-        "id": "thing",
-        "picture": "thing-crust",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["crust"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "man-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 46,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -162,9 +145,9 @@
       {
         "id": "p13",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 23,
         "y": 18,
-        "h": 15,
+        "h": 36,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -177,17 +160,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
-        "picture": "thing-lever",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-crust",
+        "x": 11,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["lever"],
+        "on": ["crust"],
         "by": 2.4,
         "acts": [
           {
@@ -196,13 +177,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "p1",
         "picture": "man-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 42,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -221,9 +204,9 @@
       {
         "id": "p13",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 30,
         "y": 18,
-        "h": 15,
+        "h": 33,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -236,6 +219,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-lever",
+        "x": 18,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["lever"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -264,7 +264,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 21,
       "rod": true,
       "flip": true,
       "enter": "right",

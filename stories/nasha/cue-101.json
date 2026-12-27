@@ -1,0 +1,78 @@
+{
+  "last": {
+    "hi": "अगर वह अपनी बात पर अड़ता, तो मैं भी जिद पकड़ लेता।",
+    "en": "If he had insisted, I would have dug in my heels too."
+  },
+  "soFar": {
+    "hi": "एक ग़रीब क्लर्क का बेटा ज़मींदारों से चिढ़ता है, और उसका पक्का दोस्त ईश्वरी ज़मींदार का बेटा है। अब ईश्वरी उसे छुट्टियों में अपने घर ले जा रहा है।",
+    "en": "A poor clerk’s son hates landlords, and his best friend Ishwari is the son of one. Now Ishwari takes him home for the holidays."
+  },
+  "start": {
+    "en": "So there are these two friends, one rich and one poor…",
+    "hi": "तो दो दोस्त हैं, एक अमीर और एक ग़रीब…"
+  },
+  "question": {
+    "en": "What do you quickly put away when guests come?",
+    "hi": "मेहमान आ जाएँ, तो आप झटपट क्या हटा देते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी", "servant", "नौकर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Two friends argue about landlords. The poor one attacks them, and rich Ishwari defends them with a smile.",
+      "keywords": [
+        "landlords",
+        "insult",
+        "debate",
+        "defend",
+        "मकानमालिक",
+        "अपमान",
+        "बहस",
+        "बचाव",
+        "makanmalik",
+        "apman",
+        "bahas",
+        "bachav",
+        "flower"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The poor student has no money to go home for the holidays, so he accepts Ishwari's invitation.",
+      "keywords": [
+        "holidays",
+        "invitation",
+        "home",
+        "study",
+        "छुट्टियाँ",
+        "निमंत्रण",
+        "घर",
+        "पढ़ाई",
+        "chhuttiyan",
+        "nimantran",
+        "ghar",
+        "padhai",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Ishwari warns his friend not to speak badly of landlords in front of his family.",
+      "keywords": [
+        "warn",
+        "family",
+        "upset",
+        "home",
+        "चेतावनी",
+        "परिवार",
+        "परेशान",
+        "घर",
+        "chetawani",
+        "parivar",
+        "pareshan",
+        "ghar",
+        "milk"
+      ]
+    }
+  ]
+}

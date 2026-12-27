@@ -6,11 +6,17 @@ import { readBook } from './book-files.ts';
 
 const address = process.argv[2] ?? 'http://localhost:5173';
 
-/** The scene that says most about each part, and has nothing in the sky where the title is. */
+/** The scene that says most about each part, and has nothing in the sky where the title is. It may be from a later part. */
 const SCENES: Record<string, Record<number, string>> = {
   alice: { 101: 'rabbit' },
   'bade-bhai-sahab': { 1: 'scolding', 2: 'bump', 3: 'older' },
   'bade-bhai-sahab-original': { 101: 'study', 102: 'passed', 103: 'caught' },
+  'do-bailon-ki-katha': { 101: 'scene_4', 102: 'scene_4', 103: 'scene_4', 104: 'scene_3', 105: 'scene_3' },
+  'hungry-stones': { 101: 'scene_1' },
+  'indian-fairy-tales': { 101: 'scene_4' },
+  'jungle-book': { 101: '108/scene_2' },
+  nasha: { 101: 'scene_1', 102: 'scene_2', 103: 'scene_2', 104: 'scene_1' },
+  'poos-ki-raat': { 101: 'scene_4', 102: 'scene_4', 103: 'scene_3' },
   'shatranj-ke-khiladi': { 101: 'game', 102: 'quarrels', 103: 'army', 104: 'move' },
   'sherlock-holmes': { 101: 'woman' },
   'time-machine': { 101: 'cube' },
@@ -36,13 +42,16 @@ async function draw(name: string, story: string, film: string, top: string) {
   await page.goto(`${address}/lab/stage?story=${story}&film=${film}&bare&posed`);
   await page.locator('.video[data-ready]').waitFor();
   await page.addStyleTag({ content: STYLE });
+  // By then everyone has come and looks at each other. We made the moves for this story by hand, so its time is another.
+  const at = story.startsWith('bade-bhai-sahab') ? 4 : 5;
+  await page.evaluate((seconds) => {
+    (window as unknown as { player: { seek(seconds: number): void } }).player.seek(seconds);
+  }, at);
   await page.evaluate((html) => {
     const over = document.createElement('div');
     over.className = 'on-link';
     over.innerHTML = html;
     document.body.append(over);
-    // By then everyone has come.
-    (window as unknown as { player: { seek(seconds: number): void } }).player.seek(4);
     return document.fonts.ready;
   }, top);
   await page.waitForTimeout(400);
@@ -66,7 +75,7 @@ for (const [story, scenes] of Object.entries(SCENES)) {
     await draw(
       `${story}-${part}`,
       story,
-      `${part}/${scene}`,
+      scene.includes('/') ? scene : `${part}/${scene}`,
       `<div>${title.hi}<small>${title.en}</small></div><img src="${wordmark('bolbo-wordmark-white')}">`,
     );
 }

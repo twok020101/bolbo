@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "And suddenly its waves were telling, through all their flashing light and luminous shade and myriad voices, the deepest yearnings of the heart of love!",
+    "en": "And suddenly its waves were telling, through all their flashing light and luminous shade and myriad voices, the deepest yearnings of the heart of love!"
+  },
+  "soFar": {
+    "hi": "दोस्त कहते हैं कि वे अपनी इच्छा से चलते हैं। पत्ते भी कुछ चाहने लगते हैं, और पान की रानी पहली बार राजकुमार को देखती है।",
+    "en": "The friends say that they do what they want. The cards begin to wish for things too, and the Queen of Hearts looks at the Prince for the first time."
+  },
+  "start": {
+    "en": "So the cards start to break their rules…",
+    "hi": "तो ताश के पत्ते अपने नियम तोड़ने लगते हैं…"
+  },
+  "question": {
+    "en": "What did you play with under the desk in class?",
+    "hi": "क्लास में आप डेस्क के नीचे किस चीज़ से खेलते थे?"
+  },
+  "names": [
+    "Ichcha",
+    "इच्छा",
+    "King of Spades",
+    "हुकुम का बादशाह",
+    "Prince",
+    "राजकुमार",
+    "Queen of Hearts",
+    "पान की रानी",
+    "Kotwal’s son",
+    "कोतवाल का बेटा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Court Cards ask why they do not follow the Rules, and the friends say: Because we want to.",
+      "keywords": [
+        "court",
+        "companions",
+        "rules",
+        "ichcha",
+        "दरबार",
+        "साथी",
+        "नियम",
+        "इच्छा",
+        "darbar",
+        "saathi",
+        "niyam",
+        "voice"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Prince walks as he likes, and the cards learn that they can wish for something too.",
+      "keywords": [
+        "island",
+        "prince",
+        "line",
+        "direction",
+        "द्वीप",
+        "राजकुमार",
+        "रेखा",
+        "दिशा",
+        "dweep",
+        "rajkumar",
+        "rekha",
+        "disha"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Queen of Hearts looks at the Prince for the first time, and the cards forget their places.",
+      "keywords": [
+        "queen",
+        "balcony",
+        "glance",
+        "cards",
+        "रानी",
+        "बालकनी",
+        "दृष्टि",
+        "ताश",
+        "rani",
+        "drishti",
+        "taash",
+        "eyebrow"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Prince tells his friends that she is lovely and that they must stay.",
+      "keywords": [
+        "prince",
+        "companions",
+        "queen",
+        "knave",
+        "राजकुमार",
+        "साथी",
+        "रानी",
+        "गुलाम",
+        "rajkumar",
+        "saathi",
+        "rani",
+        "gulam",
+        "cheek"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The cards make mistakes, look at the sea and begin to feel happy and sad.",
+      "keywords": [
+        "cards",
+        "sea",
+        "love",
+        "पत्ते",
+        "समुद्र",
+        "लहरें",
+        "प्रेम",
+        "patte",
+        "samudra",
+        "lahren",
+        "prem",
+        "wave"
+      ]
+    }
+  ]
+}

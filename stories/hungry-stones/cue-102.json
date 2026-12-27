@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "I laughed in great glee at my curious illusion, as I sat over the newspaper at my camp-table, lighted by the kerosene lamp.",
+    "en": "I laughed in great glee at my curious illusion, as I sat over the newspaper at my camp-table, lighted by the kerosene lamp."
+  },
+  "soFar": {
+    "hi": "उसे नदी की ओर दौड़ती लड़कियों की और अँधेरे कमरे में संगीत की आवाज़ आती है, पर दिखता कोई नहीं। फिर भी महल उसे बुलाता रहता है।",
+    "en": "He hears girls run to the river, and music in the dark hall, but he sees nobody. He laughs at himself, yet the palace keeps calling him back."
+  },
+  "start": {
+    "en": "So this guy is just sitting there one evening, and he hears…",
+    "hi": "तो एक आदमी शाम को बैठा है, और उसे सुनाई देता है…"
+  },
+  "question": {
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
+  },
+  "names": ["tax collector", "टैक्स कलेक्टर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "He hears a crowd of girls run down the steps to bathe in the river, but he cannot see anyone.",
+      "keywords": [
+        "steps",
+        "river",
+        "maidens",
+        "evening",
+        "सीढ़ियाँ",
+        "नदी",
+        "कन्याएँ",
+        "शाम",
+        "seedhiyan",
+        "nadi",
+        "kanyaein",
+        "shaam"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "He tries hard to see them, then a gust of wind blows and everything is quiet again.",
+      "keywords": [
+        "cicadas",
+        "wind",
+        "vision",
+        "forms",
+        "झींगुर",
+        "हवा",
+        "दृष्टि",
+        "आकार",
+        "jhingur",
+        "hawa",
+        "drishti",
+        "aakaar",
+        "curtain"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He is afraid that he is going mad and orders a good dinner, but the palace keeps calling him back.",
+      "keywords": [
+        "madness",
+        "dinner",
+        "palace",
+        "report",
+        "पागलपन",
+        "भोजन",
+        "महल",
+        "रिपोर्ट",
+        "paagalpan",
+        "bhojan",
+        "mahal",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "In a huge dark hall he hears fountains, guitars and anklets all around him.",
+      "keywords": [
+        "hall",
+        "pillars",
+        "fountains",
+        "birds",
+        "हॉल",
+        "स्तंभ",
+        "फव्वारे",
+        "पक्षी",
+        "stambh",
+        "fawware",
+        "pakshi"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "His servant brings a lamp, and he laughs at himself and reads his newspaper.",
+      "keywords": [
+        "salaryman",
+        "newspaper",
+        "lamp",
+        "laughter",
+        "नौकर",
+        "अखबार",
+        "दीवा",
+        "हँसी",
+        "naukar",
+        "akhbaar",
+        "diwa",
+        "hansi"
+      ]
+    }
+  ]
+}

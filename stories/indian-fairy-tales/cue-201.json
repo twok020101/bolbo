@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "Whereupon he tore open Drumikin and gobbled up Lambikin.",
+    "en": "Whereupon he tore open Drumikin and gobbled up Lambikin."
+  },
+  "soFar": {
+    "hi": "मेमना हर भूखे जानवर से बच जाता है, क्योंकि वह मोटा होकर लौटने का वादा करता है। वह ढोल में लुढ़कता घर जाता है, पर गीदड़ उसकी आवाज़ पहचान लेता है।",
+    "en": "Lambikin gets away from every hungry animal, because he promises to come back fat. He rolls home inside a drum, but the clever jackal knows his voice."
+  },
+  "start": {
+    "en": "So there’s this little lamb who’s heading to his grandmother’s place, and…",
+    "hi": "तो एक छोटा मेमना अपनी दादी के घर जा रहा है, और…"
+  },
+  "question": {
+    "en": "What did you wear as a child to dress up as somebody else?",
+    "hi": "बचपन में भेस बदलने के लिए आपने क्या पहना था?"
+  },
+  "names": ["Lambikin", "मेमना", "jackal", "गीदड़", "Granny", "दादी", "Vulture", "गिद्ध", "Eagle", "चील"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Lambikin is on his way to Granny, and the jackal and the vulture want to eat him, but he tells them to wait until he is fat.",
+      "keywords": [
+        "jackal",
+        "vulture",
+        "path",
+        "meets",
+        "लोमड़ी",
+        "गिद्ध",
+        "रास्ता",
+        "मिलता",
+        "lomdi",
+        "giddh",
+        "rasta",
+        "milta",
+        "legs"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "At Granny’s house he eats corn for seven days and gets very fat.",
+      "keywords": [
+        "granny",
+        "house",
+        "corn",
+        "bin",
+        "दादी",
+        "घर",
+        "मक्का",
+        "कोठी",
+        "dadi",
+        "ghar",
+        "makka",
+        "kothi"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Granny makes him a little drum, and he sits inside it and rolls home.",
+      "keywords": [
+        "skin",
+        "drum",
+        "sits",
+        "inside",
+        "चमड़ी",
+        "ढोल",
+        "बैठता",
+        "अंदर",
+        "chamdi",
+        "dhol",
+        "baithta",
+        "andar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The animals ask the drum if it has seen Lambikin, but the jackal knows his voice and eats him.",
+      "keywords": [
+        "tears",
+        "eats",
+        "tricks",
+        "open",
+        "फाड़ता",
+        "खाता",
+        "धोखा",
+        "तोड़",
+        "phaadta",
+        "khta",
+        "dhokha",
+        "tod",
+        "skin"
+      ]
+    }
+  ]
+}

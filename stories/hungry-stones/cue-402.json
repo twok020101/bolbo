@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "It was impossible to reason with her after that.",
+    "en": "It was impossible to reason with her after that."
+  },
+  "soFar": {
+    "hi": "रायचरण फूल तोड़ने जाता है, और बच्चा पानी की ओर दौड़कर खो जाता है। माँ सोचती है कि रायचरण ने उसे चुराया है, और उसे निकाल देती है।",
+    "en": "While Raicharan picks the flower, the child runs to the water and is gone. The mother thinks that Raicharan stole him, and sends him away."
+  },
+  "start": {
+    "en": "So the little boy wants a flower…",
+    "hi": "तो छोटे मालिक को एक फूल चाहिए…"
+  },
+  "question": {
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
+  },
+  "names": [
+    "Padma",
+    "पद्मा",
+    "Raicharan",
+    "रायचरण",
+    "little Master",
+    "छोटे मालिक",
+    "mistress",
+    "मालकिन",
+    "Anukul",
+    "अनुकूल"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan does not want to walk through the mud for the flower and points at a bird instead.",
+      "keywords": [
+        "bird",
+        "cart",
+        "flowers",
+        "push",
+        "पक्षी",
+        "गाड़ी",
+        "फूल",
+        "धकेलना",
+        "pakshi",
+        "gaadi",
+        "phool",
+        "dhakelna",
+        "go"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "He goes to pick the flower, and the little Master climbs out of his cart and runs to the water.",
+      "keywords": [
+        "water",
+        "stick",
+        "run",
+        "missing",
+        "पानी",
+        "लकड़ी",
+        "भागना",
+        "गायब",
+        "paani",
+        "lakdi",
+        "bhagna",
+        "gayab"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The child is gone, and Raicharan runs up and down the river bank and calls his name all night.",
+      "keywords": [
+        "bank",
+        "shout",
+        "search",
+        "despair",
+        "किनारा",
+        "चिल्लाना",
+        "खोज",
+        "निराशा",
+        "kinaara",
+        "chillana",
+        "khoj",
+        "niraasha",
+        "lanterns"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The mother thinks that Raicharan stole her child for his gold, and she sends him away.",
+      "keywords": [
+        "money",
+        "mother",
+        "suspect",
+        "back",
+        "पैसा",
+        "माँ",
+        "शक",
+        "वापस",
+        "paisa",
+        "maa",
+        "shak",
+        "waapas"
+      ]
+    }
+  ]
+}

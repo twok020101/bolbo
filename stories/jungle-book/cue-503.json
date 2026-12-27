@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "“Nagaina—do you hear me?—I shall wait here in the cool till daytime.”",
+    "en": "“Nagaina—do you hear me?—I shall wait here in the cool till daytime.”"
+  },
+  "soFar": {
+    "hi": "रिक्की टिक्की ने एक छोटे साँप को मारा जो टेडी को काटने वाला था। रात में उसने नागों की चाल सुनी: नाग नहाने के कमरे में टेडी के पिता की घात में बैठा है।",
+    "en": "Rikki-tikki killed a small snake that wanted to bite Teddy. At night he heard the cobras’ plan: Nag is waiting in the bathroom to kill Teddy’s father."
+  },
+  "start": {
+    "en": "So a tiny snake is hiding in the dust…",
+    "hi": "तो एक छोटा सा साँप धूल में छिपा हुआ है…"
+  },
+  "question": {
+    "en": "What lies next to your bed at night?",
+    "hi": "रात को आपके बिस्तर के पास क्या रखा रहता है?"
+  },
+  "names": ["Rikki", "रिक्की", "Teddy", "टेडी", "father", "पिता", "Chuchundra", "छछूंदर", "Nag", "नाग"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki fights the small snake Karait in the dust while Teddy watches nearby.",
+      "keywords": [
+        "dust",
+        "snake",
+        "fight",
+        "watch",
+        "धूल",
+        "साँप",
+        "लड़ाई",
+        "देखना",
+        "dhool",
+        "saanp",
+        "ladai",
+        "dekhna"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rikki-tikki kills Karait and Teddy's parents praise him for saving the boy.",
+      "keywords": [
+        "kill",
+        "praise",
+        "parents",
+        "save",
+        "मारना",
+        "तारीफ",
+        "माता पिता",
+        "बचाना",
+        "maarna",
+        "taareef",
+        "maata pita",
+        "bachaana",
+        "stick"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Rikki-tikki talks to the scared muskrat Chuchundra in the dark hallway.",
+      "keywords": [
+        "dark",
+        "hallway",
+        "talk",
+        "scared",
+        "अँधेरा",
+        "गलियारा",
+        "बातचीत",
+        "डरा हुआ",
+        "andhera",
+        "galiyaara",
+        "baatacheet",
+        "dara hua",
+        "wall"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rikki-tikki sneaks into the bathroom and overhears Nag and Nagaina plotting.",
+      "keywords": [
+        "bathroom",
+        "sneak",
+        "plot",
+        "overhear",
+        "बाथरूम",
+        "छुपकर",
+        "साजिश",
+        "सुनना",
+        "chhupkar",
+        "saazish",
+        "sunna",
+        "brick"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Nag enters the bathroom to wait for Teddy's father to bathe in the morning.",
+      "keywords": [
+        "enter",
+        "wait",
+        "morning",
+        "bathe",
+        "प्रवेश",
+        "इंतज़ार",
+        "सुबह",
+        "स्नान",
+        "pravesh",
+        "intezaar",
+        "subah",
+        "snaan",
+        "water",
+        "jar"
+      ]
+    }
+  ]
+}

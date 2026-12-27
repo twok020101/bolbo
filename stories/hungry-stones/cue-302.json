@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "But the holidays would not come till November, and there was a long time still to wait.",
+    "en": "But the holidays would not come till November, and there was a long time still to wait."
+  },
+  "soFar": {
+    "hi": "फटिक ख़ुशी से मामा के साथ कलकत्ता जाता है। पर मामी उसे नहीं चाहतीं, और उसे घर की याद आती है। मामा कहते हैं, छुट्टियों में जाना।",
+    "en": "Phatik gladly goes to Calcutta with his uncle. But his aunt does not want him, and he longs for home. His uncle says that he can go when the holidays come."
+  },
+  "start": {
+    "en": "So Phatik’s uncle wants to take him to Calcutta…",
+    "hi": "तो फटिक के मामा उसे कलकत्ता ले जाना चाहते हैं…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": ["Bishamber", "बिशंबर", "Phatik", "फटिक", "Makhan", "माखन", "aunt", "मामी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Uncle Bishamber wants to take Phatik to Calcutta and send him to school there.",
+      "keywords": [
+        "train",
+        "city",
+        "children",
+        "offer",
+        "ट्रेन",
+        "शहर",
+        "बच्चे",
+        "प्रस्ताव",
+        "shahar",
+        "bacche",
+        "prastav",
+        "fishing",
+        "rod"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Phatik is so happy that he gives Makhan his fishing rod, his big kite and his marbles.",
+      "keywords": [
+        "baggage",
+        "friend",
+        "leave",
+        "gift",
+        "सामान",
+        "दोस्त",
+        "प्रस्थान",
+        "उपहार",
+        "saaman",
+        "dost",
+        "prasthan",
+        "upahaar",
+        "big",
+        "kite"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "At fourteen a boy is not a child and not a man, and nobody seems to love him.",
+      "keywords": [
+        "age",
+        "love",
+        "need",
+        "fourteen",
+        "उम्र",
+        "प्यार",
+        "आवश्यकता",
+        "चौदह",
+        "umr",
+        "pyaar",
+        "aavashyakta",
+        "chaudah"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "His aunt does not want him in her house, and Phatik dreams of the open fields at home.",
+      "keywords": [
+        "house",
+        "oppressed",
+        "dream",
+        "village",
+        "घर",
+        "उत्पीड़ित",
+        "स्वप्न",
+        "गांव",
+        "ghar",
+        "utpeedit",
+        "swapn",
+        "gaon",
+        "walls"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Phatik asks his uncle when he can go home, and his uncle says: Wait till the holidays come.",
+      "keywords": [
+        "home",
+        "holiday",
+        "longing",
+        "uncle",
+        "घर",
+        "छुट्टी",
+        "लालसा",
+        "चाचा",
+        "ghar",
+        "chhutti",
+        "laalsa",
+        "chacha",
+        "marbles"
+      ]
+    }
+  ]
+}

@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-candle",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["candle", "मोमबत्ती", "mom batti"],
         "by": 2.4,
@@ -44,7 +44,7 @@
       {
         "id": "p1",
         "picture": "girl-act",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -65,9 +65,9 @@
       {
         "id": "thing",
         "picture": "thing-key",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["key", "चाबी", "chabi"],
         "by": 2.4,
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-box",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["box", "डिब्बा", "dibba"],
         "by": 2.4,
@@ -154,11 +154,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

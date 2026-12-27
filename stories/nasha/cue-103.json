@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "सुना, उस दिन ठाकुर ने खूब भंग पी और अपनी स्त्री को खूब पीटा और गाँव के महाजन से लड़ने पर तैयार हो गया।",
+    "en": "I heard that the Thakur drank a lot of bhang that day, quarrelled at home, and was ready to fight the moneylender of the village."
+  },
+  "soFar": {
+    "hi": "ईश्वरी के घर वह राजकुमार की तरह रहा। उसने अपना लैम्प तक जलाना छोड़ दिया, नौकरों को डाँटने लगा, और उस झूठ को ख़ुद भी सच मानने लगा।",
+    "en": "In Ishwari’s house he lived like a prince. He stopped lighting his own lamp, shouted at the servants, and began to believe the lie himself."
+  },
+  "start": {
+    "en": "So this poor student is suddenly treated like a prince…",
+    "hi": "तो इस ग़रीब लड़के की अचानक राजकुमार जैसी ख़ातिर होने लगती है…"
+  },
+  "question": {
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी", "servant", "नौकर", "riyasat ali", "रियासत अली", "Thakur", "ठाकुर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "At the big house Ishwari introduces his friend as a prince, and everyone bows to him.",
+      "keywords": [
+        "barber",
+        "feet",
+        "massage",
+        "family",
+        "नाई",
+        "पैर",
+        "मालिश",
+        "परिवार",
+        "naai",
+        "pair",
+        "malish",
+        "parivar",
+        "elephant"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Servants wash his feet before the meal, and he lets them do it.",
+      "keywords": [
+        "water",
+        "feet",
+        "meal",
+        "inside",
+        "पानी",
+        "पैर",
+        "खाना",
+        "अंदर",
+        "paani",
+        "pair",
+        "khana",
+        "andar",
+        "dhoti"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He gets used to it, and shouts at a servant who forgot to make his bed.",
+      "keywords": [
+        "bed",
+        "servant",
+        "scold",
+        "relaxing",
+        "बिस्तर",
+        "नौकर",
+        "डांट",
+        "आराम",
+        "bistar",
+        "naukar",
+        "daant",
+        "aaram"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The lamp isn't lit. He won't light it himself, and he shouts at Riyasat Ali.",
+      "keywords": [
+        "lamp",
+        "land",
+        "thakur",
+        "angry",
+        "दीया",
+        "ज़मीन",
+        "ठाकुर",
+        "गुस्सा",
+        "diya",
+        "zameen",
+        "gussa"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "A villager asks him for some land, and he promises to make him his driver.",
+      "keywords": [
+        "driver",
+        "independence",
+        "land",
+        "ज़मींदार",
+        "ड्राइवर",
+        "स्वतंत्रता",
+        "ज़मीन",
+        "swatantrata",
+        "zameen",
+        "chair"
+      ]
+    }
+  ]
+}

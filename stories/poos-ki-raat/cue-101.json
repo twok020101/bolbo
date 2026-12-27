@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "कर्तव्य उसके हृदय में अरमान की भाँति उछल रहा था।",
+    "en": "His duty leapt up in his heart like a longing."
+  },
+  "soFar": {
+    "hi": "हल्कू ने कंबल के लिए तीन रुपये बचाए थे, और वे क़र्ज़ में चले गए। अब वह बर्फ़ीली रात में खेत की रखवाली कर रहा है, साथ में बस उसका कुत्ता जबरा है।",
+    "en": "Halku had saved three rupees for a blanket, and they went to pay a debt. Now he guards his field on a freezing night, with only his dog Jabara."
+  },
+  "start": {
+    "en": "So there’s this farmer named Halku, and it’s freezing cold…",
+    "hi": "तो हल्कू नाम का एक किसान है, और कड़ाके की ठंड है…"
+  },
+  "question": {
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
+  },
+  "names": ["Halku", "हल्कू", "Munni", "मुन्नी", "Jabara", "जबरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Halku asks his wife Munni for the three rupees that they saved for a blanket, to pay a debt.",
+      "keywords": [
+        "money",
+        "breath",
+        "ask",
+        "give",
+        "पैसा",
+        "सांस",
+        "पूछना",
+        "देना",
+        "paisa",
+        "saans",
+        "puchna",
+        "dena",
+        "broom"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Munni is angry and tells him to give up farming, but then she hands him the money.",
+      "keywords": [
+        "scold",
+        "money",
+        "ask",
+        "get",
+        "डांट",
+        "पैसा",
+        "पूछना",
+        "पाना",
+        "daant",
+        "paisa",
+        "puchna",
+        "paana"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "On a freezing night Halku lies in his field without a blanket, and his dog Jabara shivers under the bed.",
+      "keywords": [
+        "cold",
+        "night",
+        "field",
+        "shiver",
+        "ठंड",
+        "रात",
+        "खेत",
+        "कांपना",
+        "thand",
+        "raat",
+        "khet",
+        "kaampna",
+        "blanket"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Halku smokes his pipe and talks to Jabara about the rich, who sleep under thick quilts.",
+      "keywords": [
+        "chillum",
+        "tobacco",
+        "pass",
+        "offer",
+        "चिलम",
+        "तंबाकू",
+        "गुजारना",
+        "देना",
+        "tambaku",
+        "guzaarna",
+        "dena"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Halku takes the dog in his lap for warmth. Then Jabara hears an animal and runs out to bark.",
+      "keywords": [
+        "bark",
+        "sound",
+        "lap",
+        "warmth",
+        "भौंकना",
+        "आवाज़",
+        "गोद",
+        "गर्मी",
+        "bhookna",
+        "aawaz",
+        "god",
+        "garmi",
+        "doghouse"
+      ]
+    }
+  ]
+}

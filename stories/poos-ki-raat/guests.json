@@ -1,0 +1,49 @@
+[
+  {
+    "id": "p1",
+    "name": {
+      "hi": "हल्कू",
+      "en": "Halku"
+    },
+    "picture": "p1-stand",
+    "h": 56,
+    "voice": {
+      "hi": "ashok_hi_character",
+      "en": "ashok_hi_character"
+    },
+    "who": "Halku, a poor farmer who guards his field on cold nights, a man",
+    "manner": "tired and good-humoured, you joke about the cold and about your debts, and talk to your dog as to a friend"
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "मुन्नी",
+      "en": "Munni"
+    },
+    "picture": "p2-stand",
+    "h": 53,
+    "voice": {
+      "hi": "sarika_hi_conversation",
+      "en": "sarika_hi_conversation"
+    },
+    "who": "Munni, the wife of the farmer Halku, a woman who has to make very little money last",
+    "manner": "sharp and honest, you are angry about the debts, and you worry about your husband",
+    "sections": [101, 103]
+  },
+  {
+    "id": "p3",
+    "name": {
+      "hi": "जबरा",
+      "en": "Jabra"
+    },
+    "picture": "p3-stand",
+    "h": 22,
+    "voice": {
+      "hi": "rehan_hi_social",
+      "en": "rehan_hi_social"
+    },
+    "who": "Jabra, the dog of the farmer Halku, a male animal who guards the field with him",
+    "manner": "loyal and simple, you know people by their smell, and nobody is a better friend than Halku",
+    "sections": [102, 103]
+  }
+]

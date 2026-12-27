@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "Afterwards, as soon as could be, the vizier’s son married the old farmer’s daughter; and a most happy marriage it was.",
+    "en": "Afterwards, as soon as could be, the vizier’s son married the old farmer’s daughter; and a most happy marriage it was."
+  },
+  "soFar": {
+    "hi": "किसान की चतुर बेटी नौजवान की हर अजीब बात समझ लेती है। वह यह भी जानती है कि मछली क्यों हँसी थी। वज़ीर बच जाता है, और दोनों की शादी होती है।",
+    "en": "The farmer’s clever daughter understands every odd thing that the young man said. She also knows why the fish laughed, saves his father, and the two marry."
+  },
+  "start": {
+    "en": "So the farmer brings this strange young man home…",
+    "hi": "तो किसान उस अजीब नौजवान को घर ले आता है…"
+  },
+  "question": {
+    "en": "Which thing in your home says the most about you?",
+    "hi": "आपके घर की कौन-सी चीज़ आपके बारे में सबसे ज़्यादा बताती है?"
+  },
+  "names": ["old farmer", "बूढ़ा किसान", "young man", "नौजवान", "farmer’s daughter", "किसान की बेटी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The young man walks through a stream with his shoes on, and the farmer still asks him to his house.",
+      "keywords": [
+        "stream",
+        "cemetery",
+        "house",
+        "cross",
+        "धारा",
+        "कब्रिस्तान",
+        "घर",
+        "पार",
+        "dhara",
+        "kabristan",
+        "ghar",
+        "paar",
+        "shoes"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The farmer’s daughter laughs and explains everything that the young man said.",
+      "keywords": [
+        "questions",
+        "corn",
+        "knife",
+        "explains",
+        "सवाल",
+        "मक्का",
+        "चाकू",
+        "समझाती",
+        "sawal",
+        "makka",
+        "chaku",
+        "samjhati"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A lift is a story on the way, and two horses are two walking sticks, so he is not mad at all.",
+      "keywords": [
+        "praises",
+        "city",
+        "stream",
+        "agrees",
+        "तारीफ",
+        "शहर",
+        "धारा",
+        "सहमत",
+        "tareef",
+        "shahar",
+        "dhara",
+        "sahmat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "She sends him food with a riddle, and he can tell that the servant ate some of it.",
+      "keywords": [
+        "servant",
+        "present",
+        "steals",
+        "message",
+        "नौकर",
+        "उपहार",
+        "चुराता",
+        "संदेश",
+        "naukar",
+        "uphar",
+        "churata",
+        "sandesh",
+        "basket"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "She knows why the fish laughed: there is a man in woman’s clothes in the palace. It is true, and the two marry.",
+      "keywords": [
+        "returns",
+        "father",
+        "marries",
+        "saved",
+        "वापस",
+        "पिता",
+        "शादी",
+        "बचाया",
+        "wapas",
+        "shadi",
+        "bachaya",
+        "pit"
+      ]
+    }
+  ]
+}

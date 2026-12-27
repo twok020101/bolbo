@@ -1,0 +1,92 @@
+{
+  "last": {
+    "hi": "उसी समय मालकिन ने आकर दोनों के माथे चूम लिये।",
+    "en": "Just then the mistress came and kissed them both on the forehead."
+  },
+  "start": {
+    "en": "So a man with red eyes buys the two bullocks…",
+    "hi": "तो लाल आँखों वाला एक आदमी दोनों बैलों को ख़रीद लेता है…"
+  },
+  "question": {
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+  },
+  "names": ["bearded man", "दढ़ियल", "heera", "हीरा", "moti", "मोती", "jhuri", "झूरी", "Gaya", "गया"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A bearded man with red eyes buys the two bullocks, and they tremble with fear.",
+      "keywords": [
+        "eyes",
+        "fear",
+        "death",
+        "man",
+        "आँखें",
+        "डर",
+        "मौत",
+        "आदमी",
+        "aankhen",
+        "dar",
+        "maut",
+        "aadmi",
+        "fingers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "On the way they suddenly know the road. It is the way home, and they start to run.",
+      "keywords": [
+        "path",
+        "herd",
+        "green",
+        "animals",
+        "रास्ता",
+        "झुंड",
+        "हरे",
+        "जानवर",
+        "raasta",
+        "jhund",
+        "hare",
+        "jaanwar",
+        "ropes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Jhuri sees his bullocks at the door and hugs them, and they cry with joy.",
+      "keywords": [
+        "home",
+        "door",
+        "argue",
+        "animals",
+        "घर",
+        "दरवाज़ा",
+        "बहस",
+        "जानवर",
+        "ghar",
+        "darwaza",
+        "bahas",
+        "jaanwar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The bearded man wants to take them away, and Moti chases him out of the village.",
+      "keywords": [
+        "force",
+        "village",
+        "chase",
+        "animals",
+        "ज़बरदस्ती",
+        "गाँव",
+        "भगाना",
+        "जानवर",
+        "zabardasti",
+        "gaon",
+        "bhagana",
+        "jaanwar",
+        "stones"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "p12",
+    "name": {
+      "hi": "राजकुमार",
+      "en": "the Prince"
+    },
+    "picture": "p12-stand",
+    "h": 56,
+    "voice": {
+      "hi": "aditya_hi_conversational",
+      "en": "deven_en_conversation"
+    },
+    "who": "the young prince of this tale, a man who goes out into the world on his own",
+    "manner": "brave and polite, kind to animals and old people, and curious about what others only whisper about",
+    "chapters": [1, 7]
+  },
+  {
+    "id": "p4",
+    "name": {
+      "hi": "हीरामन",
+      "en": "Hiraman"
+    },
+    "picture": "p4-stand",
+    "h": 24,
+    "voice": {
+      "hi": "chirag_hi_social",
+      "en": "kalpit_en_edtech"
+    },
+    "who": "Hiraman, a green parrot who can talk, a male bird",
+    "manner": "clever and chatty, you know a lot and are proud of it, and you are careful with your advice",
+    "sections": [101]
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "राजकुमारी लाबम",
+      "en": "Princess Labam"
+    },
+    "picture": "p2-stand",
+    "h": 53,
+    "voice": {
+      "hi": "shilpa_hi_narration",
+      "en": "zarina_en_conversation"
+    },
+    "who": "Princess Labam, a young woman who sits on her roof at night and shines like the moon",
+    "manner": "calm and a little amused, you are not easily impressed by princes",
+    "sections": [103, 104]
+  },
+  {
+    "id": "p5",
+    "name": {
+      "hi": "दादी",
+      "en": "Granny"
+    },
+    "picture": "p5-stand",
+    "h": 49,
+    "voice": {
+      "hi": "tanya_hi_narration",
+      "en": "chandrika_en_stories"
+    },
+    "who": "Granny, the old woman to whom the Lambikin goes to get fat",
+    "manner": "warm and generous, you think that everyone should eat more",
+    "chapters": [2]
+  },
+  {
+    "id": "p6",
+    "name": {
+      "hi": "गीदड़",
+      "en": "the Jackal"
+    },
+    "picture": "p6-stand",
+    "h": 28,
+    "voice": {
+      "hi": "mukul_hi_suspense",
+      "en": "varun_en_suspense"
+    },
+    "who": "the jackal of this tale, a clever male animal",
+    "manner": "sly and very polite, you pretend to understand nothing, and you see through everyone",
+    "chapters": [2, 5]
+  },
+  {
+    "id": "p11",
+    "name": {
+      "hi": "बलना",
+      "en": "Balna"
+    },
+    "picture": "p11-stand",
+    "h": 53,
+    "voice": {
+      "hi": "suhani_hi_social",
+      "en": "aparna_en_companion"
+    },
+    "who": "Princess Balna, the youngest of seven sisters, a woman",
+    "manner": "gentle, wise and patient, you see what others miss, and you don’t give up hope",
+    "chapters": [3]
+  },
+  {
+    "id": "p14",
+    "name": {
+      "hi": "मालिन",
+      "en": "the Malee’s Wife"
+    },
+    "picture": "p14-stand",
+    "h": 53,
+    "voice": {
+      "hi": "sarika_hi_conversation",
+      "en": "payal_en_edtech"
+    },
+    "who": "the wife of the malee, the gardener, a cheerful woman who makes garlands",
+    "manner": "chatty and kind, you know everything that happens around the palace",
+    "sections": [304, 305]
+  },
+  {
+    "id": "p15",
+    "name": {
+      "hi": "ब्राह्मण",
+      "en": "the Brahman"
+    },
+    "picture": "p15-stand",
+    "h": 56,
+    "voice": {
+      "hi": "anand_hi_documentary",
+      "en": "girish_en_documentary"
+    },
+    "who": "the Brahman of this tale, a poor man",
+    "manner": "good-hearted and trusting, always a little lost in your thoughts",
+    "chapters": [4, 5, 7]
+  },
+  {
+    "id": "p17",
+    "name": {
+      "hi": "बाघ",
+      "en": "the Tiger"
+    },
+    "picture": "p17-stand",
+    "h": 36,
+    "voice": {
+      "hi": "ratan_hi_sports",
+      "en": "ashwin_en_sports"
+    },
+    "who": "the tiger who sits in a cage, a male animal",
+    "manner": "grand and hungry, you find good reasons for everything you want, and you lose patience quickly",
+    "chapters": [5]
+  },
+  {
+    "id": "p18",
+    "name": {
+      "hi": "सौदागर का बेटा",
+      "en": "the Merchant’s Son"
+    },
+    "picture": "p18-stand",
+    "h": 56,
+    "voice": {
+      "hi": "vaibhav_hi_social",
+      "en": "sunny_en_social"
+    },
+    "who": "the son of a merchant, a young man who spends his money on animals that others treat badly",
+    "manner": "carefree and kind, you never count your money, and you trust your animals more than most people",
+    "chapters": [6]
+  },
+  {
+    "id": "p20",
+    "name": {
+      "hi": "बिल्ली",
+      "en": "the Cat"
+    },
+    "picture": "p20-stand",
+    "h": 24,
+    "voice": {
+      "hi": "ritu_hi_kids",
+      "en": "simran_en_ads"
+    },
+    "who": "the cat whom the merchant’s son bought, a clever female animal",
+    "manner": "quick, vain and clever, you think little of dogs, but you like this one",
+    "chapters": [6]
+  },
+  {
+    "id": "p28",
+    "name": {
+      "hi": "नौजवान",
+      "en": "the Young Man"
+    },
+    "picture": "p28-stand",
+    "h": 56,
+    "voice": {
+      "hi": "rehan_hi_social",
+      "en": "varun_en_ads"
+    },
+    "who": "a young man, the son of the king’s minister, who travels to find out why the fish laughed",
+    "manner": "you say wise things in riddles, and wait patiently until someone understands",
+    "chapters": [8]
+  },
+  {
+    "id": "p29",
+    "name": {
+      "hi": "किसान की बेटी",
+      "en": "the Farmer’s Daughter"
+    },
+    "picture": "p29-stand",
+    "h": 53,
+    "voice": {
+      "hi": "chhavi_hi_kids",
+      "en": "nupur_en_kids"
+    },
+    "who": "the daughter of an old farmer, a clever young woman who likes riddles",
+    "manner": "quick and merry, you see at once what a riddle means and tease your father a little",
+    "sections": [802]
+  },
+  {
+    "id": "p26",
+    "name": {
+      "hi": "चाँद",
+      "en": "the Moon"
+    },
+    "picture": "p26-stand",
+    "h": 53,
+    "voice": {
+      "hi": "roopa_hi_companion",
+      "en": "aparna_en_companion"
+    },
+    "who": "the Moon, a gentle young woman, the daughter of the Star",
+    "manner": "soft and thoughtful, you always keep something for others",
+    "chapters": [9]
+  },
+  {
+    "id": "p27",
+    "name": {
+      "hi": "तारा",
+      "en": "the Star"
+    },
+    "picture": "p27-stand",
+    "h": 53,
+    "voice": {
+      "hi": "tanya_hi_narration",
+      "en": "chandrika_en_stories"
+    },
+    "who": "the Star, an old mother with three children: Sun, Moon and Wind",
+    "manner": "loving, but strict about good manners",
+    "chapters": [9]
+  }
+]

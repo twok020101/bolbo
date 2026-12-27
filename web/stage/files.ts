@@ -3,11 +3,10 @@
 import { type Actor, type Character, EMPTY_STAGE, type Stage } from '../../shared/story.ts';
 
 const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { import: 'default' });
-const pictures = import.meta.glob<string>('../../stories/*/pictures/*.webp', {
-  eager: true,
-  import: 'default',
-  query: '?url&no-inline',
-});
+const pictures = import.meta.glob<string>(
+  ['../../stories/*/pictures/*.webp', '!../../stories/*/pictures/p[0-9]*.webp'],
+  { eager: true, import: 'default', query: '?url&no-inline' },
+);
 /** Plain puppets by shape, such as girl-stand, for every book that has none of its own. */
 const puppets = import.meta.glob<string>(['./puppets/*.webp', '!./puppets/thing-*'], {
   eager: true,
@@ -33,6 +32,16 @@ const findThings = () =>
     () => {},
   );
 
+/** The same for the people of each book. Until then, and without them, plain puppets play. */
+let personOf = (_story: string, _picture: string): string => '';
+const findPeople = () =>
+  import('./people.ts').then(
+    (people) => {
+      personOf = people.personOf;
+    },
+    () => {},
+  );
+
 /** The stages of books that people brought, which come from our server together with a video or a telling. */
 const brought = new Map<string, Stage>();
 export const bringStage = (story: string, part: number, stage: Stage): void => {
@@ -41,9 +50,14 @@ export const bringStage = (story: string, part: number, stage: Stage): void => {
 
 /** Without its stage file, or when that cannot be fetched, a part still plays: the teller's words, large. */
 export const loadStage = async (story: string, part: number): Promise<Stage> => {
+  const theirs = brought.get(`${story}/${part}`);
   const load = stages[`../../stories/${story}/stage-${part}.json`];
-  const stage = brought.get(`${story}/${part}`) ?? (await load?.().catch(() => undefined)) ?? EMPTY_STAGE;
-  if (JSON.stringify(stage).includes('"thing-')) await findThings();
+  const stage = theirs ?? (await load?.().catch(() => undefined)) ?? EMPTY_STAGE;
+  const needs = JSON.stringify(stage);
+  await Promise.all([
+    needs.includes('"thing-') && findThings(),
+    !theirs && /"id":"p\d/.test(needs) && findPeople(),
+  ]);
   return withPictures(stage, (name) => pictureOf(story, name) !== '');
 };
 
@@ -81,7 +95,7 @@ export function pictureOf(story: string, name: string): string {
     puppets[`./puppets/${file}.webp`] ??
     // In other clothes, someone still has the same shadow.
     puppets[`./puppets/${file.replace(/_[bc](?=-)/, '')}.webp`] ??
-    thingOf(file)
+    (personOf(owner, file) || thingOf(file))
   );
 }
 

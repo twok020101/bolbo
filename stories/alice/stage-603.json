@@ -2,11 +2,51 @@
   "scenes": {
     "scene_1": [
       {
+        "id": "p1",
+        "picture": "girl-stand",
+        "x": 2,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
+        "picture": "animal-stand",
+        "x": 37,
+        "y": 18,
+        "h": 26,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-tree-bough",
-        "x": 29,
+        "x": 20,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["tree", "bough"],
         "by": 2.4,
@@ -17,7 +57,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -29,11 +71,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -42,9 +84,9 @@
       {
         "id": "p20",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 37,
         "y": 18,
-        "h": 15,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,15 +99,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
         "picture": "thing-paw",
-        "x": 29,
+        "x": 20,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["paw"],
         "by": 2.4,
@@ -76,7 +116,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -101,9 +143,9 @@
       {
         "id": "p20",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 37,
         "y": 18,
-        "h": 15,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -116,15 +158,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_3": [
+      },
       {
         "id": "thing",
         "picture": "thing-tail",
-        "x": 29,
+        "x": 20,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["tail"],
         "by": 2.4,
@@ -135,7 +175,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -151,7 +193,7 @@
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "look",
             "by": 5
           }
         ],
@@ -160,9 +202,9 @@
       {
         "id": "p20",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 37,
         "y": 18,
-        "h": 15,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,15 +217,13 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
         "picture": "thing-branch",
-        "x": 29,
+        "x": 20,
+        "h": 16,
         "y": 18,
-        "h": 13,
         "enter": "drop",
         "on": ["branch"],
         "by": 2.4,
@@ -194,53 +234,13 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
-      {
-        "id": "p1",
-        "picture": "girl-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p20",
-        "picture": "animal-stand",
-        "x": 55,
-        "y": 18,
-        "h": 15,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Cheshire", "Cat", "चेशायर", "बिल्ली"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
       }
     ],
     "scene_5": [
       {
         "id": "p1",
         "picture": "girl-act",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -261,9 +261,9 @@
       {
         "id": "thing",
         "picture": "thing-mushroom",
-        "x": 52,
-        "y": 18,
+        "x": 54,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["mushroom", "मशरूम", "mushroom"],
         "by": 2.4,
@@ -302,7 +302,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 18,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -321,7 +321,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 46,
       "rod": true,
       "flip": true,
       "enter": "right",

@@ -1,4 +1,4 @@
-import type { Actor, Move, Person, Shape, Stage } from '../../shared/story.ts';
+import type { Actor, Move, Person, Pose, Shape, Stage } from '../../shared/story.ts';
 import type { Doing } from '../prompts/book.ts';
 
 /**
@@ -27,8 +27,18 @@ export const TALL: Record<Shape, number> = {
   being: 40,
 };
 
-/** Each shape has these three, and there is no time for more. */
-export type Pose = 'stand' | 'act' | 'low';
+/** How wide the plain puppet of each shape is in each pose, as a part of its height. */
+export const WIDE: Record<Shape, Record<Pose, number>> = {
+  boy: { stand: 0.28, act: 0.7, low: 0.37 },
+  girl: { stand: 0.34, act: 0.72, low: 0.39 },
+  man: { stand: 0.26, act: 0.36, low: 0.58 },
+  woman: { stand: 0.3, act: 0.36, low: 0.73 },
+  old_man: { stand: 0.27, act: 0.38, low: 0.58 },
+  old_woman: { stand: 0.28, act: 0.4, low: 0.6 },
+  animal: { stand: 1.57, act: 1.64, low: 1.73 },
+  bird: { stand: 0.89, act: 0.95, low: 0.76 },
+  being: { stand: 0.36, act: 0.68, low: 0.41 },
+};
 
 /** How to stand, and two moves. */
 type Way = [Pose, Move, Move];
@@ -75,22 +85,53 @@ const DO: Record<Doing, [Way, Way]> = {
 
 /** On the floor, in percent of the stage. */
 const FLOOR = 18;
-/** Someone who faces the first, as far to the right as the widest man fits. */
+/** Left free at both sides, and between two people. */
+const EDGE = 2;
+/** Someone who faces the first stands here, or as far to the left as they need. */
 const RIGHT = 60;
-const RIGHT_ANIMAL = 55;
+/** The stage is 9 wide and 16 high: something as wide as tall takes this much more of its width than of its height. */
+const ACROSS = 16 / 9;
+/** An animal that is lower than this would have its face hidden by a thing in front of it. */
+const LOW = 20;
+
+type Place = { x: number; h: number };
+type Places = { first: Place; second: Place; thing: Place };
+
+const heightOf = ({ shape, h }: Person) => h ?? TALL[shape];
+const widthOf = (person: Person, pose: Pose) =>
+  heightOf(person) * (person.wide ?? WIDE[person.shape])[pose] * ACROSS;
+
+/** Someone at their own size, or as big as this part of the stage's width lets them be. */
+function placeIn(room: number, x: number, person: Person, pose: Pose): Place {
+  const smaller = Math.min(1, room / widthOf(person, pose));
+  return { x, h: Math.floor(heightOf(person) * smaller) };
+}
 
 /**
- * How far from the left each of them stands, and how tall the thing is. On a phone, one as wide as tall just fits. An
- * animal on four legs takes as much room as two people.
+ * How far from the left everyone stands, and how tall. Two who need more room than there is both get smaller, as if seen
+ * from farther away, so that an elephant stays bigger than the boy who rides it.
  */
-function placesFor({ first, second, thing }: Casting) {
-  if (first && second) {
-    if (second.shape === 'animal') return { first: 2, second: RIGHT_ANIMAL, thing: 29, tall: 13 };
-    if (first.shape === 'animal') return { first: 2, second: RIGHT, thing: 42, tall: 12 };
-    return thing ? { first: 2, second: RIGHT, thing: 37, tall: 16 } : { first: 4, second: RIGHT };
+function placesFor({ first, second, thing }: Casting, pose: Pose): Partial<Places> {
+  if (!first) return { thing: { x: 30, h: 36 } };
+  const wide = widthOf(first, pose);
+  if (!second) {
+    if (!thing)
+      return { first: placeIn(100 - 2 * EDGE, Math.max(EDGE, Math.min(30, 50 - wide / 2)), first, pose) };
+    if (wide <= 42) return { first: placeIn(42, 10, first, pose), thing: { x: 52, h: 24 } };
+    if (wide <= 56) return { first: placeIn(56, EDGE, first, pose), thing: { x: 54, h: 24 } };
+    return { first: placeIn(66, EDGE, first, pose), thing: { x: 70, h: 16 } };
   }
-  if (first) return thing ? { first: 10, thing: 52, tall: 24 } : { first: 30 };
-  return { thing: 30, tall: 36 };
+  const other = widthOf(second, 'stand');
+  const smaller = Math.min(1, (100 - 3 * EDGE) / (wide + other));
+  const end = EDGE + wide * smaller;
+  const x = Math.max(end + EDGE, Math.min(RIGHT, 100 - EDGE - other * smaller));
+  const h = smaller < 1 ? 13 : 16;
+  return {
+    first: { x: EDGE, h: Math.floor(heightOf(first) * smaller) },
+    second: { x: Math.floor(x), h: Math.floor(heightOf(second) * smaller) },
+    // In front of the two, where they meet.
+    thing: { x: Math.round((end + x - h * ACROSS) / 2), h },
+  };
 }
 
 /** Every shape has these clothes, which scripts/dress-people.ts makes. The first are the ones it was drawn in. */
@@ -111,12 +152,12 @@ export function dressed(everyone: Person[]): PictureOf {
   return ({ id, shape }, pose) => `${shape}${clothes.get(id) ?? ''}-${pose}`;
 }
 
-const lead = (person: Person, x: number, picture: string, moves: Move[]): Actor => ({
-  id: person.id,
+const lead = ({ id }: Person, { x, h }: Place, picture: string, moves: Move[]): Actor => ({
+  id,
   picture,
-  x,
+  x: Math.round(x),
   y: FLOOR,
-  h: person.h ?? TALL[person.shape],
+  h,
   rod: true,
   voice: true,
   enter: 'left',
@@ -125,12 +166,12 @@ const lead = (person: Person, x: number, picture: string, moves: Move[]): Actor 
 });
 
 /** Faces whoever leads, and comes on when they are named, or a moment later. */
-const other = (person: Person, x: number, picture: string, names: string[]): Actor => ({
-  id: person.id,
+const other = ({ id }: Person, { x, h }: Place, picture: string, names: string[]): Actor => ({
+  id,
   picture,
   x,
   y: FLOOR,
-  h: person.h ?? TALL[person.shape],
+  h,
   rod: true,
   flip: true,
   enter: 'right',
@@ -152,52 +193,60 @@ export function stageOf(
 ): Stage {
   const pictureOf = dressed(everyone);
   let last = '';
-  /** Whoever leads, never in the same picture twice in a row if there is another. */
-  const leader = (person: Person, x: number, doing: Doing): Actor => {
+  /** Never in the same picture twice in a row if there is another. */
+  const wayOf = (person: Person, doing: Doing) => {
     const [usual, instead] = DO[doing];
     const [pose, ...moves] = pictureOf(person, usual[0]) === last ? instead : usual;
     last = pictureOf(person, pose);
-    return lead(person, x, last, moves);
+    return { pose, picture: last, moves };
   };
   const actorsIn = (casting: Casting): Actor[] => {
     const { first, second, thing, doing } = casting;
-    const places = placesFor(casting);
+    const way = first && wayOf(first, doing);
+    const places = placesFor(casting, way?.pose ?? 'stand');
     const people = [
-      ...(first ? [leader(first, places.first ?? 30, doing)] : []),
-      ...(first && second
-        ? [other(second, places.second ?? RIGHT, pictureOf(second, 'stand'), namesOf(second))]
+      ...(first && way && places.first ? [lead(first, places.first, way.picture, way.moves)] : []),
+      ...(second && places.second
+        ? [other(second, places.second, pictureOf(second, 'stand'), namesOf(second))]
         : []),
     ];
-    if (!thing) return people;
+    if (!thing || !places.thing) return people;
     const prop: Actor = {
       id: 'thing',
       picture: pictureOfThing(thing.name),
-      x: places.thing ?? 32,
+      ...places.thing,
       y: FLOOR,
-      h: places.tall ?? 24,
       enter: 'drop',
       // Alone on the stage, it is there from the start.
       ...(first && { on: thing.words, by: 2.4 }),
       acts: [{ move: 'wag', by: first ? 5 : 2 }],
       idle: ['wag', 'hop'],
     };
-    // Whoever comes later is in front. An animal is so low that the thing would hide its face.
-    const isLow = first?.shape === 'animal' || second?.shape === 'animal';
+    // Whoever comes later is in front.
+    const isLow = people.some(
+      ({ id, h }) => h < LOW && [first, second].some((who) => who?.id === id && who.shape === 'animal'),
+    );
     return isLow ? [prop, ...people] : [...people, prop];
   };
   const listener = castings.find(({ first }) => first)?.first;
+  const answers = listener && wayOf(listener, 'talks');
   const hint = castings.find(({ thing }) => thing)?.thing;
   return {
     scenes: Object.fromEntries(castings.map((casting) => [casting.scene, actorsIn(casting)])),
-    cast: here.map((person) =>
-      other(
+    // They come on beside whoever is there.
+    cast: here.map((person) => {
+      const x = person.shape === 'animal' ? 55 : RIGHT;
+      return other(
         person,
-        person.shape === 'animal' ? RIGHT_ANIMAL : RIGHT,
+        placeIn(100 - EDGE - x, x, person, 'stand'),
         pictureOf(person, 'stand'),
         namesOf(person),
-      ),
-    ),
-    answer: listener ? [leader(listener, 4, 'talks')] : [],
+      );
+    }),
+    answer:
+      listener && answers
+        ? [lead(listener, placeIn(50, 4, listener, answers.pose), answers.picture, answers.moves)]
+        : [],
     hint: hint ? pictureOfThing(hint.name) : '',
     art: {},
   };

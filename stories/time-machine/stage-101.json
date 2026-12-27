@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -24,8 +24,8 @@
       },
       {
         "id": "p2",
-        "picture": "man-stand",
-        "x": 66,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-fireplace",
-        "x": 40,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["fire", "आग", "अंगीठी", "aag", "angithi"],
         "by": 2.4,
@@ -62,7 +62,7 @@
     "cube": [
       {
         "id": "p2",
-        "picture": "man-act",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-wooden-cube",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cube", "box", "घन", "क्यूब", "डिब्ब", "dibba"],
         "by": 2.4,
@@ -142,8 +142,8 @@
       },
       {
         "id": "p5",
-        "picture": "man-stand",
-        "x": 66,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-clock",
-        "x": 40,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["time", "clock", "समय", "वक़्त", "वक्त", "टाइम", "samay", "waqt", "vakt"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p4",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-picture-frames",
-        "x": 40,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["picture", "portrait", "photo", "तस्वीर", "फ़ोटो", "फोटो", "tasveer", "foto"],
         "by": 2.4,
@@ -239,8 +239,8 @@
     "why": [
       {
         "id": "p3",
-        "picture": "man-stand",
-        "x": 4,
+        "picture": "man_c-stand",
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -261,7 +261,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 62,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,

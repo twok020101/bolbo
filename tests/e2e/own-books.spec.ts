@@ -5,7 +5,7 @@ import { words } from '../../web/words.ts';
 import { Finger, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
 import { speaking } from './made-up-voice.ts';
-import { type APIRequestContext, expect, type Locator, type Page, request, test } from './test.ts';
+import { type APIRequestContext, BOOKS, expect, type Locator, type Page, request, test } from './test.ts';
 
 /** A reader tells a section of a book they brought themselves. */
 
@@ -226,7 +226,7 @@ test('a connection that breaks off goes on where it was, and sends nothing twice
     'PUT /api/books/ID/chapters/4',
   ]);
   await page.reload();
-  await expect(page.getByRole('listitem')).toHaveCount(8);
+  await expect(page.getByRole('listitem')).toHaveCount(BOOKS + 1);
   expect(sent.filter((what) => what.startsWith('PUT'))).toHaveLength(3);
 });
 
@@ -297,7 +297,7 @@ test('a book that leaves the shelf leaves our server, and its videos keep their 
   await page.unrouteAll();
   await button(page, trouble.again).click();
   await button(page, shelf.sure.yes).click();
-  await expect(page.getByRole('listitem')).toHaveCount(6);
+  await expect(page.getByRole('listitem')).toHaveCount(BOOKS - 1);
   expect(await onServer(page)).toEqual([]);
   expect((await page.request.get(`/api/books/${id}`)).status()).toBe(404);
 

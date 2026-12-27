@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-snow",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["snow"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-handkerchief",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["handkerchief"],
         "by": 2.4,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 68,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-card",
-        "x": 37,
-        "y": 18,
+        "x": 53,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["card"],
         "by": 2.4,
@@ -203,8 +203,8 @@
         "id": "thing",
         "picture": "thing-case",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["case"],
         "by": 2.4,
@@ -221,7 +221,7 @@
       {
         "id": "p41",
         "picture": "man_b-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -242,9 +242,9 @@
       {
         "id": "thing",
         "picture": "thing-safe",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["safe", "तिजोरी", "tijori"],
         "by": 2.4,

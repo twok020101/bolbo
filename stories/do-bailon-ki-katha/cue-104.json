@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "ऐसे मृतक बैलों का कौन खरीदार होता?",
+    "en": "Who would buy bullocks that were half dead?"
+  },
+  "soFar": {
+    "hi": "भूखे-प्यासे बंद रहकर भी उन्होंने दीवार तोड़ी और बाक़ी जानवरों को आज़ाद कर दिया। वे ख़ुद वहीं रह गए, और अब उनकी नीलामी होने वाली है।",
+    "en": "Locked up and hungry, they broke the wall and set the other animals free. They themselves stayed behind, and now they are to be sold."
+  },
+  "start": {
+    "en": "So Heera and Moti are locked up, with nothing to eat…",
+    "hi": "तो हीरा और मोती बंद हैं, और खाने को कुछ नहीं…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["heera", "हीरा", "moti", "मोती", "watchman", "चौकीदार", "donkey", "गधा", "Gaya", "गया"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Heera and Moti are locked up in a cattle pound, and nobody gives them food.",
+      "keywords": [
+        "wall",
+        "enclosure",
+        "starve",
+        "food",
+        "दीवार",
+        "बाड़",
+        "भूखे",
+        "खाना",
+        "deewar",
+        "baad",
+        "bhookhe",
+        "khana"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Heera breaks the mud wall with his horns, and the watchman beats him and ties him up.",
+      "keywords": [
+        "rope",
+        "watchman",
+        "beats",
+        "escape",
+        "रस्सी",
+        "चौकीदार",
+        "पीटता",
+        "भागना",
+        "rassi",
+        "chaukidar",
+        "peetta",
+        "bhagna",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Moti pushes against the wall until it falls, and the other animals run free.",
+      "keywords": [
+        "push",
+        "down",
+        "weak",
+        "animals",
+        "धक्का",
+        "नीचे",
+        "कमज़ोर",
+        "जानवर",
+        "dhakka",
+        "neeche",
+        "kamzor",
+        "janwar",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The donkeys are too afraid to leave. Moti could go too, but he stays with Heera.",
+      "keywords": [
+        "rope",
+        "donkeys",
+        "tries",
+        "flee",
+        "रस्सी",
+        "गधे",
+        "कोशिश",
+        "भागना",
+        "rassi",
+        "gadhe",
+        "koshish",
+        "bhagna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "After a week without food the two are skin and bones, and people come to look at them.",
+      "keywords": [
+        "tied",
+        "week",
+        "bodies",
+        "gather",
+        "बंधे",
+        "हफ्ता",
+        "शरीर",
+        "इकट्ठा",
+        "bandhe",
+        "hafta",
+        "shareer",
+        "ikattha",
+        "cart"
+      ]
+    }
+  ]
+}

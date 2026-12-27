@@ -217,7 +217,8 @@ function fill(wishes: Wish[], turns: Turn[], scene: Scene, words: Word[], loud: 
         const busyUntil = Math.max(
           ...wishes.filter((w) => w.index === index && w.t < t).map((w) => w.t + seconds(w.move)),
         );
-        return actor.idle?.length && from < t && busyUntil <= t && t + 1.2 < out && next.index !== index;
+        const isFree = t + 1.2 < (next.index === index ? Math.min(next.t, out) : out);
+        return actor.idle?.length && from < t && busyUntil <= t && isFree;
       });
       const who = free[beats.length % free.length];
       const move = who?.actor.idle?.[Math.floor(beats.length / free.length) % who.actor.idle.length];

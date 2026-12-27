@@ -1,0 +1,107 @@
+{
+  "last": {
+    "hi": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter.",
+    "en": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter."
+  },
+  "soFar": {
+    "hi": "बलना को ढूँढ़ने वाले सब पत्थर बन जाते हैं। उसका बेटा बड़ा होकर निकलता है, और मालिन उसे लड़की के कपड़े पहनाकर मदद करती है।",
+    "en": "Everyone who looks for Balna is turned into stone. When her son is big, he goes after them, and the gardener’s wife helps him and dresses him as a girl."
+  },
+  "start": {
+    "en": "So the baby is left all alone…",
+    "hi": "तो बच्चा बिल्कुल अकेला रह जाता है…"
+  },
+  "question": {
+    "en": "Which thing once turned out to be something quite different?",
+    "hi": "कौन-सी चीज़ कुछ और ही निकली, और आप धोखा खा गए?"
+  },
+  "names": [
+    "sisters",
+    "बहनें",
+    "Prince",
+    "राजकुमार",
+    "Malee’s wife",
+    "मालिन",
+    "Magician",
+    "जादूगर",
+    "Raja",
+    "राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The sisters find the baby alone, and Balna is gone, and her husband and his brothers do not come back either.",
+      "keywords": [
+        "crying",
+        "baby",
+        "missing",
+        "princesses",
+        "रोता",
+        "बच्चा",
+        "गायब",
+        "राजकुमारियां",
+        "rota",
+        "bachcha",
+        "gayab",
+        "rajkumariein",
+        "servants"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Balna’s son grows up, hears what happened and sets out to find his parents.",
+      "keywords": [
+        "history",
+        "parents",
+        "uncles",
+        "son",
+        "इतिहास",
+        "माता पिता",
+        "चाचा",
+        "बेटा",
+        "itihas",
+        "mata pita",
+        "chacha",
+        "beta",
+        "tower"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The gardener’s wife tells him that a magician turned all those men into stones and keeps a lady in a tower.",
+      "keywords": [
+        "enchanter",
+        "stones",
+        "trees",
+        "warns",
+        "जादूगर",
+        "पत्थर",
+        "पेड़",
+        "चेतावनी",
+        "jadugar",
+        "patthar",
+        "ped",
+        "chetawani",
+        "house"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He asks her to help him, and she dresses him up as a girl in a sari.",
+      "keywords": [
+        "disguises",
+        "saree",
+        "help",
+        "stay",
+        "छलावा",
+        "साड़ी",
+        "मदद",
+        "ठहरना",
+        "chhalawa",
+        "sadi",
+        "madad",
+        "thaharna"
+      ]
+    }
+  ]
+}

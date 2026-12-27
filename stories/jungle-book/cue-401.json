@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "They were called the holluschickie—the bachelors—and there were perhaps two or three hundred thousand of them at Novastoshnah alone.",
+    "en": "They were called the holluschickie—the bachelors—and there were perhaps two or three hundred thousand of them at Novastoshnah alone."
+  },
+  "soFar": {
+    "hi": "यह दूसरी कहानी है, उत्तर के एक ठंडे टापू की। हर बसंत वहाँ हज़ारों सील आती हैं, और बूढ़ा सी कैच किनारे पर अच्छी जगह के लिए लड़ता है।",
+    "en": "This is another story, from a cold island in the north. Thousands of seals come there each spring, and old Sea Catch fights for a good place on the beach."
+  },
+  "start": {
+    "en": "So there’s this old seal named Sea Catch, and he…",
+    "hi": "तो एक बूढ़ी सील है जिसका नाम सी कैच है, और वह…"
+  },
+  "question": {
+    "en": "What is your favourite place at home?",
+    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+  },
+  "names": ["Sea Catch", "सी कैच"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The old seal Sea Catch swims to the beach of Novastoshnah in spring to find a good place.",
+      "keywords": [
+        "swims",
+        "novastoshnah",
+        "spring",
+        "rock",
+        "तैराकी",
+        "नोवास्टोश्नाह",
+        "वसंत",
+        "चट्टान",
+        "tairaki",
+        "vasant",
+        "chattan",
+        "steamer"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Thousands of seals fight on the beach for a good rock near the sea.",
+      "keywords": [
+        "swims",
+        "sea",
+        "fight",
+        "तैराकी",
+        "समुद्र",
+        "लड़ाई",
+        "सील",
+        "tairaki",
+        "samudra",
+        "ladai",
+        "mane"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sea Catch fights other seals to get room by the sea for his nursery.",
+      "keywords": [
+        "fight",
+        "nursery",
+        "room",
+        "sea",
+        "लड़ाई",
+        "नर्सरी",
+        "कमरा",
+        "समुद्र",
+        "ladai",
+        "kamra",
+        "samudra",
+        "teeth"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Young seals play on the sand dunes while the older ones fight on the beach.",
+      "keywords": [
+        "dunes",
+        "play",
+        "older",
+        "beach",
+        "रेत",
+        "खेल",
+        "बूढ़े",
+        "समुद्रतट",
+        "ret",
+        "khel",
+        "budhe",
+        "samudratat",
+        "basalt",
+        "rocks"
+      ]
+    }
+  ]
+}

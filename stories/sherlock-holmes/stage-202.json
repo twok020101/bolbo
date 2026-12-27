@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-paper",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["paper"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-camera",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["camera", "कैमरा", "camera"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-advertisement",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["advertisement"],
         "by": 2.4,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-stair",
-        "x": 37,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["stair"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-chair",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["chair"],
         "by": 2.4,

@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "This he laid near the princess’s bed, and then his little bed carried him back to the old woman’s house.",
+    "en": "This he laid near the princess’s bed, and then his little bed carried him back to the old woman’s house."
+  },
+  "soFar": {
+    "hi": "राजकुमार चार फ़कीरों को चकमा देकर जादुई पलंग पर उड़ जाता है। वह एक बुढ़िया के घर रुकता है और रात को चमकती राजकुमारी लाबम को देखता है।",
+    "en": "The prince tricks four fakirs and flies off on a magic bed. He stays with an old woman, sees Princess Labam shine at night, and leaves leaves next to her bed."
+  },
+  "start": {
+    "en": "So this prince is trying to get to a princess…",
+    "hi": "तो यह राजकुमार एक राजकुमारी तक पहुँचने की कोशिश कर रहा है…"
+  },
+  "question": {
+    "en": "Which thing at home would you like to hear talk?",
+    "hi": "घर की कौन-सी चीज़ बोल सके, तो आप उसे सुनना चाहेंगे?"
+  },
+  "names": [
+    "fakir",
+    "फ़कीर",
+    "Prince",
+    "राजकुमार",
+    "old woman",
+    "बुढ़िया",
+    "Princess Labam",
+    "राजकुमारी लाबम",
+    "Raja",
+    "राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Four fakirs fight over a flying bed, a bag that gives everything, a bowl of water and a stick that beats people.",
+      "keywords": [
+        "items",
+        "jungle",
+        "arguing",
+        "fakirs",
+        "वस्तुएँ",
+        "जंगल",
+        "बहस",
+        "साधु",
+        "vastuein",
+        "jangal",
+        "bahas",
+        "sadhu",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince shoots arrows for them to run after, and then he flies away on the bed with all four things.",
+      "keywords": [
+        "bed",
+        "trick",
+        "items",
+        "princess",
+        "बिस्तर",
+        "चाल",
+        "वस्तुएँ",
+        "राजकुमारी",
+        "bistar",
+        "chaal",
+        "vastuein",
+        "rajkumari",
+        "arrow"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He comes to an old woman’s house and takes a wonderful dinner out of his bag for her.",
+      "keywords": [
+        "bag",
+        "dinner",
+        "shelter",
+        "old",
+        "थैला",
+        "भोजन",
+        "आश्रय",
+        "बूढ़ी",
+        "thaila",
+        "bhojan",
+        "aashray",
+        "budhi",
+        "plate"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The old woman says that nobody needs a lamp here, because at night Princess Labam shines from her roof.",
+      "keywords": [
+        "bowl",
+        "light",
+        "old",
+        "woman",
+        "कटोरा",
+        "प्रकाश",
+        "बुढ़िया",
+        "महिला",
+        "katora",
+        "prakash",
+        "budhiya",
+        "mahila",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "At midnight he flies to the sleeping princess on his bed and leaves betel leaves next to her.",
+      "keywords": [
+        "bed",
+        "room",
+        "leaf",
+        "betel",
+        "बिस्तर",
+        "कक्ष",
+        "पत्ता",
+        "पान",
+        "bistar",
+        "kaksh",
+        "patta",
+        "paan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "“Bring me food, or give me leave to hunt here.”",
+    "en": "“Bring me food, or give me leave to hunt here.”"
+  },
+  "soFar": {
+    "hi": "चील ख़बर लाई कि बंदर मोगली को एक पुराने खंडहर शहर में ले गए हैं। बघीरा और काआ उधर दौड़ रहे हैं, और धीमा बालू पीछे पीछे आ रहा है।",
+    "en": "The kite brought the news: the monkeys took Mowgli to an old ruined city. Bagheera and Kaa are racing there, and slow Baloo comes behind them."
+  },
+  "start": {
+    "en": "So Rann the Kite saw something really bad…",
+    "hi": "तो आसमान में उड़ती चील ने कुछ बहुत बुरा देखा…"
+  },
+  "question": {
+    "en": "What is the oldest thing in your home?",
+    "hi": "आपके घर की सबसे पुरानी चीज़ कौन-सी है?"
+  },
+  "names": ["Rann", "चील", "Baloo", "बालू", "Bagheera", "बघीरा", "Kaa", "काआ अजगर", "monkey", "बंदर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rann the Kite reports that he saw Mowgli with the Bandar-log and they took him to the Cold Lairs.",
+      "keywords": [
+        "monkeys",
+        "ruins",
+        "creepers",
+        "palace",
+        "बंदर",
+        "खंडहर",
+        "लता",
+        "महल",
+        "bandar",
+        "khandhar",
+        "lata",
+        "mahal",
+        "wings"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Bagheera and Kaa hurry toward the Cold Lairs while Baloo falls behind because he is too slow.",
+      "keywords": [
+        "serpent",
+        "forest",
+        "chase",
+        "darkness",
+        "सर्प",
+        "जंगल",
+        "पीछा",
+        "अँधेरा",
+        "sarp",
+        "jungle",
+        "pichha",
+        "andhera",
+        "stream"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kaa is angry that the monkeys called him a worm, and they hurry to the ruined city where Mowgli is.",
+      "keywords": [
+        "scales",
+        "ruined",
+        "city",
+        "complaint",
+        "छिलके",
+        "खंडहर",
+        "शहर",
+        "शिकायत",
+        "chhilke",
+        "khandhar",
+        "shahar",
+        "shikayat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The monkeys play in the ruined palace and houses of the lost city without understanding what the buildings were for.",
+      "keywords": [
+        "stones",
+        "climbing",
+        "ruins",
+        "play",
+        "पत्थर",
+        "चढ़ाई",
+        "खंडहर",
+        "खेल",
+        "patthar",
+        "chadhai",
+        "khandhar",
+        "khel",
+        "domes"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli tries to weave creepers while the monkeys lose interest and he demands food instead.",
+      "keywords": [
+        "hunger",
+        "weeds",
+        "monkeys",
+        "ignoring",
+        "भूख",
+        "खरपतवार",
+        "बंदर",
+        "अनदेखा",
+        "bhukh",
+        "kharpatwar",
+        "bandar",
+        "andekha",
+        "creepers"
+      ]
+    }
+  ]
+}

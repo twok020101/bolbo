@@ -1,0 +1,96 @@
+{
+  "last": {
+    "hi": "Then Mowgli went to the Council, still laughing.",
+    "en": "Then Mowgli went to the Council, still laughing."
+  },
+  "soFar": {
+    "hi": "मोगली गाँव के एक लड़के से आग का बर्तन छीन लाया और दिन भर उसे जलाए रखा। अकेला का शिकार चूक गया है, और आज रात भेड़ियों की बैठक है।",
+    "en": "Mowgli took a pot of fire from a boy in the village and fed it all day. Akela has missed his kill, and tonight the wolves will meet."
+  },
+  "start": {
+    "en": "So there’s this boy, and he runs to steal some fire…",
+    "hi": "तो यह लड़का आग चुराने के लिए भागता है…"
+  },
+  "question": {
+    "en": "What do you light when the power goes out?",
+    "hi": "बिजली चली जाए, तो आप क्या जलाते हैं?"
+  },
+  "names": ["Mowgli", "मोगली", "Pack", "झुंड", "Bagheera", "बघीरा", "Akela", "अकेला", "Tabaqui", "तबाक़ी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli runs through the forest to the cave and hears the Pack Council hunting a Sambhur.",
+      "keywords": [
+        "forest",
+        "cave",
+        "pack",
+        "hunting",
+        "जंगल",
+        "गुफा",
+        "झुंड",
+        "शिकार",
+        "jungle",
+        "gupha",
+        "jhund",
+        "shikaar",
+        "mist"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli runs into the croplands and watches a child tend cattle by a fire.",
+      "keywords": [
+        "fields",
+        "fire",
+        "cattle",
+        "child",
+        "खेत",
+        "आग",
+        "मवेशी",
+        "बच्चा",
+        "khet",
+        "aag",
+        "maveshi",
+        "bachcha",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli takes a pot from a boy and meets Bagheera on a hill.",
+      "keywords": [
+        "pot",
+        "hill",
+        "bagheera",
+        "meeting",
+        "बर्तन",
+        "पहाड़ी",
+        "बैठक",
+        "मिलना",
+        "bartan",
+        "pahaadi",
+        "baithak",
+        "milna"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli shows Bagheera a fire-pot and later goes to the Council Rock.",
+      "keywords": [
+        "fire",
+        "rock",
+        "council",
+        "showing",
+        "आग",
+        "चट्टान",
+        "परिषद",
+        "दिखाना",
+        "aag",
+        "chattan",
+        "parishad",
+        "dikhana",
+        "branch"
+      ]
+    }
+  ]
+}

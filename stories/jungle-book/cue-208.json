@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "“Run!”",
+    "en": "“Run!”"
+  },
+  "soFar": {
+    "hi": "बघीरा हारते हारते पानी में कूद गया, और बालू ने जमकर लड़ाई की। फिर काआ आया, और सारे बंदर चीख़ते हुए भाग गए।",
+    "en": "Bagheera was nearly beaten and jumped into the water, and Baloo fought hard. Then Kaa came, and all the monkeys ran away screaming."
+  },
+  "start": {
+    "en": "So there’s this huge fight going on…",
+    "hi": "तो यहाँ एक बहुत बड़ी लड़ाई चल रही है…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Bagheera", "बघीरा", "monkey", "बंदर", "Baloo", "बालू", "Kaa", "काआ अजगर", "Mowgli", "मोगली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli watches Bagheera fight enemies while calling for Baloo to help him reach the water.",
+      "keywords": [
+        "water",
+        "tank",
+        "climb",
+        "call",
+        "पानी",
+        "टंकी",
+        "चढ़ना",
+        "पुकार",
+        "paani",
+        "chadhna",
+        "pukaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Baloo climbs up to fight monkeys and then hits them to protect Bagheera at the tank.",
+      "keywords": [
+        "monkeys",
+        "climb",
+        "hit",
+        "protect",
+        "बंदर",
+        "चढ़ना",
+        "मारना",
+        "रक्षा",
+        "bandar",
+        "chadhna",
+        "maarna",
+        "raksha",
+        "terrace"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Bagheera calls for Kaa's help while Baloo fights monkeys and Kaa coils to prepare for battle.",
+      "keywords": [
+        "coils",
+        "battle",
+        "call",
+        "fight",
+        "कुंडल",
+        "युद्ध",
+        "पुकार",
+        "लड़ना",
+        "kundal",
+        "yuddh",
+        "pukaar",
+        "ladna",
+        "coping",
+        "stone"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kaa strikes into the crowd around Baloo with his heavy head, and the monkeys run away.",
+      "keywords": [
+        "strikes",
+        "head",
+        "crowd",
+        "drive",
+        "प्रहार",
+        "सिर",
+        "भीड़",
+        "भगाना",
+        "prahaar",
+        "sir",
+        "bheed",
+        "bhagana"
+      ]
+    }
+  ]
+}

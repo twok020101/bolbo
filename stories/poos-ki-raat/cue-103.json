@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "हल्कू ने प्रसन्न-मुख से कहा—रात की ठण्ड में यहाँ सोना तो न पड़ेगा।",
+    "en": "Halku said with a happy face: “At least I won’t have to sleep here in the cold of the night.”"
+  },
+  "start": {
+    "en": "So the fire has gone out, but Halku feels warm at last…",
+    "hi": "तो आग बुझ चुकी है, पर हल्कू को आख़िर गरमाहट मिली है…"
+  },
+  "question": {
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
+  },
+  "names": ["Jabara", "जबरा", "Halku", "हल्कू", "Munni", "मुन्नी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Halku sits by the warm ashes. Jabara barks and runs to the field, because wild animals are in it.",
+      "keywords": [
+        "fire",
+        "field",
+        "worries",
+        "barks",
+        "आग",
+        "खेत",
+        "चिंता",
+        "भौंकता",
+        "aag",
+        "khet",
+        "chinta",
+        "bhauktā",
+        "blanket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Halku hears them eat his crop, but it is too cold to get up, and he falls asleep.",
+      "keywords": [
+        "fire",
+        "field",
+        "nilgais",
+        "barks",
+        "आग",
+        "खेत",
+        "नीलगाय",
+        "भौंकता",
+        "aag",
+        "khet",
+        "nilgāy",
+        "bhauktā",
+        "ashes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "In the morning Munni finds the field destroyed. She is sad, but Halku is glad: no more nights in the cold.",
+      "keywords": [
+        "tree",
+        "scolds",
+        "ruined",
+        "lying",
+        "पेड़",
+        "डांटती",
+        "बर्बाद",
+        "लेटता",
+        "peṛ",
+        "ḍāṇṭtī",
+        "barbād",
+        "leṭtā",
+        "bedsheet"
+      ]
+    }
+  ]
+}

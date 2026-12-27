@@ -1,0 +1,117 @@
+{
+  "last": {
+    "hi": "“Stand still, Little Brother, for thy feet may do us harm.”",
+    "en": "“Stand still, Little Brother, for thy feet may do us harm.”"
+  },
+  "soFar": {
+    "hi": "मोगली भूखा है और बंदरों की बातों से थक चुका है। बादल ने चाँद को ढका तो बघीरा ने हमला किया, और बंदरों ने मोगली को साँपों से भरे एक घर में गिरा दिया।",
+    "en": "Mowgli is hungry and tired of the monkeys’ talk. When a cloud covered the moon, Bagheera attacked, and the monkeys dropped Mowgli into a house full of snakes."
+  },
+  "start": {
+    "en": "So Mowgli gets stuck in the city with…",
+    "hi": "तो मोगली शहर में फँस जाता है और…"
+  },
+  "question": {
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+  },
+  "names": ["Mowgli", "मोगली", "monkey", "बंदर", "Kaa", "काआ अजगर", "Bagheera", "बघीरा", "Baloo", "बालू"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli roams an empty city and is pulled back by monkeys after trying to leave.",
+      "keywords": [
+        "monkeys",
+        "city",
+        "pulled",
+        "empty",
+        "बंदर",
+        "शहर",
+        "खींचा",
+        "खाली",
+        "bandar",
+        "shahar",
+        "khincha",
+        "khali",
+        "wild",
+        "pawpaws"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli goes to a terrace with shouting monkeys and sees a ruined summer-house.",
+      "keywords": [
+        "terrace",
+        "shouting",
+        "ruined",
+        "छत",
+        "चिल्लाते",
+        "खंडहर",
+        "ग्रीष्म गृह",
+        "chhat",
+        "chillate",
+        "khandhar",
+        "grishm grih",
+        "summer",
+        "house"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The monkeys sit in a crowd and praise themselves while Bagheera and Kaa watch from a ditch.",
+      "keywords": [
+        "praises",
+        "gather",
+        "ditch",
+        "ruined",
+        "प्रशंसा",
+        "इकट्ठा",
+        "खाई",
+        "खंडहर",
+        "prashansa",
+        "ikattha",
+        "khai",
+        "khandhar",
+        "cloud"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Bagheera races up to strike monkeys on the terrace after the cloud covers the moon.",
+      "keywords": [
+        "races",
+        "strike",
+        "cloud",
+        "moon",
+        "दौड़ा",
+        "वार",
+        "बादल",
+        "चाँद",
+        "dauda",
+        "vaar",
+        "baadal",
+        "chaand",
+        "slope"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Monkeys push Mowgli through a broken dome while Bagheera fights below.",
+      "keywords": [
+        "push",
+        "broken",
+        "dome",
+        "fights",
+        "धकेल",
+        "टूटा",
+        "गुंबद",
+        "लड़ता",
+        "dhakel",
+        "toota",
+        "gumbad",
+        "ladta",
+        "hole"
+      ]
+    }
+  ]
+}

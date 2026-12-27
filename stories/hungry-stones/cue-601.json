@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "Then the Cabuliwallah, not to be behindhand, would take his turn: “Well, little one, and when are you going to the father-in-law’s house?”",
+    "en": "Then the Cabuliwallah, not to be behindhand, would take his turn: “Well, little one, and when are you going to the father-in-law’s house?”"
+  },
+  "soFar": {
+    "hi": "छोटी मिनी पहले बड़े थैले वाले काबुलीवाले से डरती है। फिर वह उसके लिए मेवे लाता है, और दोनों दोस्त बनकर मज़ाक करते हैं।",
+    "en": "Little Mini is afraid of the Cabuliwallah with his big bag at first. Then he brings her nuts and raisins, and the two become friends and joke together."
+  },
+  "start": {
+    "en": "So there’s this guy writing his book…",
+    "hi": "तो एक आदमी अपनी किताब लिख रहा था…"
+  },
+  "question": {
+    "en": "What is always in your pocket or your bag?",
+    "hi": "आपकी जेब या बैग में हमेशा क्या रहता है?"
+  },
+  "names": ["Mini", "मिनी", "Rahmun Cabuliwallah", "रहमुन काबुलीवाला", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mini runs into her father’s room and chatters while he writes his book.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "novel"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "She sees a Cabuliwallah with a big bag in the street and calls him, and then she is afraid of him.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Cabuliwallah comes in and gives Mini nuts and raisins from his bag.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "boxes"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mini’s mother scolds her because she took a coin from the Cabuliwallah.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "bench"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mini asks what is in the bag, and the Cabuliwallah says: An elephant! They both laugh.",
+      "keywords": [
+        "window",
+        "nuts",
+        "bag",
+        "jokes",
+        "खिड़की",
+        "मेवे",
+        "थैला",
+        "मज़ाक",
+        "khidki",
+        "meve",
+        "thaila",
+        "mazaak",
+        "sari"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "“No,” she said sorrowfully, “those feet have never worn shoes, but thou art very like my Nathoo, and thou shalt be my son.”",
+    "en": "“No,” she said sorrowfully, “those feet have never worn shoes, but thou art very like my Nathoo, and thou shalt be my son.”"
+  },
+  "soFar": {
+    "hi": "झुंड से लड़ाई के बाद मोगली एक गाँव पहुँचा। मेसुआ को लगता है कि वह उसका बेटा है जिसे बरसों पहले बाघ ले गया था, और उसने उसे अपने घर में रख लिया।",
+    "en": "After his fight with the Pack, Mowgli came to a village. Messua thinks that he is her son, whom a tiger took long ago, and she gave him a home."
+  },
+  "start": {
+    "en": "So there’s this boy who gets chased out…",
+    "hi": "तो एक लड़का है जो जंगल से बाहर निकलकर…"
+  },
+  "question": {
+    "en": "What do you offer a guest first?",
+    "hi": "मेहमान के आते ही आप सबसे पहले क्या पेश करते हैं?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "villager",
+    "गाँववाला",
+    "Messua",
+    "मेसुआ",
+    "Gray Brother",
+    "ग्रे ब्रदर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli leaves the wolf cave and travels to an unknown plain after a fight.",
+      "keywords": [
+        "cave",
+        "plain",
+        "travel",
+        "fight",
+        "गुफा",
+        "मैदान",
+        "यात्रा",
+        "युद्ध",
+        "gupha",
+        "maidan",
+        "yatra",
+        "yuddh",
+        "flank"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli approaches a village and the crowd stares at his wolf bite marks.",
+      "keywords": [
+        "village",
+        "crowd",
+        "stare",
+        "marks",
+        "गाँव",
+        "भीड़",
+        "घूरना",
+        "निशान",
+        "gaon",
+        "bheed",
+        "ghurana",
+        "nishan",
+        "gate"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The villagers see the wolf bites on Mowgli, and he frowns at the crowd.",
+      "keywords": [
+        "crowd",
+        "frown",
+        "priest",
+        "scars",
+        "भीड़",
+        "आक्रोश",
+        "पुजारी",
+        "दाग",
+        "bheed",
+        "aakrosh",
+        "pujari",
+        "daag"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Messua thinks that Mowgli is her lost son, and she takes him home.",
+      "keywords": [
+        "house",
+        "son",
+        "decide",
+        "take",
+        "घर",
+        "बेटा",
+        "निर्णय",
+        "लेना",
+        "ghar",
+        "beta",
+        "nirnay",
+        "lena",
+        "rings"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Messua gives Mowgli milk and bread inside her hut with a looking glass.",
+      "keywords": [
+        "hut",
+        "milk",
+        "bread",
+        "glass",
+        "झोपड़ी",
+        "दूध",
+        "रोटी",
+        "शीशा",
+        "jhopdi",
+        "doodh",
+        "roti",
+        "sheesha",
+        "bedstead"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick.",
+    "en": "The prince always kept his bag, bowl, bed, and stick; only, as no one ever came to make war on him, he never needed to use the stick."
+  },
+  "soFar": {
+    "hi": "चींटियाँ तेल निकालती हैं, बाघ राक्षसों को हराता है, और राजकुमारी का एक बाल पेड़ काट देता है। इस तरह दोनों की शादी हो जाती है।",
+    "en": "The ants press the oil, the tiger beats the demons, the bed flies to the drum in the sky, and one hair of the princess cuts the tree. So the two can marry."
+  },
+  "start": {
+    "en": "So the king gives him one hard task after another…",
+    "hi": "तो राजा उसे एक के बाद एक मुश्किल काम देता है…"
+  },
+  "question": {
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
+  },
+  "names": [
+    "Raja",
+    "राजा",
+    "Prince",
+    "राजकुमार",
+    "Ant king",
+    "चींटियों का राजा",
+    "tiger",
+    "बाघ",
+    "demon",
+    "राक्षस"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The king gives the prince the mustard seed and says that he will die if he fails.",
+      "keywords": [
+        "oil",
+        "crush",
+        "seed",
+        "king",
+        "तेल",
+        "कुचलना",
+        "बीज",
+        "राजा",
+        "tel",
+        "kuchalna",
+        "beej",
+        "raja",
+        "mustard"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince thinks of the Ant king, and all the ants come and press out the oil for him.",
+      "keywords": [
+        "ant",
+        "help",
+        "crush",
+        "oil",
+        "चींटी",
+        "मदद",
+        "कुचलना",
+        "तेल",
+        "cheenti",
+        "madad",
+        "kuchalna",
+        "tel"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Then he must fight two demons, and his friend the tiger comes and kills them.",
+      "keywords": [
+        "tiger",
+        "fight",
+        "demons",
+        "king",
+        "बाघ",
+        "लड़ना",
+        "राक्षस",
+        "राजा",
+        "baagh",
+        "ladna",
+        "rakshas",
+        "raja",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Then he flies up into the sky on his bed and beats the king’s drum there.",
+      "keywords": [
+        "bed",
+        "sky",
+        "beat",
+        "drum",
+        "बिस्तर",
+        "आकाश",
+        "पीटना",
+        "ढोल",
+        "bistar",
+        "aakash",
+        "peetna",
+        "dhol"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "At last he must cut a thick tree with a hatchet of wax, and the princess gives him one of her hairs, and it works.",
+      "keywords": [
+        "hair",
+        "split",
+        "tree",
+        "hatchet",
+        "बाल",
+        "फाड़ना",
+        "पेड़",
+        "कुल्हाड़ी",
+        "baal",
+        "phaadna",
+        "ped",
+        "kulhaadi"
+      ]
+    }
+  ]
+}

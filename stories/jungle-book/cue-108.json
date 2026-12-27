@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "The dawn was beginning to break when Mowgli went down the hillside alone, to meet those mysterious things that are called men.",
+    "en": "The dawn was beginning to break when Mowgli went down the hillside alone, to meet those mysterious things that are called men."
+  },
+  "soFar": {
+    "hi": "जलती टहनी से मोगली ने शेर खान और भेड़ियों को भगाया और अकेला को बचा लिया। वह ज़िंदगी में पहली बार रोया, और अब इंसानों के बीच रहने जा रहा है।",
+    "en": "With a burning branch Mowgli drove away Shere Khan and the wolves and saved Akela. He cried for the first time in his life, and now he goes to live with people."
+  },
+  "start": {
+    "en": "So there’s this boy who has to say goodbye to his wolf family…",
+    "hi": "तो एक लड़का है जिसे अपने भेड़िया परिवार को अलविदा कहना पड़ता है…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Akela",
+    "अकेला",
+    "Shere Khan",
+    "शेर खान",
+    "Pack",
+    "झुंड",
+    "Mother Wolf",
+    "माँ भेड़िया"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli uses a burning branch to threaten the wolves and save Akela from death.",
+      "keywords": [
+        "fire",
+        "branch",
+        "wolves",
+        "threaten",
+        "आग",
+        "डाल",
+        "भेड़िये",
+        "डराना",
+        "aag",
+        "daal",
+        "bhediye",
+        "darana",
+        "blazing"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli threatens Shere Khan with a burning branch and promises the pack he will not betray them.",
+      "keywords": [
+        "fire",
+        "branch",
+        "threaten",
+        "promise",
+        "आग",
+        "डाल",
+        "डराना",
+        "वादा",
+        "aag",
+        "daal",
+        "darana",
+        "vaada"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli drives the wolves away with a burning branch while sparing Akela and declaring he will return with Shere Khan's hide.",
+      "keywords": [
+        "fire",
+        "branch",
+        "drive",
+        "hide",
+        "आग",
+        "डाल",
+        "भगाना",
+        "खाल",
+        "aag",
+        "daal",
+        "bhagana",
+        "khaal"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli cries and says goodbye to his mother and the wolf cubs before leaving the jungle.",
+      "keywords": [
+        "cry",
+        "goodbye",
+        "mother",
+        "cubs",
+        "रोना",
+        "अलविदा",
+        "माँ",
+        "बच्चे",
+        "rona",
+        "alvida",
+        "maa",
+        "bacche",
+        "coat"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli says farewell to the wolf cubs and parents and departs down the hillside at dawn.",
+      "keywords": [
+        "farewell",
+        "hillside",
+        "dawn",
+        "depart",
+        "विदाई",
+        "पहाड़ी",
+        "सुबह",
+        "जाना",
+        "vidai",
+        "pahaadi",
+        "subah",
+        "jaana"
+      ]
+    }
+  ]
+}

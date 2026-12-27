@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-coffee",
-        "x": 37,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["coffee"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-bell-pull",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bell", "pull"],
         "by": 2.4,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 65,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-letter",
-        "x": 37,
-        "y": 18,
+        "x": 50,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["letter", "पत्र", "patra"],
         "by": 2.4,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-photograph",
-        "x": 37,
-        "y": 18,
+        "x": 33,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["photograph"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-ring",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["ring", "अंगूठी", "anguthi"],
         "by": 2.4,

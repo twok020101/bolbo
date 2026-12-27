@@ -86,9 +86,9 @@
       {
         "id": "thing",
         "picture": "thing-brass-plate",
-        "x": 37,
-        "y": 18,
+        "x": 42,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["brass", "plate"],
         "by": 2.4,
@@ -127,8 +127,8 @@
         "id": "thing",
         "picture": "thing-little-bottle",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["little", "bottle", "बोतल", "bottle"],
         "by": 2.4,
@@ -167,8 +167,8 @@
         "id": "thing",
         "picture": "thing-looking-glass",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["looking", "glass"],
         "by": 2.4,
@@ -182,23 +182,6 @@
       }
     ],
     "scene_5": [
-      {
-        "id": "thing",
-        "picture": "thing-lesson-books",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["lesson", "books"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -223,7 +206,7 @@
       {
         "id": "p2",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 60,
         "y": 18,
         "h": 30,
         "rod": true,
@@ -238,6 +221,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-lesson-books",
+        "x": 31,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["lesson", "books"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -304,7 +304,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 17,
       "rod": true,
       "flip": true,
       "enter": "right",

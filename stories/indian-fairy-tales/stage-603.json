@@ -1,0 +1,440 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p18",
+        "picture": "man_b-low",
+        "x": 2,
+        "y": 18,
+        "h": 52,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
+        "picture": "animal_b-stand",
+        "x": 56,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["cat", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 44,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p20",
+        "picture": "animal_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 24,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p36",
+        "picture": "woman_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["golden", "princess", "सुनहरी", "राजकुमारी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 39,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p37",
+        "picture": "animal_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p35",
+        "picture": "woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["ogress", "राक्षसी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 33,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p20",
+        "picture": "animal_b-low",
+        "x": 2,
+        "y": 18,
+        "h": 21,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p21",
+        "picture": "animal_c-stand",
+        "x": 51,
+        "y": 18,
+        "h": 24,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["dog", "कुत्ता"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 39,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p21",
+        "picture": "animal_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 27,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
+        "picture": "animal_b-stand",
+        "x": 55,
+        "y": 18,
+        "h": 23,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["cat", "बिल्ली"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-ring",
+        "x": 43,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["ring"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p18",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["merchant’s", "son", "सौदागर", "बेटा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p20",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 23,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["cat", "बिल्ली"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p36",
+      "picture": "woman_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["golden", "princess", "सुनहरी", "राजकुमारी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p37",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["rat", "चूहा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p35",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["ogress", "राक्षसी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p21",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["dog", "कुत्ता"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p18",
+      "picture": "man_b-stand",
+      "x": 4,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-ring",
+  "art": {}
+}

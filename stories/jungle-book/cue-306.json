@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "“No, we will not hurt the village, for Messua was kind to me.”",
+    "en": "“No, we will not hurt the village, for Messua was kind to me.”"
+  },
+  "soFar": {
+    "hi": "बुलदेव बाघ की खाल ख़ुद रखना चाहता था, पर अकेला ने उसे रोक दिया। बुलदेव ने गाँव में कहा कि मोगली जादूगर है, और लोगों ने उस पर पत्थर फेंके।",
+    "en": "Buldeo wanted the tiger’s skin for himself, but Akela stopped him. Buldeo told the village that Mowgli is a wizard, and they threw stones at him."
+  },
+  "start": {
+    "en": "So Mowgli finally beats Shere Khan…",
+    "hi": "तो आख़िरकार मोगली शेर खान को हरा देता है…"
+  },
+  "question": {
+    "en": "What would you never sell, whatever it brought?",
+    "hi": "कौन-सी चीज़ आप किसी भी दाम पर नहीं बेचेंगे?"
+  },
+  "names": ["Mowgli", "मोगली", "Buldeo", "बुलदेव", "Akela", "अकेला", "villager", "गाँववाला", "Messua", "मेसुआ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli skins the dead Shere Khan while Buldeo approaches with a musket.",
+      "keywords": [
+        "skin",
+        "musket",
+        "carcass",
+        "hunter",
+        "खाल",
+        "बंदूक",
+        "लाश",
+        "शिकारी",
+        "khāl",
+        "bandūk",
+        "lāsh",
+        "śikārī",
+        "sheath"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli argues with Buldeo and Akela intervenes to protect him.",
+      "keywords": [
+        "shout",
+        "pack",
+        "alpha",
+        "threat",
+        "चिल्लाहट",
+        "झुंड",
+        "मुखिया",
+        "धमकी",
+        "chillāhat",
+        "jhund",
+        "mukhiyā",
+        "dhamkī",
+        "skin"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Buldeo surrenders to Mowgli and Akela after being threatened.",
+      "keywords": [
+        "surrender",
+        "weapon",
+        "bow",
+        "ground",
+        "समर्पण",
+        "हथियार",
+        "झुकाव",
+        "ज़मीन",
+        "samarpan",
+        "hathiyār",
+        "jhukāv",
+        "zamīn",
+        "amulet"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli and Akela bring the buffaloes home, and the angry villagers throw stones at them.",
+      "keywords": [
+        "herd",
+        "village",
+        "drive",
+        "mob",
+        "झुंड",
+        "गाँव",
+        "हांकना",
+        "भीड़",
+        "jhund",
+        "gāon",
+        "hāknā",
+        "bhīṛ",
+        "conches"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Messua tries to reach Mowgli but he drives the herd into the village and departs.",
+      "keywords": [
+        "mother",
+        "reach",
+        "herd",
+        "depart",
+        "माँ",
+        "पहुँच",
+        "मवेशी",
+        "प्रस्थान",
+        "māṁ",
+        "pahūñch",
+        "maveshī",
+        "prasthān",
+        "gate"
+      ]
+    }
+  ]
+}

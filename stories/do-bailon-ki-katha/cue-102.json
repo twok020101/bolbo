@@ -1,0 +1,99 @@
+{
+  "last": {
+    "hi": "बेचारे बार-बार जोर लगाकर रह जाते थे।",
+    "en": "The poor things pulled again and again, and had to give up."
+  },
+  "soFar": {
+    "hi": "वे एक बार भागकर घर आए, पर गया उन्हें फिर ले गया। वह उन्हें मारता है और सूखा भूसा देता है। बस एक छोटी लड़की रोज़ रात को उन्हें रोटी खिलाती है।",
+    "en": "They ran home once, but Gaya took them away again. He beats them and feeds them dry straw, and only a little girl brings them a roti each night."
+  },
+  "start": {
+    "en": "So Heera and Moti have run all the way home…",
+    "hi": "तो हीरा और मोती भागकर घर आ गए हैं…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": ["jhuri", "झूरी", "heera", "हीरा", "wife", "मालकिन", "Gaya", "गया", "moti", "मोती"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "In the morning Jhuri finds his two bullocks at the door. They broke their ropes and came home, and he hugs them.",
+      "keywords": [
+        "bulls",
+        "home",
+        "ropes",
+        "walked",
+        "बैल",
+        "घर",
+        "रस्सियाँ",
+        "चले",
+        "bail",
+        "ghar",
+        "rassiyan",
+        "chale"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Jhuri's wife is angry with the bullocks and gives them only dry straw.",
+      "keywords": [
+        "wife",
+        "straw",
+        "feed",
+        "scolds",
+        "पत्नी",
+        "सूखी",
+        "चारा",
+        "डांटती",
+        "patni",
+        "sukhi",
+        "chara",
+        "dantati"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Gaya takes them away again and beats them, but they refuse to pull his plough.",
+      "keywords": [
+        "cart",
+        "plow",
+        "yokes",
+        "break",
+        "गाड़ी",
+        "हल",
+        "जोता",
+        "तोड़",
+        "gadi",
+        "hal",
+        "jota",
+        "tod"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Every night a little girl secretly brings the two bullocks a roti each.",
+      "keywords": ["tied", "run", "away", "रोटी", "बंधे", "भाग", "योजना", "roti", "bandhe", "bhag", "yojana"]
+    },
+    {
+      "id": "scene_5",
+      "when": "Heera and Moti chew on their thick ropes at night, because they want to run away.",
+      "keywords": [
+        "chew",
+        "night",
+        "thick",
+        "mouth",
+        "चबाना",
+        "रात",
+        "मोटी",
+        "मुँह",
+        "chabana",
+        "raat",
+        "moti",
+        "munh",
+        "rope"
+      ]
+    }
+  ]
+}

@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-iron-bed",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["iron", "bed"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-skirt",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["skirt"],
         "by": 2.4,
@@ -143,7 +143,7 @@
       {
         "id": "p35",
         "picture": "man-stand",
-        "x": 60,
+        "x": 62,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-hat",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["hat"],
         "by": 2.4,
@@ -202,7 +202,7 @@
       {
         "id": "p34",
         "picture": "woman_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-cellar",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cellar", "तहखाना", "tahkhaana"],
         "by": 2.4,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-lock",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["lock"],
         "by": 2.4,

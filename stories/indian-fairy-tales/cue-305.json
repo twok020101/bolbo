@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "So saying, he went away.",
+    "en": "So saying, he went away."
+  },
+  "soFar": {
+    "hi": "बलना का बेटा मीनार में अपनी माँ को ढूँढ़ लेता है। वह जादूगर से उसका राज़ पूछती है, और वह बताता है कि उसकी जान दूर जंगल के एक हरे तोते में है।",
+    "en": "Balna’s son finds his mother in the tower. She asks the magician for his secret, and he says that his life is in a green parrot in a jungle far away."
+  },
+  "start": {
+    "en": "So there’s this magician, and he sees…",
+    "hi": "तो एक जादूगर है, और वो देखता है…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": [
+    "Magician",
+    "जादूगर",
+    "Malee’s wife",
+    "मालिन",
+    "Prince",
+    "राजकुमार",
+    "Balna",
+    "बलना",
+    "parrot",
+    "तोता"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The magician sees the girl in his garden and sends her to the tower with flowers for the lady.",
+      "keywords": [
+        "garden",
+        "flowers",
+        "tower",
+        "identity",
+        "बगीचा",
+        "फूल",
+        "टावर",
+        "पहचान",
+        "bagicha",
+        "phool",
+        "pehchan"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The boy ties his mother’s ring to the flowers and throws them to her.",
+      "keywords": [
+        "ring",
+        "nosegay",
+        "floor",
+        "throws",
+        "अंगूठी",
+        "गुच्छा",
+        "जमीन",
+        "फेंका",
+        "anguthi",
+        "guchcha",
+        "jameen",
+        "phenka"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Balna knows her son, and he tells her to say yes to the magician and ask him about his secret.",
+      "keywords": [
+        "imprisonment",
+        "son",
+        "marry",
+        "advises",
+        "बंदी",
+        "बेटा",
+        "शादी",
+        "सलाह",
+        "bandi",
+        "beta",
+        "shaadi",
+        "salah",
+        "tower"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Balna asks the magician if he can ever die.",
+      "keywords": [
+        "immortality",
+        "power",
+        "questions",
+        "marry",
+        "अमरता",
+        "शक्ति",
+        "पूछा",
+        "विवाह",
+        "amarta",
+        "shakti",
+        "pucha",
+        "vivah",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "He tells her that his life is in a green parrot, far away in a jungle, under six jars of water.",
+      "keywords": [
+        "parrot",
+        "secret",
+        "wedding",
+        "delays",
+        "तोता",
+        "रहस्य",
+        "विवाह",
+        "देरी",
+        "tota",
+        "rahasya",
+        "vivah",
+        "deri",
+        "cage"
+      ]
+    }
+  ]
+}

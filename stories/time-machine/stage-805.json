@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-land",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["land"],
         "by": 2.4,
@@ -65,9 +65,9 @@
       {
         "id": "p11",
         "picture": "old_man-stand",
-        "x": 60,
+        "x": 46,
         "y": 18,
-        "h": 52,
+        "h": 46,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -84,9 +84,9 @@
       {
         "id": "thing",
         "picture": "thing-caverns",
-        "x": 37,
-        "y": 18,
+        "x": 22,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["caverns"],
         "by": 2.4,
@@ -105,7 +105,7 @@
         "picture": "girl_b-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 42,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -124,9 +124,9 @@
       {
         "id": "p11",
         "picture": "old_man-stand",
-        "x": 60,
+        "x": 46,
         "y": 18,
-        "h": 52,
+        "h": 46,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-science",
-        "x": 37,
-        "y": 18,
+        "x": 21,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["science"],
         "by": 2.4,
@@ -185,7 +185,7 @@
         "picture": "girl-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 38,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-match",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["match"],
         "by": 2.4,
@@ -243,7 +243,7 @@
       "picture": "old_man-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 33,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -262,7 +262,7 @@
       "picture": "girl_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 42,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -281,7 +281,7 @@
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 38,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -308,11 +308,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

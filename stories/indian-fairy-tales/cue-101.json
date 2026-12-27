@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”",
+    "en": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”"
+  },
+  "soFar": {
+    "hi": "एक बोलने वाला तोता राजकुमार को सुंदर राजकुमारी लाबम के बारे में बताता है। वह उसे ढूँढ़ने निकलता है, और रास्ते में चींटियों और एक बाघ की मदद करता है।",
+    "en": "A talking parrot tells a prince about the beautiful Princess Labam, and he rides off to find her. On the way he feeds some ants and takes a thorn out of a tiger’s foot."
+  },
+  "start": {
+    "en": "So there’s this prince who goes out hunting and…",
+    "hi": "तो एक राजकुमार है जो शिकार पर गया और…"
+  },
+  "question": {
+    "en": "Which animal would you like to talk to?",
+    "hi": "आप किस जानवर से बात करना चाहेंगे?"
+  },
+  "names": ["Hiraman", "हीरामन", "Labam", "लाबम", "Prince", "राजकुमार", "parrot", "तोता", "Raja", "राजा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja’s son goes hunting in the jungle and shoots at some parrots, and one of them, Hiraman, can talk.",
+      "keywords": [
+        "gun",
+        "forest",
+        "bird",
+        "shot",
+        "बंदूक",
+        "जंगल",
+        "तोता",
+        "शिकार",
+        "bandook",
+        "jungle",
+        "tota",
+        "shikaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The parrots tell him that nobody is as beautiful as Princess Labam, and he wants to find her.",
+      "keywords": [
+        "prince",
+        "illness",
+        "bed",
+        "lie",
+        "राजकुमार",
+        "बीमारी",
+        "बिस्तर",
+        "झूठ",
+        "rajkumar",
+        "bimaari",
+        "bistar",
+        "jhooth"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Raja gives his son a horse and fine clothes, and he rides away to look for her.",
+      "keywords": [
+        "clothes",
+        "horse",
+        "father",
+        "quest",
+        "कपड़े",
+        "घोड़ा",
+        "पिता",
+        "खोज",
+        "kapde",
+        "ghoda",
+        "pita",
+        "khoj"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He gives his sweets to some hungry ants, and then he meets a tiger with a thorn in his foot.",
+      "keywords": [
+        "ants",
+        "sweets",
+        "thorn",
+        "tiger",
+        "चींटियां",
+        "मिठाई",
+        "कांटा",
+        "बाघ",
+        "chintiyaan",
+        "mithaai",
+        "kaanta",
+        "baagh",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "He cuts the thorn out, and the tiger promises to come whenever the prince needs him.",
+      "keywords": [
+        "wife",
+        "hides",
+        "thorn",
+        "removed",
+        "पत्नी",
+        "छिपाया",
+        "कांटा",
+        "निकला",
+        "patni",
+        "chhipaya",
+        "kaanta",
+        "nikaala"
+      ]
+    }
+  ]
+}

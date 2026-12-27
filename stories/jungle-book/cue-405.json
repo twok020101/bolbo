@@ -1,0 +1,104 @@
+{
+  "last": {
+    "hi": "He met with more adventures than can be told, and narrowly escaped being caught by the Basking Shark, and the Spotted Shark, and the Hammerhead, and he met all the untrustworthy ruffians that loaf up and down the seas, and the heavy polite fish, and the scarlet spotted scallops that are moored in one place for hundreds of years, and grow very proud of it; but he never met Sea Cow, and he never found an island that he could fancy.",
+    "en": "He met with more adventures than can be told, and narrowly escaped being caught by the Basking Shark, and the Spotted Shark, and the Hammerhead, and he met all the untrustworthy ruffians that loaf up and down the seas, and the heavy polite fish, and the scarlet spotted scallops that are moored in one place for hundreds of years, and grow very proud of it; but he never met Sea Cow, and he never found an island that he could fancy."
+  },
+  "soFar": {
+    "hi": "वालरस सी विच ने कहा कि ऐसी जगह सिर्फ़ समुद्री गाय को पता होगी। घर पर सब कोटिक पर हँसे, तो वह अकेला ही समुद्री गाय को ढूँढ़ने निकल पड़ा।",
+    "en": "Sea Vitch the walrus said that only Sea Cow would know such a place. At home the others laughed at Kotick, so he set off alone to find Sea Cow."
+  },
+  "start": {
+    "en": "So this white seal is looking for a safe island…",
+    "hi": "तो यह सफ़ेद सील एक सुरक्षित टापू ढूँढ़ रही है…"
+  },
+  "question": {
+    "en": "What would you take along to a place nobody has ever seen?",
+    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+  },
+  "names": [
+    "Kotick",
+    "कोटिक",
+    "Sea Vitch",
+    "सी विच",
+    "Sea Catch",
+    "सी कैच",
+    "Sea Cow",
+    "समुद्री गाय",
+    "Matkah",
+    "मतका"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick wakes the walruses and asks Sea Vitch for a safe place away from men.",
+      "keywords": [
+        "sea",
+        "safe",
+        "place",
+        "वालरस",
+        "समुद्र",
+        "सुरक्षित",
+        "जगह",
+        "walrus",
+        "samudra",
+        "surakshit",
+        "jagah",
+        "tusks"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kotick calls Sea Vitch a clam-eater and the gulls join in mocking him.",
+      "keywords": [
+        "mocking",
+        "clam",
+        "eater",
+        "गुल",
+        "मज़ाक",
+        "सीप",
+        "खानेवाला",
+        "gul",
+        "mazaak",
+        "seep",
+        "khanewala"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick returns to Novastoshnah and his family tells him to grow up and accept the killing.",
+      "keywords": [
+        "family",
+        "killing",
+        "grow",
+        "accept",
+        "परिवार",
+        "हत्या",
+        "बड़ा",
+        "स्वीकार",
+        "parivaar",
+        "hatya",
+        "bada",
+        "sweekar",
+        "beach"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick leaves alone to search the Pacific for Sea Cow and a safe island.",
+      "keywords": [
+        "pacific",
+        "island",
+        "search",
+        "alone",
+        "प्रशांत",
+        "द्वीप",
+        "खोज",
+        "अकेला",
+        "dweep",
+        "khoj",
+        "akela",
+        "scallops"
+      ]
+    }
+  ]
+}

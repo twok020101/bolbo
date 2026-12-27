@@ -135,7 +135,6 @@ const books: Record<string, About> = {
       'Punchkin',
       'The Broken Pot',
       'The Tiger, the Brahman, and the Jackal',
-      'The Soothsayer’s Son',
       'The Charmed Ring',
       'A Lac of Rupees for a Bit of Advice',
       'Why the Fish Laughed',

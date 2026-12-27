@@ -1,0 +1,126 @@
+{
+  "last": {
+    "hi": "“To talk of the soul of a money-lender in a beast that never had the courage of a jackal is child’s talk.”",
+    "en": "“To talk of the soul of a money-lender in a beast that never had the courage of a jackal is child’s talk.”"
+  },
+  "soFar": {
+    "hi": "मोगली ने इंसानों की तरह बोलना और रहना सीखा। उसके भेड़िए भाई ने बताया कि शेर खान लौटेगा, और मोगली ने बूढ़े शिकारी बुलदेव की कहानियों का मज़ाक़ उड़ाया।",
+    "en": "Mowgli learned to speak and dress like people. His wolf brother warned him that Shere Khan will come back, and Mowgli laughed at the old hunter Buldeo’s stories."
+  },
+  "start": {
+    "en": "So this wolf boy has to learn how people live…",
+    "hi": "तो भेड़ियों के इस लड़के को इंसानों की तरह रहना सीखना है…"
+  },
+  "question": {
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Messua",
+    "मेसुआ",
+    "Gray Brother",
+    "ग्रे ब्रदर",
+    "Buldeo",
+    "बुलदेव",
+    "Shere Khan",
+    "शेर खान"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli stays in a hut and learns human speech from Messua before sleeping outside.",
+      "keywords": [
+        "hut",
+        "speech",
+        "bed",
+        "night",
+        "झोपड़ी",
+        "बोली",
+        "बिस्तर",
+        "रात",
+        "jhopdi",
+        "boli",
+        "bistar",
+        "raat",
+        "thatch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Gray Brother visits Mowgli in the village to tell him that Shere Khan is hunting far away.",
+      "keywords": [
+        "visit",
+        "hunting",
+        "far",
+        "news",
+        "आना",
+        "शिकार",
+        "दूर",
+        "खबर",
+        "aana",
+        "shikaar",
+        "door",
+        "khabar",
+        "nose"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli learns village customs and helps a potter after a donkey slips in a clay pit.",
+      "keywords": [
+        "customs",
+        "potter",
+        "donkey",
+        "pit",
+        "रीति",
+        "कुम्हार",
+        "गधा",
+        "गड्ढा",
+        "riti",
+        "kumhaar",
+        "gadha",
+        "gaddha"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli is assigned to herd buffaloes and then listens to village tales under a fig tree.",
+      "keywords": [
+        "herd",
+        "buffaloes",
+        "fig",
+        "tales",
+        "चाराना",
+        "भैंस",
+        "अंजीर",
+        "कहानियाँ",
+        "charaana",
+        "bhains",
+        "anjeer",
+        "kahaniyan",
+        "musket"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli listens to Buldeo tell ghost stories and argues that the tiger is simply lame.",
+      "keywords": [
+        "ghost",
+        "stories",
+        "tiger",
+        "lame",
+        "भूत",
+        "कहानियाँ",
+        "बाघ",
+        "लंगड़ा",
+        "bhoot",
+        "kahaniyan",
+        "baagh",
+        "langda",
+        "books"
+      ]
+    }
+  ]
+}

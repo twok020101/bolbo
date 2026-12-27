@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "The princess went on waving her fan of peacock feathers, and the king finished his meal.",
+    "en": "The princess went on waving her fan of peacock feathers, and the king finished his meal."
+  },
+  "soFar": {
+    "hi": "दादी की कहानी में राजा बारह साल बाद घर आता है। वह अपनी बेटी को नहीं पहचानता और कहता है कि सुबह जो पहले दिखेगा, उससे उसकी शादी होगी।",
+    "en": "In Grannie’s story a king comes home after twelve years. He does not know his own daughter, and promises to marry her to the first man he sees in the morning."
+  },
+  "start": {
+    "en": "So Grannie finally starts her story…",
+    "hi": "तो दादी आख़िर अपनी कहानी शुरू करती हैं…"
+  },
+  "question": {
+    "en": "What do you eat first at a wedding?",
+    "hi": "शादी की दावत में आप सबसे पहले क्या खाते हैं?"
+  },
+  "names": [
+    "little boy",
+    "छोटा लड़का",
+    "Grannie",
+    "दादी",
+    "King",
+    "राजा",
+    "queen",
+    "रानी",
+    "princess",
+    "राजकुमारी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The boy holds Grannie tight until she begins: Once upon a time there was a king.",
+      "keywords": [
+        "granny",
+        "demand",
+        "story",
+        "mother",
+        "दादी",
+        "मांग",
+        "कहानी",
+        "माँ",
+        "dadi",
+        "kahani",
+        "maa",
+        "curtain"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The king goes to the forest to pray for a son, and the queen stays at home with their little daughter.",
+      "keywords": [
+        "king",
+        "forest",
+        "queen",
+        "grief",
+        "राजा",
+        "जंगल",
+        "रानी",
+        "दुख",
+        "raja",
+        "jungle",
+        "rani",
+        "dukh",
+        "dishes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "After twelve years the king comes home for one day, and a beautiful girl serves his food and fans him.",
+      "keywords": [
+        "feast",
+        "fan",
+        "return",
+        "prepare",
+        "दावत",
+        "पंखा",
+        "वापसी",
+        "तैयारी",
+        "daavat",
+        "pankha",
+        "vaapasi",
+        "taiyaari"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He hears that she is his own daughter and promises to marry her to the first man he sees in the morning.",
+      "keywords": [
+        "daughter",
+        "marry",
+        "promise",
+        "first",
+        "बेटी",
+        "शादी",
+        "वादा",
+        "पहला",
+        "beti",
+        "shaadi",
+        "vaada",
+        "pehla",
+        "seat"
+      ]
+    }
+  ]
+}

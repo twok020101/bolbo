@@ -1,0 +1,72 @@
+{
+  "last": {
+    "hi": "और मेरा नशा अब कुछ-कुछ उतरता हुआ मालूम होता था।",
+    "en": "And now my intoxication seemed to be wearing off a little."
+  },
+  "start": {
+    "en": "So the holidays are over, and the train is full…",
+    "hi": "तो छुट्टियाँ ख़त्म हो गईं, और गाड़ी खचाखच भरी है…"
+  },
+  "question": {
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+  },
+  "names": ["ishwari", "ईश्वरी", "passenger", "मुसाफ़िर", "Thakur", "ठाकुर", "servant", "नौकर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The two friends go home in a third class carriage that is full of people.",
+      "keywords": [
+        "train",
+        "prayag",
+        "crowd",
+        "holidays",
+        "ट्रेन",
+        "प्रयाग",
+        "भीड़",
+        "छुट्टियाँ",
+        "bheed",
+        "chhuttiyan",
+        "return",
+        "ticket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "A man with a big bundle keeps bumping into him, and he slaps the man.",
+      "keywords": [
+        "slap",
+        "bundle",
+        "anger",
+        "man",
+        "थप्पड़",
+        "गठरी",
+        "गुस्सा",
+        "आदमी",
+        "thappad",
+        "gathri",
+        "gussa",
+        "aadmi",
+        "big"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "All the passengers scold him, and Ishwari calls him an idiot. His dream is over.",
+      "keywords": [
+        "scold",
+        "passengers",
+        "fight",
+        "train",
+        "डांट",
+        "यात्री",
+        "झगड़ा",
+        "ट्रेन",
+        "daant",
+        "yatri",
+        "jhagda",
+        "window"
+      ]
+    }
+  ]
+}

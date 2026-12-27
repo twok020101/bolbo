@@ -1,0 +1,364 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p13",
+        "picture": "animal-low",
+        "x": 2,
+        "y": 18,
+        "h": 20,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p15",
+        "picture": "animal_c-stand",
+        "x": 48,
+        "y": 18,
+        "h": 23,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Matkah", "मतका"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-beach-pool",
+        "x": 36,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["beach", "pool", "तालाब", "talab"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "thing",
+        "picture": "thing-pacific",
+        "x": 48,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["pacific"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p15",
+        "picture": "animal_c-low",
+        "x": 2,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 61,
+        "y": 18,
+        "h": 19,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kotick", "कोटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p13",
+        "picture": "animal-low",
+        "x": 2,
+        "y": 18,
+        "h": 20,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p15",
+        "picture": "animal_c-stand",
+        "x": 48,
+        "y": 18,
+        "h": 23,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Matkah", "मतका"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-island",
+        "x": 36,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["island"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p13",
+        "picture": "animal-act",
+        "x": 2,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "by": 2
+          },
+          {
+            "move": "creep",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-wheat",
+        "x": 54,
+        "h": 24,
+        "y": 18,
+        "enter": "drop",
+        "on": ["wheat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p33",
+        "picture": "man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p13",
+        "picture": "animal-stand",
+        "x": 55,
+        "y": 18,
+        "h": 22,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kotick", "कोटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-sand-dune",
+        "x": 32,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["sand", "dune"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p13",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kotick", "कोटिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p15",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 20,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Matkah", "मतका"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p33",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kerick", "केरिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p13",
+      "picture": "animal-stand",
+      "x": 4,
+      "y": 18,
+      "h": 22,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-beach-pool",
+  "art": {}
+}

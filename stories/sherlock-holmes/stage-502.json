@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-envelope",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["envelope"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p15",
         "picture": "old_man_b-stand",
-        "x": 60,
+        "x": 65,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-box",
-        "x": 37,
-        "y": 18,
+        "x": 51,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["box", "पेटी", "peti"],
         "by": 2.4,
@@ -122,7 +122,7 @@
       {
         "id": "p15",
         "picture": "old_man_b-stand",
-        "x": 4,
+        "x": 2,
         "y": 18,
         "h": 52,
         "rod": true,
@@ -185,7 +185,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 60,
+        "x": 65,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -204,9 +204,9 @@
       {
         "id": "thing",
         "picture": "thing-notebooks",
-        "x": 37,
-        "y": 18,
+        "x": 51,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["notebooks"],
         "by": 2.4,
@@ -263,9 +263,9 @@
       {
         "id": "thing",
         "picture": "thing-envelope",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["envelope"],
         "by": 2.4,

@@ -24,14 +24,14 @@
       },
       {
         "id": "p2",
-        "picture": "man-stand",
-        "x": 65,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Watson", "डॉक्टर", "वॉटसन"],
+        "on": ["Watson", "वॉटसन"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-pink-letter",
-        "x": 40,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["letter", "paper", "चिट्ठी", "काग़ज़", "कागज", "chitthi", "kagaz"],
         "by": 2.4,
@@ -62,7 +62,7 @@
     "carriage": [
       {
         "id": "p2",
-        "picture": "man-act",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-horse-carriage",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["horse", "carriage", "घोड़", "गाड़ी", "बग्घी", "ghod", "gadi", "bagghi"],
         "by": 2.4,
@@ -121,7 +121,7 @@
     "visitor": [
       {
         "id": "p4",
-        "picture": "man-stand",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -143,7 +143,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-black-mask",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["mask", "नक़ाब", "नकाब", "मुखौट", "naqab", "nakab", "mukhaut"],
         "by": 2.4,
@@ -180,7 +180,7 @@
     "king": [
       {
         "id": "p4",
-        "picture": "man-act",
+        "picture": "man_c-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -202,7 +202,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-black-mask",
-        "x": 40,
-        "y": 18,
+        "x": 39,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["mask", "नक़ाब", "नकाब", "मुखौट", "naqab", "nakab", "mukhaut"],
         "by": 2.4,
@@ -239,10 +239,10 @@
     "photograph": [
       {
         "id": "p4",
-        "picture": "man-low",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 51,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -261,9 +261,9 @@
       {
         "id": "p3",
         "picture": "woman-stand",
-        "x": 66,
+        "x": 67,
         "y": 18,
-        "h": 53,
+        "h": 49,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-old-photograph",
-        "x": 40,
+        "x": 55,
+        "h": 13,
         "y": 18,
-        "h": 16,
         "enter": "drop",
         "on": ["photo", "picture", "तस्वीर", "फ़ोटो", "फोटो", "tasveer", "foto"],
         "by": 2.4,
@@ -298,7 +298,7 @@
     "gold": [
       {
         "id": "p4",
-        "picture": "man-low",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -311,7 +311,7 @@
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -320,7 +320,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -339,9 +339,9 @@
       {
         "id": "thing",
         "picture": "thing-bag-of-gold",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["gold", "bag", "सोन", "थैल", "sona", "sone", "thaili"],
         "by": 2.4,

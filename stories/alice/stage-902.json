@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-croquet-ground",
-        "x": 37,
-        "y": 18,
+        "x": 44,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["croquet", "ground"],
         "by": 2.4,
@@ -61,28 +61,11 @@
     ],
     "scene_2": [
       {
-        "id": "thing",
-        "picture": "thing-sun",
-        "x": 42,
-        "y": 18,
-        "h": 12,
-        "enter": "drop",
-        "on": ["sun"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p26",
         "picture": "animal_b-act",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 39,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -101,9 +84,9 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 60,
+        "x": 72,
         "y": 18,
-        "h": 43,
+        "h": 38,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -116,17 +99,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_3": [
+      },
       {
         "id": "thing",
-        "picture": "thing-rock",
-        "x": 42,
+        "picture": "thing-sun",
+        "x": 60,
+        "h": 13,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["rock", "चट्टान", "chattan"],
+        "on": ["sun"],
         "by": 2.4,
         "acts": [
           {
@@ -135,13 +116,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_3": [
       {
         "id": "p26",
         "picture": "animal_b-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 33,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -160,9 +143,9 @@
       {
         "id": "p25",
         "picture": "old_man_b-stand",
-        "x": 60,
+        "x": 62,
         "y": 18,
-        "h": 52,
+        "h": 33,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,6 +158,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-rock",
+        "x": 50,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["rock", "चट्टान", "chattan"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -222,7 +222,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 24,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -241,7 +241,7 @@
       "picture": "old_man_b-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 36,
       "rod": true,
       "flip": true,
       "enter": "right",

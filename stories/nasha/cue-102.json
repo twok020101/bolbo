@@ -1,0 +1,120 @@
+{
+  "last": {
+    "hi": "संभव है, ईश्वरी ने समझ लिया हो कि यह कितने पानी में है।",
+    "en": "Perhaps Ishwari had understood how well I could really ride."
+  },
+  "soFar": {
+    "hi": "स्टेशन पर ईश्वरी ने सबसे कह दिया कि उसका ग़रीब दोस्त एक राजा है जो सादे कपड़े पहनता है। दोस्त को शर्म आई, पर वह चुप रहा।",
+    "en": "At the station Ishwari told everyone that his poor friend is a prince who dresses simply. The friend was ashamed, but he said nothing."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What do you look for first in a new place?",
+    "hi": "किसी नई जगह पहुँचकर आप सबसे पहले क्या ढूँढ़ते हैं?"
+  },
+  "names": [
+    "ishwari",
+    "ईश्वरी",
+    "riyasat ali",
+    "रियासत अली",
+    "ramharakh",
+    "रामहरख",
+    "servant",
+    "नौकर",
+    "passenger",
+    "मुसाफ़िर"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The two friends eat at the station, and the waiters bow only to rich Ishwari.",
+      "keywords": [
+        "train",
+        "platform",
+        "food",
+        "ticket",
+        "ट्रेन",
+        "स्टेशन",
+        "खाना",
+        "डिब्बा",
+        "station",
+        "khana",
+        "dabba",
+        "refreshment",
+        "room"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "They travel second class for the first time in his life, and a passenger looks down on the poor one.",
+      "keywords": [
+        "argument",
+        "servant",
+        "train",
+        "window",
+        "बहस",
+        "नौकर",
+        "ट्रेन",
+        "खिड़की",
+        "bahas",
+        "naukar",
+        "khidki"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "In the morning Riyasat Ali and Ramharakh come to the station to welcome them.",
+      "keywords": [
+        "station",
+        "luggage",
+        "driver",
+        "car",
+        "स्टेशन",
+        "सामान",
+        "चालक",
+        "गाड़ी",
+        "saaman",
+        "chaalak",
+        "gaadi"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Ishwari tells them a big lie: his simple friend is a prince and a follower of Gandhi.",
+      "keywords": [
+        "clothes",
+        "wealth",
+        "servant",
+        "bag",
+        "कपड़े",
+        "अमीर",
+        "नौकर",
+        "बैग",
+        "kapde",
+        "ameer",
+        "naukar"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The poor student is afraid of horses, but he has to ride one behind Ishwari.",
+      "keywords": [
+        "story",
+        "horse",
+        "rich",
+        "nervous",
+        "कहानी",
+        "घोड़ा",
+        "अमीर",
+        "घबराहट",
+        "kahani",
+        "ghoda",
+        "ameer",
+        "ghabrahat"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "last": {
+    "hi": "“If he cannot do this he shall die.”",
+    "en": "“If he cannot do this he shall die.”"
+  },
+  "soFar": {
+    "hi": "हर रात वह राजकुमारी के लिए एक तोहफ़ा लाता है, और वह उससे शादी करना चाहती है। पर उसके पिता पहले ढेर सारी सरसों का तेल एक दिन में माँगते हैं।",
+    "en": "Night after night he brings the princess a present, and she wants to marry him. But her father says that he must first press the oil out of a heap of seeds."
+  },
+  "start": {
+    "en": "So every night he flies to her on his bed…",
+    "hi": "तो हर रात वह अपने पलंग पर उड़कर उसके पास जाता है…"
+  },
+  "question": {
+    "en": "What would you send to a friend far away?",
+    "hi": "दूर रहने वाले दोस्त को आप क्या भेजेंगे?"
+  },
+  "names": [
+    "old woman",
+    "बुढ़िया",
+    "Prince",
+    "राजकुमार",
+    "Princess Labam",
+    "राजकुमारी लाबम",
+    "Raja",
+    "राजा",
+    "Ant king",
+    "चींटियों का राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "In the morning the old woman wants him to go, but he says that he is ill and stays.",
+      "keywords": [
+        "servants",
+        "betel leaf",
+        "old",
+        "woman",
+        "नौकर",
+        "पान",
+        "दादी",
+        "कहती",
+        "naukar",
+        "paan",
+        "dadi",
+        "kahati",
+        "bag"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The next night he puts a lovely shawl over the sleeping princess.",
+      "keywords": [
+        "bag",
+        "shawl",
+        "sleeping",
+        "princess",
+        "थैला",
+        "शॉल",
+        "सोती",
+        "राजकुमारी",
+        "thaila",
+        "soti",
+        "rajkumari"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The third night he puts a ring on her finger, and she wakes up and wants to marry him.",
+      "keywords": [
+        "ring",
+        "wakes",
+        "talks",
+        "prince",
+        "अंगूठी",
+        "जागती",
+        "बात",
+        "राजकुमार",
+        "anguthi",
+        "jagti",
+        "baat",
+        "rajkumar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Her father the king says that he must first press the oil out of a big heap of mustard seed in one day.",
+      "keywords": [
+        "king",
+        "crush",
+        "mustard",
+        "seed",
+        "राजा",
+        "कुचल",
+        "सरसों",
+        "बीज",
+        "raja",
+        "kuchal",
+        "sarson",
+        "beej"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "There was no one there of the name of Raicharan.",
+    "en": "There was no one there of the name of Raicharan."
+  },
+  "soFar": {
+    "hi": "रायचरण अनुकूल से कहता है कि बच्चा उसी ने चुराया था, और फैलना उन्हें दे देता है। माँ बाप ख़ुश हैं, पर बूढ़े नौकर को जाना पड़ता है।",
+    "en": "Raicharan tells Anukul that he stole his child, and gives him Phailna. The parents are happy, but the old servant may not stay, and goes away for ever."
+  },
+  "start": {
+    "en": "So the old servant comes back, and…",
+    "hi": "तो पुराना नौकर लौट आता है, और…"
+  },
+  "question": {
+    "en": "Which present do you still have today?",
+    "hi": "आपको मिला कौन-सा तोहफ़ा आज भी आपके पास है?"
+  },
+  "names": [
+    "Anukul",
+    "अनुकूल",
+    "Raicharan",
+    "रायचरण",
+    "mistress",
+    "मालकिन",
+    "Phailna",
+    "फैलना",
+    "little Master",
+    "छोटे मालिक"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan greets his old master and says: It was I who stole your child.",
+      "keywords": [
+        "day",
+        "court",
+        "servant",
+        "आंगन",
+        "दिन",
+        "दरबार",
+        "नौकर",
+        "aangan",
+        "din",
+        "darbar",
+        "naukar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "On Sunday he brings Phailna, and the mistress takes the boy on her lap and cries for joy.",
+      "keywords": [
+        "sunday",
+        "wait",
+        "wife",
+        "boy",
+        "रविवार",
+        "प्रतीक्षा",
+        "पत्नी",
+        "लड़का",
+        "ravivar",
+        "pratiksha",
+        "patni",
+        "ladka",
+        "road"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Anukul says that Raicharan cannot stay, and Raicharan says that it was his fate.",
+      "keywords": [
+        "refuse",
+        "stay",
+        "forgive",
+        "stealing",
+        "अस्वीकार",
+        "ठहरना",
+        "क्षमा",
+        "चोरी",
+        "asweekar",
+        "thaharna",
+        "kshama",
+        "chori",
+        "feet"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Phailna asks his new father to give Raicharan some money, and the old man goes away for ever.",
+      "keywords": [
+        "forgive",
+        "leave",
+        "old",
+        "goodbye",
+        "माफ़",
+        "जाना",
+        "बुजुर्ग",
+        "विदाई",
+        "maaf",
+        "jaana",
+        "buzurg",
+        "vidai",
+        "money"
+      ]
+    }
+  ]
+}

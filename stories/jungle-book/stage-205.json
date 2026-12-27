@@ -1,0 +1,402 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p7",
+        "picture": "animal_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 42,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 54,
+        "y": 18,
+        "h": 33,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kaa", "काआ", "अजगर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-dried-well",
+        "x": 42,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["dried", "well"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "thing",
+        "picture": "thing-tree",
+        "x": 29,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["tree"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 28,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p4",
+        "picture": "animal_c-stand",
+        "x": 41,
+        "y": 18,
+        "h": 19,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Bagheera", "बघीरा"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "thing",
+        "picture": "thing-throat",
+        "x": 48,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["throat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      },
+      {
+        "id": "p4",
+        "picture": "animal_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 19,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 28,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kaa", "काआ", "अजगर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 33,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p7",
+        "picture": "animal_c-stand",
+        "x": 47,
+        "y": 18,
+        "h": 42,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Baloo", "बालू"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-jaws",
+        "x": 35,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["jaws"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p7",
+        "picture": "animal_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 42,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p26",
+        "picture": "animal_b-stand",
+        "x": 54,
+        "y": 18,
+        "h": 33,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Kaa", "काआ", "अजगर"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-water-hole",
+        "x": 42,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["water", "hole"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p7",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 36,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Baloo", "बालू"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p26",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 33,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kaa", "काआ", "अजगर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 14,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Bagheera", "बघीरा"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p27",
+      "picture": "animal_c-stand",
+      "x": 55,
+      "y": 18,
+      "h": 34,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["monkey", "बंदर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p7",
+      "picture": "animal_c-stand",
+      "x": 4,
+      "y": 18,
+      "h": 42,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-dried-well",
+  "art": {}
+}

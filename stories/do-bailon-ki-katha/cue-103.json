@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "रखवालों ने उसे भी पकड़ लिया।",
+    "en": "The watchmen caught him too."
+  },
+  "soFar": {
+    "hi": "छोटी लड़की ने उन्हें आज़ाद कर दिया। रास्ते में दोनों ने मिलकर एक बड़े साँड़ को हराया, पर फिर मटर के खेत में पकड़े गए।",
+    "en": "The little girl set them free. On the way they beat a huge bull together, but then they were caught in a pea field."
+  },
+  "start": {
+    "en": "So a little girl opens the rope at night…",
+    "hi": "तो रात में एक छोटी लड़की रस्सी खोल देती है…"
+  },
+  "question": {
+    "en": "What did you once share with a friend?",
+    "hi": "आपने कभी किसी दोस्त के साथ कौन-सी चीज़ बाँटी थी?"
+  },
+  "names": ["little girl", "लड़की", "heera", "हीरा", "moti", "मोती", "bull", "साँड़", "Gaya", "गया"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The little girl unties the bullocks at night and tells them to run.",
+      "keywords": [
+        "door",
+        "bulls",
+        "run",
+        "village",
+        "दरवाज़ा",
+        "बैल",
+        "भागो",
+        "गाँव",
+        "darwaza",
+        "bail",
+        "bhago",
+        "gaon"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Heera and Moti lose their way, eat peas in a field and play.",
+      "keywords": [
+        "field",
+        "peas",
+        "lost",
+        "villages",
+        "खेत",
+        "मटर",
+        "खो गए",
+        "गाँव",
+        "khet",
+        "matar",
+        "kho gaye",
+        "gaon"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A huge bull comes towards them, and the two friends make a plan.",
+      "keywords": [
+        "charges",
+        "huge",
+        "friends",
+        "fight",
+        "हमला",
+        "विशाल",
+        "दोस्त",
+        "लड़ो",
+        "hamla",
+        "vishal",
+        "dost",
+        "lado",
+        "bull"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "One attacks the bull from the front and one from the side, and the bull runs away.",
+      "keywords": [
+        "attack",
+        "back",
+        "front",
+        "run",
+        "हमला",
+        "पीछे",
+        "सामने",
+        "भाग",
+        "hamla",
+        "peeche",
+        "saamne",
+        "bhag",
+        "stomach"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Moti gets stuck in a wet pea field and is caught. Heera could flee, but he comes back to his friend.",
+      "keywords": [
+        "caught",
+        "sticks",
+        "men",
+        "field",
+        "पकड़े",
+        "डंडे",
+        "आदमी",
+        "खेत",
+        "pakde",
+        "dande",
+        "aadmi",
+        "khet"
+      ]
+    }
+  ]
+}

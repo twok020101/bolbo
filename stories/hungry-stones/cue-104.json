@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "Then, O, thou flower of the desert, swept away by the blood-stained dazzling ocean of grandeur, with its foam of jealousy, its rocks and shoals of intrigue, on what shore of cruel death wast thou cast, or in what other land more splendid and more cruel?",
+    "en": "Then, O, thou flower of the desert, swept away by the blood-stained dazzling ocean of grandeur, with its foam of jealousy, its rocks and shoals of intrigue, on what shore of cruel death wast thou cast, or in what other land more splendid and more cruel?"
+  },
+  "soFar": {
+    "hi": "हर शाम वह राजकुमार जैसे कपड़े पहनकर ईरानी लड़की की राह देखता है। एक रात वह उसे रोते सुनता है, और वह आज़ाद होना चाहती है।",
+    "en": "Every evening he dresses like a prince and waits for the Persian lady. One night he hears her cry under his bed and beg him to set her free."
+  },
+  "start": {
+    "en": "So he starts to dress up like a prince…",
+    "hi": "तो वह राजकुमार जैसे कपड़े पहनने लगता है…"
+  },
+  "question": {
+    "en": "What did you wear as a child to dress up as somebody else?",
+    "hi": "बचपन में भेस बदलने के लिए आपने क्या पहना था?"
+  },
+  "names": ["tax collector", "टैक्स कलेक्टर", "Persian lady", "ईरानी लड़की"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Every evening he puts on old fine clothes and a velvet cap like a prince and waits for the night.",
+      "keywords": [
+        "attire",
+        "rooms",
+        "night",
+        "searches",
+        "कपड़े",
+        "कमरे",
+        "रात",
+        "खोज",
+        "kapde",
+        "kamre",
+        "raat",
+        "khoj",
+        "velvet",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "In the mirror he sees the Persian lady for a moment, and then she is gone.",
+      "keywords": [
+        "mirror",
+        "beauty",
+        "alleys",
+        "chases",
+        "शीशा",
+        "सुंदरी",
+        "गलियां",
+        "पीछा",
+        "sheesha",
+        "sundari",
+        "galiyan",
+        "pichha",
+        "gold",
+        "slippers"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The wind blows out his lamps and he lies down and feels her near him in the dark.",
+      "keywords": [
+        "wind",
+        "light",
+        "serpent",
+        "coils",
+        "हवा",
+        "रोशनी",
+        "सांप",
+        "लिपटी",
+        "hawa",
+        "roshni",
+        "saamp",
+        "lipati",
+        "english",
+        "hat"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "One night he hears someone cry under his bed and beg him to take her away and set her free.",
+      "keywords": [
+        "sobs",
+        "bed",
+        "coat",
+        "hat",
+        "रोने",
+        "बिस्तर",
+        "कोट",
+        "टोपी",
+        "rone",
+        "bistar",
+        "topi",
+        "saddle"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "He asks her who she was, and thinks of a girl who was stolen from the desert and sold to a king.",
+      "keywords": [
+        "slave",
+        "desert",
+        "seraglio",
+        "questions",
+        "दास",
+        "रेगिस्तान",
+        "हरम",
+        "पूछा",
+        "daas",
+        "registan",
+        "haram",
+        "pucha",
+        "golden",
+        "palanquin"
+      ]
+    }
+  ]
+}

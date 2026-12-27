@@ -1,0 +1,95 @@
+{
+  "last": {
+    "hi": "And her daughter said, “I will watch.”",
+    "en": "And her daughter said, “I will watch.”"
+  },
+  "soFar": {
+    "hi": "उनकी माँ की क़ब्र पर फलों का एक पेड़ उगता है और बहनों का पेट भरता है। रानी उसे कटवा देती है, पर फिर वहाँ उन्हें मीठी मलाई मिलती है।",
+    "en": "A fruit tree grows on their mother’s grave and feeds the sisters. The queen has it cut down, but then they find sweet cream cake by the grave."
+  },
+  "start": {
+    "en": "So the seven sisters are always hungry, and then…",
+    "hi": "तो सातों बहनें हमेशा भूखी रहती हैं, और फिर…"
+  },
+  "question": {
+    "en": "What could you eat every single day?",
+    "hi": "कौन-सी चीज़ आप रोज़-रोज़ खा सकते हैं?"
+  },
+  "names": ["sisters", "बहनें", "Ranee", "रानी", "Balna", "बलना", "Raja", "राजा", "Prince", "राजकुमार"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A tree full of sweet fruit grows out of the grave, and the sisters eat from it every day.",
+      "keywords": [
+        "tree",
+        "grave",
+        "fruit",
+        "health",
+        "पेड़",
+        "कब्र",
+        "फल",
+        "स्वास्थ्य",
+        "ped",
+        "kabr",
+        "phal",
+        "swasthya",
+        "pomelo"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Ranee’s own daughter comes to watch them, and Balna gives her a fruit.",
+      "keywords": [
+        "invitation",
+        "sisters",
+        "tree",
+        "fruit",
+        "आमंत्रण",
+        "बहनें",
+        "पेड़",
+        "फल",
+        "amantran",
+        "behne",
+        "ped",
+        "phal",
+        "pomelo"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Ranee says that her head hurts and that only this tree, cut down and boiled, will help her.",
+      "keywords": [
+        "order",
+        "tree",
+        "boil",
+        "headache",
+        "आदेश",
+        "पेड़",
+        "उबालना",
+        "सिरदर्द",
+        "adesh",
+        "ped",
+        "ubalna",
+        "sirdard",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Then a small tank by the grave fills with cream cake, and the sisters eat that.",
+      "keywords": [
+        "tank",
+        "cake",
+        "tomb",
+        "health",
+        "कुंड",
+        "केक",
+        "मकबरा",
+        "स्वास्थ्य",
+        "kund",
+        "makbara",
+        "swasthya"
+      ]
+    }
+  ]
+}

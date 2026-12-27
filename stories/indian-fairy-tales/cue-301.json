@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "“Oh mother, mother, cannot you see your poor children, how unhappy we are, and how we are starved by our cruel step-mother?”",
+    "en": "“Oh mother, mother, cannot you see your poor children, how unhappy we are, and how we are starved by our cruel step-mother?”"
+  },
+  "soFar": {
+    "hi": "एक विधवा सात बहनों का खाना ख़राब करती है, उनके पिता से झूठ बोलती है और नई रानी बन जाती है। अब लड़कियों को लगभग कुछ खाने को नहीं मिलता।",
+    "en": "A widow spoils the food of the seven sisters, tells their father lies about them, and becomes the new queen. Now the girls get almost nothing to eat."
+  },
+  "start": {
+    "en": "So there’s this king with seven daughters, and…",
+    "hi": "तो एक राजा था, उसकी सात बेटियाँ थीं, और…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Raja", "राजा", "Balna", "बलना", "Ranee", "रानी", "sisters", "बहनें", "Prince", "राजकुमार"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja has seven daughters without a mother, and they cook for him, and the youngest is Balna.",
+      "keywords": [
+        "daughters",
+        "fire",
+        "widow",
+        "warns",
+        "बेटियां",
+        "आग",
+        "विधवा",
+        "चेतावनी",
+        "betiyan",
+        "aag",
+        "vidhwa",
+        "chetawani",
+        "hearth"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "A widow comes every day for fire and throws mud into the food behind their backs.",
+      "keywords": [
+        "mud",
+        "dinner",
+        "throws",
+        "suspects",
+        "कीचड़",
+        "खाना",
+        "फेंका",
+        "शक",
+        "keechad",
+        "khana",
+        "phenka",
+        "shak",
+        "dishes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Balna sees that she does it on purpose, but her sisters do not want to send her away.",
+      "keywords": [
+        "wall",
+        "hole",
+        "watches",
+        "scolds",
+        "दीवार",
+        "छेद",
+        "देखा",
+        "डांटा",
+        "deewar",
+        "chhed",
+        "dekha",
+        "daanta"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The widow says that the girls are careless and wicked, and the Raja marries her.",
+      "keywords": [
+        "tricking",
+        "admits",
+        "marries",
+        "ranee",
+        "धोखा",
+        "स्वीकार",
+        "शादी",
+        "रानी",
+        "dhokha",
+        "swikaar",
+        "shaadi",
+        "rani",
+        "mud"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The new Ranee gives the seven sisters almost nothing to eat, and they cry at their mother’s grave.",
+      "keywords": [
+        "starves",
+        "princesses",
+        "cry",
+        "tomb",
+        "भूखा",
+        "राजकुमारियां",
+        "रोना",
+        "कब्र",
+        "bhukha",
+        "rajkumariyan",
+        "rona",
+        "kabr",
+        "bread"
+      ]
+    }
+  ]
+}

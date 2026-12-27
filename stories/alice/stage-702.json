@@ -2,23 +2,6 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-tea",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["tea", "चाय", "chai"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p17",
         "picture": "man_b-stand",
         "x": 2,
@@ -29,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -42,9 +25,9 @@
       {
         "id": "p18",
         "picture": "animal_c-stand",
-        "x": 55,
+        "x": 52,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,6 +40,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-tea",
+        "x": 25,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["tea", "चाय", "chai"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_2": [
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-clock",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["clock", "घड़ी", "ghadi"],
         "by": 2.4,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-tea-spoon",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["tea", "spoon"],
         "by": 2.4,
@@ -178,23 +178,6 @@
       }
     ],
     "scene_4": [
-      {
-        "id": "thing",
-        "picture": "thing-tea-things",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["tea", "things", "चाय", "chai"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
       {
         "id": "p1",
         "picture": "girl-stand",
@@ -219,9 +202,9 @@
       {
         "id": "p16",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 60,
         "y": 18,
-        "h": 15,
+        "h": 46,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -234,17 +217,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_5": [
+      },
       {
         "id": "thing",
-        "picture": "thing-treacle",
-        "x": 42,
+        "picture": "thing-tea-things",
+        "x": 31,
+        "h": 16,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["treacle", "सिरप", "sirap"],
+        "on": ["tea", "things", "चाय", "chai"],
         "by": 2.4,
         "acts": [
           {
@@ -253,13 +234,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_5": [
       {
         "id": "p18",
         "picture": "animal_c-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 22,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -293,6 +276,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-treacle",
+        "x": 40,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["treacle", "सिरप", "sirap"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ]
   },
@@ -321,7 +321,7 @@
       "picture": "animal_c-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 20,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -378,7 +378,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 46,
       "rod": true,
       "flip": true,
       "enter": "right",

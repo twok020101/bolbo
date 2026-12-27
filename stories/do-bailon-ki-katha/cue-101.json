@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "तुमने जो कुछ खिलाया, वह सिर झुकाकर खा लिया, फिर तुमने हमें इस जालिम के हाथ क्यों बेच दिया?",
+    "en": "Whatever you gave us, we bowed our heads and ate it. So why did you sell us to this cruel man?"
+  },
+  "soFar": {
+    "hi": "हीरा और मोती दो बैल हैं, पक्के दोस्त, और अपने मालिक झूरी से बहुत प्यार करते हैं। अब उन्हें दूसरे गाँव भेज दिया गया है, और उन्हें लगता है कि झूरी ने उन्हें बेच दिया।",
+    "en": "Heera and Moti are two bullocks and best friends, and they love their farmer Jhuri. Now they are sent to another village, and they think that he sold them."
+  },
+  "start": {
+    "en": "So there are these two bullocks, Heera and Moti…",
+    "hi": "तो दो बैल हैं, हीरा और मोती…"
+  },
+  "question": {
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
+  },
+  "names": ["donkey", "गधा", "heera", "हीरा", "moti", "मोती", "Gaya", "गया", "jhuri", "झूरी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The donkey is called stupid, because it is so patient and never gets angry.",
+      "keywords": [
+        "donkey",
+        "animal",
+        "foolish",
+        "tolerant",
+        "गधा",
+        "जानवर",
+        "मूर्ख",
+        "सहनशील",
+        "gadha",
+        "janwar",
+        "murkh",
+        "sahansheel",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Being too simple and too good doesn't help anyone in this world.",
+      "keywords": [
+        "people",
+        "disrespected",
+        "conditions",
+        "simple",
+        "लोग",
+        "अपमानित",
+        "स्थिति",
+        "सरल",
+        "log",
+        "apmanit",
+        "sthiti",
+        "saral",
+        "stone"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Jhuri has two bullocks, Heera and Moti. They are best friends and talk without words.",
+      "keywords": [
+        "bulls",
+        "field",
+        "silent",
+        "work",
+        "बैल",
+        "खेत",
+        "चुपचाप",
+        "काम",
+        "bail",
+        "khet",
+        "chupchap",
+        "kaam",
+        "yoke"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Heera and Moti lick each other, and each wants to carry the heavier load.",
+      "keywords": [
+        "licking",
+        "smelling",
+        "resting",
+        "गाड़ी",
+        "चाटना",
+        "सूंघना",
+        "आराम",
+        "gadi",
+        "chaatna",
+        "sunghna",
+        "aaram",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Gaya takes the two bullocks to another village. They think that they were sold, and they pull the other way.",
+      "keywords": [
+        "in laws",
+        "sold",
+        "resist",
+        "sent",
+        "ससुराल",
+        "बेचना",
+        "विरोध",
+        "भेजा",
+        "sasural",
+        "bechna",
+        "virodh",
+        "bheja",
+        "rope"
+      ]
+    }
+  ]
+}

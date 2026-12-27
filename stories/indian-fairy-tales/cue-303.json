@@ -1,0 +1,97 @@
+{
+  "last": {
+    "hi": "At hearing which they let him go without further questioning.",
+    "en": "At hearing which they let him go without further questioning."
+  },
+  "soFar": {
+    "hi": "राजा बेटियों को जंगल में छोड़ देता है, और सात राजकुमार उनसे शादी करते हैं। फिर एक जादूगर बलना को कुत्ता बनाकर उसके बच्चे से दूर ले जाता है।",
+    "en": "The king leaves his daughters in the jungle, and seven princes marry them. Later a magician turns Balna into a little dog and takes her away from her baby."
+  },
+  "start": {
+    "en": "So the sisters are left alone in the jungle…",
+    "hi": "तो बहनें जंगल में अकेली रह जाती हैं…"
+  },
+  "question": {
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
+  },
+  "names": ["Balna", "बलना", "Ranee", "रानी", "Raja", "राजा", "sisters", "बहनें", "Prince", "राजकुमार"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Ranee finds out again and has the grave destroyed, and she wants the Raja to kill his daughters.",
+      "keywords": [
+        "cake",
+        "blood",
+        "step mother",
+        "ranee",
+        "केक",
+        "खून",
+        "सौतेली",
+        "रानी",
+        "khoon",
+        "sauteli",
+        "rani"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Raja takes his daughters into the jungle, and when they fall asleep he leaves them there.",
+      "keywords": [
+        "ruins",
+        "jungle",
+        "rice",
+        "crying",
+        "खंडहर",
+        "जंगल",
+        "चावल",
+        "रोना",
+        "khandhar",
+        "chawal",
+        "rona"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Seven princes find the seven sisters and marry them, and Balna marries the youngest.",
+      "keywords": ["princes", "jungle", "marry", "राजकुमार", "जंगल", "शादी", "rajkumar", "shadi", "horse"]
+    },
+    {
+      "id": "scene_4",
+      "when": "Balna sits by her baby’s cradle, and a fakir comes to her door.",
+      "keywords": [
+        "cradle",
+        "baby",
+        "palace",
+        "fakir",
+        "पालना",
+        "बच्चा",
+        "महल",
+        "फकीर",
+        "palna",
+        "baccha",
+        "mahal",
+        "fakeer"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "He is a magician and wants to marry her, and when she says no, he turns her into a little black dog.",
+      "keywords": [
+        "dog",
+        "magician",
+        "refuses",
+        "marry",
+        "कुत्ता",
+        "जादूगर",
+        "मना",
+        "शादी",
+        "kutta",
+        "jadugar",
+        "mana",
+        "shadi",
+        "dress"
+      ]
+    }
+  ]
+}

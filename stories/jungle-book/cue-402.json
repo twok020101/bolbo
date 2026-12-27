@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "The first time that Kotick went down to the sea a wave carried him out beyond his depth, and his big head sank and his little hind flippers flew up exactly as his mother had told him in the song, and if the next wave had not thrown him back again he would have drowned.",
+    "en": "The first time that Kotick went down to the sea a wave carried him out beyond his depth, and his big head sank and his little hind flippers flew up exactly as his mother had told him in the song, and if the next wave had not thrown him back again he would have drowned."
+  },
+  "soFar": {
+    "hi": "सी कैच और मतका का एक बच्चा हुआ, कोटिक, और वह पूरा सफ़ेद है। आज तक किसी ने सफ़ेद सील नहीं देखी थी।",
+    "en": "Sea Catch and Matkah have a baby, Kotick, and he is completely white. Nobody has ever seen a white seal before."
+  },
+  "start": {
+    "en": "So there’s this seal family living on the beach…",
+    "hi": "तो सीलों का एक परिवार है जो समुद्र किनारे रहता है…"
+  },
+  "question": {
+    "en": "What can be seen in your favourite old photograph?",
+    "hi": "आपकी सबसे प्यारी पुरानी तस्वीर में क्या दिखता है?"
+  },
+  "names": ["Sea Catch", "सी कैच", "Matkah", "मतका", "Kotick", "कोटिक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sea Catch finishes his forty-fifth fight and scolds Matkah for being late.",
+      "keywords": [
+        "fight",
+        "scolds",
+        "late",
+        "beach",
+        "लड़ाई",
+        "डांट",
+        "देरी",
+        "समुद्र",
+        "ladai",
+        "daant",
+        "deri",
+        "samudra",
+        "hind",
+        "flipper"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sea Catch and Matkah discuss crowded beaches and argue about moving to Otter Island.",
+      "keywords": [
+        "crowded",
+        "argue",
+        "island",
+        "move",
+        "भीड़",
+        "बहस",
+        "द्वीप",
+        "जाना",
+        "bheed",
+        "bahas",
+        "dweep",
+        "jaana",
+        "reservation"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Matkah and Sea Catch discover that their baby Kotick is completely white.",
+      "keywords": [
+        "white",
+        "baby",
+        "discover",
+        "fur",
+        "सफेद",
+        "बच्चा",
+        "खोजना",
+        "रोएं",
+        "safed",
+        "bachcha",
+        "khojna",
+        "roen",
+        "clam",
+        "shells"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick plays with other babies on the clean sand and learns to scuffle away from fights.",
+      "keywords": [
+        "sand",
+        "plays",
+        "scuffle",
+        "babies",
+        "रेत",
+        "खेलता",
+        "झगड़ा",
+        "बच्चे",
+        "ret",
+        "khelta",
+        "jhagda",
+        "bacche"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Matkah searches the playground for Kotick and warns him about swimming dangers.",
+      "keywords": [
+        "playground",
+        "searches",
+        "swimming",
+        "warns",
+        "मैदान",
+        "ढूंढती",
+        "तैराकी",
+        "चेतावनी",
+        "maidan",
+        "dhundhti",
+        "tairaki",
+        "chetawani",
+        "fore",
+        "flippers"
+      ]
+    }
+  ]
+}

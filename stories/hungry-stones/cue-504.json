@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "And the citizens are no longer regulated according to the Rules, but are good or bad, or both, according to their Ichcha.",
+    "en": "And the citizens are no longer regulated according to the Rules, but are good or bad, or both, according to their Ichcha."
+  },
+  "soFar": {
+    "hi": "टापू पर संगीत बजता है, और पान की रानी राजकुमार को चुनती है। दोनों राजा और रानी बनते हैं, और अब पत्ते हँस भी सकते हैं और रो भी सकते हैं।",
+    "en": "There is music on the island, and the Queen of Hearts chooses the Prince. The two become king and queen, and the cards are free to laugh and to cry."
+  },
+  "start": {
+    "en": "So the Queen of Hearts has to choose…",
+    "hi": "तो पान की रानी को अब चुनना है…"
+  },
+  "question": {
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
+  },
+  "names": [
+    "King of Spades",
+    "हुकुम का बादशाह",
+    "Queen of Hearts",
+    "पान की रानी",
+    "Prince",
+    "राजकुमार",
+    "Merchant’s son",
+    "सौदागर का बेटा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The King of Spades looks at himself in a mirror, and the Queens put on their finest clothes.",
+      "keywords": [
+        "cards",
+        "queens",
+        "dresses",
+        "insult",
+        "ताश",
+        "रानियाँ",
+        "पोशाक",
+        "ताना",
+        "taash",
+        "raniyan",
+        "poshak",
+        "tana",
+        "glass"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The young cards meet in the forest, but they do not know what to say.",
+      "keywords": [
+        "forest",
+        "birds",
+        "wind",
+        "silent",
+        "जंगल",
+        "पक्षी",
+        "हवा",
+        "चुप",
+        "jungle",
+        "pakshi",
+        "hawa",
+        "chup",
+        "robes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Prince asks for music and lights, because the Queen of Hearts will choose her husband tonight.",
+      "keywords": [
+        "prince",
+        "music",
+        "choose",
+        "mate",
+        "राजकुमार",
+        "संगीत",
+        "चुनना",
+        "साथी",
+        "rajkumar",
+        "sangeet",
+        "chunna",
+        "saathi",
+        "flutes"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Queen of Hearts sits in the garden and sees the Prince look up at her.",
+      "keywords": [
+        "sea",
+        "music",
+        "gaze",
+        "walk",
+        "समुद्र",
+        "संगीत",
+        "देखना",
+        "चलना",
+        "samudra",
+        "sangeet",
+        "dekhna",
+        "chalna",
+        "bower"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "She puts a garland of jasmine around his neck, and they become king and queen of the island.",
+      "keywords": [
+        "garland",
+        "crown",
+        "throne",
+        "jasmine",
+        "माला",
+        "ताज",
+        "सिंहासन",
+        "चमेली",
+        "mala",
+        "taaj",
+        "sinhasan",
+        "chameli"
+      ]
+    }
+  ]
+}

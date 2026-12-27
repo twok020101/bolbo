@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -25,7 +25,7 @@
       {
         "id": "p3",
         "picture": "woman-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 53,
         "rod": true,
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-magnifying-glass",
-        "x": 40,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["machine", "lens", "glass", "मशीन", "mashin"],
         "by": 2.4,
@@ -62,7 +62,7 @@
     "window": [
       {
         "id": "p2",
-        "picture": "man-act",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-lit-window",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["window", "light", "खिड़की", "रोशनी", "khidki", "roshni"],
         "by": 2.4,
@@ -142,14 +142,14 @@
       },
       {
         "id": "p2",
-        "picture": "man-stand",
-        "x": 65,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Watson", "डॉक्टर", "वॉटसन"],
+        "on": ["Watson", "वॉटसन"],
         "by": 1.2,
         "acts": [
           {
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-muddy-shoe",
-        "x": 40,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["shoe", "boot", "जूत", "joot", "jute"],
         "by": 2.4,
@@ -201,14 +201,14 @@
       },
       {
         "id": "p2",
-        "picture": "man-stand",
-        "x": 65,
+        "picture": "man_b-stand",
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Watson", "डॉक्टर", "वॉटसन"],
+        "on": ["Watson", "वॉटसन"],
         "by": 1.2,
         "acts": [
           {
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-staircase",
-        "x": 40,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["stairs", "steps", "सीढ़", "seedhi", "sidhi"],
         "by": 2.4,
@@ -239,7 +239,7 @@
     "letter": [
       {
         "id": "p2",
-        "picture": "man-act",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -261,7 +261,7 @@
       {
         "id": "p1",
         "picture": "man-stand",
-        "x": 66,
+        "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-pink-letter",
-        "x": 40,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["letter", "note", "paper", "चिट्ठी", "ख़त", "काग़ज़", "chitthi", "khat", "kagaz"],
         "by": 2.4,

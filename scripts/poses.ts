@@ -1,6 +1,6 @@
 // Parts a sheet of poses into its figures. Works on pixels alone, so that it can be tested without a browser.
+import type { Pose } from '../shared/story.ts';
 import { type Cutout, cutout, type Pixels, shadowOf } from '../web/stage/cutout.ts';
-import type { Pose } from '../worker/make/puppets.ts';
 
 /** From the left: which pose each figure of a sheet is. A figure that faces left is turned round. */
 type Figure = { pose?: Pose; turn?: true };
@@ -102,11 +102,16 @@ function asTallAs(tallest: number, { data, width, height }: Pixels): Pixels {
   return { data: higher, width, height: tallest };
 }
 
-/** Every pose cut out, all of them with their feet on the same floor and equally high. Throws when one is missing. */
-export function posesOf(sheet: Pixels, figures: Figure[]): (Cutout & { pose: Pose })[] {
+/**
+ * Every pose cut out, all of them with their feet on the same floor and equally high. The sheet is one of these `kinds`,
+ * which differ in how many figures they have. Throws when a figure is missing.
+ */
+export function posesOf(sheet: Pixels, ...kinds: Figure[][]): (Cutout & { pose: Pose })[] {
   const found = figuresOf(sheet);
-  if (found.length !== figures.length) {
-    throw new Error(`It has ${found.length} figures that don’t touch instead of ${figures.length}`);
+  const figures = kinds.find(({ length }) => length === found.length);
+  if (!figures) {
+    const wanted = kinds.map(({ length }) => length).join(' or ');
+    throw new Error(`It has ${found.length} figures that don’t touch instead of ${wanted}`);
   }
   const nearest = nearestOf(found, sheet);
   const cut = figures.flatMap(({ pose, turn }, n) => {

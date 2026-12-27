@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-white-stone-figure",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["white", "stone", "figure"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-bronze-pedestal",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["bronze", "pedestal"],
         "by": 2.4,
@@ -84,7 +84,7 @@
       {
         "id": "p1",
         "picture": "man-low",
-        "x": 10,
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -105,9 +105,9 @@
       {
         "id": "thing",
         "picture": "thing-time-machine",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["time", "machine", "मशीन", "machine"],
         "by": 2.4,
@@ -147,7 +147,7 @@
         "picture": "girl_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 42,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -164,9 +164,9 @@
       {
         "id": "thing",
         "picture": "thing-machine",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["machine"],
         "by": 2.4,
@@ -206,7 +206,7 @@
         "picture": "girl_b-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 42,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -223,9 +223,9 @@
       {
         "id": "thing",
         "picture": "thing-purple-tunic",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["purple", "tunic"],
         "by": 2.4,
@@ -264,7 +264,7 @@
       "picture": "girl_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 42,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -291,11 +291,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

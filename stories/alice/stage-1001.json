@@ -6,7 +6,7 @@
         "picture": "old_man_b-low",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 44,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-flapper",
-        "x": 37,
-        "y": 18,
+        "x": 43,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["flapper"],
         "by": 2.4,
@@ -65,7 +65,7 @@
         "picture": "old_man_b-act",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 44,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-forepaws",
-        "x": 37,
-        "y": 18,
+        "x": 42,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["forepaws"],
         "by": 2.4,
@@ -120,28 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-shingle",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["shingle"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p25",
         "picture": "old_man_b-stand",
         "x": 2,
         "y": 18,
-        "h": 52,
+        "h": 33,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -160,9 +143,9 @@
       {
         "id": "p26",
         "picture": "animal_b-stand",
-        "x": 55,
+        "x": 39,
         "y": 18,
-        "h": 15,
+        "h": 33,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,17 +158,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-crumbs",
-        "x": 42,
+        "picture": "thing-shingle",
+        "x": 27,
+        "h": 13,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["crumbs"],
+        "on": ["shingle"],
         "by": 2.4,
         "acts": [
           {
@@ -194,13 +175,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p26",
         "picture": "animal_b-low",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 40,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -219,9 +202,9 @@
       {
         "id": "p1",
         "picture": "girl-stand",
-        "x": 60,
+        "x": 72,
         "y": 18,
-        "h": 43,
+        "h": 39,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -234,6 +217,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-crumbs",
+        "x": 60,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["crumbs"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_5": [
@@ -261,9 +261,9 @@
       {
         "id": "p25",
         "picture": "old_man_b-stand",
-        "x": 60,
+        "x": 51,
         "y": 18,
-        "h": 52,
+        "h": 44,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-shoes",
-        "x": 37,
-        "y": 18,
+        "x": 27,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["shoes"],
         "by": 2.4,
@@ -302,7 +302,7 @@
       "picture": "old_man_b-stand",
       "x": 60,
       "y": 18,
-      "h": 52,
+      "h": 36,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -340,7 +340,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 24,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -361,7 +361,7 @@
       "picture": "old_man_b-stand",
       "x": 4,
       "y": 18,
-      "h": 52,
+      "h": 44,
       "rod": true,
       "voice": true,
       "enter": "left",

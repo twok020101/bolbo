@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "Of course it was not all done at once, for the seals are not very clever, and they need a long time to turn things over in their minds, but year after year more seals went away from Novastoshnah, and Lukannon, and the other nurseries, to the quiet, sheltered beaches where Kotick sits all the summer through, getting bigger and fatter and stronger each year, while the holluschickie play around him, in that sea where no man comes.",
+    "en": "Of course it was not all done at once, for the seals are not very clever, and they need a long time to turn things over in their minds, but year after year more seals went away from Novastoshnah, and Lukannon, and the other nurseries, to the quiet, sheltered beaches where Kotick sits all the summer through, getting bigger and fatter and stronger each year, while the holluschickie play around him, in that sea where no man comes."
+  },
+  "soFar": {
+    "hi": "किसी ने कोटिक का यक़ीन नहीं किया, तो वह सबसे लड़ा, और उसका बूढ़ा पिता भी साथ लड़ा। फिर हज़ारों सील उसके पीछे सुरक्षित किनारे पर चली गईं।",
+    "en": "Nobody believed Kotick, so he fought them all, and his old father fought beside him. Then thousands of seals followed him to the safe beach."
+  },
+  "start": {
+    "en": "So now he has to make the others believe him…",
+    "hi": "तो अब उसे बाक़ी सीलों को यक़ीन दिलाना है…"
+  },
+  "question": {
+    "en": "Which animal are you most like?",
+    "hi": "आप सबसे ज़्यादा किस जानवर जैसे हैं?"
+  },
+  "names": ["Kotick", "कोटिक", "Sea Catch", "सी कैच", "Matkah", "मतका", "Sea Cow", "समुद्री गाय"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick tells the other seals about a safe place and a young seal challenges him to a fight.",
+      "keywords": [
+        "challenge",
+        "beach",
+        "fight",
+        "चुनौती",
+        "समुद्र तट",
+        "सील",
+        "लड़ाई",
+        "chunauti",
+        "samudra tat",
+        "seal",
+        "ladai",
+        "blubber"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kotick attacks a young seal and then charges into the nurseries to fight the big seals.",
+      "keywords": [
+        "charge",
+        "nurseries",
+        "attack",
+        "big",
+        "हमला",
+        "नर्सरी",
+        "चार्ज",
+        "बड़े",
+        "hamla",
+        "nursery",
+        "bade",
+        "beach"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick fights the big seals while old Sea Catch and Matkah watch the battle on the beach.",
+      "keywords": [
+        "battle",
+        "beach",
+        "watch",
+        "old",
+        "युद्ध",
+        "समुद्र तट",
+        "देखना",
+        "बूढ़े",
+        "yuddh",
+        "samudra tat",
+        "dekhna",
+        "budhe",
+        "mane"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick looks down on the injured seals and demands that they follow him to the Sea Cow's tunnel.",
+      "keywords": [
+        "injured",
+        "tunnel",
+        "demands",
+        "follow",
+        "घायल",
+        "गुफा",
+        "मांग",
+        "पीछा",
+        "ghayal",
+        "gufa",
+        "maang",
+        "pichha",
+        "rock"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Kotick leads his army of seals away to the quiet beaches while the other seals stay behind at Novastoshnah.",
+      "keywords": [
+        "army",
+        "quiet",
+        "beaches",
+        "leads",
+        "सेना",
+        "शांत",
+        "समुद्र तट",
+        "नेतृत्व",
+        "sena",
+        "shant",
+        "samudra tat",
+        "netritva",
+        "tunnel"
+      ]
+    }
+  ]
+}

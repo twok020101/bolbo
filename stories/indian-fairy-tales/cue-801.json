@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "However, he kept his thoughts to himself.",
+    "en": "However, he kept his thoughts to himself."
+  },
+  "soFar": {
+    "hi": "एक मछली रानी पर हँसती है, और वज़ीर को इसका कारण ढूँढ़ना है। उसका बेटा सफ़र पर निकलता है और ऐसी अजीब बातें कहता है कि किसान उसे पागल समझता है।",
+    "en": "A fish laughs at the queen, and the vizier must find out why, or die. His son goes on a journey and says such odd things that an old farmer thinks he is mad."
+  },
+  "start": {
+    "en": "So there’s this fish, and it laughs…",
+    "hi": "तो एक मछली है, और वह हँस पड़ती है…"
+  },
+  "question": {
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
+  },
+  "names": ["Ranee", "रानी", "Raja", "राजा", "young man", "नौजवान", "old farmer", "बूढ़ा किसान"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The queen wants to buy a fish, and the fish laughs out loud, and she is very angry.",
+      "keywords": [
+        "fish",
+        "queen",
+        "anger",
+        "questions",
+        "मछली",
+        "रानी",
+        "गुस्सा",
+        "सवाल",
+        "machhli",
+        "rani",
+        "gussa",
+        "sawal",
+        "basket"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The king tells his vizier to find out in six months why the fish laughed, or he will die.",
+      "keywords": [
+        "order",
+        "vizier",
+        "months",
+        "death",
+        "आदेश",
+        "वज़ीर",
+        "महीने",
+        "मौत",
+        "aadesh",
+        "wazir",
+        "mahine",
+        "maut",
+        "affairs"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The vizier’s son goes on a journey, and he asks an old farmer: Shall we give each other a lift?",
+      "keywords": [
+        "travels",
+        "farmer",
+        "lift",
+        "old",
+        "यात्रा",
+        "किसान",
+        "लिफ्ट",
+        "बूढ़ा",
+        "yatra",
+        "kisan",
+        "boodha",
+        "village"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He gives the farmer his knife and tells him to come back with two horses, and the farmer thinks that he is mad.",
+      "keywords": [
+        "knife",
+        "horses",
+        "bazaar",
+        "walk",
+        "चाकू",
+        "घोड़े",
+        "बाज़ार",
+        "चलना",
+        "chaku",
+        "ghode",
+        "chalna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "He calls a big city a graveyard, and a graveyard a city.",
+      "keywords": [
+        "city",
+        "cemetery",
+        "food",
+        "populated",
+        "शहर",
+        "कब्रिस्तान",
+        "खाना",
+        "आबादी",
+        "shahar",
+        "kabristan",
+        "khana",
+        "aabadi",
+        "chapatis"
+      ]
+    }
+  ]
+}

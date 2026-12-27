@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "But Teddy’s mother wouldn’t think of anything so awful.",
+    "en": "But Teddy’s mother wouldn’t think of anything so awful."
+  },
+  "soFar": {
+    "hi": "यह एक और कहानी है, रिक्की टिक्की नाम के नेवले की। बाढ़ उसे एक बग़ीचे में बहा लाई, एक परिवार ने उसे बचाया, और अब वह टेडी के तकिए पर सोता है।",
+    "en": "This is another story, about a mongoose named Rikki-tikki. A flood washed him into a garden, a family saved him, and now he sleeps on the boy Teddy’s pillow."
+  },
+  "start": {
+    "en": "So there’s this wild little mongoose, and…",
+    "hi": "तो एक छोटा सा जंगली नेवला है, और…"
+  },
+  "question": {
+    "en": "Which animal often came to your home?",
+    "hi": "आपके घर अक्सर कौन-सा जानवर आता था?"
+  },
+  "names": ["Rikki", "रिक्की", "Nag", "नाग", "Teddy", "टेडी", "father", "पिता", "Darzee", "दरज़ी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki fights a great war against the cobras in a garden, with a little help from his friends.",
+      "keywords": [
+        "hole",
+        "snakes",
+        "fight",
+        "call",
+        "बिल",
+        "साँप",
+        "लड़ाई",
+        "पुकार",
+        "bil",
+        "saanp",
+        "ladai",
+        "pukaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "A flood washes a mongoose out of his burrow and he is found by a small boy and his mother.",
+      "keywords": [
+        "flood",
+        "burrow",
+        "boy",
+        "wash",
+        "बाढ़",
+        "बिल",
+        "लड़का",
+        "बहाया",
+        "baadh",
+        "bil",
+        "ladka",
+        "bahaya",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The family warms the mongoose in cotton wool and the boy Teddy touches the wild creature.",
+      "keywords": [
+        "cotton",
+        "wool",
+        "warm",
+        "touch",
+        "रुई",
+        "ऊन",
+        "गर्म",
+        "स्पर्श",
+        "ruai",
+        "oon",
+        "garm",
+        "sparsh"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rikki-tikki eats raw meat and roams through the big house to find out about everything.",
+      "keywords": [
+        "meat",
+        "house",
+        "roam",
+        "raw",
+        "मांस",
+        "घर",
+        "घूमना",
+        "कच्चा",
+        "maans",
+        "ghar",
+        "ghoomna",
+        "kachcha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki watches kerosene lamps and stays awake on Teddy's pillow through the night.",
+      "keywords": [
+        "lamps",
+        "pillow",
+        "awake",
+        "night",
+        "दीये",
+        "तकिया",
+        "जागना",
+        "रात",
+        "diye",
+        "takiya",
+        "jaagna",
+        "raat"
+      ]
+    }
+  ]
+}

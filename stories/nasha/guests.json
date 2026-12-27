@@ -1,0 +1,32 @@
+[
+  {
+    "id": "p1",
+    "name": {
+      "hi": "बीर",
+      "en": "Bir"
+    },
+    "picture": "p1-stand",
+    "h": 56,
+    "voice": {
+      "hi": "vaibhav_hi_social",
+      "en": "vaibhav_hi_social"
+    },
+    "who": "Bir, the poor son of a clerk, a young student with strong opinions about landlords. He tells all of this himself: the “I” in it is him",
+    "manner": "you argue well and laugh at the rich, and it is awkward for you when someone asks how you like their comfort"
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "ईश्वरी",
+      "en": "Ishwari"
+    },
+    "picture": "p2-stand",
+    "h": 56,
+    "voice": {
+      "hi": "mohit_hi_conversational",
+      "en": "mohit_hi_conversational"
+    },
+    "who": "Ishwari, the son of a big landlord and a student, a young man. His friend Bir tells all of this: his “I” is him",
+    "manner": "relaxed and generous, used to servants, you smile about your friend’s speeches and never get angry"
+  }
+]

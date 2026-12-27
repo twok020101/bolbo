@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "“Ali,” he said, “I would have thrashed that old father-in-law, but my hands are bound!”",
+    "en": "“Ali,” he said, “I would have thrashed that old father-in-law, but my hands are bound!”"
+  },
+  "soFar": {
+    "hi": "मिनी की माँ काबुलीवाले से डरती है, पर मिनी और उसके पिता को वह अच्छा लगता है। एक सुबह पुलिस उसे ले जाती है, क्योंकि उसने किसी को घायल किया था।",
+    "en": "Mini’s mother is afraid of the Cabuliwallah, but Mini and her father like him. One morning the police take him away, because he hurt a man who owed him money."
+  },
+  "start": {
+    "en": "So there’s this little girl and this fruit seller…",
+    "hi": "तो एक छोटी बच्ची है और एक मेवे वाला…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": ["Mini", "मिनी", "Rahmun Cabuliwallah", "रहमुन काबुलीवाला", "Mother", "माँ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Cabuliwallah asks Mini when she will go to her father-in-law’s house, and they joke about it.",
+      "keywords": [
+        "house",
+        "laughter",
+        "question",
+        "vendor",
+        "घर",
+        "हँसी",
+        "सवाल",
+        "विक्रेता",
+        "ghar",
+        "hansi",
+        "sawal",
+        "vikreta",
+        "fist"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The father talks with the Cabuliwallah and dreams of the mountains of his country.",
+      "keywords": [
+        "street",
+        "imagination",
+        "foreign",
+        "lands",
+        "सड़क",
+        "कल्पना",
+        "विदेशी",
+        "देश",
+        "sadak",
+        "kalpana",
+        "videshi",
+        "desh",
+        "firearms"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mini’s mother is afraid that the Cabuliwallah will steal the child.",
+      "keywords": [
+        "mother",
+        "fear",
+        "kidnapping",
+        "child",
+        "माँ",
+        "डर",
+        "अपहरण",
+        "बच्चा",
+        "maa",
+        "dar",
+        "apaharan",
+        "baccha",
+        "thieves"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "One morning the police take Rahmun away, because he hurt a man who did not pay him.",
+      "keywords": [
+        "arrest",
+        "police",
+        "visit",
+        "goodbye",
+        "गिरफ़्तारी",
+        "पुलिस",
+        "विज़िट",
+        "विदा",
+        "giraphtari",
+        "vida",
+        "proof",
+        "sheets"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mini asks if he is going to his father-in-law’s house, and he says: That is just where I am going.",
+      "keywords": [
+        "police",
+        "arrest",
+        "question",
+        "house",
+        "पुलिस",
+        "गिरफ़्तारी",
+        "सवाल",
+        "घर",
+        "giraphtari",
+        "sawal",
+        "ghar"
+      ]
+    }
+  ]
+}

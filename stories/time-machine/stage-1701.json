@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-coral-reef",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["coral", "reef"],
         "by": 2.4,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-time-machine",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["time", "machine"],
         "by": 2.4,
@@ -86,7 +86,7 @@
         "picture": "girl-stand",
         "x": 10,
         "y": 18,
-        "h": 43,
+        "h": 38,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -106,8 +106,8 @@
         "id": "thing",
         "picture": "thing-white-flowers",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["white", "flowers"],
         "by": 2.4,
@@ -146,7 +146,7 @@
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 38,
       "rod": true,
       "flip": true,
       "enter": "right",

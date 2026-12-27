@@ -1,0 +1,80 @@
+{
+  "last": {
+    "hi": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”",
+    "en": "Therefore, I say, “He who makes foolish plans for the future will be white all over, like the father of Somasarman.”"
+  },
+  "soFar": {
+    "hi": "एक ग़रीब आदमी सपना देखता है कि चावल की हाँडी उसे अमीर बना देगी। सपने में वह लात मारता है, और हाँडी टूट जाती है।",
+    "en": "A poor man dreams that his pot of rice will make him rich, with goats, cows, a house and a son. In his dream he kicks, and the pot breaks."
+  },
+  "start": {
+    "en": "So there’s this poor man with a pot of rice…",
+    "hi": "तो एक ग़रीब आदमी है, जिसके पास चावल की एक हाँडी है…"
+  },
+  "question": {
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
+  },
+  "names": ["Svabhavakripana", "स्वभावकृपण", "Brahman", "ब्राह्मण", "Somasarman", "सोमशर्मा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A poor Brahman hangs a pot of rice over his bed and dreams that he will sell it and buy goats.",
+      "keywords": [
+        "pot",
+        "rice",
+        "wall",
+        "sell",
+        "बर्तन",
+        "चावल",
+        "दीवार",
+        "बेचना",
+        "bartan",
+        "chawal",
+        "deewar",
+        "bechna",
+        "of"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Then he will have cows and a big house and a wife and a son with the name Somasarman.",
+      "keywords": [
+        "cows",
+        "house",
+        "girl",
+        "dream",
+        "गाय",
+        "घर",
+        "लड़की",
+        "सपना",
+        "gaay",
+        "ghar",
+        "ladki",
+        "sapna",
+        "with",
+        "four",
+        "wings"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "In his dream he kicks out with his foot and breaks the pot, and all the rice falls on him.",
+      "keywords": [
+        "kick",
+        "wife",
+        "pot",
+        "break",
+        "लात",
+        "पत्नी",
+        "बर्तन",
+        "तोड़ना",
+        "laat",
+        "patni",
+        "bartan",
+        "todna",
+        "book"
+      ]
+    }
+  ]
+}

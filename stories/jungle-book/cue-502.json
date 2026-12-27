@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted.",
+    "en": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted."
+  },
+  "soFar": {
+    "hi": "बग़ीचे में रिक्की टिक्की को नाग और नगैना मिले, दो बड़े नाग। नगैना ने पीछे से हमला किया, पर वह ऐन वक़्त पर उछलकर बच गया।",
+    "en": "In the garden Rikki-tikki met Nag and Nagaina, two big cobras. Nagaina attacked him from behind, but he jumped away in time."
+  },
+  "start": {
+    "en": "So the mongoose wakes up in his new home…",
+    "hi": "तो नेवला अपने नए घर में जागता है…"
+  },
+  "question": {
+    "en": "Which animal makes you run away?",
+    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
+  },
+  "names": ["Rikki", "रिक्की", "Teddy", "टेडी", "Darzee", "दरज़ी", "Nag", "नाग", "Nagaina", "नगैना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki comes to early breakfast on Teddy's shoulder and then explores the garden.",
+      "keywords": [
+        "shoulder",
+        "garden",
+        "explores",
+        "breakfast",
+        "कंधा",
+        "बगीचा",
+        "खोजता",
+        "नाश्ता",
+        "kandha",
+        "bagicha",
+        "khojta",
+        "nashta",
+        "veranda"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Darzee and his wife cry in their nest about a baby and Nag appears from the grass.",
+      "keywords": [
+        "nest",
+        "grass",
+        "baby",
+        "appears",
+        "घोंसला",
+        "घास",
+        "बच्चा",
+        "दिखता",
+        "ghonsla",
+        "ghas",
+        "bachcha",
+        "dikhta"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Nag spreads his hood to show a mark while Rikki-tikki decides to fight him.",
+      "keywords": [
+        "hood",
+        "mark",
+        "fight",
+        "spreads",
+        "फन",
+        "निशान",
+        "लड़ता",
+        "फैलाता",
+        "phan",
+        "nishan",
+        "ladta",
+        "failata"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Nagaina attacks Rikki-tikki from behind while he talks to Nag and Darzee calls out.",
+      "keywords": [
+        "behind",
+        "attacks",
+        "calls",
+        "talks",
+        "पीछे",
+        "हमला",
+        "चिल्लाता",
+        "बात",
+        "piche",
+        "hamla",
+        "chillata",
+        "baat",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki sits to think after escaping and then gets ready to be petted by Teddy.",
+      "keywords": [
+        "thinks",
+        "escaping",
+        "petted",
+        "ready",
+        "सोचता",
+        "बचा",
+        "सहलाया",
+        "तैयार",
+        "sochta",
+        "bacha",
+        "sahlaaya",
+        "taiyar",
+        "path"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "scenes": {
+    "scene_1": [
+      {
+        "id": "p31",
+        "picture": "animal-low",
+        "x": 2,
+        "y": 18,
+        "h": 25,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p6",
+        "picture": "animal_b-stand",
+        "x": 50,
+        "y": 18,
+        "h": 27,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["jackal", "गीदड़"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-legs",
+        "x": 38,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["legs"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p31",
+        "picture": "animal-stand",
+        "x": 2,
+        "y": 18,
+        "h": 26,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p5",
+        "picture": "old_woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 49,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Granny", "दादी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-plate",
+        "x": 41,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["plate"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p5",
+        "picture": "old_woman-low",
+        "x": 2,
+        "y": 18,
+        "h": 46,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p31",
+        "picture": "animal-stand",
+        "x": 52,
+        "y": 18,
+        "h": 24,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Lambikin", "मेमना"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-drum",
+        "x": 40,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["drum"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p6",
+        "picture": "animal_b-act",
+        "x": 2,
+        "y": 18,
+        "h": 28,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p31",
+        "picture": "animal-stand",
+        "x": 50,
+        "y": 18,
+        "h": 26,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Lambikin", "मेमना"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-drum",
+        "x": 31,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["drum"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "p31",
+      "picture": "animal-stand",
+      "x": 55,
+      "y": 18,
+      "h": 23,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Lambikin", "मेमना"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p6",
+      "picture": "animal_b-stand",
+      "x": 55,
+      "y": 18,
+      "h": 24,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["jackal", "गीदड़"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p5",
+      "picture": "old_woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 49,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Granny", "दादी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "bird_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 34,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Vulture", "गिद्ध"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p8",
+      "picture": "bird_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 34,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Eagle", "चील"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "p31",
+      "picture": "animal-stand",
+      "x": 4,
+      "y": 18,
+      "h": 26,
+      "rod": true,
+      "voice": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-legs",
+  "art": {}
+}

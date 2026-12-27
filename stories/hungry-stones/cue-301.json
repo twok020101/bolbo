@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "He had then hastened to see her as soon as he found out where she was.",
+    "en": "He had then hastened to see her as soon as he found out where she was."
+  },
+  "soFar": {
+    "hi": "फटिक और उसके दोस्त लकड़ी का लट्ठा लुढ़काते हैं, जिस पर उसका भाई माखन बैठा है। दोनों लड़ते हैं, तभी उनके मामा बिशंबर आ जाते हैं।",
+    "en": "Phatik and his friends roll a log away with his brother Makhan on it. The brothers fight, and then a stranger comes, who is their mother’s brother Bishamber."
+  },
+  "start": {
+    "en": "So there’s this boy named Phatik, and…",
+    "hi": "तो एक लड़का था, उसका नाम फटिक था, और…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": [
+    "Chakravorti",
+    "चक्रवर्ती",
+    "Phatik",
+    "फटिक",
+    "Makhan",
+    "माखन",
+    "Bishamber",
+    "बिशंबर",
+    "Mother",
+    "माँ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Phatik wants to roll a big log away with the village boys, but his brother Makhan sits down on it.",
+      "keywords": [
+        "log",
+        "threat",
+        "sit",
+        "boys",
+        "लकड़ी",
+        "धमकी",
+        "बैठना",
+        "लड़के",
+        "lakdi",
+        "dhamki",
+        "baithna",
+        "ladke"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Phatik says Heave ho, and the boys roll the log with Makhan on it, and he falls down.",
+      "keywords": [
+        "roll",
+        "ground",
+        "log",
+        "command",
+        "लुढ़काना",
+        "ज़मीन",
+        "लकड़ी",
+        "आदेश",
+        "ludhkana",
+        "zameen",
+        "lakdi",
+        "aadesh",
+        "mast"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Makhan hits Phatik and runs home, and a stranger with grey hair gets off a boat and asks Phatik the way.",
+      "keywords": [
+        "attack",
+        "stranger",
+        "hair",
+        "directions",
+        "हमला",
+        "अजनबी",
+        "बाल",
+        "रास्ता",
+        "hamla",
+        "ajnabi",
+        "baal",
+        "rasta",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mother calls Phatik, and Makhan tells a lie, and the brothers fight again.",
+      "keywords": [
+        "argue",
+        "mother",
+        "hit",
+        "again",
+        "बहस",
+        "माँ",
+        "मारना",
+        "फिर",
+        "bahas",
+        "maa",
+        "phir",
+        "barge"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The stranger comes in, and he is Mother’s brother Bishamber.",
+      "keywords": [
+        "beats",
+        "brother",
+        "reveals",
+        "mother",
+        "पीटती",
+        "भाई",
+        "खुलासा",
+        "माँ",
+        "peet ti",
+        "bhai",
+        "khulasa",
+        "maa",
+        "feet"
+      ]
+    }
+  ]
+}

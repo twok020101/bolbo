@@ -1,0 +1,178 @@
+[
+  {
+    "id": "p22",
+    "name": {
+      "hi": "कर वसूलने वाला",
+      "en": "the Tax Collector"
+    },
+    "picture": "p22-stand",
+    "h": 56,
+    "voice": {
+      "hi": "advait_hi_character",
+      "en": "sarang_en_narration"
+    },
+    "who": "the man who collected the cotton tax at Barich and lived in the old palace. He tells this story to two travellers in a train: from there on its “I” is him",
+    "manner": "a gifted talker, half laughing at yourself, and still not sure what was real in that palace",
+    "chapters": [1]
+  },
+  {
+    "id": "p3",
+    "name": {
+      "hi": "करीम ख़ान",
+      "en": "Karim Khan"
+    },
+    "picture": "p3-stand",
+    "h": 52,
+    "voice": {
+      "hi": "ratan_hi_latenight",
+      "en": "girish_en_documentary"
+    },
+    "who": "Karim Khan, the old clerk of the office at Barich, a man who has seen people come to the palace and go",
+    "manner": "grave and kind, you warn people about the palace, but you never explain everything",
+    "sections": [101, 105]
+  },
+  {
+    "id": "p27",
+    "name": {
+      "hi": "छोटा लड़का",
+      "en": "the Little Boy"
+    },
+    "picture": "p27-stand",
+    "h": 43,
+    "voice": {
+      "hi": "kunal_hi_kids",
+      "en": "nupur_en_kids"
+    },
+    "who": "a boy of seven in Calcutta who hates his lessons and loves his granny’s stories. He tells this story himself: its “I” is him, now grown up",
+    "manner": "cheerful and sly, you find reasons to miss your lessons, and you always want to know what happened next",
+    "chapters": [2]
+  },
+  {
+    "id": "p6",
+    "name": {
+      "hi": "दादी",
+      "en": "Grannie"
+    },
+    "picture": "p6-stand",
+    "h": 49,
+    "voice": {
+      "hi": "tanya_hi_narration",
+      "en": "chandrika_en_stories"
+    },
+    "who": "Grannie, an old woman who tells her grandson a story every evening",
+    "manner": "warm and sleepy, you love old tales in which anything can happen, and you don’t like to be asked for proof",
+    "chapters": [2]
+  },
+  {
+    "id": "p9",
+    "name": {
+      "hi": "फटिक",
+      "en": "Phatik"
+    },
+    "picture": "p9-stand",
+    "h": 43,
+    "voice": {
+      "hi": "vaibhav_hi_social",
+      "en": "ojas_en_social"
+    },
+    "who": "Phatik Chakravorti, a boy of fourteen, the leader of the boys of his village",
+    "manner": "wild and full of ideas for mischief, and shy when someone is kind to you",
+    "sections": [301, 302]
+  },
+  {
+    "id": "p11",
+    "name": {
+      "hi": "बिशंबर",
+      "en": "Bishamber"
+    },
+    "picture": "p11-stand",
+    "h": 52,
+    "voice": {
+      "hi": "mahesh_hi_documentary",
+      "en": "shubh_en_narration"
+    },
+    "who": "Bishamber, Phatik’s uncle, a kind man who has come home to the village after years in Bombay",
+    "manner": "friendly and generous, you believe the best of Phatik",
+    "chapters": [3]
+  },
+  {
+    "id": "p12",
+    "name": {
+      "hi": "रायचरण",
+      "en": "Raicharan"
+    },
+    "picture": "p12-stand",
+    "h": 56,
+    "voice": {
+      "hi": "ashok_hi_character",
+      "en": "rohan_en_recovery"
+    },
+    "who": "Raicharan, a servant who came to his master’s house as a boy of twelve and looks after the baby of the family, a man",
+    "manner": "humble and loving, you admire everything that your little master does",
+    "chapters": [4]
+  },
+  {
+    "id": "p17",
+    "name": {
+      "hi": "राजकुमार",
+      "en": "the Prince"
+    },
+    "picture": "p17-stand",
+    "h": 56,
+    "voice": {
+      "hi": "aditya_hi_conversational",
+      "en": "deven_en_conversation"
+    },
+    "who": "the Prince, a young man from far away who has come to the island of the Cards",
+    "manner": "light-hearted, you laugh at rules that nobody can explain, and you follow your own wish",
+    "chapters": [5]
+  },
+  {
+    "id": "p19",
+    "name": {
+      "hi": "पान की रानी",
+      "en": "the Queen of Hearts"
+    },
+    "picture": "p19-stand",
+    "h": 53,
+    "voice": {
+      "hi": "shilpa_hi_narration",
+      "en": "zarina_en_conversation"
+    },
+    "who": "the Queen of Hearts, a young woman of the kingdom of Cards, where everyone lives by rules",
+    "manner": "proper and stiff at first, and then surprised at your own feelings",
+    "sections": [503, 504]
+  },
+  {
+    "id": "p21",
+    "name": {
+      "hi": "रहमुन",
+      "en": "Rahmun"
+    },
+    "picture": "p21-stand",
+    "h": 56,
+    "voice": {
+      "hi": "ratan_hi_latenight",
+      "en": "dev_en_recovery"
+    },
+    "who": "Rahmun, a fruit seller from Kabul, a tall man with a big bag, whom everyone calls the Cabuliwallah. Mini’s father tells all of this: his “I” is him",
+    "manner": "gentle, with a big laugh and few words, you joke with Mini about what is in your bag, and miss your home in the mountains",
+    "chapters": [6]
+  },
+  {
+    "id": "p20",
+    "name": {
+      "hi": "मिनी",
+      "en": "Mini"
+    },
+    "picture": "p20-stand",
+    "h": 43,
+    "voice": {
+      "hi": "chhavi_hi_kids",
+      "en": "nupur_en_kids"
+    },
+    "who": "Mini, a girl of five who never stops talking. Your father tells all of this: his “I” is him",
+    "manner": "you jump from one question to the next, and laugh easily",
+    "sections": [601, 602]
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "The holy man bade her prostrate herself before him, and when she had remained in this position for about three hours, he told her to rise and go, for she was cured.",
+    "en": "The holy man bade her prostrate herself before him, and when she had remained in this position for about three hours, he told her to rise and go, for she was cured."
+  },
+  "soFar": {
+    "hi": "काग़ज़ ख़रीदने पर राजा अपने बेटे को निकाल देता है। पर सलाह अच्छी है। वह रात को जागता रहता है, और तलवार वाला आदमी उसे मार नहीं पाता।",
+    "en": "The king sends his son away for buying the paper. But the advice is good: he stays awake at night, and so a man with a sword cannot kill him."
+  },
+  "start": {
+    "en": "So the prince buys three pieces of advice…",
+    "hi": "तो राजकुमार तीन सलाहें ख़रीदता है…"
+  },
+  "question": {
+    "en": "What lies next to your bed at night?",
+    "hi": "रात को आपके बिस्तर के पास क्या रखा रहता है?"
+  },
+  "names": ["Raja", "राजा", "Prince", "राजकुमार", "dog", "कुत्ता", "merchant", "सौदागर", "Brahman", "ब्राह्मण"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The king is so angry about the money that he sends the prince away.",
+      "keywords": [
+        "paper",
+        "banished",
+        "house",
+        "prince",
+        "कागज",
+        "निर्वासित",
+        "घर",
+        "राजकुमार",
+        "kaagaz",
+        "nirvaasit",
+        "ghar",
+        "raajkumar",
+        "matting"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "At night the prince does not sleep, as the paper says, and so he sees that his host comes with a sword.",
+      "keywords": [
+        "sword",
+        "story",
+        "merchant",
+        "dog",
+        "तलवार",
+        "कहानी",
+        "व्यापारी",
+        "कुत्ता",
+        "taalwaar",
+        "kahani",
+        "vyaapaari",
+        "kutta"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He tells his host about a dog who finds a merchant’s stolen things and gets him everything back.",
+      "keywords": [
+        "thieves",
+        "hiding",
+        "goods",
+        "recovered",
+        "चोर",
+        "छिपाव",
+        "सामान",
+        "वापस",
+        "chor",
+        "chhipaav",
+        "saamaan",
+        "vaapas",
+        "shirt"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The merchant sends the dog home with a letter, but his friend does not read it in time and kills the good dog.",
+      "keywords": [
+        "letter",
+        "debt",
+        "kills",
+        "grief",
+        "पत्र",
+        "कर्ज",
+        "मारता",
+        "दुख",
+        "patra",
+        "karz",
+        "maarta",
+        "dukh",
+        "collar"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The prince visits his sister’s husband, a king, but he goes there as a poor holy man, and nobody knows him.",
+      "keywords": [
+        "disguise",
+        "jogi",
+        "wife",
+        "prostrate",
+        "वेश",
+        "योगी",
+        "पत्नी",
+        "सिर झुकाना",
+        "vesh",
+        "yogi",
+        "patni",
+        "sir jhukana",
+        "tree"
+      ]
+    }
+  ]
+}

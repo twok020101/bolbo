@@ -1,0 +1,115 @@
+{
+  "last": {
+    "hi": "“Go and sleep, for the moon sets, and what follows it is not well that thou shouldst see.”",
+    "en": "“Go and sleep, for the moon sets, and what follows it is not well that thou shouldst see.”"
+  },
+  "soFar": {
+    "hi": "काआ ने अपने सिर से दीवार तोड़कर मोगली को आज़ाद किया। मोगली ने बड़े अदब से शुक्रिया कहा, और काआ को वह पसंद आया। अब चाँद डूबने वाला है।",
+    "en": "Kaa broke the wall with his head and set Mowgli free. Mowgli thanked him politely, and Kaa liked the boy. Now the moon is going down."
+  },
+  "start": {
+    "en": "So the monkeys all run away in terror…",
+    "hi": "तो सारे बंदर डर के मारे भाग जाते हैं…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Kaa", "काआ अजगर", "Baloo", "बालू", "Bagheera", "बघीरा", "Mowgli", "मोगली", "monkey", "बंदर"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The monkeys flee in terror after Kaa speaks, and Baloo breathes a deep breath of relief.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "branch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Bagheera and Kaa talk about the battle while Mowgli hoots from a summerhouse screen.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kaa smashes a marble wall to free Mowgli from a trap so he can hug Baloo and Bagheera.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "crack"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera check Mowgli for injuries and Kaa warns him about mistaking him for a monkey.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "lips"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli promises to share his kills with Kaa and the group prepares to leave before moonset.",
+      "keywords": [
+        "monkeys",
+        "wall",
+        "screen",
+        "breath",
+        "बंदर",
+        "दीवार",
+        "जाली",
+        "साँस",
+        "bandar",
+        "deewar",
+        "jaali",
+        "saans",
+        "hands"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "last": {
+    "hi": "He, too, must have run away from some camp in the hills about.",
+    "en": "He, too, must have run away from some camp in the hills about."
+  },
+  "soFar": {
+    "hi": "काला नाग लड़के को पहाड़ी पर जंगल के बीच एक खुली जगह ले गया। पेड़ों के बीच से एक के बाद एक हाथी आ रहे हैं, जंगली भी और पालतू भी।",
+    "en": "Kala Nag carried the boy up a hill to a wide open place in the forest. More and more elephants come out of the trees, wild ones and tame ones."
+  },
+  "start": {
+    "en": "So the elephant walks into the forest with the boy on his back…",
+    "hi": "तो हाथी लड़के को पीठ पर बिठाकर जंगल में चल पड़ता है…"
+  },
+  "question": {
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
+  },
+  "names": ["Kala Nag", "काला नाग", "Little Toomai", "छोटा टूमाई", "Petersen Sahib", "पीटर्सन साहिब"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kala Nag moves through the Garo forest while Little Toomai watches the stars and the landscape.",
+      "keywords": [
+        "forest",
+        "stars",
+        "landscape",
+        "moves",
+        "जंगल",
+        "तारे",
+        "परिदृश्य",
+        "चलता",
+        "jungle",
+        "taare",
+        "paridrishya",
+        "chalta",
+        "high",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kala Nag rushes down into the valley and Little Toomai lies on his neck.",
+      "keywords": [
+        "valley",
+        "rushes",
+        "neck",
+        "lies",
+        "घाटी",
+        "भागता",
+        "गर्दन",
+        "लेटा",
+        "ghati",
+        "bhagta",
+        "gardan",
+        "leta",
+        "wild",
+        "pepper",
+        "vines"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kala Nag climbs with Little Toomai to a trampled clearing where many elephants gather.",
+      "keywords": [
+        "clearing",
+        "elephants",
+        "gather",
+        "climbs",
+        "मैदान",
+        "हाथी",
+        "इकट्ठा",
+        "चढ़ता",
+        "maidan",
+        "hathi",
+        "ikattha",
+        "chadhta",
+        "jungle",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Little Toomai counts many elephants entering the moonlit clearing on Kala Nag.",
+      "keywords": [
+        "clearing",
+        "moonlit",
+        "entering",
+        "counts",
+        "मैदान",
+        "चाँदनी",
+        "प्रवेश",
+        "गिनता",
+        "maidan",
+        "chandni",
+        "pravesh",
+        "ginta",
+        "tree",
+        "trunks"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Little Toomai lies still while elephants gather and Pudmini approaches the hill.",
+      "keywords": [
+        "hill",
+        "still",
+        "gather",
+        "approaches",
+        "पहाड़ी",
+        "स्थिर",
+        "इकट्ठा",
+        "आती",
+        "pahadi",
+        "sthir",
+        "ikattha",
+        "aati",
+        "leg",
+        "iron"
+      ]
+    }
+  ]
+}

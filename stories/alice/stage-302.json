@@ -2,23 +2,6 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "thing",
-        "picture": "thing-comfits",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["comfits", "मिठाइयाँ", "mithaiyan"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "girl-stand",
         "x": 2,
@@ -29,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
@@ -42,9 +25,9 @@
       {
         "id": "p5",
         "picture": "animal_c-stand",
-        "x": 55,
+        "x": 43,
         "y": 18,
-        "h": 15,
+        "h": 20,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -57,17 +40,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_2": [
+      },
       {
         "id": "thing",
-        "picture": "thing-knot",
-        "x": 42,
+        "picture": "thing-comfits",
+        "x": 23,
+        "h": 16,
         "y": 18,
-        "h": 12,
         "enter": "drop",
-        "on": ["knot"],
+        "on": ["comfits", "मिठाइयाँ", "mithaiyan"],
         "by": 2.4,
         "acts": [
           {
@@ -76,13 +57,15 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_2": [
       {
         "id": "p5",
         "picture": "animal_c-stand",
         "x": 2,
         "y": 18,
-        "h": 15,
+        "h": 20,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -116,6 +99,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-knot",
+        "x": 44,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["knot"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_3": [
@@ -143,9 +143,9 @@
       {
         "id": "p9",
         "picture": "bird_b-stand",
-        "x": 60,
+        "x": 48,
         "y": 18,
-        "h": 18,
+        "h": 26,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-cat",
-        "x": 37,
-        "y": 18,
+        "x": 25,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cat", "बिल्ली", "billii"],
         "by": 2.4,
@@ -203,8 +203,8 @@
         "id": "thing",
         "picture": "thing-footsteps",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["footsteps", "कदम", "kadam"],
         "by": 2.4,
@@ -262,7 +262,7 @@
       "picture": "bird_b-stand",
       "x": 60,
       "y": 18,
-      "h": 18,
+      "h": 19,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -281,7 +281,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 17,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -308,11 +308,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

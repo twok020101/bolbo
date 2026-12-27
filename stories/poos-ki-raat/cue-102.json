@@ -1,0 +1,94 @@
+{
+  "last": {
+    "hi": "वह फिर कूदा और अलाव के इस पार आ गया।",
+    "en": "He jumped once more and came back to this side of the fire."
+  },
+  "soFar": {
+    "hi": "ठंड ने हल्कू को सोने नहीं दिया। उसने आम के बाग में सूखी पत्तियों का बड़ा अलाव जलाया, और आख़िर उसे और जबरा को गरमाहट मिली।",
+    "en": "The cold wouldn’t let Halku sleep. He lit a big fire of dry leaves in the mango garden, and he and his dog Jabara got warm at last."
+  },
+  "start": {
+    "en": "So it’s the middle of the night, and Halku can’t sleep…",
+    "hi": "तो आधी रात हो गई है, और हल्कू को नींद नहीं आ रही…"
+  },
+  "question": {
+    "en": "What do you take out first when winter comes?",
+    "hi": "सर्दी आते ही आप सबसे पहले क्या निकालते हैं?"
+  },
+  "names": ["Halku", "हल्कू", "Jabara", "जबरा", "Munni", "मुन्नी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The night gets even colder, and Halku looks at the stars to see how long it will last.",
+      "keywords": [
+        "knees",
+        "night",
+        "cold",
+        "head",
+        "घुटने",
+        "रात",
+        "ठंड",
+        "सिर",
+        "ghutne",
+        "raat",
+        "thand",
+        "sir",
+        "blood"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Halku makes a broom and goes to the mango garden, and Jabara runs ahead.",
+      "keywords": [
+        "broom",
+        "garden",
+        "dung",
+        "walk",
+        "झाड़ू",
+        "बगीचा",
+        "गोबर",
+        "चलना",
+        "jhadu",
+        "bageecha",
+        "gobar",
+        "chalna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Halku sweeps up a big heap of dry leaves and lights a fire, and at last he is warm.",
+      "keywords": [
+        "leaves",
+        "fire",
+        "pile",
+        "dark",
+        "पत्ते",
+        "आग",
+        "ढेर",
+        "अँधेरा",
+        "patte",
+        "aag",
+        "dher",
+        "andhera"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Halku jumps over the fire for fun, and Jabara walks around it.",
+      "keywords": [
+        "fire",
+        "jump",
+        "challenge",
+        "again",
+        "आग",
+        "कूद",
+        "चुनौती",
+        "फिर",
+        "aag",
+        "kood",
+        "chunauti",
+        "phir"
+      ]
+    }
+  ]
+}

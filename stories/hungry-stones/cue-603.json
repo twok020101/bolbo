@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "But to me the wedding feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child.",
+    "en": "But to me the wedding feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child."
+  },
+  "start": {
+    "en": "So years later, Rahmun comes back…",
+    "hi": "तो बरसों बाद रहमुन लौटता है…"
+  },
+  "question": {
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
+  },
+  "names": ["Mother", "माँ", "Rahmun Cabuliwallah", "रहमुन काबुलीवाला", "Mini", "मिनी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Years go by, and it is the morning of Mini’s wedding.",
+      "keywords": [
+        "jail",
+        "years",
+        "house",
+        "wedding",
+        "जेल",
+        "साल",
+        "घर",
+        "शादी",
+        "saal",
+        "ghar",
+        "shaadi",
+        "pipes"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rahmun comes out of prison and stands at the door, but the father does not know him at first.",
+      "keywords": [
+        "release",
+        "visit",
+        "jail",
+        "day",
+        "रिहाई",
+        "मुलाकात",
+        "जेल",
+        "दिन",
+        "rihaai",
+        "mulaakaat",
+        "din",
+        "big",
+        "loose",
+        "robe"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He asks to see Mini, and the father says no, and Rahmun leaves some grapes and nuts for her.",
+      "keywords": [
+        "fruits",
+        "see",
+        "away",
+        "preparations",
+        "फल",
+        "देखना",
+        "दूर",
+        "तैयारी",
+        "phal",
+        "dekhna",
+        "door",
+        "taiyaari"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He shows a piece of paper with the print of his own little daughter’s hand, and Mini comes in as a bride.",
+      "keywords": [
+        "handprint",
+        "bride",
+        "ceremony",
+        "continues",
+        "हाथ",
+        "दुल्हन",
+        "रस्म",
+        "जारी",
+        "haath",
+        "dulhan",
+        "rasm",
+        "jaari"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The father gives Rahmun money so that he can go home to his daughter.",
+      "keywords": [
+        "money",
+        "return",
+        "daughter",
+        "leaves",
+        "पैसा",
+        "वापस",
+        "बेटी",
+        "जाती",
+        "paisa",
+        "waapas",
+        "beti",
+        "jaati",
+        "bank",
+        "note"
+      ]
+    }
+  ]
+}

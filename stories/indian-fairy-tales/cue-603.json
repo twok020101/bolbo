@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be.",
+    "en": "He spoke to the ring, and his beautiful wife and house reappeared, and he and everybody were as happy as ever they could be."
+  },
+  "soFar": {
+    "hi": "बिल्ली, कुत्ता और एक चूहा राक्षसी से अँगूठी वापस ले आते हैं। कुत्ता उसे दो बार खो देता है, पर आख़िर में आदमी को पत्नी और घर दोनों मिल जाते हैं।",
+    "en": "The cat, the dog and a rat get the ring back from the ogress. The dog loses it twice on the way, but in the end the man has his wife and his house again."
+  },
+  "start": {
+    "en": "So this merchant’s son comes back to find…",
+    "hi": "तो एक व्यापारी का बेटा जब वापस आया और देखा…"
+  },
+  "question": {
+    "en": "What did you once find in an old bag or pocket?",
+    "hi": "किसी पुराने बैग या जेब में आपको अचानक क्या मिला था?"
+  },
+  "names": [
+    "merchant’s son",
+    "सौदागर का बेटा",
+    "cat",
+    "बिल्ली",
+    "golden princess",
+    "सुनहरी राजकुमारी",
+    "rat",
+    "चूहा",
+    "ogress",
+    "राक्षसी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The merchant’s son comes home, and his house and his wife are gone, and the cat and the dog want to help him.",
+      "keywords": [
+        "house",
+        "wife",
+        "cat",
+        "dog",
+        "घर",
+        "पत्नी",
+        "बिल्ली",
+        "कुत्ता",
+        "ghar",
+        "patni",
+        "billi",
+        "kutta",
+        "ring"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The cat finds the princess, and she says that the ogress has swallowed the ring.",
+      "keywords": [
+        "ring",
+        "ogress",
+        "rat",
+        "trick",
+        "अंगूठी",
+        "राक्षसी",
+        "चूहा",
+        "चाल",
+        "anguthi",
+        "rakshasi",
+        "chuha",
+        "chaal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "At night a rat puts its tail into the ogress’s throat, and she coughs, and the ring falls out.",
+      "keywords": [
+        "ring",
+        "ogress",
+        "stream",
+        "fish",
+        "अंगूठी",
+        "राक्षसी",
+        "धारा",
+        "मछली",
+        "anguthi",
+        "rakshasi",
+        "dhara",
+        "machhli",
+        "lamb"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The dog drops the ring into the river, and a fish swallows it, but the cat gets it back with a trick.",
+      "keywords": [
+        "lamb",
+        "bird",
+        "fish",
+        "hide",
+        "मेमना",
+        "पक्षी",
+        "मछली",
+        "छिपना",
+        "memna",
+        "pakshi",
+        "machhli",
+        "chhipna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The dog drops it once more, and a bird takes it, but at last they bring it home, and everyone is happy again.",
+      "keywords": [
+        "ring",
+        "kite",
+        "kill",
+        "dog",
+        "अंगूठी",
+        "चील",
+        "मारना",
+        "कुत्ता",
+        "anguthi",
+        "cheel",
+        "maarna",
+        "kutta",
+        "tree"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "hungry-stones",
+  "title": {
+    "hi": "भूखे पत्थर और दूसरी कहानियाँ",
+    "en": "The Hungry Stones and Other Stories"
+  },
+  "author": {
+    "hi": "रवींद्रनाथ टैगोर",
+    "en": "Rabindranath Tagore"
+  },
+  "lang": "en",
+  "original": {
+    "url": "https://www.gutenberg.org/ebooks/2518",
+    "label": {
+      "hi": "इस किताब की कुछ कहानियाँ, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से",
+      "en": "Some stories of this book, from a free library of old books"
+    }
+  },
+  "chapters": [
+    { "title": "The Hungry Stones", "words": 4791 },
+    { "title": "Once There Was a King", "words": 2833 },
+    { "title": "The Home-Coming", "words": 2452 },
+    { "title": "My Lord, the Baby", "words": 2985 },
+    { "title": "The Kingdom of Cards", "words": 3125 },
+    { "title": "The Cabuliwallah", "words": 3009 }
+  ],
+  "sections": [
+    { "n": 101, "from": [0, 0], "words": 952, "tellable": true },
+    { "n": 102, "from": [11, 0], "words": 1090, "tellable": true },
+    { "n": 103, "from": [20, 0], "words": 713, "tellable": true },
+    { "n": 104, "from": [28, 0], "words": 1039, "tellable": true },
+    { "n": 105, "from": [38, 0], "words": 997, "tellable": true },
+    { "n": 201, "from": [0, 0], "words": 1083, "tellable": true },
+    { "n": 202, "from": [23, 0], "words": 567, "tellable": true },
+    { "n": 203, "from": [39, 0], "words": 1183, "tellable": true },
+    { "n": 301, "from": [0, 0], "words": 797, "tellable": true },
+    { "n": 302, "from": [16, 0], "words": 1023, "tellable": true },
+    { "n": 303, "from": [28, 0], "words": 632, "tellable": true },
+    { "n": 401, "from": [0, 0], "words": 685, "tellable": true },
+    { "n": 402, "from": [10, 0], "words": 685, "tellable": true },
+    { "n": 403, "from": [25, 0], "words": 965, "tellable": true },
+    { "n": 404, "from": [41, 0], "words": 650, "tellable": true },
+    { "n": 501, "from": [0, 0], "words": 886, "tellable": true },
+    { "n": 502, "from": [20, 0], "words": 463, "tellable": true },
+    { "n": 503, "from": [32, 0], "words": 780, "tellable": true },
+    { "n": 504, "from": [51, 0], "words": 996, "tellable": true },
+    { "n": 601, "from": [0, 0], "words": 912, "tellable": true },
+    { "n": 602, "from": [22, 0], "words": 958, "tellable": true },
+    { "n": 603, "from": [34, 0], "words": 1139, "tellable": true }
+  ]
+}

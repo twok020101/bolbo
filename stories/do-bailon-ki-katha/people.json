@@ -1,0 +1,126 @@
+[
+  {
+    "id": "p1",
+    "latin": "jhuri",
+    "hindi": "झूरी",
+    "shape": "man",
+    "looks": "a kind farmer with a black moustache in a white dhoti and a red turban",
+    "wide": {
+      "stand": 0.25,
+      "act": 0.37,
+      "low": 0.54
+    }
+  },
+  {
+    "id": "p2",
+    "latin": "heera",
+    "hindi": "हीरा",
+    "shape": "animal",
+    "looks": "a strong white bullock with long curved horns, a hump and a blue bead necklace",
+    "wide": {
+      "stand": 1.05,
+      "act": 1.15,
+      "low": 1.02
+    },
+    "h": 34
+  },
+  {
+    "id": "p3",
+    "latin": "moti",
+    "hindi": "मोती",
+    "shape": "animal",
+    "looks": "a strong brown bullock with short sharp horns, a hump and a red bead necklace",
+    "wide": {
+      "stand": 1.25,
+      "act": 1.33,
+      "low": 1.14
+    },
+    "h": 33
+  },
+  {
+    "id": "p4",
+    "latin": "wife",
+    "hindi": "मालकिन",
+    "shape": "woman",
+    "looks": "a farmer's wife in a green sari with silver bangles",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.4,
+      "low": 0.57
+    }
+  },
+  {
+    "id": "p5",
+    "latin": "Gaya",
+    "hindi": "गया",
+    "shape": "man",
+    "looks": "a stern farmer with a thick beard in a dark vest and a dhoti, with a stick",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.38,
+      "low": 0.54
+    }
+  },
+  {
+    "id": "p6",
+    "latin": "little girl",
+    "hindi": "लड़की",
+    "shape": "girl",
+    "looks": "a small village girl in a patched frock with two plaits",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.47,
+      "low": 0.4
+    }
+  },
+  {
+    "id": "p7",
+    "latin": "watchman",
+    "hindi": "चौकीदार",
+    "shape": "man",
+    "looks": "a watchman in a khaki coat and a turban with a lantern",
+    "wide": {
+      "stand": 0.24,
+      "act": 0.34,
+      "low": 0.55
+    }
+  },
+  {
+    "id": "p8",
+    "latin": "bearded man",
+    "hindi": "दढ़ियल",
+    "shape": "man",
+    "looks": "a grim man with red eyes and a long black beard in a dark kurta",
+    "wide": {
+      "stand": 0.27,
+      "act": 0.39,
+      "low": 0.56
+    }
+  },
+  {
+    "id": "p9",
+    "latin": "bull",
+    "hindi": "साँड़",
+    "shape": "animal",
+    "looks": "a huge black bull with thick horns and red eyes",
+    "wide": {
+      "stand": 1.35,
+      "act": 1.46,
+      "low": 1.31
+    },
+    "h": 36
+  },
+  {
+    "id": "p10",
+    "latin": "donkey",
+    "hindi": "गधा",
+    "shape": "animal",
+    "looks": "a thin grey donkey with long ears",
+    "wide": {
+      "stand": 0.92,
+      "act": 0.97,
+      "low": 0.97
+    },
+    "h": 32
+  }
+]

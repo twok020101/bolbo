@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-scroll",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["scroll"],
         "by": 2.4,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-slates",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["slates", "स्लेट", "slate"],
         "by": 2.4,
@@ -120,28 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "thing",
-        "picture": "thing-pencil",
-        "x": 29,
-        "y": 18,
-        "h": 13,
-        "enter": "drop",
-        "on": ["pencil", "पेंसिल", "pencil"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      },
-      {
         "id": "p1",
         "picture": "girl-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 39,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -160,9 +143,9 @@
       {
         "id": "p10",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 50,
         "y": 18,
-        "h": 15,
+        "h": 32,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -175,17 +158,15 @@
           }
         ],
         "idle": ["look", "nod"]
-      }
-    ],
-    "scene_4": [
+      },
       {
         "id": "thing",
-        "picture": "thing-teacup",
-        "x": 29,
-        "y": 18,
+        "picture": "thing-pencil",
+        "x": 38,
         "h": 13,
+        "y": 18,
         "enter": "drop",
-        "on": ["teacup", "प्याला", "pyala"],
+        "on": ["pencil", "पेंसिल", "pencil"],
         "by": 2.4,
         "acts": [
           {
@@ -194,7 +175,9 @@
           }
         ],
         "idle": ["wag", "hop"]
-      },
+      }
+    ],
+    "scene_4": [
       {
         "id": "p17",
         "picture": "man_b-stand",
@@ -219,7 +202,7 @@
       {
         "id": "p2",
         "picture": "animal-stand",
-        "x": 55,
+        "x": 60,
         "y": 18,
         "h": 30,
         "rod": true,
@@ -234,6 +217,23 @@
           }
         ],
         "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-teacup",
+        "x": 29,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["teacup", "प्याला", "pyala"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
       }
     ],
     "scene_5": [
@@ -280,9 +280,9 @@
       {
         "id": "thing",
         "picture": "thing-hat",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["hat", "टोपी", "topi"],
         "by": 2.4,
@@ -359,7 +359,7 @@
       "picture": "animal-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 29,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -416,7 +416,7 @@
       "picture": "animal_b-stand",
       "x": 55,
       "y": 18,
-      "h": 15,
+      "h": 46,
       "rod": true,
       "flip": true,
       "enter": "right",

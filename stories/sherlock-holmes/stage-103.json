@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -26,8 +26,8 @@
         "id": "thing",
         "picture": "thing-fire",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["fire"],
         "by": 2.4,
@@ -84,9 +84,9 @@
       {
         "id": "thing",
         "picture": "thing-pockets",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pockets"],
         "by": 2.4,
@@ -124,7 +124,7 @@
       {
         "id": "p2",
         "picture": "man_b-stand",
-        "x": 60,
+        "x": 61,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-windows",
-        "x": 37,
-        "y": 18,
+        "x": 47,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["windows"],
         "by": 2.4,
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-watch",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["watch"],
         "by": 2.4,
@@ -261,9 +261,9 @@
       {
         "id": "thing",
         "picture": "thing-cab",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["cab", "बग्घी", "bagghi"],
         "by": 2.4,
@@ -367,11 +367,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

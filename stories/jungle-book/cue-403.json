@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "“Quick!”",
+    "en": "“Quick!”"
+  },
+  "soFar": {
+    "hi": "कोटिक ने बड़े समुद्र में तैरना और मछली पकड़ना सीखा और अपने किनारे लौट आया। फिर दो शिकारी आए और हाँककर ले जाने के लिए सील चुनने लगे।",
+    "en": "Kotick learned to swim and fish in the wide ocean and came back to his beach. Then two hunters came, and they picked out seals to drive away."
+  },
+  "start": {
+    "en": "So there’s this little white seal pup, and…",
+    "hi": "तो सील का एक छोटा सफ़ेद बच्चा है, और…"
+  },
+  "question": {
+    "en": "What did you bring home from a trip and still keep?",
+    "hi": "सफ़र से लाई हुई कौन-सी चीज़ आपने आज भी सँभालकर रखी है?"
+  },
+  "names": ["Kotick", "कोटिक", "Matkah", "मतका", "Kerick", "केरिक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick learns to swim in a beach pool and later his mother Matkah tells him to learn to catch fish.",
+      "keywords": [
+        "pool",
+        "beach",
+        "swim",
+        "mother",
+        "तालाब",
+        "समुद्र तट",
+        "तैरना",
+        "माँ",
+        "talab",
+        "samudra tat",
+        "tairna",
+        "maa"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Matkah and Kotick cross the Pacific and follow a porpoise to learn about water and weather.",
+      "keywords": [
+        "ocean",
+        "porpoise",
+        "travel",
+        "weather",
+        "महासागर",
+        "पोर्पॉइज़",
+        "यात्रा",
+        "मौसम",
+        "mahasagar",
+        "yatra",
+        "mausam",
+        "pacific"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick learns many deep-sea fishing skills from Matkah and later swims north toward home.",
+      "keywords": [
+        "deep",
+        "catch",
+        "north",
+        "skills",
+        "गहरा",
+        "पकड़ना",
+        "उत्तर",
+        "कौशल",
+        "gahra",
+        "pakadna",
+        "uttar",
+        "kaushal",
+        "island"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick returns to the birth beaches and dances the Fire-dance with the other seals.",
+      "keywords": [
+        "beach",
+        "dance",
+        "fire",
+        "तट",
+        "नृत्य",
+        "आग",
+        "सील",
+        "tat",
+        "nritya",
+        "aag",
+        "seal",
+        "wheat"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Kerick and his son Patalamon find the white seal Kotick and choose seals to drive away.",
+      "keywords": [
+        "pens",
+        "kill",
+        "drive",
+        "hunters",
+        "बाड़े",
+        "मारना",
+        "हाँकना",
+        "शिकारी",
+        "baade",
+        "maarna",
+        "haankna",
+        "shikari",
+        "sand",
+        "dune"
+      ]
+    }
+  ]
+}

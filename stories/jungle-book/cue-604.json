@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "But they lost their tempers long before they got there.",
+    "en": "But they lost their tempers long before they got there."
+  },
+  "soFar": {
+    "hi": "घर लौटते हुए जंगली हाथी बेचैन हैं। एक पहाड़ी महावत कहता है कि आज रात वे नाचेंगे, पर बड़ा टूमाई एक भी बात नहीं मानता।",
+    "en": "On the march home the wild elephants are restless. A hill driver says that tonight they will dance, and Big Toomai doesn’t believe a word."
+  },
+  "start": {
+    "en": "So everyone is marching back to the plains…",
+    "hi": "तो सब लोग मैदानों की तरफ़ लौट रहे हैं…"
+  },
+  "question": {
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
+  },
+  "names": [
+    "Kala Nag",
+    "काला नाग",
+    "Little Toomai",
+    "छोटा टूमाई",
+    "Big Toomai",
+    "बड़ा टूमाई",
+    "Petersen Sahib",
+    "पीटर्सन साहिब"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kala Nag puts Little Toomai down and the group marches to the plains with new elephants.",
+      "keywords": [
+        "plains",
+        "marches",
+        "elephants",
+        "down",
+        "मैदान",
+        "कदम",
+        "हाथी",
+        "नीचे",
+        "maidan",
+        "kadam",
+        "hathi",
+        "neeche",
+        "silver",
+        "four",
+        "anna",
+        "piece"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Big Toomai prods Kala Nag and Little Toomai asks his mother about the elephant dance.",
+      "keywords": [
+        "prods",
+        "mother",
+        "dance",
+        "asks",
+        "चुभाता",
+        "माँ",
+        "नृत्य",
+        "पूछता",
+        "chubhta",
+        "maa",
+        "nritya",
+        "poochhta",
+        "hill",
+        "buffaloes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "An Assamese driver orders Big Toomai to use Kala Nag to control the new elephants.",
+      "keywords": [
+        "driver",
+        "orders",
+        "control",
+        "new",
+        "चालक",
+        "आदेश",
+        "नियंत्रण",
+        "नए",
+        "chaalak",
+        "aadesh",
+        "niyantran",
+        "naye",
+        "tusks"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Assamese driver tells Little Toomai that wild elephants will dance and Big Toomai argues about it.",
+      "keywords": [
+        "driver",
+        "tells",
+        "wild",
+        "argues",
+        "बताता",
+        "जंगली",
+        "बहस",
+        "कहता",
+        "bataata",
+        "junglee",
+        "bahas",
+        "kahata",
+        "pickets"
+      ]
+    }
+  ]
+}

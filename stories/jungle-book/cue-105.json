@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "“Oh, Shere Khan, never was a blacker hunting than that frog-hunt of thine ten years ago!”",
+    "en": "“Oh, Shere Khan, never was a blacker hunting than that frog-hunt of thine ten years ago!”"
+  },
+  "soFar": {
+    "hi": "सरदार अकेला बूढ़ा हो रहा है, और शेर खान जवान भेड़ियों को मोगली के ख़िलाफ़ भड़का रहा है। बघीरा ने मोगली से कहा कि वह गाँव से आग ले आए।",
+    "en": "Akela, the leader, is getting old, and Shere Khan is turning the young wolves against Mowgli. Bagheera told the boy to get fire from the village."
+  },
+  "start": {
+    "en": "So there’s this boy living with the wolf pack…",
+    "hi": "तो एक लड़का है जो भेड़ियों के साथ रह रहा है…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": ["Shere Khan", "शेर खान", "Mowgli", "मोगली", "Bagheera", "बघीरा", "Pack", "झुंड", "Akela", "अकेला"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli grows strong while Shere Khan influences the younger wolves and Bagheera warns him about the tiger.",
+      "keywords": [
+        "cubs",
+        "den",
+        "growl",
+        "stripe",
+        "शावक",
+        "गुफा",
+        "गुर्राना",
+        "धारी",
+        "shavak",
+        "gufa",
+        "gurrana",
+        "dhari",
+        "palm",
+        "tree"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Bagheera warns Mowgli that the Pack will turn against him when Akela grows too old.",
+      "keywords": [
+        "alpha",
+        "age",
+        "pack",
+        "turn",
+        "मुखिया",
+        "उम्र",
+        "झुंड",
+        "पलट",
+        "mukhiya",
+        "umr",
+        "jhund",
+        "palat",
+        "iron",
+        "pan"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Bagheera shows Mowgli a bald spot under his jaw to prove he was once caged by men.",
+      "keywords": [
+        "jaw",
+        "spot",
+        "cage",
+        "scar",
+        "जबड़ा",
+        "धब्बा",
+        "पिंजरा",
+        "निशान",
+        "jabda",
+        "dhabba",
+        "pinjra",
+        "nishan",
+        "iron",
+        "pan"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Bagheera tells Mowgli that the wolves hate him because he is a man and they cannot meet his eyes.",
+      "keywords": [
+        "eyes",
+        "hate",
+        "wolf",
+        "man",
+        "आँख",
+        "नफरत",
+        "भेड़िया",
+        "आदमी",
+        "aankh",
+        "nafrat",
+        "bhediya",
+        "aadmi",
+        "leaves"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Bagheera tells Mowgli to fetch the Red Flower from the men's huts to use against Shere Khan.",
+      "keywords": [
+        "flower",
+        "hut",
+        "fetch",
+        "fire",
+        "फूल",
+        "झोपड़ी",
+        "लाना",
+        "आग",
+        "phool",
+        "jhupdi",
+        "lana",
+        "aag",
+        "pots"
+      ]
+    }
+  ]
+}

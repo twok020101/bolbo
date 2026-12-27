@@ -1,0 +1,74 @@
+{
+  "last": {
+    "hi": "(And that is why the moon’s light is so soft, and cool, and beautiful even to this day.)",
+    "en": "(And that is why the moon’s light is so soft, and cool, and beautiful even to this day.)"
+  },
+  "start": {
+    "en": "So Sun, Moon and Wind go out to dinner…",
+    "hi": "तो सूरज, चाँद और हवा दावत में जाते हैं…"
+  },
+  "question": {
+    "en": "What would you bring someone who is sad?",
+    "hi": "कोई उदास हो, तो आप उसके लिए क्या ले जाएँगे?"
+  },
+  "names": ["Moon", "चाँद", "Sun", "सूरज", "Star", "तारा", "Wind", "हवा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Sun, Moon and Wind go out to a big dinner, and their mother Star waits for them at home.",
+      "keywords": [
+        "lightning",
+        "thunder",
+        "dining",
+        "home",
+        "बिजली",
+        "गरज",
+        "भोजन",
+        "घर",
+        "bijli",
+        "garaj",
+        "bhojan",
+        "ghar",
+        "plate"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sun and Wind come back and have brought her nothing.",
+      "keywords": [
+        "empty",
+        "return",
+        "mother",
+        "brought",
+        "खाली",
+        "वापस",
+        "माँ",
+        "लाया",
+        "khali",
+        "wapas",
+        "maa",
+        "laya",
+        "eye"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Moon has kept some of every dish for her mother, and so everyone loves the cool bright moonlight.",
+      "keywords": [
+        "curse",
+        "bless",
+        "remember",
+        "alone",
+        "शाप",
+        "आशीर्वाद",
+        "याद",
+        "अकेली",
+        "shaap",
+        "aashirwad",
+        "yaad",
+        "akeli",
+        "nail"
+      ]
+    }
+  ]
+}

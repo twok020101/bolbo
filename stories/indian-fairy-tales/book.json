@@ -1,0 +1,54 @@
+{
+  "id": "indian-fairy-tales",
+  "title": {
+    "hi": "भारत की परी कथाएँ",
+    "en": "Indian Fairy Tales"
+  },
+  "author": {
+    "hi": "जोसेफ़ जेकब्स",
+    "en": "Joseph Jacobs"
+  },
+  "lang": "en",
+  "original": {
+    "url": "https://www.gutenberg.org/ebooks/7128",
+    "label": {
+      "hi": "इस किताब की कुछ कहानियाँ, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से",
+      "en": "Some stories of this book, from a free library of old books"
+    }
+  },
+  "chapters": [
+    { "title": "How the Raja’s Son won the Princess Labam", "words": 3976 },
+    { "title": "The Lambikin", "words": 629 },
+    { "title": "Punchkin", "words": 4964 },
+    { "title": "The Broken Pot", "words": 351 },
+    { "title": "The Tiger, the Brahman, and the Jackal", "words": 857 },
+    { "title": "The Charmed Ring", "words": 2770 },
+    { "title": "A Lac of Rupees for a Bit of Advice", "words": 2427 },
+    { "title": "Why the Fish Laughed", "words": 2007 },
+    { "title": "How Sun, Moon, and Wind went out to Dinner", "words": 435 }
+  ],
+  "sections": [
+    { "n": 101, "from": [0, 0], "words": 1104, "tellable": true },
+    { "n": 102, "from": [25, 0], "words": 985, "tellable": true },
+    { "n": 103, "from": [44, 0], "words": 599, "tellable": true },
+    { "n": 104, "from": [60, 0], "words": 1288, "tellable": true },
+    { "n": 201, "from": [0, 0], "words": 629, "tellable": true },
+    { "n": 301, "from": [0, 0], "words": 772, "tellable": true },
+    { "n": 302, "from": [12, 0], "words": 662, "tellable": true },
+    { "n": 303, "from": [22, 0], "words": 1186, "tellable": true },
+    { "n": 304, "from": [45, 0], "words": 590, "tellable": true },
+    { "n": 305, "from": [51, 0], "words": 885, "tellable": true },
+    { "n": 306, "from": [63, 0], "words": 869, "tellable": true },
+    { "n": 401, "from": [0, 0], "words": 351, "tellable": true },
+    { "n": 501, "from": [0, 0], "words": 857, "tellable": true },
+    { "n": 601, "from": [0, 0], "words": 758, "tellable": true },
+    { "n": 602, "from": [11, 0], "words": 788, "tellable": true },
+    { "n": 603, "from": [15, 0], "words": 1224, "tellable": true },
+    { "n": 701, "from": [0, 0], "words": 747, "tellable": true },
+    { "n": 702, "from": [8, 0], "words": 868, "tellable": true },
+    { "n": 703, "from": [22, 0], "words": 812, "tellable": true },
+    { "n": 801, "from": [0, 0], "words": 769, "tellable": true },
+    { "n": 802, "from": [24, 0], "words": 1238, "tellable": true },
+    { "n": 901, "from": [0, 0], "words": 435, "tellable": true }
+  ]
+}

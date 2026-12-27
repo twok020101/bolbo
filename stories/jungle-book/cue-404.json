@@ -1,0 +1,118 @@
+{
+  "last": {
+    "hi": "He landed close to old Sea Vitch—the big, ugly, bloated, pimpled, fat-necked, long-tusked walrus of the North Pacific, who has no manners except when he is asleep—as he was then, with his hind flippers half in and half out of the surf.",
+    "en": "He landed close to old Sea Vitch—the big, ugly, bloated, pimpled, fat-necked, long-tusked walrus of the North Pacific, who has no manners except when he is asleep—as he was then, with his hind flippers half in and half out of the surf."
+  },
+  "soFar": {
+    "hi": "कोटिक शिकारियों के पीछे गया और देखा कि वे उसके दोस्तों के साथ क्या करते हैं। अब उसे ऐसा टापू चाहिए जहाँ कोई इंसान न आता हो, और वह सी विच से पूछने गया।",
+    "en": "Kotick followed the hunters and saw what they do to his friends. Now he wants to find an island where no man ever comes, and he swam to ask Sea Vitch."
+  },
+  "start": {
+    "en": "So one day, two men come to the beach…",
+    "hi": "तो एक दिन दो आदमी समुद्र किनारे आते हैं…"
+  },
+  "question": {
+    "en": "What do you hold on to when you are scared?",
+    "hi": "डर लगने पर आप कौन-सी चीज़ पकड़ लेते हैं?"
+  },
+  "names": ["Kerick", "केरिक", "Kotick", "कोटिक", "Sea Vitch", "सी विच"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Patalamon rattles seal shoulder bones to drive a herd while Kerick and Kotick follow them.",
+      "keywords": [
+        "bones",
+        "shoulder",
+        "herd",
+        "rattles",
+        "कंधे",
+        "हड्डियाँ",
+        "झुंड",
+        "खड़खड़ाहट",
+        "kandhe",
+        "haddiyan",
+        "jhund",
+        "khadkhadahat"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kerick slowly drives the seals to the killing grounds while Kotick follows and watches.",
+      "keywords": [
+        "killing",
+        "grounds",
+        "slowly",
+        "drives",
+        "मारने",
+        "मैदान",
+        "धीरे",
+        "हाँकता",
+        "maarne",
+        "maidan",
+        "dheere",
+        "haankta",
+        "pewter",
+        "watch"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The men kill the seals, and Kotick runs back to the sea in horror.",
+      "keywords": [
+        "club",
+        "death",
+        "horror",
+        "flees",
+        "डंडा",
+        "मौत",
+        "खौफ",
+        "भागता",
+        "danda",
+        "maut",
+        "khauf",
+        "bhagta",
+        "iron"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick tells a sea lion that men are killing all the seals on the beaches.",
+      "keywords": [
+        "sea",
+        "killing",
+        "beaches",
+        "tells",
+        "समुद्र",
+        "मारना",
+        "तट",
+        "बताता",
+        "samudra",
+        "maarna",
+        "tat",
+        "batata",
+        "rock",
+        "edge"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Kotick swims to Walrus Islet to ask Sea Vitch about a safe island.",
+      "keywords": [
+        "swims",
+        "islet",
+        "asks",
+        "safe",
+        "तैरता",
+        "द्वीप",
+        "पूछता",
+        "सुरक्षित",
+        "tairta",
+        "dweep",
+        "poochta",
+        "surakshit",
+        "rocky",
+        "island"
+      ]
+    }
+  ]
+}

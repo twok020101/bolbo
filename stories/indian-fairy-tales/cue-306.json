@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "And as to the rest of the world, every one went to his own house.",
+    "en": "And as to the rest of the world, every one went to his own house."
+  },
+  "soFar": {
+    "hi": "चीलें राजकुमार को हरे तोते तक ले जाती हैं। जादूगर को पत्थर बने सब लोगों को जगाना पड़ता है, फिर वह तोते के साथ मर जाता है, और बलना आज़ाद है।",
+    "en": "Eagles carry the prince to the green parrot. The magician has to wake all the stone people, and then he dies with his parrot, and Balna is free."
+  },
+  "start": {
+    "en": "So this prince has to find a green parrot…",
+    "hi": "तो इस राजकुमार को एक हरा तोता ढूँढ़ना है…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Prince", "राजकुमार", "Eagle", "चील", "parrot", "तोता", "Magician", "जादूगर", "Balna", "बलना"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Prince kills a snake and saves two young eagles, and they become his friends.",
+      "keywords": [
+        "jungle",
+        "serpent",
+        "eagles",
+        "servants",
+        "जंगल",
+        "साँप",
+        "चील",
+        "सेवक",
+        "saanp",
+        "cheel",
+        "sevak"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The eagles carry him over the palm trees, and he takes the parrot in its cage.",
+      "keywords": [
+        "palm",
+        "vessels",
+        "parrot",
+        "genii",
+        "ताड़",
+        "बर्तन",
+        "तोता",
+        "जिन्न",
+        "taad",
+        "bartan",
+        "tota",
+        "jinn",
+        "cloak"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "He stands in front of the magician with the parrot, and the magician begs for it.",
+      "keywords": [
+        "palace",
+        "parrot",
+        "refuses",
+        "play",
+        "महल",
+        "तोता",
+        "मना",
+        "खेल",
+        "mahal",
+        "tota",
+        "mana",
+        "khel"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The magician must first turn all the stones back into people.",
+      "keywords": [
+        "wing",
+        "arm",
+        "imprisoned",
+        "demands",
+        "पंख",
+        "हाथ",
+        "बंदी",
+        "माँग",
+        "pankh",
+        "haath",
+        "bandi",
+        "maang",
+        "wand"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The parrot dies, and the magician falls down dead, and Balna is free and goes home with her family.",
+      "keywords": [
+        "wings",
+        "legs",
+        "dies",
+        "freed",
+        "पैर",
+        "मरता",
+        "मुक्त",
+        "पंख",
+        "pair",
+        "marta",
+        "mukt",
+        "pankh",
+        "tower"
+      ]
+    }
+  ]
+}

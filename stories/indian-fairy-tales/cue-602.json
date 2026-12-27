@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "Seeing no escape from the difficulty, she consented on the condition that he would wait one month for her.",
+    "en": "Seeing no escape from the difficulty, she consented on the condition that he would wait one month for her."
+  },
+  "soFar": {
+    "hi": "अँगूठी से उसे एक घर और सुनहरे बालों वाली पत्नी मिलती है। पर एक राक्षसी उसे चुरा लेती है, और एक राजकुमार पत्नी और घर दोनों को अपने महल में बुला लेता है।",
+    "en": "The ring gives him a house and a wife with golden hair. But an ogress steals it, and a prince wishes the wife and the house to his own palace."
+  },
+  "start": {
+    "en": "So he gets this magic ring, and…",
+    "hi": "तो उसे एक जादुई अँगूठी मिलती है, और…"
+  },
+  "question": {
+    "en": "What would you never sell, whatever it brought?",
+    "hi": "कौन-सी चीज़ आप किसी भी दाम पर नहीं बेचेंगे?"
+  },
+  "names": [
+    "Indrasha",
+    "इंद्राशा",
+    "Raja",
+    "राजा",
+    "merchant’s son",
+    "सौदागर का बेटा",
+    "golden princess",
+    "सुनहरी राजकुमारी",
+    "Prince",
+    "राजकुमार"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The snake king thanks him and gives him the magic ring, the pot and the spoon.",
+      "keywords": [
+        "ring",
+        "pot",
+        "spoon",
+        "safety",
+        "अंगूठी",
+        "बर्तन",
+        "चम्मच",
+        "सुरक्षित",
+        "anguthi",
+        "bartan",
+        "chammach",
+        "surakshit"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The ring gives him a fine house and a princess with golden hair, and they marry.",
+      "keywords": [
+        "house",
+        "princess",
+        "reed",
+        "hair",
+        "घर",
+        "राजकुमारी",
+        "सरकंडा",
+        "बाल",
+        "ghar",
+        "rajkumari",
+        "sarkanda",
+        "baal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A prince finds one of her golden hairs in the river and falls ill with love, and an ogress promises to help him.",
+      "keywords": [
+        "bee",
+        "ogress",
+        "love",
+        "hair",
+        "मधुमक्खी",
+        "राक्षसी",
+        "प्रेम",
+        "बाल",
+        "madhumakkhi",
+        "rakshasi",
+        "prem",
+        "baal",
+        "stick"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The ogress pretends to be the princess’s aunt, and steals the magic ring.",
+      "keywords": [
+        "ring",
+        "precious",
+        "thing",
+        "deceives",
+        "अंगूठी",
+        "कीमती",
+        "वस्तु",
+        "धोखा",
+        "anguthi",
+        "keemti",
+        "vastu",
+        "dhokha"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The prince wishes the princess and her house to his palace, but she asks him to wait for one month.",
+      "keywords": [
+        "ring",
+        "palace",
+        "marry",
+        "month",
+        "अंगूठी",
+        "महल",
+        "विवाह",
+        "महीना",
+        "anguthi",
+        "mahal",
+        "vivah",
+        "mahina"
+      ]
+    }
+  ]
+}

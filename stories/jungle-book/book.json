@@ -1,0 +1,76 @@
+{
+  "id": "jungle-book",
+  "title": {
+    "hi": "जंगल बुक",
+    "en": "The Jungle Book"
+  },
+  "author": {
+    "hi": "रुडयार्ड किपलिंग",
+    "en": "Rudyard Kipling"
+  },
+  "lang": "en",
+  "original": {
+    "url": "https://www.gutenberg.org/ebooks/236",
+    "label": {
+      "hi": "इस किताब की कुछ कहानियाँ, पुरानी किताबों की एक मुफ़्त लाइब्रेरी से",
+      "en": "Some stories of this book, from a free library of old books"
+    }
+  },
+  "chapters": [
+    { "title": "Mowgli’s Brothers", "words": 7401 },
+    { "title": "Kaa’s Hunting", "words": 8992 },
+    { "title": "“Tiger! Tiger!”", "words": 6318 },
+    { "title": "The White Seal", "words": 7098 },
+    { "title": "“Rikki-Tikki-Tavi”", "words": 5765 },
+    { "title": "Toomai of the Elephants", "words": 7152 }
+  ],
+  "sections": [
+    { "n": 101, "from": [0, 0], "words": 836, "tellable": true },
+    { "n": 102, "from": [20, 0], "words": 858, "tellable": true },
+    { "n": 103, "from": [41, 0], "words": 1299, "tellable": true },
+    { "n": 104, "from": [63, 0], "words": 729, "tellable": true },
+    { "n": 105, "from": [72, 0], "words": 1277, "tellable": true },
+    { "n": 106, "from": [99, 0], "words": 588, "tellable": true },
+    { "n": 107, "from": [113, 0], "words": 1035, "tellable": true },
+    { "n": 108, "from": [134, 0], "words": 779, "tellable": true },
+    { "n": 201, "from": [0, 0], "words": 937, "tellable": true },
+    { "n": 202, "from": [15, 0], "words": 853, "tellable": true },
+    { "n": 203, "from": [40, 0], "words": 776, "tellable": true },
+    { "n": 204, "from": [43, 0], "words": 1029, "tellable": true },
+    { "n": 205, "from": [65, 0], "words": 888, "tellable": true },
+    { "n": 206, "from": [90, 0], "words": 1198, "tellable": true },
+    { "n": 207, "from": [109, 0], "words": 974, "tellable": true },
+    { "n": 208, "from": [118, 0], "words": 642, "tellable": true },
+    { "n": 209, "from": [122, 0], "words": 902, "tellable": true },
+    { "n": 210, "from": [143, 0], "words": 793, "tellable": true },
+    { "n": 301, "from": [0, 0], "words": 872, "tellable": true },
+    { "n": 302, "from": [12, 0], "words": 1165, "tellable": true },
+    { "n": 303, "from": [30, 0], "words": 872, "tellable": true },
+    { "n": 304, "from": [40, 0], "words": 853, "tellable": true },
+    { "n": 305, "from": [60, 0], "words": 711, "tellable": true },
+    { "n": 306, "from": [70, 0], "words": 1262, "tellable": true },
+    { "n": 307, "from": [101, 0], "words": 583, "tellable": true },
+    { "n": 401, "from": [0, 0], "words": 625, "tellable": true },
+    { "n": 402, "from": [6, 0], "words": 895, "tellable": true },
+    { "n": 403, "from": [24, 0], "words": 1295, "tellable": true },
+    { "n": 404, "from": [38, 0], "words": 833, "tellable": true },
+    { "n": 405, "from": [52, 0], "words": 691, "tellable": true },
+    { "n": 406, "from": [65, 0], "words": 1355, "tellable": true },
+    { "n": 407, "from": [82, 0], "words": 516, "tellable": true },
+    { "n": 408, "from": [90, 0], "words": 888, "tellable": true },
+    { "n": 501, "from": [0, 0], "words": 816, "tellable": true },
+    { "n": 502, "from": [17, 0], "words": 1028, "tellable": true },
+    { "n": 503, "from": [34, 0], "words": 1271, "tellable": true },
+    { "n": 504, "from": [59, 0], "words": 447, "tellable": true },
+    { "n": 505, "from": [64, 0], "words": 1304, "tellable": true },
+    { "n": 506, "from": [98, 0], "words": 899, "tellable": true },
+    { "n": 601, "from": [0, 0], "words": 652, "tellable": true },
+    { "n": 602, "from": [5, 0], "words": 1100, "tellable": true },
+    { "n": 603, "from": [16, 0], "words": 1122, "tellable": true },
+    { "n": 604, "from": [34, 0], "words": 608, "tellable": true },
+    { "n": 605, "from": [46, 0], "words": 869, "tellable": true },
+    { "n": 606, "from": [53, 0], "words": 1058, "tellable": true },
+    { "n": 607, "from": [63, 0], "words": 736, "tellable": true },
+    { "n": 608, "from": [70, 0], "words": 1007, "tellable": true }
+  ]
+}

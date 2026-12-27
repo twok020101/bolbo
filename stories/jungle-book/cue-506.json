@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "But he did not grow too proud, and he kept that garden as a mongoose should keep it, with tooth and jump and spring and bite, till never a cobra dared show its head inside the walls.",
+    "en": "But he did not grow too proud, and he kept that garden as a mongoose should keep it, with tooth and jump and spring and bite, till never a cobra dared show its head inside the walls."
+  },
+  "soFar": {
+    "hi": "रिक्की टिक्की नगैना के पीछे उसके अँधेरे बिल में उतरा और अकेला बाहर आया। बग़ीचा अब सुरक्षित है, और फिर कभी कोई नाग वहाँ नहीं आया।",
+    "en": "Rikki-tikki followed Nagaina down into her dark hole and came out alone. The garden is safe, and no cobra ever dared to come back."
+  },
+  "start": {
+    "en": "So now it’s just the mongoose and the last cobra…",
+    "hi": "तो अब बस नेवला और आख़िरी नागिन बचे हैं…"
+  },
+  "question": {
+    "en": "If you had one wish, what would you ask for?",
+    "hi": "एक इच्छा पूरी हो सके, तो आप कौन-सी चीज़ माँगेंगे?"
+  },
+  "names": ["Rikki", "रिक्की", "Nagaina", "नगैना", "Darzee", "दरज़ी", "Teddy", "टेडी", "Nag", "नाग"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki fights Nagaina while she tries to get her egg back.",
+      "keywords": [
+        "snake",
+        "egg",
+        "hole",
+        "fight",
+        "साँप",
+        "अंडा",
+        "बिल",
+        "संघर्ष",
+        "saanp",
+        "anda",
+        "bill",
+        "sangharsh"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Rikki-tikki chases Nagaina after she grabs the egg and flees to the grass.",
+      "keywords": [
+        "grass",
+        "chase",
+        "egg",
+        "flee",
+        "घास",
+        "पीछा",
+        "अंडा",
+        "भाग",
+        "ghaas",
+        "peechha",
+        "anda",
+        "bhaag",
+        "matting"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Rikki-tikki follows Nagaina into her rat-hole and emerges after a struggle.",
+      "keywords": [
+        "rat",
+        "hole",
+        "emerge",
+        "struggle",
+        "चूहा",
+        "बिल",
+        "बाहर",
+        "संघर्ष",
+        "chooha",
+        "bill",
+        "baahar",
+        "sangharsh"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rikki-tikki sleeps and then hears the Coppersmith announce that the cobras are dead.",
+      "keywords": [
+        "sleep",
+        "bell",
+        "sound",
+        "dead",
+        "नींद",
+        "घंटी",
+        "आवाज़",
+        "मृत",
+        "neend",
+        "ghanti",
+        "aawaz",
+        "mrit",
+        "pot"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki returns to the house and the family celebrates his victory over the cobras.",
+      "keywords": [
+        "house",
+        "family",
+        "celebrate",
+        "victory",
+        "घर",
+        "परिवार",
+        "जश्न",
+        "जीत",
+        "ghar",
+        "parivaar",
+        "jashn",
+        "jeet",
+        "shoulder"
+      ]
+    }
+  ]
+}

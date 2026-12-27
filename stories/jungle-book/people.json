@@ -1,0 +1,446 @@
+[
+  {
+    "id": "p1",
+    "latin": "Pack",
+    "hindi": "झुंड",
+    "shape": "animal",
+    "looks": "a scruffy brown wolf with a hungry face, one of many",
+    "wide": {
+      "stand": 1.23,
+      "act": 1.37,
+      "low": 1.22
+    },
+    "h": 25
+  },
+  {
+    "id": "p2",
+    "latin": "Shere Khan",
+    "hindi": "शेर खान",
+    "shape": "animal",
+    "looks": "a big strong tiger with a deep orange coat, bold black stripes and a lame front foot",
+    "wide": {
+      "stand": 1.44,
+      "act": 1.54,
+      "low": 1.42
+    },
+    "h": 30
+  },
+  {
+    "id": "p3",
+    "latin": "Mowgli",
+    "hindi": "मोगली",
+    "shape": "boy",
+    "looks": "a slim brown boy of ten with long wild black hair and a green cloth of leaves around the hips",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.7,
+      "low": 0.35
+    }
+  },
+  {
+    "id": "p4",
+    "latin": "Bagheera",
+    "hindi": "बघीरा",
+    "shape": "animal",
+    "looks": "a sleek black panther with yellow eyes",
+    "wide": {
+      "stand": 1.64,
+      "act": 1.86,
+      "low": 1.9
+    },
+    "h": 24
+  },
+  {
+    "id": "p5",
+    "latin": "Father Wolf",
+    "hindi": "पिता भेड़िया",
+    "shape": "animal",
+    "looks": "a large grey wolf with a thick dark grey back",
+    "wide": {
+      "stand": 1.38,
+      "act": 1.41,
+      "low": 1.22
+    },
+    "h": 26
+  },
+  {
+    "id": "p6",
+    "latin": "Mother Wolf",
+    "hindi": "माँ भेड़िया",
+    "shape": "animal",
+    "looks": "a gentle light brown mother wolf with a cream belly",
+    "wide": {
+      "stand": 1.16,
+      "act": 1.13,
+      "low": 1.08
+    },
+    "h": 27
+  },
+  {
+    "id": "p7",
+    "latin": "Baloo",
+    "hindi": "बालू",
+    "shape": "animal",
+    "looks": "a big old brown bear with a cream muzzle",
+    "wide": {
+      "stand": 0.66,
+      "act": 0.58,
+      "low": 0.66
+    },
+    "h": 46
+  },
+  {
+    "id": "p8",
+    "latin": "Akela",
+    "hindi": "अकेला",
+    "shape": "animal",
+    "looks": "a lean old lone wolf with silver grey fur and a scar",
+    "wide": {
+      "stand": 1.12,
+      "act": 1.07,
+      "low": 1.01
+    },
+    "h": 28
+  },
+  {
+    "id": "p9",
+    "latin": "Gray Brother",
+    "hindi": "ग्रे ब्रदर",
+    "shape": "animal",
+    "looks": "a slim young grey wolf with bright eyes",
+    "wide": {
+      "stand": 1.18,
+      "act": 1.3,
+      "low": 0.98
+    },
+    "h": 26
+  },
+  {
+    "id": "p10",
+    "latin": "Buldeo",
+    "hindi": "बुलदेव",
+    "shape": "man",
+    "looks": "a stout village hunter with a grey moustache in a yellow kurta and a big red turban",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.4,
+      "low": 0.61
+    }
+  },
+  {
+    "id": "p11",
+    "latin": "Messua",
+    "hindi": "मेसुआ",
+    "shape": "woman",
+    "looks": "a kind village mother in a red and yellow sari",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.39,
+      "low": 0.59
+    }
+  },
+  {
+    "id": "p12",
+    "latin": "Rama",
+    "hindi": "रामा",
+    "shape": "animal",
+    "looks": "a huge dark grey water buffalo with long curved horns",
+    "wide": {
+      "stand": 1.35,
+      "act": 1.38,
+      "low": 1.16
+    },
+    "h": 34
+  },
+  {
+    "id": "p13",
+    "latin": "Kotick",
+    "hindi": "कोटिक",
+    "shape": "animal",
+    "looks": "a young white seal with black eyes",
+    "wide": {
+      "stand": 1.08,
+      "act": 1.18,
+      "low": 1.25
+    },
+    "h": 22
+  },
+  {
+    "id": "p14",
+    "latin": "Sea Catch",
+    "hindi": "सी कैच",
+    "shape": "animal",
+    "looks": "a huge dark grey fur seal with a thick neck and old scars",
+    "wide": {
+      "stand": 0.61,
+      "act": 0.7,
+      "low": 0.74
+    },
+    "h": 40
+  },
+  {
+    "id": "p15",
+    "latin": "Matkah",
+    "hindi": "मतका",
+    "shape": "animal",
+    "looks": "a gentle light brown mother seal",
+    "wide": {
+      "stand": 1.17,
+      "act": 1.4,
+      "low": 1.41
+    },
+    "h": 26
+  },
+  {
+    "id": "p16",
+    "latin": "Sea Vitch",
+    "hindi": "सी विच",
+    "shape": "animal",
+    "looks": "a big ugly reddish brown walrus with long tusks",
+    "wide": {
+      "stand": 0.89,
+      "act": 1.13,
+      "low": 1.2
+    },
+    "h": 34
+  },
+  {
+    "id": "p17",
+    "latin": "Rikki",
+    "hindi": "रिक्की",
+    "shape": "animal",
+    "looks": "a small grey-brown mongoose with a bushy tail and bright red eyes",
+    "wide": {
+      "stand": 1.05,
+      "act": 1.51,
+      "low": 1.09
+    },
+    "h": 22
+  },
+  {
+    "id": "p18",
+    "latin": "Teddy",
+    "hindi": "टेडी",
+    "shape": "boy",
+    "looks": "an English boy of eight with fair hair in a white sailor shirt and dark blue shorts",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.73,
+      "low": 0.35
+    }
+  },
+  {
+    "id": "p19",
+    "latin": "Darzee",
+    "hindi": "दरज़ी",
+    "shape": "bird",
+    "looks": "a tiny tailorbird with a green back and a rust-red cap",
+    "wide": {
+      "stand": 0.85,
+      "act": 0.94,
+      "low": 0.88
+    },
+    "h": 20
+  },
+  {
+    "id": "p20",
+    "latin": "Little Toomai",
+    "hindi": "छोटा टूमाई",
+    "shape": "boy",
+    "looks": "a small elephant boy of ten in a white dhoti, an orange vest and a red turban",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.72,
+      "low": 0.35
+    }
+  },
+  {
+    "id": "p21",
+    "latin": "Kala Nag",
+    "hindi": "काला नाग",
+    "shape": "animal",
+    "looks": "an old grey elephant with big ears and short banded tusks",
+    "wide": {
+      "stand": 1.08,
+      "act": 1.14,
+      "low": 1.05
+    },
+    "h": 60
+  },
+  {
+    "id": "p22",
+    "latin": "Big Toomai",
+    "hindi": "बड़ा टूमाई",
+    "shape": "man",
+    "looks": "an elephant driver with a black beard in a green vest, a white dhoti and an orange turban",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.38,
+      "low": 0.54
+    }
+  },
+  {
+    "id": "p23",
+    "latin": "Petersen Sahib",
+    "hindi": "पीटर्सन साहिब",
+    "shape": "man",
+    "looks": "an English elephant hunter with a white beard in a khaki jacket and a sun helmet",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.35,
+      "low": 0.55
+    }
+  },
+  {
+    "id": "p24",
+    "latin": "Machua Appa",
+    "hindi": "मचुआ अप्पा",
+    "shape": "old_man",
+    "looks": "a thin old tracker with white hair in a knot, a white cloth and a brown shawl",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.38,
+      "low": 0.59
+    }
+  },
+  {
+    "id": "p25",
+    "latin": "Tabaqui",
+    "hindi": "तबाक़ी",
+    "shape": "animal",
+    "looks": "a thin sneaky golden brown jackal with big ears",
+    "wide": {
+      "stand": 1.39,
+      "act": 1.4,
+      "low": 1.39
+    },
+    "h": 20
+  },
+  {
+    "id": "p26",
+    "latin": "Kaa",
+    "hindi": "काआ अजगर",
+    "shape": "animal",
+    "looks": "a huge old python with brown and yellow diamonds on its coils",
+    "wide": {
+      "stand": 0.73,
+      "act": 0.77,
+      "low": 0.74
+    },
+    "h": 36
+  },
+  {
+    "id": "p27",
+    "latin": "monkey",
+    "hindi": "बंदर",
+    "shape": "animal",
+    "looks": "a grey langur monkey with a black face and a long tail",
+    "wide": {
+      "stand": 0.62,
+      "act": 0.7,
+      "low": 0.62
+    },
+    "h": 34
+  },
+  {
+    "id": "p28",
+    "latin": "Rann",
+    "hindi": "चील",
+    "shape": "bird",
+    "looks": "a brown kite bird with a hooked yellow beak",
+    "wide": {
+      "stand": 0.74,
+      "act": 0.77,
+      "low": 0.84
+    },
+    "h": 26
+  },
+  {
+    "id": "p29",
+    "latin": "Nag",
+    "hindi": "नाग",
+    "shape": "animal",
+    "looks": "a big black cobra with a wide hood",
+    "wide": {
+      "stand": 0.6,
+      "act": 0.74,
+      "low": 0.71
+    },
+    "h": 34
+  },
+  {
+    "id": "p30",
+    "latin": "Nagaina",
+    "hindi": "नगैना",
+    "shape": "animal",
+    "looks": "a slim dark green cobra with a wide hood",
+    "wide": {
+      "stand": 0.7,
+      "act": 0.88,
+      "low": 0.71
+    },
+    "h": 30
+  },
+  {
+    "id": "p31",
+    "latin": "Chuchundra",
+    "hindi": "छछूंदर",
+    "shape": "animal",
+    "looks": "a small frightened brown muskrat",
+    "wide": {
+      "stand": 1.02,
+      "act": 0.75,
+      "low": 0.95
+    },
+    "h": 18
+  },
+  {
+    "id": "p32",
+    "latin": "father",
+    "hindi": "पिता",
+    "shape": "man",
+    "looks": "a tall English father in a cream suit with fair hair and a moustache",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.37,
+      "low": 0.58
+    }
+  },
+  {
+    "id": "p33",
+    "latin": "Kerick",
+    "hindi": "केरिक",
+    "shape": "man",
+    "looks": "a seal hunter in a thick brown fur coat with a hood",
+    "wide": {
+      "stand": 0.34,
+      "act": 0.42,
+      "low": 0.62
+    }
+  },
+  {
+    "id": "p34",
+    "latin": "Sea Cow",
+    "hindi": "समुद्री गाय",
+    "shape": "animal",
+    "looks": "a huge slow green-grey sea cow with a split lip",
+    "wide": {
+      "stand": 0.53,
+      "act": 0.97,
+      "low": 0.84
+    },
+    "h": 40
+  },
+  {
+    "id": "p35",
+    "latin": "villager",
+    "hindi": "गाँववाला",
+    "shape": "man",
+    "looks": "an angry villager in a white dhoti and a grey vest",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.38,
+      "low": 0.49
+    }
+  }
+]

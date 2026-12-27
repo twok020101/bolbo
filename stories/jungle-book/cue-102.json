@@ -1,0 +1,127 @@
+{
+  "last": {
+    "hi": "“Go!”",
+    "en": "“Go!”"
+  },
+  "soFar": {
+    "hi": "एक छोटा सा इंसानी बच्चा बेख़ौफ़ भेड़ियों की गुफा में चला आया। शेर खान उसे माँग रहा था, पर माँ भेड़िया ने बाघ को भगा दिया और बच्चे को रख लिया।",
+    "en": "A small human child walked into the wolves’ cave without any fear. Shere Khan wanted him, but Mother Wolf drove the tiger away and kept the boy."
+  },
+  "start": {
+    "en": "So there’s this lame tiger, hunting right near the cave…",
+    "hi": "तो एक लँगड़ा बाघ है, जो गुफा के पास ही शिकार ढूँढ़ रहा है…"
+  },
+  "question": {
+    "en": "What do you notice first about someone new?",
+    "hi": "किसी से पहली बार मिलें, तो आप सबसे पहले क्या देखते हैं?"
+  },
+  "names": [
+    "Shere Khan",
+    "शेर खान",
+    "Mother Wolf",
+    "माँ भेड़िया",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Mowgli",
+    "मोगली",
+    "Pack",
+    "झुंड"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Shere Khan misses his charge and Mother Wolf comments on the failed attack.",
+      "keywords": [
+        "missed",
+        "attack",
+        "comment",
+        "charge",
+        "चूक",
+        "हमला",
+        "टिप्पणी",
+        "जिम्मेदारी",
+        "chook",
+        "hamla",
+        "tippani",
+        "jimmedari",
+        "branch"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Shere Khan burns his feet at a campfire, and Father Wolf finds a small human child.",
+      "keywords": [
+        "foot",
+        "fire",
+        "cub",
+        "found",
+        "पैर",
+        "आग",
+        "बच्चा",
+        "मिला",
+        "pair",
+        "aag",
+        "bachcha",
+        "mila",
+        "campfire"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mother Wolf and Father Wolf examine the naked man's cub inside their cave.",
+      "keywords": [
+        "cave",
+        "examine",
+        "naked",
+        "cub",
+        "गुफा",
+        "जांच",
+        "नंगा",
+        "बच्चा",
+        "gufa",
+        "jaanch",
+        "nanga",
+        "bachcha",
+        "hide"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Shere Khan demands the man's cub at the cave entrance while Father Wolf refuses to surrender it.",
+      "keywords": [
+        "entrance",
+        "refuses",
+        "demands",
+        "surrender",
+        "प्रवेश",
+        "इनकार",
+        "मांग",
+        "समर्पण",
+        "pravesh",
+        "inkaar",
+        "maang",
+        "samarpan",
+        "head"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mother Wolf fiercely defends the man's cub from Shere Khan's demands to take it.",
+      "keywords": [
+        "fiercely",
+        "defends",
+        "demands",
+        "take",
+        "तीव्रता",
+        "बचाव",
+        "मांग",
+        "लेना",
+        "teevrata",
+        "bachav",
+        "maang",
+        "lena",
+        "caves"
+      ]
+    }
+  ]
+}

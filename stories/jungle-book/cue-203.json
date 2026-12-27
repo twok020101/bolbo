@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "So, bounding and crashing and whooping and yelling, the whole tribe of Bandar-log swept along the tree-roads with Mowgli their prisoner.",
+    "en": "So, bounding and crashing and whooping and yelling, the whole tribe of Bandar-log swept along the tree-roads with Mowgli their prisoner."
+  },
+  "soFar": {
+    "hi": "मोगली सो रहा था कि बंदर उसे उठाकर पेड़ों के ऊपर ऊपर से ले भागे। बालू और बघीरा उनका पीछा नहीं कर पाए।",
+    "en": "While Mowgli slept, the monkeys grabbed him and carried him away through the treetops. Baloo and Bagheera could not follow them."
+  },
+  "start": {
+    "en": "So there’s this time when the monkeys…",
+    "hi": "तो एक बार बंदरों ने…"
+  },
+  "question": {
+    "en": "Which tree do you remember from your childhood?",
+    "hi": "बचपन का कौन-सा पेड़ आपको आज भी याद है?"
+  },
+  "names": ["Baloo", "बालू", "monkey", "बंदर", "Mowgli", "मोगली", "Bagheera", "बघीरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Baloo warns that monkeys torment sick beasts and throw sticks and nuts at others.",
+      "keywords": [
+        "monkeys",
+        "sticks",
+        "nuts",
+        "beasts",
+        "बंदर",
+        "छड़ियाँ",
+        "नट्स",
+        "जानवर",
+        "bandar",
+        "chadiyan",
+        "janwar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli plays and the monkeys decide to capture him to learn how to weave branches.",
+      "keywords": [
+        "branches",
+        "capture",
+        "play",
+        "weave",
+        "शाखाएँ",
+        "पकड़ना",
+        "खेलना",
+        "बुनना",
+        "shakhen",
+        "pakadna",
+        "khelna",
+        "bunna"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The monkeys follow Baloo and Bagheera and then carry off the sleeping Mowgli.",
+      "keywords": [
+        "treetops",
+        "follow",
+        "sleeping",
+        "carry",
+        "पेड़",
+        "पीछा",
+        "सोते",
+        "उठाना",
+        "ped",
+        "peechha",
+        "sote",
+        "uthana",
+        "boughs"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The monkeys flee through the treetops with Mowgli while Baloo and Bagheera pursue them.",
+      "keywords": [
+        "treetops",
+        "flee",
+        "pursue",
+        "swing",
+        "पेड़",
+        "भागना",
+        "पीछा",
+        "झूलना",
+        "ped",
+        "bhagna",
+        "peechha",
+        "jhoolna",
+        "branches"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli enjoys the wild rush through the trees while his monkey guards swing and bound.",
+      "keywords": [
+        "wild",
+        "rush",
+        "bound",
+        "guards",
+        "जंगली",
+        "दौड़",
+        "उछलना",
+        "पहरेदार",
+        "jangli",
+        "daud",
+        "uchhalna",
+        "pahredar",
+        "branches"
+      ]
+    }
+  ]
+}

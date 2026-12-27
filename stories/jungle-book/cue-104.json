@@ -1,0 +1,125 @@
+{
+  "last": {
+    "hi": "Mowgli obeyed faithfully.",
+    "en": "Mowgli obeyed faithfully."
+  },
+  "soFar": {
+    "hi": "मोगली भेड़ियों के बीच बड़ा हुआ। बघीरा ने उसे चढ़ना और शिकार करना सिखाया, पर वह गाय बैल नहीं मार सकता, क्योंकि एक बैल ने उसकी जान बचाई थी।",
+    "en": "Mowgli grew up as a wolf. Bagheera taught him to climb and hunt, but he may never kill cattle, because a bull once bought his life."
+  },
+  "start": {
+    "en": "So there’s this boy growing up in the jungle, and…",
+    "hi": "तो एक लड़का जंगल में बड़ा हो रहा है, और…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Shere Khan",
+    "शेर खान",
+    "Akela",
+    "अकेला",
+    "Father Wolf",
+    "पिता भेड़िया",
+    "Bagheera",
+    "बघीरा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli studies pebbles while the wolves leave and Shere Khan roars angrily at night",
+      "keywords": [
+        "pebbles",
+        "night",
+        "wolves",
+        "roars",
+        "पत्थर",
+        "रात",
+        "भेड़िये",
+        "गरज",
+        "patthar",
+        "raat",
+        "bhediye",
+        "garaj"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Akela orders Father Wolf to train Mowgli as a wolf and skips years of his life",
+      "keywords": [
+        "skips",
+        "train",
+        "orders",
+        "years",
+        "छोड़ता",
+        "सिखाना",
+        "आदेश",
+        "साल",
+        "chhodta",
+        "sikhana",
+        "aadesh",
+        "saal",
+        "bull"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Father Wolf teaches Mowgli jungle meanings and he swims and sleeps in the sun",
+      "keywords": [
+        "swims",
+        "sun",
+        "meanings",
+        "teaches",
+        "तैरता",
+        "सूरज",
+        "मतलब",
+        "सिखाता",
+        "tairta",
+        "suraj",
+        "matlab",
+        "sikhata",
+        "pools"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Bagheera calls Mowgli to climb trees and he picks thorns from wolf pads and sees a trap",
+      "keywords": [
+        "thorns",
+        "trees",
+        "trap",
+        "pads",
+        "कांटे",
+        "पेड़",
+        "जाल",
+        "पंजों",
+        "kaante",
+        "ped",
+        "jaal",
+        "panjon"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Bagheera teaches Mowgli to hunt and forbids him from killing cattle to honor the bull",
+      "keywords": [
+        "hunt",
+        "cattle",
+        "forbids",
+        "bull",
+        "शिकार",
+        "मवेशी",
+        "मना",
+        "बैल",
+        "shikaar",
+        "maveshi",
+        "mana",
+        "bail",
+        "box"
+      ]
+    }
+  ]
+}

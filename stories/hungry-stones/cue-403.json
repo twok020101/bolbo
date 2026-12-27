@@ -1,0 +1,116 @@
+{
+  "last": {
+    "hi": "She had had no other child.",
+    "en": "She had had no other child."
+  },
+  "soFar": {
+    "hi": "रायचरण का बेटा होता है, फैलना। उसे लगता है कि खोया बच्चा लौट आया है। वह उसे सब कुछ देता है, और आख़िर उसके पास पैसे नहीं बचते।",
+    "en": "Raicharan has a son, Phailna, and believes that the lost child has come back in him. He gives him everything, until he is old and has no money left."
+  },
+  "start": {
+    "en": "So there’s this guy who goes back to his village and then…",
+    "hi": "तो एक आदमी है जो अपने गाँव वापस आता है और फिर…"
+  },
+  "question": {
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
+  },
+  "names": ["Raicharan", "रायचरण", "Phailna", "फैलना", "Anukul", "अनुकूल", "little Master", "छोटे मालिक"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Raicharan goes home to his village, and he has a son of his own, but his wife dies.",
+      "keywords": [
+        "village",
+        "son",
+        "dies",
+        "birth",
+        "गाँव",
+        "बेटा",
+        "मौत",
+        "जन्म",
+        "gaon",
+        "beta",
+        "maut",
+        "janm",
+        "doorway"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The boy Phailna laughs and speaks like the little Master, and Raicharan believes he has come back.",
+      "keywords": [
+        "talks",
+        "reborn",
+        "master",
+        "believes",
+        "बोलता",
+        "पुनर्जन्म",
+        "मालिक",
+        "मानता",
+        "bolta",
+        "punarjanm",
+        "malik",
+        "maanta",
+        "waistcoat"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Raicharan gives Phailna fine clothes and glass toys, as if he were a rich man’s son.",
+      "keywords": [
+        "remorse",
+        "spoils",
+        "isolation",
+        "items",
+        "पछतावा",
+        "बिगाड़ता",
+        "अकेलापन",
+        "चीज़ें",
+        "pachtava",
+        "bigadta",
+        "akelapan",
+        "cheezein",
+        "go",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "He sells his land and works in Calcutta so that Phailna can go to a good school.",
+      "keywords": [
+        "calcutta",
+        "education",
+        "moves",
+        "grows",
+        "कलकत्ता",
+        "पढ़ाई",
+        "जाता",
+        "बड़ा",
+        "padhai",
+        "jaata",
+        "bada",
+        "cap"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "When he is old and has no money left, he goes to see Anukul again.",
+      "keywords": [
+        "job",
+        "complains",
+        "visit",
+        "baraset",
+        "नौकरी",
+        "शिकायत",
+        "मिलने",
+        "बरसात",
+        "naukri",
+        "shikayat",
+        "milne",
+        "barasat",
+        "money"
+      ]
+    }
+  ]
+}
