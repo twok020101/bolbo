@@ -1,0 +1,23 @@
+[
+  {
+    "id": "p1",
+    "latin": "jhuri",
+    "hindi": "झूरी",
+    "shape": "man",
+    "looks": "a man with a short beard and simple village clothes"
+  },
+  {
+    "id": "p2",
+    "latin": "heera",
+    "hindi": "हीरा",
+    "shape": "animal",
+    "looks": "a large black bull with strong horns and a muscular build"
+  },
+  {
+    "id": "p3",
+    "latin": "moti",
+    "hindi": "मोती",
+    "shape": "animal",
+    "looks": "a large brown ox with a broad back and sturdy legs"
+  }
+]

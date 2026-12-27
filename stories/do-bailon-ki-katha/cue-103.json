@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "रखवालों ने उसे भी पकड़ लिया।",
+    "en": "रखवालों ने उसे भी पकड़ लिया।"
+  },
+  "start": {
+    "en": "So there are these two bulls, and…",
+    "hi": "तो दो बैल हैं, और…"
+  },
+  "question": {
+    "en": "What would you take along to a place nobody has ever seen?",
+    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+  },
+  "names": ["heera", "हीरा", "moti", "मोती"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A girl opens the door and warns the two bulls to run away secretly from the village.",
+      "keywords": [
+        "door",
+        "bulls",
+        "run",
+        "village",
+        "दरवाज़ा",
+        "बैल",
+        "भागो",
+        "गाँव",
+        "darwaza",
+        "bail",
+        "bhago",
+        "gaon"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The two bulls run away and get lost in new villages while eating peas in a field.",
+      "keywords": [
+        "field",
+        "peas",
+        "lost",
+        "villages",
+        "खेत",
+        "मटर",
+        "खो गए",
+        "गाँव",
+        "khet",
+        "matar",
+        "kho gaye",
+        "gaon"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "A huge bull charges at the two friends who debate whether to fight or flee.",
+      "keywords": [
+        "charges",
+        "huge",
+        "friends",
+        "fight",
+        "हमला",
+        "विशाल",
+        "दोस्त",
+        "लड़ो",
+        "hamla",
+        "vishal",
+        "dost",
+        "lado",
+        "bull"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The two friends attack the bull together from the front and back to make it run away.",
+      "keywords": [
+        "attack",
+        "back",
+        "front",
+        "run",
+        "हमला",
+        "पीछे",
+        "सामने",
+        "भाग",
+        "hamla",
+        "peeche",
+        "saamne",
+        "bhag",
+        "stomach"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The two friends get caught by men with sticks after eating peas in a field.",
+      "keywords": [
+        "caught",
+        "sticks",
+        "men",
+        "field",
+        "पकड़े",
+        "डंडे",
+        "आदमी",
+        "खेत",
+        "pakde",
+        "dande",
+        "aadmi",
+        "khet"
+      ]
+    }
+  ]
+}

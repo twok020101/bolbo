@@ -1,0 +1,92 @@
+{
+  "last": {
+    "hi": "उसी समय मालकिन ने आकर दोनों के माथे चूम लिये।",
+    "en": "उसी समय मालकिन ने आकर दोनों के माथे चूम लिये।"
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "What were you afraid of in the dark as a child?",
+    "hi": "बचपन में अँधेरे में आपको किस चीज़ से डर लगता था?"
+  },
+  "names": ["moti", "मोती", "jhuri", "झूरी", "heera", "हीरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "A harsh man with red eyes comes and talks to the two friends about their fear of dying.",
+      "keywords": [
+        "eyes",
+        "fear",
+        "death",
+        "man",
+        "आँखें",
+        "डर",
+        "मौत",
+        "आदमी",
+        "aankhen",
+        "dar",
+        "maut",
+        "aadmi",
+        "fingers"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The two friends walk with the harsh man and see a herd of happy green animals on the path.",
+      "keywords": [
+        "path",
+        "herd",
+        "green",
+        "animals",
+        "रास्ता",
+        "झुंड",
+        "हरे",
+        "जानवर",
+        "raasta",
+        "jhund",
+        "hare",
+        "jaanwar",
+        "ropes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The two friends run home to their place and a man at the door argues about the animals.",
+      "keywords": [
+        "home",
+        "door",
+        "argue",
+        "animals",
+        "घर",
+        "दरवाज़ा",
+        "बहस",
+        "जानवर",
+        "ghar",
+        "darwaza",
+        "bahas",
+        "jaanwar"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The harsh man tries to take the animals by force but the first man chases him away from the village.",
+      "keywords": [
+        "force",
+        "village",
+        "chase",
+        "animals",
+        "ज़बरदस्ती",
+        "गाँव",
+        "भगाना",
+        "जानवर",
+        "zabardasti",
+        "gaon",
+        "bhagana",
+        "jaanwar",
+        "stones"
+      ]
+    }
+  ]
+}

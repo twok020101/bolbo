@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "तुमने जो कुछ खिलाया, वह सिर झुकाकर खा लिया, फिर तुमने हमें इस जालिम के हाथ क्यों बेच दिया?",
+    "en": "तुमने जो कुछ खिलाया, वह सिर झुकाकर खा लिया, फिर तुमने हमें इस जालिम के हाथ क्यों बेच दिया?"
+  },
+  "start": {
+    "en": "So there’s this girl named Jhuri, and her two bulls…",
+    "hi": "तो झुरी नाम की एक लड़की है, और उसके दो बैल…"
+  },
+  "question": {
+    "en": "Which dish takes you straight back to your childhood?",
+    "hi": "कौन-सा खाना आपको सीधे बचपन में ले जाता है?"
+  },
+  "names": ["jhuri", "झूरी", "heera", "हीरा", "moti", "मोती"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The text describes a donkey as a foolish and tolerant animal that never shows anger or happiness.",
+      "keywords": [
+        "donkey",
+        "animal",
+        "foolish",
+        "tolerant",
+        "गधा",
+        "जानवर",
+        "मूर्ख",
+        "सहनशील",
+        "gadha",
+        "janwar",
+        "murkh",
+        "sahansheel",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The text states that simple people are disrespected and asks why Indians face bad conditions in Africa and America.",
+      "keywords": [
+        "people",
+        "disrespected",
+        "conditions",
+        "simple",
+        "लोग",
+        "अपमानित",
+        "स्थिति",
+        "सरल",
+        "log",
+        "apmanit",
+        "sthiti",
+        "saral",
+        "stone"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Jhuri's two bulls named Heera and Moti work together and communicate silently in the field.",
+      "keywords": [
+        "bulls",
+        "field",
+        "silent",
+        "work",
+        "बैल",
+        "खेत",
+        "चुपचाप",
+        "काम",
+        "bail",
+        "khet",
+        "chupchap",
+        "kaam",
+        "yoke"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The two bulls show affection by licking and smelling each other while pulling carts and resting together.",
+      "keywords": [
+        "licking",
+        "smelling",
+        "resting",
+        "गाड़ी",
+        "चाटना",
+        "सूंघना",
+        "आराम",
+        "gadi",
+        "chaatna",
+        "sunghna",
+        "aaram",
+        "cart"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Jhuri sends Goyi to her in-laws and the bulls Heera and Moti think they are being sold and resist.",
+      "keywords": [
+        "in laws",
+        "sold",
+        "resist",
+        "sent",
+        "ससुराल",
+        "बेचना",
+        "विरोध",
+        "भेजा",
+        "sasural",
+        "bechna",
+        "virodh",
+        "bheja",
+        "rope"
+      ]
+    }
+  ]
+}

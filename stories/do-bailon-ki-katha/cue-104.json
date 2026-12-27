@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "ऐसे मृतक बैलों का कौन खरीदार होता?",
+    "en": "ऐसे मृतक बैलों का कौन खरीदार होता?"
+  },
+  "start": {
+    "en": "So Moti and Heera are stuck in this place and…",
+    "hi": "तो मोती और हीरा इस जगह में फँसे हुए हैं और…"
+  },
+  "question": {
+    "en": "What did you refuse to eat as a child?",
+    "hi": "बचपन में आप क्या खाने से मना कर देते थे?"
+  },
+  "names": ["moti", "मोती", "heera", "हीरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Moti and Heera are locked in a kanjihouse and starve for a full day without any food.",
+      "keywords": [
+        "wall",
+        "enclosure",
+        "starve",
+        "food",
+        "दीवार",
+        "बाड़",
+        "भूखे",
+        "खाना",
+        "deewar",
+        "baad",
+        "bhookhe",
+        "khana"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Heera breaks the weak wall to escape but the watchman beats him and ties him with a thick rope.",
+      "keywords": [
+        "rope",
+        "watchman",
+        "beats",
+        "escape",
+        "रस्सी",
+        "चौकीदार",
+        "पीटता",
+        "भागना",
+        "rassi",
+        "chaukidar",
+        "peetta",
+        "bhagna",
+        "lantern"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Moti and Heera push the wall down so the other weak animals can escape the enclosure.",
+      "keywords": [
+        "push",
+        "down",
+        "weak",
+        "animals",
+        "धक्का",
+        "नीचे",
+        "कमज़ोर",
+        "जानवर",
+        "dhakka",
+        "neeche",
+        "kamzor",
+        "janwar",
+        "door"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Moti tries to break Heera's rope while two donkeys decide whether to flee the enclosure.",
+      "keywords": [
+        "rope",
+        "donkeys",
+        "tries",
+        "flee",
+        "रस्सी",
+        "गधे",
+        "कोशिश",
+        "भागना",
+        "rassi",
+        "gadhe",
+        "koshish",
+        "bhagna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Moti and Heera remain tied up for a week until people gather to look at their weak bodies.",
+      "keywords": [
+        "tied",
+        "week",
+        "bodies",
+        "gather",
+        "बंधे",
+        "हफ्ता",
+        "शरीर",
+        "इकट्ठा",
+        "bandhe",
+        "hafta",
+        "shareer",
+        "ikattha",
+        "cart"
+      ]
+    }
+  ]
+}
