@@ -146,6 +146,13 @@ test('from the first word to a video that everyone can see', async ({ page }) =>
   const me = await (await page.request.get('/api/me')).json();
   expect(me).toMatchObject({ name: 'आशा', tellings: [{ audience: 'everyone', review: 'passed' }] });
   expect(await micState(page)).toEqual(['ended', 'ended']);
+
+  // Once, Watch opens with what they have just told, however many others there are.
+  const mine = page.locator('.b-reel').first().getByText('आशा');
+  await button(page, 'Watch').click();
+  await expect(mine).toBeVisible();
+  const { ids } = await (await page.request.get('/api/feed')).json();
+  expect(ids.at(-1)).toBe(me.tellings[0].id);
 });
 
 test('a section of a whole book becomes a video too', async ({ page }) => {

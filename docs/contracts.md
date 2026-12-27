@@ -34,6 +34,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 - The Worker writes `telling.json` once. The drawing arrives later in `thing.json`, and the teller's own characters in `cast.json`. The API adds both.
 - **A teller's own characters** are drawn over the story's picture `cast-<id>.jpg`, so every pose stays where `cast.json` in the story's folder says it is. The browser cuts them out. A pose that can't be cut out, or a picture that takes over 4 s to arrive, is played by the story's own puppet.
 - **When a puppet or prop appears is not stored.** The stage works it out from the words and `stage-N.json`, so moving a prop also fixes videos already made.
+- **Who the teller names is on stage.** `cast` in `stage-N.json` has the people of a section with the words for them. Someone who is named in a scene without them comes on there too. Two people fit, so someone who wasn't named makes room.
 - **In another language** a telling has a `subtitles-<lang>.json` beside it. Only the plate reads it. The puppets go on following the teller's own words, so a translation never changes what happens on the stage. A sentence that has no translation is in there as it was said.
 - **In another language aloud** it also has a `voice-<lang>.mp3`, as long as `voice.mp3`. It says those subtitles, 8 s or more at a time, each at the time of the original, so everything else about the telling holds for it too. Sarvam lets a clip be [as long as its sample](https://docs.sarvam.ai/api-reference/voice-cloning/clone), whatever the limit we send, so the sample is never longer than the time there is. Only while `tellings.likeness` is over 0. An AI storyteller says them with the Sarvam voice in `people.voice`, and once more and faster when a stretch takes longer than its time.
 - If Saaras fails, `words` holds one empty word per scene, spread over the voice, so the player needs no second path.
@@ -97,7 +98,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id/answers` | see | The family video, and what is known of its book when someone uploaded that |
 | `GET /api/media/:id/voice`, `/voice-<lang>`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
 | `PUT /api/tellings/:id/watched` | anyone | `{heard, followed}`: the furthest they got, in milliseconds. Sent when a video leaves the screen. Not counted for their own, for a family's, or without a cookie |
-| `GET /api/feed`, `/api/feed/following` | anyone | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
+| `GET /api/feed`, `/api/feed/following` | anyone | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last. The app itself opens once with what they have just told everyone |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
