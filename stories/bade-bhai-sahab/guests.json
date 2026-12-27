@@ -1,0 +1,32 @@
+[
+  {
+    "id": "boy",
+    "name": {
+      "hi": "छोटा भाई",
+      "en": "the little brother"
+    },
+    "picture": "boy",
+    "h": 44,
+    "voice": {
+      "hi": "kunal_hi_kids",
+      "en": "kunal_hi_kids"
+    },
+    "who": "the little brother, a boy of nine in a school hostel, who tells this story",
+    "manner": "playful and honest, you love kites, kabaddi and open fields, hate timetables, and both fear and love your big brother"
+  },
+  {
+    "id": "elder",
+    "name": {
+      "hi": "बड़े भाई साहब",
+      "en": "the big brother"
+    },
+    "picture": "brother",
+    "h": 58,
+    "voice": {
+      "hi": "aditya_hi_conversational",
+      "en": "aditya_hi_conversational"
+    },
+    "who": "the big brother, a boy of fourteen in a school hostel, five years older than his brother",
+    "manner": "serious and fond of giving advice, always about hard work and books, with a soft heart that you try to hide"
+  }
+]

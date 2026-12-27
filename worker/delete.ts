@@ -1,4 +1,4 @@
-import { dropBooks, forgottenBooks, hideBooks, myBooks, withoutBook } from './db/books.ts';
+import { dropBooks, dropTalks, forgottenBooks, hideBooks, myBooks, withoutBook } from './db/books.ts';
 import { dropTellings, hideTellings, neverShared, tellingsAround, withoutRow } from './db/tellings.ts';
 import type { Bindings } from './env.ts';
 import { removeAll, removeBookFiles, tellingsWithFiles, uploadsWithFiles } from './files.ts';
@@ -55,6 +55,7 @@ export async function cleanUp(env: Bindings): Promise<void> {
   await removeBooks(env, books);
   // Those whose last video has been deleted since.
   await dropBooks(DB);
+  await dropTalks(DB);
 
   let leftovers = 0;
   for await (const folders of tellingsWithFiles(MEDIA)) {

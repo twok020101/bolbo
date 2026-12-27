@@ -36,6 +36,27 @@ export async function transcribe(
   return reply.words;
 }
 
+const Said = z.object({ transcript: z.string().nullish(), language_code: z.string().nullish() });
+
+/** What somebody said in a talk, as text, and in which language, such as 'ta-IN'. */
+export async function listen(
+  ticket: Ticket,
+  mp3: ArrayBuffer,
+  names: string[],
+): Promise<{ text: string; language: string }> {
+  const form = new FormData();
+  form.append('file', new Blob([mp3], { type: 'audio/mpeg' }), 'turn.mp3');
+  form.append('model', 'saaras:v4');
+  form.append('mode', 'codemix');
+  form.append('language_code', 'unknown');
+  if (names.length) form.append('keyterms', JSON.stringify(names));
+  const reply = await send(ticket, `${HOST}/speech-to-text`, { headers: headers(ticket), body: form }, Said);
+  return {
+    text: (reply.transcript ?? '').replace(/\s+/g, ' ').trim(),
+    language: reply.language_code ?? '',
+  };
+}
+
 /* 105B */
 
 /** The second is the fallback for the first. */

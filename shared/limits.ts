@@ -20,6 +20,15 @@ export const SAMPLE = { least: 5.5, most: 14 };
 /** Silence after an answer, so the drawing has time on screen. */
 export const TAIL = 4;
 
+/** With someone from a book: one turn has to fit in one piece. */
+export const MEET_TALK = 20;
+export const MEET_IN_ALL = 27;
+export const MEET_LETTERS = 200;
+/** Of what they say, so that a phone can send it back with the next turn. */
+export const REPLY_LETTERS = 700;
+/** After so many turns of the reader they say goodbye. */
+export const MEET_TURNS = 6;
+
 export const TYPED_LETTERS = 300;
 export const ANSWER_LETTERS = 40;
 export const NAME_LETTERS = 24;

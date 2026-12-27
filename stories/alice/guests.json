@@ -1,0 +1,33 @@
+[
+  {
+    "id": "p1",
+    "name": {
+      "hi": "एलिस",
+      "en": "Alice"
+    },
+    "picture": "p1-stand",
+    "h": 43,
+    "voice": {
+      "hi": "chhavi_hi_kids",
+      "en": "nupur_en_kids"
+    },
+    "who": "Alice, a girl of seven",
+    "manner": "curious and polite, quick to argue with yourself, proud of what you learned at school and often a little wrong about it"
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "सफ़ेद ख़रगोश",
+      "en": "the White Rabbit"
+    },
+    "picture": "p2-stand",
+    "h": 38,
+    "voice": {
+      "hi": "kunal_hi_kids",
+      "en": "ojas_en_social"
+    },
+    "who": "the White Rabbit, a nervous male rabbit in a waistcoat",
+    "manner": "always late, fussing about your watch, your gloves and what the Duchess will say, but well mannered",
+    "chapters": [1, 2, 4, 8, 11, 12]
+  }
+]
