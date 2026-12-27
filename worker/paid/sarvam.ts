@@ -142,6 +142,47 @@ export async function chances(
   });
 }
 
+/* Document AI: the words on a photo */
+
+const Job = z.object({ job_id: z.string().regex(/^[\w-]+$/), status: z.string() });
+const Results = z.object({
+  documents: z.array(
+    z.object({
+      pages: z
+        .array(
+          z.object({
+            blocks: z
+              .array(z.object({ text: z.string(), layout_tag: z.string(), reading_order: z.number() }))
+              .default([]),
+          }),
+        )
+        .default([]),
+    }),
+  ),
+});
+export type FoundBlock = z.infer<typeof Results>['documents'][number]['pages'][number]['blocks'][number];
+
+/** In milliseconds, between two questions whether it is done. */
+const LOOK_AGAIN = 700;
+
+/** Everything that stands on one page. Sarvam makes a job of it, and keeps the photo for 8 days. */
+export async function readPage(ticket: Ticket, jpeg: ArrayBuffer, language: string): Promise<FoundBlock[]> {
+  const form = new FormData();
+  form.append('file', new Blob([jpeg], { type: 'image/jpeg' }), 'page.jpg');
+  form.append('language', language);
+  form.append('output_format', 'json');
+  const jobs = `${HOST}/doc-ai/v1/job`;
+  let job = await send(ticket, `${jobs}/parse`, { headers: headers(ticket), body: form }, Job);
+  const get = { method: 'GET', headers: headers(ticket) };
+  while (!/completed|failed|rejected/.test(job.status)) {
+    await new Promise((resolve) => setTimeout(resolve, LOOK_AGAIN));
+    job = await send(ticket, `${jobs}/${job.job_id}/status`, get, Job);
+  }
+  if (!job.status.includes('completed')) throw new Refused('failed', `the page is ${job.status}`);
+  const { documents } = await send(ticket, `${jobs}/${job.job_id}/results`, get, Results);
+  return documents.flatMap(({ pages }) => pages.flatMap(({ blocks }) => blocks));
+}
+
 /* Bulbul: text to speech */
 
 const Speech = z.object({ audios: z.tuple([z.string().min(1)], z.unknown()) });

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'preact/hooks';
 import { openCleaner, prepareCleaner } from './clean.ts';
 import { newDigits } from './loudness.ts';
 import type { Take } from './recorder.ts';
@@ -26,4 +27,11 @@ export async function voiceOf(base64: string): Promise<Voice> {
   const digits = newDigits();
   digits.add(await decode(mp3));
   return { url: URL.createObjectURL(mp3), loud: digits.read() };
+}
+
+/** What is said now. The sound that was heard before it is let go. */
+export function useVoice() {
+  const [voice, setVoice] = useState<Voice>();
+  useEffect(() => () => URL.revokeObjectURL(voice?.url ?? ''), [voice]);
+  return [voice, setVoice] as const;
 }

@@ -34,6 +34,8 @@ export const PRICE = {
   sheet: { purse: 'draw', most: 1, seconds: 35 },
   /** One piece of a page, or all that a telling says, in another language: at most 4,500 tokens there and 3,000 back, at Rs 10 and Rs 25 a million. */
   translate: { purse: 'sarvam', most: 12, seconds: 20 },
+  /** One page of a paper book, at Rs 0.50 with tax. */
+  readPhoto: { purse: 'sarvam', most: 60, seconds: 38 },
   /** What one word means: at most 1,600 tokens there and 140 back. */
   explain: { purse: 'sarvam', most: 2, seconds: 3 },
 } satisfies Record<string, Price>;
@@ -64,15 +66,12 @@ export type BookWork = { env: Bindings; book: string; pots: (Pot | SharedPot)[] 
  * A page of the shelf serves everyone, so it isn't paid with the money of whoever asked first. An uploaded book has only
  * one reader: the pot of the judges pays for theirs.
  */
-export function workOn(
-  env: Bindings,
-  { pot }: Person,
-  book: string,
-  shelf: SharedPot = 'translation',
-): BookWork {
-  if (!isUpload(book)) return { env, book, pots: [shelf] };
-  return { env, book, pots: pot === 'judge' ? ['judge', 'uploads'] : [pot === 'testing' ? pot : 'uploads'] };
+export function workOn(env: Bindings, me: Person, book: string, shelf: SharedPot = 'translation'): BookWork {
+  return { env, book, pots: isUpload(book) ? potsForOwn(me) : [shelf] };
 }
+
+export const potsForOwn = ({ pot }: Person): BookWork['pots'] =>
+  pot === 'judge' ? ['judge', 'uploads'] : [pot === 'testing' ? pot : 'uploads'];
 
 const ownerOf = (work: Work | BookWork): Owner =>
   'book' in work ? { kind: 'book', id: work.book } : { kind: 'telling', id: work.telling.id };

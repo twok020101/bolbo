@@ -8,7 +8,9 @@ import { MEET_IN_ALL, MEET_TURNS, PIECE_BYTES, REPLY_LETTERS } from '../../share
 import type { App } from '../env.ts';
 import { json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
 import { hearTalk, reply } from '../make/meet.ts';
+import { check, recall } from '../make/recall.ts';
 import { mp3Seconds } from '../mp3.ts';
+import { ASKED } from '../prompts/recall.ts';
 import { bookFor, cueOf, guestsOf } from '../stories.ts';
 
 /** Talking with someone from a book, at the end of a section of it. */
@@ -42,6 +44,39 @@ const Asked = z.object({
     // The reader spoke last, or nobody has yet.
     .refine((talk) => !talk.length || talk.at(-1)?.by === 'me'),
 }) satisfies z.ZodType<TalkOn>;
+
+const Which = z.coerce.number().int().min(1).max(ASKED);
+
+/** The first or the second question about a section that was read some days ago. */
+meet.post('/:id/:n/recall/:lang/:i', toTheEnd, known, async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const { lang, i } = c.req.param();
+  const which = Which.safeParse(i);
+  const book = await bookFor(env, me.id, c.req.param('id'));
+  if (!book || !isLanguage(lang) || !which.success) return refuse(c, 'gone');
+  const asked = await recall(env, me, book, Number(c.req.param('n')), lang, which.data);
+  return asked ? c.json(asked) : refuse(c, 'gone');
+});
+
+const Said = z.object({ said: oneLine(REPLY_LETTERS).min(1) });
+
+/** What the reader said to that. */
+meet.post('/:id/:n/recall/:lang/:i/check', toTheEnd, known, json(Said), async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const { lang, i } = c.req.param();
+  const which = Which.safeParse(i);
+  const book = await bookFor(env, me.id, c.req.param('id'));
+  if (!book || !isLanguage(lang) || !which.success) return refuse(c, 'gone');
+  const { said } = c.req.valid('json');
+  const checked = await check(env, me, book, Number(c.req.param('n')), lang, which.data, said);
+  return checked ? c.json(checked) : refuse(c, 'gone');
+});
 
 /** What they answer, or how they greet. */
 meet.post('/:id/:n/:guest', toTheEnd, known, json(Asked), async (c) => {

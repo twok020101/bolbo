@@ -102,6 +102,24 @@ flowchart LR
 - `sarvam-105b-conversations` is asked first here, and 105B when it fails.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
+**What you remember**
+- What was read comes back after 0, 1, 3, 7 and 21 days, each time they still knew it, and the next day when they didn't. It is the oldest trick for remembering, and our track asks for it: read more *and remember it*. The first time is at once, so that nobody has to wait a day to find it.
+- Two things come back: a section whose end they saw, and a word whose meaning they read. Three of each at a time at most. `web/book/again.ts` decides.
+- Someone from the book asks about the section. The reader answers in their own words and in any language, Saaras writes it down, and Prism says whether the meaning is there. Then the one who asked tells it, and the writer's own sentence stands below.
+- 105B prepares two questions for each section in one request, with the number of the sentence that has the answer. It can't make up a quotation, because we take the sentence from the book.
+- They are made once for everyone, with their voices. So only the check of an answer costs something each time, 5 paise at most.
+- When Prism can't be asked, it comes back tomorrow. Nobody is told that they were wrong.
+- Before the question changes, run `scripts/try-recall.ts`.
+
+**A paper book**
+- Many people here have the book on paper. They photograph up to ten pages, Sarvam's Document AI reads them, and the result is an own book like one from an EPUB: it can be read, translated, told and brought back.
+- The phone turns a leaning photo until its lines are level. On a Hindi page that leaned by 4 degrees, Sarvam returned blocks that overlapped, with sentences twice.
+- The phone makes each photo smaller first, 2,200 pixels at most. That also drops the place where it was taken.
+- Document AI makes a job of each photo. The Worker asks every 0.7 s whether it is done, so for the phone it is one request.
+- It names every block of a page. We leave out headers, footers, page numbers, tables, and pictures, which it describes in its own words. A sentence that goes on over the page is joined, and so is a word cut at the end of a line.
+- The language has to be chosen: without it, English pages are read badly.
+- Before this changes, run `scripts/try-page.ts`.
+
 **Never a dead end**
 
 | What fails | What people get |
@@ -160,7 +178,9 @@ flowchart LR
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
 - A book someone brings stays on their phone until they say yes to sending it, once for each book. The highlights, the bookmarks and the place never leave it. "Delete everything" also removes what they sent.
 - Sarvam gets the voice and words, the pages that someone asks to translate or to hear, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
+- **A photo of a paper page** goes to Sarvam after a yes, and Sarvam keeps it for 8 days. We keep neither the photo nor its words, and the book stays on the phone like any other of theirs.
 - **A talk with someone from a book** is kept nowhere, not even in the log. The phone holds it until the screen closes. Sarvam gets the reader's voice, what was said until then and the pages. One tap agrees to that before the first word.
+- **What someone remembers** stays on their phone: the words, the sections and the days. Sarvam gets what they answer, to compare it, and we keep nothing of it.
 - **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once, stops one that is still being made, and is never refused for doing too much. Phones ask again each time before they play one.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
@@ -200,12 +220,12 @@ web/                      runs in the browser
                           library (own books)  sent (to our server, after a yes)  met (books of others)
                           kept (place, highlights, bookmarks)  letters (size, night)
                           leaves (pages)  flip (a leaf that turns)  hands (finger, mouse)  taken (words)  bands (highlights)
-                          slices (a sentence in pieces)  translated
+                          slices (a sentence in pieces)  translated  photo (smaller and level)  level (how far a page leans)  paper (photos to a book)
                           aloud (a voice that reads)  timing (when it says each word) (.ts)
-  screens/                open  shelf  read  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
+  screens/                open  shelf  read  remember  paper  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
                           the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  listen  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
-                          steps.ts (what comes next)  mic.ts
+                          steps.ts (what comes next)  mic.ts;  saying.tsx (talk or type, to someone from a book)  due.ts (what comes back)
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
   stage/            (D)   stage.ts (all that the screens use)  player.ts (the clock)  timeline.ts (who moves when)
                           show  family  actor  cast  captions  card  cutout  sway  motion  files  things (.ts)
@@ -291,6 +311,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Sound that won't start | `web/stage/player.ts` |
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
+| What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
+| What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |
 | Who can be talked with, and how they are | `stories/<name>/guests.json`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
 | What the app itself says, in both languages | `web/words.ts` |
 | How one part of a screen looks | the part of that name in `web/design/parts/` |

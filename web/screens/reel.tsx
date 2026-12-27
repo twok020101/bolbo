@@ -57,11 +57,14 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
   const won = useRef(false);
   const { now, subtitles, state } = useSubtitles(view);
   const voice = useVoice(view, place === 'near');
+  /** They changed the voice here, and what they changed it to starts as soon as it is there. */
+  const choseVoice = useRef(false);
   const player = useReelVideo(cloth, {
     telling: voice.telling,
     subtitles,
     place,
     quiet: quiet || voice.waits,
+    held: sheet === 'language' && !choseVoice.current,
     lamp,
     label: `${name}, ${what}`,
     onPlay: () => {
@@ -106,6 +109,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
     if (what === 'links') voice.hear(voice.now);
     if (sheet === what) return player.current?.play();
     player.current?.pause();
+    choseVoice.current = false;
     setSheet(what);
   };
   // Escape puts it down again.
@@ -207,11 +211,15 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
             player.current?.play();
           }}
           onHear={(choice) => {
+            choseVoice.current = true;
             voice.hear(choice);
             // Another voice starts by itself, once it is there.
             if (choice === voice.now) player.current?.play();
           }}
-          onAllow={(on) => attempt(allowLikeness(view, on))}
+          onAllow={(on) => {
+            choseVoice.current = true;
+            attempt(allowLikeness(view, on));
+          }}
         />
       ) : typeof sheet === 'object' ? (
         <Trouble why={sheet.why} />

@@ -593,6 +593,24 @@ test.describe('an AI storyteller', () => {
     await link(page, say.language).click();
     await expect(languages.first()).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('leaves the languages open when its voice arrives', async ({ page }) => {
+    await page.route('**/voices/en', async (route) => {
+      await page.waitForTimeout(1000);
+      await route.continue();
+    });
+    await open(page, `/t/${ids[0]}`, ids.slice(1));
+    const arrives = page.waitForResponse('**/voices/en');
+    await link(page, say.language).click();
+    const languages = reel(page).getByRole('group', { name: say.watchIn }).getByRole('button');
+    await expect(languages.first()).toBeVisible();
+    await arrives;
+    // As long as the first reel waits for a voice, and longer.
+    await page.waitForTimeout(1000);
+    await expect(languages.first()).toBeVisible();
+    await choose(page, 'বাংলা');
+    await expect(reel(page).locator('.b-watch')).toHaveAttribute('data-page', 'edge');
+  });
 });
 
 test('what the teller named hangs below their name at the end', async ({ page, baseURL }, { project }) => {

@@ -29,6 +29,10 @@ export const REPLY_LETTERS = 700;
 /** After so many turns of the reader they say goodbye. */
 export const MEET_TURNS = 6;
 
+/** Of a paper book. A phone makes each photo smaller before it is sent: about 700 KB. */
+export const PHOTO_BYTES = 3_000_000;
+export const PHOTOS = 10;
+
 export const TYPED_LETTERS = 300;
 export const ANSWER_LETTERS = 40;
 export const NAME_LETTERS = 24;

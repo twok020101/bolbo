@@ -15,6 +15,8 @@ import './design/base.css';
 // The app opens on one of the three above, so they come with it.
 const Tell = later(async () => (await import('./screens/tell.tsx')).Tell);
 const Meet = later(async () => (await import('./screens/meet.tsx')).Meet);
+const Remember = later(async () => (await import('./screens/remember.tsx')).Remember);
+const Paper = later(async () => (await import('./screens/paper.tsx')).Paper);
 const Watch = later(async () => (await import('./screens/watch.tsx')).Watch);
 const Me = later(async () => (await import('./screens/me.tsx')).Me);
 const Unposted = later(async () => (await import('./screens/unposted.tsx')).Unposted);
@@ -50,6 +52,10 @@ function screen(route: Route): ComponentChild {
       return <Tell key={`${route.story}/${route.part}`} story={route.story} part={route.part} />;
     case 'meet':
       return <Meet key={`${route.story}/${route.part}`} story={route.story} part={route.part} />;
+    case 'remember':
+      return <Remember />;
+    case 'paper':
+      return <Paper />;
     case 'read':
       return <Read key={`${route.story}/${route.part}`} {...route} />;
     case 'me':
