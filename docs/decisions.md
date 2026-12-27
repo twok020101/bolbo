@@ -107,7 +107,7 @@ flowchart LR
 
 **The story so far**
 - Most books are given up after a break, when nobody remembers where the story was. Whoever opens a book on a later day gets one offer over their page: hear what happened, or read on. It is also the first line in Contents.
-- 105B gets the last six sections until the paragraph they stopped at, and nothing after it. So it can't give away what comes, even in a book that it knows. For the time before that it gets our own summary, where there is one.
+- `sarvam-105b-conversations` gets the last six sections until the paragraph they stopped at, and nothing after it. So it can't give away what comes, even in a book that it knows. For the time before that it gets our own summary, where there is one.
 - It answers in four sentences, one for each step, because one text stopped somewhere in the middle or grew too long. Where the book says “I”, the recap says “I” too: asked for a name, it said “narrator”, also in Hindi. The narrator of the book reads it aloud.
 - Nothing is made before someone taps. What was made serves everyone who stopped at the same paragraph.
 - Before the question changes, run `scripts/try-so-far.ts`.

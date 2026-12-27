@@ -25,6 +25,9 @@ import { askAbout, check, kindOf, startOf } from './tellable.ts';
  * anything away. Everyone who stopped at the same paragraph gets the same.
  */
 
+/** The one for talks was more exact about who did what. */
+const TELLERS = ['sarvam-105b-conversations', 'sarvam-105b'] as const;
+
 /** Raised when the question changes. */
 const EDITION = 1;
 /** So many sections, with the one they are in. What was read long before that comes from our own summary. */
@@ -109,6 +112,7 @@ export async function soFar(
     async () => (await readBookFile(MEDIA, book.id, name)) as SoFar | null,
     async (answer) => (await saveBookFile(MEDIA, book.id, name, answer)) as SoFar,
     priceFor(text.length, question.tokens),
+    TELLERS,
   );
   const says = withQuotes(inOwnLetters(lang, spoken(inOneText(told))));
   const speaker = voiceFor(book.id, lang);
