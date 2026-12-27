@@ -5,7 +5,7 @@ import { words } from '../../web/words.ts';
 import { Finger, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
 import { speaking } from './made-up-voice.ts';
-import { type APIRequestContext, expect, type Page, request, test } from './test.ts';
+import { type APIRequestContext, expect, type Locator, type Page, request, test } from './test.ts';
 
 /** A reader tells a section of a book they brought themselves. */
 
@@ -367,6 +367,27 @@ test('three books are enough, but those that this phone has lost make way', asyn
   expect((await onServer(page)).map(({ title }) => title)).toEqual(['My Own Book']);
 });
 
+test('an animal that talks is on a phone’s screen with its head', async ({ page }) => {
+  const name = { en: 'Akela', hi: 'अकेला' };
+  const guests = ['p1', 'p2'].map((id) => ({ id, name, picture: 'animal-stand', h: 26 }));
+  await page.route(/\/meet\/u_\w+\/101$/, (route) => route.fulfill({ json: { guests, never: false } }));
+  await bring(page);
+  await turnTo(page, button(page, words.en.meet.some));
+  await button(page, words.en.meet.some).click();
+  await button(page, say.send.yes).click();
+  const isAllThere = async (box: Locator) => {
+    const [around, animal] = [await box.boundingBox(), await box.locator('img').last().boundingBox()];
+    if (!around || !animal) throw new Error('Nobody is there');
+    expect(animal.width).toBeLessThanOrEqual(around.width + 1);
+    expect(animal.x + animal.width).toBeLessThanOrEqual(around.x + around.width + 1);
+  };
+  await expect(page.locator('.stands img').last()).toBeVisible();
+  await isAllThere(page.locator('.stands').first());
+  await button(page, 'Akela').first().click();
+  await expect(page.locator('.b-guest img').last()).toBeVisible();
+  await isAllThere(page.locator('.b-guest'));
+});
+
 test('the people in their own book talk with them, and ask later what they remember', async ({ page }) => {
   const { meet, remember } = words.en;
   const says = page.locator('.says');
@@ -384,7 +405,6 @@ test('the people in their own book talk with them, and ask later what they remem
   await expect(says).toHaveText('Hello, did you like it?');
   await expect(page.getByRole('heading')).toHaveText('Mira');
   await expect(page.locator('.b-guest img').last()).toBeVisible();
-  await page.screenshot({ path: 'test-results/own-guest.png' });
   await button(page, meet.type).click();
   await page.getByRole('textbox').fill('What are you sewing?');
   await page.getByRole('textbox').press('Enter');
