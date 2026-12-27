@@ -29,7 +29,8 @@ me.post('/', json(Join), async (c) => {
   return c.json(await meView(c.env.DB, c.var.me ?? (await join(c, pot))));
 });
 
-me.get('/', known, async (c) => c.json(await meView(c.env.DB, c.var.me)));
+/** Nobody yet is no mistake: whoever only wants to watch is asked nothing. */
+me.get('/', async (c) => c.json(c.var.me ? await meView(c.env.DB, c.var.me) : null));
 
 me.patch('/', known, json(Rename), async (c) => {
   const { name } = c.req.valid('json');

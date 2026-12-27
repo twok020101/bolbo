@@ -35,7 +35,7 @@ describe('the cookie', () => {
     const browser = await person('मीरा');
     expect(await (await join(browser)).json<Me>()).toMatchObject({ id: browser.id, name: 'मीरा' });
     browser.cookie = `__Host-bolbo=${'0'.repeat(64)}`;
-    expect(await browser.status('GET', '/api/me')).toBe(404);
+    expect(await browser.read<Me | null>('/api/me')).toBeNull();
   });
 });
 

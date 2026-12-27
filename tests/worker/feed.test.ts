@@ -233,5 +233,5 @@ it('brings the next parts of the people you follow, until you have met them', as
   await viewer.send('DELETE', `/api/people/${teller.id}/follow`);
   await viewer.send('DELETE', `/api/people/${other.id}/follow`);
   expect((await feedOf(viewer, '/following')).ids).toEqual([]);
-  expect(await new Browser().status('GET', '/api/feed/following')).toBe(404);
+  expect(await feedOf(new Browser(), '/following')).toEqual({ ids: [], first: [] });
 });
