@@ -20,8 +20,11 @@ type Piece = { at: Point; text: string };
 /** Short pieces of one voice that follow each other are one breath. `who` is nobody for what the narrator says. */
 export type Breath = { who?: string | undefined; pieces: Piece[] };
 
-/** In letters. A single short sentence sounds clipped, and a long text keeps them waiting for its first word. */
-const [ENOUGH, MOST] = [120, 400];
+/**
+ * In letters. A single short sentence sounds clipped, and a long text keeps them waiting for its first word. So a sentence
+ * of more than `LONG` is said in parts.
+ */
+const [ENOUGH, LONG, MOST] = [120, 260, 400];
 
 const lettersIn = ({ pieces }: Breath) => pieces.reduce((sum, { text }) => sum + text.length, 0);
 
@@ -38,6 +41,27 @@ function breathsIn(paragraph: Paragraph): Breath[] {
     else breaths.push({ who, pieces: [piece] });
   }
   return breaths;
+}
+
+/** Where a voice would breathe in a long sentence: best where something new begins, or else after a comma. */
+const [NEW, COMMA] = [/[;:—–]["”’']?\s+/g, /,["”’']?\s+/g];
+
+function partsOf({ at: [block, sentence, start], text }: Piece): Piece[] {
+  const parts: Piece[] = [];
+  let from = 0;
+  const endOf = (mark: RegExp, least: number, most: number) =>
+    [...text.matchAll(mark)]
+      .map(({ index, 0: { length } }) => index + length)
+      .filter((end) => end >= least && end <= most && text.length - end >= ENOUGH)
+      .at(-1);
+  while (text.length - from > LONG) {
+    const [least, most] = [from + ENOUGH, from + LONG];
+    const end = endOf(NEW, least, most) ?? endOf(COMMA, least, most) ?? endOf(COMMA, least, from + MOST);
+    if (end === undefined) break;
+    parts.push({ at: [block, sentence, start + from], text: text.slice(from, end) });
+    from = end;
+  }
+  return [...parts, { at: [block, sentence, start + from], text: text.slice(from) }];
 }
 
 /** Before what someone says in a play. Once they have a voice of their own, nobody needs to say their name. */
@@ -61,7 +85,8 @@ function cut({
       const text = sentence.slice(from - start, (edges[e + 1] ?? end) - start);
       const name = isKnown ? who[speech.findIndex(([a, b]) => a <= from && from < b)] : undefined;
       if (from === 0 && who[0] && isKnown && NAME.test(text)) return [];
-      return { at: [block, first + i, from - start] as Point, text, who: name || undefined };
+      const parts = partsOf({ at: [block, first + i, from - start], text });
+      return parts.map((part) => ({ ...part, who: name || undefined }));
     });
   });
 }
