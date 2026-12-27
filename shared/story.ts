@@ -13,6 +13,8 @@ export type Part = Cue & {
   credit: Both;
   /** Paragraphs. `{word|meaning}` marks a word that opens its meaning when tapped. */
   text: Record<Lang, string[]>;
+  /** By the number of a paragraph: who says each piece of speech in it, as in `Block`, or one name for all of them. */
+  who?: Record<number, string[]>;
 };
 
 /** What a telling of one section needs. */

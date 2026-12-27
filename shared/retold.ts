@@ -1,14 +1,21 @@
-import type { Block, Chapter } from './book.ts';
+import { type Block, type Chapter, sentencesOf } from './book.ts';
 import { sentenceStarts } from './sentences.ts';
+import { speechIn } from './speech.ts';
 import type { Lang, Part, Stage } from './story.ts';
 
 /** A section that we retold, in the form every book has. */
-export const chapterOfPart = ({ text, last }: Part, art: Stage['art'], lang: Lang): Chapter => ({
+export const chapterOfPart = ({ text, last, who }: Part, art: Stage['art'], lang: Lang): Chapter => ({
   blocks: [
-    ...text[lang].map((paragraph, i) => ({ ...blockOf(paragraph, lang), art: art[i] })),
+    ...text[lang].map((paragraph, i) => ({ ...spoken(blockOf(paragraph, lang), who?.[i]), art: art[i] })),
     { k: 'last', t: last[lang] },
   ],
 });
+
+function spoken(block: Block, who?: string[]): Block {
+  if (!who) return block;
+  const [name = '', ...others] = who;
+  return { ...block, who: others.length > 0 ? who : speechIn(sentencesOf(block)).map(() => name) };
+}
 
 /** Takes the `{word|meaning}` marks out of a paragraph, and keeps where they were. */
 export function blockOf(paragraph: string, lang: Lang): Block {

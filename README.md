@@ -21,7 +21,7 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 1. **Read** one of thirteen books, bring your own EPUB, or photograph the pages of a paper book, which Sarvam then reads. You turn leaves of paper, two pages at a time on a laptop. A book is cut into sections, and each one ends with your turn.
    - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
    - Read the whole page in any of the 11 languages.
-   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. In our first seven books everyone who talks has a voice of their own: Alice, the Hatter, Holmes.
+   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. In our books everyone who talks has a voice of their own: Alice, Holmes, Mowgli, Halku.
    - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it, or talk with the people in it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.

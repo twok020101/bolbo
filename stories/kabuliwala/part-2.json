@@ -29,6 +29,14 @@
       "He puts his hand inside his robe."
     ]
   },
+  "who": {
+    "1": ["Mini", "Mini", "Rahmat"],
+    "4": ["a man"],
+    "5": ["Rahmat"],
+    "6": ["a man"],
+    "7": ["Rahmat"],
+    "8": ["Rahmat"]
+  },
   "last": {
     "hi": "एक छोटा-सा, मैला काग़ज़ निकालता है। और उसे बहुत सँभालकर मेज़ पर खोलता है।",
     "en": "He takes out a small, dirty piece of paper. Very carefully, he opens it on the table."

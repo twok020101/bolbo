@@ -1,8 +1,9 @@
 // Has the beginning of every book on the shelf read aloud before anyone asks, through an app that is running, so that
 // Listen starts at once. What is there already costs nothing. The rest is paid from the app's own pot for reading aloud:
-// about Rs 15 for one language.
+// about Rs 2 for one language of a book.
 //   node scripts/read-ahead.ts <address> [en hi ta] [x4]
 // Without a language it takes the book's own, English and Hindi. `x4` is how many pieces of each book.
+import { readdirSync } from 'node:fs';
 import type { TranslatedSection } from '../shared/api.ts';
 import { chapterOf, sentencesOf } from '../shared/book.ts';
 import { breathsOf } from '../shared/breaths.ts';
@@ -14,15 +15,7 @@ import { paragraphsOf } from '../worker/make/narrator.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { read } from './looks.ts';
 
-const BOOKS = [
-  'alice',
-  'sherlock-holmes',
-  'time-machine',
-  'bade-bhai-sahab',
-  'bade-bhai-sahab-original',
-  'shatranj-ke-khiladi',
-  'kabuliwala',
-];
+const BOOKS = readdirSync('stories');
 
 const [address = '', ...only] = process.argv.slice(2);
 if (!address.startsWith('http')) throw new Error('Name the address of the app.');
@@ -49,7 +42,8 @@ async function firstPage(id: string, lang: Language) {
   if (!book.lang) {
     if (lang !== 'hi' && lang !== 'en') return;
     const part = read(`../stories/${id}/part-${n}.json`) as Part;
-    return { n, from, blocks: chapterOfPart(part, {}, lang).blocks.map(sentencesOf) };
+    const { blocks } = chapterOfPart(part, {}, lang);
+    return { n, from, blocks: blocks.map(sentencesOf), who: blocks.map((block) => block.who) };
   }
   const blocks = readBlocks(id, chapterOf(n));
   const who = blocks.slice(from[0]).map((block) => block.who);
