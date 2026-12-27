@@ -1,4 +1,5 @@
 import { CONSENT } from '../shared/consent.ts';
+import { isLanguage, type Language } from '../shared/languages.ts';
 import type { Lang } from '../shared/story.ts';
 import { api } from './api.ts';
 import { keptIn, lastBook } from './book/kept.ts';
@@ -21,6 +22,20 @@ export function setLang(next: Lang) {
   localStorage.setItem(LANG, next);
   document.documentElement.lang = next;
   lang.set(next);
+}
+
+const ALSO = 'bolbo-also';
+
+const saved = localStorage.getItem(ALSO) ?? '';
+const also = newStore<Language | undefined>(isLanguage(saved) ? saved : undefined);
+
+/** The language, of all that we have, in which they want to read what a word means too. */
+export const useAlso = also.use;
+
+export function setAlso(next: Language | undefined) {
+  if (next) localStorage.setItem(ALSO, next);
+  else localStorage.removeItem(ALSO);
+  also.set(next);
 }
 
 const AGREED = 'bolbo-consent';
