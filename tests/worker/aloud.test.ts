@@ -2,15 +2,20 @@ import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AskAloud, Refusal } from '../../shared/api.ts';
 import { mp3Seconds } from '../../worker/mp3.ts';
-import { trouble } from '../../worker/paid/fake.ts';
+import { fakeFetch, trouble } from '../../worker/paid/fake.ts';
 import { Browser, person } from './helpers.ts';
 import { BOOK } from './made-up-book.ts';
 
 vi.mock(import('../../worker/stories.ts'), async (load) =>
   (await import('./made-up-book.ts')).withMadeUpBook(await load()),
 );
+vi.mock(import('../../worker/paid/fake.ts'), async (load) => {
+  const real = await load();
+  return { ...real, fakeFetch: vi.fn(real.fakeFetch) };
+});
 
 beforeEach(async () => {
+  vi.mocked(fakeFetch).mockClear();
   await env.DB.batch([
     env.DB.prepare('DELETE FROM book_jobs'),
     env.DB.prepare('UPDATE pots SET day_used=0, total_used=0, enabled=1'),
@@ -69,6 +74,22 @@ describe('a book read aloud', () => {
       (['hi', 'en', 'ta'] as const).map((lang) => listen(reader, { block: 0, lang }, 1, 'bade-bhai-sahab')),
     );
     expect([hindi?.status, english?.status, tamil?.status]).toEqual([200, 200, 404]);
+  });
+
+  it('has a voice for everyone in a story, who may begin in the middle of a sentence', async () => {
+    const reader = await person();
+    // “and what is the use of a book,” thought Alice “without pictures or conversations?”
+    const alice = { block: 0, letter: 219 };
+    const says = async (what: object) => (await listen(reader, { ...what, lang: 'en' }, 101, 'alice')).status;
+    expect(await says({ block: 0 })).toBe(200);
+    expect(await says(alice)).toBe(200);
+    expect(await says({ block: 0, letter: 220 })).toBe(404);
+    const [one, two] = vi.mocked(fakeFetch).mock.calls.map(([, { body }]) => JSON.parse(String(body)));
+    expect(one).toMatchObject({
+      speaker: 'shubh_en_audiobook',
+      text: expect.stringMatching(/conversations in it,$/),
+    });
+    expect(two).toMatchObject({ speaker: 'nupur_en_kids', text: '“and what is the use of a book,”' });
   });
 
   it('is refused for a stranger, when Bulbul fails and when the money is used up', async () => {

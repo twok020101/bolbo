@@ -12,7 +12,7 @@ import { isLanguage, type Language } from '../shared/languages.ts';
 import { heardIn, timesOf, wordsOf } from '../web/book/timing.ts';
 import { languageIn } from '../worker/make/language.ts';
 import { linesOf, piecesOf, textOf } from '../worker/make/lines.ts';
-import { narratorFor, placedFrom, wordsIn } from '../worker/make/narrator.ts';
+import { paragraphsOf, voiceFor, wordsIn } from '../worker/make/narrator.ts';
 import { askInLines, MODELS, readAloud, transcribe } from '../worker/paid/sarvam.ts';
 import { howToSayIt } from '../worker/prompts.ts';
 import { readBlocks, readBook } from './book-files.ts';
@@ -66,7 +66,9 @@ for (const name of sections.length ? sections : ['alice-101', 'bade-bhai-sahab-o
   const book = readBook(id);
   const section = book && sectionOf(book, Number(n));
   if (!book || !section) throw new Error(`There is no section ${name}.`);
-  const original = textOf(book, section, { blocks: readBlocks(id, chapterOf(section.n)) });
+  const chapter = { blocks: readBlocks(id, chapterOf(section.n)) };
+  const original = textOf(book, section, chapter);
+  const who = chapter.blocks.slice(section.from[0]).map((block) => block.who);
 
   for (const lang of languages.length ? languages : [book.lang as Language]) {
     let blocks = original;
@@ -82,11 +84,11 @@ for (const name of sections.length ? sections : ['alice-101', 'bade-bhai-sahab-o
         .slice(0, piece.at(-1)?.block)
         .map((sentences) => sentences.map((sentence) => `${translated.next().value ?? sentence} `));
     }
-    const speaker = voice ?? narratorFor(id, lang);
     const all: number[] = [];
-    const breaths = breathsOf(placedFrom(section.from, blocks)).slice(0, most);
+    const breaths = breathsOf(paragraphsOf({ from: section.from, blocks, who })).slice(0, most);
     for (const [i, breath] of breaths.entries()) {
       const text = wordsIn(breath);
+      const speaker = voice ?? voiceFor(id, lang, breath.who);
       const start = Date.now();
       const mp3 = await readAloud(ticket(), text, languageIn(lang, text), { speaker });
       const waited = Date.now() - start;
@@ -103,11 +105,11 @@ for (const name of sections.length ? sections : ['alice-101', 'bade-bhai-sahab-o
       all.push(...errors);
       const worst = errors.reduce((most, error) => (Math.abs(error) > Math.abs(most) ? error : most), 0);
       console.log(
-        `${name} ${lang} ${i}: ${text.length} letters in ${waited} ms, ${sound.to.toFixed(1)} s, ${sound.rests.length} rests, ${errors.length} of ${words.length} words compared, worst ${worst.toFixed(2)} s`,
+        `${name} ${lang} ${i}, ${speaker}: ${text.length} letters in ${waited} ms, ${sound.to.toFixed(1)} s, ${sound.rests.length} rests, ${errors.length} of ${words.length} words compared, worst ${worst.toFixed(2)} s`,
       );
     }
     const sizes = all.map(Math.abs).sort((a, b) => a - b);
     const at = (share: number) => (sizes[Math.floor(sizes.length * share)] ?? 0).toFixed(2);
-    console.log(`${name} ${lang}, ${speaker}: half within ${at(0.5)} s, nine of ten within ${at(0.9)} s\n`);
+    console.log(`${name} ${lang}: half within ${at(0.5)} s, nine of ten within ${at(0.9)} s\n`);
   }
 }

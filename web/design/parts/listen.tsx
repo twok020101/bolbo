@@ -9,13 +9,15 @@ type Props = {
   isBusy: boolean;
   /** Undefined while nobody listens. */
   pace?: number;
+  /** Whose voice it is, in the story. */
+  who?: string;
   onStart: () => void;
   onPause: () => void;
   onPace: () => void;
 };
 
 /** Below the page: a voice reads it aloud. */
-export function ListenButton({ isOn, isBusy, pace, onStart, onPause, onPace }: Props) {
+export function ListenButton({ isOn, isBusy, pace, who, onStart, onPause, onPace }: Props) {
   const { read } = words[useLang()];
   return (
     <div class="b-listen" data-on={isOn}>
@@ -28,6 +30,7 @@ export function ListenButton({ isOn, isBusy, pace, onStart, onPause, onPace }: P
           {pace}×
         </button>
       )}
+      {who && <span class="who">{who}</span>}
     </div>
   );
 }

@@ -19,6 +19,7 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
   const { book, chapter, lang } = reading;
   const [state, setState] = useState<AloudState>();
   const [pace, setPace] = useState(1);
+  const [who, setWho] = useState<string>();
   const latest = useRef({ reading, pages });
   latest.current = { reading, pages };
   const aloud = useRef<Aloud>(undefined);
@@ -33,11 +34,13 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
     const sentence = isSame && before ? before.sentence : boxesOf(sheet.current, said.sentence);
     const word = boxesOf(sheet.current, said.word);
     now.current = { said, sentence };
+    setWho(said.who);
     paintSpoken(spoken.current, sentence, word);
     if (word[0]) follow(word[0].left, !before);
   };
   const clear = () => {
     now.current = undefined;
+    setWho(undefined);
     latest.current.pages.spoken.current?.replaceChildren();
   };
 
@@ -78,6 +81,8 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
   return {
     state,
     pace,
+    /** Who talks, as in `Block`. Nobody for the narrator. */
+    who,
     /** Bolbo has no voice for every language that a book can be in. */
     canListen: isLanguage(lang),
     from,

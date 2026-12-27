@@ -1,9 +1,13 @@
-import { type Block, compareSpots, type Spot, sentencesOf } from '../../shared/book.ts';
+import {
+  type Block,
+  comparePoints,
+  compareSpots,
+  type Point,
+  type Spot,
+  sentencesOf,
+} from '../../shared/book.ts';
 
 /** Pieces of a book's text that begin and end anywhere, such as a word that was tapped or a highlight. */
-
-/** A letter in a chapter: its block, its sentence in that block, and its place in that sentence. */
-export type Point = [block: number, sentence: number, letter: number];
 
 /** From one letter up to another, which is no longer in it. */
 export type Stretch = { from: Point; to: Point };
@@ -14,9 +18,6 @@ export type Word = Stretch & {
   /** Where the word itself begins in its sentence. */
   letter: number;
 };
-
-export const comparePoints = (a: Point, b: Point): number =>
-  compareSpots([a[0], a[1]], [b[0], b[1]]) || a[2] - b[2];
 
 export const spotOf = ([block, sentence]: Point): Spot => [block, sentence];
 

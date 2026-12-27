@@ -1,6 +1,6 @@
-import { type Book, compareSpots, type Spot, sectionAt } from '../../shared/book.ts';
+import { type Book, compareSpots, type Point, type Spot, sectionAt } from '../../shared/book.ts';
 import { newStore } from '../store.ts';
-import { type Point, type Stretch, touches, wholeSentences } from './taken.ts';
+import { type Stretch, touches, wholeSentences } from './taken.ts';
 
 /** What this phone keeps of each book that someone reads: how far they are, their highlights and their bookmarks. */
 

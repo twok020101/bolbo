@@ -1,4 +1,5 @@
-import type { Point, Word } from './taken.ts';
+import type { Point } from '../../shared/book.ts';
+import type { Word } from './taken.ts';
 
 /**
  * What a finger or a mouse does on a page. A finger that moves sideways turns the leaf it is on. One that rests takes the

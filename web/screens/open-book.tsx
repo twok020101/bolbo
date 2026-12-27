@@ -11,6 +11,7 @@ import {
   sectionAt,
   sectionsIn,
 } from '../../shared/book.ts';
+import { nameOf } from '../../shared/casts.ts';
 import type { Both } from '../../shared/story.ts';
 import type { AloudState } from '../book/aloud.ts';
 import { paint } from '../book/bands.ts';
@@ -351,6 +352,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             isOn={isListening}
             isBusy={voice.state === 'busy'}
             pace={voice.state && !whyNot(voice.state) ? voice.pace : undefined}
+            who={nameOf(book.id, voice.who, own === 'hi')}
             onStart={listen}
             onPause={voice.pause}
             onPace={voice.nextPace}

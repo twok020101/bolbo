@@ -21,7 +21,9 @@ describe.each(books)('$id', (book) => {
     expect(NewBookShape.safeParse(sent).error).toBeUndefined();
     expect(bytesOf(sent)).toBeLessThan(LIST_BYTES / 10);
     for (const n of book.chapters.keys()) {
-      const chapter = chapters[`../../stories/${book.id}/chapter-${n + 1}.json`] ?? { blocks: [] };
+      const { blocks } = chapters[`../../stories/${book.id}/chapter-${n + 1}.json`] ?? { blocks: [] };
+      // Who talks is found out later, and only for the shelf.
+      const chapter = { blocks: blocks.map(({ who: _, ...block }) => block) };
       expect(ChapterShape.safeParse(chapter).error).toBeUndefined();
       expect(fits(book, n + 1, chapter), `chapter ${n + 1}`).toBe(true);
       expect(bytesOf(chapter)).toBeLessThan(CHAPTER_BYTES / 3);

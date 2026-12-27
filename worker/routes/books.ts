@@ -22,7 +22,12 @@ const Asked = z.object({
   lang: Lang,
   page: z.string().max(3).optional(),
 }) satisfies z.ZodType<AskWord>;
-const Aloud = z.object({ block: Place, sentence: Place, lang: Lang }) satisfies z.ZodType<AskAloud>;
+const Aloud = z.object({
+  block: Place,
+  sentence: Place,
+  letter: Place.default(0),
+  lang: Lang,
+}) satisfies z.ZodType<AskAloud>;
 
 /** A section as it stands on a page in `lang`, or in the book's own language. */
 async function onPage(
@@ -57,10 +62,10 @@ books.post('/:id/sections/:n/aloud', toTheEnd, known, json(Aloud), async (c) => 
     env,
     var: { me },
   } = c;
-  const { lang, block, sentence } = c.req.valid('json');
+  const { lang, block, sentence, letter } = c.req.valid('json');
   const shown = await onPage(env, me, c.req.param(), lang);
-  const mp3 =
-    shown && (await sayBreath(workOn(env, me, shown.book.id, 'reading'), shown, lang, [block, sentence]));
+  const work = shown && workOn(env, me, shown.book.id, 'reading');
+  const mp3 = work && (await sayBreath(work, shown, lang, [block, sentence, letter]));
   return mp3 ? c.body(mp3, 200, { 'content-type': 'audio/mpeg' }) : refuse(c, 'gone');
 });
 
