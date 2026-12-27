@@ -1,0 +1,102 @@
+{
+  "last": {
+    "hi": "And her daughter said, “I will watch.”",
+    "en": "And her daughter said, “I will watch.”"
+  },
+  "start": {
+    "en": "So there’s this queen and her seven daughters…",
+    "hi": "तो एक रानी थी, और उसकी सात बेटियां…"
+  },
+  "question": {
+    "en": "What did you hide so well that you never found it again?",
+    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+  },
+  "names": [
+    "Princess Labam",
+    "राजकुमारी लाबम",
+    "Princesses",
+    "राजकुमारियाँ",
+    "Prince",
+    "राजकुमार",
+    "Ranee",
+    "रानी",
+    "Raja",
+    "राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The seven Princesses eat pomeloes from a tree growing out of their mother's grave while the Ranee questions their health.",
+      "keywords": [
+        "tree",
+        "grave",
+        "fruit",
+        "health",
+        "पेड़",
+        "कब्र",
+        "फल",
+        "स्वास्थ्य",
+        "ped",
+        "kabr",
+        "phal",
+        "swasthya",
+        "pomelo"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Balna and her sisters invite the Prudhan's daughter to eat a pomelo after she watches them at the grave.",
+      "keywords": [
+        "invitation",
+        "sisters",
+        "tree",
+        "fruit",
+        "आमंत्रण",
+        "बहनें",
+        "पेड़",
+        "फल",
+        "amantran",
+        "behne",
+        "ped",
+        "phal",
+        "pomelo"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Ranee orders the Raja to uproot the pomelo tree and boil it to cure her fake headache.",
+      "keywords": [
+        "order",
+        "tree",
+        "boil",
+        "headache",
+        "आदेश",
+        "पेड़",
+        "उबालना",
+        "सिरदर्द",
+        "adesh",
+        "ped",
+        "ubalna",
+        "sirdard",
+        "water"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Princesses find a cream-like cake in a tank by the Ranee's tomb and eat it while the Ranee wonders about their health.",
+      "keywords": [
+        "tank",
+        "cake",
+        "tomb",
+        "health",
+        "कुंड",
+        "केक",
+        "मकबरा",
+        "स्वास्थ्य",
+        "kund",
+        "makbara",
+        "swasthya"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "last": {
+    "hi": "He reached Benares, and lived there for more than ten years, and quite forgot the tiger, serpent, rat, and goldsmith.",
+    "en": "He reached Benares, and lived there for more than ten years, and quite forgot the tiger, serpent, rat, and goldsmith."
+  },
+  "start": {
+    "en": "So there’s this guy who pulls a snake out of a well, and then…",
+    "hi": "तो एक आदमी है जो कुएँ से एक साँप निकालता है, और फिर…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": [
+    "Gangazara",
+    "गंगाज़रा",
+    "tiger",
+    "बाघ",
+    "Soothsayer",
+    "भविष्यवक्ता",
+    "Ujjaini",
+    "उज्जैनी",
+    "Manikkasari",
+    "माणिक्यसरी"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Gangazara lifts a serpent from a well and then recalls a prophecy while a rat appears.",
+      "keywords": [
+        "serpent",
+        "well",
+        "rat",
+        "prophecy",
+        "साँप",
+        "कुआँ",
+        "चूहा",
+        "भविष्यवाणी",
+        "saanp",
+        "kuan",
+        "chooha",
+        "bhavishyavani",
+        "vessel"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Nagaraja leaves after warning Gangazara, and a rat is lifted from the well.",
+      "keywords": [
+        "serpent",
+        "well",
+        "rat",
+        "warning",
+        "नागराज",
+        "कुआँ",
+        "चूहा",
+        "चेतावनी",
+        "nagaraj",
+        "kuan",
+        "chooha",
+        "chetavani"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Gangazara releases a goldsmith from the well after hearing the rat's warning.",
+      "keywords": [
+        "goldsmith",
+        "well",
+        "rat",
+        "release",
+        "सुनार",
+        "कुआँ",
+        "चूहा",
+        "मुक्त",
+        "sunar",
+        "kuan",
+        "chooha",
+        "mukt",
+        "vessel"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Gangazara listens to the goldsmith and then travels to Benares.",
+      "keywords": [
+        "goldsmith",
+        "travel",
+        "benares",
+        "listen",
+        "सुनार",
+        "यात्रा",
+        "बनारस",
+        "सुनो",
+        "sunar",
+        "yatra",
+        "banaras",
+        "suno",
+        "street"
+      ]
+    }
+  ]
+}

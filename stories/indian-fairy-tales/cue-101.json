@@ -1,0 +1,108 @@
+{
+  "last": {
+    "hi": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”",
+    "en": "Then he said good-bye to the tigers, and the tiger said to him, “If ever you are in trouble, think of me, and we will come to you.”"
+  },
+  "start": {
+    "en": "So there’s this prince who goes out hunting and…",
+    "hi": "तो एक राजकुमार है जो शिकार पर गया और…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Raja", "राजा", "Princess Labam", "राजकुमारी लाबम", "Hiraman", "हिरमन"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Raja's son hunts and shoots a talking parrot named Hiraman in a jungle.",
+      "keywords": [
+        "gun",
+        "forest",
+        "bird",
+        "shot",
+        "बंदूक",
+        "जंगल",
+        "तोता",
+        "शिकार",
+        "bandook",
+        "jungle",
+        "tota",
+        "shikaar"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The prince asks the parrots about Princess Labam and then lies ill at home.",
+      "keywords": [
+        "prince",
+        "illness",
+        "bed",
+        "lie",
+        "राजकुमार",
+        "बीमारी",
+        "बिस्तर",
+        "झूठ",
+        "rajkumar",
+        "bimaari",
+        "bistar",
+        "jhooth"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The prince gets fine clothes and a horse from his father to find Princess Labam.",
+      "keywords": [
+        "clothes",
+        "horse",
+        "father",
+        "quest",
+        "कपड़े",
+        "घोड़ा",
+        "पिता",
+        "खोज",
+        "kapde",
+        "ghoda",
+        "pita",
+        "khoj"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The prince finds ants in his sweetmeats and then removes a thorn from a tiger.",
+      "keywords": [
+        "ants",
+        "sweets",
+        "thorn",
+        "tiger",
+        "चींटियां",
+        "मिठाई",
+        "कांटा",
+        "बाघ",
+        "chintiyaan",
+        "mithaai",
+        "kaanta",
+        "baagh",
+        "handkerchief"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The tiger hides the prince from his wife after the prince removes a thorn.",
+      "keywords": [
+        "wife",
+        "hides",
+        "thorn",
+        "removed",
+        "पत्नी",
+        "छिपाया",
+        "कांटा",
+        "निकला",
+        "patni",
+        "chhipaya",
+        "kaanta",
+        "nikaala"
+      ]
+    }
+  ]
+}

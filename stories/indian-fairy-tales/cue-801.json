@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "That day she laid in a great store of provisions, sufficient to last them all for a long time.",
+    "en": "That day she laid in a great store of provisions, sufficient to last them all for a long time."
+  },
+  "start": {
+    "en": "So there’s this young man who has to leave…",
+    "hi": "तो एक नौजवान है जिसे अपने घर से जाना पड़ता है…"
+  },
+  "question": {
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+  },
+  "names": ["Brahman", "ब्राह्मण", "young man", "युवक", "Brahmani", "ब्रह्माणी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The young man leaves his blind parents to seek work in a foreign country after his mother asks him to return.",
+      "keywords": [
+        "parents",
+        "foreign",
+        "work",
+        "return",
+        "माता पिता",
+        "विदेशी",
+        "काम",
+        "वापस",
+        "mata pita",
+        "videshi",
+        "kaam",
+        "wapas",
+        "bundle"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The merchant takes the Brahman to the king who hires him to guard a new golden temple and pays him yearly.",
+      "keywords": [
+        "merchant",
+        "king",
+        "golden",
+        "temple",
+        "व्यापारी",
+        "राजा",
+        "सुनहरा",
+        "मंदिर",
+        "vyapari",
+        "raja",
+        "sunhara",
+        "mandir"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Brahman's wife finds her husband at the golden temple and refuses to return home to her starving parents.",
+      "keywords": [
+        "wife",
+        "golden",
+        "temple",
+        "starving",
+        "पत्नी",
+        "सुनहरा",
+        "मंदिर",
+        "भूखा",
+        "patni",
+        "sunhara",
+        "mandir",
+        "bhukha",
+        "rupee"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Brahman writes three pieces of advice on a scrap of paper and gives it to his wife to take to the king.",
+      "keywords": [
+        "paper",
+        "advice",
+        "wife",
+        "king",
+        "कागज",
+        "सलाह",
+        "पत्नी",
+        "राजा",
+        "kagaz",
+        "salah",
+        "patni",
+        "raja"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Brahmani eventually gets the money for the advice by reading it to the king's son after the king rejects it.",
+      "keywords": [
+        "money",
+        "son",
+        "reading",
+        "advice",
+        "पैसा",
+        "पुत्र",
+        "पढ़ना",
+        "सलाह",
+        "paisa",
+        "putra",
+        "padhna",
+        "salah",
+        "provisions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "last": {
+    "hi": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter.",
+    "en": "So the Malee’s wife dressed him up in a saree, and pretended that he was her daughter."
+  },
+  "start": {
+    "en": "So there’s this baby crying all alone…",
+    "hi": "तो एक बच्चा रो रहा था अकेला…"
+  },
+  "question": {
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
+  },
+  "names": [
+    "Malee",
+    "माली",
+    "Prince",
+    "राजकुमार",
+    "Magician",
+    "जादूगर",
+    "Raja",
+    "राजा",
+    "Princess Labam",
+    "राजकुमारी लाबम"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The six elder Princesses find the baby crying alone and Balna missing after the Fakir and dog disappear.",
+      "keywords": [
+        "crying",
+        "baby",
+        "missing",
+        "princesses",
+        "रोता",
+        "बच्चा",
+        "गायब",
+        "राजकुमारियां",
+        "rota",
+        "bachcha",
+        "gayab",
+        "rajkumariein",
+        "servants"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Balna's son hears the family history and sets out to find his lost parents and uncles.",
+      "keywords": [
+        "history",
+        "parents",
+        "uncles",
+        "son",
+        "इतिहास",
+        "माता पिता",
+        "चाचा",
+        "बेटा",
+        "itihas",
+        "mata pita",
+        "chacha",
+        "beta",
+        "tower"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Malee's wife warns the Prince about the enchanter who turned people into stones and trees.",
+      "keywords": [
+        "enchanter",
+        "stones",
+        "trees",
+        "warns",
+        "जादूगर",
+        "पत्थर",
+        "पेड़",
+        "चेतावनी",
+        "jadugar",
+        "patthar",
+        "ped",
+        "chetawani",
+        "house"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Prince asks the Malee's wife to help him stay and she disguises him in a saree.",
+      "keywords": [
+        "disguises",
+        "saree",
+        "help",
+        "stay",
+        "छलावा",
+        "साड़ी",
+        "मदद",
+        "ठहरना",
+        "chhalawa",
+        "sadi",
+        "madad",
+        "thaharna"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "And as to the rest of the world, every one went to his own house.",
+    "en": "And as to the rest of the world, every one went to his own house."
+  },
+  "start": {
+    "en": "So this prince goes off to this jungle…",
+    "hi": "तो यह राजकुमार एक जंगल में गया…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Prince", "राजकुमार", "Magician", "जादूगर", "Raja", "राजा", "Balna", "बलना", "Rajas", "राजास"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "The Prince travels to a jungle, kills a serpent, and receives two young eagles as servants from the old eagles.",
+      "keywords": [
+        "jungle",
+        "serpent",
+        "eagles",
+        "servants",
+        "जंगल",
+        "साँप",
+        "चील",
+        "सेवक",
+        "saanp",
+        "cheel",
+        "sevak"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Prince rides the eagles to a palm tree circle, topples water vessels, and seizes a green parrot while genii sleep.",
+      "keywords": [
+        "palm",
+        "vessels",
+        "parrot",
+        "genii",
+        "ताड़",
+        "बर्तन",
+        "तोता",
+        "जिन्न",
+        "taad",
+        "bartan",
+        "tota",
+        "jinn",
+        "cloak"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Prince returns the eagles home, then plays with a parrot at the Magician's palace and refuses to give it away.",
+      "keywords": [
+        "palace",
+        "parrot",
+        "refuses",
+        "play",
+        "महल",
+        "तोता",
+        "मना",
+        "खेल",
+        "mahal",
+        "tota",
+        "mana",
+        "khel"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Prince demands the Magician free imprisoned princes, then tears a wing from the parrot and the Magician loses an arm.",
+      "keywords": [
+        "wing",
+        "arm",
+        "imprisoned",
+        "demands",
+        "पंख",
+        "हाथ",
+        "बंदी",
+        "माँग",
+        "pankh",
+        "haath",
+        "bandi",
+        "maang",
+        "wand"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Prince removes the parrot's remaining wings and legs, kills the bird, and the Magician dies while Balna is freed.",
+      "keywords": [
+        "wings",
+        "legs",
+        "dies",
+        "freed",
+        "पैर",
+        "मरता",
+        "मुक्त",
+        "पंख",
+        "pair",
+        "marta",
+        "mukt",
+        "pankh",
+        "tower"
+      ]
+    }
+  ]
+}

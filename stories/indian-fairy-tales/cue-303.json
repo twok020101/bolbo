@@ -1,0 +1,104 @@
+{
+  "last": {
+    "hi": "At hearing which they let him go without further questioning.",
+    "en": "At hearing which they let him go without further questioning."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "Where did you keep your treasures as a child?",
+    "hi": "बचपन में आप अपनी ख़ास चीज़ें कहाँ छिपाते थे?"
+  },
+  "names": [
+    "Prince",
+    "राजकुमार",
+    "Princess Labam",
+    "राजकुमारी लाबम",
+    "Princesses",
+    "राजकुमारियाँ",
+    "Balna",
+    "बलना",
+    "Raja",
+    "राजा"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Balna and the Princesses eat cream cake while the step-mother's daughter visits and the Ranee demands the Princesses' blood.",
+      "keywords": [
+        "cake",
+        "blood",
+        "step mother",
+        "ranee",
+        "केक",
+        "खून",
+        "सौतेली",
+        "रानी",
+        "khoon",
+        "sauteli",
+        "rani"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "The Raja finds the Princesses crying by the grave ruins and then leaves them in the jungle after cooking rice.",
+      "keywords": [
+        "ruins",
+        "jungle",
+        "rice",
+        "crying",
+        "खंडहर",
+        "जंगल",
+        "चावल",
+        "रोना",
+        "khandhar",
+        "chawal",
+        "rona"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Seven Princes find the seven Princesses crying in the jungle and each Prince takes one Princess home to marry.",
+      "keywords": ["princes", "jungle", "marry", "राजकुमार", "जंगल", "शादी", "rajkumar", "shadi", "horse"]
+    },
+    {
+      "id": "scene_4",
+      "when": "Balna rocks her baby's cradle while a Magician disguised as a Fakir enters the palace seeking her.",
+      "keywords": [
+        "cradle",
+        "baby",
+        "palace",
+        "fakir",
+        "पालना",
+        "बच्चा",
+        "महल",
+        "फकीर",
+        "palna",
+        "baccha",
+        "mahal",
+        "fakeer"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The Magician turns Balna into a little black dog and leads her away after she refuses to marry him.",
+      "keywords": [
+        "dog",
+        "magician",
+        "refuses",
+        "marry",
+        "कुत्ता",
+        "जादूगर",
+        "मना",
+        "शादी",
+        "kutta",
+        "jadugar",
+        "mana",
+        "shadi",
+        "dress"
+      ]
+    }
+  ]
+}
