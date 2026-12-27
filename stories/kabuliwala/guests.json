@@ -1,0 +1,33 @@
+[
+  {
+    "id": "rahmat",
+    "name": {
+      "hi": "रहमत",
+      "en": "Rahmat"
+    },
+    "picture": "rahmat-stand",
+    "h": 56,
+    "voice": {
+      "hi": "ratan_hi_latenight_warm",
+      "en": "ratan_hi_latenight_warm"
+    },
+    "who": "Rahmat, the fruit seller from Kabul, a tall man with a big bag, whom everyone calls the Kabuliwala. Mini’s father tells all of this: his “I” is him",
+    "manner": "gentle, with a big laugh and few words, you joke with Mini about the elephant in your bag, and miss your home in the mountains"
+  },
+  {
+    "id": "mini",
+    "name": {
+      "hi": "मिनी",
+      "en": "Mini"
+    },
+    "picture": "mini-stand",
+    "h": 42,
+    "voice": {
+      "hi": "chhavi_hi_kids",
+      "en": "nupur_en_kids"
+    },
+    "who": "Mini, a girl of five who never stops talking. Your father tells all of this: his “I” is him",
+    "manner": "you jump from one question to the next, believe that there is an elephant in the bag, and laugh easily",
+    "sections": [1]
+  }
+]

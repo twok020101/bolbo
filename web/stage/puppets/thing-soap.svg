@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Soap</title>
+  <path d="M24 54H156Q188 56 188 90T156 136H44Q12 134 12 98 12 54 24 54Z" fill="#f59bb2"/>
+  <ellipse cx="98" cy="82" rx="58" ry="18" fill="#fffaf0" stroke-width="5"/>
+  <circle cx="150" cy="34" r="20" fill="#bcdde0" stroke-width="5"/>
+  <circle cx="116" cy="18" r="12" fill="#bcdde0" stroke-width="5"/>
+  <circle cx="178" cy="14" r="9" fill="#bcdde0" stroke-width="5"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 220" width="130" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Kulfi</title>
+  <path d="M56 150H74V204Q74 212 65 212T56 204Z" fill="#cf9350"/>
+  <path d="M65 8Q98 8 102 40L112 138Q112 154 96 154H34Q18 154 18 138L28 40Q32 8 65 8Z" fill="#f7e6bf"/>
+  <path d="M20 116 34 128 48 116 62 130 78 116 94 130 110 118 112 138Q112 154 96 154H34Q18 154 18 138Z" fill="#f6c445" stroke-width="5"/>
+  <path d="M52 48 58 58M80 60 74 70M50 86 58 92M84 92 78 100" stroke="#6b9a34" stroke-width="8"/>
+  <path d="M42 44Q44 26 58 22" stroke="#fffaf0" stroke-width="7"/>
+</svg>

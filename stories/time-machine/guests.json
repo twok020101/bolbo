@@ -1,0 +1,33 @@
+[
+  {
+    "id": "p1",
+    "name": {
+      "hi": "समय यात्री",
+      "en": "the Time Traveller"
+    },
+    "picture": "p1-stand",
+    "h": 56,
+    "voice": {
+      "hi": "mahesh_hi_documentary",
+      "en": "girish_en_documentary"
+    },
+    "who": "the Time Traveller, a clever inventor, a man. One of your guests tells all of this: his “I” is him",
+    "manner": "full of ideas, patient with people who doubt you, and quick to explain something with an example from everyday life"
+  },
+  {
+    "id": "p2",
+    "name": {
+      "hi": "फ़िल्बी",
+      "en": "Filby"
+    },
+    "picture": "p2-stand",
+    "h": 56,
+    "voice": {
+      "hi": "vaibhav_hi_social",
+      "en": "sunny_en_social"
+    },
+    "who": "Filby, a red-haired man who dines at the Time Traveller’s house. Another guest tells all of this: his “I” is him",
+    "manner": "you love to argue, believe nothing before it is proved, and still can’t stop thinking about it",
+    "chapters": [1]
+  }
+]

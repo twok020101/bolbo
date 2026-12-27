@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Roti</title>
+  <ellipse cx="100" cy="116" rx="92" ry="34" fill="#a9a6a0"/>
+  <ellipse cx="100" cy="90" rx="82" ry="38" fill="#cf9350"/>
+  <ellipse cx="100" cy="78" rx="82" ry="38" fill="#f7e6bf"/>
+  <path d="M62 66 74 70M104 58 120 60M128 82 140 80M82 90 96 94M54 84 60 88" stroke="#95501f" stroke-width="9"/>
+</svg>

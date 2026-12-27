@@ -18,7 +18,8 @@ export type Telling = {
   words: Word[];                                  // captions
   lines: { from: number; to: number; scene: string }[];   // word numbers; 'teller' = big words
   answerAt?: number;                              // when the answer starts; missing if skipped
-  thing?: { said: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+  thing?: { said: string; name?: string; state: 'drawing' | 'ready' | 'word'; picture?: string };
+                                                  // name: what it is in English, to find our own drawing of it
   look?: {                                        // missing in older videos and family answers: as before
     mood: 'funny' | 'scary' | 'tender' | 'sad' | 'exciting' | 'plain';   // light, weather and music
     size: { [character: string]: 'towering' | 'small' };
@@ -48,8 +49,9 @@ export type Film = Telling[];                     // one entry, or a family vide
 - **Only `sections` says what comes next**, what is last and what can be told. Never count on `part + 1`.
 - A section can be told when its `tellable` is true. Then `cue-N.json` exists (or `part-N.json`, for what we retold), and `stage-N.json` may.
 - **`people.json`** gives everyone in a whole book an id, `p1`, `p2`, for all chapters. An actor's picture is looked for in this order: the teller's own puppet, `pictures/p1-stand` in the book's folder, the plain `girl-stand` in `web/stage/puppets/`, then nobody. A second and third girl of a book are `girl_b-stand` and `girl_c-stand`, with the shadow of the first.
+- **`guests.json`** names who can be talked with at the end of a section: `Guest` in `shared/story.ts`. `chapters` and `sections` say where they are there, and without them it is everywhere. `voice` holds two speakers of Bulbul: one for English, one for every other language.
 - An uploaded book's id is `u_` and 32 hexadecimal digits. The phone makes it when the book is brought, and the server keeps the book under the same one. Books on the shelf have short names.
-- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, `marks` (highlights) and `folds` (bookmarks), and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-hint` is there once they have seen how a page works; `bolbo-reading` the last book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
+- **On the phone:** `bolbo-book-<id>` in localStorage holds the section, place, page language, `marks` (highlights) and `folds` (bookmarks), and for an own book `sent`: missing until they say yes, `some` while it is on its way, then `all`. `bolbo-letters` has the size and night; `bolbo-hint` is there once they have seen how a page works; `bolbo-reading` the last book; `bolbo-talk-consent` is there once they agreed to talk with someone from a book; `bolbo-captions` the language of the words on reels, or `told` for the teller's own, missing until they choose. Own books are in IndexedDB, `bolbo`, with `readOnly`: the sections that the server found to be only for reading, or `all`.
 - **`closed`** marks a book that is known only from a video: the title, the author, and the sections up to the one that was told. `nextSection` finds nothing in it.
 
 ## Addresses
@@ -77,6 +79,8 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `POST /api/books/:id/sections/:n` | book's owner | Makes the section tellable. Returns `{tellable: true, start, question, stage, onlyFamily}`, or `{tellable: false, all}` for a holy text. Needs only the chapter it is in. Made once, then read from R2 |
 | `GET /api/books`, `/api/books/:id`, `/api/books/:id/chapters/:n` | me, book's owner | My uploads, and what is in one |
 | `DELETE /api/books/:id` | book's owner | Removes the text. Its title stays while there are videos of it |
+| `PUT /api/meet/:id/:n/hear` | me | What a reader says to someone from the book, at the end of section n. MP3 of at most 28 s. Returns `{text, lang?}`. Kept nowhere |
+| `POST /api/meet/:id/:n/:guest` | me | `{lang, page?, talk}`: everything said until now, the reader last, or `[]` for the greeting. `page` is the language of a story we retold. Returns `{says, lang, sound?, isOver, isCare?}`. `sound` is an MP3 in base64, missing when Bulbul fails. `isCare`: Bolbo itself speaks, because the reader seems to be in danger. Only the greeting is kept, in R2, for everyone |
 | `GET /api/tellings/:id` | see | `{telling, hearted, asked, hasNext, mine, audience, review}`, and the heart count only if this person has hearted it |
 | `GET /api/tellings/:id/subtitles/:lang` | see | What it says in another language, if that was made already |
 | `POST /api/tellings/:id/subtitles/:lang` | see | The same, made now if it has to be. Not for the language it was told in, and only when the telling is `readable`: it has words, and its teller agreed to version 2 of `shared/consent.ts` or a later one |
@@ -102,9 +106,11 @@ export type Film = Telling[];                     // one entry, or a family vide
 | What | Limit |
 | --- | --- |
 | Talking | 45 s of speech, 2 minutes in all; answer 10 s, 20 s in all. After that much speech, up to 4 s more to finish the sentence |
+| A talk with someone from a book | 6 turns. 20 s of speech each, 27 s in all, or 200 characters typed. An answer of 700 characters at most |
 | Cost reserved before a call | 50 paise a piece (two Saaras calls), 5 a 105B or Prism call, 60 for Bulbul, 12 for a piece of a page or for a whole telling in another language, 2 for what a word means, a quarter of a paisa for each letter that a copied voice says or a book is read aloud with, twice that for an AI storyteller, 1 cent a picture. For a section of an uploaded book by its length: 13 to 34 in all for sections like those on the shelf. A teller's first video of a story draws two characters and the answer: 3 cents. Later ones only the answer. Check 105B's price on 1 January: its docs call today's price introductory |
 | New people; uploads; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
+| Turns of talks with someone from a book, heard or answered | 60 each minute from one network |
 | Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 80 a day and Rs 250 in all |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |

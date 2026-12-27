@@ -1,7 +1,7 @@
 import type { AdminPage } from '../../shared/admin.ts';
 import type { MyBook, Refusal } from '../../shared/api.ts';
 import { BOOKS_EACH } from '../../shared/upload.ts';
-import { ID_LIST, ids } from './common.ts';
+import { ID_LIST, ids, today } from './common.ts';
 
 /** The books that people uploaded. Those on the shelf are files, and have no row. */
 
@@ -82,6 +82,10 @@ export const forgottenBooks = (db: D1Database, before: { unfinished: number; own
       )
       .bind(before.unfinished, before.owner),
   );
+
+/** A turn of a talk is never asked for again, so nobody needs to know that it was paid. */
+export const dropTalks = (db: D1Database) =>
+  db.prepare(`DELETE FROM book_jobs WHERE step LIKE 'talk-%' AND day<?1`).bind(today()).run();
 
 /** Those of these ids whose book is deleted. */
 export const withoutBook = (db: D1Database, books: string[]) =>

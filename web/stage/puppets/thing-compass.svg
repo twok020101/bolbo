@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 220" width="150" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Compass</title>
+  <path d="M66 6H84V34H66Z" fill="#a9a6a0"/>
+  <path d="M58 48 22 206 40 176 78 60Z" fill="#a9a6a0"/>
+  <path d="M92 48 116 168 128 206 104 170 72 60Z" fill="#a9a6a0"/>
+  <path d="M108 150 124 146 134 186 128 208 118 190Z" fill="#f6c445"/>
+  <circle cx="75" cy="46" r="18" fill="#c62a1e"/>
+  <circle cx="75" cy="46" r="5" fill="#fffaf0" stroke-width="5"/>
+  <path d="M46 122Q76 140 104 122" stroke-width="5"/>
+</svg>

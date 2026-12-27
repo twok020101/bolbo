@@ -88,10 +88,19 @@ flowchart LR
 
 **AI storytellers**
 - Getting real people to tell stories takes longer than a hackathon, so nine storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their captions, scenes and drawings are made exactly like anyone's.
-- **They speak all of our languages**, because their voice was a computer's from the start. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
+- **They speak all of our languages**, because their voice was a computer's from the start. They begin in the language of the app, so the first video can be understood. If that voice isn't made after 1.5 s, the video plays as it was told. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
 - `people.ai` marks them, and only the owner's key can set it. The API sends that mark with the name, and the byline says "AI storyteller" first. Their answers say it too.
 - They get no likes, followers or views from us, and the feed ranks them like everyone else.
 - Each line is said on its own, checked by Saaras, and said again when too little of it was understood. Nothing is cut from it: a pause was meant.
+
+**Talking with someone from a book**
+- At the end of a section the reader can talk with one of its people. They are given the chapter until that section and what happened before it, never what comes after. So they can't give the story away, even when asked to.
+- One turn: Saaras writes down what the reader said, 105B answers as the character while Prism looks for danger, then Bulbul says the answer while Prism checks it. About 3 s in all.
+- **105B ends everything with a question, and asks the same one again.** So the code decides what each turn does: ask, tell, or say goodbye, and a sentence that was said before is taken out.
+- When the reader seems to be in danger, nobody plays on. Bolbo says fixed words that we wrote, with the numbers 14416 and 112.
+- After 6 turns they say goodbye, and the screen offers what the page offered: tell it, or read on.
+- `sarvam-105b-conversations` is asked first here, and 105B when it fails.
+- Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
 **Never a dead end**
 
@@ -101,13 +110,14 @@ flowchart LR
 | Noise removal is too slow for the phone | Skip it, keep the other clean-up |
 | Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
 | 105B | `sarvam-105b-conversations`, then key words |
-| Drawing | Their word on a paper card |
+| Drawing | Our own drawing of that thing, one of 54 in `web/stage/puppets`. Without one, their word on a yellow card |
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
-| A translation of what they said | The teller's own words, and a line that says so |
+| A translation of what they said | The same question in halves, down to a single sentence, so that no caption slips to its neighbour. Then the teller's own words, and a line that says so |
 | The voice in another language | The real voice, and a line that says so |
 | Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
 | Sending an own book | It goes on by itself once the connection is back |
+| The voice of someone from a book | Their words, to read |
 | Bulbul over 6 s | Captions and music |
 | Sound refused by the phone | A big Play button |
 | Daily limit | "Bolbo is full for today". Watching always works |
@@ -126,6 +136,7 @@ flowchart LR
    | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
    | Videos that speak another language, about Rs 1.40 each | Rs 20 | Rs 50 |
+   | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
    About Rs 190 of the credits stay untouched. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
@@ -148,6 +159,7 @@ flowchart LR
 - Only adults record. One tap agrees to that before the microphone opens. Sharing is a second choice, with nothing chosen in advance.
 - A book someone brings stays on their phone until they say yes to sending it, once for each book. The highlights, the bookmarks and the place never leave it. "Delete everything" also removes what they sent.
 - Sarvam gets the voice and words, the pages that someone asks to translate or to hear, and of an own book the beginning, the section that is told and its chapter. OpenRouter gets only the name of an object, and how the story's characters should look.
+- **A talk with someone from a book** is kept nowhere, not even in the log. The phone holds it until the screen closes. Sarvam gets the reader's voice, what was said until then and the pages. One tap agrees to that before the first word.
 - **A voice like the teller's** needs a yes of its own, for each video, and it is off until then. The yes that comes before the microphone doesn't cover it. Only their own voice can be copied, only to say a translation of what they said in that video, and only in that video. Sarvam gets up to 14 s of it with each request, so no voice is kept there under a name. The video says "AI voice" for as long as it speaks. Taking the yes back deletes those voices at once, stops one that is still being made, and is never refused for doing too much. Phones ask again each time before they play one.
 - The raw recording is never stored. A telling that is never finished or shared is deleted after 7 days. The clean-up runs every hour.
 - Words and voices are files in R2, not rows in D1, because D1 can bring deleted rows back for 30 days.
@@ -278,6 +290,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Sound that won't start | `web/stage/player.ts` |
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
+| Who can be talked with, and how they are | `stories/<name>/guests.json`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
 | What the app itself says, in both languages | `web/words.ts` |
 | How one part of a screen looks | the part of that name in `web/design/parts/` |
 | How it looks on a laptop | the end of the same stylesheet; sizes in `web/design/tokens.css`. `web/design/parts/wide.ts` says whether the window is wide, for what is another element there |

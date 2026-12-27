@@ -43,7 +43,6 @@ const hi = {
   } satisfies Trouble,
 
   open: {
-    /** Only where there is room for it. */
     what: 'किताब पढ़िए, अपने ढंग से सुनाइए। आपकी आवाज़ कठपुतली वीडियो बन जाएगी।',
     chooseLang: 'अपनी भाषा चुनिए',
     ask: 'कहानी पढ़ें या देखें?',
@@ -51,8 +50,9 @@ const hi = {
     watch: 'वीडियो देखिए',
   },
   shelf: {
+    what: 'पूरी किताबें 11 भाषाओं में पढ़िए।',
     start: 'यहाँ से शुरू कीजिए',
-    all: 'सब किताबें',
+    more: 'और किताबें',
     /** What we retold. */
     short: 'छोटी, 2 मिनट के भाग',
     hours: (n: number) => `${n} घंटे`,
@@ -106,6 +106,8 @@ const hi = {
     turnIn: (minutes: number) => `आपकी बारी ${minutes} मिनट में`,
     chapterEndsIn: (minutes: number) => `अध्याय के ${minutes} मिनट बाक़ी`,
     yourTurn: 'आपकी बारी',
+    /** Under that, on the page where a section ends. */
+    makesVideo: 'अपने ढंग से सुनाइए। उससे कठपुतली वीडियो बनेगा।',
     chapterEnd: 'अध्याय पूरा हुआ',
     bookEnd: 'किताब पूरी हुई',
 
@@ -156,7 +158,7 @@ const hi = {
         'सुनाने, सुनने, अनुवाद के लिए इसके शब्द चाहिए।',
         'कोई और पाठक इसे नहीं खोल सकता।',
         'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
-        'यह किताब नई है। जाँच के बाद वीडियो सबको दिखेगा।',
+        'पोस्ट किए वीडियो जाँच के बाद दिखते हैं।',
       ],
       yes: 'हाँ, भेजिए',
       no: 'अभी नहीं',
@@ -207,6 +209,21 @@ const hi = {
       busy: 'माइक किसी और ऐप के पास है।',
       unreadable: 'यह फ़ोन रिकॉर्डिंग नहीं खोल पाया।',
     } satisfies Record<MicProblem, string>,
+  },
+  /** Talking with someone from the book. */
+  meet: {
+    one: (name: string) => `${name} से बात कीजिए`,
+    some: 'किरदारों से बात कीजिए',
+    who: 'किससे बात करेंगे?',
+    wait: 'बस एक पल…',
+    thinking: 'सोचने दीजिए…',
+    mine: 'आप:',
+    honest: 'यह AI की आवाज़ है। बातचीत कहीं नहीं रखी जाती।',
+    agree:
+      'मेरी उम्र 18 साल या उससे ज़्यादा है। जवाब के लिए मेरी आवाज़ और मेरे शब्द Sarvam AI को भेजे जाएँगे। Bolbo इन्हें नहीं रखता।',
+    type: 'लिखकर बात कीजिए',
+    aloud: 'बोलकर बात कीजिए',
+    call: (number: string) => `${number} पर फ़ोन कीजिए`,
   },
   answer: {
     type: 'लिखकर बताइए',
@@ -376,8 +393,9 @@ const en: typeof hi = {
     watch: 'Watch',
   },
   shelf: {
+    what: 'Read whole books in 11 languages.',
     start: 'Start here',
-    all: 'All books',
+    more: 'More books',
     short: 'Short, in 2-minute parts',
     hours: (n) => `${n} hours`,
     ownWords: (writer) => `In ${writer}’s own words`,
@@ -425,6 +443,7 @@ const en: typeof hi = {
     turnIn: (minutes) => `Your turn in ${minutes} min`,
     chapterEndsIn: (minutes) => `${minutes} min left in this chapter`,
     yourTurn: 'Your turn',
+    makesVideo: 'Tell it your way. It becomes a puppet video.',
     chapterEnd: 'End of the chapter',
     bookEnd: 'The end',
 
@@ -471,7 +490,7 @@ const en: typeof hi = {
         'Telling, listening and translating need its text.',
         'No other reader can open it.',
         'Sarvam’s AI reads parts of it.',
-        'This book is new. Everyone sees your video after a check.',
+        'Videos you post wait for a check.',
       ],
       yes: 'Yes, send it',
       no: 'Not now',
@@ -519,6 +538,20 @@ const en: typeof hi = {
       busy: 'Another app is using the microphone.',
       unreadable: 'This phone couldn’t open its recording.',
     },
+  },
+  meet: {
+    one: (name) => `Talk with ${name}`,
+    some: 'Talk with the characters',
+    who: 'Who would you like to talk with?',
+    wait: 'One moment…',
+    thinking: 'Let me think…',
+    mine: 'You:',
+    honest: 'An AI voice. This talk isn’t kept.',
+    agree:
+      'I’m 18 or older. My voice and my words will be sent to Sarvam AI to get an answer. Bolbo doesn’t keep them.',
+    type: 'Type instead',
+    aloud: 'Talk instead',
+    call: (number) => `Call ${number}`,
   },
   answer: {
     type: 'Type it',

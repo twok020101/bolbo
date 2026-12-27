@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 190" width="210" height="190" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Television</title>
+  <path d="M74 8 104 42 142 10" stroke-width="7"/>
+  <path d="M50 164 38 184M160 164 172 184" stroke-width="9"/>
+  <path d="M24 42H186Q200 42 200 56V152Q200 166 186 166H24Q10 166 10 152V56Q10 42 24 42Z" fill="#95501f"/>
+  <path d="M36 58H132Q144 58 144 70V138Q144 150 132 150H36Q24 150 24 138V70Q24 58 36 58Z" fill="#bcdde0"/>
+  <path d="M42 98 72 74M48 118 92 80" stroke="#fffaf0" stroke-width="7"/>
+  <circle cx="172" cy="78" r="13" fill="#f6c445"/>
+  <circle cx="172" cy="112" r="13" fill="#f6c445"/>
+  <path d="M160 138H184M160 148H184" stroke-width="5"/>
+</svg>

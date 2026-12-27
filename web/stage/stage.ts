@@ -18,6 +18,7 @@ export { actor } from './actor.ts';
 export { card, drawingOf } from './card.ts';
 export { move } from './motion.ts';
 export { musicOn, setMusic } from './music.ts';
+export { type Speech, speak } from './speak.ts';
 
 export type Lamp = 'haldi' | 'guava' | 'parrot' | 'monsoon';
 
@@ -43,7 +44,7 @@ export type Player = {
   pause(): void;
   /** Seconds from the start of the film. */
   seek(seconds: number): void;
-  /** News about the drawing of telling `i`: when it is ready, its card turns over, even after the end. */
+  /** News about the drawing of telling `i`: it takes the place of ours on its card, even after the end. */
   setThing(i: number, thing: Thing): void;
   /** The first telling's words in another language, or its own again. */
   setSubtitles(subtitles: Subtitles | undefined): void;
@@ -90,6 +91,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
   el.ariaLabel = o.label ?? 'Puppet video';
 
   const gone = new AbortController();
+  const things: Thing[] = [];
   const drawings: (Cutout | undefined)[] = [];
   let telling: Show | undefined;
   let subtitles: Subtitles | undefined;
@@ -196,8 +198,10 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
       if (!clock.playing) freeze();
     },
     setThing(i, thing) {
+      things[i] = thing;
       void drawingOf(thing).then((drawing) => {
-        if (!drawing || gone.signal.aborted) return;
+        // Ours can be slower to load than the one that was made for them.
+        if (!drawing || gone.signal.aborted || things[i] !== thing) return;
         drawings[i] = drawing;
         if (i === 0) telling?.draw(drawing);
         answers?.draw(i, drawing);

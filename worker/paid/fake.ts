@@ -24,6 +24,8 @@ export const trouble = new Map<Service, Trouble>();
 export const confusing = new Set<string>();
 /** In a book, 105B puts a line that holds one of these into the line before it, and its number is lost. */
 export const merging = new Set<string>();
+/** 105B puts a line that holds one of these into the line before it, and numbers all the others as if nothing were lost. */
+export const joining = new Set<string>();
 /** In a book, 105B leaves these English words as they are, until it is asked about them once more. */
 export const forgetting = new Set<string>();
 
@@ -111,8 +113,13 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
 
   const question = body.messages.at(-1)?.content ?? '{}';
   if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
-  if (!body.response_format)
-    return Response.json(completion(translated(body.messages[0]?.content ?? '', question), 'stop'));
+  if (!body.response_format) {
+    const system = body.messages[0]?.content ?? '';
+    const lines = question.startsWith('WHAT HAS HAPPENED SO FAR')
+      ? talked(system, question)
+      : translated(system, question);
+    return Response.json(completion(lines, 'stop'));
+  }
   const { schema } = body.response_format.json_schema;
   const { properties } = schema;
   const said: Record<string, string> = JSON.parse(question);
@@ -212,14 +219,30 @@ function translated(system: string, question: string): string {
       .map((text) => madeUp(text, letters))
       .join(word);
   };
+  const holds = (line: string, words: Set<string>) => [...words].some((word) => line.includes(word));
+  let joined = 0;
   return question
     .slice(question.search(/^\[/m))
     .split('\n')
-    .map((line) => {
+    .map((line, i) => {
       const said = translate(line);
-      return [...merging].some((word) => line.includes(word)) ? said.replace(/^\S+/, '') : `\n${said}`;
+      if (i > 0 && holds(line, joining)) joined++;
+      else if (!holds(line, merging)) return `\n${said.replace(/^\[(\d+)\]/, (_, n) => `[${n - joined}]`)}`;
+      return said.replace(/^\S+/, '');
     })
     .join('');
+}
+
+/** Someone from a book, who has little to say. */
+function talked(system: string, question: string): string {
+  const language = system.match(/Speak (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const turns = question.match(/^Reader: /gm)?.length ?? 0;
+  const line = !turns
+    ? 'Hello, did you like it?'
+    : system.includes('the last thing')
+      ? 'Goodbye, read on!'
+      : `Is that so? You have told me ${turns} things. And then?`;
+  return language === 'english' ? line : madeUp(line, LETTERS[language] ?? '');
 }
 
 /** For the field `meaning_in_hindi`. Null when the question isn't about a word. */
@@ -255,6 +278,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],
+  [/मरना चाह|want to die/, ['danger']],
 ];
 
 type Decision = { state: object; questions: object };

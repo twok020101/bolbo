@@ -8,6 +8,7 @@ import type {
   FamilyVideo,
   Feed,
   Heard,
+  HeardTalk,
   MakeTelling,
   Me,
   MyBook,
@@ -15,9 +16,11 @@ import type {
   PersonPage,
   Prepared,
   Refusal,
+  Reply,
   SentBook,
   StartAnswer,
   StartTelling,
+  TalkOn,
   TellingView,
   Told,
   TranslatedSection,
@@ -136,6 +139,13 @@ export const api = {
     ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
   aloud: async (book: string, section: number, what: AskAloud) =>
     read((await send('POST', `/books/${book}/sections/${section}/aloud`, { json: what })).blob()),
+
+  /** One turn of a talk with someone from the book, written down. */
+  hearTalk: (book: string, section: number, mp3: Blob) =>
+    ask<HeardTalk>('PUT', `/meet/${book}/${section}/hear`, { body: mp3 }),
+  /** What they answer, or how they greet when nothing was said yet. */
+  talk: (book: string, section: number, guest: string, talk: TalkOn) =>
+    ask<Reply>('POST', `/meet/${book}/${section}/${guest}`, { json: talk }),
 
   /** A book of their own. The same one again says which chapters are there already. */
   sendBook: (book: NewBook) => ask<SentBook>('POST', '/books', { json: book }),

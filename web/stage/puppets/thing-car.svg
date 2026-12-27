@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Car</title>
+  <path d="M56 56 78 18Q82 10 92 10H138Q148 10 152 18L176 56Z" fill="#bcdde0"/>
+  <path d="M116 10V56" stroke-width="7"/>
+  <path d="M18 56H192Q212 60 212 84V108H8V72Q8 58 18 56Z" fill="#c62a1e"/>
+  <path d="M8 90H212V108H8Z" fill="#8e1a17" stroke="none"/>
+  <path d="M18 56H192Q212 60 212 84V108H8V72Q8 58 18 56Z"/>
+  <circle cx="58" cy="110" r="24" fill="#2b2226"/>
+  <circle cx="162" cy="110" r="24" fill="#2b2226"/>
+  <circle cx="58" cy="110" r="9" fill="#fffaf0" stroke-width="5"/>
+  <circle cx="162" cy="110" r="9" fill="#fffaf0" stroke-width="5"/>
+  <path d="M194 72H210M10 74H22" stroke="#f6c445" stroke-width="10"/>
+</svg>

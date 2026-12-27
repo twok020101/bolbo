@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150" width="210" height="150" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Plate of food</title>
+  <ellipse cx="105" cy="100" rx="96" ry="42" fill="#a9a6a0"/>
+  <ellipse cx="105" cy="94" rx="72" ry="28" fill="#fffaf0" stroke-width="5"/>
+  <path d="M62 92Q64 46 106 44T150 92Q106 108 62 92Z" fill="#fffaf0"/>
+  <path d="M86 58 92 64M112 54 118 60M98 74 104 80M126 74 130 80M78 80 84 84" stroke="#f6c445" stroke-width="7"/>
+  <circle cx="46" cy="92" r="13" fill="#e2701c" stroke-width="5"/>
+  <circle cx="164" cy="96" r="13" fill="#6b9a34" stroke-width="5"/>
+</svg>

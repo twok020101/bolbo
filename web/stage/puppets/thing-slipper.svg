@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130" width="210" height="130" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Slipper</title>
+  <path d="M8 92Q8 70 40 74 96 78 126 66 168 48 194 74 212 100 188 114 120 128 40 120 8 118 8 92Z" fill="#2f5fa5"/>
+  <path d="M20 88Q60 92 110 88T186 82" fill="#bcdde0" stroke-width="5"/>
+  <path d="M112 86Q110 30 146 24 176 26 188 82" stroke-width="18"/>
+  <path d="M112 86Q110 30 146 24 176 26 188 82" stroke="#c62a1e" stroke-width="8"/>
+</svg>
