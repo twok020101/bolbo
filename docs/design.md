@@ -21,7 +21,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 ## Screens
 | Screen | The one job | Filled button |
 |---|---|---|
-| Opening | Choose a language (that tap also turns sound on), then Read a book or Watch | none, two equal buttons each time |
+| Opening | Read on an `ink` strip what Bolbo is, choose a language (that tap also turns sound on), then Read a book or Watch | none, two equal buttons each time |
 | Shelf | Go on with a book, or choose one | आगे पढ़िए / Read on. On a first visit: यहाँ से शुरू कीजिए / Start here |
 | Read | Read | none on a page. At the end of a section: अब आप सुनाइए / Now you tell it |
 | Tell | Talk | the yellow voice button |
@@ -45,13 +45,13 @@ It must feel like a book, and everything that a reading app can do must be in si
 - **A highlight** is a stroke behind the words in one of four colours: haldi, guava, parrot, monsoon. A tap on it opens the card, to change or remove it. All of them are in Contents, under My highlights, and the first three stand on the Tell screen as a reminder.
 - **A bookmark** is a `ribbon` that drops out of the top of the page once, and from then on turns with its leaf. One tap on Bookmark brings it, another takes it back.
 - **Translate** chooses the language of the page. **Text** has four sizes, day or night. Night is ink blue with white words, never black, and only the book is dark. Another size or language keeps the reader at the same sentence.
-- **The end of a section** is a page of its own, with a small kite and three buttons of the same height: Now you tell it, Read on, and Talk with someone from the book. Telling is an offer, never a gate.
+- **The end of a section** is a page of its own, with a small kite, one line that says a telling becomes a puppet video, and three buttons of the same height: Now you tell it, Read on, and Talk with someone from the book. Telling is an offer, never a gate.
 - Someone who comes from a video lands where it stopped. One slip says so and tells the book until there in two or three sentences, with the way to their own page in this book, or to its beginning. Any tap or turn takes it away. Their own page stays their place until they read on past this part.
 - What Sarvam translated says "Translated by Bolbo" under the heading. The writer's own words are one tap away.
 - An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
 - While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
 
-**The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
+**The shelf.** The book you are in lies open on top, with the fold Read on. Then the other books, the shortest first, with a line that says in how many languages they can be read, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
 
 ## Colour
 - Ground: `sky` for the app, `paper` for anything you read. Text is `ink` on both. Use `ink-soft` only for credits and small notes.
@@ -113,9 +113,10 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 - With reduced motion on, arrivals become a 150 ms fade, the fold, the flights and the swing of a swiped reel are skipped, and the kite moves in five steps with the time. Every meaning stays.
 
 ## Puppets
-- Characters are painted leather puppets with stitched edges, cut out whole, on a rod, with their own baked shadow. Things are plain bold cut-outs in their usual view. Those that any book can use are flat SVG with a firm dark outline, at least as tall as wide, with air above, or below for what flies. The test: at 60 px, without its name, would a stranger say what it is?
+- Characters are painted leather puppets with stitched edges, cut out whole, on a rod, with their own baked shadow. Things are plain bold cut-outs in their usual view. Those that any book can use are flat SVG with a firm dark outline, at least as tall as wide, with air above, or below for what flies. They also stand in for a drawing that couldn't be made. The test: at 60 px, without its name, would a stranger say what it is?
 - A whole book's people have three poses: stand, act and low. All three are pictures of the same height on the same floor, so someone who sits stays the right size. They face right. Nobody wears light blue: it is the background that is cut away.
-- A rod never stands without its puppet. A scene that has nobody shows the teller's words, large.
+- A rod never stands without its puppet. A scene that has nobody shows the teller's words, large. A video never opens on one: whoever comes first is there from the first word.
+- The last thing on the stage is what the teller named: a picture on a paper card, or their word on a `yellow` one with a stitched edge.
 - A character looks the way this teller describes them, and stays the same person in every pose and in all of this teller's parts. Where they say nothing, the story's own puppet is the model. Change the pose by leaving and entering, never by fading one pose into another.
 - The feeling of the telling changes the light, the weather, the music and how big someone is. It never changes the words or the scenes.
 - Never draw a real person: not the teller, not family. Ask for a thing, draw the thing.

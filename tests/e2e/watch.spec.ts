@@ -576,7 +576,7 @@ test.describe('an AI storyteller', () => {
     await expect(languages).toHaveCount(Object.keys(LANGUAGES).length);
     await expect(languages.first()).toHaveAttribute('aria-pressed', 'false');
     await expect(languages.filter({ hasText: 'English' })).toHaveAttribute('aria-pressed', 'true');
-    expect(asked).toContain(`GET /api/media/${ids[0]}/voice-en`);
+    expect(asked).toContain(`POST /api/tellings/${ids[0]}/voices/en`);
     expect(asked).not.toContain(`GET /api/media/${ids[0]}/voice`);
     await choose(page, 'বাংলা');
     await expect.poll(() => asked).toContain(`GET /api/media/${ids[0]}/voice-bn`);
