@@ -75,17 +75,20 @@ const books: Record<string, About> = {
       label: wikisource,
     },
   },
-  'namak-ka-daroga': {
-    title: { hi: 'नमक का दारोगा', en: 'Namak ka Daroga' },
-    author: premchand,
-    kind: 'story',
-    original: { url: encodeURI('https://hi.wikisource.org/wiki/सप्तसरोज/नमक_का_दारोगा'), label: wikisource },
-  },
   'poos-ki-raat': {
     title: { hi: 'पूस की रात', en: 'Poos ki Raat' },
     author: premchand,
     kind: 'story',
     original: { url: encodeURI('https://hi.wikisource.org/wiki/मानसरोवर_१/पूस_की_रात'), label: wikisource },
+  },
+  nasha: {
+    title: { hi: 'नशा', en: 'Nasha' },
+    author: premchand,
+    kind: 'story',
+    original: {
+      url: encodeURI('https://hi.wikisource.org/wiki/प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/नशा'),
+      label: wikisource,
+    },
   },
   'hungry-stones': {
     title: { hi: 'भूखे पत्थर और दूसरी कहानियाँ', en: 'The Hungry Stones and Other Stories' },
