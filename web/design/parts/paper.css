@@ -47,8 +47,7 @@
 }
 
 @media (min-width: 900px) and (min-height: 500px) {
-  .b-paper-pages > .b-prompt,
-  .b-paper-pages :is(.b-choice, .b-photos) {
+  .b-paper-pages :is(.b-prompt, .b-choice, .b-photos) {
     padding-inline: 0;
   }
   .b-screen.b-paper-pages:not(.b-full) > :not(.b-top, dialog) {

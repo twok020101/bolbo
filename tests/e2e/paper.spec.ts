@@ -114,8 +114,7 @@ for (const [width, height] of [
     await take(page);
     for (const name of [paper.remove(1), paper.more, paper.read]) {
       await button(page, name).scrollIntoViewIfNeeded();
-      // A page scrolls by whole pixels, so half a pixel can be left out.
-      await expect(button(page, name)).toBeInViewport({ ratio: 0.97 });
+      await expect(button(page, name)).toBeInViewport({ ratio: 0.99 });
     }
     await expect(page.getByLabel(paper.language)).toHaveValue('en');
   });

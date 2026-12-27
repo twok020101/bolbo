@@ -29,11 +29,16 @@ export function Paper() {
   const lang = useLang();
   const { paper } = words[lang];
   const input = useRef<HTMLInputElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [language, setLanguage] = useState<Language>(lang);
   const [note, setNote] = useState<string>();
   /** The page that is being read, counted from 1. */
   const [now, setNow] = useState(0);
+  // It stands above the photos, and they may have gone down past it.
+  useEffect(() => {
+    if (note) scroll.current?.scrollTo({ top: 0 });
+  }, [note]);
   const adding = useWork();
   const reading = useWork();
   const consent = usePhotoConsent();
@@ -98,14 +103,18 @@ export function Paper() {
 
   const take = () => input.current?.click();
   const isBusy = adding.busy || reading.busy;
+  const asking = <Prompt sub={note ? <span role="alert">{note}</span> : paper.how}>{paper.ask}</Prompt>;
   return (
     <section class="b-screen b-paper-pages">
       <Closer onClose={() => leave({ at: 'books' })} />
-      <Prompt sub={note ? <span role="alert">{note}</span> : paper.how}>{paper.ask}</Prompt>
       {reading.why ? (
-        <TryAgain why={reading.why} onAgain={start} />
+        <>
+          {asking}
+          <TryAgain why={reading.why} onAgain={start} />
+        </>
       ) : (
-        <div class="b-scroll">
+        <div class="b-scroll" ref={scroll}>
+          {asking}
           <Choice
             label={paper.language}
             options={languages}
