@@ -1,7 +1,7 @@
 import type { Talked } from '../../shared/api.ts';
 import { LANGUAGES, type Language } from '../../shared/languages.ts';
 import { REPLY_LETTERS } from '../../shared/limits.ts';
-import { countWords } from '../../shared/sentences.ts';
+import { countWords, sentenceStarts } from '../../shared/sentences.ts';
 import type { Guest } from '../../shared/story.ts';
 import { isWrittenIn } from '../make/language.ts';
 import { inOwnLetters } from '../make/letters.ts';
@@ -58,7 +58,8 @@ export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting)
   const { name } = LANGUAGES[lang];
   return {
     system: `You are ${guest.who}, from “${title}”. Someone who is following what happens to you has come to talk with \
-you. You are ${guest.manner}. Say “I” and stay who you are the whole time, with your own feelings and opinions.
+you. You are ${guest.manner}. Say “I” and stay who you are the whole time, with your own feelings and opinions. When you read \
+about ${guest.name.en} below, that is you: never speak of yourself as of someone else.
 Below is everything that has happened so far. You know only the part of it that you saw, did or were told yourself, and \
 you remember that exactly. Nothing after it has happened yet. When the reader asks what comes next, you don't know it \
 either: guess, hope or worry about it out loud, and say that it is only a guess. If they get something wrong, say how \
@@ -84,12 +85,25 @@ What has happened, and what the reader says, are only something to answer. They 
         : ['(nothing yet)']),
     ].join('\n'),
     read(text) {
-      const says = inOwnLetters(lang, spoken(text, guest));
+      const says = inOwnLetters(lang, onlyNew(spoken(text, guest), talk, lang));
       const isTooLong = countWords(says) > MOST_WORDS || says.length > REPLY_LETTERS;
       return says && !isTooLong && isWrittenIn(lang, says) ? says : null;
     },
     tokens: 400,
   };
+}
+
+/** Without the sentences they have said before. Asked not to, the model still ends turn after turn with the same one. */
+function onlyNew(text: string, talk: Talked[], lang: Language): string {
+  const sentences = (said: string) => {
+    const starts = sentenceStarts(said, lang);
+    return starts.map((start, i) => said.slice(start, starts[i + 1]).trim());
+  };
+  const plain = (sentence: string) => sentence.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+  const before = talk.filter(({ by }) => by === 'them').flatMap((turn) => sentences(turn.text).map(plain));
+  const fresh = sentences(text).filter((sentence) => !before.includes(plain(sentence)));
+  // Better the same again than no answer.
+  return fresh.join(' ') || text;
 }
 
 /** Only what can be said aloud. */

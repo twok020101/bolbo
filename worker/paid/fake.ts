@@ -111,7 +111,9 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
   if (!body.response_format) {
     const system = body.messages[0]?.content ?? '';
-    const lines = question.startsWith('THE PAGES') ? talked(system, question) : translated(system, question);
+    const lines = question.startsWith('WHAT HAS HAPPENED SO FAR')
+      ? talked(system, question)
+      : translated(system, question);
     return Response.json(completion(lines, 'stop'));
   }
   const { schema } = body.response_format.json_schema;
@@ -218,12 +220,12 @@ function translated(system: string, question: string): string {
 /** Someone from a book, who has little to say. */
 function talked(system: string, question: string): string {
   const language = system.match(/Speak (\w+)/)?.[1]?.toLowerCase() ?? '';
-  const last = question.match(/\nReader: (.*)$/)?.[1];
-  const line = !last
+  const turns = question.match(/^Reader: /gm)?.length ?? 0;
+  const line = !turns
     ? 'Hello, did you like it?'
     : system.includes('the last thing')
       ? 'Goodbye, read on!'
-      : 'Is that so? And then?';
+      : `Is that so? You have told me ${turns} things. And then?`;
   return language === 'english' ? line : madeUp(line, LETTERS[language] ?? '');
 }
 

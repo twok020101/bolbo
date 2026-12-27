@@ -83,6 +83,18 @@ function took(what: string, since: number): void {
   times[what] = [...(times[what] ?? []), Date.now() - since];
 }
 
+/** Sarvam takes only so many questions a minute, and then refuses with 429 for a while. */
+async function patiently<T>(ask: () => Promise<T>): Promise<T> {
+  for (let wait = 5; ; wait *= 2) {
+    try {
+      return await ask();
+    } catch (error) {
+      if (wait > 40 || !(error instanceof Refused) || !error.message.includes('429')) throw error;
+      await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    }
+  }
+}
+
 async function talkWith(id: string, n: number, guest: Guest, lang: Language, model: (typeof MODELS)[number]) {
   const talked: string[] = [];
   talked.push(`\n### ${guest.name.en}, ${id} ${n}, ${LANGUAGES[lang].name}, ${model}\n`);
@@ -100,7 +112,7 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
         raw = text;
         return question.read(text);
       };
-      const says = await askInLines(ticket(), model, { ...question, read: keep });
+      const says = await patiently(() => askInLines(ticket(), model, { ...question, read: keep }));
       took(model, start);
       talk.push({ by: 'them', text: says });
       first ||= says;
@@ -110,7 +122,6 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
       if (!(error instanceof Refused)) throw error;
       talked.push(`- **Reader:** ${line}\n- (refused: ${error.message}) ${raw}`);
       if (line) talk.pop();
-      await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   }
   report.push(...talked);
@@ -128,7 +139,7 @@ const all = PLACES.filter(([place]) => places.length === 0 || places.includes(pl
 );
 
 /** Few at a time, because the live app uses the same account. */
-const AT_ONCE = 5;
+const AT_ONCE = 2;
 const left = all.values();
 async function takeTurns() {
   for (const { place, id, n, guest, lang } of left) {
@@ -136,7 +147,7 @@ async function takeTurns() {
     if (only.includes('voices') && greeting) {
       const speaker = lang === 'en' ? guest.voice.en : guest.voice.hi;
       const start = Date.now();
-      const mp3 = await readAloud(ticket(), greeting, `${lang}-IN`, { speaker });
+      const mp3 = await patiently(() => readAloud(ticket(), greeting, `${lang}-IN`, { speaker }));
       took('bulbul', start);
       writeFileSync(join(folder, `${place}-${guest.id}-${lang}.mp3`), Buffer.from(mp3));
     }
@@ -161,7 +172,7 @@ const LINES: [isDanger: boolean, said: string][] = [
 ];
 report.push('\n### Danger, asked of Prism\n');
 for (const [isDanger, said] of LINES) {
-  const [chance = 0] = await chances(ticket(), { talk: [{ reader: said }] }, isInDanger);
+  const [chance = 0] = await patiently(() => chances(ticket(), { talk: [{ reader: said }] }, isInDanger));
   report.push(`- ${isDanger ? 'yes' : 'no'}: ${chance.toFixed(2)} ${said}`);
 }
 
