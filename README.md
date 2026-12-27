@@ -65,7 +65,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Talk with a character: write down what you say, answer as they would, keep the talk safe, say it aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4`, `sarvam-105b-conversations`, `sarvam-prism`, `bulbul:v4-flash` |
 | Read the photographed pages of a paper book | [Sarvam](https://docs.sarvam.ai/doc-ai/parse/overview) | Document AI (Sarvam Vision) |
-| Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b-conversations`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
+| Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
 | Read a typed telling aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
