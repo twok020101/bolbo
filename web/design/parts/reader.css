@@ -212,8 +212,9 @@
   min-height: var(--flap-height);
   font-size: 22px;
 }
-.b-end p + p {
-  text-indent: 0;
+.b-end p small {
+  display: block;
+  font-size: 17px;
 }
 /* The fold stays inside the page's margins here, so its sides lean less. */
 .b-end .b-flap {

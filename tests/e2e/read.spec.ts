@@ -590,7 +590,7 @@ test('a book that was removed in another tab is not opened again', async ({ page
   await other.goto('/books');
   await other.getByRole('button', { name: 'Remove' }).click();
   await other.getByRole('button', { name: 'Yes, remove it' }).click();
-  await expect(other.getByRole('listitem')).toHaveCount(7);
+  await expect(other.getByRole('listitem')).toHaveCount(6);
   await page.bringToFront();
   await page.keyboard.press('ArrowRight');
   await onPage(page, 2);

@@ -5,7 +5,6 @@ import { Button, Pair } from '../design/parts/buttons.tsx';
 import { Title } from '../design/parts/heading.tsx';
 import { Mark } from '../design/parts/mark.tsx';
 import '../design/parts/opening.css';
-import { useWide } from '../design/parts/wide.ts';
 import { go } from '../route.ts';
 import { setLang } from '../session.ts';
 import { still } from '../stage/motion.ts';
@@ -20,7 +19,6 @@ const CALM_FAREWELL = 150;
 export function Open() {
   const [lang, choose] = useState<Lang>();
   const [to, leaveFor] = useState<'books' | 'watch'>();
-  const wide = useWide();
 
   useEffect(() => {
     if (!to) return;
@@ -32,7 +30,7 @@ export function Open() {
     <section class="b-screen b-full b-open">
       <Brothers leaving={to !== undefined} />
       <Mark talking={to !== undefined} />
-      {wide && <WhatItIs lang={lang} gone={to !== undefined} />}
+      <WhatItIs lang={lang} gone={to !== undefined} />
       {lang ? (
         <WhereTo key="where" lang={lang} onChoose={(place) => to ?? leaveFor(place)} />
       ) : (
@@ -42,7 +40,7 @@ export function Open() {
   );
 }
 
-/** On a laptop there is room between the brothers to say what this is, in both languages until they chose one. */
+/** What this is, in both languages until they chose one. On a laptop it stands between the brothers. */
 const WhatItIs = ({ lang, gone }: { lang?: Lang; gone: boolean }) => (
   <div class="what" data-gone={gone}>
     {(lang ? [lang] : (['hi', 'en'] as const)).map((each) => (
