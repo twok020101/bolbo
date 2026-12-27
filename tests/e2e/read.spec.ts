@@ -4,7 +4,7 @@ import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
 import { Finger, isSeen, middleOf, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
-import { expect, type Page, test } from './test.ts';
+import { BOOKS, expect, type Page, test } from './test.ts';
 
 const { read: say, places, trouble, part } = words.en;
 
@@ -642,7 +642,7 @@ test('a book that was removed in another tab is not opened again', async ({ page
   await other.goto('/books');
   await other.getByRole('button', { name: 'Remove' }).click();
   await other.getByRole('button', { name: 'Yes, remove it' }).click();
-  await expect(other.getByRole('listitem')).toHaveCount(6);
+  await expect(other.getByRole('listitem')).toHaveCount(BOOKS - 1);
   await page.bringToFront();
   await page.keyboard.press('ArrowRight');
   await onPage(page, 2);

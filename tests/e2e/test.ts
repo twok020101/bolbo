@@ -1,6 +1,10 @@
+import { readdirSync } from 'node:fs';
 import { test as base } from '@playwright/test';
 
 export * from '@playwright/test';
+
+/** How many books we have. One of them lies open above the shelf until someone reads another. */
+export const BOOKS = readdirSync('stories').length;
 
 /** The address of a home that nobody else has. */
 export const newHome = () => `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 256)).join('.')}`;

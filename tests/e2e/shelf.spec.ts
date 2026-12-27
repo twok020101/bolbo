@@ -1,5 +1,5 @@
 import { makeEpub } from './made-up-book.ts';
-import { expect, type Page, test } from './test.ts';
+import { BOOKS, expect, type Page, test } from './test.ts';
 
 const LANGS = {
   hi: {
@@ -51,7 +51,7 @@ for (const lang of ['hi', 'en'] as const) {
       await page.setViewportSize(viewport);
       await openShelf(page, lang);
 
-      await expect(tiles(page)).toHaveCount(6);
+      await expect(tiles(page)).toHaveCount(BOOKS - 1);
       await expect(tiles(page).first().getByRole('button')).toHaveAccessibleName(text.first);
       await expect(page.getByRole('button', { name: text.whole })).toBeVisible();
       await expect(tiles(page).last().getByRole('button')).toHaveAccessibleName(text.longest);
@@ -111,7 +111,7 @@ test('a book of their own opens, stays when the app is opened again, and can be 
   await expect(page).toHaveURL('/books');
   await page.reload();
   await expect(page.locator('.b-now')).toContainText('My Own Book');
-  await expect(tiles(page)).toHaveCount(8);
+  await expect(tiles(page)).toHaveCount(BOOKS + 1);
   await tile(page, 'My Own Book').getByRole('button', { name: 'A Writer' }).click();
   await expect(page).toHaveURL(address);
   await page.getByRole('button', { name: 'Books' }).click();
@@ -119,14 +119,14 @@ test('a book of their own opens, stays when the app is opened again, and can be 
   await tile(page, 'My Own Book').getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByText('Remove “My Own Book”?')).toBeVisible();
   await page.getByRole('button', { name: 'Keep it' }).click();
-  await expect(tiles(page)).toHaveCount(8);
+  await expect(tiles(page)).toHaveCount(BOOKS + 1);
   await tile(page, 'My Own Book').getByRole('button', { name: 'Remove' }).click();
   await page.getByRole('button', { name: 'Yes, remove it' }).click();
-  await expect(tiles(page)).toHaveCount(6);
+  await expect(tiles(page)).toHaveCount(BOOKS - 1);
   await expect(page.getByRole('button', { name: 'Start here' })).toBeVisible();
 
   await page.goto('/books');
-  await expect(tiles(page)).toHaveCount(6);
+  await expect(tiles(page)).toHaveCount(BOOKS - 1);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('u_');
 });
 
@@ -136,7 +136,7 @@ test('a file that can’t be read says so, and the next one still opens', async 
   await expect(page.getByRole('alert')).toHaveText('This isn’t an EPUB. Choose another file.');
   await bring(page, makeEpub({ 'a.xhtml': '<img src="page.jpg" alt=""/>' }));
   await expect(page.getByRole('alert')).toHaveText('We found no words to read in it.');
-  await expect(tiles(page)).toHaveCount(6);
+  await expect(tiles(page)).toHaveCount(BOOKS - 1);
   await bring(page, mine());
   await expect(page).toHaveURL(/\/read\/u_/);
 });

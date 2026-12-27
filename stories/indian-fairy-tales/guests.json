@@ -56,7 +56,7 @@
     "picture": "p5-stand",
     "h": 49,
     "voice": {
-      "hi": "roopa_hi_narration",
+      "hi": "tanya_hi_narration",
       "en": "chandrika_en_stories"
     },
     "who": "Granny, the old woman to whom the Lambikin goes to get fat",
@@ -232,7 +232,7 @@
     "picture": "p27-stand",
     "h": 53,
     "voice": {
-      "hi": "roopa_hi_narration",
+      "hi": "tanya_hi_narration",
       "en": "chandrika_en_stories"
     },
     "who": "the Star, an old mother with three children: Sun, Moon and Wind",
