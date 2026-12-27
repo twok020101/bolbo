@@ -28,12 +28,13 @@ import {
   wordsToHear,
 } from '../prompts/book.ts';
 import { isThing } from './allowed.ts';
-import { isNarrator, namesIn, peopleIn, peopleOf, wordsFor } from './characters.ts';
+import { asNamed, isNarrator, namesIn, peopleIn, peopleOf, wordsFor } from './characters.ts';
 import { bare } from './keywords.ts';
 import { isWrittenIn } from './language.ts';
 import { piecesOf } from './pieces.ts';
 import { type Casting, stageOf } from './puppets.ts';
-import { beginningOf, keywordsFrom, questionFor, START } from './simpler.ts';
+import { questionFor } from './questions.ts';
+import { beginningOf, keywordsFrom, START } from './simpler.ts';
 
 /**
  * Makes the sections of a book tellable. These steps are given a way to ask 105B, so that the script on the owner's
@@ -202,11 +203,11 @@ export async function prepareSection(
   const cue: Cue = {
     last: lastOf(paragraphs),
     start: startFrom(invitation?.start_english, invitation?.start_hindi) ?? START,
-    question: questionFrom(invitation?.question_english, invitation?.question_hindi) ?? questionFor(n),
+    question: questionFor(n, invitation?.about),
     names: namesFor(here, text, people),
     scenes: scenes.map(({ id, when }, i): SceneWords => ({ id, when, keywords: keywords[i] ?? [] })),
   };
-  return { cue, stage: stageOf(castings, (person) => wordsFor(person, here), people) };
+  return { cue, stage: stageOf(castings, (person) => wordsFor(person, here), here, people) };
 }
 
 type Scene = { id: string; when: string; casting: Casting };
@@ -217,9 +218,8 @@ const LONGEST_WHEN = 40;
 function sceneOf(id: string, piece: string, said: Happening | undefined, people: Person[]): Scene {
   const when = said?.when.replace(/\s+/g, ' ').trim() ?? '';
   const isGood = when !== '' && isWrittenIn('en', when) && countWords(when) <= LONGEST_WHEN;
-  const [first, second] = [said?.first, said?.second].flatMap(
-    (who) => people.find((one) => one.id === who) ?? [],
-  );
+  const chosen = [said?.first, said?.second].flatMap((who) => people.find((one) => one.id === who) ?? []);
+  const [first, second] = asNamed(when, [...new Set(chosen)], people);
   const thing = said?.thing_in_english.trim().toLowerCase() ?? 'none';
   return {
     id,
@@ -227,7 +227,7 @@ function sceneOf(id: string, piece: string, said: Happening | undefined, people:
     casting: {
       scene: id,
       first,
-      second: second?.id === first?.id ? undefined : second,
+      second,
       doing: said?.doing ?? 'waits',
       thing: thing !== 'none' && isThing(thing) ? { name: thing, words: thing.split(/[ -]/) } : undefined,
     },
@@ -280,43 +280,22 @@ export function lastOf(paragraphs: string[][]): Both {
 }
 
 const LONGEST_START = 14;
-const LONGEST_QUESTION = 20;
 
-/** Both, or neither: it is one line in two languages. */
-function both(en = '', hi = '', mostWords: number): Both | undefined {
-  const clean = (text: string) =>
+/** One line in two languages, or none. It ends in “…”, so that people go on from there. */
+function startFrom(en = '', hi = ''): Both | undefined {
+  const [english, hindi] = [en, hi].map((text) =>
     text
       .normalize('NFC')
       .replace(/\s*[–—]\s*/g, ', ')
       .replaceAll("'", '’')
       .replaceAll('"', '')
       .replace(/\s+/g, ' ')
-      .trim();
-  const line = { en: clean(en), hi: clean(hi) };
-  const isGood = isWrittenIn('en', line.en) && isWrittenIn('hi', line.hi);
-  return isGood && Object.values(line).every((text) => text && countWords(text) <= mostWords)
-    ? line
-    : undefined;
-}
-
-/** It ends in “…”, so that people go on from there. */
-function startFrom(en?: string, hi?: string): Both | undefined {
-  const start = both(en, hi, LONGEST_START);
-  const open = (text: string) => `${text.replace(/[\s.…।,]+$/, '')}…`;
-  return start && { en: open(start.en), hi: open(start.hi) };
-}
-
-/** Asks for a person, who can't be drawn. कौन-सी is fine: it asks for a thing. */
-const ASKS_FOR_PERSON = /^who\b|\bwhom?\b|(?:^|\s)(?:किसने|किसको|किसे|किसके|कौन(?![- ]?(?:सा|सी|से)(?:\s|$)))/i;
-
-/** Not तुम: a grandparent may be asked. */
-const IS_POLITE = /(?:^|\s)आप/;
-
-function questionFrom(en?: string, hi?: string): Both | undefined {
-  const question = both(en, hi, LONGEST_QUESTION);
-  if (!question || !IS_POLITE.test(question.hi)) return;
-  const isGood = (text: string) => text.endsWith('?') && !ASKS_FOR_PERSON.test(text);
-  return Object.values(question).every(isGood) ? question : undefined;
+      .replace(/[\s.…।,]+$/, '')
+      .trim(),
+  ) as [string, string];
+  const isGood = isWrittenIn('en', english) && isWrittenIn('hi', hindi);
+  const isShort = [english, hindi].every((text) => text && countWords(text) <= LONGEST_START);
+  return isGood && isShort ? { en: `${english}…`, hi: `${hindi}…` } : undefined;
 }
 
 const MOST_NAMES = 10;

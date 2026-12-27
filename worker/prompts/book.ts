@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { SHAPES, type Shape } from '../../shared/story.ts';
+import { type Lang, SHAPES, type Shape } from '../../shared/story.ts';
+import { ABOUT } from '../make/questions.ts';
 import { isItHarmful, type Question } from '../prompts.ts';
 
 /**
@@ -101,17 +102,23 @@ ${ONLY_A_BOOK}`,
 
 const Found = z.strictObject({
   name_in_the_text: z.string(),
-  english: z.string(),
+  other_name: z.string(),
   looks_in_english: z.string(),
   shape: z.enum(SHAPES),
 });
 export type Found = z.infer<typeof Found>;
 
-/** Who is in this chapter? For a text without capitals, such as Hindi. */
-export const whoIsHere = (pieces: string[]): Question<{ people: Found[] }> => ({
+const NAMES = {
+  hi: `- name_in_the_text: what the story calls them, copied exactly, one to three words. For someone who tells the story themselves: मैं
+- other_name: that name in Latin letters, as it sounds. For मैं: narrator`,
+  en: `- name_in_the_text: what the story calls them, copied exactly, one to three words, like: old woman, jackal, Brahman
+- other_name: what a Hindi book would call them, in Devanagari. A name as it sounds, but words by their meaning (old woman = बुढ़िया, jackal = गीदड़)`,
+};
+
+/** Who is in this chapter? For a text without capitals, such as Hindi, and for people without names. */
+export const whoIsHere = (pieces: string[], lang: Lang): Question<{ people: Found[] }> => ({
   system: `Below is the beginning of a story. List who matters in it, the most important first, one to four of them. Only those who are there and do something, not those who are only spoken of.
-- name_in_the_text: what the story calls them, copied exactly, one to three words. For someone who tells the story themselves: मैं
-- english: that name in Latin letters, as it sounds. For मैं: narrator
+${NAMES[lang]}
 - looks_in_english: clothes with colours and hair, or fur and size, 5 to 14 words, fitting the time and place. Never a real person's face
 - shape: what a puppet of them would be. A human is boy, girl, man, woman, old_man or old_woman, by age. animal and bird are only for real beasts, being only for ghosts and magic things
 ${ONLY_A_BOOK}`,
@@ -259,22 +266,19 @@ const inOrder = (scenes: Scene[]) => Object.fromEntries(scenes.map(({ id, when }
 const Invitation = z.strictObject({
   start_english: z.string(),
   start_hindi: z.string(),
-  about: z.string(),
-  question_english: z.string(),
-  question_hindi: z.string(),
+  about: z.enum(ABOUT),
 });
 export type Invitation = z.infer<typeof Invitation>;
 
-/** How could a telling begin, and what do we ask the teller? */
+/** How could a telling begin, and what is this part about? The question to the teller follows from that. */
 export const howToInvite = (scenes: Scene[]): Question<Invitation> => ({
   system: `Someone has just read this part of a book and will retell it aloud to a friend.
 - start: the first few words of the telling, 4 to 9 words, as a friend would begin, ending in “…”. It only sets the scene and gives nothing away. Like “So there's this boy, and his elder brother…” or “तो एक लड़का था, और उसके बड़े भाई…”
-- about: what this part is about for anyone, in 2 to 5 English words, like: being bored, breaking a promise, a strict elder
-- question: asks the teller for one small memory of their own about that, something nearly everyone has lived, at home, at school or on the way. The answer has to be a thing that can be drawn: an object, a food, an animal or a place, never a person. At most 14 words. It does not mention the book. Like “What did you do when you should have been studying?”. Do not copy it. In Hindi, say आप
+- about: which of these is closest to what someone lives through in this part: ${ABOUT.join(', ')}. Choose what stands out in this part, not what is true of the whole book. home_and_everyday_life only when nothing else fits
 ${ONLY_A_BOOK}`,
   said: inOrder(scenes),
   answer: Invitation,
-  tokens: 300,
+  tokens: 160,
 });
 
 const WordsToHear = z.strictObject({ english: z.string(), hindi: z.string(), hindi_in_latin: z.string() });

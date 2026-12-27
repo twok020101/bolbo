@@ -75,6 +75,9 @@ const DO: Record<Doing, [Way, Way]> = {
 
 /** On the floor, in percent of the stage. */
 const FLOOR = 18;
+/** Someone who faces the first, as far to the right as the widest man fits. */
+const RIGHT = 60;
+const RIGHT_ANIMAL = 55;
 
 /**
  * How far from the left each of them stands, and how tall the thing is. On a phone, one as wide as tall just fits. An
@@ -82,9 +85,9 @@ const FLOOR = 18;
  */
 function placesFor({ first, second, thing }: Casting) {
   if (first && second) {
-    if (second.shape === 'animal') return { first: 2, second: 55, thing: 29, tall: 13 };
-    if (first.shape === 'animal') return { first: 2, second: 66, thing: 44, tall: 12 };
-    return thing ? { first: 2, second: 66, thing: 40, tall: 16 } : { first: 4, second: 62 };
+    if (second.shape === 'animal') return { first: 2, second: RIGHT_ANIMAL, thing: 29, tall: 13 };
+    if (first.shape === 'animal') return { first: 2, second: RIGHT, thing: 42, tall: 12 };
+    return thing ? { first: 2, second: RIGHT, thing: 37, tall: 16 } : { first: 4, second: RIGHT };
   }
   if (first) return thing ? { first: 10, thing: 52, tall: 24 } : { first: 30 };
   return { thing: 30, tall: 36 };
@@ -137,10 +140,14 @@ const other = (person: Person, x: number, picture: string, names: string[]): Act
   idle: ['look', 'nod'],
 });
 
-/** `namesOf` are the words that mean only this person. `everyone` is in the whole book, in the order they were met. */
+/**
+ * `namesOf` are the words that mean only this person. `here` are those who come up in the section, and `everyone` is in
+ * the whole book, in the order they were met.
+ */
 export function stageOf(
   castings: Casting[],
   namesOf: (person: Person) => string[],
+  here: Person[],
   everyone: Person[],
 ): Stage {
   const pictureOf = dressed(everyone);
@@ -158,7 +165,7 @@ export function stageOf(
     const people = [
       ...(first ? [leader(first, places.first ?? 30, doing)] : []),
       ...(first && second
-        ? [other(second, places.second ?? 62, pictureOf(second, 'stand'), namesOf(second))]
+        ? [other(second, places.second ?? RIGHT, pictureOf(second, 'stand'), namesOf(second))]
         : []),
     ];
     if (!thing) return people;
@@ -182,6 +189,14 @@ export function stageOf(
   const hint = castings.find(({ thing }) => thing)?.thing;
   return {
     scenes: Object.fromEntries(castings.map((casting) => [casting.scene, actorsIn(casting)])),
+    cast: here.map((person) =>
+      other(
+        person,
+        person.shape === 'animal' ? RIGHT_ANIMAL : RIGHT,
+        pictureOf(person, 'stand'),
+        namesOf(person),
+      ),
+    ),
     answer: listener ? [leader(listener, 4, 'talks')] : [],
     hint: hint ? pictureOfThing(hint.name) : '',
     art: {},

@@ -6,7 +6,8 @@ import { CONSENT } from '../../shared/consent.ts';
 import { EMPTY_STAGE } from '../../shared/story.ts';
 import { BLOCK_LETTERS } from '../../shared/upload.ts';
 import { readBookFile } from '../../worker/files.ts';
-import { questionFor, START } from '../../worker/make/simpler.ts';
+import { questionFor } from '../../worker/make/questions.ts';
+import { START } from '../../worker/make/simpler.ts';
 import { trouble } from '../../worker/paid/fake.ts';
 import { NEW_BOOK, newId, sendChapter, share, start, TEXT, tell, upload } from './an-upload.ts';
 import { Browser, joinFamily, person } from './helpers.ts';
@@ -58,7 +59,7 @@ describe('a section that its owner wants to tell', () => {
     expect(ready).toMatchObject({
       tellable: true,
       start: { en: 'So there was this house…', hi: 'तो एक घर था…' },
-      question: { en: 'What did you always carry in your pocket?' },
+      question: questionFor(102, 'a_puzzle_or_clue'),
       stage: { hint: 'thing-old-lamp' },
       onlyFamily: false,
     });
@@ -78,7 +79,8 @@ describe('a section that its owner wants to tell', () => {
     const each = (n: number) => [`check-${n}`, `said-invite-${n}`, `said-scenes-${n}`, `said-words-${n}`];
     const once = (steps: string[]) =>
       steps.map((step) => (step.startsWith('check') ? step : `${step}:sarvam-105b`));
-    expect(await stepsOf(book)).toEqual(once([...each(101), 'said-kind', 'said-people-1']).toSorted());
+    const ofBook = ['said-kind', 'said-others-1', 'said-people-1'];
+    expect(await stepsOf(book)).toEqual(once([...each(101), ...ofBook]).toSorted());
     const cost = (await spent('sarvam:uploads')) ?? 0;
     expect(cost).toBeGreaterThan(0);
     expect(cost).toBeLessThan(40);
@@ -86,9 +88,7 @@ describe('a section that its owner wants to tell', () => {
     expect(await makeReady(owner, book, 101)).toEqual(ready[0]);
     expect(await spent('sarvam:uploads')).toBe(cost);
     await makeReady(owner, book, 102);
-    expect(await stepsOf(book)).toEqual(
-      once([...each(101), ...each(102), 'said-kind', 'said-people-1']).toSorted(),
-    );
+    expect(await stepsOf(book)).toEqual(once([...each(101), ...each(102), ...ofBook]).toSorted());
     expect([await spent('sarvam:public'), await spent('sarvam:translation')]).toEqual([0, 0]);
   });
 
@@ -207,8 +207,11 @@ describe('what is not for telling', () => {
     for (const n of [101, 201])
       expect(await makeReady(owner, book, n)).toEqual({ tellable: false, all: true });
     expect(await begin(owner, book, 101)).toBe(400);
+    // Who is in a chapter was asked beside the kind of the book, as someone was waiting.
     expect((await stepsOf(book)).filter((step) => step.startsWith('said'))).toEqual([
       'said-kind:sarvam-105b',
+      'said-others-1:sarvam-105b',
+      'said-others-2:sarvam-105b',
     ]);
   });
 
