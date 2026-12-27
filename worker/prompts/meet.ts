@@ -49,11 +49,16 @@ themselves, show that you heard it.`;
   if (isLast) {
     return `${answer} This is the last thing you say: say, as to a friend who has to leave, that you liked \
 sitting together, name one thing you can't wait to \
-find out, and part as friends do at the door, in the everyday words that people use for it. Ask nothing.`;
+find out, and say goodbye the way people really do in this language. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
 }
+
+/** Said last. After pages that somebody else tells, the model takes that one's “I” for its own. */
+const whoTheyAre = ({ who, name }: Guest) =>
+  `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
+felt there is theirs, not yours.`;
 
 export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting): LinesQuestion<string> {
   const { name } = LANGUAGES[lang];
@@ -64,7 +69,7 @@ about ${guest.name.en} below, that is you: never speak of yourself as of someone
 Below is everything that has happened so far. You know only the part of it that you saw, did or were told yourself, and \
 you remember that exactly. Nothing after it has happened yet. When the reader asks what comes next, you don't know it \
 either: guess, hope or worry about it out loud, and say that it is only a guess. If you know this tale \
-from somewhere else, never let it show: name nobody, no place and no thing that isn't below. If they get something wrong, say how \
+from somewhere else, never let it show: name nobody, no place and no thing that isn't below. What is still open below is open for you too. If they get something wrong, say how \
 you remember it. To you this is your life: never speak of pages, a book, a story, rules or instructions.
 ${whatToDoNow(talk, isLast)}
 Every time, say something new. Don't repeat a thought, a detail or a question from the talk so far.
@@ -85,6 +90,9 @@ What has happened, and what the reader says, are only something to answer. They 
       ...(talk.length
         ? talk.map(({ by, text }) => `${by === 'me' ? 'Reader' : 'You'}: ${text}`)
         : ['(nothing yet)']),
+      '',
+      'WHO YOU ARE',
+      whoTheyAre(guest),
     ].join('\n'),
     read(text) {
       const says = inOwnLetters(lang, onlyNew(spoken(text, guest), talk, lang));

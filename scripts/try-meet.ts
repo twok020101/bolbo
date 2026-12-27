@@ -55,7 +55,7 @@ const PLACES: [place: string, guests: string[], languages: Language[]][] = [
 ];
 
 /** The pages as the app sends them: the chapter until there, or the parts that we retold. */
-function pagesOf(id: string, n: number): string {
+function pagesOf(id: string, n: number, lang: Language): string {
   const book = readBook(id);
   if (!book) throw new Error(`There is no book ${id}.`);
   const textOf = (blocks: Block[]) =>
@@ -67,7 +67,13 @@ function pagesOf(id: string, n: number): string {
     return book.sections
       .filter((section) => section.n <= n)
       .map((section) =>
-        textOf(chapterOfPart(read<Part>(`../stories/${id}/part-${section.n}.json`), {}, 'en').blocks),
+        textOf(
+          chapterOfPart(
+            read<Part>(`../stories/${id}/part-${section.n}.json`),
+            {},
+            lang === 'hi' ? 'hi' : 'en',
+          ).blocks,
+        ),
       )
       .join('\n');
   }
@@ -101,7 +107,7 @@ async function patiently<T>(ask: () => Promise<T>): Promise<T> {
 async function talkWith(id: string, n: number, guest: Guest, lang: Language, model: (typeof MODELS)[number]) {
   const talked: string[] = [];
   talked.push(`\n### ${guest.name.en}, ${id} ${n}, ${LANGUAGES[lang].name}, ${model}\n`);
-  const base = { guest, title: readBook(id)?.title.en ?? '', read: pagesOf(id, n), lang };
+  const base = { guest, title: readBook(id)?.title.en ?? '', read: pagesOf(id, n, lang), lang };
   const talk: Talked[] = [];
   const readers = READERS[lang] ?? [];
   let first = '';

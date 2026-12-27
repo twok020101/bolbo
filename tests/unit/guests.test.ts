@@ -48,6 +48,11 @@ describe('what someone from a book says', () => {
     expect(said).toContain(`Reader: ${order}`);
   });
 
+  it('hears last who they are, because somebody else may tell the pages', () => {
+    const { said } = ask([them('Hello.'), me('Hello!')]);
+    expect(said.indexOf('You are Alice, a girl of seven')).toBeGreaterThan(said.indexOf('Reader: Hello!'));
+  });
+
   it('asks a question only on some turns, and none at the end', () => {
     const turn = (n: number) =>
       ask(Array.from({ length: n * 2 }, (_, i) => (i % 2 ? me('Yes.') : them('Well.')))).system;

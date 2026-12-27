@@ -232,8 +232,11 @@
     flex: 1 0 100%;
   }
   .b-end > :is(.b-flap, .b-btn) {
-    flex: 1 0 40%;
+    flex: 1 0 28%;
     width: auto;
+    padding-inline: 8px;
+    font-size: 18px;
+    line-height: 1.3;
   }
 }
 /* Large text, and the browser's own bars: a button that doesn't fit any more gets the next page to itself. */
