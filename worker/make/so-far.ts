@@ -26,8 +26,8 @@ import { askAbout, check, kindOf, startOf } from './tellable.ts';
  * anything away. Everyone who stopped at the same paragraph gets the same.
  */
 
-/** Tried on both: 105B mixed up fewer people in English, and the one for talks wrote better in other languages. */
-const tellersIn = (lang: Language) => (lang === 'en' ? MODELS : MODELS.toReversed());
+/** Tried on both: 105B mixed up fewer people in English and Hindi. The one for talks wrote better in the others. */
+const tellersIn = (lang: Language) => (lang === 'en' || lang === 'hi' ? MODELS : MODELS.toReversed());
 
 /** Raised when the question changes. */
 const EDITION = 1;

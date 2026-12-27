@@ -64,7 +64,8 @@ sentences, each of 15 words at most:
 - line_1: what someone did or wanted at the beginning. ${byI ? 'Its first word is “I” or a name' : 'Its first word is their name'}.
 - line_2: the most important thing that happened after that.
 - line_3: what went wrong or changed in the last part of what they read.
-- line_4: how things stand in the last lines. It begins with the word for “now” and names whom it is about.
+- line_4: how things stand in the last lines. Its first word is the word for “now”, and then comes the name of someone \
+and what that person does.
 ${byI ? 'Someone in the book tells the story as “I”. Tell it from their side, and say “I” for them as well.' : 'Nobody in the book tells the story, so never say “I”.'} \
 Never say “you”.
 Be exact about who did what to whom. Leave out what you are not sure of, and everything small.
