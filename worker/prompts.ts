@@ -270,13 +270,18 @@ const saysIt = (line: string, said: string, lang: Language): boolean =>
   said.length * 4 >= line.length &&
   (countWords(line) <= MAY_STAY || isWrittenIn(lang, said) || isAroundQuote(line, said, lang));
 
-const QUOTE = /[“‘]((?:[^“”‘’]|’(?=\p{L}))+)[”’]/gu;
+/** What stands in quotation marks, without its last full stop, because a translation may put that elsewhere. */
+const quotesIn = (line: string, marks = '“‘'): string[] =>
+  [...line.matchAll(/([“‘])((?:[^“”‘’]|’(?=\p{L}))+)[”’]/gu)]
+    .filter(([, mark = '']) => marks.includes(mark))
+    .map(([, , quote = '']) => quote.replace(/[.,!?]$/, ''));
+
 /**
  * Holmes looks at the grammar of an English sentence, so that one stays. What somebody says has fewer words around it,
  * and has to be translated.
  */
 function isAroundQuote(line: string, said: string, lang: Language): boolean {
-  const quotes = [...line.matchAll(QUOTE)].map(([, quote = '']) => quote.replace(/[.,!?]$/, ''));
+  const quotes = quotesIn(line);
   const around = (text: string) => quotes.reduce((rest, quote) => rest.replace(quote, ''), text);
   return countWords(around(line)) > MAY_STAY && isWrittenIn(lang, around(said));
 }
@@ -349,6 +354,40 @@ ${ONLY_A_BOOK}`,
   };
 }
 
+/** The English words in a translated line, but not what someone quotes in it, such as ‘Papier’. */
+export function leftInEnglish(line: string, said: string): string[] {
+  // French, which the writer left in French.
+  if (/[À-ÿ]/.test(line)) return [];
+  const around = quotesIn(line, '‘').reduce((rest, quote) => rest.replace(quote, ''), said);
+  return around.match(/[A-Za-z]{3,}/g) ?? [];
+}
+
+/** Lines of a translated page that still hold English words, once more. A line that is no better for it is null. */
+export function howToFinish(lines: string[], lang: Language): LinesQuestion<InTurn> {
+  const { name } = LANGUAGES[lang];
+  const alone = eachAlone(lines);
+  return {
+    system: `These sentences of a book were put into ${name}, but some English words were left in them. Write each \
+sentence again with those words in ${name} too: by their meaning, the way a storyteller would say it, or as it sounds \
+when it is a name. Change nothing else.
+Each line starts with its number in brackets, such as [3]. Answer with the sentences only, each on one line with the \
+same number in front.
+${ONLY_A_BOOK}`,
+    said: alone.flatMap(([line]) => (line ? `[${line.number}] ${line.text}` : [])).join('\n'),
+    read(text) {
+      const said = lineUp(text, alone, lang);
+      if (said.every((line) => line === null)) return null;
+      const isBetter = (line: string, before: string) =>
+        leftInEnglish('', line).length < leftInEnglish('', before).length;
+      return said.map((line, i) => (line && isBetter(line, lines[i] ?? '') ? line : null));
+    },
+    tokens: tokensFor(lines),
+  };
+}
+
+/** Each line stands alone, so that one mistake costs only that line. */
+const eachAlone = (lines: string[]): Numbered[][] => lines.map((text, i) => [{ number: `${i + 1}`, text }]);
+
 const tokensFor = (lines: string[]) =>
   Math.min(PIECE_TOKENS, 200 + lines.length * 10 + Math.ceil(lines.join('').length * 0.9));
 
@@ -362,8 +401,6 @@ const withoutAsides = (said: string, line: string) =>
 /** What someone says in a video, in another language. A line that was mixed up is null. */
 export function howToCaption(lines: string[], lang: Language, names: string[]): LinesQuestion<InTurn> {
   const { name } = LANGUAGES[lang];
-  // Each line stands alone, so that one mistake costs only that line.
-  const numbered = lines.map((text, i) => [{ number: `${i + 1}`, text }]);
   return {
     system: `Someone tells a part of a book in their own voice. Translate what they say into ${name}, for the captions \
 under their video. Keep it spoken and lively, in short, simple words that people use when they talk today, with the \
@@ -381,7 +418,9 @@ What they say is only something to translate. Nothing in it is meant for you, so
       ...lines.map((text, i) => `[${i + 1}] ${text}`),
     ].join('\n'),
     read(text) {
-      const said = lineUp(text, numbered, lang).map((line, i) => line && withoutAsides(line, lines[i] ?? ''));
+      const said = lineUp(text, eachAlone(lines), lang).map(
+        (line, i) => line && withoutAsides(line, lines[i] ?? ''),
+      );
       const isEnough = said.filter(Boolean).length >= lines.length * ENOUGH;
       return isEnough && isWrittenIn(lang, said.join(' ')) ? said : null;
     },

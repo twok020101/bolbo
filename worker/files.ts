@@ -86,6 +86,8 @@ export async function writeJsonOnce<K extends keyof Json & string>(
 type BookJson = {
   /** One piece of a page in another language, line by line. Null where the model mixed them up. */
   [piece: `page-${string}`]: InTurn;
+  /** Its lines that still held English words, once more. Null where that didn't help. */
+  [rest: `rest-${string}`]: InTurn;
   /** What a word means in one sentence. */
   [meaning: `word-${string}`]: string;
 

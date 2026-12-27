@@ -3,8 +3,8 @@ import type { Language } from '../../shared/languages.ts';
 import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { type BookWork, PRICE } from '../paid/index.ts';
-import { type BookLine, howToSayIt, type InTurn } from '../prompts.ts';
-import { Refused } from '../refused.ts';
+import { type BookLine, howToFinish, howToSayIt, type InTurn, leftInEnglish } from '../prompts.ts';
+import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { hasWords, LINE, linesBefore, linesOf, piecesOf } from './lines.ts';
@@ -43,6 +43,7 @@ export async function translateSection(
       if (!(error instanceof Refused)) throw error;
       refusals.push(error);
     }
+    if (lang !== 'en') await finish(work, piece, said, lang);
   });
   const refusal = refusals.find(({ why }) => why === 'full') ?? refusals[0];
   if (refusal && said.size === 0) throw refusal;
@@ -84,6 +85,32 @@ async function translatePiece(
     (answer) => saveBookFile(MEDIA, book.id, name, answer),
     PRICE.translate,
   );
+}
+
+/** Asks once more about the lines that still hold English words. A page is good without this, so it may fail. */
+async function finish(
+  work: BookWork,
+  piece: BookLine[],
+  said: Map<BookLine, string>,
+  lang: Language,
+): Promise<void> {
+  const { MEDIA } = work.env;
+  const rest = piece.filter((line) => leftInEnglish(line.text, said.get(line) ?? '').length > 0);
+  if (rest.length === 0) return;
+  const question = howToFinish(
+    rest.map((line) => said.get(line) ?? ''),
+    lang,
+  );
+  const name = `rest-${lang}-${await hashed(question.system + question.said)}` as const;
+  const better = await askInTurn(
+    work,
+    name,
+    question,
+    () => readBookFile(MEDIA, work.book, name),
+    (answer) => saveBookFile(MEDIA, work.book, name, answer),
+    PRICE.translate,
+  ).catch(orNull);
+  for (const [i, line] of rest.entries()) if (better?.[i]) said.set(line, better[i]);
 }
 
 /** Runs through a list, with a few of them at the same time. */

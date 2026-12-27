@@ -4,7 +4,9 @@ import cast from '../../stories/bade-bhai-sahab/cast.json';
 import part from '../../stories/bade-bhai-sahab/part-1.json';
 import {
   howToCaption,
+  howToFinish,
   howToSayIt,
+  leftInEnglish,
   newLookOf,
   type Seen,
   whatItMeans,
@@ -157,6 +159,24 @@ describe('a book', () => {
     expect(readAs(`Do you note the peculiar construction of the sentence—‘${quote}’`, asked)).toBe(asked);
     // Here what she says was left out of the translation.
     expect(readAs(`“${quote}” said Alice to her sister.`, `"${quote}" ऐलिस ने अपनी बहन से कहा।`)).toBeNull();
+  });
+
+  it('is asked about once more where English words were left, but not for a quotation or a French line', () => {
+    expect(leftInEnglish('He read aloud.', 'उसने aloud पढ़ा।')).toEqual(['aloud']);
+    expect(leftInEnglish('The ‘P,’ of course, stands for ‘Papier.’', "'P' यानी 'Papier'।")).toEqual([]);
+    expect(leftInEnglish('Où est ma chatte?', 'Où est ma chatte?')).toEqual([]);
+
+    const lines = ['उसने aloud पढ़ा।', 'वे Latitude और Longitude थे।', 'वह Antipathies बोली।'];
+    const { system, said, read } = howToFinish(lines, 'hi');
+    expect(system).toContain('put into Hindi');
+    expect(said).toBe(lines.map((line, i) => `[${i + 1}] ${line}`).join('\n'));
+    const better = ['उसने ज़ोर से पढ़ा।', 'वे अक्षांश और देशांतर थे।'];
+    // The last one came back as it was, so there is nothing to put in its place.
+    expect(read([...better, lines[2]].map((line, i) => `[${i + 1}] ${line}`).join('\n'))).toEqual([
+      ...better,
+      null,
+    ]);
+    expect(read('I can’t do that.')).toBeNull();
   });
 
   it('never begins with the word that makes 105B copy the page', () => {
