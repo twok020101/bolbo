@@ -66,7 +66,7 @@ export async function makeTelling(
     ...film,
     answerAt,
     look: telling.reply_to ? undefined : look,
-    thing: named.said ? { said: named.said, state: 'drawing' } : undefined,
+    thing: named.said ? { ...named, state: 'drawing' } : undefined,
   });
 }
 

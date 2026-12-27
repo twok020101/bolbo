@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 220" width="190" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Swing</title>
+  <path d="M14 14H176" stroke="#24100a" stroke-width="20"/>
+  <path d="M14 14H176" stroke="#95501f" stroke-width="9"/>
+  <path d="M52 20V172M138 20V172" stroke-width="7"/>
+  <path d="M30 170H160V192H30Z" fill="#cf9350"/>
+  <path d="M42 170V192M148 170V192" stroke-width="5"/>
+</svg>

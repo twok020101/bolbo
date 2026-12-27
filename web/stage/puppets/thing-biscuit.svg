@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Biscuit</title>
+  <path d="M90 10 106 18 124 14 134 30 152 34 152 52 168 64 162 82 172 98 158 110 158 130 140 136 132 154 114 152 100 166 84 156 66 162 54 146 36 144 34 126 18 114 24 96 12 80 26 66 24 48 42 42 50 24 68 28Z" fill="#cf9350"/>
+  <circle cx="66" cy="66" r="9" fill="#5c2c14" stroke="none"/>
+  <circle cx="114" cy="62" r="9" fill="#5c2c14" stroke="none"/>
+  <circle cx="90" cy="92" r="9" fill="#5c2c14" stroke="none"/>
+  <circle cx="58" cy="112" r="9" fill="#5c2c14" stroke="none"/>
+  <circle cx="122" cy="112" r="9" fill="#5c2c14" stroke="none"/>
+  <circle cx="90" cy="134" r="8" fill="#5c2c14" stroke="none"/>
+</svg>

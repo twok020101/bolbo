@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Aeroplane</title>
+  <path d="M12 40 38 34 62 76H30Z" fill="#c62a1e"/>
+  <path d="M20 72Q100 60 172 70 208 78 210 94T172 114Q90 120 40 106 18 98 20 72Z" fill="#fffaf0"/>
+  <path d="M96 92 60 156 88 160 142 98Z" fill="#c62a1e"/>
+  <path d="M100 66 84 16 108 12 142 68Z" fill="#c62a1e"/>
+  <path d="M168 72Q186 74 196 84H164Z" fill="#bcdde0" stroke-width="5"/>
+  <path d="M66 86H76M90 86H100M114 86H124M138 86H148" stroke="#2f5fa5" stroke-width="10"/>
+</svg>

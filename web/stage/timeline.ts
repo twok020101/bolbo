@@ -81,6 +81,12 @@ function takesOf({ words, lines }: Telling, stage: Stage): Take[] {
     if (before?.id === id && lasts(before.from, to) <= TAKE) before.to = to;
     else takes.push({ id, from, to });
   }
+  // Nobody stays for an empty stage, so whoever comes first is there from the start.
+  const [opening, next] = takes;
+  if (opening?.id === TELLER && next && next.id !== ANSWER) {
+    opening.id = next.id;
+    if (lasts(opening.from, next.to) <= TAKE) takes.splice(0, 2, { ...opening, to: next.to });
+  }
   return takes;
 }
 

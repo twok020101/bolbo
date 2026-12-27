@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 160" width="210" height="160" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pillow</title>
+  <path d="M14 14Q34 24 105 18T196 14Q204 30 194 78T196 146Q176 138 105 142T14 146Q6 130 16 78T14 14Z" fill="#fffaf0"/>
+  <path d="M196 14Q204 30 194 78T196 146Q176 138 105 142T14 146Q120 136 158 104T196 14Z" fill="#f7e6bf" stroke="none"/>
+  <path d="M14 14Q34 24 105 18T196 14Q204 30 194 78T196 146Q176 138 105 142T14 146Q6 130 16 78T14 14Z"/>
+  <path d="M36 38 58 52M174 38 152 52M36 122 56 110M174 122 154 110" stroke-width="5"/>
+  <path d="M105 58 122 80 105 102 88 80Z" fill="#c62a1e" stroke-width="5"/>
+  <path d="M62 66 76 80 62 94M148 66 134 80 148 94" stroke="#c62a1e" stroke-width="6"/>
+</svg>

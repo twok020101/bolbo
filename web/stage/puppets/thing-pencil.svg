@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pencil</title>
+  <path d="M150 14 186 50 66 170 12 188 30 134Z" fill="#f6c445"/>
+  <path d="M168 32 48 152 66 170 186 50Z" fill="#e2701c" stroke="none"/>
+  <path d="M150 14 186 50 66 170 12 188 30 134Z"/>
+  <path d="M130 34 150 14Q158 6 168 14L186 32Q194 42 186 50L166 70Z" fill="#f59bb2"/>
+  <path d="M130 34 166 70M120 44 156 80" stroke-width="7"/>
+  <path d="M30 134 66 170 12 188Z" fill="#f7e6bf"/>
+  <path d="M24 164 36 176 12 188Z" fill="#2b2226" stroke-width="5"/>
+</svg>

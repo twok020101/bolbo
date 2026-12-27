@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Blanket</title>
+  <path d="M20 40H168Q190 40 190 62V150H42Q20 150 20 128Z" fill="#c62a1e"/>
+  <path d="M44 40V150M76 40V150M140 40V150M20 74H190M20 112H190" stroke="#f6c445" stroke-width="8"/>
+  <path d="M20 40H168Q190 40 190 62V150H42Q20 150 20 128Z"/>
+  <path d="M20 128V40Q20 16 44 16H176Q190 18 190 34T176 52H52Q44 52 44 64V150Q20 150 20 128Z" fill="#c62a1e"/>
+  <path d="M40 30H176" stroke="#fffaf0" stroke-width="7"/>
+</svg>

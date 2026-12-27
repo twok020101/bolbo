@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Paper boat</title>
+  <path d="M110 10 164 96H56Z" fill="#fffaf0"/>
+  <path d="M110 10 164 96H110Z" fill="#f7e6bf"/>
+  <path d="M8 66 70 96H150L212 66 170 144H50Z" fill="#fffaf0"/>
+  <path d="M110 96 150 96 212 66 170 144H110Z" fill="#f7e6bf" stroke-width="5"/>
+  <path d="M8 66 70 96H150L212 66 170 144H50Z"/>
+  <path d="M10 156Q30 146 50 156T90 156 130 156 170 156 210 156" stroke="#2f5fa5" stroke-width="8"/>
+</svg>

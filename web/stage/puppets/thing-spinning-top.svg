@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Spinning top</title>
+  <path d="M80 10H100V54H80Z" fill="#cf9350"/>
+  <path d="M18 78Q18 48 90 48T162 78Q160 116 102 168L90 200 78 168Q20 116 18 78Z" fill="#c62a1e"/>
+  <path d="M22 94Q90 122 158 94 150 112 136 130 90 148 44 130 30 112 22 94Z" fill="#f6c445"/>
+  <path d="M62 148Q90 158 118 148L102 168H78Z" fill="#6b9a34" stroke-width="5"/>
+  <path d="M84 170H96L90 200Z" fill="#a9a6a0" stroke-width="5"/>
+  <path d="M40 72Q54 62 74 60" stroke="#fffaf0" stroke-width="6"/>
+</svg>
