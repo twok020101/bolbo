@@ -10,9 +10,10 @@ import { ask, MODELS } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import { whatItMeans } from '../worker/prompts.ts';
 import { Refused } from '../worker/refused.ts';
-import { readBlocks } from './book-files.ts';
+import { readBlocks, readBook } from './book-files.ts';
 import { keyOf } from './looks.ts';
 import { patiently } from './patiently.ts';
+import { ways } from './tmp-word-ways.ts';
 
 /** Verbs whose sense hangs on the sentence, old things, and Urdu and Persian in a Hindi book. */
 const WORDS: Record<string, string[]> = {
@@ -33,23 +34,33 @@ const most = Number(only.find((word) => /^x\d+$/.test(word))?.slice(1) ?? 99);
 
 const ticket = (): Ticket => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal.timeout(60_000) });
 
-type Asked = { word: string; sentence: string };
+const way = ways[process.env.WAY ?? ''];
+type Asked = { word: string; sentence: string; title: string; of: Language };
 const asked: Asked[] = Object.entries(WORDS).flatMap(([place, words]) => {
   const [, id = '', chapter = ''] = place.match(/^(.+)-(\d+)$/) ?? [];
+  const book = readBook(id);
+  const title = book ? `${book.title.en}, by ${book.author.en}` : '';
+  const of: Language = book?.lang === 'en' ? 'en' : 'hi';
   const sentences = readBlocks(id, chapterOf(Number(chapter) * 100)).flatMap(sentencesOf);
   return words.flatMap((word) => {
     const sentence = sentences.find((one) =>
       new RegExp(`(?<![\\p{L}\\p{M}])${word}(?![\\p{L}\\p{M}])`, 'iu').test(one),
     );
     if (!sentence) console.log(`${word} isn't in ${place}`);
-    return sentence ? [{ word, sentence: sentence.trim().slice(0, 1000) }] : [];
+    return sentence ? [{ word, sentence: sentence.trim().slice(0, 1000), title, of }] : [];
   });
 });
 
-async function answerTo({ word, sentence }: Asked, lang: Language): Promise<string> {
+async function answerTo({ word, sentence, title, of }: Asked, lang: Language): Promise<string> {
   for (const model of MODELS)
     try {
-      const answer = await patiently(() => ask(ticket(), model, whatItMeans(word, sentence, lang)));
+      const answer = await patiently(() =>
+        ask(
+          ticket(),
+          model,
+          way ? way({ word, sentence, lang, title, of }) : whatItMeans(word, sentence, lang),
+        ),
+      );
       return `${Object.values(answer).join(' → ')}${model === MODELS[0] ? '' : ' (the other model)'}`;
     } catch (error) {
       if (!(error instanceof Refused)) throw error;
