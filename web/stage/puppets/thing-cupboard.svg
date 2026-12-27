@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 220" width="170" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cupboard</title>
+  <path d="M26 196V212M144 196V212" stroke-width="12"/>
+  <path d="M14 22H156V200H14Z" fill="#cf9350"/>
+  <path d="M6 10H164V28H6Z" fill="#95501f"/>
+  <path d="M26 42H80V186H26ZM90 42H144V186H90Z" fill="#95501f"/>
+  <path d="M38 56H68V104H38ZM38 120H68V172H38ZM102 56H132V104H102ZM102 120H132V172H102Z" fill="#cf9350" stroke-width="5"/>
+  <circle cx="76" cy="114" r="5" fill="#f6c445" stroke-width="5"/>
+  <circle cx="94" cy="114" r="5" fill="#f6c445" stroke-width="5"/>
+</svg>

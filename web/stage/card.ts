@@ -2,13 +2,14 @@
 
 import type { Thing } from '../../shared/telling.ts';
 import { make } from './actor.ts';
-import { type Cutout, cutout, type Pixels } from './cutout.ts';
+import { type Cutout, cutout, type Pixels, shadowOf } from './cutout.ts';
 import { ease, still, time } from './motion.ts';
 
 /** The drawing is made smaller than this before it is cut, so a cheap phone does it in one breath. In pixels. */
 const LARGEST = 480;
-/** Longer words are written smaller. */
-const LONG = 7;
+/** The letters of its longest word, without the signs around them. Longer words are written smaller. */
+const lengthOf = (said: string) =>
+  Math.max(...said.split(/\s+/).map((word) => word.replace(/\p{M}/gu, '').length));
 
 function pixelsOf(img: HTMLImageElement): Pixels {
   const scale = Math.min(1, LARGEST / Math.max(img.naturalWidth, img.naturalHeight));
@@ -21,17 +22,28 @@ function pixelsOf(img: HTMLImageElement): Pixels {
   return pen.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-/** Undefined means the word stays: there is no drawing yet, it could not be fetched, or it would not come off its background. */
-export async function drawingOf(thing: Thing | undefined): Promise<Cutout | undefined> {
-  if (thing?.state !== 'ready' || !thing.picture) return undefined;
+async function load(address: string): Promise<Pixels> {
   const img = new Image();
-  img.src = thing.picture;
+  img.src = address;
+  await img.decode();
+  return pixelsOf(img);
+}
+
+/**
+ * The drawing of what the teller named, or until there is one, ours of the same thing. Undefined means the word stays: we
+ * have none, it could not be fetched, or it would not come off its background.
+ */
+export async function drawingOf(thing: Thing | undefined): Promise<Cutout | undefined> {
+  if (!thing) return;
   try {
-    await img.decode();
-    return cutout(pixelsOf(img));
+    if (thing.state === 'ready' && thing.picture) return cutout(await load(thing.picture));
+    const ours = thing.name && (await import('./things.ts')).thingNamed(thing.name);
+    if (!ours) return;
+    const picture = await load(ours);
+    return { picture, shadow: shadowOf(picture) };
   } catch {
     // The word is a good ending too, so nobody needs to hear about it.
-    return undefined;
+    return;
   }
 }
 
@@ -56,7 +68,7 @@ export type Card = {
 
 export function card(said: string): Card {
   const word = make('div', 'b-said', said);
-  word.toggleAttribute('data-long', said.length > LONG);
+  word.style.setProperty('--letters', `${lengthOf(said)}`);
   const back = make('div', 'b-drawn');
   back.hidden = true;
   return {

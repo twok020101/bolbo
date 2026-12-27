@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 210" width="170" height="210" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Chocolate</title>
+  <path d="M26 10H144Q150 10 150 16V120H20V16Q20 10 26 10Z" fill="#95501f"/>
+  <path d="M63 10V112M107 10V112M20 46H150M20 82H150" stroke-width="5"/>
+  <path d="M10 98 26 90 42 98 58 90 74 98 90 90 106 98 122 90 138 98 154 90 160 96V194Q160 202 152 202H18Q10 202 10 194Z" fill="#c62a1e"/>
+  <path d="M10 128H160V170H10Z" fill="#f6c445" stroke-width="5"/>
+  <path d="M34 149H136" stroke="#fffaf0" stroke-width="9"/>
+</svg>

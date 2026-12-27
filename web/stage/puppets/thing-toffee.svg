@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" width="220" height="130" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Toffee</title>
+  <path d="M66 65 14 26Q6 64 14 104ZM154 65 206 26Q214 64 206 104Z" fill="#f6c445"/>
+  <path d="M22 48 56 62M22 84 56 68M198 48 164 62M198 84 164 68" stroke-width="5"/>
+  <circle cx="110" cy="65" r="50" fill="#c62a1e"/>
+  <path d="M84 22Q120 60 92 112M118 16Q156 60 128 112" stroke="#fffaf0" stroke-width="9"/>
+  <circle cx="110" cy="65" r="50"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" width="180" height="170" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Coconut</title>
+  <path d="M10 76H170Q170 158 90 160T10 76Z" fill="#95501f"/>
+  <path d="M24 100Q36 134 66 148M156 100Q146 132 118 148" stroke-width="5"/>
+  <ellipse cx="90" cy="74" rx="80" ry="34" fill="#5c2c14"/>
+  <ellipse cx="90" cy="73" rx="64" ry="25" fill="#fffaf0"/>
+  <ellipse cx="90" cy="76" rx="42" ry="14" fill="#bcdde0" stroke-width="5"/>
+</svg>

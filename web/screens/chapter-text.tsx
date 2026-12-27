@@ -84,6 +84,7 @@ function End({ book, chapter, section, after, offer, onTell, onOpen, onTurn }: E
     <SectionEnd
       after={after}
       what={tellable ? say.read.yourTurn : isOver ? say.read.bookEnd : (nextName ?? say.read.chapterEnd)}
+      line={tellable ? say.read.makesVideo : undefined}
     >
       {tellable ? (
         <>

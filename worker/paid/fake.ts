@@ -24,6 +24,8 @@ export const trouble = new Map<Service, Trouble>();
 export const confusing = new Set<string>();
 /** In a book, 105B puts a line that holds one of these into the line before it, and its number is lost. */
 export const merging = new Set<string>();
+/** 105B puts a line that holds one of these into the line before it, and numbers all the others as if nothing were lost. */
+export const joining = new Set<string>();
 /** In a book, 105B leaves these English words as they are, until it is asked about them once more. */
 export const forgetting = new Set<string>();
 
@@ -217,12 +219,16 @@ function translated(system: string, question: string): string {
       .map((text) => madeUp(text, letters))
       .join(word);
   };
+  const holds = (line: string, words: Set<string>) => [...words].some((word) => line.includes(word));
+  let joined = 0;
   return question
     .slice(question.search(/^\[/m))
     .split('\n')
-    .map((line) => {
+    .map((line, i) => {
       const said = translate(line);
-      return [...merging].some((word) => line.includes(word)) ? said.replace(/^\S+/, '') : `\n${said}`;
+      if (i > 0 && holds(line, joining)) joined++;
+      else if (!holds(line, merging)) return `\n${said.replace(/^\[(\d+)\]/, (_, n) => `[${n - joined}]`)}`;
+      return said.replace(/^\S+/, '');
     })
     .join('');
 }

@@ -87,8 +87,21 @@ describe('scenes', () => {
       ]),
       bhai,
     );
-    expect(plan.scenes.map(({ id }) => id)).toEqual([TELLER, 'study', 'field']);
-    expect(plan.captions[0]?.size).toBe('alone');
+    expect(plan.scenes.map(({ id }) => id)).toEqual(['study', 'field']);
+  });
+
+  it('never open on an empty stage, unless nobody comes at all', () => {
+    const opening: [string, string] = [TELLER, 'ladies and gentlemen welcome to this big match'];
+    const plan = timeline(telling([opening, ['study', 'a b']]), bhai);
+    expect(plan.scenes.map(({ id }) => id)).toEqual(['study']);
+    expect(plan.captions[0]?.size).toBe('big');
+    const long = timeline(telling([opening, opening, opening, ['study', 'a b c d']]), bhai);
+    expect(long.scenes.map(({ id, mirror }) => [id, mirror])).toEqual([
+      ['study', false],
+      ['study', true],
+    ]);
+    const alone = timeline(telling([opening, [ANSWER, 'cricket']]), bhai);
+    expect(alone.scenes.map(({ id }) => id)).toEqual([TELLER, ANSWER]);
   });
 
   it('stay through a short thought, and clear for a long one', () => {

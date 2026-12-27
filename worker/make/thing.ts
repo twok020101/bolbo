@@ -27,12 +27,12 @@ export async function findThing(work: Work & { cue: Cue }, answer: string): Prom
   return named ?? NOTHING;
 }
 
-/** Draws that thing, or returns the one already drawn. Without a drawing, their word stays on its card. */
+/** Draws that thing, or returns the one already drawn. Without it, the stage shows our own drawing, or their word. */
 export async function drawThing(work: Work): Promise<Thing> {
   const { env, telling } = work;
   const { said, name } = (await readJson(env.MEDIA, telling.id, 'named')) ?? NOTHING;
-  const word: Thing = { said, state: 'word' };
-  if (!name) return word;
+  if (!name) return { said, state: 'word' };
+  const word: Thing = { said, name, state: 'word' };
 
   try {
     return await paid(work, {
@@ -45,7 +45,7 @@ export async function drawThing(work: Work): Promise<Thing> {
       run: async (ticket) => {
         const { file, type } = await draw(ticket, drawingOf(name));
         await writeOnce(env.MEDIA, telling.id, 'picture', file, type);
-        const thing: Thing = { said, state: 'ready', picture: `/api/media/${telling.id}/picture` };
+        const thing: Thing = { said, name, state: 'ready', picture: `/api/media/${telling.id}/picture` };
         await writeJson(env.MEDIA, telling.id, 'thing', thing);
         return thing;
       },

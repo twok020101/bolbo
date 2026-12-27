@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 220" width="190" height="220" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Kite</title>
+  <path d="M95 8 178 92 95 168 12 92Z" fill="#c62a1e"/>
+  <path d="M95 8 178 92H95Z" fill="#f6c445"/>
+  <path d="M95 168 12 92H95Z" fill="#f6c445"/>
+  <path d="M95 8V168M12 92Q95 40 178 92" stroke-width="5"/>
+  <path d="M95 168 78 206 95 198 112 206Z" fill="#6b9a34"/>
+</svg>

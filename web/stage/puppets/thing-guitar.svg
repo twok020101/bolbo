@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 230" width="170" height="230" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Guitar</title>
+  <path d="M92 6H120L116 34H96Z" fill="#5c2c14"/>
+  <path d="M97 32H115V122H97Z" fill="#95501f"/>
+  <path d="M106 96C146 96 144 128 136 138 170 158 158 222 106 222S42 158 76 138C68 128 66 96 106 96Z" fill="#e2701c"/>
+  <circle cx="106" cy="148" r="17" fill="#5c2c14"/>
+  <path d="M84 188H128" stroke-width="9"/>
+  <path d="M102 36V184M110 36V184" stroke="#fffaf0" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cricket ball</title>
+  <circle cx="90" cy="90" r="80" fill="#c62a1e"/>
+  <path d="M150 38A80 80 0 0 1 70 167 92 92 0 0 0 150 38Z" fill="#8e1a17" stroke="none"/>
+  <path d="M66 14Q108 88 90 170M86 12Q128 88 110 168" stroke="#fffaf0" stroke-width="5" stroke-dasharray="9 8"/>
+  <circle cx="90" cy="90" r="80"/>
+</svg>

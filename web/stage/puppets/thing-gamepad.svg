@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" width="220" height="150" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Gamepad</title>
+  <path d="M58 22H162Q204 22 212 104 212 138 186 138 170 136 152 106H68Q50 136 34 138 8 138 8 104 16 22 58 22Z" fill="#2b2226"/>
+  <path d="M52 46H70V58H82V76H70V88H52V76H40V58H52Z" fill="#a9a6a0" stroke-width="5"/>
+  <circle cx="160" cy="50" r="9" fill="#f6c445" stroke-width="5"/>
+  <circle cx="160" cy="82" r="9" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="144" cy="66" r="9" fill="#6b9a34" stroke-width="5"/>
+  <circle cx="176" cy="66" r="9" fill="#2f5fa5" stroke-width="5"/>
+  <path d="M98 58H122" stroke="#fffaf0" stroke-width="7"/>
+</svg>

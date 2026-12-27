@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" width="180" height="200" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pizza</title>
+  <path d="M12 38Q90-14 168 38L90 192Z" fill="#f6c445"/>
+  <path d="M12 38Q90-14 168 38L160 54Q90 8 20 54Z" fill="#cf9350"/>
+  <circle cx="66" cy="74" r="14" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="114" cy="78" r="14" fill="#c62a1e" stroke-width="5"/>
+  <circle cx="90" cy="122" r="14" fill="#c62a1e" stroke-width="5"/>
+  <path d="M88 60 96 52M70 104 62 98M108 108 116 104" stroke="#6b9a34" stroke-width="7"/>
+</svg>

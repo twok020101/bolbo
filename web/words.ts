@@ -43,7 +43,6 @@ const hi = {
   } satisfies Trouble,
 
   open: {
-    /** Only where there is room for it. */
     what: 'किताब पढ़िए, अपने ढंग से सुनाइए। आपकी आवाज़ कठपुतली वीडियो बन जाएगी।',
     chooseLang: 'अपनी भाषा चुनिए',
     ask: 'कहानी पढ़ें या देखें?',
@@ -51,8 +50,9 @@ const hi = {
     watch: 'वीडियो देखिए',
   },
   shelf: {
+    what: 'पूरी किताबें 11 भाषाओं में पढ़िए।',
     start: 'यहाँ से शुरू कीजिए',
-    all: 'सब किताबें',
+    more: 'और किताबें',
     /** What we retold. */
     short: 'छोटी, 2 मिनट के भाग',
     hours: (n: number) => `${n} घंटे`,
@@ -102,6 +102,8 @@ const hi = {
     turnIn: (minutes: number) => `आपकी बारी ${minutes} मिनट में`,
     chapterEndsIn: (minutes: number) => `अध्याय के ${minutes} मिनट बाक़ी`,
     yourTurn: 'आपकी बारी',
+    /** Under that, on the page where a section ends. */
+    makesVideo: 'अपने ढंग से सुनाइए। उससे कठपुतली वीडियो बनेगा।',
     chapterEnd: 'अध्याय पूरा हुआ',
     bookEnd: 'किताब पूरी हुई',
 
@@ -152,7 +154,7 @@ const hi = {
         'सुनाने और अनुवाद के लिए इसके शब्द चाहिए।',
         'कोई और पाठक इसे नहीं खोल सकता।',
         'Sarvam का AI इसके कुछ हिस्से पढ़ता है।',
-        'यह किताब नई है। जाँच के बाद वीडियो सबको दिखेगा।',
+        'पोस्ट किए वीडियो जाँच के बाद दिखते हैं।',
       ],
       yes: 'हाँ, भेजिए',
       no: 'अभी नहीं',
@@ -387,8 +389,9 @@ const en: typeof hi = {
     watch: 'Watch',
   },
   shelf: {
+    what: 'Read whole books in 11 languages.',
     start: 'Start here',
-    all: 'All books',
+    more: 'More books',
     short: 'Short, in 2-minute parts',
     hours: (n) => `${n} hours`,
     ownWords: (writer) => `In ${writer}’s own words`,
@@ -432,6 +435,7 @@ const en: typeof hi = {
     turnIn: (minutes) => `Your turn in ${minutes} min`,
     chapterEndsIn: (minutes) => `${minutes} min left in this chapter`,
     yourTurn: 'Your turn',
+    makesVideo: 'Tell it your way. It becomes a puppet video.',
     chapterEnd: 'End of the chapter',
     bookEnd: 'The end',
 
@@ -478,7 +482,7 @@ const en: typeof hi = {
         'Telling and translating need the book’s text.',
         'No other reader can open it.',
         'Sarvam’s AI reads parts of it.',
-        'This book is new. Everyone sees your video after a check.',
+        'Videos you post wait for a check.',
       ],
       yes: 'Yes, send it',
       no: 'Not now',

@@ -5,7 +5,7 @@ const LANGS = {
   hi: {
     books: 'किताबें',
     start: 'यहाँ से शुरू कीजिए',
-    first: 'बड़े भाई साहब मुंशी प्रेमचंद छोटी, 2 मिनट के भाग',
+    first: 'काबुलीवाला रवींद्रनाथ टैगोर छोटी, 2 मिनट के भाग',
     whole: 'बड़े भाई साहब मुंशी प्रेमचंद के अपने शब्दों में 27 मिनट',
     longest: 'शरलॉक होम्स के कारनामे आर्थर कॉनन डॉयल 13 घंटे',
     bring: 'अपनी किताब लाइए',
@@ -14,7 +14,7 @@ const LANGS = {
   en: {
     books: 'Books',
     start: 'Start here',
-    first: 'Bade Bhai Sahab Munshi Premchand Short, in 2-minute parts',
+    first: 'Kabuliwala Rabindranath Tagore Short, in 2-minute parts',
     whole: 'Bade Bhai Sahab In Munshi Premchand’s own words 27 min',
     longest: 'The Adventures of Sherlock Holmes Arthur Conan Doyle 13 hours',
     bring: 'Bring your own book',
@@ -51,7 +51,7 @@ for (const lang of ['hi', 'en'] as const) {
       await page.setViewportSize(viewport);
       await openShelf(page, lang);
 
-      await expect(tiles(page)).toHaveCount(7);
+      await expect(tiles(page)).toHaveCount(6);
       await expect(tiles(page).first().getByRole('button')).toHaveAccessibleName(text.first);
       await expect(page.getByRole('button', { name: text.whole })).toBeVisible();
       await expect(tiles(page).last().getByRole('button')).toHaveAccessibleName(text.longest);
@@ -93,9 +93,9 @@ test('the book they are in lies open above the others, and goes on where they we
 test('the shelf changes to the other language, and stays in it', async ({ page }) => {
   await openShelf(page);
   await page.getByRole('button', { name: 'हिन्दी' }).click();
-  await expect(page.getByRole('heading', { name: 'सब किताबें' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'और किताबें' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'सब किताबें' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'और किताबें' })).toBeVisible();
 });
 
 test('a book of their own opens, stays when the app is opened again, and can be removed', async ({
@@ -122,11 +122,11 @@ test('a book of their own opens, stays when the app is opened again, and can be 
   await expect(tiles(page)).toHaveCount(8);
   await tile(page, 'My Own Book').getByRole('button', { name: 'Remove' }).click();
   await page.getByRole('button', { name: 'Yes, remove it' }).click();
-  await expect(tiles(page)).toHaveCount(7);
+  await expect(tiles(page)).toHaveCount(6);
   await expect(page.getByRole('button', { name: 'Start here' })).toBeVisible();
 
   await page.goto('/books');
-  await expect(tiles(page)).toHaveCount(7);
+  await expect(tiles(page)).toHaveCount(6);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('u_');
 });
 
@@ -136,7 +136,7 @@ test('a file that can’t be read says so, and the next one still opens', async 
   await expect(page.getByRole('alert')).toHaveText('This isn’t an EPUB. Choose another file.');
   await bring(page, makeEpub({ 'a.xhtml': '<img src="page.jpg" alt=""/>' }));
   await expect(page.getByRole('alert')).toHaveText('We found no words to read in it.');
-  await expect(tiles(page)).toHaveCount(7);
+  await expect(tiles(page)).toHaveCount(6);
   await bring(page, mine());
   await expect(page).toHaveURL(/\/read\/u_/);
 });

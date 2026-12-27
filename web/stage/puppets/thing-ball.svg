@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ball</title>
+  <circle cx="90" cy="90" r="80" fill="#c9d94a"/>
+  <path d="M150 38A80 80 0 0 1 70 167 92 92 0 0 0 150 38Z" fill="#a3b534" stroke="none"/>
+  <path d="M34 34Q84 66 60 164M146 34Q104 70 124 162" stroke="#fffaf0" stroke-width="9"/>
+  <circle cx="90" cy="90" r="80"/>
+</svg>

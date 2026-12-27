@@ -87,7 +87,7 @@ flowchart LR
 
 **AI storytellers**
 - Getting real people to tell stories takes longer than a hackathon, so nine storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their captions, scenes and drawings are made exactly like anyone's.
-- **They speak all of our languages**, because their voice was a computer's from the start. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
+- **They speak all of our languages**, because their voice was a computer's from the start. They begin in the language of the app, so the first video can be understood. If that voice isn't made after 1.5 s, the video plays as it was told. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
 - `people.ai` marks them, and only the owner's key can set it. The API sends that mark with the name, and the byline says "AI storyteller" first. Their answers say it too.
 - They get no likes, followers or views from us, and the feed ranks them like everyone else.
 - Each line is said on its own, checked by Saaras, and said again when too little of it was understood. Nothing is cut from it: a pause was meant.
@@ -109,10 +109,10 @@ flowchart LR
 | Noise removal is too slow for the phone | Skip it, keep the other clean-up |
 | Saaras | Their voice over the scenes in story order, no captions, and "Try again" |
 | 105B | `sarvam-105b-conversations`, then key words |
-| Drawing | Their word on a paper card |
+| Drawing | Our own drawing of that thing, one of 54 in `web/stage/puppets`. Without one, their word on a yellow card |
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
-| A translation of what they said | The teller's own words, and a line that says so |
+| A translation of what they said | The same question in halves, down to a single sentence, so that no caption slips to its neighbour. Then the teller's own words, and a line that says so |
 | The voice in another language | The real voice, and a line that says so |
 | Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
 | Sending an own book | It goes on by itself once the connection is back |

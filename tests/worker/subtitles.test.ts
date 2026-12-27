@@ -7,7 +7,7 @@ import { owned } from '../../worker/db/tellings.ts';
 import type { Bindings } from '../../worker/env.ts';
 import { spread } from '../../worker/make/sentences.ts';
 import { makeSubtitles } from '../../worker/make/subtitles.ts';
-import { merging, trouble } from '../../worker/paid/fake.ts';
+import { joining, merging, trouble } from '../../worker/paid/fake.ts';
 import { PRICE } from '../../worker/paid/index.ts';
 import { Browser, filesOf, person, told } from './helpers.ts';
 
@@ -45,6 +45,7 @@ beforeEach(async () => {
 afterEach(() => {
   trouble.clear();
   merging.clear();
+  joining.clear();
 });
 
 const posted = (options: Parameters<typeof told>[1] = {}) =>
@@ -91,6 +92,15 @@ describe('a telling in another language', () => {
     const shown = subtitles.lines.map(({ from, to }) => subtitles.words.slice(from, to + 1));
     expect(shown[1]?.map(({ w }) => w).join(' ')).toBe('छोटा मौका मिलते ही भाग जाता।');
     expect(shown[0]?.[0]?.w).toMatch(/^[a-z]+$/);
+  });
+
+  it('asks again in halves when lines were joined, so that no caption comes too early', async () => {
+    const id = await posted();
+    const right = await made(await person(), id);
+    const other = await posted();
+    joining.add('मौका');
+    expect((await made(await person(), other)).words).toEqual(right.words);
+    expect(await paidFrom('translation')).toBe(2 * PRICE.translate.most);
   });
 
   it('is refused when most of it was mixed up, and made the next time', async () => {
