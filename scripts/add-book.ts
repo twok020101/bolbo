@@ -22,6 +22,8 @@ type About = {
   only?: string[];
   /** The first letter of each story is a drawing, and the file has it in a paragraph of its own. */
   drawnLetters?: true;
+  /** What is under each picture is a paragraph of its own in the file. */
+  captions?: true;
 };
 
 const freeLibrary: Both = {
@@ -95,15 +97,13 @@ const books: Record<string, About> = {
     author: { hi: 'रवींद्रनाथ टैगोर', en: 'Rabindranath Tagore' },
     kind: 'story',
     original: { url: 'https://www.gutenberg.org/ebooks/2518', label: fromCollection },
-    // The others are about gods and worship, or stand on them.
+    // Nothing about gods and worship, and nothing where someone takes her own life.
     only: [
       'The Home-Coming',
       'The Hungry Stones',
       'Once There Was a King',
       'My Lord, the Baby',
       'The Kingdom of Cards',
-      'The Babus of Nayanjore',
-      'Living or Dead?',
       'The Cabuliwallah',
     ],
   },
@@ -112,7 +112,7 @@ const books: Record<string, About> = {
     author: { hi: 'रुडयार्ड किपलिंग', en: 'Rudyard Kipling' },
     kind: 'children',
     original: { url: 'https://www.gutenberg.org/ebooks/236', label: fromCollection },
-    // Without the songs between them, one of which is about a god.
+    // Without the songs between them, one of which is about a god, and without the story of an army's parade.
     only: [
       'Mowgli’s Brothers',
       'Kaa’s Hunting',
@@ -120,30 +120,26 @@ const books: Record<string, About> = {
       'The White Seal',
       '“Rikki-Tikki-Tavi”',
       'Toomai of the Elephants',
-      'Her Majesty’s Servants',
     ],
+    captions: true,
   },
   'indian-fairy-tales': {
     title: { hi: 'भारत की परी कथाएँ', en: 'Indian Fairy Tales' },
     author: { hi: 'जोसेफ़ जेकब्स', en: 'Joseph Jacobs' },
     kind: 'children',
     original: { url: 'https://www.gutenberg.org/ebooks/7128', label: fromCollection },
-    // None of those about the Buddha or a god.
+    // Nothing about the Buddha or a god, and the most gruesome ones are left out.
     only: [
       'How the Raja’s Son won the Princess Labam',
       'The Lambikin',
       'Punchkin',
       'The Broken Pot',
-      'The Magic Fiddle',
       'The Tiger, the Brahman, and the Jackal',
       'The Soothsayer’s Son',
       'The Charmed Ring',
       'A Lac of Rupees for a Bit of Advice',
-      'The Son of Seven Queens',
-      'The Boy who had a Moon on his Forehead and a Star on his Chin',
       'Why the Fish Laughed',
       'How Sun, Moon, and Wind went out to Dinner',
-      'The Pigeon and the Crow',
     ],
     drawnLetters: true,
   },
@@ -171,7 +167,8 @@ function corrected(chapters: Block[][], id: string, lang: string): Block[][] {
   return chapters.map((blocks, i) =>
     blocks.flatMap((block, j) => {
       const now = text[i]?.[j] ?? block.t;
-      return now === block.t ? [block] : now.split('\n').map((t) => withText(block, t, lang));
+      if (now === block.t) return [block];
+      return now ? now.split('\n').map((t) => withText(block, t, lang)) : [];
     }),
   );
 }
@@ -185,6 +182,10 @@ function withFirstLetter(blocks: Block[], lang: string): Block[] {
   if (letter?.t.length !== 1 || !next) return blocks;
   return [withText({ k: next.k, t: '' }, `${letter.t}${next.t}`, lang), ...rest];
 }
+
+/** The pictures stay in the file, so nobody needs their places, nor what is under them. */
+const withoutPictures = (blocks: Block[], { captions }: About) =>
+  blocks.filter(({ k }, i) => k !== 'pic' && !(captions && blocks[i - 1]?.k === 'pic'));
 
 /** Every mark takes the place of one other, so nothing else in the block moves. */
 const asPrinted = (blocks: Block[]) => blocks.map((block) => ({ ...block, t: withQuotes(block.t) }));
@@ -230,7 +231,9 @@ const missing = only?.filter((title) => !all.some((chapter) => chapter.title ===
 if (missing.length > 0) stop(`Not in this file: ${missing.join(', ')}`);
 const chosen = only ? all.filter(({ title }) => only.includes(title)) : all;
 const texts = corrected(
-  chosen.map(({ blocks }) => asPrinted(drawnLetters ? withFirstLetter(blocks, lang) : blocks)),
+  chosen.map(({ blocks }) =>
+    asPrinted(withoutPictures(drawnLetters ? withFirstLetter(blocks, lang) : blocks, about)),
+  ),
   id,
   lang,
 );

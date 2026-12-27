@@ -138,16 +138,16 @@ const drawn: Record<string, { lamp: Lamp; art: ComponentChildren }> = {
       </>
     ),
   },
-  'namak-ka-daroga': {
+  nasha: {
     lamp: 'guava',
-    // Salt on one side, and gold on the other.
+    // He could light it himself, but a prince doesn't.
     art: (
       <>
-        <path data-line d="M50 12V80M20 26 80 20M20 26 10 56M20 26 30 56M80 20 70 48M80 20 90 48" />
-        <path d="M12 56 20 44 28 56Z" />
-        <path data-tint d="M7 56H33Q31 70 20 70 9 70 7 56ZM67 48H93Q91 62 80 62 69 62 67 48Z" />
-        <circle cx="50" cy="12" r="6" />
-        <path data-tint d="M28 80H72V90H28Z" />
+        <path data-line d="M28 34Q28 7 50 7 72 7 72 34V72M28 34V72" />
+        <path data-tint d="M39 20H61L64 31H36Z" />
+        <path d="M37 31H63Q76 52 63 71H37Q24 52 37 31Z" />
+        <path data-tint d="M50 37Q61 51 58 60 56 67 50 67 44 67 42 60 39 51 50 37Z" />
+        <path data-tint d="M26 71H74L81 90H19Z" />
       </>
     ),
   },
