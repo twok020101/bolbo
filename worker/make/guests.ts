@@ -8,7 +8,8 @@ import { readBookFile, saveBookFile } from '../files.ts';
 import type { BookWork } from '../paid/index.ts';
 import { Refused } from '../refused.ts';
 import { guestsOf, loadChapter } from '../stories.ts';
-import { guestsIn } from './describe.ts';
+import { type AskPrism, guestsIn } from './describe.ts';
+import { asksPrism } from './meet.ts';
 import { hasMadeUpPeople } from './prepare.ts';
 import { askAbout, check, kindOf, peopleFor, startOf, watched } from './tellable.ts';
 
@@ -47,6 +48,12 @@ async function findGuests(work: BookWork, book: Book, section: Section, blocks: 
   if (text.length === 0) return save([]);
 
   const { asks, hasFailed } = watched(askAbout(work));
+  const prism: AskPrism = (state, questions) =>
+    asksPrism(work, `lived-${crypto.randomUUID()}`, state, questions).then((found) => {
+      isLost ||= found === null;
+      return found;
+    });
+  let isLost = false;
   // All at once, as someone is waiting.
   const [{ sorted }, checked, everyone] = await Promise.all([
     kindOf(work, asks, book, blocks),
@@ -56,8 +63,8 @@ async function findGuests(work: BookWork, book: Book, section: Section, blocks: 
   // Without a check nobody knows whether it is holy.
   if (!checked) throw new Refused('failed', 'not checked');
   const isFine = hasMadeUpPeople(sorted) && !checked.holy && !checked.harmful;
-  const guests = isFine ? await guestsIn(asks, n, text, everyone) : [];
+  const guests = isFine ? await guestsIn({ ask: asks, prism }, book.title.en, n, text, everyone) : [];
   // Nobody was found because nobody answered: whoever asks next tries again.
-  if (!guests.length && hasFailed()) throw new Refused('failed', 'nobody found');
+  if (!guests.length && (hasFailed() || isLost)) throw new Refused('failed', 'nobody found');
   return save(guests);
 }

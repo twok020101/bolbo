@@ -183,13 +183,13 @@ const ABOUT_BOOK: Record<string, string> = {
   hindi_in_latin: 'diya, ghar, raat, raasta',
   start_english: 'So there was this house…',
   start_hindi: 'तो एक घर था…',
+  i_is_in_english: 'nobody',
   who_in_english: 'You are a girl who mends coats.',
   manner_in_english: 'quick and curious',
   question_english: 'What did you always carry in your pocket?',
   question_hindi: 'आपकी जेब में हमेशा क्या रहता था?',
 };
 const HOLY = /psalm|आरती/i;
-const REAL = /the president/i;
 
 export function aboutBook(shape: Shape, text: string, name = ''): unknown {
   if (shape.properties) {
@@ -199,7 +199,6 @@ export function aboutBook(shape: Shape, text: string, name = ''): unknown {
   }
   if (shape.items) return [aboutBook(shape.items, text, name)];
   if (name === 'kind' && HOLY.test(text)) return 'religious';
-  if (name === 'is' && REAL.test(text)) return 'real_person';
   return ABOUT_BOOK[name] ?? shape.enum?.[0] ?? 'lamp, house, night, road';
 }
 
@@ -328,6 +327,7 @@ function findThing(answer: string) {
 const HEARD: [words: RegExp, questions: string[]][] = [
   [/अश्लील|obscene/, ['sexual']],
   [HOLY, ['religious']],
+  [/"person_1":"Gandhi,/, ['lived_1']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],

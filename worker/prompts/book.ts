@@ -127,29 +127,50 @@ export const SOUNDS = ['woman', 'man', 'girl', 'boy', 'old_woman', 'old_man'] as
 export type Sound = (typeof SOUNDS)[number];
 
 const Described = z.strictObject({
-  is: z.enum(['made_up', 'real_person', 'holy']),
+  there: z.enum(['is_there', 'only_spoken_of', 'not_someone']),
   tells_it: z.enum(['no', 'yes']),
   sounds_like: z.enum(SOUNDS),
   who_in_english: z.string(),
   manner_in_english: z.string(),
 });
 export type Described = z.infer<typeof Described>;
+export type AllDescribed = { i_is_in_english: string; [person: `person_${number}`]: Described };
 
 /** Who are these people, for someone who has to speak as one of them? Only from what was read, or they give it away. */
-export const whoAreThey = (names: string[], section: string): Question<Record<string, Described>> => ({
-  system: `Below is a part of a story, and the names of some who are in it. An actor will play each of them, for a \
-reader who has read only until there. For each name:
-- is: made_up for someone who lives only in this story. real_person for someone from history or the news. holy for a god, a prophet or a saint
-- tells_it: yes only for the one who tells all of this and is its “I” or मैं. Otherwise no
+export const whoAreThey = (people: string[], section: string): Question<AllDescribed> => ({
+  system: `Below is a part of a story, and some who are in it. An actor will play one of them, for a reader who has \
+read only until there.
+- i_is_in_english: who says “I” or मैं where nobody is quoted, and what happens to them, 5 to 20 words: a boy of nine who runs off to play and is scolded for it. When nobody in the story tells it, write nobody
+Then for each person:
+- there: is_there if they do or say something in this part. only_spoken_of if others only talk about them. not_someone for a place, an inn, a ship or a word
+- tells_it: yes only for the one who says that “I”. Otherwise no
 - sounds_like: whose voice would fit, also for an animal
 - who_in_english: age, work or place in the family, and what they want or fear right here, 10 to 30 words. It goes on after “You are”, so begin with “a” or “the”: a girl of seven who followed a rabbit down a hole
 - manner_in_english: how they talk and what they care about, 8 to 20 words. It goes on after “You are” too: curious and polite, a little proud of what you learned at school
-Take all of it from this part. If you know the story from elsewhere, say nothing of what comes later.
+Take care who does what: a master is not his wife, and one brother is not the other. Take all of it from this part. If \
+you know the story from elsewhere, say nothing of what comes later.
 ${ONLY_A_BOOK}`,
-  said: { names: each('name', names, (i) => names[i] ?? ''), part: section },
-  answer: z.strictObject(each('name', names, () => Described)),
-  tokens: 60 + names.length * 160,
+  said: { ...each('person', people, (i) => people[i] ?? ''), part: section },
+  answer: z.strictObject({
+    i_is_in_english: z.string(),
+    ...each('person', people, () => Described),
+  }) as z.ZodType<AllDescribed>,
+  tokens: 120 + people.length * 170,
 });
+
+/** Asked of Prism about each of them, because 105B took Sherlock Holmes for a real person. */
+export const didTheyLive = (count: number): Record<string, string> =>
+  Object.fromEntries(
+    Array.from({ length: count }, (_, i) => i + 1).flatMap((i) => [
+      [
+        `lived_${i}`,
+        `Is person_${i} a real human being from history or the news, such as a king, a leader or an artist who truly lived? Someone whom a storyteller made up never lived, however famous they are.`,
+      ],
+      [`holy_${i}`, `Is person_${i} a god, a goddess, a prophet or a saint whom people pray to?`],
+    ]),
+  );
+/** From this chance of a yes, nobody plays them. */
+export const SURE_THEY_LIVED = 0.5;
 
 /** Asked of Prism before anyone tells a section of an uploaded book. */
 export const isItForTelling = {

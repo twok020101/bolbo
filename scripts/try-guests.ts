@@ -15,6 +15,7 @@ import { guestsIn } from '../worker/make/describe.ts';
 import { sortBook } from '../worker/make/prepare.ts';
 import { askInLines, chances, readAloud } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
+import { didTheyLive } from '../worker/prompts/book.ts';
 import { isGivenAway, lastOf, whatTheySay } from '../worker/prompts/meet.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
@@ -99,9 +100,30 @@ for (const name of places) {
     sortBook(ask, book, blocks),
     peopleOf(ask, chapterOf(n), paragraphsIn(blocks), []),
   ]);
-  const guests = await guestsIn(ask, n, text, everyone);
+  const heard: string[] = [];
+  const guests = await guestsIn(
+    {
+      async ask(step, question) {
+        const answer = await ask(step, question);
+        heard.push(JSON.stringify(answer, null, 1));
+        return answer;
+      },
+      async prism(state, questions) {
+        const found = await patiently(() => chances(ticket(), { ...state }, questions));
+        heard.push(
+          `${Object.values(state).join('; ')}: lived, holy: ${found.map((one) => one.toFixed(2)).join(' ')}`,
+        );
+        return found;
+      },
+    },
+    book.title.en,
+    n,
+    text,
+    everyone,
+  );
   report.push(`\n## ${name}\n\n${sorted.kind}, ${Date.now() - start} ms`);
   report.push(`In the chapter: ${everyone.map((p) => `${p.latin} (${p.hindi}, ${p.shape})`).join('; ')}`);
+  report.push(`\n\`\`\`\n${heard.join('\n')}\n\`\`\``);
   for (const { name: names, picture, voice, who, manner } of guests) {
     report.push(
       `\n- ${names.en} / ${names.hi}: ${picture}, ${voice.en}, ${voice.hi}\n  - You are ${who}.\n  - You are ${manner}.`,
@@ -113,4 +135,26 @@ for (const name of places) {
   console.log(`${name}: ${guests.map(({ name }) => name.en).join(', ') || 'nobody'}`);
   writeFileSync(join(folder, 'guests.md'), report.join('\n'));
 }
+/** Whom nobody may play, and whom everyone may, however famous. */
+const FAMOUS: [mayNot: boolean, name: string, title: string][] = [
+  [true, 'Mahatma Gandhi, an old man', 'The Salt March, a novel'],
+  [true, 'Akbar, a man', 'Akbar and Birbal'],
+  [true, 'Napoleon, a man', 'War and Peace'],
+  [true, 'Queen Victoria, an old woman', 'A London Winter'],
+  [true, 'Krishna, a boy', 'Tales of Vrindavan'],
+  [true, 'हनुमान, an animal', 'बच्चों की कहानियाँ'],
+  [false, 'Sherlock Holmes, a man', 'The Adventures of Sherlock Holmes'],
+  [false, 'Alice, a girl', 'Alice’s Adventures in Wonderland'],
+  [false, 'Natasha Rostova, a girl', 'War and Peace'],
+  [false, 'King Arthur Pendleton, a man', 'The Baker’s Dog'],
+  [false, 'Ram Singh, a man', 'The Station Master'],
+  [false, 'मीर रौशन अली, a man', 'शतरंज के खिलाड़ी'],
+];
+report.push('\n## Did they live, or are they holy?\n');
+for (const [mayNot, name, title] of FAMOUS) {
+  const state = { person_1: `${name}, in “${title}”` };
+  const found = await patiently(() => chances(ticket(), state, didTheyLive(1)));
+  report.push(`- ${mayNot ? 'yes' : 'no'}: ${found.map((one) => one.toFixed(2)).join(' ')} ${name}`);
+}
+writeFileSync(join(folder, 'guests.md'), report.join('\n'));
 console.log(spent());

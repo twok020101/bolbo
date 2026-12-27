@@ -78,7 +78,7 @@ describe('someone in a book of their own', () => {
     };
     const nobody = { guests: [], never: false };
     expect(await metIn(`${MIRA} Something obscene was on the door.`)).toEqual(nobody);
-    expect(await metIn(`${MIRA} Mira was the president of India.`)).toEqual(nobody);
+    expect(await metIn(MIRA.replaceAll('Mira', 'Gandhi'))).toEqual(nobody);
     // A whole book of psalms is never asked about again.
     expect(await metIn(MIRA, 'Psalms')).toEqual({ guests: [], never: true });
     expect(await metIn('The road went on. It rained.')).toEqual(nobody);
