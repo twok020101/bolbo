@@ -64,7 +64,7 @@ export async function cueOf(env: Bindings, id: string, n: number): Promise<Cue |
   return cues[`../stories/${id}/part-${n}.json`] ?? cues[`../stories/${id}/cue-${n}.json`];
 }
 
-/** Who can be talked with. Nobody in an uploaded book. */
+/** Who can be talked with, in a book on the shelf. In an uploaded one, make/guests.ts finds them. */
 export const guestsOf = (story: string): Guest[] => guests[`../stories/${story}/guests.json`] ?? [];
 
 /** The characters that are redrawn for each teller. None for a story whose puppets are the same for everyone. */

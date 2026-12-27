@@ -2,6 +2,7 @@
 
 import type { ChapterInfo, Section, Spot, Translated } from './book.ts';
 import type { Cut } from './cut.ts';
+import type { Seen } from './guests.ts';
 import type { Language } from './languages.ts';
 import type { Both, Character, Stage } from './story.ts';
 import type { Film, Telling, Word } from './telling.ts';
@@ -215,6 +216,9 @@ export type Prepared =
     }
   /** Holy texts are only for reading: this section, or `all` of the book. */
   | { tellable: false; all: boolean };
+
+/** Who can be talked with after a section of an uploaded book. `never`: it is a book without made-up people. */
+export type Met = { guests: Seen[]; never: boolean };
 
 /** Every refusal has one of these. The screens turn it into words. */
 export type Refusal =

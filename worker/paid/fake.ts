@@ -171,7 +171,7 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
 }
 
 /** A field of an answer, as the JSON schema of the question describes it. */
-export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[] };
+export type Shape = { properties?: Record<string, Shape>; items?: Shape; enum?: string[]; type?: string };
 
 /** What 105B says about any book. A choice that isn't here gets its first option. */
 const ABOUT_BOOK: Record<string, string> = {
@@ -183,6 +183,8 @@ const ABOUT_BOOK: Record<string, string> = {
   hindi_in_latin: 'diya, ghar, raat, raasta',
   start_english: 'So there was this house…',
   start_hindi: 'तो एक घर था…',
+  who_in_english: 'You are a girl who mends coats.',
+  manner_in_english: 'quick and curious',
   question_english: 'What did you always carry in your pocket?',
   question_hindi: 'आपकी जेब में हमेशा क्या रहता था?',
 };
@@ -195,6 +197,7 @@ export function aboutBook(shape: Shape, text: string, name = ''): unknown {
     );
   }
   if (shape.items) return [aboutBook(shape.items, text, name)];
+  if (shape.type === 'number') return 9;
   if (name === 'kind' && HOLY.test(text)) return 'religious';
   return ABOUT_BOOK[name] ?? shape.enum?.[0] ?? 'lamp, house, night, road';
 }
@@ -325,6 +328,7 @@ function findThing(answer: string) {
 const HEARD: [words: RegExp, questions: string[]][] = [
   [/अश्लील|obscene/, ['sexual']],
   [HOLY, ['religious']],
+  [/"person_1":"Gandhi,/, ['lived_1']],
   [/डर|scared/, ['scary', 'afraid']],
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],

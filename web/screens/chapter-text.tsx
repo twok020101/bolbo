@@ -9,6 +9,7 @@ import {
   sectionsIn,
 } from '../../shared/book.ts';
 import type { Both } from '../../shared/story.ts';
+import { useKept } from '../book/kept.ts';
 import { endOf, slicesOf } from '../book/slices.ts';
 import { Button, Flap, TextButton } from '../design/parts/buttons.tsx';
 import { Head } from '../design/parts/page.tsx';
@@ -16,7 +17,6 @@ import { SectionEnd } from '../design/parts/reader.tsx';
 import { Text } from '../design/parts/text.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { unlock } from '../stage/stage.ts';
 import { chapterName, guestsOf, sectionName } from '../stories.ts';
 import { words } from '../words.ts';
 import type { Offer } from './offer.ts';
@@ -30,6 +30,7 @@ type Props = {
   translated: boolean;
   offer?: Offer;
   onTell: (n: number) => void;
+  onMeet: (n: number) => void;
   onOpen: (chapter: number, at: Spot) => void;
   onTurn: (by: 1) => void;
 };
@@ -69,11 +70,15 @@ export function ChapterText({ book, chapter, blocks, credit, translated, ...rest
 
 type EndProps = Omit<Props, 'blocks' | 'credit' | 'translated'> & { section: Section; after: Spot };
 
-function End({ book, chapter, section, after, offer, onTell, onOpen, onTurn }: EndProps) {
+function End({ book, chapter, section, after, offer, onTell, onMeet, onOpen, onTurn }: EndProps) {
   const lang = useLang();
   const say = words[lang];
   const { n, tellable } = section;
-  const [guest, ...others] = guestsOf(book.id, n);
+  useKept(book.id); // who is there may be found while this page is open
+  const guests = guestsOf(book.id, n);
+  const only = guests?.length === 1 ? guests[0] : undefined;
+  // What is only for reading has nobody to talk with.
+  const canMeet = guests ? guests.length > 0 : tellable;
   const isOver = isLast(book, n);
   const next = nextSection(book, n);
   const nextName = next && next.n !== n + 1 ? chapterName(book, chapter + 1, lang) : undefined;
@@ -94,16 +99,8 @@ function End({ book, chapter, section, after, offer, onTell, onOpen, onTurn }: E
       ) : (
         <Flap onClick={goOn}>{goOnWords}</Flap>
       )}
-      {guest && (
-        <Button
-          onClick={() => {
-            // They speak first, and this is the last tap before that.
-            unlock();
-            go({ at: 'meet', story: book.id, part: n });
-          }}
-        >
-          {others.length > 0 ? say.meet.some : say.meet.one(guest.name[lang])}
-        </Button>
+      {canMeet && (
+        <Button onClick={() => onMeet(n)}>{only ? say.meet.one(only.name[lang]) : say.meet.some}</Button>
       )}
       {offer?.n === n && (
         <TextButton onClick={() => go({ at: 'watch', id: offer.id })}>

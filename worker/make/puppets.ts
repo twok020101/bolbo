@@ -15,7 +15,7 @@ export type Casting = {
   thing?: { name: string; words: string[] };
 };
 
-const TALL: Record<Shape, number> = {
+export const TALL: Record<Shape, number> = {
   boy: 43,
   girl: 43,
   man: 56,
@@ -98,7 +98,7 @@ type PictureOf = (person: Person, pose: Pose) => string;
 export const pictureOfThing = (name: string) => `thing-${name.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`;
 
 /** The second man of a book wears other clothes than the first, and keeps them to its end. */
-function dressed(everyone: Person[]): PictureOf {
+export function dressed(everyone: Person[]): PictureOf {
   const clothes = new Map(
     everyone.map(({ id, shape }, i) => {
       const before = everyone.slice(0, i).filter((other) => other.shape === shape).length;

@@ -11,6 +11,7 @@ import type {
   HeardTalk,
   MakeTelling,
   Me,
+  Met,
   MyBook,
   NewBook,
   PersonPage,
@@ -148,6 +149,8 @@ export const api = {
   aloud: async (book: string, section: number, what: AskAloud) =>
     read((await send('POST', `/books/${book}/sections/${section}/aloud`, { json: what })).blob()),
 
+  /** Who can be talked with after this section of a book of their own. */
+  guests: (book: string, section: number) => ask<Met>('POST', `/meet/${book}/${section}`),
   /** One turn of a talk with someone from the book, written down. */
   hearTalk: (book: string, section: number, mp3: Blob) =>
     ask<HeardTalk>('PUT', `/meet/${book}/${section}/hear`, { body: mp3 }),
