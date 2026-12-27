@@ -273,7 +273,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shad
                           add-book.ts  from-wikisource.ts  prepare-book.ts, and what they use: importer  misprints
                           book-files  saved-model  made-up-model (.ts)
                           try-ai.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
-                          try-cast.ts  draw-people.ts,
+                          try-cast.ts  draw-people.ts  cut-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)
 tests/                    unit/  worker/  e2e/  silence.ts  ai-cases.json  looks.json
@@ -305,7 +305,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
 | The clothes of the plain puppets | `scripts/dress-people.ts` |
-| How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>` |
+| How a person of a whole book looks | `scripts/people-looks.ts`, then `scripts/draw-people.ts <folder> <name>`. With sheets from elsewhere: `scripts/cut-people.ts`. How tall they are is `h` in `people.json` |
 | When a box may take the focus | `web/design/parts/keyboard.ts` |
 | What is seen before the app has loaded | `index.html`: the sky and the name. `vite.config.ts` puts the stylesheets last |
 | Pictures, puppets, when a prop appears | `stories/<name>/stage-N.json` |
@@ -363,7 +363,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 
 **Adding a book** means running `scripts/add-book.ts` and then `scripts/prepare-book.ts`, and drawing its cover. Then read every section: is the right one on the stage, does the question suit it? Write a `soFar` line in each `cue-N.json` but the last, for people who watch the next part first. The rest of the code doesn't change.
 
-**Drawing people.** Anyone on two legs is drawn over a brother's sheet of poses, because the model keeps each outline exactly. Animals on four legs and birds are drawn from words alone. Names are never sent to the artist: a famous name could bring back an actor's face.
+**Drawing people.** `looks` in `people.json` says how everyone looks. Anyone on two legs is drawn over a brother's sheet of poses, because the model keeps each outline exactly. Animals on four legs and birds are drawn from words alone. Names are never sent to the artist: a famous name could bring back an actor's face. The people of the first four whole books were drawn by `scripts/draw-people.ts`. Those of the others come from the image tool of ElevenLabs, with the same model family, the same sheets to draw over and the same rules, and `scripts/cut-people.ts` cut them out. Each has their own height: an elephant next to a boy looks like one, and when two don't fit on the stage at their full size, both get smaller together.
 
 ## Testing
 

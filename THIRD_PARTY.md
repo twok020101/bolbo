@@ -15,6 +15,6 @@ The writers died long ago, and their works are in the public domain in India. Ea
 
 | Book | Text from |
 | --- | --- |
-| Alice's Adventures in Wonderland, The Adventures of Sherlock Holmes, The Time Machine | [Project Gutenberg](https://www.gutenberg.org), without its name and notes, as [its licence](https://www.gutenberg.org/policy/license.html) asks of changed copies |
-| Bade Bhai Sahab and Shatranj ke Khiladi, the whole stories | [Hindi Wikisource](https://hi.wikisource.org), which offers its pages under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We corrected 119 misprints: `scripts/misprints.ts` lists them |
+| Alice's Adventures in Wonderland, The Adventures of Sherlock Holmes, The Time Machine, The Jungle Book, Indian Fairy Tales, The Hungry Stones and Other Stories | [Project Gutenberg](https://www.gutenberg.org), without its name and notes, as [its licence](https://www.gutenberg.org/policy/license.html) asks of changed copies. Of the last two we took some of the tales |
+| Bade Bhai Sahab, Shatranj ke Khiladi, Do Bailon ki Katha, Poos ki Raat and Nasha, the whole stories | [Hindi Wikisource](https://hi.wikisource.org), which offers its pages under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We corrected 381 misprints: `scripts/misprints.ts` lists them |
 | Bade Bhai Sahab and Kabuliwala, retold | Written for Bolbo, under this repo's licence |

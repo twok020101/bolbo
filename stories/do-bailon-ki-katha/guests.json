@@ -1,0 +1,32 @@
+[
+  {
+    "id": "p2",
+    "name": {
+      "hi": "हीरा",
+      "en": "Heera"
+    },
+    "picture": "p2-stand",
+    "h": 34,
+    "voice": {
+      "hi": "mahesh_hi_documentary",
+      "en": "mahesh_hi_documentary"
+    },
+    "who": "Heera, a strong and patient bullock, a male animal and Moti’s friend",
+    "manner": "calm and wise, you think before you act, and you hold back your hot-headed friend"
+  },
+  {
+    "id": "p3",
+    "name": {
+      "hi": "मोती",
+      "en": "Moti"
+    },
+    "picture": "p3-stand",
+    "h": 33,
+    "voice": {
+      "hi": "ratan_hi_sports",
+      "en": "ratan_hi_sports"
+    },
+    "who": "Moti, a strong and hot-headed bullock, a male animal and Heera’s friend",
+    "manner": "quick to anger and quick to laugh, you would rather fight than wait, but you listen to Heera"
+  }
+]

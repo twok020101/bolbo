@@ -8,7 +8,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 **Try it: [bolbo.mfd-thetwok.workers.dev](https://bolbo.mfd-thetwok.workers.dev)**. It needs no account, and works on a phone and on a laptop.
 
-> **Status, 27 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our seven books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
+> **Status, 27 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our thirteen books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
 
 ## In 11 languages
 
@@ -18,10 +18,10 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 ## How it works
 
-1. **Read** one of seven books, bring your own EPUB, or photograph the pages of a paper book, which Sarvam then reads. You turn leaves of paper, two pages at a time on a laptop. A book is cut into sections, and each one ends with your turn.
+1. **Read** one of thirteen books, bring your own EPUB, or photograph the pages of a paper book, which Sarvam then reads. You turn leaves of paper, two pages at a time on a laptop. A book is cut into sections, and each one ends with your turn.
    - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
    - Read the whole page in any of the 11 languages.
-   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. Alice, the Hatter, Holmes and everyone else who talks in our books has a voice of their own.
+   - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. In our first seven books everyone who talks has a voice of their own: Alice, the Hatter, Holmes.
    - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it, or talk with the people in it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.
@@ -74,6 +74,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
 | Draw pictures | [OpenRouter](https://openrouter.ai) | `black-forest-labs/flux-3-image-klein` |
+| Draw everyone in our books, once and beforehand | [ElevenLabs](https://elevenlabs.io) and [OpenRouter](https://openrouter.ai) | FLUX 3 |
 | Make background music | [OpenRouter](https://openrouter.ai) | `google/lyria-3-clip-preview` |
 
 Bolbo is a web app that you can add to your home screen (a PWA). It runs on Cloudflare: one Worker, a D1 database and an R2 bucket.
@@ -88,9 +89,15 @@ More detail: [how it is built and why](docs/decisions.md), [formats, addresses a
 | Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | None yet: it has no puppets |
 | Bade Bhai Sahab, the whole story | Premchand | Hindi | All 3 |
 | Shatranj ke Khiladi, the whole story | Premchand | Hindi | All 4 |
-| Alice's Adventures in Wonderland | Lewis Carroll | English | The first 2 of 44 |
-| The Adventures of Sherlock Holmes | Arthur Conan Doyle | English | The first 2 of 70 |
-| The Time Machine | H. G. Wells | English | The first of 37 |
+| Do Bailon ki Katha, the whole story | Premchand | Hindi | All 5 |
+| Poos ki Raat, the whole story | Premchand | Hindi | All 3 |
+| Nasha, the whole story | Premchand | Hindi | All 4 |
+| Alice's Adventures in Wonderland | Lewis Carroll | English | All 31 |
+| The Jungle Book | Rudyard Kipling | English | All 47 |
+| The Adventures of Sherlock Holmes | Arthur Conan Doyle | English | All 70 |
+| The Time Machine | H. G. Wells | English | All 37 |
+| Indian Fairy Tales, nine of them | Joseph Jacobs | English | All 22 |
+| The Hungry Stones and Other Stories, six of them | Rabindranath Tagore | English | All 22 |
 
 In a book of your own every section can be told, except holy texts, which are only for reading. Sarvam prepares a section the first time you want to tell it. Everyone can see the video once the owner of Bolbo has approved the book, and nobody else can ever open the book itself.
 
@@ -122,6 +129,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-looks.ts <folder>` | Scores how tellings decide what a video looks like, on real Sarvam. Costs under Rs 1. With the names of tellings after the folder it also draws them, 3 cents each |
 | `node --env-file=.env scripts/try-cast.ts <folder> stories/kabuliwala/part-1.json` | Draws two characters of a story that has no puppets yet. Costs about 2 cents |
 | `node --env-file=.env scripts/draw-people.ts <folder>` | Draws the people of the whole books and a plain puppet for every shape, 30 sheets. Costs about 27 cents and stops at 40. With names after the folder, such as `alice-p1`, it draws only those again. Then look at `<folder>/people.png` |
+| `node scripts/cut-people.ts <folder> <book>` | Cuts the people of a book out of sheets that were drawn elsewhere, one for each person such as `p1.png`, and notes how wide they are. Then look at `<folder>/people.png`. Free |
 | `node scripts/add-book.ts <file.epub> [id]` | Puts a whole book on the shelf, to be read, or some stories of a collection. Without the id it only says what is in the file. Describe the book in the script first. Free |
 | `node scripts/from-wikisource.ts hi "<page>" <file.epub>` | Makes that file from a story on Wikisource |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |

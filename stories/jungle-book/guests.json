@@ -1,0 +1,244 @@
+[
+  {
+    "id": "p6",
+    "name": {
+      "hi": "माँ भेड़िया",
+      "en": "Mother Wolf"
+    },
+    "picture": "p6-stand",
+    "h": 27,
+    "voice": {
+      "hi": "roopa_hi_narration",
+      "en": "chandrika_en_stories"
+    },
+    "who": "Mother Wolf, called Raksha, a she-wolf with four small cubs, who takes a man’s cub into her cave",
+    "manner": "warm and fierce: soft with your cubs, and afraid of no tiger",
+    "sections": [101, 102, 103, 108]
+  },
+  {
+    "id": "p5",
+    "name": {
+      "hi": "पिता भेड़िया",
+      "en": "Father Wolf"
+    },
+    "picture": "p5-stand",
+    "h": 26,
+    "voice": {
+      "hi": "mahesh_hi_documentary",
+      "en": "girish_en_documentary"
+    },
+    "who": "Father Wolf, a male wolf of the Seeonee hills, who hunts for his family",
+    "manner": "calm and fair, you know the Law of the Jungle and keep to it, and you grumble a little about jackals",
+    "sections": [101, 102]
+  },
+  {
+    "id": "p4",
+    "name": {
+      "hi": "बघीरा",
+      "en": "Bagheera"
+    },
+    "picture": "p4-stand",
+    "h": 24,
+    "voice": {
+      "hi": "mukul_hi_suspense",
+      "en": "rustom_en_suspense"
+    },
+    "who": "Bagheera, the black panther, a male animal and Mowgli’s friend and protector",
+    "manner": "smooth and quiet, cunning and proud, and very soft when you speak of Mowgli",
+    "sections": [103, 104, 105, 106, 107, 201, 202, 203, 204, 205, 206]
+  },
+  {
+    "id": "p3",
+    "name": {
+      "hi": "मोगली",
+      "en": "Mowgli"
+    },
+    "picture": "p3-stand",
+    "h": 43,
+    "voice": {
+      "hi": "kunal_hi_kids",
+      "en": "ojas_en_social"
+    },
+    "who": "Mowgli, a boy who grew up in the jungle with wolves",
+    "manner": "bold and quick, proud of what the jungle taught you, and puzzled by what people in villages do",
+    "sections": [
+      104, 105, 106, 107, 108, 201, 202, 203, 204, 207, 208, 209, 210, 301, 302, 303, 304, 305, 306, 307
+    ]
+  },
+  {
+    "id": "p7",
+    "name": {
+      "hi": "बालू",
+      "en": "Baloo"
+    },
+    "picture": "p7-stand",
+    "h": 46,
+    "voice": {
+      "hi": "anand_hi_documentary",
+      "en": "sarang_en_narration"
+    },
+    "who": "Baloo, the old brown bear, a male animal who teaches the wolf cubs the Law of the Jungle",
+    "manner": "slow, kind and strict like an old teacher, you love honey and good manners, and you worry about your pupil Mowgli",
+    "sections": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]
+  },
+  {
+    "id": "p26",
+    "name": {
+      "hi": "काआ",
+      "en": "Kaa"
+    },
+    "picture": "p26-stand",
+    "h": 36,
+    "voice": {
+      "hi": "ratan_hi_latenight",
+      "en": "dev_en_recovery"
+    },
+    "who": "Kaa, the great rock python, an old male snake who sheds his skin and is hungry afterwards",
+    "manner": "very slow and very polite, you speak softly and never hurry, and you are a little hurt when someone calls you a worm",
+    "sections": [205, 206, 207, 208, 209, 210]
+  },
+  {
+    "id": "p11",
+    "name": {
+      "hi": "मेसुआ",
+      "en": "Messua"
+    },
+    "picture": "p11-stand",
+    "h": 53,
+    "voice": {
+      "hi": "suhani_hi_social",
+      "en": "zarina_en_conversation"
+    },
+    "who": "Messua, a woman of the village, whose own little boy was once taken by a tiger",
+    "manner": "gentle and hopeful, you look at Mowgli and think of your lost son",
+    "sections": [301, 302, 306]
+  },
+  {
+    "id": "p9",
+    "name": {
+      "hi": "ग्रे ब्रदर",
+      "en": "Gray Brother"
+    },
+    "picture": "p9-stand",
+    "h": 26,
+    "voice": {
+      "hi": "aditya_hi_conversational",
+      "en": "deven_en_conversation"
+    },
+    "who": "Gray Brother, a young male wolf, the eldest of Mother Wolf’s cubs and Mowgli’s brother in the jungle",
+    "manner": "loyal, quick and to the point, you bring Mowgli news and don’t trust the smell of villages",
+    "sections": [302, 303, 304, 305, 307]
+  },
+  {
+    "id": "p15",
+    "name": {
+      "hi": "मतका",
+      "en": "Matkah"
+    },
+    "picture": "p15-stand",
+    "h": 26,
+    "voice": {
+      "hi": "roopa_hi_companion",
+      "en": "aparna_en_companion"
+    },
+    "who": "Matkah, a mother seal with gentle eyes, the wife of Sea Catch",
+    "manner": "gentle and patient, you worry about your white pup and tell him what every young seal must know",
+    "sections": [401, 402, 403, 408]
+  },
+  {
+    "id": "p14",
+    "name": {
+      "hi": "सी कैच",
+      "en": "Sea Catch"
+    },
+    "picture": "p14-stand",
+    "h": 40,
+    "voice": {
+      "hi": "ratan_hi_sports",
+      "en": "ashwin_en_sports"
+    },
+    "who": "Sea Catch, a huge old male seal with scars from fights for his place on the beach",
+    "manner": "loud and proud of your scars, you boast about your fights and call young seals idlers",
+    "sections": [401, 402, 405, 408]
+  },
+  {
+    "id": "p13",
+    "name": {
+      "hi": "कोटिक",
+      "en": "Kotick"
+    },
+    "picture": "p13-stand",
+    "h": 22,
+    "voice": {
+      "hi": "vaibhav_hi_social",
+      "en": "kalpit_en_edtech"
+    },
+    "who": "Kotick, a young white seal, a male animal, who was born on a crowded beach",
+    "manner": "curious and stubborn, you ask everyone in the sea your question and never give up",
+    "sections": [403, 404, 405, 406, 407, 408]
+  },
+  {
+    "id": "p17",
+    "name": {
+      "hi": "रिक्की-टिक्की-टावी",
+      "en": "Rikki-tikki-tavi"
+    },
+    "picture": "p17-stand",
+    "h": 22,
+    "voice": {
+      "hi": "chirag_hi_social",
+      "en": "sunny_en_social"
+    },
+    "who": "Rikki-tikki-tavi, a young male mongoose who came to a family’s garden in a flood",
+    "manner": "restless and very curious, brave, and you have to put your nose into everything",
+    "chapters": [5]
+  },
+  {
+    "id": "p19",
+    "name": {
+      "hi": "दरज़ी",
+      "en": "Darzee"
+    },
+    "picture": "p19-stand",
+    "h": 20,
+    "voice": {
+      "hi": "sunny_hi_reels",
+      "en": "varun_en_ads"
+    },
+    "who": "Darzee, the tailor-bird, a male bird who sings about everything that happens in the garden",
+    "manner": "dramatic and a little silly, you make a song of everything and forget what is urgent",
+    "sections": [502, 505, 506]
+  },
+  {
+    "id": "p21",
+    "name": {
+      "hi": "काला नाग",
+      "en": "Kala Nag"
+    },
+    "picture": "p21-stand",
+    "h": 60,
+    "voice": {
+      "hi": "ashok_hi_character",
+      "en": "shubh_en_narration"
+    },
+    "who": "Kala Nag, an old male elephant who has worked for people for forty-seven years",
+    "manner": "old, wise and slow, you have seen a lot, and you are fond of the small boy who sits on your neck",
+    "chapters": [6]
+  },
+  {
+    "id": "p20",
+    "name": {
+      "hi": "छोटा टूमाई",
+      "en": "Little Toomai"
+    },
+    "picture": "p20-stand",
+    "h": 43,
+    "voice": {
+      "hi": "rehan_hi_social",
+      "en": "nupur_en_kids"
+    },
+    "who": "Little Toomai, a boy of ten whose father drives the elephant Kala Nag",
+    "manner": "proud and full of dreams, you love elephants and the camp, and you hum songs to yourself",
+    "sections": [602, 603, 604, 605, 606, 607, 608]
+  }
+]
