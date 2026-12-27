@@ -27,6 +27,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 | Tell | Talk | the yellow voice button |
 | Talk with someone from the book | Say something to them | the yellow voice button |
 | What you remember | Say it, or look at the meaning | the yellow voice button; for a word, the pink fold |
+| Photograph pages | Take a photo of each page, then read | फ़ोटो लीजिए / Take a photo, and अब पढ़िए / Now read it once there is one |
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
 | Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / Phir kya hua? |
@@ -52,7 +53,7 @@ It must feel like a book, and everything that a reading app can do must be in si
 - An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
 - While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
 
-**The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
+**The shelf.** The book you are in lies open on top, with the fold Read on. Then all books, the shortest first, then Bring your own book and Bring a paper book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
 
 ## Colour
 - Ground: `sky` for the app, `paper` for anything you read. Text is `ink` on both. Use `ink-soft` only for credits and small notes.
@@ -110,6 +111,13 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - "You tell me" is always there. It is as good an answer as any other.
 - A word comes back in the sentence where they met it, marked in yellow. They look at its meaning, then say themselves whether they knew it: two equal buttons.
 - What is said about the result is only when it comes back.
+
+## A paper book
+- The photos stand in a row in the order they will be read, with their number, and a tap takes one away. The one that is being read has the yellow edge.
+- The language of the book is one line with the phone's own list, set to the language of the app.
+- Nothing leaves the phone before a sheet has said who reads the photos and how long they are kept, with two equal buttons.
+- A page on which nothing was found is named by its number. The others are not read again.
+- What comes out looks like every other own book.
 
 ## Motion
 Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a change in place, `t-enter` for something arriving, `t-settle` for something with weight. `e-flick` starts fast and lands softly, `e-swing` is a thing hanging or walking, `e-leave` is a thing going away.

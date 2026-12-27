@@ -14,6 +14,7 @@ import type {
   NewBook,
   PersonPage,
   Prepared,
+  ReadPhoto,
   Recall,
   Recalled,
   Refusal,
@@ -153,6 +154,8 @@ export const api = {
   recalled: (book: string, section: number, lang: Language, which: number, said: string) =>
     ask<Recalled>('POST', `/meet/${book}/${section}/recall/${lang}/${which}/check`, { json: { said } }),
 
+  /** The words on a photo of a page. */
+  readPhoto: (lang: Language, photo: Blob) => ask<ReadPhoto>('POST', `/paper/${lang}`, { body: photo }),
   /** A book of their own. The same one again says which chapters are there already. */
   sendBook: (book: NewBook) => ask<SentBook>('POST', '/books', { json: book }),
   sendChapter: (book: string, n: number, chapter: Chapter) =>

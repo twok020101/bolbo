@@ -13,6 +13,7 @@ type Service =
   | 'prism'
   | 'bulbul'
   | 'clone'
+  | 'page'
   | 'flux';
 
 /** `slow` never answers, `refused` is an error status, `broken` is what a confused model writes, `empty` finds nothing. */
@@ -29,6 +30,7 @@ export const forgetting = new Set<string>();
 
 export async function fakeFetch(url: string, init: RequestInit): Promise<Response> {
   const { pathname } = new URL(url);
+  if (pathname.startsWith('/doc-ai/')) return readPage(pathname, init);
   if (init.body instanceof FormData) {
     return pathname.endsWith('/voices/clone')
       ? speakLike(init.body, init.signal)
@@ -85,6 +87,38 @@ async function hear(form: FormData, signal: RequestInit['signal']): Promise<Resp
     language_code: 'hi-IN',
     words: heard,
   });
+}
+
+/* Document AI */
+
+/** A page of a paper book, which ends in the middle of a sentence. In every other language it is the Hindi one. */
+const PAPER = {
+  en: [
+    ['header', 'THE LAMP                 7'],
+    ['chapter-title', 'The Lamp'],
+    ['paragraph', 'Asha took the lamp and left the\nhouse. Nobody saw her go, and the road was emp-\nty.'],
+    ['image', 'A drawing of a girl with a lamp.'],
+    ['paragraph', 'At the river an old man sat in his boat and'],
+    ['page-number', '7'],
+  ],
+  hi: [
+    ['paragraph', 'आशा ने दीया उठाया और घर से निकल गई। किसी ने उसे जाते नहीं देखा।'],
+    ['paragraph', 'नदी पर एक बूढ़ा आदमी अपनी नाव में बैठा था।'],
+  ],
+};
+
+/** The name of the job is the language that was asked for. */
+async function readPage(path: string, { body, signal }: RequestInit): Promise<Response> {
+  if (body instanceof FormData) {
+    const wrong = await inTrouble('page', signal, { job_id: 'fake', status: 'failed' });
+    return wrong ?? Response.json({ job_id: body.get('language'), status: 'pending' }, { status: 201 });
+  }
+  const [job = '', what] = path.split('/').slice(-2);
+  if (what === 'status') return Response.json({ job_id: job, status: 'completed' });
+  const found = trouble.get('page') === 'empty' ? [] : job.startsWith('en') ? PAPER.en : PAPER.hi;
+  const blocks = found.map(([layout_tag, text], i) => ({ text, layout_tag, reading_order: i + 1 }));
+  // Not in order, as in a real reply.
+  return Response.json({ documents: [{ pages: [{ page_num: 1, blocks: blocks.toReversed() }] }] });
 }
 
 /* 105B */

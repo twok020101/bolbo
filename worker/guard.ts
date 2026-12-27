@@ -7,7 +7,7 @@ import { matchedRoutes } from 'hono/route';
 import { validator } from 'hono/validator';
 import { z } from 'zod';
 import type { Refusal } from '../shared/api.ts';
-import { PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
+import { PHOTO_BYTES, PIECE_BYTES, VOICE_BYTES } from '../shared/limits.ts';
 import { CHAPTER_BYTES, LIST_BYTES } from '../shared/upload.ts';
 import { addPerson, personByToken } from './db/people.ts';
 import type { Pot } from './db/spending.ts';
@@ -78,6 +78,7 @@ export const fromOurPages = createMiddleware(async (c, next) => {
 const atMost = (maxSize: number) => bodyLimit({ maxSize, onError: (c) => refuse(c, 'bad') });
 const sizedVoice = atMost(VOICE_BYTES);
 const sizedPiece = atMost(PIECE_BYTES);
+const sizedPhoto = atMost(PHOTO_BYTES);
 const sizedChapter = atMost(CHAPTER_BYTES);
 const sizedList = atMost(LIST_BYTES);
 const sizedJson = atMost(64_000);
@@ -86,6 +87,7 @@ export const sized = createMiddleware(async (c, next) => {
   const { path } = c.req;
   if (path.endsWith('/voice')) return sizedVoice(c, next);
   if (path.includes('/pieces/') || path.endsWith('/hear')) return sizedPiece(c, next);
+  if (path.startsWith('/api/paper/')) return sizedPhoto(c, next);
   if (path.includes('/chapters/')) return sizedChapter(c, next);
   return path === '/api/books' ? sizedList(c, next) : sizedJson(c, next);
 });
