@@ -51,6 +51,12 @@
 :is(.b-guest, .stands) .rod {
   display: none;
 }
+/* While they type, whoever is speaking has the place of the round button. */
+@media not ((min-width: 900px) and (min-height: 500px)) {
+  .b-guest ~ .b-spot[data-away="true"] {
+    display: none;
+  }
+}
 @container (max-height: 700px) {
   .b-talked .says {
     padding: 10px 14px;

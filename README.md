@@ -31,7 +31,7 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 **Talk with a character.** At the end of a section in one of our books, someone from it is there to talk to, by voice, in the language you speak. They know the story only as far as you have read, so they can't give anything away.
 
-**What you remember.** After a day, and again after 3, 7 and 21 days, someone from the book asks you about what you read. You answer in your own words, in any language, and then they tell it their way. Words whose meaning you looked up come back too. There are no points and no marks.
+**What you remember.** Once you finish a section, and again after 1, 3, 7 and 21 days, someone from the book asks you about what you read. You answer in your own words, in any language, and then they tell it their way. Words whose meaning you looked up come back too. There are no points and no marks.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
 
@@ -129,7 +129,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-aloud.ts <folder> [language] [section] [x8] [voice=…]` | Reads the start of a section aloud with the real Sarvam and compares when each word lights up with when Saaras hears it. Needs ffmpeg or a Mac. About Rs 2 for a language |
 | `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |
 | `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
-| `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud |
+| `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |
 | `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |

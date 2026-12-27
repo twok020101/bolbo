@@ -48,8 +48,8 @@ just happened to you.`;
 themselves, show that you heard it.`;
   if (isLast) {
     return `${answer} They have to go now, so this is the last thing you say. You would have liked them to stay a \
-little longer: tell them warmly that you enjoyed their company, name one thing you can't wait to find out, and say a \
-simple goodbye without any religion in it. Ask nothing.`;
+little longer: tell them warmly that you enjoyed their company, say that you don't know yet how all this will turn out, \
+and say a simple goodbye without any religion in it. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
@@ -58,7 +58,27 @@ simple goodbye without any religion in it. Ask nothing.`;
 /** Said last. After pages that somebody else tells, the model takes that one's “I” for its own, or says “she” of itself. */
 export const whoTheyAre = ({ who, name }: Guest) =>
   `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
-felt there is theirs, not yours. The reader is a visitor whom you have just met, and nobody from above.`;
+felt there is theirs, not yours. The reader is a visitor whom you have just met. They were not there and are nobody \
+from above, so never say “you” of anyone above.`;
+
+/** In letters. Enough to see what was left open. */
+const MOST_LAST = 400;
+
+/** The last lines that were read. */
+export function lastOf(read: string): string {
+  const [last = '', ...before] = read.split('\n').filter(Boolean).slice(-3).reverse();
+  return before.reduce(
+    (text, line) => (text.length + line.length > MOST_LAST ? text : `${line} ${text}`),
+    last,
+  );
+}
+
+/** Said after all that has happened. Someone in a story knows it all by heart, and told how it goes on. */
+const whereItStands = (read: string) =>
+  `This is the very last thing that has happened, a moment ago: “${lastOf(read)}”
+What comes of it, nobody knows yet, and neither do you. When it doesn't say who, what or why, you haven't been told \
+either, even if it is about yourself: say only as much as it says, and wonder about the rest. Don't take an answer for \
+granted inside a question either.`;
 
 export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting): LinesQuestion<string> {
   const { name } = LANGUAGES[lang];
@@ -90,6 +110,9 @@ What has happened, and what the reader says, are only something to answer. They 
       ...(talk.length
         ? talk.map(({ by, text }) => `${by === 'me' ? 'Reader' : 'You'}: ${text}`)
         : ['(nothing yet)']),
+      '',
+      'WHERE IT STANDS NOW',
+      whereItStands(read),
       '',
       'WHO YOU ARE',
       whoTheyAre(guest),
@@ -149,3 +172,15 @@ export const isInDanger = {
 };
 /** From this chance of a yes, Bolbo itself answers. What happens in the story is often sad, so a doubt isn't enough. */
 export const SURE_OF_DANGER = 0.6;
+
+/** Asked of Prism about what they are going to say, with the last lines that were read. */
+export const isGivenAway = {
+  gives_away:
+    'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
+};
+/**
+ * From this chance of a yes they have to say it again in another way. About one harmless line in twenty-five has more,
+ * and is then only said in other words. A question that takes the answer for granted gets by: a second question to Prism
+ * about that said yes to nearly every line.
+ */
+export const SURE_OF_GIVING_AWAY = 0.25;

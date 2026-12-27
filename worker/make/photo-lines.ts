@@ -18,13 +18,19 @@ export function linesOf(blocks: FoundBlock[]): PaperLine[] {
     .map(({ tag, t }): PaperLine => ({ k: TITLE.test(tag) ? 'h2' : tag === 'quote' ? 'quote' : 'p', t }));
 }
 
-/** One line, without marks of layout. A word that was cut at the end of a line is whole again. */
+/**
+ * One line, without marks of layout. A word that was cut at the end of a line is whole again.
+ * Scripts without small letters keep the hyphen: there it often belongs to the word, as in राज-कर्मचारी.
+ */
 const plain = (text: string): string =>
   text
     .replace(/<[^<>]+>/g, ' ')
     .replace(/^#+\s+/gm, '')
     .replace(/\*\*|__/g, '')
     .replace(/(\p{Ll})[-\u00ad]\s*\n\s*(?=\p{Ll})/gu, '$1')
+    .replace(/(\p{Lo}\p{M}*-)\s+(?=\p{Lo})/gu, '$1')
     .replace(/[\s\p{Cc}]+/gu, ' ')
+    // Print often has a gap before the danda, and then it can start a line on its own.
+    .replace(/ (?=[।॥])/g, '')
     .trim()
     .normalize('NFC');

@@ -100,6 +100,7 @@ flowchart LR
 - When the reader seems to be in danger, nobody plays on. Bolbo says fixed words that we wrote, with the numbers 14416 and 112.
 - After 6 turns they say goodbye, and the screen offers what the page offered: tell it, or read on.
 - `sarvam-105b-conversations` is asked first here, and 105B when it fails.
+- They hear last where the story stands, and that nobody knows more. Without it the big brother greeted readers with who had failed, which the next part tells. Prism compares every answer with the last lines read, and one that gives something away is asked for again.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
 **What you remember**

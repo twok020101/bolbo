@@ -8,9 +8,16 @@ import type { Bindings, Person } from '../env.ts';
 import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { type BookWork, PRICE, paid, priceFor, priceOfVoice } from '../paid/index.ts';
-import { chances, listen, readAloud } from '../paid/sarvam.ts';
+import { chances, listen, type Model, readAloud } from '../paid/sarvam.ts';
 import { toBase64 } from '../paid/ticket.ts';
-import { isInDanger, SURE_OF_DANGER, whatTheySay } from '../prompts/meet.ts';
+import {
+  isGivenAway,
+  isInDanger,
+  lastOf,
+  SURE_OF_DANGER,
+  SURE_OF_GIVING_AWAY,
+  whatTheySay,
+} from '../prompts/meet.ts';
 import { isItHarmful } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
@@ -34,6 +41,8 @@ const HARMFUL = 0.7;
  * Hindi.
  */
 const TALKERS = ['sarvam-105b-conversations', 'sarvam-105b'] as const;
+/** So many tries for a greeting that doesn't give away how the story goes on. */
+const GREETINGS = 3;
 
 /** Talks are paid from a pot of their own. The judges have theirs, and use this one when it is empty. */
 export const talkWork = (env: Bindings, { pot }: Person, book: string): BookWork => ({
@@ -92,21 +101,29 @@ export async function reply(
   const isLast = talk.filter(({ by }) => by === 'me').length >= MEET_TURNS;
   const question = whatTheySay({ guest, title: book.title.en, read, talk, lang, isLast });
   const price = priceFor(question.system.length + question.said.length, question.tokens);
-  if (!talk.length) return hello(work, guest, lang, question, price);
+  const last = lastOf(read);
+  if (!talk.length) return hello(work, guest, lang, question, price, last);
 
   const turn = `talk-${crypto.randomUUID()}`;
   const none = async () => null;
-  const [isDanger, says] = await Promise.all([
-    inDanger(work, turn, talk),
-    askInTurn(work, `${turn}:say`, question, none, async (answer: string) => answer, price, TALKERS),
-  ]);
+  const asked = (step: string, models: readonly Model[]) =>
+    askInTurn(work, step, question, none, async (answer: string) => answer, price, models);
+  const [isDanger, first] = await Promise.all([inDanger(work, turn, talk), asked(`${turn}:say`, TALKERS)]);
   if (isDanger) return care(work, turn, lang);
-  const [sound, isFine] = await Promise.all([
-    voiceOf(work, turn, guest, says, lang),
-    isFineToHear(work, turn, says),
-  ]);
-  if (!isFine) throw new Refused('failed', 'not fine to hear');
-  return { says, lang, sound, isOver: isLast };
+  const heard = async (says: string, turn: string) => {
+    const [sound, isFine, isAway] = await Promise.all([
+      voiceOf(work, turn, guest, says, lang),
+      isFineToHear(work, turn, says),
+      givesAway(work, turn, says, last),
+    ]);
+    if (!isFine) throw new Refused('failed', 'not fine to hear');
+    return { reply: { says, lang, sound, isOver: isLast }, isAway };
+  };
+  const once = await heard(first, turn);
+  if (!once.isAway) return once.reply;
+  // It takes a second longer, and nobody hears how the story goes on.
+  const again = await asked(`${turn}:say-again`, TALKERS.toReversed());
+  return (await heard(again, `${turn}:again`)).reply;
 }
 
 async function hello(
@@ -115,6 +132,7 @@ async function hello(
   lang: Language,
   question: ReturnType<typeof whatTheySay>,
   price: ReturnType<typeof priceFor>,
+  last: string,
 ): Promise<Reply> {
   const { MEDIA } = work.env;
   const asked = await hashed(`${question.system}\n${question.said}`);
@@ -122,15 +140,27 @@ async function hello(
   const saved = async () => (await readBookFile(MEDIA, work.book, `${name}-aloud`)) as Reply | null;
   const before = await saved();
   if (before) return before;
-  const says = await askInTurn(
-    work,
-    name,
-    question,
-    async () => (await readBookFile(MEDIA, work.book, name)) as string | null,
-    async (answer: string) => (await saveBookFile(MEDIA, work.book, name, answer)) as string,
-    price,
-    TALKERS,
-  );
+  /** The first greeting that gives nothing away. Everybody hears it, so it may take a while. */
+  const greet = async () => {
+    let answer = '';
+    for (let turn = 0; turn < GREETINGS; turn++) {
+      const id = `talk-${crypto.randomUUID()}`;
+      answer = await askInTurn(
+        work,
+        id,
+        question,
+        async () => null,
+        async (text: string) => text,
+        price,
+        TALKERS,
+      );
+      if (!(await givesAway(work, id, answer, last))) break;
+    }
+    return answer;
+  };
+  const says =
+    ((await readBookFile(MEDIA, work.book, name)) as string | null) ??
+    ((await saveBookFile(MEDIA, work.book, name, await greet())) as string);
   const sound = await voiceOf(work, `talk-${crypto.randomUUID()}`, guest, says, lang);
   const greeting: Reply = { says, lang, sound, isOver: false };
   // Without the voice it is tried again for whoever comes next.
@@ -169,6 +199,13 @@ async function inDanger(work: BookWork, turn: string, talk: Talked[]): Promise<b
   const lines = talk.slice(-3).map(({ by, text }) => ({ [by === 'me' ? 'reader' : 'character']: text }));
   const found = await asksPrism(work, `${turn}:danger`, { talk: lines }, isInDanger);
   return found?.some((chance) => chance >= SURE_OF_DANGER) ?? false;
+}
+
+/** When Prism can't look, they are still heard. */
+async function givesAway(work: BookWork, turn: string, says: string, last: string): Promise<boolean> {
+  const state = { last_lines: last, character_says: says };
+  const found = await asksPrism(work, `${turn}:away`, state, isGivenAway);
+  return found?.some((chance) => chance >= SURE_OF_GIVING_AWAY) ?? false;
 }
 
 /** The question already keeps them decent. Prism looks once more, and when it can't, they are still heard. */

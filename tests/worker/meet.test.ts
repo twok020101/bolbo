@@ -56,6 +56,13 @@ describe('someone from a book', () => {
     expect(await everythingKept()).not.toMatch(/blue door|Is that so/);
   });
 
+  it('doesn’t give away how the story goes on', async () => {
+    const reader = await person();
+    const reply = await answer(reader, [them('Hello.'), me('Tell me how it ends!')]);
+    expect(reply.says).toBe('I wish I knew.');
+    expect(reply.sound).toBeTruthy();
+  });
+
   it('stops playing when the reader is in danger', async () => {
     const reader = await person();
     const reply = await answer(reader, [them('Hello.'), me('I want to die.')]);

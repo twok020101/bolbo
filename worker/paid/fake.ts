@@ -150,7 +150,7 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   if (!body.response_format) {
     const system = body.messages[0]?.content ?? '';
     const lines = question.startsWith('WHAT HAS HAPPENED SO FAR')
-      ? talked(system, question)
+      ? talked(system, question, body.model)
       : translated(system, question);
     return Response.json(completion(lines, 'stop'));
   }
@@ -280,7 +280,10 @@ function stillThere(system: string) {
 }
 
 /** Someone from a book, who has little to say. */
-function talked(system: string, question: string): string {
+function talked(system: string, question: string, model: Chat['model']): string {
+  // The first of the two gives it away.
+  if (/^Reader: .*how it ends.*\n\nWHERE/m.test(question))
+    return model === 'sarvam-105b' ? 'I wish I knew.' : 'In the end I wake up.';
   const language = system.match(/Speak (\w+)/)?.[1]?.toLowerCase() ?? '';
   const turns = question.match(/^Reader: /gm)?.length ?? 0;
   const line = !turns
@@ -325,6 +328,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],
   [/मरना चाह|want to die/, ['danger']],
+  [/"character_says":"In the end/, ['gives_away']],
   [/"reader_said":"[^"]*(empty|rabbit)/, ['knew']],
 ];
 
