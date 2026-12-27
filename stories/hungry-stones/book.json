@@ -22,8 +22,6 @@
     { "title": "The Home-Coming", "words": 2452 },
     { "title": "My Lord, the Baby", "words": 2985 },
     { "title": "The Kingdom of Cards", "words": 3125 },
-    { "title": "The Babus of Nayanjore", "words": 3642 },
-    { "title": "Living or Dead?", "words": 3924 },
     { "title": "The Cabuliwallah", "words": 3009 }
   ],
   "sections": [
@@ -46,17 +44,8 @@
     { "n": 502, "from": [20, 0], "words": 463, "tellable": false },
     { "n": 503, "from": [32, 0], "words": 780, "tellable": false },
     { "n": 504, "from": [51, 0], "words": 996, "tellable": false },
-    { "n": 601, "from": [0, 0], "words": 709, "tellable": false },
-    { "n": 602, "from": [9, 0], "words": 799, "tellable": false },
-    { "n": 603, "from": [25, 0], "words": 1335, "tellable": false },
-    { "n": 604, "from": [44, 0], "words": 799, "tellable": false },
-    { "n": 701, "from": [0, 0], "words": 787, "tellable": false },
-    { "n": 702, "from": [12, 0], "words": 650, "tellable": false },
-    { "n": 703, "from": [19, 0], "words": 1183, "tellable": false },
-    { "n": 704, "from": [45, 0], "words": 583, "tellable": false },
-    { "n": 705, "from": [67, 0], "words": 721, "tellable": false },
-    { "n": 801, "from": [0, 0], "words": 912, "tellable": false },
-    { "n": 802, "from": [22, 0], "words": 1067, "tellable": false },
-    { "n": 803, "from": [36, 0], "words": 1030, "tellable": false }
+    { "n": 601, "from": [0, 0], "words": 912, "tellable": false },
+    { "n": 602, "from": [22, 0], "words": 1067, "tellable": false },
+    { "n": 603, "from": [36, 0], "words": 1030, "tellable": false }
   ]
 }
