@@ -5,7 +5,7 @@ import { forgetBook, keptIn, lastBook } from '../book/kept.ts';
 import { removeBook, useOwnBooks } from '../book/library.ts';
 import { isSent, unsend } from '../book/sent.ts';
 import { Books, BookTile, OpenBookRow } from '../design/parts/books.tsx';
-import { Quiet, TextButton } from '../design/parts/buttons.tsx';
+import { Button, Quiet, TextButton } from '../design/parts/buttons.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { OtherLangBelow } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
@@ -14,10 +14,12 @@ import { TryAgain } from '../design/parts/trouble.tsx';
 import { useWide } from '../design/parts/wide.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
+import { unlock } from '../stage/stage.ts';
 import { bookOf, minutesFor, sectionName, shelf, shortestFirst, useText, wordsIn } from '../stories.ts';
 import { useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 import { Bring } from './bring.tsx';
+import { useDue } from './due.ts';
 
 /** For someone who has never opened a book here. */
 const FIRST = 'bade-bhai-sahab';
@@ -30,6 +32,7 @@ export function Shelf() {
   const [removing, setRemoving] = useState<Book>();
   const work = useWork();
   const wide = useWide();
+  const due = useDue();
 
   const all = shortestFirst([...shelf, ...(own ?? [])]);
   const last = lastBook();
@@ -80,6 +83,19 @@ export function Shelf() {
           >
             {wide && <Peek key={first.id} book={first} />}
           </OpenBookRow>
+        )}
+        {due && due.length > 0 && (
+          <div class="b-back">
+            <Button
+              onClick={() => {
+                // Someone asks as soon as the next screen is there.
+                unlock();
+                go({ at: 'remember' });
+              }}
+            >
+              {text.remember.enter}
+            </Button>
+          </div>
         )}
         <h2>{text.shelf.all}</h2>
         <Books>

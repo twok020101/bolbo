@@ -1,5 +1,6 @@
 import { type Book, compareSpots, type Spot, sectionAt } from '../../shared/book.ts';
 import { newStore } from '../store.ts';
+import type { Again, Learnt } from './again.ts';
 import { type Point, type Stretch, touches, wholeSentences } from './taken.ts';
 
 /** What this phone keeps of each book that someone reads: how far they are, their highlights and their bookmarks. */
@@ -33,6 +34,9 @@ export type Kept = {
   sent?: 'some' | 'all';
   marks: Mark[];
   folds: Mark[];
+  /** The words whose meaning they read, and the sections whose end they saw: when each of them comes back. */
+  learnt?: Learnt[];
+  ends?: Record<number, Again | null>;
 };
 
 /** Longer is not needed to know a sentence again. */

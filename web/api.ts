@@ -14,6 +14,8 @@ import type {
   NewBook,
   PersonPage,
   Prepared,
+  Recall,
+  Recalled,
   Refusal,
   Reply,
   SentBook,
@@ -143,6 +145,13 @@ export const api = {
   /** What they answer, or how they greet when nothing was said yet. */
   talk: (book: string, section: number, guest: string, talk: TalkOn) =>
     ask<Reply>('POST', `/meet/${book}/${section}/${guest}`, { json: talk }),
+
+  /** One of the two questions about a section they read, and what is told once it is answered. */
+  recall: (book: string, section: number, lang: Language, which: number) =>
+    ask<Recall>('POST', `/meet/${book}/${section}/recall/${lang}/${which}`),
+  /** Whether what they said shows that they still knew it. */
+  recalled: (book: string, section: number, lang: Language, which: number, said: string) =>
+    ask<Recalled>('POST', `/meet/${book}/${section}/recall/${lang}/${which}/check`, { json: { said } }),
 
   /** A book of their own. The same one again says which chapters are there already. */
   sendBook: (book: NewBook) => ask<SentBook>('POST', '/books', { json: book }),

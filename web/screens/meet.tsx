@@ -2,21 +2,15 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Reply, Talked } from '../../shared/api.ts';
 import { type Book, nextSection, sectionOf } from '../../shared/book.ts';
 import { isLanguage, type Language, typedIn } from '../../shared/languages.ts';
-import { MEET_IN_ALL, MEET_LETTERS, MEET_TALK } from '../../shared/limits.ts';
 import type { Guest as Someone } from '../../shared/story.ts';
 import { api } from '../api.ts';
-import { dropCleaner, prepareCleaner } from '../audio/clean.ts';
-import type { Take } from '../audio/recorder.ts';
-import { turnOf, type Voice, voiceOf } from '../audio/turn.ts';
+import { useVoice, type Voice, voiceOf } from '../audio/turn.ts';
 import { keptIn } from '../book/kept.ts';
-import { Button, Flap, TextButton } from '../design/parts/buttons.tsx';
-import { useTalkConsent } from '../design/parts/consent.tsx';
+import { Button, Flap } from '../design/parts/buttons.tsx';
 import { Guest, Guests, Says } from '../design/parts/guest.tsx';
-import { LineField } from '../design/parts/line.tsx';
 import { Ask, Foot, Prompt } from '../design/parts/prompt.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { Trouble, TryAgain } from '../design/parts/trouble.tsx';
-import { VoiceButton } from '../design/parts/voice.tsx';
 import { asPerson } from '../person.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
@@ -24,8 +18,7 @@ import { unlock } from '../stage/stage.ts';
 import { guestsOf, useBook } from '../stories.ts';
 import { useWork } from '../wait.ts';
 import { words } from '../words.ts';
-import { useMic } from './mic.ts';
-import { isHeard } from './steps.ts';
+import { type Mine, useSaying, wordsOf } from './saying.tsx';
 
 type Props = { story: string; part: number };
 
@@ -65,45 +58,36 @@ export function Meet({ story, part }: Props) {
 }
 
 type TalkProps = { book: Book; part: number; guest: Someone; onClose: () => void };
-/** What the reader says: a recording, or typed. */
-type Mine = Take | string;
 
 /** They speak in the language that the reader chose for this book, and change to the one the reader speaks. */
-function firstLanguage(book: Book, own: Language): Language {
+export function firstLanguage(book: Book, own: Language): Language {
   const page = keptIn(book.id).lang;
   return page && isLanguage(page) ? page : own;
 }
 
 function TalkWith({ book, part, guest, onClose }: TalkProps) {
   const lang = useLang();
-  const { meet, tell, answer } = words[lang];
+  const { meet, answer } = words[lang];
   const [talk, setTalk] = useState<Talked[]>([]);
   const [reply, setReply] = useState<Reply>();
-  const [voice, setVoice] = useState<Voice>();
-  const [typing, setTyping] = useState<{ tapped: boolean }>();
-  const [note, setNote] = useState<string>();
+  const [voice, setVoice] = useVoice();
   /** What to do again when it failed. */
   const [last, setLast] = useState<Mine>();
-  const consent = useTalkConsent();
   const answering = useWork();
 
   /** Undefined when nothing was heard. */
   async function answerTo(mine?: Mine): Promise<{ next: Talked[]; reply: Reply; voice?: Voice } | undefined> {
     let language = reply?.lang ?? firstLanguage(book, lang);
-    let said = typeof mine === 'string' ? mine : undefined;
-    if (said) language = typedIn(said, language);
-    if (mine !== undefined && typeof mine !== 'string') {
-      const mp3 = await turnOf(mine);
-      const heard = mp3 && (await api.hearTalk(book.id, part, mp3));
-      if (!heard?.text) return;
-      said = heard.text;
-      language = heard.lang ?? language;
-      // From now on it needs no hearing, if the answer fails.
-      setLast(said);
-    }
     // A line that got no answer is said again, or something else in its place.
-    const before = talk.at(-1)?.by === 'me' ? talk.slice(0, -1) : talk;
-    const next: Talked[] = said ? [...before, { by: 'me', text: said }] : before;
+    let next = talk.at(-1)?.by === 'me' ? talk.slice(0, -1) : talk;
+    if (mine !== undefined) {
+      const said = await wordsOf(book.id, part, mine);
+      if (!said) return;
+      language = said.lang ?? typedIn(said.text, language);
+      next = [...next, { by: 'me', text: said.text }];
+      // From now on it needs no hearing, if the answer fails.
+      setLast(said.text);
+    }
     setTalk(next);
     const page = book.lang ? undefined : (keptIn(book.id).lang ?? lang);
     const answered = await api.talk(book.id, part, guest.id, { lang: language, page, talk: next });
@@ -116,11 +100,11 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
 
   const say = (mine?: Mine) => {
     setLast(mine);
-    setNote(undefined);
+    saying.setNote(undefined);
     void answering.run(
       () => asPerson(() => answerTo(mine)),
       (answered) => {
-        if (!answered) return setNote(answer.notHeard);
+        if (!answered) return saying.setNote(answer.notHeard);
         setTalk(answered.next);
         setReply(answered.reply);
         setVoice(answered.voice);
@@ -128,43 +112,27 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
     );
   };
 
-  const { mic, open, finish } = useMic(
-    { talk: MEET_TALK, inAll: MEET_IN_ALL },
-    {
-      onTake: (take, said) => (isHeard(said) ? say(take) : setNote(answer.notHeard)),
-      onProblem(why) {
-        setNote(tell.noMic[why]);
-        setTyping({ tapped: false });
-      },
-    },
-  );
-  const recorder = mic.at === 'open' ? mic.recorder : undefined;
-
-  useEffect(() => {
-    prepareCleaner();
-    say();
-    return dropCleaner;
-  }, []);
-  // The one that was heard before this one is not needed again.
-  useEffect(() => () => URL.revokeObjectURL(voice?.url ?? ''), [voice]);
-
-  const listen = () => {
-    setNote(undefined);
+  const name = guest.name[lang];
+  const saying = useSaying({
+    label: meet.one(name),
+    off: answering.busy || !reply,
+    turn: talk.length,
+    onSaid: say,
     // They stop talking when the reader begins.
-    setVoice(undefined);
-    void open();
-  };
+    onStart: () => setVoice(undefined),
+    under: talk.length < 2 && <span>{meet.honest}</span>,
+  });
+  useEffect(() => say(), []);
 
   const mine = talk.findLast(({ by }) => by === 'me')?.text;
   const isOver = reply?.isOver ?? false;
-  const isBusy = answering.busy || mic.at === 'opening' || mic.at === 'closing';
-  const name = guest.name[lang];
+  const { isListening } = saying;
 
   return (
     <section class="b-screen b-full b-say">
       <Closer onClose={onClose} />
       <Ask>
-        <Prompt sub={note}>{name}</Prompt>
+        <Prompt sub={saying.note}>{name}</Prompt>
         {answering.why ? (
           <TryAgain why={answering.why} onAgain={() => say(last)} />
         ) : (
@@ -172,79 +140,28 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
             {answering.busy ? (reply || mine ? meet.thinking : meet.wait) : reply?.says}
           </Says>
         )}
-        {typing && !isOver && !answering.why && (
-          <LineField
-            key={talk.length}
-            label={meet.one(name)}
-            hint={meet.type}
-            letters={MEET_LETTERS}
-            {...typing}
-            onLine={(line) => {
-              unlock();
-              say(line);
-            }}
-          />
-        )}
+        {!isOver && !answering.why && saying.field}
       </Ask>
       <Guest
         story={book.id}
         guest={guest}
         voice={voice}
-        gesture={recorder ? 'lean' : answering.busy && talk.length > 0 ? 'look' : reply ? 'nod' : undefined}
+        gesture={
+          isListening ? 'lean' : answering.busy && talk.length > 0 ? 'look' : reply ? 'nod' : undefined
+        }
         onSaid={() => setVoice(undefined)}
       />
-      {isOver ? (
-        <Over book={book} part={part} isCare={reply?.isCare ?? false} />
-      ) : (
-        <>
-          <VoiceButton
-            away={typing !== undefined}
-            disabled={isBusy || !reply}
-            voice={recorder}
-            onClick={() => (recorder ? finish() : consent.first(listen))}
-          >
-            {recorder ? tell.done : tell.talk}
-          </VoiceButton>
-          <Foot>
-            {recorder && tell.listening}
-            {mic.at === 'closed' && (
-              <>
-                {talk.length < 2 && <span>{meet.honest}</span>}
-                {typing ? (
-                  <TextButton onClick={() => setTyping(undefined)}>{meet.aloud}</TextButton>
-                ) : (
-                  reply && (
-                    <TextButton onClick={() => consent.first(() => setTyping({ tapped: true }))}>
-                      {meet.type}
-                    </TextButton>
-                  )
-                )}
-              </>
-            )}
-          </Foot>
-        </>
-      )}
-      {consent.sheet}
+      {isOver ? <Over book={book} part={part} isCare={reply?.isCare ?? false} /> : saying.below}
     </section>
   );
 }
 
 /** They said goodbye. What is next is the same as on the page they came from. */
 function Over({ book, part, isCare }: { book: Book; part: number; isCare: boolean }) {
-  const { meet, read } = words[useLang()];
+  const { read } = words[useLang()];
   const story = book.id;
   const next = nextSection(book, part);
-  if (isCare) {
-    return (
-      <Foot>
-        {['14416', '112'].map((number) => (
-          <a key={number} class="b-text" href={`tel:${number}`}>
-            {meet.call(number)}
-          </a>
-        ))}
-      </Foot>
-    );
-  }
+  if (isCare) return <Numbers />;
   const goOn = next && (() => go({ at: 'read', story, part: next.n }));
   if (!sectionOf(book, part)?.tellable) {
     return <Flap onClick={goOn ?? (() => go({ at: 'books' }))}>{goOn ? read.goOn : read.bookEnd}</Flap>;
@@ -258,5 +175,19 @@ function Over({ book, part, isCare }: { book: Book; part: number; isCare: boolea
       )}
       <Flap onClick={() => go({ at: 'tell', story, part })}>{read.tellIt}</Flap>
     </>
+  );
+}
+
+/** Of people who listen, day and night. */
+export function Numbers() {
+  const { meet } = words[useLang()];
+  return (
+    <Foot>
+      {['14416', '112'].map((number) => (
+        <a key={number} class="b-text" href={`tel:${number}`}>
+          {meet.call(number)}
+        </a>
+      ))}
+    </Foot>
   );
 }

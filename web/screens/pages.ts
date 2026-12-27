@@ -9,6 +9,7 @@ import {
   sectionOf,
   sectionsIn,
 } from '../../shared/book.ts';
+import { keepEnd } from '../book/again.ts';
 import { type Flip, newFlip } from '../book/flip.ts';
 import { keepPlace, keptIn } from '../book/kept.ts';
 import { type Leaf, type Leaves, newLeaves, THE_END } from '../book/leaves.ts';
@@ -82,6 +83,11 @@ export function usePages({ book, part, blocks, lang, size, bookmarks, visit }: O
     view.current = now;
     leaves.current?.show(now);
     const next = leaves.current?.leaf(now);
+    // Its last page counts too: on a laptop the end lies beside it.
+    if (next && (next.page === 0 || next.page === next.of)) {
+      const ended = sectionAt(book, chapter, next.spot);
+      if (ended) keepEnd(book.id, ended.n);
+    }
     setLeaf(next);
     setUnder(undefined);
     return next?.spot ?? place.current;

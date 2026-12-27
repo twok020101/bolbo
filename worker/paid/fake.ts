@@ -128,7 +128,9 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
         ? BROTHERS
         : 'line_1' in properties
           ? scenesInOrder(properties)
-          : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
+          : 'second' in properties
+            ? stillThere(body.messages[0]?.content ?? '')
+            : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -227,6 +229,16 @@ function translated(system: string, question: string): string {
     .join('');
 }
 
+/** Two questions about whatever was read. */
+function stillThere(system: string) {
+  const language = system.match(/asks and tells in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
+  return {
+    first: { line: 1, asks: say('What was in the jar?'), tells: say('It was empty, sadly.') },
+    second: { line: 2, asks: say('Whom did I follow?'), tells: say('A rabbit with a watch.') },
+  };
+}
+
 /** Someone from a book, who has little to say. */
 function talked(system: string, question: string): string {
   const language = system.match(/Speak (\w+)/)?.[1]?.toLowerCase() ?? '';
@@ -273,6 +285,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/हँस|funny/, ['funny', 'laughed_at']],
   [/चश्म|glasses/, ['big_brother_glasses']],
   [/मरना चाह|want to die/, ['danger']],
+  [/"reader_said":"[^"]*(empty|rabbit)/, ['knew']],
 ];
 
 type Decision = { state: object; questions: object };

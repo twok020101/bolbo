@@ -10,6 +10,8 @@ export type Route =
   | { at: 'tell'; story: string; part: number }
   /** Talking with someone from the book, after a section. */
   | { at: 'meet'; story: string; part: number }
+  /** What they read comes back. */
+  | { at: 'remember' }
   /** The feed. With an id it opens at that telling, and the rest of the feed is below it. */
   | { at: 'watch'; id?: string }
   /** With an id: a telling of theirs that isn't posted yet. */
@@ -51,7 +53,7 @@ export function toRoute({ pathname, search, hash }: Pick<URL, 'pathname' | 'sear
   if (at === 't' && first) return { at: 'watch', id: first };
   if (at === 'f' && hash) return { at: 'invite', token: hash.slice(1) };
   if (at === 'me') return { at, id: first };
-  if (at === 'books' || at === 'watch' || at === 'family') return { at };
+  if (at === 'books' || at === 'remember' || at === 'watch' || at === 'family') return { at };
   return { at: 'open' };
 }
 

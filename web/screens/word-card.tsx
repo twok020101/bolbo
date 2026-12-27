@@ -2,6 +2,7 @@ import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Block, type Book, type Section, sectionAt } from '../../shared/book.ts';
 import { api } from '../api.ts';
+import { keepWord } from '../book/again.ts';
 import { boxesOf } from '../book/bands.ts';
 import { COLOURS, type Colour } from '../book/kept.ts';
 import { isSent, useWaiting, withBook } from '../book/sent.ts';
@@ -161,6 +162,13 @@ function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word:
       meanings.set(name, answer.meaning);
       return answer.meaning;
     }, setMeaning);
+
+  // It comes back on another day.
+  useEffect(() => {
+    if (!meaning) return;
+    const sentence = textOf(blocks, wholeSentences({ from, to }));
+    keepWord(book.id, { word, sentence, lang, meaning });
+  }, [meaning]);
 
   const isFree = isSent(book);
   useEffect(() => {

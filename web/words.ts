@@ -219,6 +219,23 @@ const hi = {
     aloud: 'बोलकर बात कीजिए',
     call: (number: string) => `${number} पर फ़ोन कीजिए`,
   },
+  /** What they read comes back. */
+  remember: {
+    enter: 'आपको क्या याद है?',
+    word: 'यहाँ इस शब्द का मतलब?',
+    show: 'मतलब देखिए',
+    knew: 'याद था',
+    notYet: 'अभी नहीं',
+    tell: 'आप ही बताइए',
+    next: 'आगे चलिए',
+    /** Undefined when it doesn't come back. */
+    again: (days?: number) =>
+      days === undefined ? '' : days === 1 ? 'यह सवाल कल फिर आएगा।' : `यह सवाल ${days} दिन बाद फिर आएगा।`,
+    over: 'आज के लिए इतना ही।',
+    later: 'थोड़ा भूलकर याद करने से बात देर तक याद रहती है।',
+    none: 'पहले थोड़ा पढ़िए। फिर यहाँ उसी की बातें लौटेंगी।',
+    toBooks: 'किताबें देखिए',
+  },
   answer: {
     type: 'लिखकर बताइए',
     skip: 'रहने दीजिए',
@@ -540,6 +557,21 @@ const en: typeof hi = {
     type: 'Type instead',
     aloud: 'Talk instead',
     call: (number) => `Call ${number}`,
+  },
+  remember: {
+    enter: 'What do you remember?',
+    word: 'What does this word mean here?',
+    show: 'Show the meaning',
+    knew: 'I knew it',
+    notYet: 'Not yet',
+    tell: 'You tell me',
+    next: 'Go on',
+    again: (days) =>
+      days === undefined ? '' : days === 1 ? 'This comes back tomorrow.' : `This comes back in ${days} days.`,
+    over: 'That’s all for today.',
+    later: 'Forgetting a little and remembering again makes it stay.',
+    none: 'Read a little first. Then it comes back here.',
+    toBooks: 'See the books',
   },
   answer: {
     type: 'Type it',

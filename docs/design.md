@@ -26,6 +26,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 | Read | Read | none on a page. At the end of a section: अब आप सुनाइए / Now you tell it |
 | Tell | Talk | the yellow voice button |
 | Talk with someone from the book | Say something to them | the yellow voice button |
+| What you remember | Say it, or look at the meaning | the yellow voice button; for a word, the pink fold |
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
 | Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / Phir kya hua? |
@@ -102,6 +103,13 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - They speak the language that you speak, and change with you. Typing is always one tap away.
 - "An AI voice. This talk isn't kept." stands under the first greeting.
 - They never praise you, never test you, and say goodbye by themselves after six turns. Then the page's own buttons are there again.
+
+## What you remember
+- One button on the shelf, only on a day when something comes back. No number on it, no reminder and no streak: missing a day costs nothing.
+- Someone from the book asks as a friend would. They never say right or wrong. They tell it themselves, and the writer's sentence stands below in `font-story`.
+- "You tell me" is always there. It is as good an answer as any other.
+- A word comes back in the sentence where they met it, marked in yellow. They look at its meaning, then say themselves whether they knew it: two equal buttons.
+- What is said about the result is only when it comes back.
 
 ## Motion
 Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a change in place, `t-enter` for something arriving, `t-settle` for something with weight. `e-flick` starts fast and lands softly, `e-swing` is a thing hanging or walking, `e-leave` is a thing going away.
