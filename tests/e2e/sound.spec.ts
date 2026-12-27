@@ -1,5 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
 import { speaking } from './made-up-voice.ts';
+import { expect, type Page, test } from './test.ts';
 
 test.use({ launchOptions: { args: speaking({ pause: 1, talk: 2 }, { pause: 3, talk: 2 }, { pause: 1 }) } });
 

@@ -1,5 +1,5 @@
-import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { Person } from './person.ts';
+import { type Browser, type BrowserContext, expect, type Page, test } from './test.ts';
 
 /** Your page, your family and the link you send them. */
 

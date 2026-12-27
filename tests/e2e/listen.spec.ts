@@ -1,6 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
 import { words } from '../../web/words.ts';
 import { makeEpub } from './made-up-book.ts';
+import { expect, type Page, test } from './test.ts';
 
 const { read: say, trouble } = words.en;
 

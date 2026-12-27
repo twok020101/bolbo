@@ -1,7 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
 import { words } from '../../web/words.ts';
 import { turnTo } from './hands.ts';
 import { speaking } from './made-up-voice.ts';
+import { expect, type Page, test } from './test.ts';
 
 /** What was read comes back: someone from the book asks about it, and a word stands in its sentence again. */
 

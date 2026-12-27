@@ -3,6 +3,7 @@ import { ADMIN_KEY } from '../../playwright.config.ts';
 import type { Audience, Me } from '../../shared/api.ts';
 import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import { silence } from '../silence.ts';
+import { newHome } from './test.ts';
 
 type Told = {
   part?: number;
@@ -18,6 +19,8 @@ const WORDS = 'तो दो भाई थे। बड़ा वाला ह�
 
 /** Someone who does things through the app's own API, with fake AI, before the test looks at a screen. */
 export class Person {
+  private readonly ip = newHome();
+
   /** `page.request` and `context.request` make them the person in that browser. */
   constructor(
     private readonly browser: APIRequestContext,
@@ -25,7 +28,11 @@ export class Person {
   ) {}
 
   private async send(method: string, path: string, data: object = {}) {
-    const headers = { origin: this.home, ...(data instanceof Buffer && { 'content-type': 'audio/mpeg' }) };
+    const headers = {
+      origin: this.home,
+      'cf-connecting-ip': this.ip,
+      ...(data instanceof Buffer && { 'content-type': 'audio/mpeg' }),
+    };
     const reply = await this.browser.fetch(`${this.home}/api${path}`, { method, headers, data });
     if (!reply.ok()) throw new Error(`${method} ${path} was refused with ${reply.status()}`);
     return reply;

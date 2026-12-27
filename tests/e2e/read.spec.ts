@@ -1,10 +1,10 @@
-import { expect, type Page, test } from '@playwright/test';
 import type { TellingView } from '../../shared/api.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import sample from '../../shared/sample-telling.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
 import { Finger, isSeen, turnTo } from './hands.ts';
 import { makeEpub } from './made-up-book.ts';
+import { expect, type Page, test } from './test.ts';
 
 const { read: say, places, trouble, part } = words.en;
 

@@ -1,9 +1,9 @@
-import { type APIRequestContext, expect, type Locator, type Page, request, test } from '@playwright/test';
 import type { Feed } from '../../shared/api.ts';
 import { likenessWords } from '../../shared/consent.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
+import { type APIRequestContext, expect, type Locator, type Page, request, test } from './test.ts';
 
 declare global {
   interface Window {

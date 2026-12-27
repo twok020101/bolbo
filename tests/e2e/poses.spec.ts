@@ -1,10 +1,10 @@
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, type Page, type Route, test } from '@playwright/test';
 import { canvasOf } from '../../scripts/canvas.ts';
 import { drawSheet, sheets, spendAtMost } from '../../scripts/looks.ts';
 import { LITTLE_BROTHER, posesOf, THREE } from '../../scripts/poses.ts';
+import { expect, type Page, type Route, test } from './test.ts';
 
 const [elder, boy] = sheets();
 /** The brothers' real sheets, as if the artist had just sent them. */

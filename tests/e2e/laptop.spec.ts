@@ -1,9 +1,9 @@
-import { expect, type Page, test } from '@playwright/test';
 import { CONSENT } from '../../shared/consent.ts';
 import { words } from '../../web/words.ts';
 import { makeEpub } from './made-up-book.ts';
 import { speaking } from './made-up-voice.ts';
 import { Person } from './person.ts';
+import { expect, type Page, test } from './test.ts';
 
 /** What a laptop has and a phone doesn't: room beside things, a keyboard, and files to drop. The feed is in watch.spec.ts. */
 

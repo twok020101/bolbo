@@ -1,5 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
 import { words } from '../../web/words.ts';
+import { expect, type Page, test } from './test.ts';
 
 /** Someone photographs a page of a paper book, and reads it here. */
 
