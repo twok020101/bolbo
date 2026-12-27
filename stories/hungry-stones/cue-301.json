@@ -3,19 +3,34 @@
     "hi": "He had then hastened to see her as soon as he found out where she was.",
     "en": "He had then hastened to see her as soon as he found out where she was."
   },
+  "soFar": {
+    "hi": "फटिक और उसके दोस्त लकड़ी का लट्ठा लुढ़काते हैं, जिस पर उसका भाई माखन बैठा है। दोनों लड़ते हैं, तभी उनके मामा बिशंबर आ जाते हैं।",
+    "en": "Phatik and his friends roll a log away with his brother Makhan on it. The brothers fight, and then a stranger comes, who is their mother’s brother Bishamber."
+  },
   "start": {
     "en": "So there’s this boy named Phatik, and…",
-    "hi": "तो एक लड़का था जिसका नाम फतिक था, और…"
+    "hi": "तो एक लड़का था, उसका नाम फटिक था, और…"
   },
   "question": {
     "en": "What did you break and get scolded for?",
     "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
   },
-  "names": ["Phatik", "फ़ाटिक", "Makhan", "माखन", "Mother", "माँ", "Bishamber", "बिशंबर"],
+  "names": [
+    "Chakravorti",
+    "चक्रवर्ती",
+    "Phatik",
+    "फटिक",
+    "Makhan",
+    "माखन",
+    "Bishamber",
+    "बिशंबर",
+    "Mother",
+    "माँ"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Phatik and the village boys try to move a heavy log but Makhan sits on it and Phatik threatens him.",
+      "when": "Phatik wants to roll a big log away with the village boys, but his brother Makhan sits down on it.",
       "keywords": [
         "log",
         "threat",
@@ -33,7 +48,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The boys roll the log and Makhan along the ground while Phatik commands them to do so.",
+      "when": "Phatik says Heave ho, and the boys roll the log with Makhan on it, and he falls down.",
       "keywords": [
         "roll",
         "ground",
@@ -52,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Makhan attacks Phatik and then a grey-haired stranger asks Phatik for directions to the Chakravorti house.",
+      "when": "Makhan hits Phatik and runs home, and a stranger with grey hair gets off a boat and asks Phatik the way.",
       "keywords": [
         "attack",
         "stranger",
@@ -71,7 +86,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Phatik argues with his mother and Makhan about hitting Makhan before Phatik attacks Makhan again.",
+      "when": "Mother calls Phatik, and Makhan tells a lie, and the brothers fight again.",
       "keywords": [
         "argue",
         "mother",
@@ -89,7 +104,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Phatik's mother beats Phatik and the grey-haired stranger reveals he is her brother Bishamber.",
+      "when": "The stranger comes in, and he is Mother’s brother Bishamber.",
       "keywords": [
         "beats",
         "brother",

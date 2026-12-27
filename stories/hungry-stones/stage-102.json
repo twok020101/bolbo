@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -12,11 +12,11 @@
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
@@ -24,12 +24,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-steps",
+        "picture": "thing-staircase",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["steps", "सीढ़ियाँ", "seedhiyan"],
+        "on": ["staircase"],
         "by": 2.4,
         "acts": [
           {
@@ -42,8 +42,8 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -66,8 +66,8 @@
         "id": "thing",
         "picture": "thing-curtain",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["curtain"],
         "by": 2.4,
@@ -82,8 +82,8 @@
     ],
     "scene_3": [
       {
-        "id": "p6",
-        "picture": "man_b-low",
+        "id": "p22",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -103,32 +103,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p4",
-        "picture": "old_man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Srijut", "सृजित"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-hat",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-plate",
+        "x": 70,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["hat"],
+        "on": ["plate"],
         "by": 2.4,
         "acts": [
           {
@@ -141,8 +122,8 @@
     ],
     "scene_4": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -165,8 +146,8 @@
         "id": "thing",
         "picture": "thing-pillars",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["pillars", "स्तंभ", "stambh"],
         "by": 2.4,
@@ -181,8 +162,8 @@
     ],
     "scene_5": [
       {
-        "id": "p6",
-        "picture": "man_b-low",
+        "id": "p22",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -202,32 +183,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p4",
-        "picture": "old_man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 52,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Srijut", "सृजित"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-lamp",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-newspaper",
+        "x": 70,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["lamp", "दीवा", "diwa"],
+        "on": ["newspaper"],
         "by": 2.4,
         "acts": [
           {
@@ -241,7 +203,26 @@
   },
   "cast": [
     {
-      "id": "p6",
+      "id": "p22",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -258,31 +239,12 @@
         }
       ],
       "idle": ["look", "nod"]
-    },
-    {
-      "id": "p4",
-      "picture": "old_man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 52,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Srijut", "सृजित"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
+      "id": "p22",
+      "picture": "man_c-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -302,6 +264,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-steps",
+  "hint": "thing-staircase",
   "art": {}
 }

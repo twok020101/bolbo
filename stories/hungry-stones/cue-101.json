@@ -3,19 +3,34 @@
     "hi": "I looked back, but there was no one.",
     "en": "I looked back, but there was no one."
   },
+  "soFar": {
+    "hi": "रेलगाड़ी में एक अजनबी बताता है कि वह कभी एक सूने महल में रहने लगा था। एक शाम उसे सीढ़ियों पर पैरों की आवाज़ आई, पर वहाँ कोई नहीं था।",
+    "en": "A stranger on a train tells how he once moved into an empty marble palace. An old clerk warned him. One evening he heard feet on the steps, but nobody was there."
+  },
   "start": {
-    "en": "So there’s this guy who goes back to…",
-    "hi": "तो एक आदमी है जो कलकत्ता वापस जाता है…"
+    "en": "So there’s this man on a train, and he says…",
+    "hi": "तो रेलगाड़ी में एक आदमी मिलता है, और वह कहता है…"
   },
   "question": {
-    "en": "What did you hide so well that you never found it again?",
-    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+    "en": "What do you never travel without?",
+    "hi": "किस चीज़ के बिना आप कभी सफ़र पर नहीं निकलते?"
   },
-  "names": ["Persian", "फ़ारसी", "English", "अंग्रेज़", "Karim Khan", "करीम खान"],
+  "names": [
+    "Barich",
+    "बरीच",
+    "Calcutta",
+    "कलकत्ता",
+    "tax collector",
+    "टैक्स कलेक्टर",
+    "Karim Khan",
+    "करीम ख़ान",
+    "Persian lady",
+    "ईरानी लड़की"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator and his kinsman return to Calcutta and meet a strange man on a train.",
+      "when": "The narrator and his cousin travel home to Calcutta and meet a strange man on the train.",
       "keywords": [
         "train",
         "calcutta",
@@ -32,7 +47,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator and his kinsman listen to the man quote science and the Vedas in a waiting room.",
+      "when": "In the waiting room the strange man starts to tell them what once happened to him.",
       "keywords": [
         "waiting",
         "room",
@@ -51,7 +66,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator becomes a cotton duty collector at Barich and describes the lonely marble palace there.",
+      "when": "As a young man he collected the cotton tax at Barich, where an old marble palace stood all alone by the river.",
       "keywords": [
         "collector",
         "cotton",
@@ -68,7 +83,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The narrator stays in the lonely palace and feels a weird fascination and dread about the place.",
+      "when": "The old clerk Karim Khan warns him not to spend the night in the palace, but he moves in.",
       "keywords": [
         "palace",
         "lonely",
@@ -87,7 +102,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The narrator sits by the water and hears a footfall on the steps behind him with no one there.",
+      "when": "One evening he sits on the steps by the water and hears feet behind him, but nobody is there.",
       "keywords": [
         "water",
         "footfall",

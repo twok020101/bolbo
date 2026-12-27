@@ -3,19 +3,23 @@
     "hi": "Phatik very slowly turned his head and, without seeing anybody, said: “Mother, the holidays have come.”",
     "en": "Phatik very slowly turned his head and, without seeing anybody, said: “Mother, the holidays have come.”"
   },
+  "soFar": {
+    "hi": "फटिक बारिश में भाग जाता है और बहुत बीमार हो जाता है। वह छुट्टियों के बारे में पूछता रहता है। माँ आती है, तो वह कहता है कि छुट्टियाँ हो गईं।",
+    "en": "Phatik runs away in the rain and falls very ill. He keeps asking for the holidays. When his mother comes at last, he tells her that they have come."
+  },
   "start": {
-    "en": "So this boy Phatik, he totally loses his…",
-    "hi": "तो इस लड़के फटिक के साथ हुआ कि वो अपना…"
+    "en": "So Phatik loses his school book, and then…",
+    "hi": "तो फटिक की किताब खो जाती है, और फिर…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "What do you get to eat at home when you are ill?",
+    "hi": "बीमार होने पर आपको घर में क्या खिलाया जाता है?"
   },
-  "names": ["Phatik", "फ़ाटिक", "Bishamber", "बिशंबर", "Mother", "माँ"],
+  "names": ["aunt", "मामी", "Phatik", "फटिक", "Bishamber", "बिशंबर", "Mother", "माँ"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Phatik loses his lesson-book and his aunt scolds him for it.",
+      "when": "Phatik loses his school book, and his aunt scolds him.",
       "keywords": [
         "book",
         "aunt",
@@ -33,7 +37,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Phatik is found by police and taken to Bishamber who carries him inside.",
+      "when": "He feels ill and runs away in the rain, and the police bring him back to his uncle.",
       "keywords": [
         "police",
         "found",
@@ -50,7 +54,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Phatik is delirious with fever and calls out for his mother.",
+      "when": "He has a high fever and asks again and again whether the holidays have come.",
       "keywords": [
         "fever",
         "delirious",
@@ -69,7 +73,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Phatik's mother arrives and Phatik says the holidays have come.",
+      "when": "Mother comes at last, and Phatik says: Mother, the holidays have come.",
       "keywords": [
         "mother",
         "arrived",

@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Persian", "फ़ारसी"],
+        "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-train",
-        "x": 37,
-        "y": 18,
+        "x": 46,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["train", "ट्रेन", "train"],
         "by": 2.4,
@@ -61,8 +61,8 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p4",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Persian", "फ़ारसी"],
+        "on": ["narrator", "मैं"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-table",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["table"],
         "by": 2.4,
@@ -120,9 +120,9 @@
     ],
     "scene_3": [
       {
-        "id": "p6",
-        "picture": "man_b-low",
-        "x": 10,
+        "id": "p22",
+        "picture": "man_c-low",
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-palace",
-        "x": 52,
+        "x": 70,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["palace", "महल", "mahal"],
         "by": 2.4,
@@ -160,8 +160,8 @@
     ],
     "scene_4": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -181,15 +181,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p5",
-        "picture": "man-stand",
+        "id": "p3",
+        "picture": "old_man-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Karim", "Khan", "करीम", "खान"],
+        "on": ["Karim", "Khan", "करीम", "ख़ान"],
         "by": 1.2,
         "acts": [
           {
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-fountains",
-        "x": 37,
-        "y": 18,
+        "x": 30,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["fountains"],
         "by": 2.4,
@@ -219,8 +219,8 @@
     ],
     "scene_5": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -243,8 +243,8 @@
         "id": "thing",
         "picture": "thing-arm-chair",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["arm", "chair"],
         "by": 2.4,
@@ -260,7 +260,7 @@
   },
   "cast": [
     {
-      "id": "p6",
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -279,53 +279,53 @@
       "idle": ["look", "nod"]
     },
     {
+      "id": "p22",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p3",
+      "picture": "old_man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Karim", "Khan", "करीम", "ख़ान"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p1",
-      "picture": "man-stand",
+      "picture": "woman-stand",
       "x": 60,
       "y": 18,
-      "h": 56,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Persian", "फ़ारसी"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p2",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["English", "अंग्रेज़"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p5",
-      "picture": "man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Karim", "Khan", "करीम", "खान"],
+      "on": ["Persian", "lady", "ईरानी", "लड़की"],
       "by": 1.2,
       "acts": [
         {
@@ -338,7 +338,7 @@
   ],
   "answer": [
     {
-      "id": "p6",
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 4,
       "y": 18,
@@ -348,11 +348,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

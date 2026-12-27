@@ -4,18 +4,18 @@
     "en": "But to me the wedding feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child."
   },
   "start": {
-    "en": "So there’s this guy, Rahmun, the Cabuliwallah…",
-    "hi": "तो एक कैबुलिवाला था, राहुमन…"
+    "en": "So years later, Rahmun comes back…",
+    "hi": "तो बरसों बाद रहमुन लौटता है…"
   },
   "question": {
-    "en": "What do you miss most when you are far from home?",
-    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
+    "en": "What have you kept from someone who went away?",
+    "hi": "किसी के चले जाने के बाद आपने उनकी कौन-सी चीज़ सँभालकर रखी है?"
   },
-  "names": ["Mini", "मिनी", "Rahmun", "रहमुन", "Cabuliwallah", "काबुलीवाला"],
+  "names": ["Mother", "माँ", "Rahmun Cabuliwallah", "रहमुन काबुलीवाला", "Mini", "मिनी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Rahmun is imprisoned and years pass before he appears at the narrator's house during Mini's wedding preparations.",
+      "when": "Years go by, and it is the morning of Mini’s wedding.",
       "keywords": [
         "jail",
         "years",
@@ -33,7 +33,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Rahmun the Cabuliwallah visits the narrator after being released from jail on the day of Mini's wedding.",
+      "when": "Rahmun comes out of prison and stands at the door, but the father does not know him at first.",
       "keywords": [
         "release",
         "visit",
@@ -53,7 +53,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Rahmun asks to see Mini and offers her fruits before the narrator sends him away from the wedding house.",
+      "when": "He asks to see Mini, and the father says no, and Rahmun leaves some grapes and nuts for her.",
       "keywords": [
         "fruits",
         "see",
@@ -71,7 +71,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Rahmun shows a handprint of his daughter and meets the grown bride Mini before the wedding ceremony continues.",
+      "when": "He shows a piece of paper with the print of his own little daughter’s hand, and Mini comes in as a bride.",
       "keywords": [
         "handprint",
         "bride",
@@ -89,7 +89,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The narrator gives Rahmun money to return to his daughter after Mini leaves the room following their brief meeting.",
+      "when": "The father gives Rahmun money so that he can go home to his daughter.",
       "keywords": [
         "money",
         "return",

@@ -3,19 +3,34 @@
     "hi": "Perhaps she had it in her mind that she would have no tiresome tutor on the morrow, while I should be obliged to be back to those stupid lessons.",
     "en": "Perhaps she had it in her mind that she would have no tiresome tutor on the morrow, while I should be obliged to be back to those stupid lessons."
   },
+  "soFar": {
+    "hi": "बारिश की एक शाम लड़का चाहता है कि मास्टर जी न आएँ। वे आ जाते हैं, तो वह बीमार होने का बहाना करता है और दादी से कहानी माँगता है।",
+    "en": "On a rainy evening a boy hopes that his tutor will stay away. The tutor comes, so the boy says he is ill, and then he runs to Grannie for a story."
+  },
   "start": {
     "en": "So there’s this kid in Calcutta, and one evening…",
     "hi": "तो कलकत्ता में एक लड़का था, और एक शाम…"
   },
   "question": {
-    "en": "What is your favourite place at home?",
-    "hi": "घर में आपकी सबसे पसंदीदा जगह कौन-सी है?"
+    "en": "What do you love to eat when it rains?",
+    "hi": "बारिश में आपको क्या खाना अच्छा लगता है?"
   },
-  "names": ["Mother", "माँ", "Grannie", "दादी", "Ajatasatru", "अजातशत्रु", "English", "अंग्रेज़"],
+  "names": [
+    "Ajatasatru",
+    "अजातशत्रु",
+    "Calcutta",
+    "कलकत्ता",
+    "King",
+    "राजा",
+    "little boy",
+    "छोटा लड़का",
+    "tutor",
+    "मास्टर जी"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator explains how modern readers demand specific names for fairy tale kings instead of accepting vague ones.",
+      "when": "The narrator says that people today want to know the name of every king in a fairy tale.",
       "keywords": [
         "kings",
         "names",
@@ -34,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The author lists three Ajatasatrus to satisfy the reader while admitting the first one is impossible to find details about.",
+      "when": "He says that as a child he only wanted to hear: Once upon a time there was a king.",
       "keywords": [
         "ajatasatru",
         "three",
@@ -52,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator recalls a flooded evening in Calcutta when he hoped his tutor would be kept away by the rain.",
+      "when": "One wet evening in Calcutta the boy hopes that the rain will keep his tutor away.",
       "keywords": [
         "calcutta",
         "flooded",
@@ -70,7 +85,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The tutor arrives with an umbrella and the boy runs to his mother claiming a bad headache to avoid lessons.",
+      "when": "But the tutor comes down the lane with his umbrella, and the boy runs to his mother and says that he feels ill.",
       "keywords": [
         "umbrella",
         "headache",
@@ -88,7 +103,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The mother tells the servant to send the tutor home, and the boy asks his grandmother for a story while they play cards.",
+      "when": "Mother sends the tutor home, and the boy runs to Grannie and asks for a story.",
       "keywords": [
         "servant",
         "cards",

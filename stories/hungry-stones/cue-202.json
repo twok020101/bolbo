@@ -3,19 +3,34 @@
     "hi": "The princess went on waving her fan of peacock feathers, and the king finished his meal.",
     "en": "The princess went on waving her fan of peacock feathers, and the king finished his meal."
   },
+  "soFar": {
+    "hi": "दादी की कहानी में राजा बारह साल बाद घर आता है। वह अपनी बेटी को नहीं पहचानता और कहता है कि सुबह जो पहले दिखेगा, उससे उसकी शादी होगी।",
+    "en": "In Grannie’s story a king comes home after twelve years. He does not know his own daughter, and promises to marry her to the first man he sees in the morning."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So Grannie finally starts her story…",
+    "hi": "तो दादी आख़िर अपनी कहानी शुरू करती हैं…"
   },
   "question": {
-    "en": "What did you eat in secret when you were small?",
-    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+    "en": "What do you eat first at a wedding?",
+    "hi": "शादी की दावत में आप सबसे पहले क्या खाते हैं?"
   },
-  "names": ["Grannie", "दादी", "Mother", "माँ"],
+  "names": [
+    "little boy",
+    "छोटा लड़का",
+    "Grannie",
+    "दादी",
+    "King",
+    "राजा",
+    "queen",
+    "रानी",
+    "princess",
+    "राजकुमारी"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator grabs Grannie and demands a story after Mother gives way.",
+      "when": "The boy holds Grannie tight until she begins: Once upon a time there was a king.",
       "keywords": [
         "granny",
         "demand",
@@ -33,7 +48,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The king leaves for the forest and the queen grieves over their unmarried daughter.",
+      "when": "The king goes to the forest to pray for a son, and the queen stays at home with their little daughter.",
       "keywords": [
         "king",
         "forest",
@@ -52,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The queen prepares a feast and the princess fans the king upon his return.",
+      "when": "After twelve years the king comes home for one day, and a beautiful girl serves his food and fans him.",
       "keywords": [
         "feast",
         "fan",
@@ -70,7 +85,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The king learns the princess is his daughter and promises to marry her to the first man.",
+      "when": "He hears that she is his own daughter and promises to marry her to the first man he sees in the morning.",
       "keywords": [
         "daughter",
         "marry",

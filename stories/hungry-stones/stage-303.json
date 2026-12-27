@@ -2,36 +2,36 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p11",
-        "picture": "boy-stand",
+        "id": "p29",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "look",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "nod",
+            "move": "look",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "man_b-stand",
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Bishamber", "बिशंबर"],
+        "on": ["Phatik", "फटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-lesson-book",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["lesson", "book", "किताब", "kitab"],
         "by": 2.4,
@@ -62,10 +62,10 @@
     "scene_2": [
       {
         "id": "p11",
-        "picture": "boy-act",
-        "x": 4,
+        "picture": "old_man_b-act",
+        "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "man_b-stand",
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Bishamber", "बिशंबर"],
+        "on": ["Phatik", "फटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -103,8 +103,8 @@
     ],
     "scene_3": [
       {
-        "id": "p11",
-        "picture": "boy-stand",
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 2,
         "y": 18,
         "h": 43,
@@ -124,11 +124,11 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "man_b-stand",
+        "id": "p11",
+        "picture": "old_man_b-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -145,9 +145,9 @@
       {
         "id": "thing",
         "picture": "thing-pillow",
-        "x": 37,
-        "y": 18,
+        "x": 28,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["pillow"],
         "by": 2.4,
@@ -162,8 +162,8 @@
     ],
     "scene_4": [
       {
-        "id": "p9",
-        "picture": "woman-stand",
+        "id": "p7",
+        "picture": "woman_b-stand",
         "x": 2,
         "y": 18,
         "h": 53,
@@ -183,15 +183,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p11",
-        "picture": "boy-stand",
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 60,
         "y": 18,
         "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Phatik", "फ़ाटिक"],
+        "on": ["Phatik", "फटिक"],
         "by": 1.2,
         "acts": [
           {
@@ -204,9 +204,9 @@
       {
         "id": "thing",
         "picture": "thing-plumb-line",
-        "x": 37,
-        "y": 18,
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["plumb", "line"],
         "by": 2.4,
@@ -222,15 +222,15 @@
   },
   "cast": [
     {
-      "id": "p11",
-      "picture": "boy-stand",
+      "id": "p29",
+      "picture": "woman_c-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Phatik", "फ़ाटिक"],
+      "on": ["aunt", "मामी"],
       "by": 1.2,
       "acts": [
         {
@@ -241,11 +241,30 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p13",
-      "picture": "man_b-stand",
+      "id": "p9",
+      "picture": "boy_b-stand",
       "x": 60,
       "y": 18,
-      "h": 56,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Phatik", "फटिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p11",
+      "picture": "old_man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
       "rod": true,
       "flip": true,
       "enter": "right",
@@ -260,8 +279,8 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p9",
-      "picture": "woman-stand",
+      "id": "p7",
+      "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
       "h": 53,
@@ -281,11 +300,11 @@
   ],
   "answer": [
     {
-      "id": "p11",
-      "picture": "boy-stand",
+      "id": "p29",
+      "picture": "woman_c-stand",
       "x": 4,
       "y": 18,
-      "h": 43,
+      "h": 53,
       "rod": true,
       "voice": true,
       "enter": "left",

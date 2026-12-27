@@ -3,19 +3,23 @@
     "hi": "During the day I would go to my work worn and tired, cursing the bewitching night and her empty dreams, but as night came my daily life with its bonds and shackles of work would appear a petty, false, ludicrous vanity.",
     "en": "During the day I would go to my work worn and tired, cursing the bewitching night and her empty dreams, but as night came my daily life with its bonds and shackles of work would appear a petty, false, ludicrous vanity."
   },
+  "soFar": {
+    "hi": "रात को एक अनदेखी लड़की उसे महल में एक परदे के पीछे बैठी स्त्री तक ले जाती है। वह जागता है, तो बाहर मेहर अली चिल्लाता है कि सब झूठ है।",
+    "en": "At night a girl he cannot see leads him through the palace to a lady behind a curtain. He wakes up, and mad Meher Ali shouts outside that all is false."
+  },
   "start": {
-    "en": "So there’s this dream sequence in a palace…",
-    "hi": "तो इस सपने में एक महल के अंदर…"
+    "en": "So every night in that strange palace…",
+    "hi": "तो उस अजीब महल में हर रात…"
   },
   "question": {
-    "en": "What did you eat in secret when you were small?",
-    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+    "en": "What could you not fall asleep without as a child?",
+    "hi": "बचपन में किस चीज़ के बिना आपको नींद नहीं आती थी?"
   },
-  "names": ["Persian", "फ़ारसी", "Meher Ali", "मेहर अली"],
+  "names": ["tax collector", "टैक्स कलेक्टर", "Persian lady", "ईरानी लड़की", "Meher Ali", "मेहर अली"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The narrator lies in a side-room and is beckoned by an unseen woman through a palace.",
+      "when": "At night he lies in bed and someone he cannot see wakes him and asks him to follow her.",
       "keywords": [
         "palace",
         "side room",
@@ -35,7 +39,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator follows an Arab girl through dark palace passages in a dream.",
+      "when": "He follows the girl on tiptoe through dark passages and secret rooms of the palace.",
       "keywords": [
         "passages",
         "dream",
@@ -53,12 +57,12 @@
     },
     {
       "id": "scene_3",
-      "when": "The guide points to a screen where a eunuch and a hidden woman sit in a room.",
+      "when": "She points at a curtain, where a guard sleeps with a sword, and behind it he sees a lady’s feet.",
       "keywords": ["screen", "eunuch", "hidden", "room", "पर्दा", "छिपी", "कमरा", "parda", "chhipi", "kamra"]
     },
     {
       "id": "scene_4",
-      "when": "The narrator wakes on his camp-bedstead to find Meher Ali crying on the road outside.",
+      "when": "He wakes up in his own bed, and the mad Meher Ali shouts outside: Stand back, all is false!",
       "keywords": [
         "camp bedstead",
         "wakes",

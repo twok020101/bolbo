@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p22",
+        "id": "p20",
         "picture": "girl-stand",
         "x": 2,
         "y": 18,
@@ -12,18 +12,18 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-stand",
         "x": 60,
         "y": 18,
@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-novel",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-book",
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["novel"],
+        "on": ["book"],
         "by": 2.4,
         "acts": [
           {
@@ -61,7 +61,7 @@
     ],
     "scene_2": [
       {
-        "id": "p22",
+        "id": "p20",
         "picture": "girl-stand",
         "x": 2,
         "y": 18,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
-        "picture": "man_c-stand",
+        "id": "p21",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Cabuliwallah", "काबुलीवाला"],
+        "on": ["Rahmun", "Cabuliwallah", "रहमुन", "काबुलीवाला"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-bag",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["bag", "थैला", "thaila"],
         "by": 2.4,
@@ -120,11 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "p23",
-        "picture": "man_c-low",
+        "id": "p21",
+        "picture": "man_b-low",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,7 +141,66 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p22",
+        "id": "p20",
+        "picture": "girl-stand",
+        "x": 66,
+        "y": 18,
+        "h": 40,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Mini", "मिनी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-bag",
+        "x": 54,
+        "h": 13,
+        "y": 18,
+        "enter": "drop",
+        "on": ["bag"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p7",
+        "picture": "woman_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p20",
         "picture": "girl-stand",
         "x": 60,
         "y": 18,
@@ -161,71 +220,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-boxes",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-coin",
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["boxes"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_4": [
-      {
-        "id": "p22",
-        "picture": "girl-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "look",
-            "by": 2
-          },
-          {
-            "move": "nod",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p23",
-        "picture": "man_c-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Cabuliwallah", "काबुलीवाला"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-bench",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["bench"],
+        "on": ["coin"],
         "by": 2.4,
         "acts": [
           {
@@ -238,36 +238,36 @@
     ],
     "scene_5": [
       {
-        "id": "p22",
-        "picture": "girl-stand",
+        "id": "p21",
+        "picture": "man_b-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "nod",
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "lean",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
-        "picture": "man_c-stand",
+        "id": "p20",
+        "picture": "girl-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Cabuliwallah", "काबुलीवाला"],
+        "on": ["Mini", "मिनी"],
         "by": 1.2,
         "acts": [
           {
@@ -279,12 +279,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-sari",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-bag",
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["sari"],
+        "on": ["bag"],
         "by": 2.4,
         "acts": [
           {
@@ -298,45 +298,7 @@
   },
   "cast": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["narrator", "मैं"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p23",
-      "picture": "man_c-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Cabuliwallah", "काबुलीवाला"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p22",
+      "id": "p20",
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
@@ -355,7 +317,7 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -363,7 +325,7 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["English", "अंग्रेज़"],
+      "on": ["narrator", "मैं"],
       "by": 1.2,
       "acts": [
         {
@@ -374,8 +336,27 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p9",
-      "picture": "woman-stand",
+      "id": "p21",
+      "picture": "man_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Rahmun", "Cabuliwallah", "रहमुन", "काबुलीवाला"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "woman_b-stand",
       "x": 60,
       "y": 18,
       "h": 53,
@@ -395,7 +376,7 @@
   ],
   "answer": [
     {
-      "id": "p22",
+      "id": "p20",
       "picture": "girl-stand",
       "x": 4,
       "y": 18,
@@ -405,17 +386,17 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-novel",
+  "hint": "thing-book",
   "art": {}
 }

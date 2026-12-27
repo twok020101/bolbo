@@ -3,19 +3,23 @@
     "hi": "She had had no other child.",
     "en": "She had had no other child."
   },
+  "soFar": {
+    "hi": "रायचरण का बेटा होता है, फैलना। उसे लगता है कि खोया बच्चा लौट आया है। वह उसे सब कुछ देता है, और आख़िर उसके पास पैसे नहीं बचते।",
+    "en": "Raicharan has a son, Phailna, and believes that the lost child has come back in him. He gives him everything, until he is old and has no money left."
+  },
   "start": {
     "en": "So there’s this guy who goes back to his village and then…",
     "hi": "तो एक आदमी है जो अपने गाँव वापस आता है और फिर…"
   },
   "question": {
-    "en": "What would you take along to a place nobody has ever seen?",
-    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+    "en": "What did you save up for as a child?",
+    "hi": "बचपन में आप किस चीज़ के लिए पैसे जोड़ते थे?"
   },
-  "names": ["Raicharan", "रायचरण", "Master", "मास्टर", "Phailna", "फ़ैलना", "Ba", "बा", "Anukul", "अनुकूल"],
+  "names": ["Raicharan", "रायचरण", "Phailna", "फैलना", "Anukul", "अनुकूल", "little Master", "छोटे मालिक"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Raicharan returns to his village and his wife gives birth to a son and dies.",
+      "when": "Raicharan goes home to his village, and he has a son of his own, but his wife dies.",
       "keywords": [
         "village",
         "son",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Phailna begins to talk and Raicharan believes he is the reborn little Master.",
+      "when": "The boy Phailna laughs and speaks like the little Master, and Raicharan believes he has come back.",
       "keywords": [
         "talks",
         "reborn",
@@ -53,7 +57,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Raicharan feels remorse and spoils Phailna with expensive items and isolation.",
+      "when": "Raicharan gives Phailna fine clothes and glass toys, as if he were a rich man’s son.",
       "keywords": [
         "remorse",
         "spoils",
@@ -73,7 +77,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Raicharan moves to Calcutta to support Phailna's education and Phailna grows up.",
+      "when": "He sells his land and works in Calcutta so that Phailna can go to a good school.",
       "keywords": [
         "calcutta",
         "education",
@@ -91,7 +95,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Raicharan leaves his job in Calcutta to visit Anukul in Baraset after his employer complains.",
+      "when": "When he is old and has no money left, he goes to see Anukul again.",
       "keywords": [
         "job",
         "complains",

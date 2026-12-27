@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p6",
-        "picture": "man_b-act",
+        "id": "p2",
+        "picture": "man-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,7 +23,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p3",
+        "id": "p22",
         "picture": "man_c-stand",
         "x": 60,
         "y": 18,
@@ -31,7 +31,7 @@
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Meher", "Ali", "मेहर", "अली"],
+        "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-ledgers",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["ledgers"],
         "by": 2.4,
@@ -61,8 +61,8 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -85,8 +85,8 @@
         "id": "thing",
         "picture": "thing-guitar",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
         "on": ["guitar"],
         "by": 2.4,
@@ -101,8 +101,8 @@
     ],
     "scene_3": [
       {
-        "id": "p6",
-        "picture": "man_b-act",
+        "id": "p22",
+        "picture": "man_c-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -122,15 +122,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p3",
-        "picture": "man_c-stand",
+        "id": "p1",
+        "picture": "woman-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Meher", "Ali", "मेहर", "अली"],
+        "on": ["Persian", "lady", "ईरानी", "लड़की"],
         "by": 1.2,
         "acts": [
           {
@@ -143,9 +143,9 @@
       {
         "id": "thing",
         "picture": "thing-carpet",
-        "x": 37,
-        "y": 18,
+        "x": 35,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["carpet", "कालीन", "kaleen"],
         "by": 2.4,
@@ -160,11 +160,11 @@
     ],
     "scene_4": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p3",
+        "picture": "old_man-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -181,7 +181,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p3",
+        "id": "p22",
         "picture": "man_c-stand",
         "x": 60,
         "y": 18,
@@ -189,7 +189,7 @@
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Meher", "Ali", "मेहर", "अली"],
+        "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -202,9 +202,9 @@
       {
         "id": "thing",
         "picture": "thing-door",
-        "x": 37,
-        "y": 18,
+        "x": 29,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["door"],
         "by": 2.4,
@@ -219,7 +219,7 @@
     ],
     "scene_5": [
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-stand",
         "x": 2,
         "y": 18,
@@ -229,26 +229,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p2",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["English", "अंग्रेज़"],
+        "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -260,12 +260,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-luggage",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-train",
+        "x": 33,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["luggage"],
+        "on": ["train"],
         "by": 2.4,
         "acts": [
           {
@@ -279,27 +279,8 @@
   },
   "cast": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["narrator", "मैं"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p3",
-      "picture": "man_c-stand",
+      "id": "p2",
+      "picture": "man-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -317,15 +298,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p5",
-      "picture": "man-stand",
+      "id": "p22",
+      "picture": "man_c-stand",
       "x": 60,
       "y": 18,
       "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Karim", "Khan", "करीम", "खान"],
+      "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
       "by": 1.2,
       "acts": [
         {
@@ -337,14 +318,14 @@
     },
     {
       "id": "p1",
-      "picture": "man-stand",
+      "picture": "woman-stand",
       "x": 60,
       "y": 18,
-      "h": 56,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Persian", "फ़ारसी"],
+      "on": ["Persian", "lady", "ईरानी", "लड़की"],
       "by": 1.2,
       "acts": [
         {
@@ -355,7 +336,26 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p2",
+      "id": "p3",
+      "picture": "old_man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 52,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Karim", "Khan", "करीम", "ख़ान"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -363,7 +363,7 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["English", "अंग्रेज़"],
+      "on": ["narrator", "मैं"],
       "by": 1.2,
       "acts": [
         {
@@ -376,8 +376,8 @@
   ],
   "answer": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
+      "id": "p2",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -386,11 +386,11 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],

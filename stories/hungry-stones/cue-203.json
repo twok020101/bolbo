@@ -3,19 +3,34 @@
     "hi": "Thus it is that we send the little body of the child floating on the back of sleep over the still water of time, and then in the morning read a few verses of incantation to restore him to the world of life and light.",
     "en": "Thus it is that we send the little body of the child floating on the back of sleep over the still water of time, and then in the morning read a few verses of incantation to restore him to the world of life and light."
   },
+  "soFar": {
+    "hi": "राजकुमारी की शादी एक छोटे ब्राह्मण लड़के से होती है। बड़े होने पर उसे साँप काट लेता है। लड़का पूछता है, फिर क्या हुआ, तो दादी उसे ज़िंदा कर देती हैं।",
+    "en": "The princess marries a small Brahman boy. When he grows up, a snake bites him. The boy asks what happened then, and Grannie brings the husband back to life."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So the king meets this little boy…",
+    "hi": "तो राजा को एक छोटा लड़का मिलता है…"
   },
   "question": {
-    "en": "Which place near your home feels like another world?",
-    "hi": "आपके घर के पास कौन-सी जगह दूसरी दुनिया जैसी लगती है?"
+    "en": "If you had one wish, what would you ask for?",
+    "hi": "एक इच्छा पूरी हो सके, तो आप कौन-सी चीज़ माँगेंगे?"
   },
-  "names": ["Brahman", "ब्राह्मण", "Grannie", "दादी"],
+  "names": [
+    "King",
+    "राजा",
+    "Brahman boy",
+    "ब्राह्मण लड़का",
+    "little boy",
+    "छोटा लड़का",
+    "Grannie",
+    "दादी",
+    "princess",
+    "राजकुमारी"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The king sees a young Brahman boy gathering sticks and decides to marry his daughter to him immediately.",
+      "when": "In the morning the king sees a small Brahman boy who gathers sticks, and marries him to his daughter.",
       "keywords": [
         "sticks",
         "king",
@@ -35,7 +50,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator worries about social problems and asks Grannie what happens next in the story.",
+      "when": "The boy asks Grannie: What happened then?",
       "keywords": [
         "grannie",
         "story",
@@ -55,7 +70,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Brahman boy asks the princess who she is while his school friends keep questioning him about the lady.",
+      "when": "The princess takes the Brahman boy to a palace and sends him to school, and he always asks her who she is.",
       "keywords": [
         "school",
         "friends",
@@ -74,7 +89,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The princess prepares a golden bed and a gold lamp to reveal her identity to her husband.",
+      "when": "She promises to tell him one night when he is grown up, and makes a golden bed ready with flowers.",
       "keywords": [
         "bed",
         "lamp",
@@ -92,7 +107,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The boy asks what happens after the husband dies and the grandmother explains the magical revival.",
+      "when": "A snake has bitten him and he is dead, but the boy asks what happened then, and Grannie brings him back to life.",
       "keywords": [
         "revival",
         "dies",

@@ -3,19 +3,34 @@
     "hi": "It was impossible to reason with her after that.",
     "en": "It was impossible to reason with her after that."
   },
+  "soFar": {
+    "hi": "रायचरण फूल तोड़ने जाता है, और बच्चा पानी की ओर दौड़कर खो जाता है। माँ सोचती है कि रायचरण ने उसे चुराया है, और उसे निकाल देती है।",
+    "en": "While Raicharan picks the flower, the child runs to the water and is gone. The mother thinks that Raicharan stole him, and sends him away."
+  },
   "start": {
-    "en": "So the little Master was up to something…",
-    "hi": "तो वो छोटा मास्टर कुछ शरारत कर रहा था…"
+    "en": "So the little boy wants a flower…",
+    "hi": "तो छोटे मालिक को एक फूल चाहिए…"
   },
   "question": {
-    "en": "What would you grab first if you had to run out of the house?",
-    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+    "en": "What did you once lose and still miss?",
+    "hi": "आपकी कौन-सी खोई हुई चीज़ आपको आज भी याद आती है?"
   },
-  "names": ["Raicharan", "रायचरण", "Master", "मास्टर", "Anukul", "अनुकूल"],
+  "names": [
+    "Padma",
+    "पद्मा",
+    "Raicharan",
+    "रायचरण",
+    "little Master",
+    "छोटे मालिक",
+    "mistress",
+    "मालकिन",
+    "Anukul",
+    "अनुकूल"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Raicharan tries to distract the little Master from going to the flowers by pointing at a bird and pushing the go-cart away.",
+      "when": "Raicharan does not want to walk through the mud for the flower and points at a bird instead.",
       "keywords": [
         "bird",
         "cart",
@@ -34,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The little Master runs to the forbidden water and Raicharan returns to find him gone after picking up a small stick.",
+      "when": "He goes to pick the flower, and the little Master climbs out of his cart and runs to the water.",
       "keywords": [
         "water",
         "stick",
@@ -52,7 +67,7 @@
     },
     {
       "id": "scene_3",
-      "when": "Raicharan cries out for the missing Master and his mistress sends men to search the Padma banks where he is found shouting in despair.",
+      "when": "The child is gone, and Raicharan runs up and down the river bank and calls his name all night.",
       "keywords": [
         "bank",
         "shout",
@@ -71,7 +86,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The mother suspects Raicharan of stealing the child and Anukul tries to reason with his wife while the mother offers money to get the baby back.",
+      "when": "The mother thinks that Raicharan stole her child for his gold, and she sends him away.",
       "keywords": [
         "money",
         "mother",

@@ -1,170 +1,350 @@
 [
   {
     "id": "p1",
-    "latin": "Persian",
-    "hindi": "फ़ारसी",
-    "shape": "man",
-    "looks": "a man in a long dark coat with a high collar and a silk turban on his head"
+    "latin": "Persian lady",
+    "hindi": "ईरानी लड़की",
+    "shape": "woman",
+    "looks": "a graceful Persian lady in a long rose silk robe, wide trousers and curled slippers, with a thin veil",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.4,
+      "low": 0.68
+    }
   },
   {
     "id": "p2",
-    "latin": "English",
-    "hindi": "अंग्रेज़",
-    "shape": "man",
-    "looks": "a man in a heavy woollen suit with a long beard and a walking stick in his hand"
-  },
-  {
-    "id": "p3",
     "latin": "Meher Ali",
     "hindi": "मेहर अली",
     "shape": "man",
-    "looks": "a young man in a white cotton shirt and loose trousers with a silver ring on his finger"
+    "looks": "a crazy old man in torn clothes with wild hair and wide eyes",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.36,
+      "low": 0.62
+    }
+  },
+  {
+    "id": "p3",
+    "latin": "Karim Khan",
+    "hindi": "करीम ख़ान",
+    "shape": "old_man",
+    "looks": "an old clerk with a white beard, a cap and a long coat",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.38,
+      "low": 0.59
+    }
   },
   {
     "id": "p4",
-    "latin": "Srijut So",
-    "hindi": "सृजित सो",
-    "shape": "old_man",
-    "looks": "a thin old man in a faded brown coat with a grey beard and spectacles on his nose"
-  },
-  {
-    "id": "p5",
-    "latin": "Karim Khan",
-    "hindi": "करीम खान",
-    "shape": "man",
-    "looks": "a strong young man in a black sherwani with a red scarf around his neck and boots on his feet"
-  },
-  {
-    "id": "p6",
     "latin": "narrator",
     "hindi": "मैं",
     "shape": "man",
-    "looks": "a young man in a light linen suit with a book tucked under his arm and a curious look in his eyes"
+    "looks": "a Bengali writer with glasses in a white dhoti and a shawl",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.39,
+      "low": 0.57
+    }
   },
   {
-    "id": "p7",
-    "latin": "Brahman",
-    "hindi": "ब्राह्मण",
-    "shape": "man",
-    "looks": "a man in a long white cotton dhoti and a thin white cotton shawl with a grey beard"
+    "id": "p5",
+    "latin": "Brahman boy",
+    "hindi": "ब्राह्मण लड़का",
+    "shape": "boy",
+    "looks": "a small boy in a white dhoti with a shaved head and one lock of hair",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.67,
+      "low": 0.34
+    }
   },
   {
-    "id": "p8",
+    "id": "p6",
     "latin": "Grannie",
     "hindi": "दादी",
     "shape": "old_woman",
-    "looks": "an old woman in a faded red cotton sari with a white bun of hair"
+    "looks": "a kind old grandmother with white hair in a white sari with a red border",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.41,
+      "low": 0.65
+    }
   },
   {
-    "id": "p9",
+    "id": "p7",
     "latin": "Mother",
     "hindi": "माँ",
     "shape": "woman",
-    "looks": "a woman in a plain blue cotton sari with her black hair in a long braid"
+    "looks": "a Bengali mother in a sari with her hair in a bun",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.36,
+      "low": 0.59
+    }
+  },
+  {
+    "id": "p8",
+    "latin": "King",
+    "hindi": "राजा",
+    "shape": "man",
+    "looks": "a king in a gold and red robe with a crown and a black beard",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.39,
+      "low": 0.63
+    }
+  },
+  {
+    "id": "p9",
+    "latin": "Phatik",
+    "hindi": "फटिक",
+    "shape": "boy",
+    "looks": "a restless boy of fourteen in a short dhoti and an open shirt",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.73,
+      "low": 0.35
+    }
   },
   {
     "id": "p10",
-    "latin": "Ajatasatru",
-    "hindi": "अजातशत्रु",
-    "shape": "man",
-    "looks": "a king in a gold and red silk robe with a long black beard and a tall crown"
-  },
-  {
-    "id": "p11",
-    "latin": "Phatik",
-    "hindi": "फ़ाटिक",
-    "shape": "boy",
-    "looks": "a young boy wearing a simple white dhoti and a loose unbuttoned shirt with short dark hair"
-  },
-  {
-    "id": "p12",
     "latin": "Makhan",
     "hindi": "माखन",
     "shape": "boy",
-    "looks": "a small boy in a faded blue shirt and short trousers with messy black hair"
+    "looks": "a small plump boy, the younger brother",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.31,
+      "low": 0.35
+    }
   },
   {
-    "id": "p13",
+    "id": "p11",
     "latin": "Bishamber",
     "hindi": "बिशंबर",
-    "shape": "man",
-    "looks": "a middle-aged man with a dark moustache and grey hair wearing a formal long coat and a turban"
+    "shape": "old_man",
+    "looks": "a gentle uncle with grey hair in a cream kurta and a green shawl",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.37,
+      "low": 0.58
+    }
   },
   {
-    "id": "p14",
+    "id": "p12",
     "latin": "Raicharan",
     "hindi": "रायचरण",
     "shape": "man",
-    "looks": "a young man wearing a simple white dhoti and a plain cotton kurta with his dark hair tied back loosely"
+    "looks": "a thin servant with large eyes in a plain dhoti",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.39,
+      "low": 0.49
+    }
   },
   {
-    "id": "p15",
-    "latin": "Master",
-    "hindi": "मास्टर",
-    "shape": "man",
-    "looks": "a middle aged man in a dark woollen suit with a grey beard and spectacles perched on his nose"
+    "id": "p13",
+    "latin": "little Master",
+    "hindi": "छोटे मालिक",
+    "shape": "boy",
+    "looks": "a tiny boy in a red satin coat with a gold laced cap",
+    "wide": {
+      "stand": 0.32,
+      "act": 0.7,
+      "low": 0.38
+    }
   },
   {
-    "id": "p16",
+    "id": "p14",
     "latin": "Anukul",
     "hindi": "अनुकूल",
     "shape": "man",
-    "looks": "a well dressed gentleman in a fine silk sherwani with a black top hat and polished leather boots"
+    "looks": "a well dressed magistrate in a long dark coat",
+    "wide": {
+      "stand": 0.25,
+      "act": 0.37,
+      "low": 0.7
+    }
+  },
+  {
+    "id": "p15",
+    "latin": "Phailna",
+    "hindi": "फैलना",
+    "shape": "boy",
+    "looks": "a spoilt boy in fine clothes",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.7,
+      "low": 0.36
+    }
+  },
+  {
+    "id": "p16",
+    "latin": "mistress",
+    "hindi": "मालकिन",
+    "shape": "woman",
+    "looks": "the lady of the house in a white sari with a red border",
+    "wide": {
+      "stand": 0.35,
+      "act": 0.39,
+      "low": 0.67
+    }
   },
   {
     "id": "p17",
-    "latin": "Phailna",
-    "hindi": "फ़ैलना",
-    "shape": "boy",
-    "looks": "a small child in a bright yellow satin waistcoat with a gold laced cap and tiny gold bracelets on his wrists"
+    "latin": "Prince",
+    "hindi": "राजकुमार",
+    "shape": "man",
+    "looks": "a young Bengali prince with a turban and a sword belt",
+    "wide": {
+      "stand": 0.28,
+      "act": 0.3,
+      "low": 0.57
+    }
   },
   {
     "id": "p18",
-    "latin": "Ba",
-    "hindi": "बा",
-    "shape": "woman",
-    "looks": "a woman in a traditional red bordered white cotton saree with her grey hair in a tight bun and silver bangles on her wrists"
+    "latin": "Merchant’s son",
+    "hindi": "सौदागर का बेटा",
+    "shape": "man",
+    "looks": "a merchant’s son in bright silk",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.44,
+      "low": 0.56
+    }
   },
   {
     "id": "p19",
-    "latin": "Prince",
-    "hindi": "प्रिंस",
-    "shape": "boy",
-    "looks": "a young boy wearing a dark royal coat and a small golden crown on his short dark hair"
+    "latin": "Queen of Hearts",
+    "hindi": "पान की रानी",
+    "shape": "woman",
+    "looks": "a playing card queen with red hearts on her robe",
+    "wide": {
+      "stand": 0.33,
+      "act": 0.37,
+      "low": 0.57
+    }
   },
   {
     "id": "p20",
-    "latin": "Son",
-    "hindi": "बेटा",
-    "shape": "boy",
-    "looks": "a young boy in a plain white shirt and loose trousers with messy dark hair falling over his eyes"
-  },
-  {
-    "id": "p21",
-    "latin": "Queen",
-    "hindi": "रानी",
-    "shape": "woman",
-    "looks": "a sad woman in a faded blue dress with her long grey hair tied loosely and a heavy silver necklace"
-  },
-  {
-    "id": "p22",
     "latin": "Mini",
     "hindi": "मिनी",
     "shape": "girl",
-    "looks": "a small young girl wearing a simple white dress and dark hair tied in a short braid"
+    "looks": "a lively girl of five in a frock",
+    "wide": {
+      "stand": 0.44,
+      "act": 0.44,
+      "low": 0.44
+    }
+  },
+  {
+    "id": "p21",
+    "latin": "Rahmun Cabuliwallah",
+    "hindi": "रहमुन काबुलीवाला",
+    "shape": "man",
+    "looks": "a tall Afghan fruit seller in a loose robe and a turban with a big bag",
+    "wide": {
+      "stand": 0.35,
+      "act": 0.42,
+      "low": 0.66
+    }
+  },
+  {
+    "id": "p22",
+    "latin": "tax collector",
+    "hindi": "टैक्स कलेक्टर",
+    "shape": "man",
+    "looks": "a young tax collector in an English suit",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.36,
+      "low": 0.65
+    }
   },
   {
     "id": "p23",
-    "latin": "Cabuliwallah",
-    "hindi": "काबुलीवाला",
+    "latin": "Kotwal’s son",
+    "hindi": "कोतवाल का बेटा",
     "shape": "man",
-    "looks": "a tall man in loose soiled clothing with a tall white turban and a heavy bag on his back"
+    "looks": "the son of the head of the guards, strong and broad",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.38,
+      "low": 0.68
+    }
   },
   {
     "id": "p24",
-    "latin": "Rahmun",
-    "hindi": "रहमुन",
+    "latin": "queen",
+    "hindi": "रानी",
+    "shape": "woman",
+    "looks": "a sad queen in a rich sari with a crown",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.34,
+      "low": 0.62
+    }
+  },
+  {
+    "id": "p25",
+    "latin": "princess",
+    "hindi": "राजकुमारी",
+    "shape": "girl",
+    "looks": "a small princess in a bright silk skirt with jewels",
+    "wide": {
+      "stand": 0.42,
+      "act": 0.67,
+      "low": 0.4
+    }
+  },
+  {
+    "id": "p26",
+    "latin": "tutor",
+    "hindi": "मास्टर जी",
     "shape": "man",
-    "looks": "a pedlar with a weathered face and rough hands holding small wooden boxes of grapes"
+    "looks": "a thin tutor with glasses in a white dhoti",
+    "wide": {
+      "stand": 0.26,
+      "act": 0.37,
+      "low": 0.58
+    }
+  },
+  {
+    "id": "p27",
+    "latin": "little boy",
+    "hindi": "छोटा लड़का",
+    "shape": "boy",
+    "looks": "a boy of seven in a white kurta",
+    "wide": {
+      "stand": 0.29,
+      "act": 0.73,
+      "low": 0.35
+    }
+  },
+  {
+    "id": "p28",
+    "latin": "King of Spades",
+    "hindi": "हुकुम का बादशाह",
+    "shape": "man",
+    "looks": "a playing card king with black spades on his robe",
+    "wide": {
+      "stand": 0.31,
+      "act": 0.31,
+      "low": 0.59
+    }
+  },
+  {
+    "id": "p29",
+    "latin": "aunt",
+    "hindi": "मामी",
+    "shape": "woman",
+    "looks": "a stern aunt in a dark sari",
+    "wide": {
+      "stand": 0.3,
+      "act": 0.41,
+      "low": 0.63
+    }
   }
 ]

@@ -2,7 +2,7 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p22",
+        "id": "p20",
         "picture": "girl-stand",
         "x": 2,
         "y": 18,
@@ -12,26 +12,26 @@
         "enter": "left",
         "acts": [
           {
-            "move": "nod",
+            "move": "lean",
             "by": 2
           },
           {
-            "move": "lean",
+            "move": "wag",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
-        "picture": "man_c-stand",
+        "id": "p21",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Cabuliwallah", "काबुलीवाला"],
+        "on": ["Rahmun", "Cabuliwallah", "रहमुन", "काबुलीवाला"],
         "by": 1.2,
         "acts": [
           {
@@ -44,9 +44,9 @@
       {
         "id": "thing",
         "picture": "thing-fist",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["fist"],
         "by": 2.4,
@@ -61,7 +61,7 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-low",
         "x": 2,
         "y": 18,
@@ -82,15 +82,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p23",
-        "picture": "man_c-stand",
+        "id": "p21",
+        "picture": "man_b-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Cabuliwallah", "काबुलीवाला"],
+        "on": ["Rahmun", "Cabuliwallah", "रहमुन", "काबुलीवाला"],
         "by": 1.2,
         "acts": [
           {
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-firearms",
-        "x": 37,
-        "y": 18,
+        "x": 46,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["firearms"],
         "by": 2.4,
@@ -120,11 +120,11 @@
     ],
     "scene_3": [
       {
-        "id": "p22",
-        "picture": "girl-act",
+        "id": "p7",
+        "picture": "woman_b-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -141,7 +141,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-stand",
         "x": 60,
         "y": 18,
@@ -162,9 +162,9 @@
       {
         "id": "thing",
         "picture": "thing-thieves",
-        "x": 37,
-        "y": 18,
+        "x": 34,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["thieves"],
         "by": 2.4,
@@ -179,8 +179,8 @@
     ],
     "scene_4": [
       {
-        "id": "p24",
-        "picture": "man-act",
+        "id": "p21",
+        "picture": "man_b-act",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -200,7 +200,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p6",
+        "id": "p4",
         "picture": "man_b-stand",
         "x": 60,
         "y": 18,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-proof-sheets",
-        "x": 37,
-        "y": 18,
+        "x": 38,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["proof", "sheets"],
         "by": 2.4,
@@ -238,9 +238,9 @@
     ],
     "scene_5": [
       {
-        "id": "p24",
-        "picture": "man-stand",
-        "x": 4,
+        "id": "p21",
+        "picture": "man_b-stand",
+        "x": 2,
         "y": 18,
         "h": 56,
         "rod": true,
@@ -259,7 +259,7 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p22",
+        "id": "p20",
         "picture": "girl-stand",
         "x": 60,
         "y": 18,
@@ -281,45 +281,7 @@
   },
   "cast": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["narrator", "मैं"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p23",
-      "picture": "man_c-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Cabuliwallah", "काबुलीवाला"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p22",
+      "id": "p20",
       "picture": "girl-stand",
       "x": 60,
       "y": 18,
@@ -338,26 +300,7 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p24",
-      "picture": "man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Rahmun", "रहमुन"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p2",
+      "id": "p21",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -365,7 +308,7 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["English", "अंग्रेज़"],
+      "on": ["Rahmun", "Cabuliwallah", "रहमुन", "काबुलीवाला"],
       "by": 1.2,
       "acts": [
         {
@@ -376,15 +319,34 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p3",
-      "picture": "man_c-stand",
+      "id": "p4",
+      "picture": "man_b-stand",
       "x": 60,
       "y": 18,
       "h": 56,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Meher", "Ali", "मेहर", "अली"],
+      "on": ["narrator", "मैं"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p7",
+      "picture": "woman_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Mother", "माँ"],
       "by": 1.2,
       "acts": [
         {
@@ -397,7 +359,7 @@
   ],
   "answer": [
     {
-      "id": "p22",
+      "id": "p20",
       "picture": "girl-stand",
       "x": 4,
       "y": 18,

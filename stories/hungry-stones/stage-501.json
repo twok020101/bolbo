@@ -2,11 +2,11 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p21",
-        "picture": "woman_c-low",
-        "x": 10,
+        "id": "p28",
+        "picture": "man_c-low",
+        "x": 2,
         "y": 18,
-        "h": 53,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -23,11 +23,30 @@
         "idle": ["nod", "lean", "look"]
       },
       {
+        "id": "p19",
+        "picture": "woman-stand",
+        "x": 62,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Queen", "Hearts", "पान", "रानी"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
         "id": "thing",
         "picture": "thing-regulations",
-        "x": 52,
+        "x": 48,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
         "on": ["regulations"],
         "by": 2.4,
@@ -42,28 +61,11 @@
     ],
     "scene_2": [
       {
-        "id": "thing",
-        "picture": "thing-sky",
-        "x": 30,
+        "id": "p28",
+        "picture": "man_c-stand",
+        "x": 10,
         "y": 18,
-        "h": 36,
-        "enter": "drop",
-        "acts": [
-          {
-            "move": "wag",
-            "by": 2
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_3": [
-      {
-        "id": "p19",
-        "picture": "boy-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -80,32 +82,53 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p21",
-        "picture": "woman_c-stand",
-        "x": 60,
+        "id": "thing",
+        "picture": "thing-sky",
+        "x": 52,
+        "h": 24,
         "y": 18,
-        "h": 53,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Queen", "रानी"],
-        "by": 1.2,
+        "enter": "drop",
+        "on": ["sky"],
+        "by": 2.4,
         "acts": [
           {
-            "move": "look",
-            "by": 3.5
+            "move": "wag",
+            "by": 5
           }
         ],
-        "idle": ["look", "nod"]
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_3": [
+      {
+        "id": "p17",
+        "picture": "man_c-stand",
+        "x": 10,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
       },
       {
         "id": "thing",
-        "picture": "thing-net",
-        "x": 37,
+        "picture": "thing-boat",
+        "x": 52,
+        "h": 24,
         "y": 18,
-        "h": 16,
         "enter": "drop",
-        "on": ["net"],
+        "on": ["boat"],
         "by": 2.4,
         "acts": [
           {
@@ -118,11 +141,11 @@
     ],
     "scene_4": [
       {
-        "id": "p20",
-        "picture": "boy_b-stand",
+        "id": "p18",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -139,15 +162,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p19",
-        "picture": "boy-stand",
+        "id": "p17",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Prince", "प्रिंस"],
+        "on": ["Prince", "राजकुमार"],
         "by": 1.2,
         "acts": [
           {
@@ -160,9 +183,9 @@
       {
         "id": "thing",
         "picture": "thing-story",
-        "x": 37,
-        "y": 18,
+        "x": 32,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["story"],
         "by": 2.4,
@@ -177,11 +200,11 @@
     ],
     "scene_5": [
       {
-        "id": "p19",
-        "picture": "boy-act",
+        "id": "p23",
+        "picture": "man-act",
         "x": 2,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -198,15 +221,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p20",
-        "picture": "boy_b-stand",
+        "id": "p17",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
-        "h": 43,
+        "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Son", "बेटा"],
+        "on": ["Prince", "राजकुमार"],
         "by": 1.2,
         "acts": [
           {
@@ -219,9 +242,9 @@
       {
         "id": "thing",
         "picture": "thing-ships",
-        "x": 37,
-        "y": 18,
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["ships", "जहाज़", "jahaz"],
         "by": 2.4,
@@ -237,64 +260,26 @@
   },
   "cast": [
     {
+      "id": "p28",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["King", "Spades", "हुकुम", "बादशाह"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
       "id": "p19",
-      "picture": "boy-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Prince", "प्रिंस"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p20",
-      "picture": "boy_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 43,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Son", "बेटा"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p21",
-      "picture": "woman_c-stand",
-      "x": 60,
-      "y": 18,
-      "h": 53,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Queen", "रानी"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p9",
       "picture": "woman-stand",
       "x": 60,
       "y": 18,
@@ -302,7 +287,64 @@
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Mother", "माँ"],
+      "on": ["Queen", "Hearts", "पान", "रानी"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p17",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Prince", "राजकुमार"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p18",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Merchant’s", "सौदागर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p23",
+      "picture": "man-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Kotwal’s", "कोतवाल"],
       "by": 1.2,
       "acts": [
         {
@@ -315,11 +357,11 @@
   ],
   "answer": [
     {
-      "id": "p21",
-      "picture": "woman_c-stand",
+      "id": "p28",
+      "picture": "man_c-stand",
       "x": 4,
       "y": 18,
-      "h": 53,
+      "h": 56,
       "rod": true,
       "voice": true,
       "enter": "left",

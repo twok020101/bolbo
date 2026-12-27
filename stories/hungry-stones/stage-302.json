@@ -3,7 +3,66 @@
     "scene_1": [
       {
         "id": "p11",
-        "picture": "boy-stand",
+        "picture": "old_man_b-stand",
+        "x": 2,
+        "y": 18,
+        "h": 52,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "look",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p9",
+        "picture": "boy_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Phatik", "फटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-boat",
+        "x": 32,
+        "h": 16,
+        "y": 18,
+        "enter": "drop",
+        "on": ["boat"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_2": [
+      {
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 2,
         "y": 18,
         "h": 43,
@@ -23,67 +82,8 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "man_b-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Bishamber", "बिशंबर"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-fishing-rod",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["fishing", "rod"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_2": [
-      {
-        "id": "p11",
-        "picture": "boy-stand",
-        "x": 2,
-        "y": 18,
-        "h": 43,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p12",
-        "picture": "boy_b-stand",
+        "id": "p10",
+        "picture": "boy_c-stand",
         "x": 60,
         "y": 18,
         "h": 43,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-big-kite",
-        "x": 37,
-        "y": 18,
+        "x": 28,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["big", "kite"],
         "by": 2.4,
@@ -118,12 +118,11 @@
         "idle": ["wag", "hop"]
       }
     ],
-    "scene_3": [],
-    "scene_4": [
+    "scene_3": [
       {
-        "id": "p11",
-        "picture": "boy-stand",
-        "x": 10,
+        "id": "p9",
+        "picture": "boy_b-stand",
+        "x": 30,
         "y": 18,
         "h": 43,
         "rod": true,
@@ -140,15 +139,57 @@
           }
         ],
         "idle": ["nod", "lean", "look"]
+      }
+    ],
+    "scene_4": [
+      {
+        "id": "p29",
+        "picture": "woman_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p9",
+        "picture": "boy_b-stand",
+        "x": 60,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Phatik", "फटिक"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
       },
       {
         "id": "thing",
-        "picture": "thing-walls",
-        "x": 52,
+        "picture": "thing-house",
+        "x": 31,
+        "h": 16,
         "y": 18,
-        "h": 24,
         "enter": "drop",
-        "on": ["walls"],
+        "on": ["house"],
         "by": 2.4,
         "acts": [
           {
@@ -161,8 +202,8 @@
     ],
     "scene_5": [
       {
-        "id": "p11",
-        "picture": "boy-stand",
+        "id": "p9",
+        "picture": "boy_b-stand",
         "x": 2,
         "y": 18,
         "h": 43,
@@ -171,22 +212,22 @@
         "enter": "left",
         "acts": [
           {
-            "move": "lean",
+            "move": "look",
             "by": 2
           },
           {
-            "move": "look",
+            "move": "nod",
             "by": 5
           }
         ],
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p13",
-        "picture": "man_b-stand",
+        "id": "p11",
+        "picture": "old_man_b-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 52,
         "rod": true,
         "flip": true,
         "enter": "right",
@@ -203,9 +244,9 @@
       {
         "id": "thing",
         "picture": "thing-marbles",
-        "x": 37,
-        "y": 18,
+        "x": 28,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["marbles"],
         "by": 2.4,
@@ -222,14 +263,14 @@
   "cast": [
     {
       "id": "p11",
-      "picture": "boy-stand",
+      "picture": "old_man_b-stand",
       "x": 60,
       "y": 18,
-      "h": 43,
+      "h": 52,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Phatik", "फ़ाटिक"],
+      "on": ["Bishamber", "बिशंबर"],
       "by": 1.2,
       "acts": [
         {
@@ -240,8 +281,27 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p12",
+      "id": "p9",
       "picture": "boy_b-stand",
+      "x": 60,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Phatik", "फटिक"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p10",
+      "picture": "boy_c-stand",
       "x": 60,
       "y": 18,
       "h": 43,
@@ -259,15 +319,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p13",
-      "picture": "man_b-stand",
+      "id": "p29",
+      "picture": "woman_c-stand",
       "x": 60,
       "y": 18,
-      "h": 56,
+      "h": 53,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Bishamber", "बिशंबर"],
+      "on": ["aunt", "मामी"],
       "by": 1.2,
       "acts": [
         {
@@ -281,26 +341,26 @@
   "answer": [
     {
       "id": "p11",
-      "picture": "boy-stand",
+      "picture": "old_man_b-stand",
       "x": 4,
       "y": 18,
-      "h": 43,
+      "h": 52,
       "rod": true,
       "voice": true,
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-fishing-rod",
+  "hint": "thing-boat",
   "art": {}
 }

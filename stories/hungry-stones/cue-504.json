@@ -3,19 +3,32 @@
     "hi": "And the citizens are no longer regulated according to the Rules, but are good or bad, or both, according to their Ichcha.",
     "en": "And the citizens are no longer regulated according to the Rules, but are good or bad, or both, according to their Ichcha."
   },
+  "soFar": {
+    "hi": "टापू पर संगीत बजता है, और पान की रानी राजकुमार को चुनती है। दोनों राजा और रानी बनते हैं, और अब पत्ते हँस भी सकते हैं और रो भी सकते हैं।",
+    "en": "There is music on the island, and the Queen of Hearts chooses the Prince. The two become king and queen, and the cards are free to laugh and to cry."
+  },
   "start": {
-    "en": "So there’s this whole royal court thing going on, and…",
-    "hi": "तो इस कहानी में एक राजा का दरबार है, और…"
+    "en": "So the Queen of Hearts has to choose…",
+    "hi": "तो पान की रानी को अब चुनना है…"
   },
   "question": {
-    "en": "What did you and your brother, sister or friend fight over?",
-    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+    "en": "Which thing at home have you used as a drum?",
+    "hi": "घर की किस चीज़ को आपने ढोल की तरह बजाया है?"
   },
-  "names": ["Queen", "रानी", "Prince", "प्रिंस", "Mother", "माँ"],
+  "names": [
+    "King of Spades",
+    "हुकुम का बादशाह",
+    "Queen of Hearts",
+    "पान की रानी",
+    "Prince",
+    "राजकुमार",
+    "Merchant’s son",
+    "सौदागर का बेटा"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The King of Spades and the Ace of Clubs argue about their looks while Queens dress up and insult each other.",
+      "when": "The King of Spades looks at himself in a mirror, and the Queens put on their finest clothes.",
       "keywords": [
         "cards",
         "queens",
@@ -34,7 +47,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Young men and maidens meet in the forest but cannot speak while birds sing and wind blows.",
+      "when": "The young cards meet in the forest, but they do not know what to say.",
       "keywords": [
         "forest",
         "birds",
@@ -53,7 +66,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Prince calls everyone to play music because the Queen of Hearts will choose her Mate.",
+      "when": "The Prince asks for music and lights, because the Queen of Hearts will choose her husband tonight.",
       "keywords": [
         "prince",
         "music",
@@ -72,7 +85,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Queen of Hearts hears music and sees the Prince gazing at her before he walks by the sea.",
+      "when": "The Queen of Hearts sits in the garden and sees the Prince look up at her.",
       "keywords": [
         "sea",
         "music",
@@ -91,7 +104,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The Queen of Hearts chooses the Prince with a jasmine garland and they are crowned on a throne.",
+      "when": "She puts a garland of jasmine around his neck, and they become king and queen of the island.",
       "keywords": [
         "garland",
         "crown",

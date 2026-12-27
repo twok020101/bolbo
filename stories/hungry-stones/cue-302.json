@@ -3,19 +3,23 @@
     "hi": "But the holidays would not come till November, and there was a long time still to wait.",
     "en": "But the holidays would not come till November, and there was a long time still to wait."
   },
+  "soFar": {
+    "hi": "फटिक ख़ुशी से मामा के साथ कलकत्ता जाता है। पर मामी उसे नहीं चाहतीं, और उसे घर की याद आती है। मामा कहते हैं, छुट्टियों में जाना।",
+    "en": "Phatik gladly goes to Calcutta with his uncle. But his aunt does not want him, and he longs for home. His uncle says that he can go when the holidays come."
+  },
   "start": {
-    "en": "So this boy Phatik gets an offer from…",
-    "hi": "तो इस लड़के फटिक को उसके चाचा ने…"
+    "en": "So Phatik’s uncle wants to take him to Calcutta…",
+    "hi": "तो फटिक के मामा उसे कलकत्ता ले जाना चाहते हैं…"
   },
   "question": {
-    "en": "Which dish takes you straight back to your childhood?",
-    "hi": "कौन-सा खाना आपको सीधे बचपन में ले जाता है?"
+    "en": "What do you miss most when you are far from home?",
+    "hi": "घर से दूर हों, तो आपको घर की कौन-सी चीज़ सबसे ज़्यादा याद आती है?"
   },
-  "names": ["Phatik", "फ़ाटिक", "Makhan", "माखन", "Bishamber", "बिशंबर"],
+  "names": ["Bishamber", "बिशंबर", "Phatik", "फटिक", "Makhan", "माखन", "aunt", "मामी"],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Bishamber offers to take Phatik to Calcutta to educate him with his own children.",
+      "when": "Uncle Bishamber wants to take Phatik to Calcutta and send him to school there.",
       "keywords": [
         "train",
         "city",
@@ -34,7 +38,7 @@
     },
     {
       "id": "scene_2",
-      "when": "Phatik gives his belongings to Makhan before leaving for Calcutta with his uncle.",
+      "when": "Phatik is so happy that he gives Makhan his fishing rod, his big kite and his marbles.",
       "keywords": [
         "baggage",
         "friend",
@@ -54,7 +58,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The text describes the difficult age of fourteen and a boy's need for love.",
+      "when": "At fourteen a boy is not a child and not a man, and nobody seems to love him.",
       "keywords": [
         "age",
         "love",
@@ -72,7 +76,7 @@
     },
     {
       "id": "scene_4",
-      "when": "Phatik feels oppressed in his aunt's house and dreams of his village home.",
+      "when": "His aunt does not want him in her house, and Phatik dreams of the open fields at home.",
       "keywords": [
         "house",
         "oppressed",
@@ -91,7 +95,7 @@
     },
     {
       "id": "scene_5",
-      "when": "Phatik longs to go home and asks his uncle when the holidays will come.",
+      "when": "Phatik asks his uncle when he can go home, and his uncle says: Wait till the holidays come.",
       "keywords": [
         "home",
         "holiday",

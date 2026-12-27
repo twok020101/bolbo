@@ -3,19 +3,32 @@
     "hi": "The discussion that followed ended in a lifelong rupture between my theosophist kinsman and myself.",
     "en": "The discussion that followed ended in a lifelong rupture between my theosophist kinsman and myself."
   },
+  "soFar": {
+    "hi": "तूफ़ान में उसे वह स्त्री रोती सुनाई देती है। करीम ख़ान कहता है कि महल के पत्थर भूखे हैं। तभी रेलगाड़ी आ जाती है, और कहानी अधूरी रह जाती है।",
+    "en": "In a storm he hears the lady weep. Karim Khan says the palace’s stones are hungry, and only Meher Ali got out. Then the train comes, and the story stays unfinished."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So there’s this storm, and that palace…",
+    "hi": "तो बड़ा तूफ़ान आता है, और उस महल में…"
   },
   "question": {
     "en": "What would you grab first if you had to run out of the house?",
     "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
   },
-  "names": ["Meher Ali", "मेहर अली", "Karim Khan", "करीम खान", "Persian", "फ़ारसी", "English", "अंग्रेज़"],
+  "names": [
+    "Meher Ali",
+    "मेहर अली",
+    "tax collector",
+    "टैक्स कलेक्टर",
+    "Persian lady",
+    "ईरानी लड़की",
+    "Karim Khan",
+    "करीम ख़ान"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "Meher Ali screams and the narrator moves to his office and then to a marble palace at twilight.",
+      "when": "Meher Ali shouts that all is false, and he runs away to his office, but at dusk he goes back to the palace.",
       "keywords": [
         "screams",
         "office",
@@ -34,7 +47,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The narrator wanders through dark rooms while a storm rages outside the marble palace.",
+      "when": "A storm comes, and he walks through the dark rooms and cries out to her.",
       "keywords": [
         "rooms",
         "storm",
@@ -53,7 +66,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The narrator discovers a dishevelled woman on the carpet during a storm and later sees Meher Ali crying out.",
+      "when": "In the storm he feels that a woman lies on the carpet and weeps and tears her hair.",
       "keywords": [
         "carpet",
         "dishevelled",
@@ -71,7 +84,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The narrator asks Meher Ali about the false claim and then questions Karim Khan about the palace curse.",
+      "when": "Karim Khan tells him that the stones of the palace are hungry, and only Meher Ali ever got out alive.",
       "keywords": [
         "claim",
         "curse",
@@ -90,7 +103,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The narrator asks about release and then boards a train with an English gentleman before a lifelong rupture occurs.",
+      "when": "He asks how the girl can be saved, but the train comes, and nobody hears the end of the story.",
       "keywords": [
         "train",
         "release",

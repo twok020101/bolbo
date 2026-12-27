@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p14",
-        "picture": "man_c-low",
+        "id": "p12",
+        "picture": "man-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,15 +23,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man-stand",
+        "id": "p13",
+        "picture": "boy-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 43,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Master", "मास्टर"],
+        "on": ["little", "Master", "छोटे", "मालिक"],
         "by": 1.2,
         "acts": [
           {
@@ -43,12 +43,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-go-cart",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-flower",
+        "x": 41,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["go", "cart", "गाड़ी", "gaadi"],
+        "on": ["flower"],
         "by": 2.4,
         "acts": [
           {
@@ -61,11 +61,11 @@
     ],
     "scene_2": [
       {
-        "id": "p15",
-        "picture": "man-act",
+        "id": "p13",
+        "picture": "boy-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 43,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,8 +82,8 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "man_c-stand",
+        "id": "p12",
+        "picture": "man-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -103,9 +103,9 @@
       {
         "id": "thing",
         "picture": "thing-stick",
-        "x": 37,
-        "y": 18,
+        "x": 44,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["stick", "लकड़ी", "lakdi"],
         "by": 2.4,
@@ -120,8 +120,8 @@
     ],
     "scene_3": [
       {
-        "id": "p14",
-        "picture": "man_c-stand",
+        "id": "p12",
+        "picture": "man-stand",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -141,15 +141,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p15",
-        "picture": "man-stand",
+        "id": "p16",
+        "picture": "woman_c-stand",
         "x": 60,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Master", "मास्टर"],
+        "on": ["mistress", "मालकिन"],
         "by": 1.2,
         "acts": [
           {
@@ -161,12 +161,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-lanterns",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-lamp",
+        "x": 31,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["lanterns"],
+        "on": ["lamp"],
         "by": 2.4,
         "acts": [
           {
@@ -180,10 +180,10 @@
     "scene_4": [
       {
         "id": "p16",
-        "picture": "man_b-stand",
+        "picture": "woman_c-stand",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -200,8 +200,8 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p14",
-        "picture": "man_c-stand",
+        "id": "p12",
+        "picture": "man-stand",
         "x": 60,
         "y": 18,
         "h": 56,
@@ -221,9 +221,9 @@
       {
         "id": "thing",
         "picture": "thing-money",
-        "x": 37,
-        "y": 18,
+        "x": 33,
         "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["money", "पैसा", "paisa"],
         "by": 2.4,
@@ -239,8 +239,8 @@
   },
   "cast": [
     {
-      "id": "p14",
-      "picture": "man_c-stand",
+      "id": "p12",
+      "picture": "man-stand",
       "x": 60,
       "y": 18,
       "h": 56,
@@ -258,15 +258,15 @@
       "idle": ["look", "nod"]
     },
     {
-      "id": "p15",
-      "picture": "man-stand",
+      "id": "p13",
+      "picture": "boy-stand",
       "x": 60,
       "y": 18,
-      "h": 56,
+      "h": 43,
       "rod": true,
       "flip": true,
       "enter": "right",
-      "on": ["Master", "मास्टर"],
+      "on": ["little", "Master", "छोटे", "मालिक"],
       "by": 1.2,
       "acts": [
         {
@@ -278,6 +278,25 @@
     },
     {
       "id": "p16",
+      "picture": "woman_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["mistress", "मालकिन"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p14",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -298,8 +317,8 @@
   ],
   "answer": [
     {
-      "id": "p14",
-      "picture": "man_c-stand",
+      "id": "p12",
+      "picture": "man-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -319,6 +338,6 @@
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-go-cart",
+  "hint": "thing-flower",
   "art": {}
 }

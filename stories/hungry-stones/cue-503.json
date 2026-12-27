@@ -3,19 +3,34 @@
     "hi": "And suddenly its waves were telling, through all their flashing light and luminous shade and myriad voices, the deepest yearnings of the heart of love!",
     "en": "And suddenly its waves were telling, through all their flashing light and luminous shade and myriad voices, the deepest yearnings of the heart of love!"
   },
+  "soFar": {
+    "hi": "दोस्त कहते हैं कि वे अपनी इच्छा से चलते हैं। पत्ते भी कुछ चाहने लगते हैं, और पान की रानी पहली बार राजकुमार को देखती है।",
+    "en": "The friends say that they do what they want. The cards begin to wish for things too, and the Queen of Hearts looks at the Prince for the first time."
+  },
   "start": {
-    "en": "So there’s this court of cards, and the Queen…",
-    "hi": "तो ताश के पत्तों की एक अदालत है, और रानी…"
+    "en": "So the cards start to break their rules…",
+    "hi": "तो ताश के पत्ते अपने नियम तोड़ने लगते हैं…"
   },
   "question": {
-    "en": "What did you hide so well that you never found it again?",
-    "hi": "आपने कौन-सी चीज़ ऐसी छिपाई कि फिर ख़ुद आपको भी नहीं मिली?"
+    "en": "What did you play with under the desk in class?",
+    "hi": "क्लास में आप डेस्क के नीचे किस चीज़ से खेलते थे?"
   },
-  "names": ["Prince", "प्रिंस", "Queen", "रानी", "Son", "बेटा"],
+  "names": [
+    "Ichcha",
+    "इच्छा",
+    "King of Spades",
+    "हुकुम का बादशाह",
+    "Prince",
+    "राजकुमार",
+    "Queen of Hearts",
+    "पान की रानी",
+    "Kotwal’s son",
+    "कोतवाल का बेटा"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The great Court Cards ask the Three Companions why they are not following the Rules, and the Companions answer that it is their Ichcha.",
+      "when": "The Court Cards ask why they do not follow the Rules, and the friends say: Because we want to.",
       "keywords": [
         "court",
         "companions",
@@ -33,7 +48,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The islanders learn about Ichcha by watching the Prince move in a straight line opposite to the usual direction.",
+      "when": "The Prince walks as he likes, and the cards learn that they can wish for something too.",
       "keywords": [
         "island",
         "prince",
@@ -51,7 +66,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Queen of Hearts from the balcony casts a single glance upon the Prince after the pack of cards tumbles down.",
+      "when": "The Queen of Hearts looks at the Prince for the first time, and the cards forget their places.",
       "keywords": [
         "queen",
         "balcony",
@@ -69,7 +84,7 @@
     },
     {
       "id": "scene_4",
-      "when": "The Prince calls his two Companions to his side to discuss the Queen of Hearts and then gallantly declares he will be the Knave.",
+      "when": "The Prince tells his friends that she is lovely and that they must stay.",
       "keywords": [
         "prince",
         "companions",
@@ -88,7 +103,7 @@
     },
     {
       "id": "scene_5",
-      "when": "The various cards make mistakes and confuse their places while the sea waves tell the yearnings of love.",
+      "when": "The cards make mistakes, look at the sea and begin to feel happy and sad.",
       "keywords": [
         "cards",
         "sea",

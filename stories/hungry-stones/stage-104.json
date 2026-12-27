@@ -2,8 +2,8 @@
   "scenes": {
     "scene_1": [
       {
-        "id": "p6",
-        "picture": "man_b-low",
+        "id": "p22",
+        "picture": "man_c-low",
         "x": 2,
         "y": 18,
         "h": 56,
@@ -23,32 +23,13 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["Persian", "फ़ारसी"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
         "id": "thing",
-        "picture": "thing-velvet-cap",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-hat",
+        "x": 70,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["velvet", "cap"],
+        "on": ["hat"],
         "by": 2.4,
         "acts": [
           {
@@ -61,11 +42,11 @@
     ],
     "scene_2": [
       {
-        "id": "p6",
-        "picture": "man_b-act",
+        "id": "p1",
+        "picture": "woman-act",
         "x": 2,
         "y": 18,
-        "h": 56,
+        "h": 53,
         "rod": true,
         "voice": true,
         "enter": "left",
@@ -82,15 +63,15 @@
         "idle": ["nod", "lean", "look"]
       },
       {
-        "id": "p1",
-        "picture": "man-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 60,
         "y": 18,
         "h": 56,
         "rod": true,
         "flip": true,
         "enter": "right",
-        "on": ["Persian", "फ़ारसी"],
+        "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
         "by": 1.2,
         "acts": [
           {
@@ -102,12 +83,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-gold-slippers",
-        "x": 37,
-        "y": 18,
+        "picture": "thing-mirror",
+        "x": 36,
         "h": 16,
+        "y": 18,
         "enter": "drop",
-        "on": ["gold", "slippers"],
+        "on": ["mirror"],
         "by": 2.4,
         "acts": [
           {
@@ -120,8 +101,8 @@
     ],
     "scene_3": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -142,12 +123,12 @@
       },
       {
         "id": "thing",
-        "picture": "thing-english-hat",
+        "picture": "thing-lamp",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
         "enter": "drop",
-        "on": ["english", "hat"],
+        "on": ["lamp"],
         "by": 2.4,
         "acts": [
           {
@@ -160,67 +141,8 @@
     ],
     "scene_4": [
       {
-        "id": "p6",
-        "picture": "man_b-stand",
-        "x": 2,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "voice": true,
-        "enter": "left",
-        "acts": [
-          {
-            "move": "lean",
-            "by": 2
-          },
-          {
-            "move": "look",
-            "by": 5
-          }
-        ],
-        "idle": ["nod", "lean", "look"]
-      },
-      {
-        "id": "p2",
-        "picture": "man_b-stand",
-        "x": 60,
-        "y": 18,
-        "h": 56,
-        "rod": true,
-        "flip": true,
-        "enter": "right",
-        "on": ["English", "अंग्रेज़"],
-        "by": 1.2,
-        "acts": [
-          {
-            "move": "look",
-            "by": 3.5
-          }
-        ],
-        "idle": ["look", "nod"]
-      },
-      {
-        "id": "thing",
-        "picture": "thing-saddle",
-        "x": 37,
-        "y": 18,
-        "h": 16,
-        "enter": "drop",
-        "on": ["saddle"],
-        "by": 2.4,
-        "acts": [
-          {
-            "move": "wag",
-            "by": 5
-          }
-        ],
-        "idle": ["wag", "hop"]
-      }
-    ],
-    "scene_5": [
-      {
-        "id": "p6",
-        "picture": "man_b-stand",
+        "id": "p22",
+        "picture": "man_c-stand",
         "x": 10,
         "y": 18,
         "h": 56,
@@ -233,7 +155,7 @@
             "by": 2
           },
           {
-            "move": "wag",
+            "move": "look",
             "by": 5
           }
         ],
@@ -241,10 +163,69 @@
       },
       {
         "id": "thing",
-        "picture": "thing-golden-palanquin",
+        "picture": "thing-bed",
         "x": 52,
-        "y": 18,
         "h": 24,
+        "y": 18,
+        "enter": "drop",
+        "on": ["bed"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["wag", "hop"]
+      }
+    ],
+    "scene_5": [
+      {
+        "id": "p22",
+        "picture": "man_c-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "wag",
+            "by": 5
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "p1",
+        "picture": "woman-stand",
+        "x": 60,
+        "y": 18,
+        "h": 53,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["Persian", "lady", "ईरानी", "लड़की"],
+        "by": 1.2,
+        "acts": [
+          {
+            "move": "look",
+            "by": 3.5
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "thing",
+        "picture": "thing-golden-palanquin",
+        "x": 30,
+        "h": 16,
+        "y": 18,
         "enter": "drop",
         "on": ["golden", "palanquin"],
         "by": 2.4,
@@ -260,7 +241,45 @@
   },
   "cast": [
     {
-      "id": "p6",
+      "id": "p22",
+      "picture": "man_c-stand",
+      "x": 60,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["tax", "collector", "टैक्स", "कलेक्टर"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p1",
+      "picture": "woman-stand",
+      "x": 60,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["Persian", "lady", "ईरानी", "लड़की"],
+      "by": 1.2,
+      "acts": [
+        {
+          "move": "look",
+          "by": 3.5
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "p4",
       "picture": "man_b-stand",
       "x": 60,
       "y": 18,
@@ -277,50 +296,12 @@
         }
       ],
       "idle": ["look", "nod"]
-    },
-    {
-      "id": "p2",
-      "picture": "man_b-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["English", "अंग्रेज़"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
-    },
-    {
-      "id": "p1",
-      "picture": "man-stand",
-      "x": 60,
-      "y": 18,
-      "h": 56,
-      "rod": true,
-      "flip": true,
-      "enter": "right",
-      "on": ["Persian", "फ़ारसी"],
-      "by": 1.2,
-      "acts": [
-        {
-          "move": "look",
-          "by": 3.5
-        }
-      ],
-      "idle": ["look", "nod"]
     }
   ],
   "answer": [
     {
-      "id": "p6",
-      "picture": "man_b-stand",
+      "id": "p22",
+      "picture": "man_c-stand",
       "x": 4,
       "y": 18,
       "h": 56,
@@ -329,17 +310,17 @@
       "enter": "left",
       "acts": [
         {
-          "move": "lean",
+          "move": "nod",
           "by": 2
         },
         {
-          "move": "wag",
+          "move": "lean",
           "by": 5
         }
       ],
       "idle": ["nod", "lean", "look"]
     }
   ],
-  "hint": "thing-velvet-cap",
+  "hint": "thing-hat",
   "art": {}
 }

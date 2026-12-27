@@ -3,19 +3,34 @@
     "hi": "But the Prince said: “Comrades, these people resemble men, so I am going to find out, by shaking them upside down and outside in, whether they have a single drop of warm living blood left in their veins.”",
     "en": "But the Prince said: “Comrades, these people resemble men, so I am going to find out, by shaking them upside down and outside in, whether they have a single drop of warm living blood left in their veins.”"
   },
+  "soFar": {
+    "hi": "पत्ते बहस करते हैं कि ये तीन अजनबी कहाँ के हैं। दोस्त बस खाते, पीते और घूमते हैं, और राजकुमार पत्तों की अकड़ पर हँसता है।",
+    "en": "The cards argue about where the three strangers belong. The friends just eat, drink and walk around, and the Prince laughs at how stiff the cards are."
+  },
   "start": {
-    "en": "So this is how it went…",
-    "hi": "तो हुआ यूँ कि…"
+    "en": "So three strangers land on this island…",
+    "hi": "तो तीन अजनबी उस टापू पर पहुँचते हैं…"
   },
   "question": {
-    "en": "What did you break and get scolded for?",
-    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+    "en": "What do you offer a guest first?",
+    "hi": "मेहमान के आते ही आप सबसे पहले क्या पेश करते हैं?"
   },
-  "names": ["Son", "बेटा", "Prince", "प्रिंस"],
+  "names": [
+    "King of Spades",
+    "हुकुम का बादशाह",
+    "Prince",
+    "राजकुमार",
+    "Merchant’s son",
+    "सौदागर का बेटा",
+    "Kotwal’s son",
+    "कोतवाल का बेटा",
+    "Queen of Hearts",
+    "पान की रानी"
+  ],
   "scenes": [
     {
       "id": "scene_1",
-      "when": "The Three Companions appear and a Great Debate begins about their caste and clan.",
+      "when": "The cards argue about the three strangers, because nobody knows where they belong in the Rules.",
       "keywords": [
         "dispute",
         "throne",
@@ -34,7 +49,7 @@
     },
     {
       "id": "scene_2",
-      "when": "The Three Companions eat and drink while the debate continues and then stroll through the city.",
+      "when": "The friends are hungry and simply eat and drink whatever they find.",
       "keywords": [
         "feast",
         "market",
@@ -53,7 +68,7 @@
     },
     {
       "id": "scene_3",
-      "when": "The Prince laughs and the Son of the Merchant and the Son of the Kotwal want to leave.",
+      "when": "The Prince laughs at the stiff cards, and his friends want to leave this dull island.",
       "keywords": [
         "laughter",
         "exit",
