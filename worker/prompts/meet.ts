@@ -24,7 +24,7 @@ export type Meeting = {
 };
 
 /** Hindi has three words for "you". */
-const HINDI = 'Call the reader आप. ';
+const HINDI = 'Speak to the reader politely, never with तुम or तू. ';
 
 /**
  * What to do on each turn. Left to itself, the model ends everything with a question, and asks the same one again. None
@@ -44,7 +44,7 @@ function whatToDoNow(talk: Talked[], isLast: boolean): string {
 words and without any religion. Say where you are or what is on your mind, then ask what they make of one thing that has \
 just happened to you.`;
   }
-  const answer = `First answer what the reader said last, directly and in your own way. If they told you something about \
+  const answer = `You have greeted them already. First answer what the reader said last, directly and in your own way. If they told you something about \
 themselves, show that you heard it.`;
   if (isLast) {
     return `${answer} This is the last thing you say: say, as to a friend who has to leave, that you liked \
