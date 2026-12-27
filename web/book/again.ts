@@ -1,5 +1,6 @@
 import type { Book, Section } from '../../shared/book.ts';
 import { guestsOf } from '../stories.ts';
+import { dayOf } from './day.ts';
 import { type Kept, keep, keptIn } from './kept.ts';
 
 /**
@@ -26,11 +27,6 @@ const DAYS = [1, 3, 7, 21];
 const MOST_WORDS = 60;
 /** At one sitting: more than this would be homework. */
 const MOST = 3;
-
-const DAY = 24 * 3600_000;
-/** By the clock of this phone, so that tomorrow begins at its midnight. */
-export const dayOf = (time = new Date()): number =>
-  Math.floor((time.getTime() - time.getTimezoneOffset() * 60_000) / DAY);
 
 /** They can be asked at once, so that nobody has to wait a day to find this. */
 const fresh = (): Again => ({ times: 0, day: dayOf() });

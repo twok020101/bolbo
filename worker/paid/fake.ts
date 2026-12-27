@@ -166,7 +166,9 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
           ? scenesInOrder(properties)
           : 'second' in properties
             ? stillThere(body.messages[0]?.content ?? '')
-            : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
+            : 'now' in properties
+              ? untilNow(body.messages[0]?.content ?? '')
+              : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -279,6 +281,13 @@ function stillThere(system: string) {
     first: { line: 1, asks: say('What was in the jar?'), tells: say('It was empty, sadly.') },
     second: { line: 2, asks: say('Whom did I follow?'), tells: say('A rabbit with a watch.') },
   };
+}
+
+/** What happened in whatever was read. */
+function untilNow(system: string) {
+  const language = system.match(/Write both in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
+  return { before: say('Someone went out and found a lamp.'), now: say('Now the lamp is out.') };
 }
 
 /** Someone from a book, who has little to say. */

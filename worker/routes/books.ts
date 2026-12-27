@@ -1,14 +1,16 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { AskAloud, AskWord, WordMeaning } from '../../shared/api.ts';
+import type { AskAloud, AskSoFar, AskWord, WordMeaning } from '../../shared/api.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import type { App, Bindings, Person } from '../env.ts';
 import { json, known, refuse, toTheEnd } from '../guard.ts';
 import { sayBreath } from '../make/aloud.ts';
 import { meaningOf } from '../make/meaning.ts';
 import { retoldText, type SectionText, sectionText } from '../make/section.ts';
+import { soFar } from '../make/so-far.ts';
 import { translateSection } from '../make/translate.ts';
 import { workOn } from '../paid/index.ts';
+import { bookFor } from '../stories.ts';
 
 /** What a reader can ask about a book. The phone sends numbers, never text to be translated or read aloud. */
 export const books = new Hono<App>();
@@ -28,6 +30,8 @@ const Aloud = z.object({
   letter: Place.default(0),
   lang: Lang,
 }) satisfies z.ZodType<AskAloud>;
+
+const Stopped = z.object({ at: z.tuple([Place, Place]), lang: Lang }) satisfies z.ZodType<AskSoFar>;
 
 /** A section as it stands on a page in `lang`, or in the book's own language. */
 async function onPage(
@@ -67,6 +71,18 @@ books.post('/:id/sections/:n/aloud', toTheEnd, known, json(Aloud), async (c) => 
   const work = shown && workOn(env, me, shown.book.id, 'reading');
   const mp3 = work && (await sayBreath(work, shown, lang, [block, sentence, letter]));
   return mp3 ? c.body(mp3, 200, { 'content-type': 'audio/mpeg' }) : refuse(c, 'gone');
+});
+
+/** What happened until the page they are on. */
+books.post('/:id/sections/:n/so-far', toTheEnd, known, json(Stopped), async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const { at, lang } = c.req.valid('json');
+  const book = await bookFor(env, me.id, c.req.param('id'));
+  const told = book && (await soFar(env, me, book, Number(c.req.param('n')), at, lang));
+  return told ? c.json(told) : refuse(c, 'gone');
 });
 
 books.post('/:id/sections/:n/:lang', toTheEnd, known, async (c) => {

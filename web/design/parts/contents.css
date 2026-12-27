@@ -73,3 +73,8 @@
   background: var(--marker);
   border: 1px solid var(--ink);
 }
+/* Above the chapters: what happened until the page they are on. */
+.b-look-back {
+  display: grid;
+  margin-bottom: 12px;
+}

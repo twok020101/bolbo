@@ -31,6 +31,8 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 **Talk with a character.** At the end of a section in one of our books, someone from it is there to talk to, by voice, in the language you speak. They know the story only as far as you have read, so they can't give anything away.
 
+**The story so far.** Come back to a book after a day or more, and Bolbo tells you what happened until your page, aloud and in your language. It knows only the pages you have read. Contents has it at any time.
+
 **What you remember.** Once you finish a section, and again after 1, 3, 7 and 21 days, someone from the book asks you about what you read. You answer in your own words, in any language, and then they tell it their way. Words whose meaning you looked up come back too. There are no points and no marks.
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
@@ -69,6 +71,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Translate a page, say what a word means, and prepare a book: where its sections end, who is in it, what to ask | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b` |
 | Talk with a character: write down what you say, answer as they would, keep the talk safe, say it aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `saaras:v4`, `sarvam-105b-conversations`, `sarvam-prism`, `bulbul:v4-flash` |
 | Read the photographed pages of a paper book | [Sarvam](https://docs.sarvam.ai/doc-ai/parse/overview) | Document AI (Sarvam Vision) |
+| Tell the story so far to someone who comes back to a book | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash` |
 | Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
 | Read a book aloud, or a typed telling | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
@@ -141,6 +144,7 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |
 | `node --env-file=.env scripts/try-guests.ts <folder> alice-101 my-book.txt [voices]` | Finds who can be talked with in a book that someone brings, on the real Sarvam, and lets them speak. A text file has the title on its first line and a paragraph on each of the others. Costs about Rs 1 for five places |
+| `node --env-file=.env scripts/try-so-far.ts <folder> [alice-201-12]` | Asks the real Sarvam for the story so far at some places in our books, in several languages. Costs less than Rs 2 |
 | `node --env-file=.env scripts/try-recall.ts <folder> [alice-101]` | Asks the real Sarvam for the questions about sections that someone read some days ago, and whether a few answers show that they remember. Costs about Rs 3 |
 | `node --env-file=.env scripts/try-words.ts <folder> [ta bn] [x10]` | Asks the real Sarvam what 27 hard words of the books mean, in six languages or those you name. Costs about Rs 2 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |

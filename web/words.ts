@@ -89,6 +89,11 @@ const hi = {
     arrived: 'वीडियो की कहानी यहाँ तक थी।',
     yourPage: 'अपने पन्ने पर जाइए',
     goOn: 'आगे पढ़िए',
+    /** For someone who comes back to a book on another day. */
+    welcomeBack: 'आप यहाँ तक पढ़ चुके हैं।',
+    soFar: 'अब तक की कहानी',
+    lookingBack: 'पिछले पन्ने पलट रहे हैं…',
+    hearAgain: 'फिर से सुनिए',
     noPage: 'यह पन्ना यहाँ नहीं है।',
 
     contents: 'सूची',
@@ -476,6 +481,10 @@ const en: typeof hi = {
     arrived: 'The video told it up to here.',
     yourPage: 'Go to your page',
     goOn: 'Read on',
+    welcomeBack: 'You read up to here last time.',
+    soFar: 'The story so far',
+    lookingBack: 'Turning back the pages…',
+    hearAgain: 'Hear it again',
     noPage: 'There is no such page.',
 
     contents: 'Contents',

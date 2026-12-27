@@ -106,6 +106,11 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - "An AI voice. This talk isn't kept." stands under the first greeting.
 - They never praise you, never test you, and say goodbye by themselves after six turns. Then the page's own buttons are there again.
 
+## The story so far
+- One slip of paper over the page, once, when they come back on another day. Two equal buttons: hear it, or read on. A tap on the page puts it away as well.
+- It never says how long they were gone, and nobody is reminded to come back.
+- The words are `font-story` and stand there while the narrator reads them.
+
 ## What you remember
 - One button on the shelf, only on a day when something comes back. No number on it, no reminder and no streak: missing a day costs nothing.
 - Someone from the book asks as a friend would. They never say right or wrong. They tell it themselves, and the writer's sentence stands below in `font-story`.
