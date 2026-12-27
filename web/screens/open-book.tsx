@@ -12,6 +12,7 @@ import {
   sectionsIn,
 } from '../../shared/book.ts';
 import { nameOf } from '../../shared/casts.ts';
+import { isLanguage } from '../../shared/languages.ts';
 import type { Both } from '../../shared/story.ts';
 import type { AloudState } from '../book/aloud.ts';
 import { paint } from '../book/bands.ts';
@@ -30,6 +31,7 @@ import {
 } from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
+import { hasStoryBefore, isBack } from '../book/so-far.ts';
 import {
   isSame,
   type Stretch,
@@ -58,6 +60,7 @@ import { ChapterText } from './chapter-text.tsx';
 import { useListening } from './listen.ts';
 import { useOffer } from './offer.ts';
 import { useKeys, usePages } from './pages.ts';
+import { BackSlip, SoFarSlip } from './so-far.tsx';
 import { WordCard } from './word-card.tsx';
 
 type Props = {
@@ -90,6 +93,9 @@ type Taken = {
   isDone: boolean;
 };
 
+/** Where they are in the book. */
+type Place = { n: number; at: Spot };
+
 /** An open book: one chapter of it, a page at a time. */
 export function OpenBook({ book, part, from, lang: wanted, letters, credit, original, blocks, page }: Props) {
   const own = useLang();
@@ -104,6 +110,10 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   /** Looked up before this page becomes their place in the book. */
   const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
   const [way, setWay] = useState(other);
+  /** The story so far: offered when they come back on another day, or being told. */
+  const [recap, setRecap] = useState<'offered' | Place | undefined>(() =>
+    !from && isBack(book, part) ? 'offered' : undefined,
+  );
   /** A new bookmark drops in. One that is there already just hangs. */
   const [isDropping, setDropping] = useState(false);
 
@@ -112,6 +122,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     setSlip(undefined);
     setTaken(undefined);
     setWay(undefined);
+    setRecap(undefined);
     setDropping(false);
     if (!way) hint.done();
   };
@@ -132,6 +143,19 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const voice = useListening({ book, chapter, lang, blocks }, pages, taken !== undefined);
   const isListening = voice.state === 'on' || voice.state === 'busy';
   const listen = () => consent.first(voice.start);
+
+  const section = leaf && sectionAt(book, chapter, leaf.spot);
+  const place = leaf && section && { n: section.n, at: leaf.spot };
+  const lookBack =
+    place && hasStoryBefore(book, place.n, place.at)
+      ? () =>
+          consent.first(() => {
+            unlock(); // it is told a few seconds after this tap
+            voice.pause();
+            clear();
+            setRecap(place);
+          })
+      : undefined;
 
   const tell = (n: number) =>
     consent.first(() => {
@@ -184,10 +208,11 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       voice.pause();
       setSlip(undefined);
       setWay(undefined);
+      setRecap(undefined);
       setTaken({ stretch: upTo(first, last), word: isSame(first, last) ? first : undefined, isDone });
     },
     onTap({ target, across, isMouse, word }) {
-      if (slip || taken || way) return clear();
+      if (slip || taken || way || recap) return clear();
       hint.done();
       if (target.closest('.b-end button, a')) return;
       const by = across < EDGE ? -1 : across > 1 - EDGE ? 1 : undefined;
@@ -278,6 +303,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 marks={marks}
                 folds={folds}
                 onTell={tell}
+                onSoFar={lookBack}
                 onGo={(to, at) => {
                   clear();
                   open(to, at);
@@ -309,6 +335,10 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                   open(chapterOf(way.n), way.at);
                 }}
               />
+            )}
+            {recap === 'offered' && lookBack && !hint.isOn && <BackSlip onTell={lookBack} onRead={clear} />}
+            {typeof recap === 'object' && (
+              <SoFarSlip book={book} {...recap} lang={isLanguage(lang) ? lang : own} onRead={clear} />
             )}
             {hint.isOn && !way && !slip && !taken && <HintSlip onDone={hint.done} />}
             {taken?.isDone && (

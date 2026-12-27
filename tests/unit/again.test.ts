@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Book } from '../../shared/book.ts';
-import { dayOf, dueIn, keepEnd, keepWord, putAway } from '../../web/book/again.ts';
+import { dueIn, keepEnd, keepWord, putAway } from '../../web/book/again.ts';
+import { dayOf } from '../../web/book/day.ts';
 import { forgetBook, keptIn } from '../../web/book/kept.ts';
 
 /** What comes back of a book, and when. */

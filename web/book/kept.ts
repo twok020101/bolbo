@@ -2,6 +2,7 @@ import { type Book, compareSpots, type Point, type Spot, sectionAt } from '../..
 import type { Seen } from '../../shared/guests.ts';
 import { newStore } from '../store.ts';
 import type { Again, Learnt } from './again.ts';
+import { dayOf } from './day.ts';
 import { type Stretch, touches, wholeSentences } from './taken.ts';
 
 /** What this phone keeps of each book that someone reads: how far they are, their highlights and their bookmarks. */
@@ -29,6 +30,8 @@ export type Kept = {
   /** The section they are in, and where. Missing when they have only marked something. */
   n?: number;
   at?: Spot;
+  /** The day they last turned a page, as in `dayOf`. */
+  day?: number;
   /** The language they read it in. Missing until they choose one. */
   lang?: string;
   /** Only for a book of their own: they said yes to sending it, and how much of it our server has. */
@@ -125,5 +128,5 @@ export const lastBook = (): string | null => localStorage.getItem(LAST);
 /** They turned a page. Without `at` they go on where the section starts. */
 export function keepPlace(id: string, n: number, at?: Spot): void {
   save(LAST, id);
-  keep(id, { n, at });
+  keep(id, { n, at, day: dayOf() });
 }

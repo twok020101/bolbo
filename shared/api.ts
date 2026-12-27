@@ -134,6 +134,11 @@ export type AskAloud = Omit<AskWord, 'word' | 'page'> & {
   /** Of that sentence, where another voice begins inside it. Otherwise 0. */
   letter?: number;
 };
+/** Where someone stopped reading, and the language they read in. */
+export type AskSoFar = { at: Spot; lang: Language };
+/** What happened until there. `sound` is an MP3 in base64, missing when the voice could not be made. */
+export type SoFarSaid = { says: string; lang: Language; sound?: string };
+
 /** One line of a talk with someone from a book. `me` is the reader. */
 export type Talked = { by: 'me' | 'them'; text: string };
 /** What was said until now, the oldest first. Empty when they have only sat down. */

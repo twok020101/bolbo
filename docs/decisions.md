@@ -105,6 +105,13 @@ flowchart LR
 - Nothing of the book leaves the phone for that before the same yes as for telling it. `scripts/try-guests.ts` shows whom it finds, and lets them talk.
 - Before the question changes, run `scripts/try-meet.ts` and read the talks. The tests can't see what Sarvam makes of it.
 
+**The story so far**
+- Most books are given up after a break, when nobody remembers where the story was. Whoever opens a book on a later day gets one offer over their page: hear what happened, or read on. It is also the first line in Contents.
+- Sarvam gets the last six sections until the paragraph they stopped at, and nothing after it. So it can't give away what comes, even in a book that it knows. For the time before that it gets our own summary, where there is one.
+- It answers in four sentences, one for each step, because one text stopped somewhere in the middle or grew too long. Where the book says “I”, the recap says “I” too: asked for a name, it said “narrator”, also in Hindi. Code finds out whether the book says “I”. The narrator of the book reads it aloud.
+- Nothing is made before someone taps. What was made serves everyone who stopped at the same paragraph.
+- Before the question changes, run `scripts/try-so-far.ts`.
+
 **What you remember**
 - What was read comes back after 0, 1, 3, 7 and 21 days, each time they still knew it, and the next day when they didn't. It is the oldest trick for remembering, and our track asks for it: read more *and remember it*. The first time is at once, so that nobody has to wait a day to find it.
 - Two things come back: a section whose end they saw, and a word whose meaning they read. Three of each at a time at most. `web/book/again.ts` decides.
@@ -318,6 +325,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Sound that won't start | `web/stage/player.ts` |
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
+| The story so far | `worker/make/so-far.ts`, the question in `worker/prompts/so-far.ts`, when it is offered in `web/book/so-far.ts`, its paper in `web/screens/so-far.tsx` |
 | What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
 | What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |
 | Who can be talked with, and how they are | `stories/<name>/guests.json`; in an uploaded book `worker/make/guests.ts` and `describe.ts`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |

@@ -145,10 +145,10 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   const wrong = await inTrouble(body.model, signal, broken);
   if (wrong) return wrong;
 
+  const system = body.messages[0]?.content ?? '';
   const question = body.messages.at(-1)?.content ?? '{}';
   if ([...confusing].some((word) => question.includes(word))) return Response.json(broken);
   if (!body.response_format) {
-    const system = body.messages[0]?.content ?? '';
     const lines = question.startsWith('WHAT HAS HAPPENED SO FAR')
       ? talked(system, question, body.model)
       : translated(system, question);
@@ -162,11 +162,13 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
       ? findThing(said.answer ?? '')
       : 'big_brother' in properties
         ? BROTHERS
-        : 'line_1' in properties
+        : 'line_1' in properties && !system.includes('Remind them')
           ? scenesInOrder(properties)
           : 'second' in properties
-            ? stillThere(body.messages[0]?.content ?? '')
-            : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
+            ? stillThere(system)
+            : system.includes('Remind them')
+              ? untilNow(system)
+              : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -278,6 +280,18 @@ function stillThere(system: string) {
   return {
     first: { line: 1, asks: say('What was in the jar?'), tells: say('It was empty, sadly.') },
     second: { line: 2, asks: say('Whom did I follow?'), tells: say('A rabbit with a watch.') },
+  };
+}
+
+/** What happened in whatever was read. */
+function untilNow(system: string) {
+  const language = system.match(/Write all of it in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
+  return {
+    line_1: say('Someone went out.'),
+    line_2: say('They found a lamp.'),
+    line_3: say('It fell into the river.'),
+    line_4: say('Now the lamp is out.'),
   };
 }
 

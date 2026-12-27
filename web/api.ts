@@ -2,6 +2,7 @@
 
 import type {
   AskAloud,
+  AskSoFar,
   AskWord,
   Audience,
   Family,
@@ -22,6 +23,7 @@ import type {
   Refusal,
   Reply,
   SentBook,
+  SoFarSaid,
   StartAnswer,
   StartTelling,
   TalkOn,
@@ -148,6 +150,10 @@ export const api = {
     ask<WordMeaning>('POST', `/books/${book}/sections/${section}/word`, { json: word }),
   aloud: async (book: string, section: number, what: AskAloud) =>
     read((await send('POST', `/books/${book}/sections/${section}/aloud`, { json: what })).blob()),
+
+  /** What happened in the book until the place where they stopped. */
+  soFar: (book: string, section: number, stopped: AskSoFar) =>
+    ask<SoFarSaid>('POST', `/books/${book}/sections/${section}/so-far`, { json: stopped }),
 
   /** Who can be talked with after this section of a book of their own. */
   guests: (book: string, section: number) => ask<Met>('POST', `/meet/${book}/${section}`),
