@@ -8,6 +8,8 @@ export type Route =
   | { at: 'read'; story: string; part: number; from?: string }
   /** Telling, the question and the finished video are steps of one screen: the recording lives only there. */
   | { at: 'tell'; story: string; part: number }
+  /** Talking with someone from the book, after a section. */
+  | { at: 'meet'; story: string; part: number }
   /** The feed. With an id it opens at that telling, and the rest of the feed is below it. */
   | { at: 'watch'; id?: string }
   /** With an id: a telling of theirs that isn't posted yet. */
@@ -25,6 +27,8 @@ export function toPath(route: Route): string {
       return `/read/${route.story}/${route.part}${route.from ? `?from=${route.from}` : ''}`;
     case 'tell':
       return `/tell/${route.story}/${route.part}`;
+    case 'meet':
+      return `/meet/${route.story}/${route.part}`;
     case 'watch':
       return route.id ? `/t/${route.id}` : '/watch';
     case 'me':
@@ -43,7 +47,7 @@ export function toRoute({ pathname, search, hash }: Pick<URL, 'pathname' | 'sear
   if (at === 'read' && first) {
     return { at, story: first, part, from: new URLSearchParams(search).get('from') ?? undefined };
   }
-  if (at === 'tell' && first) return { at, story: first, part };
+  if ((at === 'tell' || at === 'meet') && first) return { at, story: first, part };
   if (at === 't' && first) return { at: 'watch', id: first };
   if (at === 'f' && hash) return { at: 'invite', token: hash.slice(1) };
   if (at === 'me') return { at, id: first };
