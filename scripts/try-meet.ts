@@ -2,7 +2,7 @@
 // Run it before a change of the question goes live, and read what they say. Costs about Rs 5 for all.
 //   node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]
 // <folder>/talks.md has every talk, by both models. With `voices` each greeting is said aloud too.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Talked } from '../shared/api.ts';
 import { type Block, sentencesOf } from '../shared/book.ts';
@@ -73,7 +73,9 @@ function pagesOf(id: string, n: number): string {
   }
   const chapter = Math.floor(n / 100);
   const next = book.sections.find((section) => section.n === n + 1);
-  const soFar = read<Cue>(`../stories/${id}/cue-${n}.json`).soFar?.en;
+  // Only a section that can be told has one.
+  const cue = `../stories/${id}/cue-${n}.json`;
+  const soFar = existsSync(new URL(cue, import.meta.url)) ? read<Cue>(cue).soFar?.en : undefined;
   const text = textOf(readBlocks(id, chapter).slice(0, next?.from[0]));
   return `${soFar ? `(Until this chapter: ${soFar})\n` : ''}${text.slice(-30_000)}`;
 }
