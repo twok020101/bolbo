@@ -70,6 +70,12 @@ describe('what someone from a book says', () => {
     expect(read('  ')).toBeNull();
   });
 
+  it('is never glad that the reader goes', () => {
+    const { read } = ask([them('Hello.'), me('I have to go now.')], 'en', true);
+    expect(read('I am glad you are leaving now. I liked our talk!')).toBe('I liked our talk!');
+    expect(read('I am glad you came.')).toBe('I am glad you came.');
+  });
+
   it('leaves out a sentence they have said before, unless there is no other', () => {
     const { read } = ask([them('I am falling. Have you ever fallen?'), me('No.')]);
     expect(read('Lucky you! Have you ever fallen?')).toBe('Lucky you!');

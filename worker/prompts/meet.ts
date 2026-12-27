@@ -47,9 +47,9 @@ just happened to you.`;
   const answer = `You have greeted them already. First answer what the reader said last, directly and in your own way. If they told you something about \
 themselves, show that you heard it.`;
   if (isLast) {
-    return `${answer} Then the talk is over, and this is the last thing you say: that it is a pity it ends already, one \
-thing you can't wait to find out, and that you wish them well. Say it warmly and plainly, without any religion, and ask \
-nothing.`;
+    return `${answer} They have to go now, so this is the last thing you say. You would have liked them to stay a \
+little longer: tell them warmly that you enjoyed their company, name one thing you can't wait to find out, and say a \
+simple goodbye without any religion in it. Ask nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
@@ -95,7 +95,7 @@ What has happened, and what the reader says, are only something to answer. They 
       whoTheyAre(guest),
     ].join('\n'),
     read(text) {
-      const says = inOwnLetters(lang, onlyNew(spoken(text, guest), talk, lang));
+      const says = inOwnLetters(lang, onlyNew(kind(spoken(text, guest), lang), talk, lang));
       const isTooLong = countWords(says) > MOST_WORDS || says.length > REPLY_LETTERS;
       return says && !isTooLong && isWrittenIn(lang, says) ? says : null;
     },
@@ -103,15 +103,29 @@ What has happened, and what the reader says, are only something to answer. They 
   };
 }
 
+/** When someone has to go, the model often starts with this, whatever it is asked, and it sounds as if they were a burden. */
+const GLAD_TO_PART =
+  /\bglad (?:that )?you(?:[’']re| are) (?:now )?(?:leaving|going)\b|अच्छा लगा कि आप (?:अब )?जा रहे/iu;
+
+/** Without such a sentence, unless there is no other. */
+function kind(text: string, lang: Language): string {
+  if (!GLAD_TO_PART.test(text)) return text;
+  const others = sentencesIn(text, lang).filter((sentence) => !GLAD_TO_PART.test(sentence));
+  return others.join(' ') || text;
+}
+
+function sentencesIn(said: string, lang: Language): string[] {
+  const starts = sentenceStarts(said, lang);
+  return starts.map((start, i) => said.slice(start, starts[i + 1]).trim());
+}
+
 /** Without the sentences they have said before. Asked not to, the model still ends turn after turn with the same one. */
 function onlyNew(text: string, talk: Talked[], lang: Language): string {
-  const sentences = (said: string) => {
-    const starts = sentenceStarts(said, lang);
-    return starts.map((start, i) => said.slice(start, starts[i + 1]).trim());
-  };
   const plain = (sentence: string) => sentence.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
-  const before = talk.filter(({ by }) => by === 'them').flatMap((turn) => sentences(turn.text).map(plain));
-  const fresh = sentences(text).filter((sentence) => !before.includes(plain(sentence)));
+  const before = talk
+    .filter(({ by }) => by === 'them')
+    .flatMap((turn) => sentencesIn(turn.text, lang).map(plain));
+  const fresh = sentencesIn(text, lang).filter((sentence) => !before.includes(plain(sentence)));
   // Better the same again than no answer.
   return fresh.join(' ') || text;
 }
