@@ -128,7 +128,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     clear,
   );
   const { leaf, turn, open } = pages;
-  const voice = useListening({ book, chapter, lang, blocks }, pages);
+  const voice = useListening({ book, chapter, lang, blocks }, pages, taken !== undefined);
   const isListening = voice.state === 'on' || voice.state === 'busy';
   const listen = () => consent.first(voice.start);
 

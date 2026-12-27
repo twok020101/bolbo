@@ -14,7 +14,8 @@ const PACES = [1, 1.25, 1.5, 0.8];
 
 type Reading = { book: Book; chapter: number; lang: string; blocks: Block[] };
 
-export function useListening(reading: Reading, pages: ReturnType<typeof usePages>) {
+/** `isHidden` while they look at something else on the page. */
+export function useListening(reading: Reading, pages: ReturnType<typeof usePages>, isHidden: boolean) {
   const { book, chapter, lang } = reading;
   const [state, setState] = useState<AloudState>();
   const [pace, setPace] = useState(1);
@@ -44,6 +45,10 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
   useLayoutEffect(() => {
     if (now.current) show(now.current.said, true);
   }, [pages.laid]);
+
+  useLayoutEffect(() => {
+    if (pages.spoken.current) pages.spoken.current.hidden = isHidden;
+  }, [isHidden]);
 
   // Another language has another voice.
   useEffect(

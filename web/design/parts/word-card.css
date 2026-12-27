@@ -48,8 +48,14 @@
     opacity: 0;
   }
 }
+.b-card-word .meaning .top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+}
 .b-card-word .meaning strong {
-  display: block;
   font: 400 26px / 1.4 var(--font-story);
   overflow-wrap: anywhere;
 }
@@ -97,9 +103,10 @@
 .b-card-word .from-here {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  min-height: 44px;
   font-weight: 800;
+  font-size: 16px;
 }
 .b-card-word .answer {
   font: 400 19px / 1.6 var(--font-story);

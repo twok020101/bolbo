@@ -43,7 +43,11 @@
 }
 /* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
 @container (max-width: 460px) {
-  .b-foot:has(.pace) > [role="status"]:not(:has(.again)) {
+  .b-listen:has(.pace) ~ [role="status"] {
+    position: absolute;
     visibility: hidden;
+  }
+  .b-listen:has(.pace) ~ .page {
+    margin-left: auto;
   }
 }

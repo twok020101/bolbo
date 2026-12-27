@@ -53,9 +53,19 @@ export function WordCard(props: Props) {
   const { read } = words[useLang()];
   const whole = wholeSentences(taken);
   const isWhole = isSame(whole, taken) || textOf(rest.blocks, whole) === textOf(rest.blocks, taken);
+  const fromHere = onListen && (
+    <button type="button" class="from-here" onClick={onListen}>
+      <Icon is="listen" isFull />
+      {read.fromHere}
+    </button>
+  );
   return (
     <Card {...rest} label={word?.word ?? read.highlight} taken={taken}>
-      {word && <Meaning key={String(word.from)} {...rest} word={word} />}
+      {word && (
+        <Meaning key={String(word.from)} {...rest} word={word}>
+          {fromHere}
+        </Meaning>
+      )}
       <div class="colours">
         <span>{read.highlight}</span>
         {COLOURS.map((each) => (
@@ -77,12 +87,7 @@ export function WordCard(props: Props) {
       <Translated key={`${whole.from} ${whole.to}`} {...rest} taken={whole}>
         {!isWhole && <Button onClick={() => onTake(whole)}>{read.whole}</Button>}
       </Translated>
-      {onListen && (
-        <button type="button" class="b-text from-here" onClick={onListen}>
-          <Icon is="listen" isFull />
-          {read.fromHere}
-        </button>
-      )}
+      {!word && fromHere}
     </Card>
   );
 }
@@ -151,7 +156,9 @@ const MEANT = 250;
 /** Every answer costs money, and the same word may be tapped again. */
 const meanings = new Map<string, string>();
 
-function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word: Word }) {
+type MeaningProps = Asked & { word: Word; children: ComponentChildren };
+
+function Meaning({ word: { word, letter, from, to }, children, ...asked }: MeaningProps) {
   const own = useLang();
   const { read, trouble } = words[own];
   const { book, chapter, blocks, lang, first } = asked;
@@ -181,7 +188,10 @@ function Meaning({ word: { word, letter, from, to }, ...asked }: Asked & { word:
 
   return (
     <div class="meaning">
-      <strong lang={lang}>{word}</strong>
+      <div class="top">
+        <strong lang={lang}>{word}</strong>
+        {children}
+      </div>
       <div role="status">
         {meaning ? (
           <p lang={own}>{meaning}</p>
