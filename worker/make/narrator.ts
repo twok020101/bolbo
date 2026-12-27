@@ -19,11 +19,12 @@ const NARRATORS: Record<Language, string> = {
   pa: 'harpreet_pa_narration',
   od: 'debasish_or_narration',
 };
-/** The younger brother tells this story himself. */
-const BROTHER = 'shubh_hi_stories_mixed';
+/** A boy or a man tells these stories himself. */
+const HIMSELF = 'shubh_hi_stories_mixed';
 const IN_HINDI: Record<string, string> = {
-  'bade-bhai-sahab': BROTHER,
-  'bade-bhai-sahab-original': BROTHER,
+  'bade-bhai-sahab': HIMSELF,
+  'bade-bhai-sahab-original': HIMSELF,
+  nasha: HIMSELF,
 };
 
 /** Everyone in a book who has no voice of their own. Only where Sarvam has one that the narrator hasn't. */

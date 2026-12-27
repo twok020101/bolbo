@@ -25,6 +25,11 @@
       "Then, one cold morning, there is a noise outside. Mini’s father looks out."
     ]
   },
+  "who": {
+    "0": ["Mini"],
+    "3": ["Mini", "Rahmat"],
+    "4": ["Rahmat", "Mini", "Rahmat"]
+  },
   "last": {
     "hi": "रहमत है। दो सिपाहियों के बीच चल रहा है, और उसके हाथ बँधे हैं।",
     "en": "It is Rahmat, walking between two policemen. His hands are tied."
