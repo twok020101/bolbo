@@ -1,0 +1,103 @@
+{
+  "last": {
+    "hi": "Then Mowgli went to the Council, still laughing.",
+    "en": "Then Mowgli went to the Council, still laughing."
+  },
+  "start": {
+    "en": "So there’s this kid, and he’s running…",
+    "hi": "तो एक लड़का है, और वो भाग रहा है…"
+  },
+  "question": {
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Pack Council",
+    "पैक काउंसिल",
+    "Bagheera",
+    "बघेरा",
+    "Shere Khan",
+    "शेर खान",
+    "Mother Wolf",
+    "मदर वुल्फ"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli runs through the forest to the cave and hears the Pack Council hunting a Sambhur.",
+      "keywords": [
+        "forest",
+        "cave",
+        "pack",
+        "hunting",
+        "जंगल",
+        "गुफा",
+        "झुंड",
+        "शिकार",
+        "jungle",
+        "gupha",
+        "jhund",
+        "shikaar",
+        "mist"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli runs into the croplands and watches a child tend cattle by a fire.",
+      "keywords": [
+        "fields",
+        "fire",
+        "cattle",
+        "child",
+        "खेत",
+        "आग",
+        "मवेशी",
+        "बच्चा",
+        "khet",
+        "aag",
+        "maveshi",
+        "bachcha",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli takes a pot from a boy and meets Bagheera on a hill.",
+      "keywords": [
+        "pot",
+        "hill",
+        "bagheera",
+        "meeting",
+        "बर्तन",
+        "पहाड़ी",
+        "बैठक",
+        "मिलना",
+        "bartan",
+        "pahaadi",
+        "baithak",
+        "milna"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli shows Bagheera a fire-pot and later goes to the Council Rock.",
+      "keywords": [
+        "fire",
+        "rock",
+        "council",
+        "showing",
+        "आग",
+        "चट्टान",
+        "परिषद",
+        "दिखाना",
+        "aag",
+        "chattan",
+        "parishad",
+        "dikhana",
+        "branch"
+      ]
+    }
+  ]
+}

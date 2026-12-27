@@ -1,0 +1,124 @@
+{
+  "last": {
+    "hi": "And then came Akela’s deep bay, crying: “Look well—look well, O Wolves!”",
+    "en": "And then came Akela’s deep bay, crying: “Look well—look well, O Wolves!”"
+  },
+  "start": {
+    "en": "So there’s this man-cub that the wolves find…",
+    "hi": "तो एक आदमी का बच्चा है जो भेड़ियों को मिलता है…"
+  },
+  "question": {
+    "en": "What did you eat in secret when you were small?",
+    "hi": "बचपन में आप छिप-छिपकर क्या खाते थे?"
+  },
+  "names": [
+    "Pack Council",
+    "पैक काउंसिल",
+    "Mother Wolf",
+    "मदर वुल्फ",
+    "Father Wolf",
+    "फादर वुल्फ",
+    "Shere Khan",
+    "शेर खान",
+    "Mowgli",
+    "मोगली"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Father Wolf and Mother Wolf defend the man-cub from Shere Khan and decide to keep him.",
+      "keywords": [
+        "cubs",
+        "den",
+        "growl",
+        "protect",
+        "शावक",
+        "गुफा",
+        "दहाड़",
+        "बचाओ",
+        "shavak",
+        "gufa",
+        "dahaad",
+        "bachaao",
+        "cave",
+        "mouth"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Father Wolf brings the cubs to the Pack Council to be identified by the other wolves.",
+      "keywords": [
+        "pack",
+        "council",
+        "assembly",
+        "identify",
+        "झुंड",
+        "सभा",
+        "पहचान",
+        "भेड़िया",
+        "jhund",
+        "sabha",
+        "pehchaan",
+        "bhediya",
+        "rock"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Father Wolf pushes Mowgli into the center of the circle while Shere Khan roars from behind the rocks.",
+      "keywords": [
+        "rocks",
+        "circle",
+        "push",
+        "roar",
+        "चट्टान",
+        "घेरा",
+        "धक्का",
+        "गर्जना",
+        "chattan",
+        "ghera",
+        "dhakka",
+        "garjana",
+        "pebbles"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera speak in support of the man-cub at the Pack Council.",
+      "keywords": [
+        "support",
+        "speak",
+        "bear",
+        "blackpanther",
+        "समर्थन",
+        "बोलना",
+        "भालू",
+        "तेंदुआ",
+        "samarthan",
+        "bolna",
+        "bhalu",
+        "tendua",
+        "watered",
+        "silk"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Bagheera offers a bull to buy the man-cub's life and the Pack accepts him.",
+      "keywords": [
+        "bull",
+        "life",
+        "offer",
+        "accept",
+        "बैल",
+        "जीवन",
+        "भेंट",
+        "स्वीकार",
+        "bail",
+        "jeevan",
+        "bhent",
+        "sweekaar"
+      ]
+    }
+  ]
+}

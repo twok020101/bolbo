@@ -1,0 +1,106 @@
+{
+  "last": {
+    "hi": "But they lost their tempers long before they got there.",
+    "en": "But they lost their tempers long before they got there."
+  },
+  "start": {
+    "en": "So there’s this boy and his father…",
+    "hi": "तो इस कहानी में एक लड़का और उसके पिता…"
+  },
+  "question": {
+    "en": "What would you take along to a place nobody has ever seen?",
+    "hi": "जहाँ कोई कभी नहीं गया, वहाँ आप अपने साथ क्या ले जाएँगे?"
+  },
+  "names": [
+    "Kala Nag",
+    "काला नाग",
+    "Big Toomai",
+    "बड़ा टूमाई",
+    "Little Toomai",
+    "छोटा टूमाई",
+    "Petersen Sahib",
+    "पीटर्सन साहिब"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kala Nag puts Little Toomai down and the group marches to the plains with new elephants.",
+      "keywords": [
+        "plains",
+        "marches",
+        "elephants",
+        "down",
+        "मैदान",
+        "कदम",
+        "हाथी",
+        "नीचे",
+        "maidan",
+        "kadam",
+        "hathi",
+        "neeche",
+        "silver",
+        "four",
+        "anna",
+        "piece"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Big Toomai prods Kala Nag and Little Toomai asks his mother about the elephant dance.",
+      "keywords": [
+        "prods",
+        "mother",
+        "dance",
+        "asks",
+        "चुभाता",
+        "माँ",
+        "नृत्य",
+        "पूछता",
+        "chubhta",
+        "maa",
+        "nritya",
+        "poochhta",
+        "hill",
+        "buffaloes"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "An Assamese driver orders Big Toomai to use Kala Nag to control the new elephants.",
+      "keywords": [
+        "driver",
+        "orders",
+        "control",
+        "new",
+        "चालक",
+        "आदेश",
+        "नियंत्रण",
+        "नए",
+        "chaalak",
+        "aadesh",
+        "niyantran",
+        "naye",
+        "tusks"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "The Assamese driver tells Little Toomai that wild elephants will dance and Big Toomai argues about it.",
+      "keywords": [
+        "driver",
+        "tells",
+        "wild",
+        "argues",
+        "बताता",
+        "जंगली",
+        "बहस",
+        "कहता",
+        "bataata",
+        "junglee",
+        "bahas",
+        "kahata",
+        "pickets"
+      ]
+    }
+  ]
+}

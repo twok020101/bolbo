@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "“Faugh!”",
+    "en": "“Faugh!”"
+  },
+  "start": {
+    "en": "So Mowgli gets on Bagheera’s back and then…",
+    "hi": "तो मोगली बाघेरा की पीठ पर चढ़ जाता है और फिर…"
+  },
+  "question": {
+    "en": "What did you break and get scolded for?",
+    "hi": "कौन-सी चीज़ तोड़ने पर आपको डाँट पड़ी थी?"
+  },
+  "names": ["Mowgli", "मोगली", "Baloo", "भालू", "Bagheera", "बघेरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli jumps onto Bagheera's back and makes faces at Baloo after a hiss from the Snake-People.",
+      "keywords": [
+        "back",
+        "faces",
+        "hiss",
+        "snake",
+        "पीठ",
+        "मुंह",
+        "फुफकार",
+        "सांप",
+        "peeth",
+        "muh",
+        "phuphkaar",
+        "saamp",
+        "whistle"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Baloo scoops Mowgli off Bagheera's back after Mowgli shouts about leading a monkey tribe.",
+      "keywords": [
+        "scoops",
+        "shouts",
+        "monkey",
+        "tribe",
+        "उठाता",
+        "चिल्लाता",
+        "बंदर",
+        "जनजाति",
+        "uthaata",
+        "chillaata",
+        "bandar",
+        "jaati",
+        "stomach"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli explains to Baloo and Bagheera that the Monkey People carried him in their arms and gave him nuts.",
+      "keywords": [
+        "explains",
+        "arms",
+        "nuts",
+        "carried",
+        "बताता",
+        "बांह",
+        "मेवे",
+        "लेकर",
+        "bataata",
+        "baanh",
+        "meve",
+        "lekar",
+        "stones"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo rumbles to Mowgli that the Monkey-Folk are outcasts who have no law and no speech of their own.",
+      "keywords": [
+        "rumbles",
+        "outcasts",
+        "law",
+        "speech",
+        "गुर्राता",
+        "बेदखल",
+        "कानून",
+        "बोली",
+        "gurraata",
+        "bedakhal",
+        "kaanoon",
+        "boli",
+        "branches"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Baloo and Bagheera hear nuts and twigs fall as the Monkey-People throw them from the trees after being forbidden.",
+      "keywords": [
+        "twigs",
+        "fall",
+        "trees",
+        "forbidden",
+        "टहनियां",
+        "गिरती",
+        "पेड़",
+        "मना",
+        "tahniyaan",
+        "girti",
+        "ped",
+        "mana"
+      ]
+    }
+  ]
+}

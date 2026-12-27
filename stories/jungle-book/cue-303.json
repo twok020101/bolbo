@@ -1,0 +1,123 @@
+{
+  "last": {
+    "hi": "Then evening comes and the children call, and the buffaloes lumber up out of the sticky mud with noises like gunshots going off one after the other, and they all string across the gray plain back to the twinkling village lights.",
+    "en": "Then evening comes and the children call, and the buffaloes lumber up out of the sticky mud with noises like gunshots going off one after the other, and they all string across the gray plain back to the twinkling village lights."
+  },
+  "start": {
+    "en": "So there’s this boy who gets scolded and then…",
+    "hi": "तो इस लड़के को डांट पड़ती है और फिर…"
+  },
+  "question": {
+    "en": "What did you and your brother, sister or friend fight over?",
+    "hi": "भाई, बहन या दोस्त से आपकी किस चीज़ पर लड़ाई होती थी?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Buldeo",
+    "बुलदेव",
+    "Shere Khan",
+    "शेर खान",
+    "Gray Brother",
+    "ग्रे भाई",
+    "Rama",
+    "राम"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Buldeo scolds Mowgli and the headman says the boy should go herding.",
+      "keywords": [
+        "village",
+        "shouting",
+        "stick",
+        "cattle",
+        "गाँव",
+        "चिल्लाहट",
+        "डंडा",
+        "मवेशी",
+        "gaon",
+        "chillahat",
+        "danda",
+        "maveshi",
+        "rupees"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli rides Rama and drives the buffaloes out to graze in the morning.",
+      "keywords": [
+        "riding",
+        "morning",
+        "herd",
+        "buffaloes",
+        "घुड़सवारी",
+        "सुबह",
+        "झुंड",
+        "भैंस",
+        "ghudsawari",
+        "subah",
+        "jhund",
+        "bhains",
+        "bamboo"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli finds Gray Brother and they plan to watch for Shere Khan.",
+      "keywords": [
+        "hiding",
+        "night",
+        "forest",
+        "tiger",
+        "छिपाव",
+        "रात",
+        "जंगल",
+        "बाघ",
+        "chhipav",
+        "raat",
+        "jungle",
+        "baagh",
+        "ravine"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli sleeps while the buffaloes wallow in the mud and the children watch kites.",
+      "keywords": [
+        "mud",
+        "sleeping",
+        "kites",
+        "children",
+        "कीचड़",
+        "सोना",
+        "पतंग",
+        "बच्चे",
+        "keechad",
+        "sona",
+        "patang",
+        "bacche",
+        "pools"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "The herd children make small things and play until evening when they return to the village.",
+      "keywords": [
+        "crafts",
+        "evening",
+        "play",
+        "village",
+        "शिल्प",
+        "शाम",
+        "खेल",
+        "गाँव",
+        "shilp",
+        "shaam",
+        "khel",
+        "gaon",
+        "nuts"
+      ]
+    }
+  ]
+}

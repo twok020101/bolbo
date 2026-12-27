@@ -1,0 +1,170 @@
+[
+  {
+    "id": "p1",
+    "latin": "Pack Council",
+    "hindi": "पैक काउंसिल",
+    "shape": "old_man",
+    "looks": "a man in dark brown robes with a long white beard and a heavy wooden staff"
+  },
+  {
+    "id": "p2",
+    "latin": "Shere Khan",
+    "hindi": "शेर खान",
+    "shape": "animal",
+    "looks": "a large striped orange and black tiger with fierce yellow eyes and a thick muscular tail"
+  },
+  {
+    "id": "p3",
+    "latin": "Mowgli",
+    "hindi": "मोगली",
+    "shape": "boy",
+    "looks": "a small dark-skinned boy with short black hair wearing a simple rough cloth around his waist"
+  },
+  {
+    "id": "p4",
+    "latin": "Bagheera",
+    "hindi": "बघेरा",
+    "shape": "animal",
+    "looks": "a sleek black panther with a shiny dark coat and bright green eyes and a long tail"
+  },
+  {
+    "id": "p5",
+    "latin": "Father Wolf",
+    "hindi": "फादर वुल्फ",
+    "shape": "animal",
+    "looks": "a large gray wolf with thick silver fur and a bushy tail and bright yellow eyes"
+  },
+  {
+    "id": "p6",
+    "latin": "Mother Wolf",
+    "hindi": "मदर वुल्फ",
+    "shape": "animal",
+    "looks": "a large gray she-wolf with a white muzzle and soft gray fur and a gentle face"
+  },
+  {
+    "id": "p7",
+    "latin": "Baloo",
+    "hindi": "भालू",
+    "shape": "old_man",
+    "looks": "a large old brown bear with thick shaggy fur and a serious face"
+  },
+  {
+    "id": "p8",
+    "latin": "Akela",
+    "hindi": "अकेला",
+    "shape": "man",
+    "looks": "a lean man with a shaggy black mane of hair falling to his shoulders and wearing a worn white dhoti"
+  },
+  {
+    "id": "p9",
+    "latin": "Gray Brother",
+    "hindi": "ग्रे भाई",
+    "shape": "man",
+    "looks": "a wiry man with a thick gray beard and a patched brown coat reaching his knees"
+  },
+  {
+    "id": "p10",
+    "latin": "Buldeo",
+    "hindi": "बुलदेव",
+    "shape": "man",
+    "looks": "a heavy man with a bald head and a greasy white kurta stained with sweat"
+  },
+  {
+    "id": "p11",
+    "latin": "Messua",
+    "hindi": "मेसुआ",
+    "shape": "woman",
+    "looks": "a stout woman with a silver-streaked bun and a faded red sari wrapped tightly around her waist"
+  },
+  {
+    "id": "p12",
+    "latin": "Rama",
+    "hindi": "राम",
+    "shape": "boy",
+    "looks": "a broad-shouldered youth with a topknot of dark hair and a simple saffron wrap around his hips"
+  },
+  {
+    "id": "p13",
+    "latin": "Kotick",
+    "hindi": "कोटिक",
+    "shape": "old_man",
+    "looks": "a huge gray fur seal with almost a mane on his shoulders and long wicked dog teeth"
+  },
+  {
+    "id": "p14",
+    "latin": "Sea Catch",
+    "hindi": "सी कैच",
+    "shape": "old_man",
+    "looks": "a huge gray fur seal with almost a mane on his shoulders and long wicked dog teeth"
+  },
+  {
+    "id": "p15",
+    "latin": "Matkah",
+    "hindi": "मतका",
+    "shape": "old_woman",
+    "looks": "a large gray female fur seal with a heavy body and scarred flippers from many battles"
+  },
+  {
+    "id": "p16",
+    "latin": "Sea Vitch",
+    "hindi": "सी विच",
+    "shape": "old_man",
+    "looks": "a massive gray fur seal with a thick neck and sharp teeth for tearing flesh in fights"
+  },
+  {
+    "id": "p17",
+    "latin": "Rikki",
+    "hindi": "रिक्की",
+    "shape": "animal",
+    "looks": "small brown fur with a long bushy tail and bright pink eyes"
+  },
+  {
+    "id": "p18",
+    "latin": "Teddy",
+    "hindi": "टेडी",
+    "shape": "boy",
+    "looks": "small white boy with short hair wearing a simple cotton shirt and trousers"
+  },
+  {
+    "id": "p19",
+    "latin": "Darzee",
+    "hindi": "दरज़ी",
+    "shape": "animal",
+    "looks": "small brown bird with a red beak and a long tail with bright feathers"
+  },
+  {
+    "id": "p20",
+    "latin": "Little Toomai",
+    "hindi": "छोटा टूमाई",
+    "shape": "boy",
+    "looks": "a small boy wearing a simple cotton dhoti and a loose white shirt with short dark hair"
+  },
+  {
+    "id": "p21",
+    "latin": "Kala Nag",
+    "hindi": "काला नाग",
+    "shape": "animal",
+    "looks": "a large grey elephant with a long trunk and small white tusks and wrinkled skin"
+  },
+  {
+    "id": "p22",
+    "latin": "Big Toomai",
+    "hindi": "बड़ा टूमाई",
+    "shape": "man",
+    "looks": "a tall man in a heavy woollen military coat and a wide felt hat with a thick grey beard"
+  },
+  {
+    "id": "p23",
+    "latin": "Petersen Sahib",
+    "hindi": "पीटर्सन साहिब",
+    "shape": "man",
+    "looks": "a stout gentleman in a dark tweed jacket and a round bowler hat with a neat grey moustache"
+  },
+  {
+    "id": "p24",
+    "latin": "Machua Appa",
+    "hindi": "मचुआ अप्पा",
+    "shape": "old_man",
+    "looks": "an old man in a faded white lungi and a thin cotton shawl with a bald head and a long white beard"
+  }
+]

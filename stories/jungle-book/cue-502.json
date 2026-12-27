@@ -1,0 +1,110 @@
+{
+  "last": {
+    "hi": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted.",
+    "en": "It gave him confidence in himself, and when Teddy came running down the path, Rikki-tikki was ready to be petted."
+  },
+  "start": {
+    "en": "So there’s this mongoose, and he wakes up on a little boy’s shoulder…",
+    "hi": "तो एक नेवला है, जो एक छोटे लड़के के कंधे पर सोकर उठता है…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": ["Rikki", "रिक्की", "Darzee", "दरज़ी", "Teddy", "टेडी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki comes to early breakfast on Teddy's shoulder and then explores the garden.",
+      "keywords": [
+        "shoulder",
+        "garden",
+        "explores",
+        "breakfast",
+        "कंधा",
+        "बगीचा",
+        "खोजता",
+        "नाश्ता",
+        "kandha",
+        "bagicha",
+        "khojta",
+        "nashta",
+        "veranda"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Darzee and his wife cry in their nest about a baby and Nag appears from the grass.",
+      "keywords": [
+        "nest",
+        "grass",
+        "baby",
+        "appears",
+        "घोंसला",
+        "घास",
+        "बच्चा",
+        "दिखता",
+        "ghonsla",
+        "ghas",
+        "bachcha",
+        "dikhta"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Nag spreads his hood to show a mark while Rikki-tikki decides to fight him.",
+      "keywords": [
+        "hood",
+        "mark",
+        "fight",
+        "spreads",
+        "फन",
+        "निशान",
+        "लड़ता",
+        "फैलाता",
+        "phan",
+        "nishan",
+        "ladta",
+        "failata"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Nagaina attacks Rikki-tikki from behind while he talks to Nag and Darzee calls out.",
+      "keywords": [
+        "behind",
+        "attacks",
+        "calls",
+        "talks",
+        "पीछे",
+        "हमला",
+        "चिल्लाता",
+        "बात",
+        "piche",
+        "hamla",
+        "chillata",
+        "baat",
+        "grass"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki sits to think after escaping and then gets ready to be petted by Teddy.",
+      "keywords": [
+        "thinks",
+        "escaping",
+        "petted",
+        "ready",
+        "सोचता",
+        "बचा",
+        "सहलाया",
+        "तैयार",
+        "sochta",
+        "bacha",
+        "sahlaaya",
+        "taiyar",
+        "path"
+      ]
+    }
+  ]
+}

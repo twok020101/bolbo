@@ -1,0 +1,121 @@
+{
+  "last": {
+    "hi": "“Now for the birds.”",
+    "en": "“Now for the birds.”"
+  },
+  "start": {
+    "en": "So there’s this boy learning the rules…",
+    "hi": "तो एक लड़का सीख रहा है जंगल के नियम…"
+  },
+  "question": {
+    "en": "What was in your school bag, apart from books?",
+    "hi": "किताबों के अलावा आपके स्कूल के बैग में क्या रहता था?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Baloo",
+    "भालू",
+    "Bagheera",
+    "बघेरा",
+    "Pack Council",
+    "पैक काउंसिल",
+    "Shere Khan",
+    "शेर खान"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Baloo recites the Law of the Jungle to Mowgli before the boy is turned out of the Seeonee Wolf Pack.",
+      "keywords": [
+        "wolves",
+        "den",
+        "jungle",
+        "law",
+        "भेड़िये",
+        "गुफा",
+        "जंगल",
+        "नियम",
+        "bhediye",
+        "gufa",
+        "niyam",
+        "hide"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Baloo teaches Mowgli the Wood and Water Laws while Bagheera visits to check on the boy.",
+      "keywords": [
+        "river",
+        "lessons",
+        "shadow",
+        "नदी",
+        "पेड़",
+        "पाठ",
+        "परछाई",
+        "nadi",
+        "ped",
+        "path",
+        "parchhai",
+        "tree"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli grows tired of repeating the Strangers Hunting Call while Baloo and Bagheera discuss his progress.",
+      "keywords": [
+        "call",
+        "repetition",
+        "fatigue",
+        "training",
+        "पुकार",
+        "दोहराव",
+        "थकान",
+        "अभ्यास",
+        "pukar",
+        "dohraav",
+        "thakaan",
+        "abhyas",
+        "head"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Baloo and Bagheera argue about whether Baloo is too harsh in teaching Mowgli the Master Words.",
+      "keywords": [
+        "dispute",
+        "harshness",
+        "words",
+        "teaching",
+        "विवाद",
+        "कठोरता",
+        "शब्द",
+        "शिक्षा",
+        "vivad",
+        "kathorta",
+        "shabd",
+        "shiksha",
+        "claws"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli slides down a tree to recite the Master Words for Bagheera and Baloo after being angry.",
+      "keywords": [
+        "descent",
+        "anger",
+        "tree",
+        "recitation",
+        "उतरना",
+        "क्रोध",
+        "पेड़",
+        "पाठ",
+        "utarna",
+        "krodh",
+        "ped",
+        "path",
+        "trunk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "last": {
+    "hi": "But that is a story for grown-ups.",
+    "en": "But that is a story for grown-ups."
+  },
+  "start": {
+    "en": "So there’s this boy who gets cast out…",
+    "hi": "तो एक लड़का है जिसे गाँव वाले निकाल देते हैं…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": [
+    "Mowgli",
+    "मोगली",
+    "Akela",
+    "अकेला",
+    "Pack Council",
+    "पैक काउंसिल",
+    "Mother Wolf",
+    "मदर वुल्फ",
+    "Shere Khan",
+    "शेर खान"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli returns to the Council Rock with two wolves after being cast out by the villagers and Buldeo.",
+      "keywords": [
+        "wolves",
+        "rock",
+        "return",
+        "cast",
+        "भेड़िये",
+        "चट्टान",
+        "वापसी",
+        "निकालना",
+        "bhediye",
+        "chattan",
+        "vapsi",
+        "nikalna"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Bagheera comes to the Council Rock and Akela lies on Shere Khan's skin after Mowgli spreads it out.",
+      "keywords": [
+        "skin",
+        "lies",
+        "shere",
+        "चमड़ा",
+        "लेटा",
+        "बाघ",
+        "बैगा",
+        "chamda",
+        "leta",
+        "bagh",
+        "baiga",
+        "bamboo",
+        "slivers"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The remaining wolves gather at the Council Rock and Mowgli sings a song on Shere Khan's skin.",
+      "keywords": [
+        "song",
+        "gather",
+        "skin",
+        "wolves",
+        "गीत",
+        "इकट्ठा",
+        "चमड़ा",
+        "भेड़िये",
+        "geet",
+        "ikattha",
+        "chamda",
+        "bhediye",
+        "empty",
+        "feet"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli decides to hunt alone while the four cubs stay with him in the jungle.",
+      "keywords": [
+        "hunt",
+        "cubs",
+        "jungle",
+        "alone",
+        "शिकार",
+        "शावक",
+        "जंगल",
+        "अकेले",
+        "shikar",
+        "shavak",
+        "akele",
+        "rattling",
+        "skin"
+      ]
+    }
+  ]
+}

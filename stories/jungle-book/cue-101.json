@@ -1,0 +1,109 @@
+{
+  "last": {
+    "hi": "“Are there not enough beetles and frogs in the tanks that he must eat Man, and on our ground too!”",
+    "en": "“Are there not enough beetles and frogs in the tanks that he must eat Man, and on our ground too!”"
+  },
+  "start": {
+    "en": "So there’s this wolf family in a cave…",
+    "hi": "तो एक भेड़ियों का परिवार एक गुफा में था…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Father Wolf", "फादर वुल्फ", "Shere Khan", "शेर खान", "Mother Wolf", "मदर वुल्फ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Father Wolf wakes up and hears Tabaqui at the cave entrance.",
+      "keywords": [
+        "cave",
+        "entrance",
+        "wolf",
+        "awakens",
+        "गुफा",
+        "प्रवेश",
+        "भेड़िया",
+        "जागता",
+        "gupha",
+        "pravesh",
+        "bhediya",
+        "jaagta",
+        "mouth"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Tabaqui enters the cave and Father Wolf tells him there is no food.",
+      "keywords": [
+        "cave",
+        "food",
+        "denied",
+        "visitor",
+        "गुफा",
+        "भोजन",
+        "मना",
+        "आगंतुक",
+        "gupha",
+        "bhojan",
+        "mana",
+        "aagantuk",
+        "bone"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Tabaqui finds a bone and tells the wolves that Shere Khan is hunting nearby.",
+      "keywords": [
+        "bone",
+        "nearby",
+        "hunting",
+        "tiger",
+        "हड्डी",
+        "पास",
+        "शिकार",
+        "बाघ",
+        "haddi",
+        "paas",
+        "shikaar",
+        "baagh"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mother Wolf and Father Wolf discuss Shere Khan's lame foot and Tabaqui is told to leave.",
+      "keywords": [
+        "foot",
+        "lame",
+        "discussion",
+        "expel",
+        "पैर",
+        "लंगड़ा",
+        "चर्चा",
+        "निकालना",
+        "pair",
+        "langda",
+        "charcha",
+        "nikalna"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Father Wolf hears the tiger and Mother Wolf says he is hunting Man.",
+      "keywords": [
+        "tiger",
+        "man",
+        "hunting",
+        "listens",
+        "बाघ",
+        "मनुष्य",
+        "शिकार",
+        "सुनता",
+        "baagh",
+        "shikaar",
+        "sunta",
+        "thickets"
+      ]
+    }
+  ]
+}

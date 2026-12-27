@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "Mowgli laid his head down on Bagheera’s back and slept so deeply that he never waked when he was put down in the home-cave.",
+    "en": "Mowgli laid his head down on Bagheera’s back and slept so deeply that he never waked when he was put down in the home-cave."
+  },
+  "start": {
+    "en": "So Kaa the snake does this really weird thing…",
+    "hi": "तो काआ साँप ने एक बहुत अजीब सा काम किया…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Baloo", "भालू", "Bagheera", "बघेरा", "Mowgli", "मोगली"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kaa performs a hypnotic dance to trap the monkeys while Baloo and Bagheera watch.",
+      "keywords": [
+        "snake",
+        "dance",
+        "trap",
+        "watch",
+        "साँप",
+        "नृत्य",
+        "फँसाना",
+        "देखना",
+        "saamp",
+        "nritya",
+        "phansana",
+        "dekhna",
+        "tank"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kaa orders the monkeys closer while Baloo and Bagheera are frozen and Mowgli tries to help them.",
+      "keywords": [
+        "hypnotic",
+        "frozen",
+        "orders",
+        "help",
+        "सम्मोहन",
+        "सुन्न",
+        "आदेश",
+        "मदद",
+        "sammohan",
+        "sunn",
+        "aadesh",
+        "madad",
+        "walls"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Mowgli leads Baloo and Bagheera away from Kaa and they discuss the danger they faced.",
+      "keywords": [
+        "leads",
+        "away",
+        "discuss",
+        "danger",
+        "ले जाना",
+        "दूर",
+        "चर्चा",
+        "खतरा",
+        "le jaana",
+        "door",
+        "charcha",
+        "khatra",
+        "trees"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Bagheera scolds Mowgli for causing wounds to Baloo and himself and Mowgli feels sad.",
+      "keywords": [
+        "scolds",
+        "wounds",
+        "sad",
+        "punishment",
+        "डांटना",
+        "घाव",
+        "उदास",
+        "सज़ा",
+        "daantna",
+        "ghaav",
+        "udaas",
+        "saza",
+        "back"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Bagheera lightly beats Mowgli and then carries him home to sleep after the punishment.",
+      "keywords": [
+        "carries",
+        "home",
+        "sleep",
+        "beats",
+        "ले जाना",
+        "घर",
+        "सोना",
+        "मारना",
+        "le jaana",
+        "ghar",
+        "sona",
+        "maarna",
+        "cave"
+      ]
+    }
+  ]
+}

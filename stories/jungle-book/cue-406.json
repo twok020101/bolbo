@@ -1,0 +1,119 @@
+{
+  "last": {
+    "hi": "As they went farther north they held a bowing council every few hours, and Kotick nearly bit off his mustache with impatience till he saw that they were following up a warm current of water, and then he respected them more.",
+    "en": "As they went farther north they held a bowing council every few hours, and Kotick nearly bit off his mustache with impatience till he saw that they were following up a warm current of water, and then he respected them more."
+  },
+  "start": {
+    "en": "So there’s this seal who’s been traveling around…",
+    "hi": "तो एक सील है जो बहुत सी जगहों पर घूम रहा था…"
+  },
+  "question": {
+    "en": "What do you eat on a long train journey?",
+    "hi": "लंबे रेल सफ़र में आप क्या खाते हैं?"
+  },
+  "names": [
+    "Kotick",
+    "कोटिक",
+    "Mother Wolf",
+    "मदर वुल्फ",
+    "Sea Catch",
+    "सी कैच",
+    "Matkah",
+    "मतका",
+    "Sea Vitch",
+    "सी विच"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Kotick explores many islands and finds that men have killed all the seals on them.",
+      "keywords": [
+        "islands",
+        "killed",
+        "men",
+        "द्वीप",
+        "सील",
+        "मार",
+        "मनुष्य",
+        "dweep",
+        "seal",
+        "maar",
+        "manushya",
+        "blubber"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Kotick returns to Novastoshnah and an old seal tells him to try once more to find a safe place.",
+      "keywords": [
+        "island",
+        "returned",
+        "safe",
+        "counsel",
+        "द्वीप",
+        "वापस",
+        "सुरक्षित",
+        "सलाह",
+        "dweep",
+        "vaapas",
+        "surakshit",
+        "salaah",
+        "fish"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Kotick chases halibut and then falls asleep on a weed-bed near Copper Island.",
+      "keywords": [
+        "halibut",
+        "weed",
+        "asleep",
+        "chased",
+        "हैलिबट",
+        "खरपतवार",
+        "सोया",
+        "पीछा",
+        "khartapaat",
+        "soya",
+        "peechha"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Kotick meets huge creatures with split lips and a shovel-like tail in the shoal water.",
+      "keywords": [
+        "creatures",
+        "tail",
+        "shoal",
+        "split",
+        "जीव",
+        "पूंछ",
+        "उथला",
+        "फटा",
+        "jeev",
+        "poonchh",
+        "utla",
+        "phata"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Kotick follows the slow sea cows northward while they hold absurd bowing councils and feed.",
+      "keywords": [
+        "cows",
+        "northward",
+        "feed",
+        "councils",
+        "गायें",
+        "उत्तर",
+        "खाती",
+        "सभा",
+        "gaayen",
+        "uttar",
+        "khati",
+        "sabha",
+        "current"
+      ]
+    }
+  ]
+}

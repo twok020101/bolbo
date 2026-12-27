@@ -1,0 +1,114 @@
+{
+  "last": {
+    "hi": "“You shall not be a widow long.”",
+    "en": "“You shall not be a widow long.”"
+  },
+  "start": {
+    "en": "So Rikki-tikki goes to scold Darzee for…",
+    "hi": "तो रिकी-टिक्की डारज़ी को डांटने के लिए…"
+  },
+  "question": {
+    "en": "Where did you hide in hide-and-seek?",
+    "hi": "लुका-छिपी में आप कहाँ छिपते थे?"
+  },
+  "names": ["Rikki", "रिक्की", "Darzee", "दरज़ी", "Teddy", "टेडी"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Rikki-tikki runs to the thornbush to scold Darzee for singing after killing Nag.",
+      "keywords": [
+        "thorns",
+        "bush",
+        "scolding",
+        "singing",
+        "कांटे",
+        "झाड़ी",
+        "डांटना",
+        "गाना",
+        "kaante",
+        "jhaadi",
+        "daantna",
+        "gaana",
+        "rubbish",
+        "heap"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Darzee tells Rikki-tikki where Nagaina hid her eggs after Rikki-tikki asks about them.",
+      "keywords": [
+        "hiding",
+        "eggs",
+        "location",
+        "snakes",
+        "छिपाना",
+        "अंडे",
+        "स्थान",
+        "सांप",
+        "chhipana",
+        "ande",
+        "sthaan",
+        "saanp",
+        "melon",
+        "bed"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Darzee's wife lures Nagaina away while Rikki-tikki finds the hidden eggs in the melon patch.",
+      "keywords": [
+        "lure",
+        "melon",
+        "patch",
+        "distraction",
+        "लुभाना",
+        "खरबूजा",
+        "पैच",
+        "ध्यान",
+        "lubhaana",
+        "kharbooja",
+        "dhyaan",
+        "stone"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Rikki-tikki smashes eggs and rushes to the veranda to save Teddy from Nagaina.",
+      "keywords": [
+        "smashed",
+        "eggs",
+        "veranda",
+        "rescue",
+        "तोड़े",
+        "अंडे",
+        "बरामदा",
+        "बचाना",
+        "tode",
+        "ande",
+        "baraamda",
+        "bachaana",
+        "matting"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Rikki-tikki tricks Nagaina into looking at a fake egg while Teddy's father moves Teddy to safety.",
+      "keywords": [
+        "trick",
+        "fake",
+        "egg",
+        "moving",
+        "धोखा",
+        "नकली",
+        "अंडा",
+        "हटाना",
+        "dhokha",
+        "nakli",
+        "anda",
+        "hataana",
+        "tea",
+        "cups"
+      ]
+    }
+  ]
+}

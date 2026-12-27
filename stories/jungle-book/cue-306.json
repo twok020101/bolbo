@@ -1,0 +1,112 @@
+{
+  "last": {
+    "hi": "“No, we will not hurt the village, for Messua was kind to me.”",
+    "en": "“No, we will not hurt the village, for Messua was kind to me.”"
+  },
+  "start": {
+    "en": "So Mowgli finally takes down Shere Khan…",
+    "hi": "तो आखिरकार मोगली शेर खान को मार देता है…"
+  },
+  "question": {
+    "en": "What would you grab first if you had to run out of the house?",
+    "hi": "घर से अचानक भागना पड़े, तो आप सबसे पहले क्या उठाएँगे?"
+  },
+  "names": ["Mowgli", "मोगली", "Buldeo", "बुलदेव", "Akela", "अकेला", "Shere Khan", "शेर खान", "Messua", "मेसुआ"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Mowgli skins the dead Shere Khan while Buldeo approaches with a musket.",
+      "keywords": [
+        "skin",
+        "musket",
+        "carcass",
+        "hunter",
+        "खाल",
+        "बंदूक",
+        "लाश",
+        "शिकारी",
+        "khāl",
+        "bandūk",
+        "lāsh",
+        "śikārī",
+        "sheath"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Mowgli argues with Buldeo and Akela intervenes to protect him.",
+      "keywords": [
+        "shout",
+        "pack",
+        "alpha",
+        "threat",
+        "चिल्लाहट",
+        "झुंड",
+        "मुखिया",
+        "धमकी",
+        "chillāhat",
+        "jhund",
+        "mukhiyā",
+        "dhamkī",
+        "skin"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Buldeo surrenders to Mowgli and Akela after being threatened.",
+      "keywords": [
+        "surrender",
+        "weapon",
+        "bow",
+        "ground",
+        "समर्पण",
+        "हथियार",
+        "झुकाव",
+        "ज़मीन",
+        "samarpan",
+        "hathiyār",
+        "jhukāv",
+        "zamīn",
+        "amulet"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Mowgli and Akela drive the buffaloes home and face a hostile village mob.",
+      "keywords": [
+        "herd",
+        "village",
+        "drive",
+        "mob",
+        "झुंड",
+        "गाँव",
+        "हांकना",
+        "भीड़",
+        "jhund",
+        "gāon",
+        "hāknā",
+        "bhīṛ",
+        "conches"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Messua tries to reach Mowgli but he drives the herd into the village and departs.",
+      "keywords": [
+        "mother",
+        "reach",
+        "herd",
+        "depart",
+        "माँ",
+        "पहुँच",
+        "मवेशी",
+        "प्रस्थान",
+        "māṁ",
+        "pahūñch",
+        "maveshī",
+        "prasthān",
+        "gate"
+      ]
+    }
+  ]
+}

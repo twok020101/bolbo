@@ -1,0 +1,90 @@
+{
+  "last": {
+    "hi": "They were called the holluschickie—the bachelors—and there were perhaps two or three hundred thousand of them at Novastoshnah alone.",
+    "en": "They were called the holluschickie—the bachelors—and there were perhaps two or three hundred thousand of them at Novastoshnah alone."
+  },
+  "start": {
+    "en": "So there’s this old seal named Sea Catch, and he…",
+    "hi": "तो एक बूढ़ा सील है जिसका नाम सी कैच है, और वो…"
+  },
+  "question": {
+    "en": "Which piece of clothing would you never give away?",
+    "hi": "कौन-सा कपड़ा आप कभी किसी को नहीं देंगे?"
+  },
+  "names": ["Sea Catch", "सी कैच"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "An old man named Sea Catch swims to Novastoshnah to fight for a good rock place in spring.",
+      "keywords": [
+        "swims",
+        "novastoshnah",
+        "spring",
+        "rock",
+        "तैराकी",
+        "नोवास्टोश्नाह",
+        "वसंत",
+        "चट्टान",
+        "tairaki",
+        "vasant",
+        "chattan",
+        "steamer"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Sea Catch swims to Novastoshnah to fight other seals for a good rock place near the sea.",
+      "keywords": [
+        "swims",
+        "sea",
+        "fight",
+        "तैराकी",
+        "समुद्र",
+        "लड़ाई",
+        "सील",
+        "tairaki",
+        "samudra",
+        "ladai",
+        "mane"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Sea Catch fights other seals to get room by the sea for his nursery.",
+      "keywords": [
+        "fight",
+        "nursery",
+        "room",
+        "sea",
+        "लड़ाई",
+        "नर्सरी",
+        "कमरा",
+        "समुद्र",
+        "ladai",
+        "kamra",
+        "samudra",
+        "teeth"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Young male seals play on sand dunes while older seals fight on the beach and rocks.",
+      "keywords": [
+        "dunes",
+        "play",
+        "older",
+        "beach",
+        "रेत",
+        "खेल",
+        "बूढ़े",
+        "समुद्रतट",
+        "ret",
+        "khel",
+        "budhe",
+        "samudratat",
+        "basalt",
+        "rocks"
+      ]
+    }
+  ]
+}

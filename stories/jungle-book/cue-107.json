@@ -1,0 +1,113 @@
+{
+  "last": {
+    "hi": "He flung the fire pot on the ground, and some of the red coals lit a tuft of dried moss that flared up, as all the Council drew back in terror before the leaping flames.",
+    "en": "He flung the fire pot on the ground, and some of the red coals lit a tuft of dried moss that flared up, as all the Council drew back in terror before the leaping flames."
+  },
+  "start": {
+    "en": "So the wolf pack is having this big meeting…",
+    "hi": "तो भेड़ियों की टोली की एक बड़ी बैठक चल रही है…"
+  },
+  "question": {
+    "en": "What did you climb as a child, though you weren’t allowed to?",
+    "hi": "मना करने पर भी बचपन में आप किस चीज़ पर चढ़ जाते थे?"
+  },
+  "names": ["Pack Council", "पैक काउंसिल", "Shere Khan", "शेर खान", "Mowgli", "मोगली", "Bagheera", "बघेरा"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Akela signals open leadership while Shere Khan flirts and Bagheera warns Mowgli about Shere Khan's speech.",
+      "keywords": [
+        "pack",
+        "leader",
+        "flirt",
+        "warn",
+        "झुंड",
+        "नेता",
+        "छेड़छाड़",
+        "चेतावनी",
+        "jhund",
+        "neta",
+        "chhedchhaad",
+        "chetaavani",
+        "fire",
+        "pot"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Akela admits missing his kill and Shere Khan demands Mowgli be given to him.",
+      "keywords": [
+        "miss",
+        "kill",
+        "demand",
+        "give",
+        "चूक",
+        "शिकार",
+        "मांग",
+        "सौंपना",
+        "chook",
+        "shikaar",
+        "maang",
+        "saunpna",
+        "council",
+        "rock"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "The Pack demands Mowgli be sent away while Bagheera reminds them of the bull payment.",
+      "keywords": [
+        "send",
+        "away",
+        "bull",
+        "payment",
+        "दूर",
+        "भेजना",
+        "बैल",
+        "भुगतान",
+        "door",
+        "bhejna",
+        "bail",
+        "bhugtaan"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Akela calls the wolves cowards and offers to die peacefully if they spare Mowgli.",
+      "keywords": [
+        "coward",
+        "die",
+        "peacefully",
+        "spare",
+        "कायर",
+        "मरना",
+        "शांति",
+        "छोड़ना",
+        "kaayar",
+        "marana",
+        "shaanti",
+        "chhodna",
+        "doorstep"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Mowgli throws the fire pot and ignites dried moss to threaten the Council.",
+      "keywords": [
+        "fire",
+        "pot",
+        "moss",
+        "threaten",
+        "आग",
+        "बर्तन",
+        "सूखी",
+        "डराना",
+        "aag",
+        "bartan",
+        "sookhi",
+        "daraana",
+        "dried"
+      ]
+    }
+  ]
+}

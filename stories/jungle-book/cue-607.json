@@ -1,0 +1,111 @@
+{
+  "last": {
+    "hi": "He may have belonged to some little native king’s establishment, fifty or sixty or a hundred miles away.",
+    "en": "He may have belonged to some little native king’s establishment, fifty or sixty or a hundred miles away."
+  },
+  "start": {
+    "en": "So this is how it went…",
+    "hi": "तो हुआ यूँ कि…"
+  },
+  "question": {
+    "en": "Which animal makes you run away?",
+    "hi": "कौन-सा जानवर देखते ही आप भाग जाते हैं?"
+  },
+  "names": ["Little Toomai", "छोटा टूमाई", "Kala Nag", "काला नाग", "Petersen Sahib", "पीटर्सन साहिब"],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "when": "Little Toomai lies down while Kala Nag enters a crowd of elephants in the dark forest and they begin to move and talk together.",
+      "keywords": [
+        "dark",
+        "forest",
+        "crowd",
+        "move",
+        "जंगल",
+        "अँधेरा",
+        "हाथी",
+        "चलना",
+        "jungle",
+        "andhera",
+        "hathi",
+        "chalna",
+        "moon"
+      ]
+    },
+    {
+      "id": "scene_2",
+      "when": "Little Toomai shivers in the dark as Kala Nag and the other elephants stamp their feet and make a loud booming noise together.",
+      "keywords": [
+        "shivers",
+        "dark",
+        "stamp",
+        "booming",
+        "कांपना",
+        "अँधेरा",
+        "पैर",
+        "गड़गड़ाहट",
+        "kampna",
+        "andhera",
+        "pair",
+        "gardarhat",
+        "trunk"
+      ]
+    },
+    {
+      "id": "scene_3",
+      "when": "Little Toomai covers his ears while Kala Nag and the herd trample the ground and crush green things in the clearing for hours.",
+      "keywords": [
+        "ears",
+        "ground",
+        "crush",
+        "green",
+        "कान",
+        "ज़मीन",
+        "कुचलना",
+        "हरा",
+        "kaan",
+        "zameen",
+        "kuchalna",
+        "hara",
+        "bark"
+      ]
+    },
+    {
+      "id": "scene_4",
+      "when": "Little Toomai feels the dawn break and the booming stop as Kala Nag, Pudmini, and one other elephant remain in the cleared space.",
+      "keywords": [
+        "dawn",
+        "cleared",
+        "space",
+        "stop",
+        "सुबह",
+        "खाली",
+        "जगह",
+        "रुकावट",
+        "subah",
+        "khali",
+        "jagah",
+        "rukavat",
+        "hills"
+      ]
+    },
+    {
+      "id": "scene_5",
+      "when": "Little Toomai realizes the elephants stamped a larger clearing and then asks Kala Nag to go to Petersen Sahib's camp with Pudmini.",
+      "keywords": [
+        "clearing",
+        "camp",
+        "ask",
+        "go",
+        "मैदान",
+        "डेरा",
+        "पूछना",
+        "जाना",
+        "maidan",
+        "dera",
+        "puchna",
+        "jana"
+      ]
+    }
+  ]
+}
