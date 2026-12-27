@@ -285,9 +285,14 @@ function stillThere(system: string) {
 
 /** What happened in whatever was read. */
 function untilNow(system: string) {
-  const language = system.match(/Write both in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const language = system.match(/Write all of it in (\w+)/)?.[1]?.toLowerCase() ?? '';
   const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
-  return { before: say('Someone went out and found a lamp.'), now: say('Now the lamp is out.') };
+  return {
+    i_am: say('a girl'),
+    began: say('Someone went out.'),
+    went_on: say('The narrator found a lamp.'),
+    now: say('Now the lamp is out.'),
+  };
 }
 
 /** Someone from a book, who has little to say. */

@@ -10,7 +10,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 /** The text itself has a button of the same name wherever a section ends. */
 const inSlip = (page: Page, name: string) =>
   page.getByRole('complementary').getByRole('button', { name, exact: true });
-const TOLD = 'Someone went out and found a lamp. Now the lamp is out.';
+const TOLD = 'Someone went out. A girl found a lamp. Now the lamp is out.';
 
 /** They read in Alice, so many days ago. */
 async function hasRead(page: Page, { days = 2, n = 102, block = 10 } = {}) {

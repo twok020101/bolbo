@@ -11,7 +11,7 @@ import type { Part } from '../shared/story.ts';
 import { ask, MODELS } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import { spoken } from '../worker/prompts/recall.ts';
-import { whatHappened } from '../worker/prompts/so-far.ts';
+import { inOneText, whatHappened } from '../worker/prompts/so-far.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -69,8 +69,8 @@ for (const [place, languages] of PLACES) {
     for (const model of MODELS) {
       const start = Date.now();
       try {
-        const { before, now } = await patiently(() => ask(ticket(), model, question));
-        report.push(`- **${model}**, ${Date.now() - start} ms: ${spoken(before)} **${spoken(now)}**`);
+        const told = await patiently(() => ask(ticket(), model, question));
+        report.push(`- **${model}**, ${Date.now() - start} ms (${told.i_am}): ${spoken(inOneText(told))}`);
       } catch (error) {
         if (!(error instanceof Refused)) throw error;
         report.push(`- **${model}**: refused, ${error.message}`);

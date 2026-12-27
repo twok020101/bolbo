@@ -8,7 +8,7 @@ import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
 import { priceFor } from '../paid/index.ts';
 import { spoken } from '../prompts/recall.ts';
-import { type SoFar, whatHappened } from '../prompts/so-far.ts';
+import { inOneText, type SoFar, whatHappened } from '../prompts/so-far.ts';
 import { Refused } from '../refused.ts';
 import { cueOf, loadChapter } from '../stories.ts';
 import { askInTurn } from './ask.ts';
@@ -114,9 +114,7 @@ export async function soFar(
     priceFor(text.length, question.tokens),
     TELLERS,
   );
-  const says = [told.before, told.now]
-    .map((words) => withQuotes(inOwnLetters(lang, spoken(words))))
-    .join(' ');
+  const says = withQuotes(inOwnLetters(lang, spoken(inOneText(told))));
   const speaker = voiceFor(book.id, lang);
   const sound = await voiceOf(
     work,
