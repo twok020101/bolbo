@@ -28,7 +28,7 @@ it('finds the same storyteller again, with their first name, and shuts out the o
   const { id } = await meOf(first);
   expect(await become(second, 'zoya', 'Somebody else')).toBe(204);
   expect(await meOf(second)).toMatchObject({ id, name: 'ज़ोया' });
-  expect(await first.status('GET', '/api/me')).toBe(404);
+  expect(await meOf(first)).toBeNull();
   const pot = await env.DB.prepare('SELECT pot FROM people WHERE id=?1').bind(id).first('pot');
   expect(pot).toBe('testing');
 });

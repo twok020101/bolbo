@@ -96,7 +96,12 @@ const tell = async (method: string, path: string, options?: Options): Promise<vo
 export const api = {
   /** Makes this browser a person, if it isn't one yet. Reading and watching work without it. */
   join: (judge?: string) => ask<Me>('POST', '/me', { json: { judge } }),
-  me: () => ask<Me>('GET', '/me'),
+  /** Fails with 'gone' for someone who has no cookie yet. */
+  me: async (): Promise<Me> => {
+    const me = await ask<Me | null>('GET', '/me');
+    if (!me) throw new ApiError('gone');
+    return me;
+  },
   rename: (name: string) => ask<Me>('PATCH', '/me', { json: { name } }),
   /** Every telling of theirs with its answers, and every book they sent. */
   removeAll: () => tell('DELETE', '/me'),

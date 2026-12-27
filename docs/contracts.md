@@ -61,7 +61,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | Address | Who | What |
 | --- | --- | --- |
 | `POST /api/me` | anyone | Makes the cookie. `{judge?}` puts this person on the judges' pot |
-| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. The name can't change once a telling is shared with everyone, or is being checked for that |
+| `GET`, `PATCH /api/me` | me | My tellings, who is waiting, my name. `GET` says `null` to someone without the cookie, so that a newcomer's browser logs no error. The name can't change once a telling is shared with everyone, or is being checked for that |
 | `DELETE /api/me` | me | Everything: every telling with its answers, and every book |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day. An older `consent` is kept as it is: that page was open when the words changed |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
@@ -97,7 +97,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/tellings/:id/answers` | see | The family video, and what is known of its book when someone uploaded that |
 | `GET /api/media/:id/voice`, `/voice-<lang>`, `/picture`, `/cast-<character>` | see | Supports byte ranges: 206, or 416 past the end |
 | `PUT /api/tellings/:id/watched` | anyone | `{heard, followed}`: the furthest they got, in milliseconds. Sent when a video leaves the screen. Not counted for their own, for a family's, or without a cookie |
-| `GET /api/feed`, `/api/feed/following` | anyone, me | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
+| `GET /api/feed`, `/api/feed/following` | anyone | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |

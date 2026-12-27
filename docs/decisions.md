@@ -265,9 +265,9 @@ stories/<name>/
   cast.json         (D)   the characters, and where each pose is in cast-<id>.jpg. Without it nobody is redrawn
   pictures/         (D)   a story without them can only be read
   music.mp3         (D)   from scripts/make-music.ts, cut so that it loops
-public/                   _headers  manifest.webmanifest  icons/ (D)
+public/                   _headers  manifest.webmanifest  robots.txt  icons/ (D)  links/ (D)
 migrations/               0001_init.sql …
-scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-people.ts  make-music.ts
+scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shadows.ts  dress-people.ts  make-music.ts
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
@@ -333,7 +333,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | What an AI storyteller says, and in which voice | `scripts/tellers/<name>.json`; how it becomes sound is in `scripts/voice.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
-| The WhatsApp preview | `worker/routes/pages.ts` |
+| What WhatsApp shows for a link | `worker/routes/pages.ts`, and the pictures in `public/links/` from `scripts/draw-links.ts`. One for each part that can be told; a test checks that |
 | A prompt for a live request | `worker/prompts.ts` |
 | How long a scene stays, and when scenes just follow the story | `worker/make/watchable.ts` |
 | What is never drawn | `worker/make/allowed.ts` |

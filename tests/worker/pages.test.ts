@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import type { Book } from '../../shared/book.ts';
+import { upload } from './an-upload.ts';
+import { Browser, person, told } from './helpers.ts';
+
+/** What WhatsApp and others show for a link, before anyone opens it. */
+async function preview(path: string) {
+  const reply = await new Browser().send('GET', path);
+  const html = await reply.text();
+  const of = (property: string) =>
+    html.match(new RegExp(`<meta property="og:${property}" content="([^"]*)"`))?.[1];
+  return { title: of('title'), picture: of('image')?.replace(/^https?:\/\/[^/]+/, ''), reply };
+}
+
+const books = import.meta.glob<Book>('../../stories/*/book.json', { eager: true, import: 'default' });
+const pictures = Object.keys(import.meta.glob('../../public/links/*.jpg')).map((path) =>
+  path.replace('../../public', ''),
+);
+
+describe('a shared link', () => {
+  it('shows the story of a public telling, and no search engine keeps it', async () => {
+    const id = await told(await person('मीरा'), { audience: 'everyone', review: 'approved' });
+    const { title, picture, reply } = await preview(`/t/${id}`);
+    expect(title).toContain('बड़े भाई साहब, भाग 1: मीरा की आवाज़ में');
+    expect(picture).toBe('/links/bade-bhai-sahab-1.jpg');
+    expect(reply.headers.get('x-robots-tag')).toBe('noindex');
+  });
+
+  it('shows the book that is open, and a picture of a part near it', async () => {
+    expect(await preview('/read/alice/102')).toMatchObject({
+      title: 'आश्चर्यलोक में एलिस · Alice’s Adventures in Wonderland',
+      picture: '/links/alice-102.jpg',
+    });
+    expect((await preview('/read/alice/703')).picture).toBe('/links/alice-101.jpg');
+    expect(await preview('/read/kabuliwala/1')).toMatchObject({ picture: '/links/bolbo.jpg' });
+  });
+
+  it('says nothing about a book that someone has uploaded, or that never was', async () => {
+    const book = await upload(await person());
+    const plain = { title: 'Bolbo', picture: '/links/bolbo.jpg' };
+    expect(await preview(`/read/${book}/101`)).toMatchObject(plain);
+    expect(await preview('/read/nothing/x')).toMatchObject(plain);
+  });
+
+  it('has a picture for every part that can be told', () => {
+    const needed = Object.values(books).flatMap(({ id, sections }) =>
+      sections.filter(({ tellable }) => tellable).map(({ n }) => `/links/${id}-${n}.jpg`),
+    );
+    expect(pictures.toSorted()).toEqual([...needed, '/links/bolbo.jpg'].toSorted());
+  });
+});
