@@ -47,9 +47,9 @@ just happened to you.`;
   const answer = `You have greeted them already. First answer what the reader said last, directly and in your own way. If they told you something about \
 themselves, show that you heard it.`;
   if (isLast) {
-    return `${answer} They have to go now, so this is the last thing you say. You would have liked them to stay a \
-little longer: tell them warmly that you enjoyed their company, name one thing you can't wait to find out, and say \
-goodbye the way people really do in this language. Ask nothing.`;
+    return `${answer} Then the talk is over, and this is the last thing you say: that it is a pity it ends already, one \
+thing you can't wait to find out, and that you wish them well. Say it warmly and plainly, without any religion, and ask \
+nothing.`;
   }
   const turn = talk.filter(({ by }) => by === 'me').length - 1;
   return `${answer} ${TURNS[turn % TURNS.length]}`;
