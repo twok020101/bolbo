@@ -114,7 +114,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | New people; uploads, photos of pages among them; hearts, asks and reports; videos watched | 30; 120; 60; 600 each minute from one network |
 | Translations of books and tellings, voices in another language, and word meanings; new books; their chapters | 30; 10; 600 each minute from one network |
 | Turns of talks with someone from a book, heard or answered | 60 each minute from one network |
-| Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 80 a day and Rs 250 in all |
+| Pieces of a book read aloud | 120 each minute from one network. The shelf has a pot of its own for it, `sarvam:reading`: Rs 150 a day and Rs 400 in all |
 | A paper book | 10 photos |
 | An uploaded book | 3 for each person, 250,000 words, 1,000 chapters, 9 MB of text |
 | A file someone brings | 30 MB, 250,000 words, 3,000 files inside, 12 MB of text after unpacking. Refused as `not-epub`, `locked`, `no-words`, `too-big` or `broken` |

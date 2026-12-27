@@ -14,6 +14,7 @@ const [addVoices = '', lowerAgain = ''] = lastOf('0006_likeness.sql', 2);
 
 const [addTalks = ''] = lastOf('0009_talks.sql', 1);
 const [addReading = '', raiseVoices = ''] = lastOf('0010_reading.sql', 2);
+const [raiseReading = ''] = lastOf('0011_listening.sql', 1);
 
 const pot = async (id: string) => (await pots(env.DB)).find((one) => one.id === id);
 async function moved(used: number, cap: number) {
@@ -29,7 +30,7 @@ it('adds pots for translation and uploads, and lowers the public one', async () 
   for (const id of ['sarvam:translation', 'sarvam:uploads'])
     expect(await pot(id)).toMatchObject({ enabled: 1, dayCap: 2000, totalCap: 10_000 });
   expect(await pot('sarvam:voices')).toMatchObject({ enabled: 1, dayCap: 20_000, totalCap: 45_000 });
-  expect(await pot('sarvam:reading')).toMatchObject({ enabled: 1, dayCap: 8000, totalCap: 25_000 });
+  expect(await pot('sarvam:reading')).toMatchObject({ enabled: 1, dayCap: 15_000, totalCap: 40_000 });
   expect(await pot('sarvam:talks')).toMatchObject({ enabled: 1, dayCap: 15_000, totalCap: 40_000 });
 });
 
@@ -63,6 +64,15 @@ it.each([
   await env.DB.prepare(`UPDATE pots SET total_cap=?1 WHERE id='sarvam:voices'`).bind(before).run();
   await env.DB.prepare(raiseVoices).run();
   expect(await pot('sarvam:voices')).toMatchObject({ totalCap: after });
+});
+
+it.each([
+  ['raised', 25_000, 40_000],
+  ['left closed', 0, 0],
+])('the limit for reading aloud is %s', async (_, before, after) => {
+  await env.DB.prepare(`UPDATE pots SET total_cap=?1 WHERE id='sarvam:reading'`).bind(before).run();
+  await env.DB.prepare(raiseReading).run();
+  expect(await pot('sarvam:reading')).toMatchObject({ totalCap: after });
 });
 
 it.each([

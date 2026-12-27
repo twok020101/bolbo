@@ -154,7 +154,7 @@ flowchart LR
    | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
    | Uploaded books | Rs 20 | Rs 100 |
    | Videos that speak another language, about Rs 2 to 5 each | Rs 200 | Rs 450 |
-   | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 80 | Rs 250 |
+   | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 150 | Rs 400 |
    | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
 
@@ -268,7 +268,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-shadows.ts  dress-p
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  prepare-book.ts, and what they use: importer  misprints  book-files
                           saved-model  made-up-model (.ts)
-                          try-ai.ts  try-languages.ts  try-pages.ts  try-aloud.ts  who-speaks.ts  try-looks.ts
+                          try-ai.ts  try-languages.ts  try-pages.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
                           try-cast.ts  draw-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)
