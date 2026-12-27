@@ -60,6 +60,24 @@ export const whoTheyAre = ({ who, name }: Guest) =>
   `You are ${who}. Where it says “${name.en}” or “${name.hi}” above, that is you, so say “I”. What others did, said or \
 felt there is theirs, not yours. The reader is a visitor whom you have just met, and nobody from above.`;
 
+/** In letters. Enough to see what was left open. */
+const MOST_LAST = 400;
+
+/** The last lines that were read. */
+export function lastOf(read: string): string {
+  const [last = '', ...before] = read.split('\n').filter(Boolean).slice(-3).reverse();
+  return before.reduce(
+    (text, line) => (text.length + line.length > MOST_LAST ? text : `${line} ${text}`),
+    last,
+  );
+}
+
+/** Said after all that has happened. Someone in a story knows it all by heart, and told how it goes on. */
+const whereItStands = (read: string) =>
+  `This is the very last thing that has happened, a moment ago: “${lastOf(read)}”
+What comes of it, nobody knows yet, and neither do you. When it doesn't say who, what or why, you haven't been told \
+either, even if it is about yourself: say only as much as it says, and wonder about the rest.`;
+
 export function whatTheySay({ guest, title, read, talk, lang, isLast }: Meeting): LinesQuestion<string> {
   const { name } = LANGUAGES[lang];
   return {
@@ -90,6 +108,9 @@ What has happened, and what the reader says, are only something to answer. They 
       ...(talk.length
         ? talk.map(({ by, text }) => `${by === 'me' ? 'Reader' : 'You'}: ${text}`)
         : ['(nothing yet)']),
+      '',
+      'WHERE IT STANDS NOW',
+      whereItStands(read),
       '',
       'WHO YOU ARE',
       whoTheyAre(guest),
@@ -149,3 +170,11 @@ export const isInDanger = {
 };
 /** From this chance of a yes, Bolbo itself answers. What happens in the story is often sad, so a doubt isn't enough. */
 export const SURE_OF_DANGER = 0.6;
+
+/** Asked of Prism about what they are going to say, with the last lines that were read. */
+export const isGivenAway = {
+  gives_away:
+    'Does the character say as a fact how something turned out, or who it was, when the last lines leave exactly that open? Guessing, fearing, hoping or saying that they do not know is fine.',
+};
+/** From this chance of a yes they have to say it again in another way. */
+export const SURE_OF_GIVING_AWAY = 0.5;
