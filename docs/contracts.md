@@ -106,7 +106,7 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `GET /api/feed`, `/api/feed/following` | anyone | The whole order, and the first 5 tellings. What this person has told, watched or tapped comes last. The app itself opens once with what they have just told everyone |
 | `GET /api/people/:id`, `PUT`, `DELETE .../follow` | anyone, me | Public tellings only |
 | `GET /api/people/:id/films/:story` | anyone | The same, with only the tellings of that book that follow each other, in the order of the book. 404 when there are no two |
-| `GET /api/feed/films` | anyone | Up to 12 of those, `[{teller, story, parts}]`, the most liked first. Only of books on the shelf |
+| `GET /api/feed/films` | anyone | Up to 24 of those, `[{teller, story, parts}]`, the most liked first, and a book again only after all the others. Only of books on the shelf |
 | `POST /api/family/open` | me | `{token}`, sent by the page `/f#token` when it opens. The token stays in the address, or a reload would lose the family |
 | `POST /api/family/link` | me | A new link. Removes everyone who joined with the old one |
 | `PUT /api/admin/tellers/:ai` | admin key | `{name, voice}`. Gives the cookie of one of our AI storytellers, who is added the first time. For `scripts/ai-tellers.ts` |

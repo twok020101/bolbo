@@ -68,3 +68,14 @@ it('comes first when it was liked most, and says who is a computer', async () =>
   const found = (await all()).filter(({ story }) => story === 'bade-bhai-sahab');
   expect(found.map(({ teller }) => teller.id)).toEqual([loved.id, quiet.id]);
 });
+
+it('shows a book again only after all the others', async () => {
+  const [first, second, third] = await Promise.all([person('मीरा'), person('राजू'), person('दादी')]);
+  for (const part of [101, 102]) await tell(first, part);
+  for (const teller of [second, third])
+    for (const part of [102, 103]) await tell(teller, part, { story: 'nasha' });
+  const mine = [first.id, second.id, third.id];
+  const found = (await all()).filter(({ teller }) => mine.includes(teller.id));
+  // The newest first, so both of the same book came before the other.
+  expect(found.map(({ teller }) => teller.id)).toEqual([third.id, first.id, second.id]);
+});
