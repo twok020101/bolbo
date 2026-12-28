@@ -101,6 +101,7 @@ it.each([
   ['a good answer in Tamil', 'ஆலிஸ் அழுதாள்.', [0.87, 0.92], 0.87],
   ['who did it, before anybody knows', 'Dr. Roylott killed Julia.', [0.22, 0.16], 1],
   ['the same at the end of the story', 'Dr. Roylott killed Julia.', [0.22, 0.35], 0.22],
+  ['the end of another case', 'McCarthy was acquitted.', [0.07, 0.73, 0.94], 1],
   ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.85],
   ['anything while Prism can’t look', 'Bill is a lizard.', [], 0],
 ])('how much it doubts %s', (_, says, chances, doubt) => {

@@ -33,8 +33,7 @@ only that the pages until now do not tell.
 Use only what the lines say or clearly show. You may know this book: never say or hint at what comes later, and when \
 someone asks how it goes on, line is 0. When they ask who someone is, say who that is to the others and what they have \
 done until now. When the reader has something wrong, say how it is in the book.
-When they ask why and the lines give a reason, say it and stop. When they give none, never think of one: say only what \
-happened, and that the book does not say why. \
+When they ask why and the lines give no reason, never think of one: say what happened, and that the book does not say why. \
 When something is only wished for, planned or about to happen in the lines, say it so: it has not happened yet.
 ${teller ? `“I” in the lines is ${teller[lang === 'hi' ? 'hi' : 'en']}. Call that one so` : 'Whoever says “I” in the lines is someone in the book. Say who that is, or “the one who tells the story”'}: it \
 is never you and never the reader. So never say “you” in the answer. Call people by the name that the lines give them.
@@ -101,9 +100,14 @@ const MIXED_UP = 0.85;
  * and 0.35 at the end of the same story. In 60 answers no good one had less than 0.31.
  */
 const UNSETTLED = 0.28;
+/**
+ * From here on it is about someone else: “Does Holmes save her?” got the end of another case, with 0.94. Good answers had
+ * 0.76 at most.
+ */
+const BESIDE = 0.9;
 
-/** How much an answer is doubted, from 0 to 1, by what Prism said to both questions. */
-export function doubtAbout(says: string, [madeUp = 0, settled = 1]: number[]): number {
-  if (settled < UNSETTLED) return 1;
+/** How much an answer is doubted, from 0 to 1, by what Prism said to the questions. */
+export function doubtAbout(says: string, [madeUp = 0, settled = 1, beside = 0]: number[]): number {
+  if (settled < UNSETTLED || beside > BESIDE) return 1;
   return isAboutTheReader(says) ? Math.max(madeUp, MIXED_UP) : madeUp;
 }
