@@ -81,7 +81,8 @@ export async function record(limits: Limits): Promise<Recorder> {
   }
 }
 
-function release(stream?: MediaStream, context?: AudioContext) {
+/** Closes the microphone, and gives the phone's loud speaker back. */
+export function release(stream?: MediaStream, context?: AudioContext) {
   for (const track of stream?.getTracks() ?? []) track.stop();
   context?.close();
   useSpeaker(true);
@@ -175,7 +176,8 @@ async function toTake(file: Blob, secs: number): Promise<Take> {
   };
 }
 
-async function openMicrophone(): Promise<MediaStream> {
+/** Call `useSpeaker` before, and `release` afterwards. */
+export async function openMicrophone(): Promise<MediaStream> {
   if (!navigator.mediaDevices || !('MediaRecorder' in globalThis)) throw new MicError('missing', undefined);
   try {
     // The phone's own clean-up leaves more noise than ours, and speech to text hears better without either.
@@ -203,7 +205,8 @@ async function asksAgain(): Promise<boolean> {
 const bestFormat = () =>
   ['audio/webm;codecs=opus', 'audio/mp4'].find((format) => MediaRecorder.isTypeSupported(format));
 
-function useSpeaker(on: boolean) {
+/** Off before a microphone opens. `release` turns it on again. */
+export function useSpeaker(on: boolean) {
   if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'play-and-record';
 }
 

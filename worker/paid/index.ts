@@ -14,6 +14,7 @@ import {
 import type { Bindings, Person } from '../env.ts';
 import { Refused } from '../refused.ts';
 import { fakeFetch } from './fake.ts';
+import { fakeEars } from './fake-ears.ts';
 import type { Fetch, Ticket } from './ticket.ts';
 
 /** The only door to Sarvam and OpenRouter: nothing is called before its cost is set aside, or paid for twice. */
@@ -31,6 +32,8 @@ export const PRICE = {
   /** One question to 105B or Prism. */
   ask: { purse: 'sarvam', most: 5, seconds: 3 },
   readAloud: { purse: 'sarvam', most: 60, seconds: 6 },
+  /** A minute in which Saaras listens live, at Rs 0.49 with tax. The seconds are for opening the line. */
+  minute: { purse: 'sarvam', most: 58, seconds: 8 },
   draw: { purse: 'draw', most: 1, seconds: 20 },
   /** One character in every pose. It took 9 to 19 s. */
   sheet: { purse: 'draw', most: 1, seconds: 35 },
@@ -123,9 +126,21 @@ export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> 
   }
 }
 
+/** A line to Saaras that stays open. `another` sets the money for one more minute aside, and is false when there is none. */
+export type Line = { ticket: Ticket; another: () => Promise<boolean> };
+
+/** Pays minute by minute, because nobody knows how long someone will read. The first one is paid for already. */
+export async function paidLine(work: BookWork): Promise<Line> {
+  const price = PRICE.minute;
+  const service = serviceFor(work.env, price, fakeEars);
+  const another = () => setAside(work, price);
+  if (!(await another())) throw new Refused('full');
+  return { ticket: { ...service, signal: AbortSignal.timeout(price.seconds * 1000) }, another };
+}
+
 /** A missing key stops everything. It never turns into made-up answers. */
-function serviceFor(env: Bindings, { purse }: Price): { key: string; fetch: Fetch } {
-  if (env.AI === 'fake') return { key: 'none', fetch: fakeFetch };
+function serviceFor(env: Bindings, { purse }: Price, fake = fakeFetch): { key: string; fetch: Fetch } {
+  if (env.AI === 'fake') return { key: 'none', fetch: fake };
   const key = purse === 'sarvam' ? env.SARVAM_API_KEY : env.OPENROUTER_API_KEY;
   if (!key) throw new Error(`AI is 'real', but the key for ${purse} is missing`);
   return { key, fetch: (url, init) => fetch(url, init) };

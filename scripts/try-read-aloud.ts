@@ -1,6 +1,6 @@
 // Sarvam voices read the beginning of a page, as readers do, and Saaras listens to them live. Shows how soon each word
 // lights up after it was said, and where the light is wrong. About Rs 2 for each language.
-//   node --env-file=.env scripts/try-read-aloud.ts <folder> [en hi ta …] [fast balanced] [context]
+//   node --env-file=.env scripts/try-read-aloud.ts <folder> [en hi ta …] [fast balanced]
 // What was heard, and when, is kept in the folder. `again` counts it once more, for a change in web/book/follow.ts.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ const [folder = '', ...rest] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
 mkdirSync(folder, { recursive: true });
 const isAgain = rest.includes('again');
-const hasContext = rest.includes('context');
+/** `balanced` is as right, and a little later. */
 const STREAMS = ['fast', 'balanced'] as const;
 type Stream = (typeof STREAMS)[number];
 const some = <T>(all: readonly T[], chosen: T[]) => (chosen.length ? chosen : all);
@@ -35,7 +35,8 @@ const streams = some(
 const HEARS = 16_000;
 /** As the app sends them. In seconds. */
 const STEP = 0.2;
-const WORDS = 60;
+/** A page of this many is said in less than the 30 seconds that Saaras takes at once. */
+const WORDS = 40;
 
 /** The words of a page, the second at which each was said, and what came back from Saaras and when. */
 type Reading = {
@@ -91,7 +92,7 @@ const plain = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/g
 
 /** Someone who reads well. Saaras says afterwards when each word was said. */
 async function fluent(lang: Language, words: string[]) {
-  const { file, samples } = await soundOf(`${lang}-fluent`, words.join(' '), lang, 1);
+  const { file, samples } = await soundOf(`${lang}-fluent-0`, words.join(' '), lang, 1);
   const bytes = readFileSync(file);
   const mp3 = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
   const heard =
@@ -107,8 +108,25 @@ async function fluent(lang: Language, words: string[]) {
   return { samples, said };
 }
 
-/** Someone who is only learning to: a few words at a time, one of them twice, and a rest before each. */
-async function slow(lang: Language, words: string[]) {
+type Turn = {
+  /** The words from one number up to another. */
+  from: number;
+  to: number;
+  /** Silence before it, in seconds. */
+  rest: number;
+  /** Said instead of them, by someone who talks about something else. */
+  aside?: string;
+};
+
+/** A few words at a time. The room is as loud as `noise`, where 1 is the most. */
+async function inTurns(
+  name: string,
+  lang: Language,
+  words: string[],
+  turns: Turn[],
+  pace: number,
+  noise = 0,
+) {
   const parts: Float32Array[] = [];
   const said: Reading['said'] = [];
   let end = 0;
@@ -116,17 +134,14 @@ async function slow(lang: Language, words: string[]) {
     parts.push(samples);
     end += samples.length / RATE;
   };
-  for (let from = 0, i = 0; from < Math.min(words.length, 36); i++) {
-    const count = [3, 1, 4, 2, 5][i % 5] ?? 3;
-    const again = i % 4 === 3 ? 1 : 0;
-    const text = words.slice(from - again, from + count).join(' ');
-    add(new Float32Array(Math.round(RATE * ([0.4, 1.4, 0.7, 2.2][i % 4] ?? 1))));
-    const { samples } = await soundOf(`${lang}-slow-${i}`, text, lang, 0.8);
+  for (const [i, { from, to, rest, aside }] of turns.entries()) {
+    add(new Float32Array(Math.round(RATE * rest)));
+    const text = aside ?? words.slice(from, to).join(' ');
+    const { samples } = await soundOf(`${lang}-${name}-${i}`, text, lang, pace);
     // Bulbul leaves some silence at the end.
     const last = samples.findLastIndex((x) => Math.abs(x) > 0.02);
     add(samples.slice(0, last + RATE * 0.05));
-    from += count;
-    said.push({ word: Math.min(from, words.length) - 1, end });
+    if (!aside) said.push({ word: to - 1, end });
   }
   const samples = new Float32Array(parts.reduce((sum, part) => sum + part.length, 0));
   let at = 0;
@@ -134,8 +149,38 @@ async function slow(lang: Language, words: string[]) {
     samples.set(part, at);
     at += part.length;
   }
-  return { samples, said };
+  return { samples: samples.map((x) => x + (Math.random() * 2 - 1) * noise), said };
 }
+
+/** Someone who is only learning to: some words twice, and a rest before each few of them. */
+function slow(lang: Language, words: string[]) {
+  const turns: Turn[] = [];
+  for (let from = 0, i = 0; from < Math.min(words.length, 36); i++) {
+    const to = from + ([3, 1, 4, 2, 5][i % 5] ?? 3);
+    turns.push({ from: from - (i % 4 === 3 ? 1 : 0), to, rest: [0.4, 1.4, 0.7, 2.2][i % 4] ?? 1 });
+    from = to;
+  }
+  return inTurns('slow', lang, words, turns, 0.8);
+}
+
+/** In a loud room: begins the sentence again, leaves a line out, talks to someone, and goes back to where they were. */
+const lost = (lang: Language, words: string[]) =>
+  inTurns(
+    'lost',
+    lang,
+    words,
+    [
+      { from: 0, to: 9, rest: 0.4 },
+      { from: 0, to: 12, rest: 0.6 },
+      { from: 19, to: 26, rest: 0.5 },
+      { from: 0, to: 0, rest: 1, aside: lang === 'en' ? 'Mummy, can I have some water please?' : ASIDE },
+      { from: 26, to: 31, rest: 1 },
+      { from: 12, to: 24, rest: 1.5 },
+    ],
+    1,
+    0.01,
+  );
+const ASIDE = 'मम्मी, थोड़ा पानी मिलेगा क्या?';
 
 /** As 16-bit samples, the way Saaras wants them. */
 function toHear(samples: Float32Array): Int16Array {
@@ -147,14 +192,13 @@ function toHear(samples: Float32Array): Int16Array {
 }
 
 /** Sends the sound as fast as it is said, and notes when each answer came. In seconds after the first sound. */
-function listenLive(samples: Int16Array, lang: Language, stream: Stream, page: string) {
+function listenLive(samples: Int16Array, lang: Language, stream: Stream) {
   const asked = new URLSearchParams({
     language_code: lang === 'od' ? 'or-IN' : `${lang}-IN`,
     model: 'saaras:v4',
     stream_type: stream,
     mode: 'transcribe',
     sample_rate: `${HEARS}`,
-    ...(hasContext && { prompt: page.slice(0, 600) }),
   });
   const opening = Date.now();
   const url = `wss://api.sarvam.ai/speech-to-text-realtime/ws?${asked}`;
@@ -217,7 +261,8 @@ function count({ name, words, said, heard, opened }: Reading) {
   const late: number[] = [];
   let missed = 0;
   for (const { word, end } of said) {
-    const passed = lit.find(({ s, next }) => next > word && s > end - 1.5);
+    // Someone who goes back says words that were lit before.
+    const passed = lit.find(({ s, next }) => next > word && next <= word + 4 && s > end - 1.5 && s < end + 6);
     if (passed) late.push(passed.s - end);
     else missed++;
   }
@@ -244,14 +289,14 @@ function count({ name, words, said, heard, opened }: Reading) {
 const saved = (name: string) => join(folder, `${name}.json`);
 
 for (const lang of languages) {
-  const page = isAgain && !existsSync(join(folder, `${lang}-fluent.mp3`)) ? '' : await pageIn(lang);
+  const page = isAgain && !existsSync(join(folder, `${lang}-fluent-0.mp3`)) ? '' : await pageIn(lang);
   if (!page) continue;
   const words = wordsOf(page).map(({ text }) => text);
   note(`\n## ${lang}\n${page}`);
-  for (const [kind, readBy] of Object.entries({ fluent, slow })) {
+  for (const [kind, readBy] of Object.entries({ fluent, slow, lost })) {
     const sound = isAgain ? undefined : await readBy(lang, words);
     for (const stream of streams) {
-      const name = `${lang} ${kind} ${stream}${hasContext ? ' context' : ''}`;
+      const name = `${lang} ${kind} ${stream}`;
       if (!sound) {
         if (existsSync(saved(name))) count(JSON.parse(readFileSync(saved(name), 'utf8')));
         continue;
@@ -260,7 +305,7 @@ for (const lang of languages) {
         name,
         words,
         said: sound.said,
-        ...(await listenLive(toHear(sound.samples), lang, stream, page)),
+        ...(await listenLive(toHear(sound.samples), lang, stream)),
       };
       writeFileSync(saved(name), JSON.stringify(reading));
       count(reading);

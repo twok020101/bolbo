@@ -137,7 +137,14 @@ export type WordMeaning = { meaning: string };
 export type AskAloud = Omit<AskWord, 'word' | 'page'> & {
   /** Of that sentence, where another voice begins inside it. Otherwise 0. */
   letter?: number;
+  /** Only the word that begins there, for someone who reads aloud and is stuck on it. */
+  isWord?: true;
 };
+/** What was heard of someone who reads aloud, since they last rested. `isLast`: they rest now, and it won't change. */
+export type HeardSoFar = { text: string; isLast: boolean };
+/** The code with which such a line is closed when something went wrong. The reason is a `Refusal`. */
+export const LINE_REFUSED = 4000;
+
 /** Where someone stopped reading, and the language they read in. */
 export type AskSoFar = { at: Spot; lang: Language };
 /** What happened until there. `sound` is an MP3 in base64, missing when the voice could not be made. */
