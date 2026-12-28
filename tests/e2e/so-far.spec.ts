@@ -1,3 +1,6 @@
+import alice from '../../stories/alice/cue-101.json' with { type: 'json' };
+import pool from '../../stories/alice/cue-202.json' with { type: 'json' };
+import brothers from '../../stories/bade-bhai-sahab/part-2.json' with { type: 'json' };
 import { words } from '../../web/words.ts';
 import { expect, type Page, test } from './test.ts';
 
@@ -10,7 +13,8 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 /** The text itself has a button of the same name wherever a section ends. */
 const inSlip = (page: Page, name: string) =>
   page.getByRole('complementary').getByRole('button', { name, exact: true });
-const TOLD = 'Someone went out. They found a lamp. It fell into the river. Now the lamp is out.';
+/** What we wrote about the section that they finished. */
+const TOLD = alice.soFar.en;
 
 /** They read in Alice, so many days ago. */
 async function hasRead(page: Page, { days = 2, n = 102, block = 10 } = {}) {
@@ -55,7 +59,7 @@ test('nobody is asked who was here today, and Contents still has it', async ({ p
   await expect(page.getByText(TOLD)).toBeVisible();
 });
 
-test('it is also told on the page after a part', async ({ page }) => {
+test('the page after a part has that part as well', async ({ page }) => {
   await hasRead(page);
   await page.goto('/read/bade-bhai-sahab/2');
   await expect(page.locator('.b-foot')).toContainText('Your turn');
@@ -66,7 +70,7 @@ test('it is also told on the page after a part', async ({ page }) => {
   }).toPass();
   await button(page, read.contents).click();
   await inSlip(page, read.soFar).click();
-  await expect(page.getByText(TOLD)).toBeVisible();
+  await expect(page.getByText(brothers.soFar.en)).toBeVisible();
 });
 
 test('there is nothing to tell on the first page', async ({ page }) => {
@@ -98,5 +102,19 @@ for (const size of [
     await expect(page.getByText(TOLD)).toBeVisible();
     await reached(read.goOn);
     await page.screenshot({ path: `test-results/so-far-${size.width}.png` });
+  });
+}
+
+for (const size of [
+  { width: 375, height: 553 },
+  { width: 390, height: 664 },
+]) {
+  test(`three sections leave the way back in sight at ${size.width}x${size.height}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await hasRead(page, { n: 301, block: 2 });
+    await page.goto('/read/alice/301');
+    await inSlip(page, read.soFar).click();
+    await expect(page.getByText(pool.soFar.en)).toBeVisible();
+    await expect(inSlip(page, read.goOn)).toBeInViewport({ ratio: 0.99 });
   });
 }

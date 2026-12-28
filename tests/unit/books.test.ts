@@ -39,6 +39,11 @@ describe.each(books)('$id', (book) => {
     expect(textOf(book, texts.length + 1)).toBeUndefined();
   });
 
+  it('names its chapters in Hindi too', () => {
+    if (book.lang === 'hi') return;
+    for (const { title, hi } of book.chapters) expect(hi, title).toMatch(/\p{Script=Devanagari}/u);
+  });
+
   it('starts every section at a real sentence, in the order they are read', () => {
     for (const [i, text] of texts.entries()) {
       const sections = sectionsIn(book, i + 1);

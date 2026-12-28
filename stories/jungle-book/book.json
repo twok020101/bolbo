@@ -18,12 +18,12 @@
   },
   "tales": true,
   "chapters": [
-    { "title": "Mowgli’s Brothers", "words": 7401 },
-    { "title": "Kaa’s Hunting", "words": 8992 },
-    { "title": "“Tiger! Tiger!”", "words": 6318 },
-    { "title": "The White Seal", "words": 7098 },
-    { "title": "“Rikki-Tikki-Tavi”", "words": 5765 },
-    { "title": "Toomai of the Elephants", "words": 7152 }
+    { "title": "Mowgli’s Brothers", "hi": "मोगली के भाई", "words": 7401 },
+    { "title": "Kaa’s Hunting", "hi": "काआ का शिकार", "words": 8992 },
+    { "title": "“Tiger! Tiger!”", "hi": "“बाघ! बाघ!”", "words": 6318 },
+    { "title": "The White Seal", "hi": "सफ़ेद सील", "words": 7098 },
+    { "title": "“Rikki-Tikki-Tavi”", "hi": "“रिक्की-टिक्की-टावी”", "words": 5765 },
+    { "title": "Toomai of the Elephants", "hi": "हाथियों का टूमाई", "words": 7152 }
   ],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 836, "tellable": true },

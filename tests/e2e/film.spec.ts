@@ -1,6 +1,6 @@
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
-import { expect, type Page, request, test } from './test.ts';
+import { expect, type Page, request, tapOnceStill, test } from './test.ts';
 
 const { film: say, watch, part, me } = words.en;
 const TITLE = 'Bade Bhai Sahab';
@@ -106,10 +106,7 @@ test('is found on the shelf and under each of its reels', async ({ page }) => {
   await page.goto(`/t/${reel}`);
   const here = page.locator('.b-reel:not([inert])');
   await here.getByRole('button', { name: watch.more, exact: true }).click();
-  const film = here.getByRole('button', { name: say.enter(3) });
-  // Once the page is up. Before that, Playwright would scroll to the button, and so to the next reel.
-  await expect(film).toBeInViewport({ ratio: 1 });
-  await film.click();
+  await tapOnceStill(here.getByRole('button', { name: say.enter(3) }));
   await expect(page).toHaveURL(meera);
 });
 

@@ -3,7 +3,15 @@ import { likenessWords } from '../../shared/consent.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
-import { type APIRequestContext, expect, type Locator, type Page, request, test } from './test.ts';
+import {
+  type APIRequestContext,
+  expect,
+  type Locator,
+  type Page,
+  request,
+  tapOnceStill,
+  test,
+} from './test.ts';
 
 declare global {
   interface Window {
@@ -64,20 +72,8 @@ const link = (page: Page, name: string) => reel(page).getByRole('button', { name
 const lands = (page: Page, name: string) =>
   expect(reel(page).locator('.b-byline b')).toHaveText([name], { timeout: 10_000 });
 
-/**
- * Something on the page under the video, once that page has stopped moving. Playwright tries to scroll to a button that
- * moves, and here that would bring the next reel.
- */
-async function choose(page: Page, choice: string | Locator) {
-  const button = typeof choice === 'string' ? link(page, choice) : choice;
-  await expect(button).toBeVisible();
-  await reel(page)
-    .locator('.floorpage')
-    .evaluate((sheet) =>
-      Promise.allSettled(sheet.getAnimations({ subtree: true }).map(({ finished }) => finished)),
-    );
-  await button.click();
-}
+const choose = (page: Page, choice: string | Locator) =>
+  tapOnceStill(typeof choice === 'string' ? link(page, choice) : choice);
 
 async function swipe(page: Page, reels: 1 | -1 = 1) {
   const phone = await page.context().newCDPSession(page);
@@ -177,7 +173,9 @@ test('after Follow, their next part is the first reel', async ({ page }) => {
 test('what they watched comes last the next time, and at its end they read who is next', async ({ page }) => {
   await open(page);
   await lands(page, 'Meera');
-  await expect(link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'))).toBeVisible({ timeout: 10_000 });
+  // The page under the reel is there from the start. Only at the end does it come up.
+  const next = link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'));
+  await expect(next).toBeInViewport({ ratio: 1, timeout: 10_000 });
   await page.keyboard.press('ArrowDown');
   await lands(page, 'Rohan');
   const placeOf = async (id = '') =>
@@ -387,18 +385,22 @@ test.describe('the words on a reel', () => {
         expect(Math.max(...heights)).toBeGreaterThan(80);
       });
 
-    test('at 200%, between the bars of the browser, following is on the page as well', async ({ page }) => {
-      await page.setViewportSize({ width: 197, height: 330 });
-      await open(page);
-      await lands(page, 'Meera');
-      await expect(plate(page)).toHaveText(LATIN);
-      expect(await covered(page)).toBe(0);
-      await like(page);
-      expect(await covered(page)).toBe(0);
-      await link(page, say.more).click();
-      await choose(page, say.follow);
-      await expect(link(page, say.following)).toBeVisible();
-    });
+    for (const [how, width, height] of [
+      ['150%', 262, 440],
+      ['200%', 197, 330],
+    ] as const)
+      test(`at ${how}, between the bars of the browser, following is on the page`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await open(page);
+        await lands(page, 'Meera');
+        await expect(plate(page)).toHaveText(LATIN);
+        expect(await covered(page)).toBe(0);
+        await like(page);
+        expect(await covered(page)).toBe(0);
+        await link(page, say.more).click();
+        await choose(page, say.follow);
+        await expect(link(page, say.following)).toBeVisible();
+      });
 
     test('at 200% they are too, and their language is on the page', async ({ page }) => {
       await page.setViewportSize({ width: 195, height: 420 });
@@ -628,7 +630,8 @@ test.describe('an AI storyteller', () => {
       await lands(page, 'Kabir AI');
       await asks;
       // Time stands still from here on: the voice is there, but the video hasn't started again yet.
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+      // On a busy computer those 50 ms can be over before the clock hears of them.
+      await expect(async () => page.clock.pauseAt(await page.evaluate(() => Date.now() + 50))).toPass();
       stopped.resolve();
       await arrived.promise;
       await page.waitForTimeout(200);
@@ -652,6 +655,20 @@ test('what the teller named hangs below their name at the end', async ({ page, b
     return plate && hung ? hung.y - plate.y - plate.height : Number.NaN;
   };
   await expect.poll(gap).toBeGreaterThan(0);
+});
+
+test('no head is behind a long title, on a small phone too', async ({ page, baseURL }, { project }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  const browser = await request.newContext();
+  const tara = await new Person(browser, baseURL ?? '').joinAsAi(`long-title-${project.name}`, 'Tara AI');
+  // Sherlock Holmes, who is tall, in The Adventure of the Blue Carbuncle.
+  const id = await tara.tell({ story: 'sherlock-holmes', part: 701, voice: 'own', audience: 'everyone' });
+  await open(page, `/t/${id}`);
+  await lands(page, 'Tara AI');
+  const plate = await reel(page).locator('.b-byline .who').boundingBox();
+  await expect
+    .poll(async () => (await reel(page).locator('.b-actor img').first().boundingBox())?.y ?? 0)
+    .toBeGreaterThanOrEqual((plate?.y ?? 0) + (plate?.height ?? 0));
 });
 
 test('the video fits again after the phone was turned with its page up', async ({ page }) => {

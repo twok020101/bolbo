@@ -153,10 +153,9 @@ export function TellingReel({ view, book, lamp, place, onHeard, after, onNext }:
           <div ref={cloth} />
           <Byline
             name={name}
+            ai={teller.ai && say.watch.ai}
             what={what}
             notes={[
-              // First, because the smallest screens have room for one.
-              ...(teller.ai ? [say.watch.ai] : []),
               ...(voice.now === AS_TOLD || teller.ai ? [] : [say.watch.likeness(name, mine)]),
               ...(view.telling.audio.voice === 'bolbo' && !teller.ai ? [say.watch.typed] : []),
               ...(!mine && page !== undefined && part > page ? [say.watch.past] : []),

@@ -4,6 +4,7 @@
     "hi": "आश्चर्यलोक में एलिस",
     "en": "Alice’s Adventures in Wonderland"
   },
+  "short": { "hi": "आश्चर्यलोक में एलिस", "en": "Alice in Wonderland" },
   "author": {
     "hi": "लुईस कैरोल",
     "en": "Lewis Carroll"
@@ -17,18 +18,18 @@
     }
   },
   "chapters": [
-    { "title": "Down the Rabbit-Hole", "words": 2141 },
-    { "title": "The Pool of Tears", "words": 2093 },
-    { "title": "A Caucus-Race and a Long Tale", "words": 1694 },
-    { "title": "The Rabbit Sends in a Little Bill", "words": 2607 },
-    { "title": "Advice from a Caterpillar", "words": 2160 },
-    { "title": "Pig and Pepper", "words": 2588 },
-    { "title": "A Mad Tea-Party", "words": 2282 },
-    { "title": "The Queen’s Croquet-Ground", "words": 2482 },
-    { "title": "The Mock Turtle’s Story", "words": 2266 },
-    { "title": "The Lobster Quadrille", "words": 2025 },
-    { "title": "Who Stole the Tarts?", "words": 1872 },
-    { "title": "Alice’s Evidence", "words": 2099 }
+    { "title": "Down the Rabbit-Hole", "hi": "ख़रगोश के बिल में", "words": 2141 },
+    { "title": "The Pool of Tears", "hi": "आँसुओं का तालाब", "words": 2093 },
+    { "title": "A Caucus-Race and a Long Tale", "hi": "एक अजीब दौड़ और एक लंबी कहानी", "words": 1694 },
+    { "title": "The Rabbit Sends in a Little Bill", "hi": "ख़रगोश ने बिल को भेजा", "words": 2607 },
+    { "title": "Advice from a Caterpillar", "hi": "इल्ली की सलाह", "words": 2160 },
+    { "title": "Pig and Pepper", "hi": "सूअर और काली मिर्च", "words": 2588 },
+    { "title": "A Mad Tea-Party", "hi": "पागलों की चाय पार्टी", "words": 2282 },
+    { "title": "The Queen’s Croquet-Ground", "hi": "रानी का क्रोके का मैदान", "words": 2482 },
+    { "title": "The Mock Turtle’s Story", "hi": "नक़ली कछुए की कहानी", "words": 2266 },
+    { "title": "The Lobster Quadrille", "hi": "झींगा मछलियों का नाच", "words": 2025 },
+    { "title": "Who Stole the Tarts?", "hi": "टार्ट किसने चुराए?", "words": 1872 },
+    { "title": "Alice’s Evidence", "hi": "एलिस की गवाही", "words": 2099 }
   ],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 634, "tellable": true },

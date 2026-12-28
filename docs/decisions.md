@@ -108,9 +108,10 @@ flowchart LR
 
 **The story so far**
 - Most books are given up after a break, when nobody remembers where the story was. Whoever opens a book on a later day gets one offer over their page: hear what happened, or read on. It is also the first line in Contents.
-- Sarvam gets the last six sections until the paragraph they stopped at, and nothing after it. So it can't give away what comes, even in a book that it knows. For the time before that it gets our own summary, where there is one.
-- It answers in four sentences, one for each step, because one text stopped somewhere in the middle or grew too long. Where the book says “I”, the recap says “I” too: asked for a name, it said “narrator”, also in Hindi. Code finds out whether the book says “I”. The narrator of the book reads it aloud.
-- Nothing is made before someone taps. What was made serves everyone who stopped at the same paragraph.
+- **In our own books it says what we wrote.** Every section has two sentences about it in `cue-N.json`, written and checked by hand, in Hindi and English. The last three or so that they have finished, in the story they are in, are the recap. 105B only translates them into other languages. Bulbul reads it aloud in the narrator's voice. It is offered once a section was finished.
+- Before, 105B told the last six sections in four sentences. On real Sarvam it mixed up who did what in 16 of 23 answers: Watson asked for the help that Miss Stoner needs. A sentence about what was read since the last section was tried too. Few were wrong, but many said something that nobody needs, such as who filled a pipe, so there is none.
+- **In a book that someone brings** nobody has written anything. There the last four sections get one sentence each, and nothing after their page is sent. 105B also has to name the line in which it happens. Prism looks at the sentence and the lines: is anything made up, is it the wrong person, did it really happen? Is it only a small detail? What it doubts is not heard: then the other model is asked, or the section is left out. Of 57 sentences that were heard on real Sarvam, 5 were wrong.
+- Nothing is made before someone taps. What was made serves everyone who stopped at the same place.
 - Before the question changes, run `scripts/try-so-far.ts`.
 
 **Ask the book**
@@ -352,7 +353,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the timer hears speech | `web/audio/loudness.ts` |
 | Sound that won't start | `web/stage/player.ts` |
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
-| The story so far | `worker/make/so-far.ts`, the question in `worker/prompts/so-far.ts`, when it is offered in `web/book/so-far.ts`, its paper in `web/screens/so-far.tsx` |
+| The story so far | `cue-N.json` and `part-N.json` in our own books, `worker/make/so-far.ts`, the question for other books in `worker/prompts/so-far.ts`, when it is offered in `web/book/so-far.ts`, its paper in `web/screens/so-far.tsx` |
 | What the book answers | `worker/make/ask-book.ts`, where it looks in `worker/make/passages.ts`, the question in `worker/prompts/ask-book.ts`, its paper in `web/screens/ask-book.tsx`, whom it offers to ask about in `web/book/people-here.ts` |
 | What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
 | What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |

@@ -197,12 +197,12 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
         ? findThing(said.answer ?? '')
         : 'big_brother' in properties
           ? BROTHERS
-          : 'line_1' in properties && !system.includes('Remind them')
+          : 'line_1' in properties
             ? scenesInOrder(properties)
             : 'second' in properties
               ? stillThere(system)
               : system.includes('Remind them')
-                ? untilNow(system)
+                ? whatMattered(system, question, body.model)
                 : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
@@ -318,16 +318,11 @@ function stillThere(system: string) {
   };
 }
 
-/** What happened in whatever was read. */
-function untilNow(system: string) {
-  const language = system.match(/Write all of it in (\w+)/)?.[1]?.toLowerCase() ?? '';
-  const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
-  return {
-    line_1: say('Someone went out.'),
-    line_2: say('They found a lamp.'),
-    line_3: say('It fell into the river.'),
-    line_4: say('Now the lamp is out.'),
-  };
+/** What mattered in whatever was read. The first of the two models can be wrong about it. */
+function whatMattered(system: string, lines: string, model: Chat['model']) {
+  const language = system.match(/Write says in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const says = model === 'sarvam-105b' && lines.includes('liar') ? 'Someone lied.' : 'Someone found a lamp.';
+  return { line: 1, says: language === 'english' ? says : madeUp(says, LETTERS[language] ?? '') };
 }
 
 /** The first line that has the longest word of the question. The first of the two models can make something up. */
@@ -398,6 +393,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/"character_says":"In the end/, ['gives_away']],
   [/"answer":"I made it up/, ['made_up']],
   [/"answer":"(?!He did it)/, ['settled']],
+  [/"sentence":"(?!Someone lied)/, ['settled']],
   [/"reader_said":"[^"]*(empty|rabbit)/, ['knew']],
 ];
 

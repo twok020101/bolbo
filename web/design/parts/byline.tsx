@@ -4,6 +4,8 @@ import './byline.css';
 
 type Props = {
   name: string;
+  /** For a teller who is no person. It stays on the smallest screens. */
+  ai?: string;
   /** Story and part. */
   what: string;
   /** What to know before watching: that it isn't the teller's own voice, or that it tells more than they have read. */
@@ -29,12 +31,15 @@ export function usePlate<Plate extends HTMLElement>() {
 }
 
 /** Who is telling, on an ink plate over the video. */
-export function Byline({ name, what, notes = [], children }: Props) {
+export function Byline({ name, ai, what, notes = [], children }: Props) {
   const plate = usePlate<HTMLDivElement>();
   return (
     <div class="b-byline" ref={plate}>
       <div class="who">
-        <b>{name}</b>
+        <div class="name">
+          <b>{name}</b>
+          {ai && <small>{ai}</small>}
+        </div>
         <span>{what}</span>
         {notes.map((note) => (
           <small key={note}>{note}</small>

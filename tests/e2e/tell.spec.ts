@@ -163,7 +163,7 @@ test('a section of a whole book becomes a video too', async ({ page }) => {
   await page.getByLabel('Post as').fill('Asha');
   await button(page, 'OK').click();
   await expect(page).toHaveURL('/me');
-  await expect(page.getByText('Alice’s Adventures in Wonderland')).toBeVisible();
+  await expect(page.getByText('Alice in Wonderland')).toBeVisible();
 });
 
 test('OK works at once, also when a slow connection answers late', async ({ page }) => {

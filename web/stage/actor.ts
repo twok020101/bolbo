@@ -2,7 +2,7 @@
 
 import type { Actor } from '../../shared/story.ts';
 import type { Puppets } from './cast.ts';
-import { pictureOf } from './files.ts';
+import { findPeople, pictureOf } from './files.ts';
 
 export function make(
   tag: 'div' | 'p' | 'b' | 'i' | 'span',
@@ -41,8 +41,15 @@ const image = (src: string, name = ''): HTMLImageElement => {
 /** `own` are the teller's puppets. Whoever isn't among them looks as in every other video. */
 export function actor(story: string, a: Actor, own?: Puppets): HTMLElement {
   const drawn = own?.get(a.picture);
-  const picture = image(drawn?.picture ?? pictureOf(story, a.picture));
+  const address = drawn?.picture ?? pictureOf(story, a.picture);
+  const picture = image(address);
   const shadow = image(drawn?.shadow ?? pictureOf(story, `${a.picture}.shadow`), 'sh');
+  // Someone who talks with the reader before any stage of a book was shown.
+  if (!address)
+    void findPeople().then(() => {
+      picture.src = pictureOf(story, a.picture);
+      shadow.src = pictureOf(story, `${a.picture}.shadow`);
+    });
   const puppet = stand(a, ...(a.rod ? [make('i', 'rod')] : []), shadow, picture);
   // Until there is a picture, neither its rod nor its shadow may show.
   puppet.style.visibility = 'hidden';
