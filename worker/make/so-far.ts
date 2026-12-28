@@ -18,7 +18,16 @@ import { hashed } from '../hash.ts';
 import { type BookWork, priceFor } from '../paid/index.ts';
 import { MODELS } from '../paid/sarvam.ts';
 import { spoken } from '../prompts/recall.ts';
-import { isItRight, isSurelyRight, lastFew, type Pages, pagesOf, whatMattered } from '../prompts/so-far.ts';
+import {
+  inOneText,
+  isItRight,
+  isToldByI,
+  isWorthHearing,
+  lastFew,
+  type Pages,
+  pagesOf,
+  whatMattered,
+} from '../prompts/so-far.ts';
 import { orNull, Refused } from '../refused.ts';
 import { cueOf, loadChapter } from '../stories.ts';
 import { askInTurn } from './ask.ts';
@@ -123,8 +132,9 @@ async function momentOf(
   book: Book,
   pages: Pages,
   lang: Language,
+  byI: boolean,
 ): Promise<string | undefined> {
-  const question = whatMattered(book.title.en, pages, lang);
+  const question = whatMattered(book.title.en, pages, lang, byI);
   const price = priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens);
   for (const model of tellersIn(lang)) {
     const found = await askInTurn(
@@ -139,19 +149,20 @@ async function momentOf(
     if (!found) continue;
     const state = { lines: [...pages.before, ...pages.lines].join('\n'), sentence: found.says };
     const numbers = await asksPrism(work, `${step}:${model}:right`, state, isItRight);
-    if (numbers && isSurelyRight(numbers)) return inOwnLetters(lang, spoken(found.says));
+    if (numbers && isWorthHearing(numbers)) return inOwnLetters(lang, spoken(found.says));
   }
 }
 
 /** The last sections of a book that someone brought. Refuses when nothing right was said of any. */
 async function inItsWords(work: BookWork, book: Book, read: string[][], lang: Language): Promise<string> {
   const turn = `so-far-${crypto.randomUUID()}`;
+  const byI = isToldByI(read.flat().join('\n'));
   const moments = await Promise.all(
-    pagesOf(read).map((pages, i) => momentOf(work, `${turn}:${i}`, book, pages, lang)),
+    pagesOf(read).map((pages, i) => momentOf(work, `${turn}:${i}`, book, pages, lang, byI)),
   );
-  const said = moments.filter((moment) => moment !== undefined);
-  if (!said.length) throw new Refused('failed', 'nothing right was said');
-  return said.join(' ');
+  const says = inOneText(moments.filter((moment) => moment !== undefined));
+  if (!says) throw new Refused('failed', 'nothing right was said');
+  return says;
 }
 
 /** Undefined where there is nothing to tell: at the beginning, and in a holy text, which is only read. */

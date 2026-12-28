@@ -11,7 +11,15 @@ import type { Cue } from '../shared/story.ts';
 import { ask, chances, MODELS } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import { spoken } from '../worker/prompts/recall.ts';
-import { isItRight, isSurelyRight, lastFew, pagesOf, whatMattered } from '../worker/prompts/so-far.ts';
+import {
+  inOneText,
+  isItRight,
+  isToldByI,
+  isWorthHearing,
+  lastFew,
+  pagesOf,
+  whatMattered,
+} from '../worker/prompts/so-far.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -66,8 +74,9 @@ for (const [place, languages] of PLACES) {
   for (const lang of languages) {
     note(`\n### ${place}, ${lang}\n\nOur own words: ${ours.map(({ en }) => en).join(' ')}\n`);
     const heard: string[] = [];
+    const byI = isToldByI(sections.flat().join('\n'));
     for (const [i, pages] of pagesOf(sections).entries()) {
-      const question = whatMattered(title, pages, lang);
+      const question = whatMattered(title, pages, lang, byI);
       let isHeard = false;
       const models = lang === 'en' || lang === 'hi' ? MODELS : MODELS.toReversed();
       // One after the other, because the live app uses the same account.
@@ -76,7 +85,7 @@ for (const [place, languages] of PLACES) {
           const { line, says } = await patiently(() => ask(ticket(), model, question));
           const state = { lines: [...pages.before, ...pages.lines].join('\n'), sentence: says };
           const found = await patiently(() => chances(ticket(), state, isItRight));
-          const isRight = isSurelyRight(found);
+          const isRight = isWorthHearing(found);
           if (isRight && !isHeard) heard.push(spoken(says));
           isHeard ||= isRight;
           const numbers = Object.keys(isItRight).map((name, i) => `${name} ${found[i]?.toFixed(2)}`);
@@ -88,7 +97,7 @@ for (const [place, languages] of PLACES) {
         }
       }
     }
-    note(`\n**They hear:** ${heard.join(' ') || 'nothing'}`);
+    note(`\n**They hear:** ${inOneText(heard) || 'nothing'}`);
     console.log(place, lang);
     writeFileSync(join(folder, 'so-far.md'), report.join('\n'));
   }

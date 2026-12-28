@@ -2,11 +2,20 @@ import { expect, it } from 'vitest';
 import { type Book, storyUntil } from '../../shared/book.ts';
 import type { Language } from '../../shared/languages.ts';
 import { hasStoryBefore } from '../../web/book/so-far.ts';
-import { isSurelyRight, isToldByI, lastFew, pagesOf, whatMattered } from '../../worker/prompts/so-far.ts';
+import {
+  inOneText,
+  isToldByI,
+  isWorthHearing,
+  lastFew,
+  pagesOf,
+  whatMattered,
+} from '../../worker/prompts/so-far.ts';
 
 const answers = (lang: Language, read: string, answer: object) =>
-  whatMattered('A book', { lines: [read], before: [] }, lang).answer.safeParse({ line: 1, ...answer })
-    .success;
+  whatMattered('A book', { lines: [read], before: [] }, lang, isToldByI(read)).answer.safeParse({
+    line: 1,
+    ...answer,
+  }).success;
 
 it('takes one sentence, in the language of the page, that begins with who does it', () => {
   const read = 'भाई साहब फ़ेल हुए और छोटा भाई पास हो गया।';
@@ -14,6 +23,7 @@ it('takes one sentence, in the language of the page, that begins with who does i
   expect(isGood('भाई साहब फ़ेल हुए और छोटा भाई पास हो गया।')).toBe(true);
   expect(isGood('भाई साहब फ़ेल हुए और छोटा भाई')).toBe(false);
   expect(isGood('The big brother failed again.')).toBe(false);
+  expect(isGood('Big Brother ने कहा कि छोटा भाई पास हो गया।')).toBe(false);
   expect(isGood('भाई साहब फ़ेल हुए और narrator पास हो गया।')).toBe(false);
   expect(isGood('वे हरदम पढ़ते थे और छोटा भाई खेलता था।')).toBe(false);
   expect(isGood('The big brother failed again.', 'en')).toBe(true);
@@ -38,9 +48,20 @@ it('asks about each section by itself, with the lines before it', () => {
 });
 
 it('is only heard when Prism has no doubt', () => {
-  expect(isSurelyRight([0.03, 0.05, 0.97, 0.9])).toBe(true);
-  expect(isSurelyRight([0.7, 0.18, 0.63, 0.1])).toBe(false);
-  expect(isSurelyRight([])).toBe(false);
+  expect(isWorthHearing([0.03, 0.05, 0.97, 0.2])).toBe(true);
+  expect(isWorthHearing([0.03, 0.05, 0.97, 0.6])).toBe(false);
+  expect(isWorthHearing([0.7, 0.18, 0.63, 0.1])).toBe(false);
+  expect(isWorthHearing([])).toBe(false);
+});
+
+it('says nothing twice', () => {
+  const [passes, again, grabs] = [
+    'The little brother passes the annual exam and comes first in the class while the older brother fails.',
+    'The little brother passes the annual exam and comes first in the class while the elder brother fails.',
+    'भाई साहब ने छोटे भाई का हाथ पकड़ लिया।।',
+  ];
+  expect(inOneText([passes, again, grabs])).toBe(`${passes} भाई साहब ने छोटे भाई का हाथ पकड़ लिया।`);
+  expect(inOneText([])).toBe('');
 });
 
 it('never begins in our own words with someone who has no name', () => {

@@ -11,8 +11,8 @@ const MOST = 300;
 
 /** It ends where a sentence ends. */
 const ENDS = /[.!?…।॥]["'”’»)]*$/;
-/** A name may be in English letters, such as NASA. A word may not. */
-const ENGLISH = /\b[a-z]{3}/;
+/** NASA may be in English letters. A word or a name like “Traveller” may not. */
+const ENGLISH = /[a-z]{2}/;
 /** What it says when it doesn't know what to call whoever says “I”. */
 const NARRATOR = /\bnarrator\b|कथावाचक|कथाकार/i;
 
@@ -79,7 +79,7 @@ export function whatMattered(
   title: string,
   { lines, before }: Pages,
   lang: Language,
-  byI = isToldByI(lines.join('\n')),
+  byI: boolean,
 ): Question<Moment> {
   const { name } = LANGUAGES[lang];
   return {
@@ -134,8 +134,29 @@ export const isItRight = {
 };
 
 /**
- * Prism's numbers for 83 sentences that were compared with the books: these limits took out 19 of 20 wrong ones and kept
- * 28 of 34 good ones.
+ * From sentences that were compared with the books. The first three limits took out 19 of 20 wrong ones and kept 28 of 34
+ * good ones. The last took out 6 of 20 that nobody needs, and no good one.
  */
-export const isSurelyRight = ([madeUp = 1, mixedUp = 1, settled = 0]: number[]): boolean =>
-  madeUp <= 0.15 && mixedUp <= 0.12 && settled >= 0.85;
+export const isWorthHearing = ([madeUp = 1, mixedUp = 1, settled = 0, small = 1]: number[]): boolean =>
+  madeUp <= 0.15 && mixedUp <= 0.12 && settled >= 0.85 && small <= 0.3;
+
+/** How much of two sentences is the same. From here on the second one only says the first again. */
+const SAME = 0.6;
+
+/** All of it as one text. In a book where the same happens every year, two sections can get the same sentence. */
+export function inOneText(sentences: string[]): string {
+  const kept: string[] = [];
+  for (const sentence of sentences) {
+    const last = kept.at(-1);
+    if (!last || sameness(last, sentence) < SAME) kept.push(sentence.replace(/([।.!?])\1+$/, '$1'));
+  }
+  return kept.join(' ');
+}
+
+const wordsIn = (text: string) => new Set(text.toLowerCase().match(/[\p{L}\p{M}]+/gu));
+
+function sameness(a: string, b: string): number {
+  const [one, other] = [wordsIn(a), wordsIn(b)];
+  const shared = [...one].filter((word) => other.has(word)).length;
+  return shared / Math.max(1, one.size + other.size - shared);
+}
