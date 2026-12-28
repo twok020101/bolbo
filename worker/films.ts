@@ -9,7 +9,7 @@ import { tellerOf } from './views.ts';
 /** The parts of a book that someone told everyone, one right after the other, as one film. Only of books on the shelf. */
 
 /** On the first screen that shows them. */
-const MOST = 12;
+const MOST = 24;
 
 const partsOf = async (env: Bindings, story: string, told: number[]): Promise<number[]> => {
   const book = isUpload(story) ? undefined : await bookFor(env, '', story);
@@ -27,7 +27,7 @@ export async function filmBy(env: Bindings, person: string, story: string): Prom
   return parts.flatMap((n) => told.find(({ part }) => part === n)?.id ?? []);
 }
 
-/** Those that were liked most come first. */
+/** Those that were liked most come first, but a book comes again only after all the others. */
 export async function films(env: Bindings): Promise<StoryFilm[]> {
   const rows = await toldBooks(env.DB);
   const found = await Promise.all(
@@ -37,5 +37,11 @@ export async function films(env: Bindings): Promise<StoryFilm[]> {
       parts: await partsOf(env, story, JSON.parse(told)),
     })),
   );
-  return found.filter(({ parts }) => parts.length > 0).slice(0, MOST);
+  const books = [
+    ...Map.groupBy(
+      found.filter(({ parts }) => parts.length > 0),
+      ({ story }) => story,
+    ).values(),
+  ];
+  return found.flatMap((_, turn) => books.flatMap((its) => its[turn] ?? [])).slice(0, MOST);
 }

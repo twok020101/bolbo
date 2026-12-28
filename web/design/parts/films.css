@@ -79,6 +79,12 @@
   }
 }
 @media (hover: hover) and (pointer: fine) {
+  /* A mouse has no finger to pull with. */
+  .b-films {
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) transparent;
+  }
   .b-films button:hover b {
     text-decoration: underline;
     text-decoration-thickness: 2px;
