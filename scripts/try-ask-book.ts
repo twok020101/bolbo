@@ -11,7 +11,15 @@ import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Guest, Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
-import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
+import {
+  before,
+  linesOf,
+  nearness,
+  type Passage,
+  packed,
+  passagesOf,
+  placesFor,
+} from '../worker/make/passages.ts';
 import {
   ask,
   chances,
@@ -61,6 +69,7 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
     'sherlock-holmes-803',
     [90, 0],
     [
+      ['en', 'Who is Sherlock Holmes?'],
       ['en', 'Who was Irene Adler?'],
       ['en', 'What did the red-headed man have to copy?'],
       ['en', 'Who is Doctor Roylott?'],
@@ -239,7 +248,7 @@ for (const [place, at, questions] of PLACES) {
     note(
       `- nearest (${queryMs}): ${top.map(({ score, passage }) => `${score.toFixed(2)} “${passage[0]?.text.slice(0, 60)}”`).join(' · ')}`,
     );
-    const lines = places.flat();
+    const lines = linesOf(places);
     note(
       `- ${places.length} passages, ${lines.length} lines, ${lines.reduce((sum, { text }) => sum + text.length, 0)} letters`,
     );

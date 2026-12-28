@@ -73,6 +73,10 @@ export function nearness(all: Int8Array, asked: number[]): number[] {
 
 const wordsIn = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) ?? [];
 
+/** What can show an answer. The number over a chapter can't, such as “I.”. */
+export const linesOf = (places: Passage[]): Line[] =>
+  places.flat().filter(({ text }) => wordsIn(text).length > 0);
+
 /** The higher, the rarer the words that it shares with the question. */
 function shared(passages: Passage[], asked: string): number[] {
   const inEach = passages.map((passage) => new Set(passage.flatMap(({ text }) => wordsIn(text))));
