@@ -1,14 +1,18 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { AskAloud, AskSoFar, AskWord, WordMeaning } from '../../shared/api.ts';
+import type { AskAloud, AskBook, AskSoFar, AskWord, WordMeaning } from '../../shared/api.ts';
+import { sectionOf } from '../../shared/book.ts';
 import { isLanguage } from '../../shared/languages.ts';
+import { REPLY_LETTERS } from '../../shared/limits.ts';
 import type { App, Bindings, Person } from '../env.ts';
-import { json, known, refuse, toTheEnd } from '../guard.ts';
+import { json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
 import { sayBreath } from '../make/aloud.ts';
+import { askBook, hearQuestion } from '../make/ask-book.ts';
 import { meaningOf } from '../make/meaning.ts';
 import { retoldText, type SectionText, sectionText } from '../make/section.ts';
 import { soFar } from '../make/so-far.ts';
 import { translateSection } from '../make/translate.ts';
+import { isTurn } from '../mp3.ts';
 import { workOn } from '../paid/index.ts';
 import { bookFor } from '../stories.ts';
 
@@ -83,6 +87,39 @@ books.post('/:id/sections/:n/so-far', toTheEnd, known, json(Stopped), async (c) 
   const book = await bookFor(env, me.id, c.req.param('id'));
   const told = book && (await soFar(env, me, book, Number(c.req.param('n')), at, lang));
   return told ? c.json(told) : refuse(c, 'gone');
+});
+
+/** What someone says when they ask the book something. */
+books.put('/:id/sections/:n/hear', toTheEnd, known, async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const book = await bookFor(env, me.id, c.req.param('id'));
+  const here = book && sectionOf(book, Number(c.req.param('n')));
+  if (!here) return refuse(c, 'gone');
+  const mp3 = await c.req.arrayBuffer();
+  if (!isTurn(mp3)) return refuse(c, 'bad');
+  return c.json(await hearQuestion(env, me, book, here, mp3, c.req.query('page')));
+});
+
+const Question = z.object({
+  at: z.tuple([Place, Place]),
+  lang: Lang,
+  page: z.string().max(3).optional(),
+  asked: oneLine(REPLY_LETTERS).min(1),
+}) satisfies z.ZodType<AskBook>;
+
+/** Answered only from the pages they have read. */
+books.post('/:id/sections/:n/ask', toTheEnd, known, json(Question), async (c) => {
+  const {
+    env,
+    var: { me },
+  } = c;
+  const book = await bookFor(env, me.id, c.req.param('id'));
+  const here = book && sectionOf(book, Number(c.req.param('n')));
+  const said = here && (await askBook(env, me, book, here, c.req.valid('json')));
+  return said ? c.json(said) : refuse(c, 'gone');
 });
 
 books.post('/:id/sections/:n/:lang', toTheEnd, known, async (c) => {

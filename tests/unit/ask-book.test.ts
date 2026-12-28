@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import type { Block } from '../../shared/book.ts';
+import { peopleBefore } from '../../web/book/people-here.ts';
+import {
+  before,
+  type Line,
+  lettersOf,
+  nearness,
+  packed,
+  passagesOf,
+  placesFor,
+} from '../../worker/make/passages.ts';
+
+/** Which places in a book a question is about. */
+
+const paragraph = (t: string): Block => ({ k: 'p', t });
+const long = (word: string) => paragraph(`${word} went out. `.repeat(60).trim());
+
+describe('the passages of a chapter', () => {
+  it('hold a few paragraphs each, and skip what has no letters', () => {
+    const blocks = [paragraph('A short one.'), { k: 'gap', t: '* * *' } as Block, long('Mira'), long('Asha')];
+    const passages = passagesOf(3, blocks);
+    expect(passages.map((passage) => passage.map(({ at }) => at[0]))).toEqual([[0, 2], [3]]);
+    expect(passages[0]?.[0]).toEqual({ chapter: 3, at: [0, 0], text: 'A short one.' });
+  });
+
+  it('lose everything after the place where the reader is, and keep their order', () => {
+    const block: Block = { k: 'p', t: 'He came. He left.', s: [0, 9] };
+    const passages = [...passagesOf(1, [block]), ...passagesOf(2, [block]), ...passagesOf(3, [block])];
+    const read = before(passages, 2, [0, 1]);
+    expect(read.map((passage) => passage.length)).toEqual([2, 1, 0]);
+    expect(read[1]?.[0]?.text).toBe('He came.');
+  });
+});
+
+describe('the places for a question', () => {
+  const book = Array.from({ length: 40 }, (_, i) =>
+    passagesOf(i + 1, [long(i === 7 ? 'Mira' : i === 20 ? 'Lantern' : 'Someone')]),
+  ).flat();
+  const unknown = book.map(() => undefined);
+  const chapters = (places: Line[][]) => places.map((place) => place[0]?.chapter);
+
+  it('are all of it while there is little', () => {
+    expect(placesFor(book.slice(0, 3), [], 'What?')).toHaveLength(3);
+  });
+
+  it('have the word that was asked for, and the last passage that was read', () => {
+    expect(chapters(placesFor(book, unknown, 'Who is Mira?'))).toEqual([8, 40]);
+  });
+
+  it('have what means the same in other words', () => {
+    const near = book.map((_, i) => (i === 20 ? 0.8 : -0.1));
+    expect(chapters(placesFor(book, near, 'कौन सा दीया?'))).toEqual([21, 40]);
+  });
+
+  it('never have what is not read, however near it is', () => {
+    const read = before(book, 30, [0, 0]);
+    const near = book.map((_, i) => (i > 30 ? 0.9 : 0.1));
+    const found = chapters(placesFor(read, near, 'Who is Mira?'));
+    expect(found).toContain(8);
+    expect(found.every((chapter) => (chapter ?? 99) < 30)).toBe(true);
+  });
+
+  it('stay few in a long book', () => {
+    const near = book.map((_, i) => 0.5 + i / 100);
+    expect(lettersOf(placesFor(book, near, 'someone went out'))).toBeLessThan(25_000);
+  });
+});
+
+it('a vector in small numbers is as near as before', () => {
+  const [a, b] = [
+    [0.5, -0.1, 0.02],
+    [-0.3, 0.2, 0.1],
+  ];
+  const [same = 0, other = 1] = nearness(packed([a as number[], b as number[]]), a as number[]);
+  expect(same).toBeGreaterThan(0.999);
+  expect(other).toBeLessThan(0);
+});
+
+it('the people to ask about are those who spoke last, each once, until this page', () => {
+  const said = (...who: string[]): Block => ({ k: 'p', t: 'Well.', who });
+  const blocks = [said('Alice'), said('White Rabbit'), said('Alice'), said('Duchess')];
+  expect(peopleBefore('alice', blocks, [3, 0], 2)).toEqual(['Alice', 'White Rabbit']);
+  expect(peopleBefore('alice', blocks, [0, 0], 2)).toEqual([]);
+});

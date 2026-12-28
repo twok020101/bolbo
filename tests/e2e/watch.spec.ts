@@ -614,13 +614,13 @@ test.describe('an AI storyteller', () => {
 
   for (const button of [say.language, say.more])
     test(`opens what “${button}” shows in the very moment that its voice arrives`, async ({ page }) => {
-      let arrive = () => {};
-      const waiting = new Promise<void>((resolve) => {
-        arrive = resolve;
-      });
+      const stopped = Promise.withResolvers<void>();
+      const arrived = Promise.withResolvers<void>();
       await page.route('**/voices/en', async (route) => {
-        await waiting;
-        await route.continue();
+        const voice = await route.fetch();
+        await stopped.promise;
+        await route.fulfill({ response: voice });
+        arrived.resolve();
       });
       await page.clock.install();
       const asks = page.waitForRequest('**/voices/en');
@@ -629,9 +629,8 @@ test.describe('an AI storyteller', () => {
       await asks;
       // Time stands still from here on: the voice is there, but the video hasn't started again yet.
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
-      const arrives = page.waitForResponse('**/voices/en');
-      arrive();
-      await (await arrives).finished();
+      stopped.resolve();
+      await arrived.promise;
       await page.waitForTimeout(200);
       await link(page, button).click();
       await page.clock.resume();

@@ -126,7 +126,7 @@ function TalkWith({ book, part, guest, onClose }: TalkProps) {
     // A line that got no answer is said again, or something else in its place.
     let next = talk.at(-1)?.by === 'me' ? talk.slice(0, -1) : talk;
     if (mine !== undefined) {
-      const said = await wordsOf(book.id, part, mine);
+      const said = await wordsOf(mine, (mp3) => api.hearTalk(book.id, part, mp3));
       if (!said) return;
       language = said.lang ?? typedIn(said.text, language);
       next = [...next, { by: 'me', text: said.text }];

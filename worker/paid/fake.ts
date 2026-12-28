@@ -8,6 +8,8 @@ import { mp3Seconds } from '../mp3.ts';
 type Service =
   | 'codemix'
   | 'verbatim'
+  | 'dictate'
+  | 'vectors'
   | 'sarvam-105b'
   | 'sarvam-105b-conversations'
   | 'prism'
@@ -34,12 +36,14 @@ export async function fakeFetch(url: string, init: RequestInit): Promise<Respons
   const { pathname } = new URL(url);
   if (pathname.startsWith('/doc-ai/')) return readPage(pathname, init);
   if (init.body instanceof FormData) {
+    if (pathname.endsWith('/dictate')) return writeDown(init.signal);
     return pathname.endsWith('/voices/clone')
       ? speakLike(init.body, init.signal)
       : hear(init.body, init.signal);
   }
   const body = JSON.parse(String(init.body));
   if (pathname.endsWith('/chat/completions')) return answer(body, init.signal);
+  if (pathname.endsWith('/embeddings')) return weigh(body, init.signal);
   if (pathname.endsWith('/systemone')) return decide(body, init.signal);
   if (pathname.endsWith('/text-to-speech')) return readAloud(body, init.signal);
   return draw(body, init.signal);
@@ -89,6 +93,34 @@ async function hear(form: FormData, signal: RequestInit['signal']): Promise<Resp
     language_code: 'hi-IN',
     words: heard,
   });
+}
+
+/* Dictate */
+
+async function writeDown(signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('dictate', signal, { text: null });
+  const text = trouble.get('dictate') === 'empty' ? '' : 'Who has the watch?';
+  return (
+    wrong ?? Response.json({ request_id: 'fake', transcript: `Umm ${text}`, text, language_code: 'en-IN' })
+  );
+}
+
+/* EmbeddingGemma */
+
+const SIZE = 64;
+
+/** Texts that share words are near each other. */
+async function weigh({ input }: { input: string[] }, signal: RequestInit['signal']): Promise<Response> {
+  const wrong = await inTrouble('vectors', signal, { data: null });
+  const data = input.map((text, index) => {
+    const embedding = Array<number>(SIZE).fill(0.01);
+    for (const word of text.toLowerCase().match(/[\p{L}\p{M}]{4,}/gu) ?? []) {
+      const at = [...word].reduce((sum, letter) => (sum * 31 + (letter.codePointAt(0) ?? 0)) % SIZE, 7);
+      embedding[at] = (embedding[at] ?? 0) + 1;
+    }
+    return { object: 'embedding', index, embedding };
+  });
+  return wrong ?? Response.json({ object: 'list', data });
 }
 
 /* Document AI */
@@ -158,17 +190,19 @@ async function answer(body: Chat, signal: RequestInit['signal']): Promise<Respon
   const { properties } = schema;
   const said: Record<string, string> = JSON.parse(question);
   const reply =
-    'said' in properties
-      ? findThing(said.answer ?? '')
-      : 'big_brother' in properties
-        ? BROTHERS
-        : 'line_1' in properties && !system.includes('Remind them')
-          ? scenesInOrder(properties)
-          : 'second' in properties
-            ? stillThere(system)
-            : system.includes('Remind them')
-              ? untilNow(system)
-              : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
+    'the reader asks' in said
+      ? fromThePages(system, said, body.model)
+      : 'said' in properties
+        ? findThing(said.answer ?? '')
+        : 'big_brother' in properties
+          ? BROTHERS
+          : 'line_1' in properties && !system.includes('Remind them')
+            ? scenesInOrder(properties)
+            : 'second' in properties
+              ? stillThere(system)
+              : system.includes('Remind them')
+                ? untilNow(system)
+                : (meaningOf(said, Object.keys(properties)) ?? aboutBook(schema, question));
   return Response.json(completion(JSON.stringify(reply), 'stop'));
 }
 
@@ -295,6 +329,19 @@ function untilNow(system: string) {
   };
 }
 
+/** The first line that has the longest word of the question. The first of the two models can make something up. */
+function fromThePages(system: string, said: Record<string, string>, model: Chat['model']) {
+  const language = system.match(/Write says in (\w+)/)?.[1]?.toLowerCase() ?? '';
+  const say = (line: string) => (language === 'english' ? line : madeUp(line, LETTERS[language] ?? ''));
+  const { 'the reader asks': asked = '', ...lines } = said;
+  const longest = (asked.match(/[\p{L}\p{M}]+/gu) ?? []).toSorted((a, b) => b.length - a.length)[0] ?? '';
+  const line =
+    Object.values(lines).findIndex((text) => text.toLowerCase().includes(longest.toLowerCase())) + 1;
+  if (!line) return { line, says: say('The pages do not tell.') };
+  if (asked.includes('invent') && model === 'sarvam-105b') return { line, says: 'I made it up.' };
+  return { line, says: say(`It is about the ${longest}.`) };
+}
+
 /** Someone from a book, who has little to say. */
 function talked(system: string, question: string, model: Chat['model']): string {
   // The first of the two gives it away.
@@ -347,6 +394,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/चश्म|glasses/, ['big_brother_glasses']],
   [/मरना चाह|want to die/, ['danger']],
   [/"character_says":"In the end/, ['gives_away']],
+  [/"answer":"I made it up/, ['made_up']],
   [/"reader_said":"[^"]*(empty|rabbit)/, ['knew']],
 ];
 
