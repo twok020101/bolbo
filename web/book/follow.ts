@@ -6,7 +6,7 @@
 /** So many of the last letters that were heard are compared. More would hold on to a place that they have left. */
 const TAIL = 36;
 /** It is looked for so many words before and after the place where they were. */
-const [BACK, ON] = [30, 40];
+const [BACK, ON] = [30, 60];
 /** What it costs to begin somewhere else than where they were, for each word, in letters. */
 const FAR = 0.12;
 /** Of the letters that were heard, so many may be wrong. */

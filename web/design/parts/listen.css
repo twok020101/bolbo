@@ -89,6 +89,10 @@
   .b-foot .b-icon {
     margin-top: 0;
   }
+  /* What stands beside it doesn't move when its name gets shorter. */
+  .b-foot .b-read-button {
+    min-width: 74px;
+  }
   .b-foot .b-listen .pace {
     min-width: 44px;
     padding: 0;
@@ -138,9 +142,10 @@
     flex: none;
     margin-left: 0;
   }
-  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-ask-button) {
+  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-read-button, .b-ask-button) {
     gap: 4px;
-    padding-inline: 6px 8px;
+    min-width: 0;
+    padding-inline: 2px;
   }
 }
 @container (max-width: 190px) {

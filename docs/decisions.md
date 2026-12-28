@@ -124,6 +124,14 @@ flowchart LR
 - About 3 s from the end of the question to the voice. Nothing that was asked is kept.
 - Before the question changes, run `scripts/try-ask-book.ts` and read the answers.
 
+**You read**
+- Reading aloud is how most of us learnt to read, and somebody listened. Here the page listens: each word lights up as they say it, the page turns, and the narrator says a word at which they stop for 5 s. It works in all 11 languages, also on a page that was translated.
+- Nothing says that a word was wrong. Saaras can't tell a slip of the reader from its own, and whoever learns to read, or learns a second language, has been corrected enough.
+- **Saaras Realtime** sends what it has heard while they still talk. Half of the words light up within 0.3 s after they were said. The other Saaras needs the whole sentence first. `fast` is as right as `balanced`, and earlier.
+- What it writes is never shown, only compared: letter by letter, with the page around the word where they were. So a word that was heard wrongly, said twice or left out does no harm, and what they say to someone else moves nothing.
+- The Worker stands between the phone and Sarvam, because of the key. It passes the voice on, keeps and logs nothing, and pays for each minute before it begins.
+- Before the comparison changes, run `scripts/try-read-aloud.ts`. With `again` it counts what was heard before once more, for nothing.
+
 **What you remember**
 - What was read comes back after 0, 1, 3, 7 and 21 days, each time they still knew it, and the next day when they didn't. It is the oldest trick for remembering, and our track asks for it: read more *and remember it*. The first time is at once, so that nobody has to wait a day to find it.
 - Two things come back: a section whose end they saw, and a word whose meaning they read. Three of each at a time at most. `web/book/again.ts` decides.
@@ -238,15 +246,17 @@ web/                      runs in the browser
   mine.ts  film.ts        what became of your tellings; where a family film starts
   wait.ts  link.ts        waiting for the server, and what went wrong; sending the family link
   audio/                  recorder  loudness (timer, level)  clean  clean.worker  noise  pieces  mp3  encoder  sound
+                          line (the voice, live, to our server)  samples  samples.worklet (.ts)
                           send  deliver (sending again) (.ts)
   book/                   opening an EPUB: epub  zip  markup  chapters  titles  line  notes  page  refuse (.ts)
                           library (own books)  sent (to our server, after a yes)  met (books of others)
                           kept (place, highlights, bookmarks)  letters (size, night)
+                          follow (where someone who reads aloud has come to)  page-words (the words they read) (.ts)
                           leaves (pages)  flip (a leaf that turns)  hands (finger, mouse)  taken (words)  bands (highlights)
                           slices (a sentence in pieces)  translated  photo (smaller and level)  level (how far a page leans)  paper (photos to a book)
                           aloud (a voice that reads)  timing (when it says each word) (.ts)
   screens/                open  shelf  read  remember  paper  tell  watch  me  unposted  family  invite  admin (.tsx, no colours or sizes)
-                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  listen  offer (.ts)
+                          the shelf's: bring.tsx. The reader's: open-book  chapter-text  word-card  arrived (.tsx)  pages  listen  reading (they read aloud)  offer (.ts)
                           tell's steps: prepare (an own book)  talk  question  answer  video (.tsx)
                           steps.ts (what comes next)  mic.ts;  saying.tsx (talk or type, to someone from a book)  due.ts (what comes back)
                           the feed's: reel  sheet  beside (.tsx)  reel-video.ts; a relative's: answer-too.tsx
@@ -263,10 +273,10 @@ worker/                   runs on Cloudflare
   routes/                 tellings  make  books  uploads  feed  me  people  family  media  pages  admin (.ts)
   make/                   transcribe  scenes  look  cast  thing  telling  safety  speak  subtitles  likeness (.ts), and the parts they use:
                           sentences  keywords  watchable  mood  allowed  language  ask (.ts)
-                          for books: section  lines (what 105B is sent)  translate  meaning  aloud  narrator (whose voice)  prepare  characters  puppets  questions  pieces  simpler
+                          for books: section  lines (what 105B is sent)  translate  meaning  aloud  narrator (whose voice)  prepare  characters  puppets  questions  pieces  simpler  follow (someone reads aloud)
                           tellable (a section of an uploaded book, when someone wants to tell it) (.ts)
   prompts/                book.ts (what a book is asked)
-  paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  openrouter.ts  fake.ts
+  paid/                   index.ts (limits, leases, keys)  ticket.ts  sarvam.ts  ears.ts (Saaras, live)  openrouter.ts  fake.ts  fake-ears.ts
   db/                     every query: people  tellings  books  taps  lists  family  spending  owner  common (.ts)
   trending.ts             the order of the feed
   env.ts  prompts.ts  files.ts  views.ts  guard.ts  delete.ts  refused.ts  mp3.ts  hash.ts  stories.ts  uploads.ts
@@ -291,7 +301,7 @@ scripts/                  check-repo.ts  draw-icons.ts  draw-links.ts  draw-shad
                           ai-tellers.ts, and what it uses: tellers  voice (.ts)  tellers/ (one script for each)
                           add-book.ts  from-wikisource.ts  prepare-book.ts, and what they use: importer  misprints
                           book-files  saved-model  made-up-model (.ts)
-                          try-ai.ts  try-captions.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
+                          try-ai.ts  try-captions.ts  try-languages.ts  try-pages.ts  try-words.ts  try-aloud.ts  try-read-aloud.ts  who-speaks.ts  read-ahead.ts  try-looks.ts
                           try-cast.ts  draw-people.ts  cut-people.ts,
                           and what they use: looks  people-looks (who looks how)  poses (parts a sheet)  canvas
                           spelled-out (English in Indian letters) (.ts)
@@ -317,6 +327,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | The card at a word, and highlights | `web/screens/word-card.tsx`; `web/book/bands.ts` paints them |
 | How a chapter becomes pages, and what the foot says | `web/book/leaves.ts` |
 | A voice that reads | `web/book/aloud.ts` plays it, `web/book/timing.ts` finds each word in the sound, `web/screens/listen.ts` lights it up and turns the page. `shared/speech.ts` finds where someone talks, `shared/breaths.ts` cuts the text, `worker/make/aloud.ts` has it said. The voices of the characters are in `shared/casts.ts`, the others in `worker/make/narrator.ts`. A wrong speaker can be put right by hand in `who` in `chapter-N.json`. Run `scripts/try-aloud.ts` before another voice goes live |
+| Someone reads aloud | `web/screens/reading.ts` lights the words, turns the page and helps; `web/book/follow.ts` finds the word they have come to; `web/audio/line.ts` sends the voice. `worker/make/follow.ts` passes it on and pays, `worker/paid/ears.ts` is Saaras. Run `scripts/try-read-aloud.ts` before the finding changes |
 | What a phone keeps of a book | `web/book/kept.ts` |
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. The question is `howToSayIt` in `worker/prompts.ts`. Run `scripts/try-pages.ts` before a change of it goes live, because the tests can't see what Sarvam makes of it |

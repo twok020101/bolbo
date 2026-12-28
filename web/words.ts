@@ -112,6 +112,8 @@ const hi = {
     youRead: 'आप पढ़िए',
     readAloud: 'यह पन्ना बोलकर पढ़िए',
     fromLit: 'चमकते शब्द से बोलकर पढ़िए।',
+    agree:
+      'मेरी उम्र 18 साल या उससे ज़्यादा है। पढ़ते समय मेरी आवाज़ Sarvam AI को भेजी जाएगी, ताकि शब्द साथ-साथ चमकें। Bolbo इसे नहीं रखता।',
     pause: 'रोकिए',
     fromHere: 'यहाँ से सुनिए',
     pace: (times: number) => `रफ़्तार ${times}`,
@@ -531,6 +533,8 @@ const en: typeof hi = {
     youRead: 'You read',
     readAloud: 'Read this page aloud',
     fromLit: 'Read aloud from the lit word.',
+    agree:
+      'I’m 18 or older. While I read, my voice will be sent to Sarvam AI, so that the words light up. Bolbo doesn’t keep it.',
     pause: 'Pause',
     fromHere: 'Listen from here',
     pace: (times) => `Speed ${times}`,

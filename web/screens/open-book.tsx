@@ -44,7 +44,7 @@ import {
   wholeSentences,
 } from '../book/taken.ts';
 import { languagesOf, type Translation } from '../book/translated.ts';
-import { useSendConsent, useTalkConsent } from '../design/parts/consent.tsx';
+import { useReadConsent, useSendConsent } from '../design/parts/consent.tsx';
 import { ContentsSlip } from '../design/parts/contents.tsx';
 import { HintSlip, useHint } from '../design/parts/hint.tsx';
 import { LettersSlip, TranslateSlip } from '../design/parts/letters.tsx';
@@ -149,7 +149,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const voice = useListening({ book, chapter, lang, blocks }, pages, taken !== undefined);
   const isListening = voice.state === 'on' || voice.state === 'busy';
   const mine = useReadingAloud({ book, chapter, lang, blocks }, pages, taken !== undefined);
-  const talkConsent = useTalkConsent();
+  const readConsent = useReadConsent();
   /** Only one of the two voices at a time. */
   const hush = () => {
     voice.pause();
@@ -162,7 +162,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const readAloud = () => {
     clear();
     voice.stop();
-    consent.first(() => talkConsent.first(() => void mine.start()));
+    consent.first(() => readConsent.first(() => void mine.start()));
   };
 
   const section = leaf && sectionAt(book, chapter, leaf.spot);
@@ -462,7 +462,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         {place && <AskButton isOpen={question !== undefined} onClick={askBook} />}
       </Foot>
       {consent.sheet}
-      {talkConsent.sheet}
+      {readConsent.sheet}
     </section>
   );
 }
