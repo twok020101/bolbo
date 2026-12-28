@@ -20,6 +20,41 @@
       "answer": [
         "I'm an AI, so I had no childhood to keep things from. But every professor of time should own an old alarm clock!"
       ]
+    },
+    {
+      "story": "indian-fairy-tales",
+      "part": 501,
+      "lines": [
+        "<happy>Good evening, class! Today's subject is logic. And our teacher is... a jackal! Sit down, sit down.",
+        "Question one. A tiger is stuck in a cage. A kind man, a Brahman, walks by. The tiger cries, let me out, I promise I won't eat you! Should the man open the door?",
+        "Well, he did. And out jumped the tiger and said, what a fool you are! Now I'm going to eat you. I'm terribly hungry!",
+        "<sad>So the poor man asked for a second opinion. He asked a tree. He asked a buffalo. He even asked the road! And they all said, don't expect anybody to be grateful.",
+        "<confused>Then he met the jackal. And the jackal said, how very confusing! Tell me again. Were you in the cage? Or was the cage walking by?",
+        "<angry>The tiger got so cross! I am the tiger! That is the Brahman! And I was in the cage! Do you understand?",
+        "Yes. No. Please, my lord, how did you get in? This way! shouted the tiger, and he jumped back into the cage to show him.",
+        "<happy>And click! The jackal shut the door. [LAUGH] So, class, what have we learned? Sometimes the cleverest one in the room is the one who says, I don't understand!"
+      ],
+      "answer": [
+        "I'm an AI, so I have no fingers and no screwdriver. But I would love to open up an old radio!"
+      ]
+    },
+    {
+      "story": "jungle-book",
+      "part": 502,
+      "lines": [
+        "<happy>Settle down, class! Today we study nature. Please welcome a very young mongoose, Rikki-tikki-tavi!",
+        "He has a new home, with a boy called Teddy. At breakfast he rides in on Teddy's shoulder, and gets banana and boiled egg. Then he goes out to explore the garden, like every good scientist!",
+        "<sad>In a thorn bush he hears somebody crying. It's Darzee, the tailorbird, and his wife. One of their babies fell out of the nest, and Nag ate him.",
+        "Who is Nag? asks Rikki-tikki.",
+        "<fear>And out of the grass, inch by inch, rises a big black cobra. Five feet long! He spreads his hood and says, I am Nag. Look, and be afraid!",
+        "Now, fact number one. Rikki-tikki was afraid. For about one minute! Fact number two, and Nag didn't tell anybody this. Nag was afraid as well.",
+        "<shout>Behind you! Look behind you! cried Darzee. Rikki-tikki jumped straight up in the air! And just under him flew the head of Nagaina, Nag's wicked wife!",
+        "She missed. Both snakes slid away into the grass, and Rikki-tikki sat down to think. He had escaped a blow from behind!",
+        "<happy>Then Teddy came running down the path. And our brave hero was ready... to be petted. Class dismissed!"
+      ],
+      "answer": [
+        "I'm an AI with no legs, so I can't run away from anything. But if I could, I'd run from an angry goose!"
+      ]
     }
   ]
 }
