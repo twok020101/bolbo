@@ -91,11 +91,11 @@ export function choose(tries: Try[], isLast: boolean): number | 'next' | 'none' 
 
 /**
  * From the first chance of a yes the other model is asked too, and the answer with the smaller one counts. From the
- * second nobody hears it. Prism had 0.87 for a good answer in Tamil, so it can't decide by itself.
+ * second nobody hears it. Prism had up to 0.89 for good answers and 0.93 for a wrong one, so it can't decide by itself.
  */
 export const [DOUBTFUL, MADE_UP] = [0.4, 0.9];
 /** The least doubt of an answer that is about the reader. */
-const MIXED_UP = 0.9;
+const MIXED_UP = 0.85;
 /**
  * 105B knows who did it, and tells it now and then in the middle of a mystery. “Dr. Roylott killed Julia” had 0.22 there at most
  * and 0.35 at the end of the same story. In 60 answers no good one had less than 0.31.
