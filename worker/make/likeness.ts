@@ -10,7 +10,7 @@ import type { Bindings } from '../env.ts';
 import { folder, readFile, readJson, removeVoices, writeOnce } from '../files.ts';
 import { cutMp3, joinMp3s, secondsOfSound } from '../mp3.ts';
 import { paid, priceOfVoice } from '../paid/index.ts';
-import { readAloud, speakLike } from '../paid/sarvam.ts';
+import { readAloud, speakLike, timeFor } from '../paid/sarvam.ts';
 import type { Ticket } from '../paid/ticket.ts';
 import { Refused } from '../refused.ts';
 import { languageIn } from './language.ts';
@@ -114,7 +114,7 @@ async function sayLike(ticket: Ticket, env: Bindings, { id, words }: Telling): P
   const voice = await readFile(env.MEDIA, id, 'voice.mp3');
   if (!voice) throw new Refused('gone');
   return (text, language, time) => {
-    const most = Math.max(SAMPLE.least, time);
+    const most = timeFor(text, time);
     // From their first word on. Sarvam lets a clip be as long as its sample, whatever `most` says.
     const sample = cutMp3(new Uint8Array(voice), words[0]?.s ?? 0, Math.min(SAMPLE.most, most));
     if (!sample) throw new Refused('failed', 'their voice is not an MP3');

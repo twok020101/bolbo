@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SAMPLE } from '../../shared/limits.ts';
 import type { LinesQuestion, Question } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { asJson, fromBase64, readAs, send, type Ticket } from './ticket.ts';
@@ -260,6 +261,16 @@ export async function readAloud(
 /* Instant voice cloning: text to speech in someone's own voice */
 
 const Cloned = z.object({ audio_b64: z.string().min(1) });
+
+/** Letters in a second, at an easy pace. */
+const PACE = 15;
+
+/**
+ * How long a copied voice may speak, in seconds, when `time` is left. With time to spare it said the last words again, or
+ * made some up.
+ */
+export const timeFor = (text: string, time: number): number =>
+  Math.max(SAMPLE.least, Math.min(time, text.length / PACE));
 
 /**
  * Says up to 1,000 letters in the voice of `sample`: 5 to 15 s of one person. It speaks faster when that would take

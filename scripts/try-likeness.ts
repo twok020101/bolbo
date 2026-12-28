@@ -1,5 +1,5 @@
 // Lets the real Sarvam speak other languages in a voice like someone's, the way a reel does it. The someone is a Sarvam
-// voice that reads lines of ours, so nobody's own voice is needed. About Rs 5. Needs ffmpeg, or a Mac.
+// voice that reads lines of ours, so nobody's own voice is needed. About Rs 7. Needs ffmpeg, or a Mac.
 //   node --env-file=.env scripts/try-likeness.ts <folder> [speaker …]
 // Then listen to <folder>/<speaker>.mp3 and to the same voice in other languages beside it. likeness.md says how high each
 // voice is, how long it speaks, and what Saaras hears.
@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SAMPLE } from '../shared/limits.ts';
 import { cutMp3, secondsOfSound } from '../worker/mp3.ts';
-import { readAloud, speakLike, transcribe } from '../worker/paid/sarvam.ts';
+import { readAloud, speakLike, timeFor, transcribe } from '../worker/paid/sarvam.ts';
 import { Refused } from '../worker/refused.ts';
 import { keyOf } from './looks.ts';
 import { patiently } from './patiently.ts';
@@ -29,8 +29,8 @@ const LINES = {
   'bn-IN': 'দুই ভাই ছিল। বড় ভাই সারাদিন বই নিয়ে বসে থাকত, আর ছোট ভাই খেলতে ছুটে যেত।',
   'mr-IN': 'दोन भाऊ होते. मोठा भाऊ दिवसभर पुस्तक घेऊन बसायचा, आणि धाकटा खेळायला पळून जायचा.',
 };
-/** The time until the next line, in seconds. The second is too short on purpose. */
-const TIMES = [10, SAMPLE.least];
+/** The time until the next line, in seconds. The last is too short on purpose. */
+const TIMES = [12, 8, SAMPLE.least];
 
 const ticket = () => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal.timeout(60_000) });
 
@@ -50,7 +50,8 @@ for (const speaker of speakers) {
   const told = await patiently(() => readAloud(ticket(), TOLD, 'hi-IN', { speaker }));
   note(`\n## ${speaker}: ${keep(speaker, told)}`);
   for (const [language, text] of Object.entries(LINES))
-    for (const most of TIMES) {
+    for (const time of TIMES) {
+      const most = timeFor(text, time);
       const sample = cutMp3(new Uint8Array(told), 0, Math.min(SAMPLE.most, most));
       if (!sample) throw new Error('The sample is not an MP3.');
       const start = Date.now();
@@ -59,12 +60,12 @@ for (const speaker of speakers) {
         const ms = Date.now() - start;
         const heard = await patiently(() => transcribe(ticket(), mp3, 'verbatim', []));
         note(
-          `- ${language}, ${most} s at most: ${keep(`${speaker}-${language}-${most}`, mp3)}, made in ${ms} ms`,
+          `- ${language}, ${time} s, so ${most.toFixed(1)} at most: ${keep(`${speaker}-${language}-${time}`, mp3)}, made in ${ms} ms`,
         );
         note(`  - said: ${text}\n  - heard: ${heard.map((word) => word.text).join(' ')}`);
       } catch (error) {
         if (!(error instanceof Refused)) throw error;
-        note(`- ${language}, ${most} s at most: refused, ${error.message}`);
+        note(`- ${language}, ${time} s: refused, ${error.message}`);
       }
     }
 }
