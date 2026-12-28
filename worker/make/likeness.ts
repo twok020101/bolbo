@@ -10,10 +10,11 @@ import type { Bindings } from '../env.ts';
 import { folder, readFile, readJson, removeVoices, writeOnce } from '../files.ts';
 import { cutMp3, joinMp3s, secondsOfSound } from '../mp3.ts';
 import { paid, priceOfVoice } from '../paid/index.ts';
-import { readAloud, speakLike } from '../paid/sarvam.ts';
+import { readAloud, timeFor } from '../paid/sarvam.ts';
 import type { Ticket } from '../paid/ticket.ts';
 import { Refused } from '../refused.ts';
 import { languageIn } from './language.ts';
+import { PATIENCE, sayRight } from './say-right.ts';
 import { splitSentences, textOf } from './sentences.ts';
 import { isReadable, isToldIn, makeSubtitles } from './subtitles.ts';
 
@@ -68,8 +69,9 @@ export async function makeVoice(env: Bindings, row: TellingRow, lang: Language):
     {
       // It is for everyone, so three failures only stop it for today.
       name: `voice-${lang}:${today()}`,
-      // What an AI storyteller says too slowly is said once more.
-      price: priceOfVoice(letters, speaker ? 2 : 1),
+      // What an AI storyteller says too slowly is said once more. A copied voice may need three tries, and Saaras listens
+      // to each, for a quarter of the price.
+      price: priceOfVoice(letters, speaker ? 2 : 4),
       saved: async () => (await env.MEDIA.head(folder(row.id) + file)) && true,
       run: async (ticket) => {
         const say = speaker ? sayAs(ticket, speaker) : await sayLike(ticket, env, telling);
@@ -113,12 +115,13 @@ type Say = (text: string, language: string, most: number) => Promise<ArrayBuffer
 async function sayLike(ticket: Ticket, env: Bindings, { id, words }: Telling): Promise<Say> {
   const voice = await readFile(env.MEDIA, id, 'voice.mp3');
   if (!voice) throw new Refused('gone');
+  const start = Date.now();
   return (text, language, time) => {
-    const most = Math.max(SAMPLE.least, time);
+    const most = timeFor(text, time);
     // From their first word on. Sarvam lets a clip be as long as its sample, whatever `most` says.
     const sample = cutMp3(new Uint8Array(voice), words[0]?.s ?? 0, Math.min(SAMPLE.most, most));
     if (!sample) throw new Refused('failed', 'their voice is not an MP3');
-    return speakLike(ticket, sample, { text, language, most });
+    return sayRight(ticket, sample, { text, language, most }, start + PATIENCE);
   };
 }
 

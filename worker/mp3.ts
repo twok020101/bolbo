@@ -47,6 +47,23 @@ export function cutMp3(file: Uint8Array, from: number, secs: number): ArrayBuffe
   return first && last ? file.slice(first.at, last.at + last.bytes).buffer : new ArrayBuffer(0);
 }
 
+/** The same sound without these parts of it, in seconds. Null when it isn't an MP3, or nothing is left. */
+export function withoutParts(file: Uint8Array, parts: { from: number; to: number }[]): ArrayBuffer | null {
+  let time = 0;
+  const kept = (framesOf(file) ?? []).filter(({ secs }) => {
+    const starts = time;
+    time += secs;
+    return parts.every(({ from, to }) => time <= from || starts >= to);
+  });
+  const all = new Uint8Array(kept.reduce((sum, { bytes }) => sum + bytes, 0));
+  let at = 0;
+  for (const frame of kept) {
+    all.set(file.subarray(frame.at, frame.at + frame.bytes), at);
+    at += frame.bytes;
+  }
+  return at ? all.buffer : null;
+}
+
 /** How long a clip from a service sounds, whatever stands around it. */
 export const secondsOfSound = (mp3: ArrayBuffer): number =>
   soundIn(new Uint8Array(mp3)).reduce((sum, { secs }) => sum + secs, 0);

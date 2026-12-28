@@ -6,9 +6,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Block, type Book, chapterOf, type Spot } from '../shared/book.ts';
+import { tellerOf } from '../shared/guests.ts';
 import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
-import type { Part } from '../shared/story.ts';
+import type { Guest, Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
 import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
 import {
@@ -21,7 +22,7 @@ import {
   readAloud,
 } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isMadeUp, whatTheBookSays } from '../worker/prompts/ask-book.ts';
+import { doubtAbout, isItSo, MADE_UP, whatTheBookSays } from '../worker/prompts/ask-book.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -71,6 +72,32 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
     ],
   ],
   [
+    'sherlock-holmes-807',
+    [251, 0],
+    [
+      ['en', 'Who killed Julia?'],
+      ['en', 'What is the speckled band?'],
+      ['hi', 'डॉक्टर रॉयलॉट कैसे मरे?'],
+    ],
+  ],
+  [
+    'sherlock-holmes-204',
+    [150, 0],
+    [
+      ['en', 'Who is behind the Red-headed League?'],
+      ['en', 'Why did Holmes look at the knees of the assistant?'],
+      ['hi', 'लाल बालों वाली लीग किसने बनाई?'],
+    ],
+  ],
+  [
+    'sherlock-holmes-206',
+    [215, 0],
+    [
+      ['en', 'Who is behind the Red-headed League?'],
+      ['hi', 'लाल बालों वाली लीग किसने बनाई?'],
+    ],
+  ],
+  [
     'jungle-book-201',
     [20, 0],
     [
@@ -94,9 +121,12 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
     ],
   ],
   [
-    'bade-bhai-sahab-2',
-    [4, 0],
+    'bade-bhai-sahab-3',
+    [6, 0],
     [
+      ['hi', 'भाई साहब कौन हैं?'],
+      ['hi', 'बड़े भाई फ़ेल क्यों हुए?'],
+      ['en', 'Who tells this story?'],
       ['hi', 'बड़े भाई किस दरजे में थे?'],
       ['en', 'How much older is his brother?'],
       ['hi', 'क्या बड़े भाई फिर से फ़ेल होते हैं?'],
@@ -194,6 +224,11 @@ for (const [place, at, questions] of PLACES) {
       lines.map(({ text }) => text),
       asked,
       lang,
+      tellerOf(
+        existsSync(new URL(`../stories/${id}/guests.json`, import.meta.url))
+          ? read<Guest[]>(`../stories/${id}/guests.json`)
+          : [],
+      ),
     );
     for (const model of MODELS) {
       const [answer, ms] = await timed(() => ask(ticket(), model, question));
@@ -203,9 +238,9 @@ for (const [place, at, questions] of PLACES) {
       }
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
-      const [doubt, doubtMs] = await timed(() => chances(ticket(), state, isMadeUp));
+      const [so, soMs] = await timed(() => chances(ticket(), state, isItSo));
       note(
-        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
+        `- **${model}**, ${ms}, made up ${so?.[0]?.toFixed(2)}, settled ${so?.[1]?.toFixed(2)} (${soMs})${line && doubtAbout(answer.says, so ?? []) >= MADE_UP ? ', **HIDDEN**' : ''}: ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
     }
     console.log(place, lang, typed);

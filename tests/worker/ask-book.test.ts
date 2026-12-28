@@ -64,6 +64,10 @@ describe('the book', () => {
     expect(said.says).toBe('It is about the waistcoat.');
   });
 
+  it('names nobody that the pages only suspect', async () => {
+    expect(await answer(await person(), 'Who took the waistcoat?')).toEqual({ lang: 'en' });
+  });
+
   it('answers in the language of the question, also in a story that we retold', async () => {
     const said = await answer(await person(), 'कौन?', {
       book: 'bade-bhai-sahab',

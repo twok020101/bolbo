@@ -339,6 +339,7 @@ function fromThePages(system: string, said: Record<string, string>, model: Chat[
     Object.values(lines).findIndex((text) => text.toLowerCase().includes(longest.toLowerCase())) + 1;
   if (!line) return { line, says: say('The pages do not tell.') };
   if (asked.includes('invent') && model === 'sarvam-105b') return { line, says: 'I made it up.' };
+  if (asked.includes('Who took')) return { line, says: 'He did it.' };
   return { line, says: say(`It is about the ${longest}.`) };
 }
 
@@ -395,6 +396,7 @@ const HEARD: [words: RegExp, questions: string[]][] = [
   [/मरना चाह|want to die/, ['danger']],
   [/"character_says":"In the end/, ['gives_away']],
   [/"answer":"I made it up/, ['made_up']],
+  [/"answer":"(?!He did it)/, ['settled']],
   [/"reader_said":"[^"]*(empty|rabbit)/, ['knew']],
 ];
 

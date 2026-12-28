@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Block } from '../../shared/book.ts';
+import { tellerOf } from '../../shared/guests.ts';
+import type { Guest } from '../../shared/story.ts';
 import { peopleBefore } from '../../web/book/people-here.ts';
 import {
   before,
@@ -10,6 +12,7 @@ import {
   passagesOf,
   placesFor,
 } from '../../worker/make/passages.ts';
+import { doubtAbout, isAboutTheReader } from '../../worker/prompts/ask-book.ts';
 
 /** Which places in a book a question is about. */
 
@@ -82,4 +85,34 @@ it('the people to ask about are those who spoke last, each once, until this page
   const blocks = [said('Alice'), said('White Rabbit'), said('Alice'), said('Duchess')];
   expect(peopleBefore('alice', blocks, [3, 0], 2)).toEqual(['Alice', 'White Rabbit']);
   expect(peopleBefore('alice', blocks, [0, 0], 2)).toEqual([]);
+});
+
+it.each([
+  ['He is five years older than you.', true],
+  ['वे आपसे पाँच साल बड़े हैं।', true],
+  ['She said “You are late!”', false],
+  ['दोनों आपस में लड़ते हैं।', false],
+])('whether it took the “I” of the book for the reader: %s', (says, is) => {
+  expect(isAboutTheReader(says)).toBe(is);
+});
+
+it.each([
+  ['a good answer', 'Bill is a lizard.', [0.05, 0.86], 0.05],
+  ['a good answer in Tamil', 'ஆலிஸ் அழுதாள்.', [0.87, 0.92], 0.87],
+  ['who did it, before anybody knows', 'Dr. Roylott killed Julia.', [0.22, 0.16], 1],
+  ['the same at the end of the story', 'Dr. Roylott killed Julia.', [0.22, 0.35], 0.22],
+  ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.9],
+  ['anything while Prism can’t look', 'Bill is a lizard.', [], 0],
+])('how much it doubts %s', (_, says, chances, doubt) => {
+  expect(doubtAbout(says, chances)).toBe(doubt);
+});
+
+it('the one who tells a whole book is known by name', () => {
+  const all = import.meta.glob<Guest[]>('../../stories/*/guests.json', { eager: true, import: 'default' });
+  const guests = (id: string) => all[`../../stories/${id}/guests.json`] ?? [];
+  expect(tellerOf(guests('bade-bhai-sahab'))?.en).toBe('the little brother');
+  expect(tellerOf(guests('sherlock-holmes'))?.en).toBe('Dr. Watson');
+  expect(tellerOf(guests('nasha'))?.en).toBe('Bir');
+  expect(tellerOf(guests('alice'))).toBeUndefined();
+  expect(tellerOf(guests('hungry-stones'))).toBeUndefined();
 });
