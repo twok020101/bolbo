@@ -1,13 +1,14 @@
 // Lets the real Sarvam speak other languages in a voice like someone's, the way a reel does it. The someone is a Sarvam
-// voice that reads lines of ours, so nobody's own voice is needed. About Rs 7. Needs ffmpeg, or a Mac.
+// voice that reads lines of ours, so nobody's own voice is needed. About Rs 15. Needs ffmpeg, or a Mac.
 //   node --env-file=.env scripts/try-likeness.ts <folder> [speaker …]
 // Then listen to <folder>/<speaker>.mp3 and to the same voice in other languages beside it. likeness.md says how high each
 // voice is, how long it speaks, and what Saaras hears.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SAMPLE } from '../shared/limits.ts';
+import { sayRight } from '../worker/make/say-right.ts';
 import { cutMp3, secondsOfSound } from '../worker/mp3.ts';
-import { readAloud, speakLike, timeFor, transcribe } from '../worker/paid/sarvam.ts';
+import { readAloud, timeFor, transcribe } from '../worker/paid/sarvam.ts';
 import { Refused } from '../worker/refused.ts';
 import { keyOf } from './looks.ts';
 import { patiently } from './patiently.ts';
@@ -55,12 +56,22 @@ for (const speaker of speakers) {
       const sample = cutMp3(new Uint8Array(told), 0, Math.min(SAMPLE.most, most));
       if (!sample) throw new Error('The sample is not an MP3.');
       const start = Date.now();
+      let copies = 0;
+      const counted = {
+        ...ticket(),
+        fetch: (url: string, init: RequestInit) => {
+          if (url.endsWith('/voices/clone')) copies++;
+          return fetch(url, init);
+        },
+      };
       try {
-        const mp3 = await patiently(() => speakLike(ticket(), sample, { text, language, most }));
+        const mp3 = await patiently(() =>
+          sayRight(counted, sample, { text, language, most }, start + 30_000),
+        );
         const ms = Date.now() - start;
         const heard = await patiently(() => transcribe(ticket(), mp3, 'verbatim', []));
         note(
-          `- ${language}, ${time} s, so ${most.toFixed(1)} at most: ${keep(`${speaker}-${language}-${time}`, mp3)}, made in ${ms} ms`,
+          `- ${language}, ${time} s, so ${most.toFixed(1)} at most: ${keep(`${speaker}-${language}-${time}`, mp3)}, copy ${copies}, made in ${ms} ms`,
         );
         note(`  - said: ${text}\n  - heard: ${heard.map((word) => word.text).join(' ')}`);
       } catch (error) {
