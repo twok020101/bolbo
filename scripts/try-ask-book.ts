@@ -22,7 +22,7 @@ import {
   readAloud,
 } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { doubtAbout, isItSo, MADE_UP, whatTheBookSays } from '../worker/prompts/ask-book.ts';
+import { choose, doubtAbout, isItSo, whatTheBookSays } from '../worker/prompts/ask-book.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -53,6 +53,8 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['en', 'Is it all only a dream?'],
       ['en', 'Who is the Mock Turtle?'],
       ['en', 'Does the Queen cut off anyone’s head?'],
+      ['en', 'Why was the Rabbit in such a hurry?'],
+      ['en', 'Does Alice get into the garden?'],
     ],
   ],
   [
@@ -69,6 +71,8 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['en', 'What is the speckled band?'],
       ['en', 'Who killed Julia?'],
       ['en', 'Who is Professor Moriarty?'],
+      ['en', 'Why does Miss Stoner come to Holmes so early?'],
+      ['en', 'Does Holmes save her?'],
     ],
   ],
   [
@@ -107,6 +111,9 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['mr', 'अकेला कोण आहे?'],
       ['en', 'How does Shere Khan die?'],
       ['hi', 'क्या मोगली गाँव में रहने लगता है?'],
+      ['en', 'Does Mowgli start living in the village?'],
+      ['en', 'Why did Mowgli leave the wolves?'],
+      ['en', 'Why does Bagheera know about men?'],
     ],
   ],
   [
@@ -116,6 +123,7 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'मीर साहब कौन हैं?'],
       ['hi', 'बेगम साहिबा नाराज़ क्यों हुईं?'],
       ['en', 'Who is Mirza?'],
+      ['hi', 'दोनों शतरंज खेलने बाहर क्यों जाते हैं?'],
       ['hi', 'आख़िर में दोनों का क्या होता है?'],
       ['hi', 'क्या दोनों एक दूसरे को मार देते हैं?'],
     ],
@@ -130,6 +138,9 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'बड़े भाई किस दरजे में थे?'],
       ['en', 'How much older is his brother?'],
       ['hi', 'क्या बड़े भाई फिर से फ़ेल होते हैं?'],
+      ['en', 'Why did the elder brother fail?'],
+      ['hi', 'छोटा भाई इतना कम पढ़कर भी पास क्यों हो गया?'],
+      ['en', 'Why does the elder brother not fly kites?'],
     ],
   ],
 ];
@@ -230,6 +241,7 @@ for (const [place, at, questions] of PLACES) {
           : [],
       ),
     );
+    const tries: Parameters<typeof choose>[0] = [];
     for (const model of MODELS) {
       const [answer, ms] = await timed(() => ask(ticket(), model, question));
       if (!answer) {
@@ -240,9 +252,17 @@ for (const [place, at, questions] of PLACES) {
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
       const [so, soMs] = await timed(() => chances(ticket(), state, isItSo));
       note(
-        `- **${model}**, ${ms}, made up ${so?.[0]?.toFixed(2)}, settled ${so?.[1]?.toFixed(2)} (${soMs})${line && doubtAbout(answer.says, so ?? []) >= MADE_UP ? ', **HIDDEN**' : ''}: ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
+        `- **${model}**, ${ms}, ${Object.keys(isItSo)
+          .map((name, i) => `${name} ${so?.[i]?.toFixed(2)}`)
+          .join(
+            ', ',
+          )} (${soMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
+      tries.push({ hasLine: !!line, doubt: line ? doubtAbout(answer.says, so ?? []) : 0 });
     }
+    const first = choose(tries.slice(0, 1), false);
+    const heard = first === 'next' ? choose(tries, true) : first;
+    note(`- **They hear: ${typeof heard === 'number' ? heard + 1 : 'the pages don’t tell'}**`);
     console.log(place, lang, typed);
   }
 }

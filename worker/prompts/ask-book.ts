@@ -33,6 +33,8 @@ only that the pages until now do not tell.
 Use only what the lines say or clearly show. You may know this book: never say or hint at what comes later, and when \
 someone asks how it goes on, line is 0. When they ask who someone is, say who that is to the others and what they have \
 done until now. When the reader has something wrong, say how it is in the book.
+When they ask why and the lines give no reason, never think of one: say what happened, and that the book does not say why. \
+When something is only wished for, planned or about to happen in the lines, say it so: it has not happened yet.
 ${teller ? `“I” in the lines is ${teller[lang === 'hi' ? 'hi' : 'en']}. Call that one so` : 'Whoever says “I” in the lines is someone in the book. Say who that is, or “the one who tells the story”'}: it \
 is never you and never the reader. So never say “you” in the answer. Call people by the name that the lines give them.
 Never speak of lines, numbers or pages, never praise the question, and never ask anything back.
@@ -68,7 +70,27 @@ export const isItSo = {
     'Does the answer say something as a fact that the lines from the book neither say nor clearly show? Other words, another language and leaving things out are fine.',
   settled:
     'Is what the answer says settled in the lines: does somebody see it happen, find it out for certain, or admit it? A suspicion, a fear, a sign or a clue is not enough.',
+  guessed:
+    'Does the answer give a reason or an explanation that the lines from the book do not give? No, when the lines give that reason themselves, or when the answer says that the book does not tell why.',
+  early:
+    'Does the answer say that something happens or has happened, although in the lines it is only wished for, planned, expected or about to happen?',
 };
+/** What was said to a question, and how much of it is doubted. Without a line it was that the pages don't tell. */
+type Try = { hasLine: boolean; doubt: number };
+
+/**
+ * The number of the answer that they hear, 'none', or 'next' to ask the other model. An answer that only the other one
+ * found has to be as good as any: these models know the famous books.
+ */
+export function choose(tries: Try[], isLast: boolean): number | 'next' | 'none' {
+  const [last] = tries.slice(-1);
+  if (last?.hasLine && last.doubt < DOUBTFUL) return tries.length - 1;
+  if (!isLast) return 'next';
+  if (!tries.length || tries.some(({ hasLine }) => !hasLine)) return 'none';
+  const least = Math.min(...tries.map(({ doubt }) => doubt));
+  return least < MADE_UP ? tries.findIndex(({ doubt }) => doubt === least) : 'none';
+}
+
 /**
  * From the first chance of a yes the other model is asked too, and the answer with the smaller one counts. From the
  * second nobody hears it. Prism had 0.87 for a good answer in Tamil, so it can't decide by itself.
