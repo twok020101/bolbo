@@ -495,7 +495,7 @@ const en: typeof hi = {
     ask: 'Ask the book',
     askShort: 'Ask',
     onlyRead: 'It answers only from pages you’ve read.',
-    whoIs: (name) => `Who is ${name}?`,
+    whoIs: (name) => `${name}: who’s that?`,
     notYet: 'The pages so far don’t say.',
     askMore: 'Ask something else',
     noPage: 'There is no such page.',

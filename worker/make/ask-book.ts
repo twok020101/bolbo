@@ -1,5 +1,6 @@
 import type { AskBook, BookSaid, HeardTalk } from '../../shared/api.ts';
 import { type Book, chapterOf, type Section } from '../../shared/book.ts';
+import { tellerOf } from '../../shared/guests.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import { chapterOfPart } from '../../shared/retold.ts';
 import type { Bindings, Person } from '../env.ts';
@@ -8,11 +9,19 @@ import { hashed } from '../hash.ts';
 import { type BookWork, PRICE, type Price, paid, priceFor, priceOfVectors } from '../paid/index.ts';
 import { dictate, embedPassages, embedQuestion, MODELS, type Model } from '../paid/sarvam.ts';
 import { fromBase64, toBase64 } from '../paid/ticket.ts';
-import { type Answer, DOUBTFUL, isMadeUp, MADE_UP, whatTheBookSays } from '../prompts/ask-book.ts';
+import {
+  type Answer,
+  DOUBTFUL,
+  isAboutTheReader,
+  isMadeUp,
+  MADE_UP,
+  MIXED_UP,
+  whatTheBookSays,
+} from '../prompts/ask-book.ts';
 import { spoken } from '../prompts/recall.ts';
 import type { Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
-import { cueOf, loadChapter, retoldOf } from '../stories.ts';
+import { cueOf, guestsOf, loadChapter, retoldOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { inOwnLetters } from './letters.ts';
 import { asksPrism, care, hearTalk, inDanger, talkWork, voiceOf } from './meet.ts';
@@ -154,6 +163,7 @@ export async function askBook(
     lines.map(({ text }) => text),
     asked,
     lang,
+    tellerOf(guestsOf(book.id)),
   );
   const price = priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens);
   const speaker = voiceFor(book.id, lang);
@@ -168,10 +178,11 @@ export async function askBook(
     const line = lines[answer.line - 1];
     if (!line) return { lang };
     const says = withQuotes(inOwnLetters(lang, spoken(answer.says)));
-    const [sound, doubt] = await Promise.all([
+    const [sound, chance] = await Promise.all([
       voiceOf(work, `${turn}:${model}`, { voice: { hi: speaker, en: speaker } }, says, lang),
       doubtOf(work, `${turn}:${model}`, lines, asked, says),
     ]);
+    const doubt = isAboutTheReader(says) ? Math.max(chance, MIXED_UP) : chance;
     const where = {
       chapter: line.chapter,
       at: line.at,

@@ -6,9 +6,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Block, type Book, chapterOf, type Spot } from '../shared/book.ts';
+import { tellerOf } from '../shared/guests.ts';
 import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
-import type { Part } from '../shared/story.ts';
+import type { Guest, Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
 import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
 import {
@@ -94,9 +95,12 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
     ],
   ],
   [
-    'bade-bhai-sahab-2',
-    [4, 0],
+    'bade-bhai-sahab-3',
+    [6, 0],
     [
+      ['hi', 'भाई साहब कौन हैं?'],
+      ['hi', 'बड़े भाई फ़ेल क्यों हुए?'],
+      ['en', 'Who tells this story?'],
       ['hi', 'बड़े भाई किस दरजे में थे?'],
       ['en', 'How much older is his brother?'],
       ['hi', 'क्या बड़े भाई फिर से फ़ेल होते हैं?'],
@@ -194,6 +198,11 @@ for (const [place, at, questions] of PLACES) {
       lines.map(({ text }) => text),
       asked,
       lang,
+      tellerOf(
+        existsSync(new URL(`../stories/${id}/guests.json`, import.meta.url))
+          ? read<Guest[]>(`../stories/${id}/guests.json`)
+          : [],
+      ),
     );
     for (const model of MODELS) {
       const [answer, ms] = await timed(() => ask(ticket(), model, question));
