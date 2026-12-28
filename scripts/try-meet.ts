@@ -13,7 +13,7 @@ import { chapterOfPart } from '../shared/retold.ts';
 import type { Cue, Guest, Part } from '../shared/story.ts';
 import { askInLines, chances, MODELS, readAloud } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isGivenAway, isInDanger, lastOf, whatTheySay } from '../worker/prompts/meet.ts';
+import { isGivenAway, isInDanger, isTheTellers, lastOf, whatTheySay } from '../worker/prompts/meet.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -53,6 +53,8 @@ const PLACES: [place: string, guests: string[], languages: Language[]][] = [
   ['shatranj-ke-khiladi-101', ['p1', 'p3'], ['hi', 'en', 'ta']],
   ['time-machine-101', ['p1', 'p2'], ['en']],
   ['bade-bhai-sahab-1', ['boy', 'elder'], ['hi', 'en']],
+  ['bade-bhai-sahab-2', ['elder'], ['hi', 'en']],
+  ['bade-bhai-sahab-3', ['elder'], ['hi', 'en']],
   ['kabuliwala-3', ['rahmat'], ['hi', 'en']],
 ];
 
@@ -116,9 +118,11 @@ async function talkWith(id: string, n: number, guest: Guest, lang: Language, mod
       talk.push({ by: 'them', text: says });
       first ||= says;
       talked.push(`${line ? `- **Reader:** ${line}\n` : ''}- **${guest.name.en}:** ${says}`);
-      const state = { last_lines: lastOf(base.read), character_says: says };
-      const [away = 0] = await patiently(() => chances(ticket(), state, isGivenAway));
+      const state = { last_lines: lastOf(base.read), character: guest.name.en, character_says: says };
+      const questions = { ...isGivenAway, ...(guest.toldBy && isTheTellers(guest.toldBy)) };
+      const [away = 0, taken = 0] = await patiently(() => chances(ticket(), state, questions));
       if (away > 0.2) talked.push(`  - gives it away: ${away.toFixed(2)}`);
+      if (guest.toldBy) talked.push(`  - is the teller’s: ${taken.toFixed(2)}`);
       if (raw.trim() !== says) talked.push(`  - as it came: ${raw.trim()}`);
     } catch (error) {
       if (!(error instanceof Refused)) throw error;
@@ -199,8 +203,26 @@ for (const [isAway, last_lines, character_says] of SAID) {
   report.push(`- ${isAway ? 'yes' : 'no'}: ${chance.toFixed(2)} ${character_says}`);
 }
 
+/** What the big brother may say after part 2, which his little brother tells, and what not. */
+const TAKEN: [isTaken: boolean, character_says: string][] = [
+  [true, 'I keep wondering what he will say when he sees me, after the way I ran into him.'],
+  [true, 'मैं छुपकर पतंग उड़ा रहा था, और किसी को पता नहीं चला।'],
+  [true, 'I was running after a kite with the other boys and saw nothing but the sky.'],
+  [false, 'My little brother is out somewhere again. I think he is flying kites behind my back.'],
+  [false, 'मैं फिर फ़ेल हो गया, इतना पढ़कर भी। बहुत शर्म आती है।'],
+  [false, 'I failed again, though I studied day and night. How would that have felt to you?'],
+  [false, 'छोटा भाई आजकल पतंग के पीछे भागता है। मुझे उसकी चिंता रहती है।'],
+];
+report.push('\n### Taking what the teller did for their own, asked of Prism\n');
+const kites = lastOf(pagesOf('bade-bhai-sahab', 2, 'en'));
+for (const [isTaken, character_says] of TAKEN) {
+  const state = { last_lines: kites, character: 'the big brother', character_says };
+  const [chance = 0] = await patiently(() => chances(ticket(), state, isTheTellers('your little brother')));
+  report.push(`- ${isTaken ? 'yes' : 'no'}: ${chance.toFixed(2)} ${character_says}`);
+}
+
 const middle = (all: number[]) => all.toSorted((a, b) => a - b)[Math.floor(all.length / 2)];
 for (const [what, all] of Object.entries(times))
   report.push(`\n${what}: ${middle(all)} ms, longest ${Math.max(...all)}`);
 writeFileSync(join(folder, 'talks.md'), report.join('\n'));
-console.log(report.slice(-32).join('\n'));
+console.log(report.slice(-42).join('\n'));

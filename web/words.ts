@@ -426,7 +426,10 @@ const hi = {
     send: 'परिवार को भेजिए',
     message: 'मेरी आवाज़ में एक कहानी सुनिए, और आप भी बताइए:',
     copied: 'लिंक कॉपी हो गया। अब परिवार को भेजिए।',
-    none: { what: 'अभी परिवार को कुछ नहीं भेजा।', now: 'कहानी सुनाइए, फिर “सिर्फ़ परिवार” चुनिए।' },
+    none: {
+      what: 'अभी परिवार को कुछ नहीं भेजा।',
+      now: 'कहानी सुनाइए और “सिर्फ़ परिवार” चुनिए। वे भी अपनी आवाज़ में जवाब दे सकते हैं।',
+    },
     newLink: 'नया लिंक',
     sureNew: {
       what: 'नया लिंक बनाएँ?',
@@ -813,7 +816,10 @@ const en: typeof hi = {
     send: 'Send to family',
     message: 'Hear me tell a story, then answer too:',
     copied: 'Link copied. Now send it to family.',
-    none: { what: 'Nothing sent to family yet.', now: 'Tell a story, then choose “Only family”.' },
+    none: {
+      what: 'Nothing sent to family yet.',
+      now: 'Tell a story and choose “Only family”. They can answer in their own voice.',
+    },
     newLink: 'New link',
     sureNew: {
       what: 'Make a new link?',

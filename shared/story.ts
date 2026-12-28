@@ -92,6 +92,8 @@ export type Guest = {
   voice: Both;
   /** For the model: who they are, and how they talk. */
   who: string;
+  /** Whose “I” the pages are, as they would say it, such as “your little brother”. Missing when it is theirs or nobody's. */
+  toldBy?: string;
   manner: string;
   /** Where they are in the book. Missing when they are in all of it. */
   chapters?: number[];

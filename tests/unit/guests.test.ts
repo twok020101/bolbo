@@ -32,6 +32,13 @@ describe.each(Object.keys(books))('%s', (path) => {
       expect([name.hi, name.en, voice.hi, voice.en].every(Boolean)).toBe(true);
     }
   });
+
+  it('says who tells the pages for everyone else in them', () => {
+    for (const { who, toldBy } of all) {
+      const isTold = /\btells all of this: /.test(who) && !/\b(?:You tell|He tells) all of this\b/.test(who);
+      expect(Boolean(toldBy), who).toBe(isTold || /tells her grandson/.test(who));
+    }
+  });
 });
 
 const alice = guests['../../stories/alice/guests.json']?.[0] as Guest;
@@ -60,6 +67,16 @@ describe('what someone from a book says', () => {
   it('hears last who they are, because somebody else may tell the pages', () => {
     const { said } = ask([them('Hello.'), me('Hello!')]);
     expect(said.indexOf('You are Alice, a girl of seven')).toBeGreaterThan(said.indexOf('Reader: Hello!'));
+  });
+
+  it('hears in front of every line who tells it, when that is somebody else', () => {
+    const elder = guests['../../stories/bade-bhai-sahab/guests.json']?.find(
+      ({ id }) => id === 'elder',
+    ) as Guest;
+    const read = 'He failed.\nI fly kites, and hide it from him.';
+    const { said } = whatTheySay({ guest: elder, title: '', read, talk: [], lang: 'en', isLast: false });
+    expect(said).toContain('your little brother says: He failed.\nyour little brother says: I fly kites');
+    expect(ask([]).said).not.toContain('says:');
   });
 
   it('asks a question only on some turns, and none at the end', () => {
