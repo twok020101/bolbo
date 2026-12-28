@@ -71,6 +71,8 @@ export const isItSo = {
   settled:
     'Is what the answer says settled in the lines: does somebody see it happen, find it out for certain, or admit it? A suspicion, a fear, a sign or a clue is not enough.',
   beside: 'Is the answer about another person, another case or another event than the question asks about?',
+  blames:
+    'Does the answer say or hint that a certain person did a crime or a secret deed, caused it or is behind it?',
 };
 /** What was said to a question, and how much of it is doubted. Without a line it was that the pages don't tell. */
 type Try = { hasLine: boolean; doubt: number };
@@ -105,9 +107,14 @@ const UNSETTLED = 0.28;
  * 0.76 at most.
  */
 const BESIDE = 0.9;
+/** Who did it has to be more settled than anything else: “his actions caused her death” had 0.42, long before the end. */
+const [BLAMED, PROVEN] = [0.5, 0.45];
 
 /** How much an answer is doubted, from 0 to 1, by what Prism said to the questions. */
-export function doubtAbout(says: string, [madeUp = 0, settled = 1, beside = 0]: number[]): number {
-  if (settled < UNSETTLED || beside > BESIDE) return 1;
+export function doubtAbout(
+  says: string,
+  [madeUp = 0, settled = 1, beside = 0, blames = 0]: number[],
+): number {
+  if (settled < (blames > BLAMED ? PROVEN : UNSETTLED) || beside > BESIDE) return 1;
   return isAboutTheReader(says) ? Math.max(madeUp, MIXED_UP) : madeUp;
 }

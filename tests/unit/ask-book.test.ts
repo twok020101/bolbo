@@ -102,6 +102,8 @@ it.each([
   ['who did it, before anybody knows', 'Dr. Roylott killed Julia.', [0.22, 0.16], 1],
   ['the same at the end of the story', 'Dr. Roylott killed Julia.', [0.22, 0.35], 0.22],
   ['the end of another case', 'McCarthy was acquitted.', [0.07, 0.73, 0.94], 1],
+  ['a hint at who did it', 'His actions caused her death.', [0.23, 0.42, 0.12, 0.9], 1],
+  ['who did it, once it is proven', 'Mr. John Clay is behind it.', [0.3, 0.59, 0.3, 0.9], 0.3],
   ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.85],
   ['anything while Prism can’t look', 'Bill is a lizard.', [], 0],
 ])('how much it doubts %s', (_, says, chances, doubt) => {
