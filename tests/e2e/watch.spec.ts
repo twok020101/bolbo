@@ -623,8 +623,10 @@ test.describe('an AI storyteller', () => {
         await route.continue();
       });
       await page.clock.install();
+      const asks = page.waitForRequest('**/voices/en');
       await open(page, `/t/${ids[0]}`, ids.slice(1));
       await lands(page, 'Kabir AI');
+      await asks;
       // Time stands still from here on: the voice is there, but the video hasn't started again yet.
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
       const arrives = page.waitForResponse('**/voices/en');
