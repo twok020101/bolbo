@@ -87,6 +87,12 @@ const hi = {
     startOver: 'शुरू से पढ़िए',
     /** For someone who comes from a video. */
     arrived: 'वीडियो की कहानी यहाँ तक थी।',
+    /** The same for a whole tale, which they can now read. */
+    toldThis: 'वीडियो में यही कहानी थी।',
+    /** For a book in another language. */
+    inOwnLang: 'हिन्दी में पढ़िए',
+    alsoInOwn: 'यह किताब हिन्दी में भी पढ़ सकते हैं।',
+    asItIs: 'ऐसे ही पढ़िए',
     yourPage: 'अपने पन्ने पर जाइए',
     goOn: 'आगे पढ़िए',
     /** For someone who comes back to a book on another day. */
@@ -310,6 +316,8 @@ const hi = {
   watch: {
     feed: 'सुनाई हुई कहानियाँ',
     next: 'फिर क्या हुआ?',
+    /** A whole tale was told. */
+    readStory: 'यह कहानी पढ़िए',
     /** Beside the feed on a laptop. */
     ways: { back: 'पिछला', on: 'अगला' },
     nextVideo: 'अगला वीडियो',
@@ -508,6 +516,10 @@ const en: typeof hi = {
     hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',
     arrived: 'The video told it up to here.',
+    toldThis: 'The video told this story.',
+    inOwnLang: 'Read it in English',
+    alsoInOwn: 'You can read this book in English too.',
+    asItIs: 'Read it as it is',
     yourPage: 'Go to your page',
     goOn: 'Read on',
     welcomeBack: 'You read up to here last time.',
@@ -713,7 +725,8 @@ const en: typeof hi = {
   },
   watch: {
     feed: 'Tellings',
-    next: 'Phir kya hua?',
+    next: 'What happened next?',
+    readStory: 'Read this story',
     ways: { back: 'Previous', on: 'Next' },
     nextVideo: 'Next video',
     nextIs: (name, book) => `Next: ${name}, ${book}`,

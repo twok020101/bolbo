@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Refusal, TellingView } from '../../shared/api.ts';
-import { type Book, nextSection } from '../../shared/book.ts';
+import { type Book, goesOn, storyStart } from '../../shared/book.ts';
 import { keptIn } from '../book/kept.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { Byline } from '../design/parts/byline.tsx';
@@ -31,8 +31,6 @@ type Props = {
   book: Book;
   lamp: Lamp;
   place: Place;
-  /** On a laptop they are reading the next part beside it, so it is quiet. */
-  quiet: boolean;
   /** It played to its end, or it plays again. */
   onHeard: (all: boolean) => void;
   /** What the next reel is, once we know. */
@@ -42,7 +40,7 @@ type Props = {
 };
 
 /** One telling in the feed. */
-export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, onNext }: Props) {
+export function TellingReel({ view, book, lamp, place, onHeard, after, onNext }: Props) {
   const lang = useLang();
   const say = words[lang];
   const { teller, mine } = view;
@@ -66,7 +64,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
     telling: voice.telling,
     subtitles,
     place,
-    quiet: quiet || voice.waits,
+    quiet: voice.waits,
     held,
     lamp,
     label: `${name}, ${what}`,
@@ -92,12 +90,14 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
 
   /** Where they are in this book, if they read it. */
   const page = keptIn(book.id).n;
-  const next = nextSection(book, part);
+  const next = goesOn(book, part);
+  /** A tale that ends here can be read from its beginning. */
+  const leadsTo = next ?? (book.tales && storyStart(book, part));
   // The page rises with its words already on it, and then the next screen has them in the same place.
   useEffect(() => {
-    if (sheet !== 'next' || !next) return;
+    if (sheet !== 'next' || !leadsTo) return;
     const risen = setTimeout(
-      () => go({ at: 'read', story: book.id, part: next.n, from: id }),
+      () => go({ at: 'read', story: book.id, part: leadsTo.n, from: id }),
       still() ? 0 : time.settle,
     );
     return () => clearTimeout(risen);
@@ -114,8 +114,8 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
     player.current?.play();
   };
   const onFold = () => {
-    if (!next) return onNext();
-    askNext(view);
+    if (!leadsTo) return onNext();
+    if (next) askNext(view);
     hold('next');
   };
   /** Brings this up on the page. The same button again puts it down. */
@@ -197,12 +197,12 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
       }
       fold={
         <Flap down onClick={onFold}>
-          {next ? say.watch.next : say.watch.nextVideo}
+          {next ? say.watch.next : leadsTo ? say.watch.readStory : say.watch.nextVideo}
         </Flap>
       }
     >
-      {sheet === 'next' && next ? (
-        <NextPage book={book} n={next.n} />
+      {sheet === 'next' && leadsTo ? (
+        <NextPage book={book} n={leadsTo.n} />
       ) : sheet === 'report' || sheet === 'remove' ? (
         <Sure
           what={say.watch.sure[sheet]}
@@ -238,7 +238,7 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
           view={view}
           book={book}
           after={after}
-          onNext={next && onNext}
+          onNext={leadsTo && onNext}
           onLanguage={view.readable ? open('language') : undefined}
           onFollow={mine ? undefined : onFollow}
           onAsk={setSheet}

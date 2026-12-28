@@ -1,23 +1,20 @@
 import type { ComponentChildren } from 'preact';
 import type { TellingView } from '../../shared/api.ts';
-import { type Book, chapterOf, nextSection } from '../../shared/book.ts';
+import { type Book, chapterOf, goesOn, storyStart } from '../../shared/book.ts';
 import { Flap } from '../design/parts/buttons.tsx';
 import { Cover } from '../design/parts/cover.tsx';
 import { OpenPage } from '../design/parts/laptop.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
-import { bookOf, isTellable, titleOf, useText } from '../stories.ts';
+import { bookOf, titleOf, useText } from '../stories.ts';
 import { askNext } from '../tellings.ts';
 import { words } from '../words.ts';
 
 type Props = {
   view: TellingView;
-  /** They opened the next part here. */
-  opened: boolean;
   /** The video has told all of its part. */
   heard: boolean;
-  onOpen: (id: string) => void;
   /** False at the end of the feed, which has its own fold. */
   fold: boolean;
 };
@@ -73,44 +70,36 @@ function Closed({ book, fold }: { book: Book; fold: boolean }) {
   );
 }
 
-function Open({ book, view, opened, heard, onOpen, fold }: Props & { book: Book }) {
+function Open({ book, view, heard, fold }: Props & { book: Book }) {
   const lang = useLang();
   const say = words[lang];
-  const { id, part: told } = view.telling;
-  const next = nextSection(book, told);
-  const n = opened && next ? next.n : told;
-  const text = useText(book, chapterOf(n), lang);
+  const { id, part } = view.telling;
+  const next = goesOn(book, part);
+  const start = storyStart(book, part);
+  const text = useText(book, chapterOf(part), lang);
 
-  const read = (part: number) => () => go({ at: 'read', story: book.id, part });
-  const [label, onFold] =
-    opened && isTellable(book, n)
-      ? [say.read.tellIt, () => go({ at: 'tell', story: book.id, part: n })]
-      : opened
-        ? [say.read.goOn, read(n)]
-        : next
-          ? [
-              say.watch.next,
-              () => {
-                askNext(view);
-                onOpen(id);
-              },
-            ]
-          : [say.read.startOver, read(book.sections[0]?.n ?? 1)];
-
-  const flap = fold && <Flap onClick={onFold}>{label}</Flap>;
-  if (!heard && !opened) {
+  const onFold = () => {
+    if (next) askNext(view);
+    go({ at: 'read', story: book.id, part: next?.n ?? start?.n ?? part, from: id });
+  };
+  const flap = fold && (
+    <Flap onClick={onFold}>
+      {next ? say.watch.next : book.tales ? say.watch.readStory : say.read.startOver}
+    </Flap>
+  );
+  if (!heard) {
     return (
       <OpenPage key={id} from="start" foot={flap}>
         <div class="closed">
           <Cover book={book} />
-          <p>{titleOf(book.id, told, lang)}</p>
+          <p>{titleOf(book.id, part, lang)}</p>
         </div>
       </OpenPage>
     );
   }
   return (
-    <OpenPage key={`${n}/${opened}`} from={opened ? 'start' : 'end'} focus={opened} foot={flap}>
-      {typeof text === 'object' && <Page book={book} n={n} lang={lang} text={text} />}
+    <OpenPage key={part} from="end" foot={flap}>
+      {typeof text === 'object' && <Page book={book} n={part} lang={lang} text={text} />}
     </OpenPage>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
-import { type Book, nextSection } from '../../shared/book.ts';
+import { type Book, goesOn, storyStart } from '../../shared/book.ts';
 import type { Telling } from '../../shared/telling.ts';
 import { api } from '../api.ts';
 import { keepScreenOn } from '../awake.ts';
@@ -80,7 +80,7 @@ function Parts({ book, views, first, onClose }: PartsProps) {
   const author = book.author[lang];
   const parts = views.map(({ telling }) => telling.part);
   const [part = 1] = parts.slice(at);
-  const next = nextSection(book, parts.at(-1) ?? 0);
+  const next = goesOn(book, parts.at(-1) ?? 0);
   const minutes = Math.round(views.reduce((secs, { telling }) => secs + telling.audio.secs, 0) / 60);
   const plays = step === 'plays';
 
@@ -113,7 +113,7 @@ function Parts({ book, views, first, onClose }: PartsProps) {
         ? [say.readPart, () => read(part)]
         : next
           ? [watch.next, () => read(next.n)]
-          : [say.read, () => read(book.sections[0]?.n)];
+          : [say.read, () => read(storyStart(book, part)?.n)];
 
   /** While it plays, a phone has room only for the parts. */
   const isQuiet = isOn && !wide;
