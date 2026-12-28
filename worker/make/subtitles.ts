@@ -12,12 +12,9 @@ import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { withQuotes } from './quotes.ts';
-import { between, splitSentences, spread, textOf } from './sentences.ts';
+import { between, CAPTION_WORDS, splitSentences, spread, textOf } from './sentences.ts';
 
 /** A telling's captions in another language. 105B translates them once, for everyone who watches it. */
-
-/** Long enough for nearly every sentence, and still close to the voice. */
-const MOST_WORDS = 24;
 
 /** Most people read one of these, so they are ready before anyone watches. */
 const AT_ONCE: Language[] = ['hi', 'en'];
@@ -79,7 +76,9 @@ export async function makeCommonSubtitles(env: Bindings, row: TellingRow): Promi
 const sentencesOf = ({ words, lines }: Telling): Word[][][] =>
   lines.map(({ from, to }) => {
     const spoken = words.slice(from, to + 1);
-    return splitSentences(spoken, MOST_WORDS).map((sentence) => spoken.slice(sentence.from, sentence.to + 1));
+    return splitSentences(spoken, CAPTION_WORDS).map((sentence) =>
+      spoken.slice(sentence.from, sentence.to + 1),
+    );
   });
 
 /** Not a voice that nobody understood, or a lone "…". */
