@@ -1,5 +1,5 @@
 import type { SoFarSaid } from '../../shared/api.ts';
-import { type Book, chapterOf, type Section, type Spot, sectionOf } from '../../shared/book.ts';
+import { type Book, chapterOf, type Section, type Spot, sectionOf, storyUntil } from '../../shared/book.ts';
 import type { Language } from '../../shared/languages.ts';
 import { paragraphsOf } from '../../shared/sections.ts';
 import { isUpload } from '../../shared/upload.ts';
@@ -49,10 +49,9 @@ async function readBefore(
   at: Spot,
   lang: Language,
 ): Promise<string[]> {
-  const end = book.sections.indexOf(here) + 1;
   const sections = await Promise.all(
-    book.sections
-      .slice(Math.max(0, end - SECTIONS), end)
+    storyUntil(book, here.n)
+      .slice(-SECTIONS)
       .map(({ n }) =>
         book.lang
           ? sectionText(env, me, book.id, n)
@@ -100,9 +99,10 @@ export async function soFar(
   const work = talkWork(env, me, book.id);
   if (!(await mayBeRetold(work, book, here))) return;
 
-  const first = book.sections[Math.max(0, book.sections.indexOf(here) + 1 - SECTIONS)];
+  const [first] = storyUntil(book, n).slice(-SECTIONS);
   const earlier = first && (await cueOf(env, book.id, first.n))?.soFar?.en;
-  const question = whatHappened(book.title.en, { earlier, read, last: read.slice(-LAST) }, lang);
+  const teller = book.chapters[chapterOf(n) - 1]?.teller;
+  const question = whatHappened(book.title.en, { earlier, read, last: read.slice(-LAST), teller }, lang);
   const { MEDIA } = env;
   const text = question.system + JSON.stringify(question.said);
   const name = `said-so-far-${lang}-${EDITION}-${await hashed(text)}` as const;

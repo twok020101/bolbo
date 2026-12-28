@@ -1,10 +1,10 @@
 // Asks the real Sarvam what happened in our books until some paragraph, the way the app does. Read the answers before a
-// change of the question goes live: they may tell nothing of what comes later. Less than Rs 2 for all.
+// change of the question goes live: they may tell nothing of what comes later. About Rs 3 for all.
 //   node --env-file=.env scripts/try-so-far.ts <folder> [alice-201-12]
 // A place is a book, a section and a paragraph of its chapter. <folder>/so-far.md has every answer by both models.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chapterOf, sectionsIn } from '../shared/book.ts';
+import { chapterOf, sectionsIn, storyUntil } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Part } from '../shared/story.ts';
@@ -28,6 +28,10 @@ const PLACES: [place: string, languages: Language[]][] = [
   ['alice-201-12', ['en', 'ta']],
   ['alice-701-10', ['en', 'mr']],
   ['sherlock-holmes-102-40', ['en', 'hi']],
+  ['sherlock-holmes-803-90', ['en', 'hi']],
+  ['sherlock-holmes-201-24', ['en', 'hi']],
+  ['hungry-stones-602-32', ['en', 'hi']],
+  ['nasha-102-20', ['hi', 'en']],
   ['time-machine-201-6', ['en', 'bn']],
   ['shatranj-ke-khiladi-102-40', ['hi', 'en']],
   ['kabuliwala-3-9', ['hi', 'en']],
@@ -40,21 +44,26 @@ const LAST = 700;
 /** As `worker/make/so-far.ts` reads it. */
 function readUntil(id: string, n: number, paragraph: number, lang: Language) {
   const book = readBook(id);
-  const end = book?.sections.findIndex((section) => section.n === n) ?? -1;
-  if (!book || end < 0) throw new Error(`There is no ${id} ${n}.`);
-  const paragraphs = book.sections.slice(Math.max(0, end + 1 - SECTIONS), end + 1).flatMap((section) => {
-    const all = book.lang
-      ? readBlocks(id, chapterOf(section.n))
-      : chapterOfPart(read<Part>(`../stories/${id}/part-${section.n}.json`), {}, lang === 'hi' ? 'hi' : 'en')
-          .blocks;
-    const next = sectionsIn(book, chapterOf(section.n)).find(({ n }) => n === section.n + 1);
-    const to = section.n === n ? paragraph : (next?.from[0] ?? all.length);
-    return all
-      .slice(section.from[0], to)
-      .map(({ t }) => t.replace(/\s+/g, ' ').trim())
-      .filter(Boolean);
-  });
-  return { title: book.title.en, text: paragraphs.join('\n').slice(-30_000) };
+  if (!book?.sections.some((section) => section.n === n)) throw new Error(`There is no ${id} ${n}.`);
+  const paragraphs = storyUntil(book, n)
+    .slice(-SECTIONS)
+    .flatMap((section) => {
+      const all = book.lang
+        ? readBlocks(id, chapterOf(section.n))
+        : chapterOfPart(
+            read<Part>(`../stories/${id}/part-${section.n}.json`),
+            {},
+            lang === 'hi' ? 'hi' : 'en',
+          ).blocks;
+      const next = sectionsIn(book, chapterOf(section.n)).find(({ n }) => n === section.n + 1);
+      const to = section.n === n ? paragraph : (next?.from[0] ?? all.length);
+      return all
+        .slice(section.from[0], to)
+        .map(({ t }) => t.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    });
+  const teller = book.chapters[chapterOf(n) - 1]?.teller;
+  return { title: book.title.en, text: paragraphs.join('\n').slice(-30_000), teller };
 }
 
 const report: string[] = [];
@@ -62,8 +71,8 @@ for (const [place, languages] of PLACES) {
   if (only.length && !only.includes(place)) continue;
   const [, id = '', n = '', paragraph = ''] = place.match(/^(.+)-(\d+)-(\d+)$/) ?? [];
   for (const lang of languages) {
-    const { title, text } = readUntil(id, Number(n), Number(paragraph), lang);
-    const question = whatHappened(title, { read: text, last: text.slice(-LAST) }, lang);
+    const { title, text, teller } = readUntil(id, Number(n), Number(paragraph), lang);
+    const question = whatHappened(title, { read: text, last: text.slice(-LAST), teller }, lang);
     report.push(`\n### ${place}, ${lang}, ${text.length} letters\n\nEnds with: …${text.slice(-250)}\n`);
     // One after the other, because the live app uses the same account.
     for (const model of MODELS) {

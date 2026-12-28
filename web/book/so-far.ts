@@ -1,4 +1,4 @@
-import { type Book, type Spot, sectionOf } from '../../shared/book.ts';
+import { type Book, type Spot, sectionOf, storyUntil } from '../../shared/book.ts';
 import { dayOf } from './day.ts';
 import { keptIn } from './kept.ts';
 
@@ -11,7 +11,7 @@ const LEAST_BLOCKS = 8;
 export function hasStoryBefore(book: Book, n: number, at: Spot): boolean {
   const here = sectionOf(book, n);
   if (!here || book.closed) return false;
-  const before = book.sections.slice(0, book.sections.indexOf(here));
+  const before = storyUntil(book, n).slice(0, -1);
   return (
     at[0] - here.from[0] >= LEAST_BLOCKS || before.reduce((sum, { words }) => sum + words, 0) >= LEAST_WORDS
   );

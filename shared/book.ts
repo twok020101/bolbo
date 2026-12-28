@@ -23,8 +23,11 @@ export type Book = {
   closed?: true;
 };
 
-/** Without a `title` it goes by its number. `hi` is what it is called in Hindi, where the book is in another language. */
-export type ChapterInfo = { title: string; hi?: string; words: number };
+/**
+ * Without a `title` it goes by its number. `hi` is what it is called in Hindi, where the book is in another language.
+ * `teller` is who says “I” in it, where that is someone in the story.
+ */
+export type ChapterInfo = { title: string; hi?: string; teller?: string; words: number };
 
 /**
  * What is read before it is someone's turn to tell. `n` is in addresses, and in the database as `part`. In a book it is
@@ -96,6 +99,10 @@ export function goesOn(book: Book, n: number): Section | undefined {
 /** Where the story that section `n` is in begins. */
 export const storyStart = (book: Book, n: number): Section | undefined =>
   book.sections.find((section) => isSameStory(book, n, section.n));
+
+/** What there is of the story that section `n` is in until there, with that section itself. */
+export const storyUntil = (book: Book, n: number): Section[] =>
+  book.sections.filter((section) => section.n <= n && isSameStory(book, n, section.n));
 
 const isSameStory = ({ tales }: Pick<Book, 'tales'>, a: number, b: number): boolean =>
   !tales || chapterOf(a) === chapterOf(b);

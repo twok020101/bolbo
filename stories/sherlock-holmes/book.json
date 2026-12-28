@@ -19,18 +19,58 @@
   },
   "tales": true,
   "chapters": [
-    { "title": "A Scandal in Bohemia", "hi": "बोहेमिया का राज़", "words": 8521 },
-    { "title": "The Red-Headed League", "hi": "लाल बालों वालों का संघ", "words": 9105 },
-    { "title": "A Case of Identity", "hi": "पहचान का मामला", "words": 6975 },
-    { "title": "The Boscombe Valley Mystery", "hi": "बॉसकॉम घाटी का रहस्य", "words": 9616 },
-    { "title": "The Five Orange Pips", "hi": "संतरे के पाँच बीज", "words": 7314 },
-    { "title": "The Man with the Twisted Lip", "hi": "टेढ़े होंठ वाला आदमी", "words": 9199 },
-    { "title": "The Adventure of the Blue Carbuncle", "hi": "नीले रत्न का मामला", "words": 7808 },
-    { "title": "The Adventure of the Speckled Band", "hi": "चित्तीदार पट्टी का मामला", "words": 9805 },
-    { "title": "The Adventure of the Engineer’s Thumb", "hi": "इंजीनियर के अँगूठे का मामला", "words": 8283 },
-    { "title": "The Adventure of the Noble Bachelor", "hi": "कुँवारे लॉर्ड का मामला", "words": 8102 },
-    { "title": "The Adventure of the Beryl Coronet", "hi": "बेरिल के मुकुट का मामला", "words": 9679 },
-    { "title": "The Adventure of the Copper Beeches", "hi": "कॉपर बीचेज़ का मामला", "words": 9944 }
+    { "title": "A Scandal in Bohemia", "hi": "बोहेमिया का राज़", "teller": "Dr. Watson", "words": 8521 },
+    { "title": "The Red-Headed League", "hi": "लाल बालों वालों का संघ", "teller": "Dr. Watson", "words": 9105 },
+    { "title": "A Case of Identity", "hi": "पहचान का मामला", "teller": "Dr. Watson", "words": 6975 },
+    {
+      "title": "The Boscombe Valley Mystery",
+      "hi": "बॉसकॉम घाटी का रहस्य",
+      "teller": "Dr. Watson",
+      "words": 9616
+    },
+    { "title": "The Five Orange Pips", "hi": "संतरे के पाँच बीज", "teller": "Dr. Watson", "words": 7314 },
+    {
+      "title": "The Man with the Twisted Lip",
+      "hi": "टेढ़े होंठ वाला आदमी",
+      "teller": "Dr. Watson",
+      "words": 9199
+    },
+    {
+      "title": "The Adventure of the Blue Carbuncle",
+      "hi": "नीले रत्न का मामला",
+      "teller": "Dr. Watson",
+      "words": 7808
+    },
+    {
+      "title": "The Adventure of the Speckled Band",
+      "hi": "चित्तीदार पट्टी का मामला",
+      "teller": "Dr. Watson",
+      "words": 9805
+    },
+    {
+      "title": "The Adventure of the Engineer’s Thumb",
+      "hi": "इंजीनियर के अँगूठे का मामला",
+      "teller": "Dr. Watson",
+      "words": 8283
+    },
+    {
+      "title": "The Adventure of the Noble Bachelor",
+      "hi": "कुँवारे लॉर्ड का मामला",
+      "teller": "Dr. Watson",
+      "words": 8102
+    },
+    {
+      "title": "The Adventure of the Beryl Coronet",
+      "hi": "बेरिल के मुकुट का मामला",
+      "teller": "Dr. Watson",
+      "words": 9679
+    },
+    {
+      "title": "The Adventure of the Copper Beeches",
+      "hi": "कॉपर बीचेज़ का मामला",
+      "teller": "Dr. Watson",
+      "words": 9944
+    }
   ],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 1394, "tellable": true },

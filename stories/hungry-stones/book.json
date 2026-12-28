@@ -19,12 +19,12 @@
   },
   "tales": true,
   "chapters": [
-    { "title": "The Hungry Stones", "hi": "भूखे पत्थर", "words": 4791 },
-    { "title": "Once There Was a King", "hi": "एक था राजा", "words": 2833 },
+    { "title": "The Hungry Stones", "hi": "भूखे पत्थर", "teller": "the tax collector", "words": 4791 },
+    { "title": "Once There Was a King", "hi": "एक था राजा", "teller": "the boy", "words": 2833 },
     { "title": "The Home-Coming", "hi": "घर वापसी", "words": 2452 },
     { "title": "My Lord, the Baby", "hi": "छोटे मालिक", "words": 2985 },
     { "title": "The Kingdom of Cards", "hi": "ताश के पत्तों का राज्य", "words": 3125 },
-    { "title": "The Cabuliwallah", "hi": "काबुलीवाला", "words": 3009 }
+    { "title": "The Cabuliwallah", "hi": "काबुलीवाला", "teller": "Mini’s father", "words": 3009 }
   ],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 952, "tellable": true },

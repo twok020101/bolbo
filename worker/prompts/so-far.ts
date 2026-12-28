@@ -39,24 +39,37 @@ export const isToldByI = (text: string): boolean => {
   return (told.match(I)?.length ?? 0) * LETTERS_AN_I > told.length;
 };
 
+type Read = { earlier?: string | undefined; read: string; last: string; teller?: string | undefined };
+
+function whoTells(teller: string | undefined, byI: boolean): string {
+  if (teller)
+    return `The “I” of the book is ${teller}. Tell it from outside: call them by that name, and never say “I”. Whatever \
+stands between quotation marks is said by whoever speaks there, about themselves.`;
+  return byI
+    ? 'Someone in the book tells the story as “I”. Tell it from their side, and say “I” for them as well.'
+    : 'Nobody in the book tells the story, so never say “I”.';
+}
+
 /**
  * `earlier` is what our own summary says of the time before `read`. The last lines stand by themselves at the end, or
- * the model stops somewhere in the middle.
+ * the model stops somewhere in the middle. `teller` is who says “I” there, if we know: with an “I” in the answer, the
+ * model gave Watson what others tell him about themselves.
  */
 export function whatHappened(
   title: string,
-  { earlier, read, last }: { earlier?: string | undefined; read: string; last: string },
+  { earlier, read, last, teller }: Read,
   lang: Language,
 ): Question<SoFar> {
   const { name } = LANGUAGES[lang];
-  const byI = isToldByI(read);
+  const byI = !teller && isToldByI(read);
   const sentence = z
     .string()
     .trim()
     .min(10)
     .max(MOST)
     .refine((text) => ENDS.test(text) && isWrittenIn(lang, text) && !NARRATOR.test(text))
-    .refine((text) => lang === 'en' || !ENGLISH.test(text));
+    .refine((text) => lang === 'en' || !ENGLISH.test(text))
+    .refine((text) => !teller || !text.match(I));
   return {
     system: `Someone reads the book “${title}” and has not opened it for some days. Below is what they have read. Remind \
 them of it as a good friend would who sits beside them, so that they can read on at once. Say it in four short \
@@ -66,7 +79,7 @@ sentences, each of 15 words at most:
 - line_3: what went wrong or changed in the last part of what they read.
 - line_4: how things stand in the last lines. Its first word is the word for “now”, and then comes the name of someone \
 and what that person does.
-${byI ? 'Someone in the book tells the story as “I”. Tell it from their side, and say “I” for them as well.' : 'Nobody in the book tells the story, so never say “I”.'} \
+${whoTells(teller, byI)} \
 Never say “you”.
 Be exact about who did what to whom. Leave out what you are not sure of, and everything small.
 Say only what stands below. You may know this book: never say or hint at what comes later, and never ask a question \
