@@ -47,7 +47,7 @@ import { useSendConsent } from '../design/parts/consent.tsx';
 import { ContentsSlip } from '../design/parts/contents.tsx';
 import { HintSlip, useHint } from '../design/parts/hint.tsx';
 import { LettersSlip, TranslateSlip } from '../design/parts/letters.tsx';
-import { ListenButton } from '../design/parts/listen.tsx';
+import { AskButton, ListenButton } from '../design/parts/listen.tsx';
 import { Foot, Pages, ReaderBar, type Slip } from '../design/parts/reader.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
@@ -56,6 +56,7 @@ import { loadBeside, minutesFor, textLang } from '../stories.ts';
 import type { Why } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 import { ArrivedSlip, wayFrom } from './arrived.tsx';
+import { AskBookSlip } from './ask-book.tsx';
 import { ChapterText } from './chapter-text.tsx';
 import { useListening } from './listen.ts';
 import { useOffer } from './offer.ts';
@@ -114,6 +115,8 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const [recap, setRecap] = useState<'offered' | Place | undefined>(() =>
     !from && isBack(book, part) ? 'offered' : undefined,
   );
+  /** They ask the book something. */
+  const [question, setQuestion] = useState<Place>();
   /** A new bookmark drops in. One that is there already just hangs. */
   const [isDropping, setDropping] = useState(false);
 
@@ -123,6 +126,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     setTaken(undefined);
     setWay(undefined);
     setRecap(undefined);
+    setQuestion(undefined);
     setDropping(false);
     if (!way) hint.done();
   };
@@ -156,6 +160,15 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             setRecap(place);
           })
       : undefined;
+
+  const askBook = () => {
+    if (!place || !leaf) return;
+    consent.first(() => {
+      voice.pause();
+      clear();
+      if (!question) setQuestion({ n: place.n, at: leaf.next });
+    });
+  };
 
   const tell = (n: number) =>
     consent.first(() => {
@@ -209,10 +222,11 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       setSlip(undefined);
       setWay(undefined);
       setRecap(undefined);
+      setQuestion(undefined);
       setTaken({ stretch: upTo(first, last), word: isSame(first, last) ? first : undefined, isDone });
     },
     onTap({ target, across, isMouse, word }) {
-      if (slip || taken || way || recap) return clear();
+      if (slip || taken || way || recap || question) return clear();
       hint.done();
       if (target.closest('.b-end button, a')) return;
       const by = across < EDGE ? -1 : across > 1 - EDGE ? 1 : undefined;
@@ -245,9 +259,10 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     l: () => (isListening ? voice.pause() : listen()),
     c: () => toggle('contents'),
     t: () => toggle('translate'),
+    a: askBook,
     ArrowRight: on,
     PageDown: on,
-    ' ': on,
+    ' ': question ? undefined : on, // there it is for the microphone
     ArrowLeft: back,
     PageUp: back,
     'Shift+ ': back,
@@ -340,7 +355,17 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             {typeof recap === 'object' && (
               <SoFarSlip book={book} {...recap} lang={isLanguage(lang) ? lang : own} onRead={clear} />
             )}
-            {hint.isOn && !way && !slip && !taken && <HintSlip onDone={hint.done} />}
+            {question && (
+              <AskBookSlip
+                book={book}
+                {...question}
+                blocks={blocks}
+                page={lang}
+                lang={isLanguage(lang) ? lang : own}
+                onRead={clear}
+              />
+            )}
+            {hint.isOn && !way && !slip && !taken && !question && <HintSlip onDone={hint.done} />}
             {taken?.isDone && (
               <WordCard
                 book={book}
@@ -395,6 +420,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             onPace={voice.nextPace}
           />
         )}
+        {place && <AskButton isOpen={question !== undefined} onClick={askBook} />}
       </Foot>
       {consent.sheet}
     </section>

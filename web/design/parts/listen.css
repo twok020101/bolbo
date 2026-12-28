@@ -7,7 +7,7 @@
   min-width: 0;
   margin-left: -12px;
 }
-.b-foot .b-listen button {
+:is(.b-foot .b-listen button, .b-foot .b-ask-button) {
   display: flex;
   flex: none;
   align-items: center;
@@ -60,19 +60,53 @@
 /* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
 @container (max-width: 899px) or (max-height: 440px) {
   .b-listen:has(.pace) {
-    flex: 0 1 auto;
+    flex: 1 1 0;
   }
   .b-listen:has(.pace) ~ [role="status"] {
     position: absolute;
     visibility: hidden;
   }
+  /* As wide on page 9 as on page 10. */
   .b-listen:has(.pace) ~ .page {
+    min-width: 3.6em;
+    text-align: right;
+  }
+}
+/* Two buttons and the number of the page fill the line of a small phone. What it says needed a third line, which made the
+   page smaller, which changed what it says, and so on. When something went wrong, it is more important than the rest. */
+@container (max-width: 360px) {
+  .b-ask-button ~ [role="status"]:not(:has(.again)) {
+    position: absolute;
+    visibility: hidden;
+  }
+  .b-listen:has(.pace) ~ .b-ask-button span,
+  .b-foot:has(.again) :is(.b-ask-button, .page) {
+    display: none;
+  }
+  .b-ask-button ~ .page {
     margin-left: auto;
   }
 }
-/* Large text: a name would lose all but its first letter. */
+/* Large text: a name would lose all but its first letter, and the two buttons take the whole line. */
 @container (max-width: 240px) {
   .b-listen .who {
+    display: none;
+  }
+  .b-foot:has(.b-ask-button) {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .b-foot:has(.b-ask-button) .b-listen {
+    flex: none;
+    margin-left: 0;
+  }
+  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-ask-button) {
+    gap: 4px;
+    padding-inline: 6px 8px;
+  }
+}
+@container (max-width: 190px) {
+  .b-ask-button span {
     display: none;
   }
 }

@@ -111,6 +111,12 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - It never says how long they were gone, and nobody is reminded to come back.
 - The words are `font-story` and stand there while the narrator reads them.
 
+## Ask the book
+- **Ask** stands beside Listen below every page, with its word. The slip leaves the top of the page in sight, because the question is about it.
+- Two people who spoke on the last pages can be asked about with one tap. The microphone is the large yellow button, and typing is one tap away.
+- The answer is in `font-story` and is read by the voice of the book. The writer's own line lies on white paper below, with the name of its chapter. In a language that they don't read, only the chapter is named.
+- When the pages don't tell yet, it says only that. No hint that there is something to come.
+
 ## What you remember
 - One button on the shelf, only on a day when something comes back. No number on it, no reminder and no streak: missing a day costs nothing.
 - Someone from the book asks as a friend would. They never say right or wrong. They tell it themselves, and the writer's sentence stands below in `font-story`.
