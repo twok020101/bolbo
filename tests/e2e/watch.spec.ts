@@ -177,7 +177,9 @@ test('after Follow, their next part is the first reel', async ({ page }) => {
 test('what they watched comes last the next time, and at its end they read who is next', async ({ page }) => {
   await open(page);
   await lands(page, 'Meera');
-  await expect(link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'))).toBeVisible({ timeout: 10_000 });
+  // The page under the reel is there from the start. Only at the end does it come up.
+  const next = link(page, say.nextIs('Rohan', 'Bade Bhai Sahab'));
+  await expect(next).toBeInViewport({ ratio: 1, timeout: 10_000 });
   await page.keyboard.press('ArrowDown');
   await lands(page, 'Rohan');
   const placeOf = async (id = '') =>
