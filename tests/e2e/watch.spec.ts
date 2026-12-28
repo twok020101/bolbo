@@ -630,7 +630,8 @@ test.describe('an AI storyteller', () => {
       await lands(page, 'Kabir AI');
       await asks;
       // Time stands still from here on: the voice is there, but the video hasn't started again yet.
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+      // On a busy computer those 50 ms can be over before the clock hears of them.
+      await expect(async () => page.clock.pauseAt(await page.evaluate(() => Date.now() + 50))).toPass();
       stopped.resolve();
       await arrived.promise;
       await page.waitForTimeout(200);
