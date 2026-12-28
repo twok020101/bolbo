@@ -33,6 +33,13 @@
 .b-byline small {
   font-size: inherit;
 }
+/* On one line, where that fits. */
+.b-byline .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
 /* Large text: every line counts, because the words on the video need their room too. */
 @container (max-width: 280px) {
   .b-byline {

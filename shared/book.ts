@@ -6,6 +6,8 @@ import type { Both } from './story.ts';
 export type Book = {
   id: string;
   title: Both;
+  /** For where a long title is in the way, such as on a video. */
+  short?: Both;
   author: Both;
   /** The language of the writer's own words. Missing when we have retold it, in Hindi and in English. */
   lang?: string;
@@ -21,8 +23,8 @@ export type Book = {
   closed?: true;
 };
 
-/** Without a `title` it goes by its number. */
-export type ChapterInfo = { title: string; words: number };
+/** Without a `title` it goes by its number. `hi` is what it is called in Hindi, where the book is in another language. */
+export type ChapterInfo = { title: string; hi?: string; words: number };
 
 /**
  * What is read before it is someone's turn to tell. `n` is in addresses, and in the database as `part`. In a book it is

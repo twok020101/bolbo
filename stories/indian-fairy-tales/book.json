@@ -18,15 +18,19 @@
   },
   "tales": true,
   "chapters": [
-    { "title": "How the Raja’s Son won the Princess Labam", "words": 3976 },
-    { "title": "The Lambikin", "words": 629 },
-    { "title": "Punchkin", "words": 4964 },
-    { "title": "The Broken Pot", "words": 351 },
-    { "title": "The Tiger, the Brahman, and the Jackal", "words": 857 },
-    { "title": "The Charmed Ring", "words": 2770 },
-    { "title": "A Lac of Rupees for a Bit of Advice", "words": 2427 },
-    { "title": "Why the Fish Laughed", "words": 2007 },
-    { "title": "How Sun, Moon, and Wind went out to Dinner", "words": 435 }
+    {
+      "title": "How the Raja’s Son won the Princess Labam",
+      "hi": "राजकुमार ने राजकुमारी लाबम को कैसे पाया",
+      "words": 3976
+    },
+    { "title": "The Lambikin", "hi": "नन्हा मेमना", "words": 629 },
+    { "title": "Punchkin", "hi": "पंचकिन", "words": 4964 },
+    { "title": "The Broken Pot", "hi": "टूटा हुआ घड़ा", "words": 351 },
+    { "title": "The Tiger, the Brahman, and the Jackal", "hi": "बाघ, ब्राह्मण और गीदड़", "words": 857 },
+    { "title": "The Charmed Ring", "hi": "जादुई अँगूठी", "words": 2770 },
+    { "title": "A Lac of Rupees for a Bit of Advice", "hi": "एक सलाह के एक लाख रुपये", "words": 2427 },
+    { "title": "Why the Fish Laughed", "hi": "मछली क्यों हँसी", "words": 2007 },
+    { "title": "How Sun, Moon, and Wind went out to Dinner", "hi": "सूरज, चाँद और हवा दावत में गए", "words": 435 }
   ],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 1104, "tellable": true },

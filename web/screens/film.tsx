@@ -285,9 +285,9 @@ function Part({ view, name, what, lamp, isHere, isOn, onPlay, onStop, onEnd }: P
       {isOn && (
         <Byline
           name={name}
+          ai={view.teller.ai && say.ai}
           what={what}
           notes={[
-            ...(view.teller.ai ? [say.ai] : []),
             ...(view.telling.audio.voice === 'bolbo' && !view.teller.ai ? [say.typed] : []),
             ...(subtitles ? [say.translated] : state ? [say[state]] : []),
           ]}

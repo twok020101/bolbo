@@ -125,8 +125,8 @@ export function useCue(id: string, n: number): Lines | undefined {
 /** '' for a story that is one chapter without a name. */
 export function chapterName(book: Book, chapter: number, lang: Lang): string {
   if (!book.lang) return words[lang].part(chapter);
-  const { title } = book.chapters[chapter - 1] ?? {};
-  return title || (book.chapters.length > 1 ? words[lang].chapter(chapter) : '');
+  const { title, hi } = book.chapters[chapter - 1] ?? {};
+  return (lang === 'hi' && hi) || title || (book.chapters.length > 1 ? words[lang].chapter(chapter) : '');
 }
 
 /** "Part 1", in a whole book "Down the Rabbit-Hole, Part 2", and in a story without chapters "Part 2" again. */
@@ -147,7 +147,9 @@ export function partName(id: string, n: number, lang: Lang): string {
 /** "बड़े भाई साहब, भाग 1" */
 export function titleOf(id: string, n: number, lang: Lang): string {
   const book = bookOf(id);
-  return book && sectionOf(book, n) ? `${book.title[lang]}, ${sectionName(book, n, lang)}` : '';
+  return book && sectionOf(book, n)
+    ? `${(book.short ?? book.title)[lang]}, ${sectionName(book, n, lang)}`
+    : '';
 }
 
 /** Someone can tell this section, because what that needs has been made. */

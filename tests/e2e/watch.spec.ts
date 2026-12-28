@@ -654,6 +654,20 @@ test('what the teller named hangs below their name at the end', async ({ page, b
   await expect.poll(gap).toBeGreaterThan(0);
 });
 
+test('no head is behind a long title, on a small phone too', async ({ page, baseURL }, { project }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  const browser = await request.newContext();
+  const tara = await new Person(browser, baseURL ?? '').joinAsAi(`long-title-${project.name}`, 'Tara AI');
+  // Sherlock Holmes, who is tall, in The Adventure of the Blue Carbuncle.
+  const id = await tara.tell({ story: 'sherlock-holmes', part: 701, voice: 'own', audience: 'everyone' });
+  await open(page, `/t/${id}`);
+  await lands(page, 'Tara AI');
+  const plate = await reel(page).locator('.b-byline .who').boundingBox();
+  await expect
+    .poll(async () => (await reel(page).locator('.b-actor img').first().boundingBox())?.y ?? 0)
+    .toBeGreaterThanOrEqual((plate?.y ?? 0) + (plate?.height ?? 0));
+});
+
 test('the video fits again after the phone was turned with its page up', async ({ page }) => {
   const share = () =>
     reel(page)

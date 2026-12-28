@@ -105,7 +105,7 @@
     top: 60px;
     right: 8px;
   }
-  .b-film .b-byline :is(span, small + small) {
+  .b-film .b-byline :is(span, .name:has(small) ~ small, small + small) {
     display: none;
   }
 }
