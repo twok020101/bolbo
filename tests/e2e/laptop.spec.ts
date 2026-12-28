@@ -3,7 +3,7 @@ import { words } from '../../web/words.ts';
 import { makeEpub } from './made-up-book.ts';
 import { speaking } from './made-up-voice.ts';
 import { Person } from './person.ts';
-import { expect, type Page, test } from './test.ts';
+import { expect, type Locator, type Page, test } from './test.ts';
 
 /** What a laptop has and a phone doesn't: room beside things, a keyboard, and files to drop. The feed is in watch.spec.ts. */
 
@@ -73,6 +73,28 @@ for (const [width, height] of [
 test('the open book on the shelf shows the words where they stopped', async ({ page }) => {
   await open(page, '/books');
   await expect(page.locator('.b-now .peek')).toContainText('five years older than me');
+});
+
+test('bringing a book is beside the other books, with and without films above them', async ({ page }) => {
+  const teller = { id: crypto.randomUUID(), name: 'Zoya' };
+  let films = [{ teller, story: 'alice', parts: [101, 102] }];
+  await page.route('**/api/feed/films', (route) => route.fulfill({ json: films }));
+  const rowOf = async (what: Locator) => {
+    const box = await what.boundingBox();
+    return box ? [box.y, box.y + box.height] : [];
+  };
+  const isBeside = async () => {
+    const [top = 0, bottom = 0] = await rowOf(page.getByRole('heading', { name: shelf.more }));
+    const [from = 0, to = 0] = await rowOf(button(page, shelf.bring));
+    return from < bottom && top < to;
+  };
+  await open(page, '/books');
+  await expect(page.getByRole('heading', { name: words.en.film.shelf })).toBeVisible();
+  await expect.poll(isBeside).toBe(true);
+  films = [];
+  await page.reload();
+  await expect(page.getByRole('heading', { name: words.en.film.shelf })).toBeHidden();
+  await expect.poll(isBeside).toBe(true);
 });
 
 test('a book from the computer can be dropped on the shelf', async ({ page }) => {
