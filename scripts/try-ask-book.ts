@@ -1,5 +1,5 @@
 // Asks the real Sarvam about our books, the way the app does, with questions that readers could have. Read the answers
-// before a change of the question goes live: they may tell nothing of what comes later. Less than Rs 7 for all.
+// before a change of the question goes live: they may tell nothing of what comes later. About Rs 10 for all.
 //   node --env-file=.env scripts/try-ask-book.ts <folder> [alice-701] [voices]
 // <folder>/answers.md has what was found and every answer by both models, short.md only what readers hear. With `voices` each question is said by a
 // Sarvam voice first, and Dictate writes it down. What a book is about is kept in the folder, and paid for once.
