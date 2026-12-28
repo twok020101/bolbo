@@ -16,7 +16,7 @@
       "en": "The whole story, from Wikisource"
     }
   },
-  "chapters": [{ "title": "", "teller": "the little brother", "words": 3534 }],
+  "chapters": [{ "title": "", "words": 3534 }],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 1023, "tellable": true },
     { "n": 102, "from": [7, 0], "words": 1203, "tellable": true },

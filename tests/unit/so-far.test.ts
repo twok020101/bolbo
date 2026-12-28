@@ -1,44 +1,60 @@
 import { expect, it } from 'vitest';
 import { type Book, storyUntil } from '../../shared/book.ts';
-import { LANGUAGES } from '../../shared/languages.ts';
+import type { Language } from '../../shared/languages.ts';
 import { hasStoryBefore } from '../../web/book/so-far.ts';
-import { inOneText, isToldByI, whatHappened } from '../../worker/prompts/so-far.ts';
+import { isSurelyRight, isToldByI, lastFew, pagesOf, whatMattered } from '../../worker/prompts/so-far.ts';
 
-it('asks in the language of the page, and only about what was read', () => {
-  const { system, said, answer } = whatHappened('Alice', { read: 'I fell.', last: 'I fell.' }, 'hi');
-  expect(system).toContain(LANGUAGES.hi.name);
-  expect(said).toEqual({ 'what they read': 'I fell.', 'the last lines': 'I fell.' });
-  const hindi = {
-    line_1: 'मैं और भाई साहब साथ रहते थे।',
-    line_2: 'भाई साहब फ़ेल हुए और मैं पास हो गया।',
-    line_3: 'मैं एक पतंग के पीछे भागा।',
-    line_4: 'अब अब भाई साहब ने मेरा हाथ पकड़ लिया है।',
-  };
-  expect(answer.safeParse(hindi).success).toBe(true);
-  expect(inOneText(hindi)).toMatch(/भागा। अब भाई साहब ने मेरा हाथ पकड़ लिया है।$/);
-  const isRefused = (line_3: string) => !answer.safeParse({ ...hindi, line_3 }).success;
-  expect(isRefused('I ran after a kite with the other boys.')).toBe(true);
-  expect(isRefused('भाई साहब फ़ेल हुए और narrator पास हो गया।')).toBe(true);
-  expect(answer.safeParse({ ...hindi, line_1: 'वे हरदम पढ़ते थे और मैं खेलता था।' }).success).toBe(false);
-  expect(isRefused('फिर एक कबूतर ने उसे')).toBe(true);
+const answers = (lang: Language, read: string, answer: object) =>
+  whatMattered('A book', { lines: [read], before: [] }, lang).answer.safeParse({ line: 1, ...answer })
+    .success;
+
+it('takes one sentence, in the language of the page, that begins with who does it', () => {
+  const read = 'भाई साहब फ़ेल हुए और छोटा भाई पास हो गया।';
+  const isGood = (says: string, lang: Language = 'hi') => answers(lang, read, { says });
+  expect(isGood('भाई साहब फ़ेल हुए और छोटा भाई पास हो गया।')).toBe(true);
+  expect(isGood('भाई साहब फ़ेल हुए और छोटा भाई')).toBe(false);
+  expect(isGood('The big brother failed again.')).toBe(false);
+  expect(isGood('भाई साहब फ़ेल हुए और narrator पास हो गया।')).toBe(false);
+  expect(isGood('वे हरदम पढ़ते थे और छोटा भाई खेलता था।')).toBe(false);
+  expect(isGood('The big brother failed again.', 'en')).toBe(true);
+  expect(isGood('He failed again, and his brother passed.', 'en')).toBe(false);
+  expect(answers('en', read, { line: 2, says: 'The big brother failed again.' })).toBe(false);
 });
 
-it('calls whoever tells the book by name, if we know them', () => {
-  const read = 'I had called upon my friend. “I live with my stepfather,” said Miss Stoner.';
-  const { system, answer } = whatHappened(
-    'Sherlock Holmes',
-    { read, last: read, teller: 'Dr. Watson' },
-    'en',
+it('says “I” only in a book where someone says it', () => {
+  const says = 'I ran after a kite with the other boys.';
+  expect(answers('en', 'I saw a kite, and I ran after it.', { says })).toBe(true);
+  expect(answers('en', '“I saw a kite,” said the boy, and he ran after it.', { says })).toBe(false);
+});
+
+it('asks about each section by itself, with the lines before it', () => {
+  const long = (word: string) => Array.from({ length: 30 }, (_, i) => `${word} ${i} ${'x'.repeat(500)}`);
+  const [first, second, ...more] = pagesOf([long('a'), long('b'), ['Too short.']]);
+  expect(more).toEqual([]);
+  expect(first?.before).toEqual([]);
+  expect(first?.lines.at(-1)).toMatch(/^a 29 /);
+  expect(first?.lines.join('').length).toBeLessThanOrEqual(12_000);
+  expect(second?.before.map((line) => line.slice(0, 4))).toEqual(['a 27', 'a 28', 'a 29']);
+});
+
+it('is only heard when Prism has no doubt', () => {
+  expect(isSurelyRight([0.03, 0.05, 0.97, 0.9])).toBe(true);
+  expect(isSurelyRight([0.7, 0.18, 0.63, 0.1])).toBe(false);
+  expect(isSurelyRight([])).toBe(false);
+});
+
+it('never begins in our own words with someone who has no name', () => {
+  const told = (...lines: string[]) => lines.map((en) => ({ en, hi: '' }));
+  const five = told(
+    'Two bulls live with Jhuri.',
+    'They ran home once.',
+    'A girl set them free.',
+    'They broke a wall.',
+    'Now they are to be sold.',
   );
-  expect(system).toContain('The “I” of the book is Dr. Watson.');
-  const told = {
-    line_1: 'Dr. Watson visited Sherlock Holmes one morning.',
-    line_2: 'Miss Stoner asked Holmes for help.',
-    line_3: 'She has heard a whistle at night.',
-    line_4: 'Now Holmes looks at the room.',
-  };
-  expect(answer.safeParse(told).success).toBe(true);
-  expect(answer.safeParse({ ...told, line_3: 'Then I heard a whistle at night.' }).success).toBe(false);
+  expect(lastFew(five).map(({ en }) => en)[0]).toBe('A girl set them free.');
+  expect(lastFew(five.slice(0, 4)).map(({ en }) => en)[0]).toBe('Two bulls live with Jhuri.');
+  expect(lastFew([])).toEqual([]);
 });
 
 it('knows whether someone in the book tells the story', () => {
@@ -63,4 +79,6 @@ it('begins with the story they are in, where a book has many', () => {
   expect(numbers({ ...book, tales: true }, 202)).toEqual([201, 202]);
   expect(hasStoryBefore(book, 201, [0, 0])).toBe(true);
   expect(hasStoryBefore({ ...book, tales: true }, 201, [0, 0])).toBe(false);
+  // The page after their first section.
+  expect(hasStoryBefore({ ...book, tales: true }, 201, [40, 0.5])).toBe(true);
 });

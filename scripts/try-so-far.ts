@@ -1,17 +1,17 @@
-// Asks the real Sarvam what happened in our books until some paragraph, the way the app does. Read the answers before a
-// change of the question goes live: they may tell nothing of what comes later. About Rs 3 for all.
+// Asks the real Sarvam what mattered in the last sections until some paragraph, the way the app does in a book that
+// someone brought. Our own books stand in for one: for them the app has our own words, which are put before the answers.
+// Read the answers before a change of the question goes live. About Rs 3 for all.
 //   node --env-file=.env scripts/try-so-far.ts <folder> [alice-201-12]
 // A place is a book, a section and a paragraph of its chapter. <folder>/so-far.md has every answer by both models.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterOf, sectionsIn, storyUntil } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
-import { chapterOfPart } from '../shared/retold.ts';
-import type { Part } from '../shared/story.ts';
-import { ask, MODELS } from '../worker/paid/sarvam.ts';
+import type { Cue } from '../shared/story.ts';
+import { ask, chances, MODELS } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
 import { spoken } from '../worker/prompts/recall.ts';
-import { inOneText, whatHappened } from '../worker/prompts/so-far.ts';
+import { isItRight, isSurelyRight, lastFew, pagesOf, whatMattered } from '../worker/prompts/so-far.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -24,67 +24,71 @@ mkdirSync(folder, { recursive: true });
 const ticket = (): Ticket => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal.timeout(60_000) });
 
 const PLACES: [place: string, languages: Language[]][] = [
-  ['alice-102-11', ['en', 'hi']],
-  ['alice-201-12', ['en', 'ta']],
-  ['alice-701-10', ['en', 'mr']],
-  ['sherlock-holmes-102-40', ['en', 'hi']],
-  ['sherlock-holmes-803-90', ['en', 'hi']],
-  ['sherlock-holmes-201-24', ['en', 'hi']],
-  ['hungry-stones-602-32', ['en', 'hi']],
-  ['nasha-102-20', ['hi', 'en']],
-  ['time-machine-201-6', ['en', 'bn']],
-  ['shatranj-ke-khiladi-102-40', ['hi', 'en']],
-  ['kabuliwala-3-9', ['hi', 'en']],
-  ['bade-bhai-sahab-3-6', ['hi', 'en']],
+  ['alice-301-14', ['en', 'hi']],
+  ['sherlock-holmes-805-185', ['en', 'hi']],
+  ['sherlock-holmes-203-90', ['en', 'ta']],
+  ['hungry-stones-603-45', ['en', 'bn']],
+  ['jungle-book-105-90', ['en', 'hi']],
+  ['time-machine-301-8', ['en', 'mr']],
+  ['nasha-104-50', ['hi', 'en']],
+  ['shatranj-ke-khiladi-104-85', ['hi', 'en']],
+  ['bade-bhai-sahab-original-103-15', ['hi', 'en']],
 ];
 
-const SECTIONS = 6;
-const LAST = 700;
+const SECTIONS = 4;
 
 /** As `worker/make/so-far.ts` reads it. */
-function readUntil(id: string, n: number, paragraph: number, lang: Language) {
+function readUntil(id: string, n: number, paragraph: number) {
   const book = readBook(id);
   if (!book?.sections.some((section) => section.n === n)) throw new Error(`There is no ${id} ${n}.`);
-  const paragraphs = storyUntil(book, n)
-    .slice(-SECTIONS)
-    .flatMap((section) => {
-      const all = book.lang
-        ? readBlocks(id, chapterOf(section.n))
-        : chapterOfPart(
-            read<Part>(`../stories/${id}/part-${section.n}.json`),
-            {},
-            lang === 'hi' ? 'hi' : 'en',
-          ).blocks;
-      const next = sectionsIn(book, chapterOf(section.n)).find(({ n }) => n === section.n + 1);
-      const to = section.n === n ? paragraph : (next?.from[0] ?? all.length);
-      return all
-        .slice(section.from[0], to)
-        .map(({ t }) => t.replace(/\s+/g, ' ').trim())
-        .filter(Boolean);
-    });
-  const teller = book.chapters[chapterOf(n) - 1]?.teller;
-  return { title: book.title.en, text: paragraphs.join('\n').slice(-30_000), teller };
+  const story = storyUntil(book, n);
+  const sections = story.slice(-SECTIONS).map((section) => {
+    const all = readBlocks(id, chapterOf(section.n));
+    const next = sectionsIn(book, chapterOf(section.n)).find(({ n }) => n === section.n + 1);
+    const end = next?.from[0] ?? all.length;
+    return all
+      .slice(section.from[0], section.n === n ? Math.min(paragraph, end) : end)
+      .map(({ t }) => t.replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+  });
+  const ours = story
+    .slice(0, -1)
+    .flatMap((section) => read<Cue>(`../stories/${id}/cue-${section.n}.json`).soFar ?? []);
+  return { title: book.title.en, sections, ours: lastFew(ours) };
 }
 
 const report: string[] = [];
+const note = (line: string) => report.push(line);
 for (const [place, languages] of PLACES) {
   if (only.length && !only.includes(place)) continue;
   const [, id = '', n = '', paragraph = ''] = place.match(/^(.+)-(\d+)-(\d+)$/) ?? [];
+  const { title, sections, ours } = readUntil(id, Number(n), Number(paragraph));
   for (const lang of languages) {
-    const { title, text, teller } = readUntil(id, Number(n), Number(paragraph), lang);
-    const question = whatHappened(title, { read: text, last: text.slice(-LAST), teller }, lang);
-    report.push(`\n### ${place}, ${lang}, ${text.length} letters\n\nEnds with: …${text.slice(-250)}\n`);
-    // One after the other, because the live app uses the same account.
-    for (const model of MODELS) {
-      const start = Date.now();
-      try {
-        const told = await patiently(() => ask(ticket(), model, question));
-        report.push(`- **${model}**, ${Date.now() - start} ms: ${spoken(inOneText(told))}`);
-      } catch (error) {
-        if (!(error instanceof Refused)) throw error;
-        report.push(`- **${model}**: refused, ${error.message}`);
+    note(`\n### ${place}, ${lang}\n\nOur own words: ${ours.map(({ en }) => en).join(' ')}\n`);
+    const heard: string[] = [];
+    for (const [i, pages] of pagesOf(sections).entries()) {
+      const question = whatMattered(title, pages, lang);
+      let isHeard = false;
+      const models = lang === 'en' || lang === 'hi' ? MODELS : MODELS.toReversed();
+      // One after the other, because the live app uses the same account.
+      for (const model of models) {
+        try {
+          const { line, says } = await patiently(() => ask(ticket(), model, question));
+          const state = { lines: [...pages.before, ...pages.lines].join('\n'), sentence: says };
+          const found = await patiently(() => chances(ticket(), state, isItRight));
+          const isRight = isSurelyRight(found);
+          if (isRight && !isHeard) heard.push(spoken(says));
+          isHeard ||= isRight;
+          const numbers = Object.keys(isItRight).map((name, i) => `${name} ${found[i]?.toFixed(2)}`);
+          note(`- ${i + 1}, **${model}**, ${numbers.join(', ')}${isRight ? '' : ', OUT'}: ${spoken(says)}`);
+          note(`  - line ${line}: ${pages.lines[line - 1]?.slice(0, 400)}`);
+        } catch (error) {
+          if (!(error instanceof Refused)) throw error;
+          note(`- ${i + 1}, **${model}**: refused, ${error.message}`);
+        }
       }
     }
+    note(`\n**They hear:** ${heard.join(' ') || 'nothing'}`);
     console.log(place, lang);
     writeFileSync(join(folder, 'so-far.md'), report.join('\n'));
   }

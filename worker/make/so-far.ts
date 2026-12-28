@@ -1,6 +1,15 @@
 import type { SoFarSaid } from '../../shared/api.ts';
-import { type Book, chapterOf, type Section, type Spot, sectionOf, storyUntil } from '../../shared/book.ts';
+import {
+  type Book,
+  chapterOf,
+  type Section,
+  type Spot,
+  sectionOf,
+  sentencesOf,
+  storyUntil,
+} from '../../shared/book.ts';
 import type { Language } from '../../shared/languages.ts';
+import { blockOf } from '../../shared/retold.ts';
 import { paragraphsOf } from '../../shared/sections.ts';
 import { isUpload } from '../../shared/upload.ts';
 import type { Bindings, Person } from '../env.ts';
@@ -9,65 +18,28 @@ import { hashed } from '../hash.ts';
 import { type BookWork, priceFor } from '../paid/index.ts';
 import { MODELS } from '../paid/sarvam.ts';
 import { spoken } from '../prompts/recall.ts';
-import { inOneText, type SoFar, whatHappened } from '../prompts/so-far.ts';
-import { Refused } from '../refused.ts';
+import { isItRight, isSurelyRight, lastFew, type Pages, pagesOf, whatMattered } from '../prompts/so-far.ts';
+import { orNull, Refused } from '../refused.ts';
 import { cueOf, loadChapter } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { inOwnLetters } from './letters.ts';
-import { talkWork, voiceOf } from './meet.ts';
+import { asksPrism, talkWork, voiceOf } from './meet.ts';
 import { voiceFor } from './narrator.ts';
 import { canBeTold } from './prepare.ts';
 import { withQuotes } from './quotes.ts';
 import { retoldText, sectionText } from './section.ts';
 import { askAbout, check, kindOf, startOf } from './tellable.ts';
+import { translateSection } from './translate.ts';
 
 /**
  * The story so far, for someone who comes back to a book. Only from what stands before their page, so it can't give
- * anything away. Everyone who stopped at the same paragraph gets the same.
+ * anything away. Everyone who stopped at the same place gets the same.
  */
 
-/** Tried on both: 105B mixed up fewer people in English and Hindi. The one for talks wrote better in the others. */
-const tellersIn = (lang: Language) => (lang === 'en' || lang === 'hi' ? MODELS : MODELS.toReversed());
-
 /** Raised when the question changes. */
-const EDITION = 1;
-/** So many sections, with the one they are in. What was read long before that comes from our own summary. */
-const SECTIONS = 6;
-/** In letters. What was read last matters most. */
-const MOST_READ = 30_000;
-/** The last lines, in letters. */
-const LAST = 700;
-/** With fewer letters than this there is nothing to tell yet. */
-const LEAST = 200;
-
-/** The paragraphs before `at`, as someone reads them who has the page in `lang`. */
-async function readBefore(
-  env: Bindings,
-  me: string,
-  book: Book,
-  here: Section,
-  at: Spot,
-  lang: Language,
-): Promise<string[]> {
-  const sections = await Promise.all(
-    storyUntil(book, here.n)
-      .slice(-SECTIONS)
-      .map(({ n }) =>
-        book.lang
-          ? sectionText(env, me, book.id, n)
-          : retoldText(env, me, book.id, n, lang === 'hi' ? 'hi' : 'en'),
-      ),
-  );
-  return sections
-    .flatMap((section) => {
-      if (!section) return [];
-      return section.n === here.n
-        ? section.blocks.slice(0, Math.max(0, at[0] - section.from[0]))
-        : section.blocks;
-    })
-    .map((sentences) => sentences.join('').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-}
+const EDITION = 2;
+/** So many sections of a book that someone brought, the one they are in as well, each in one sentence. */
+const SECTIONS = 4;
 
 /** Not a holy text, which is only read. Our own shelf has none. */
 export async function mayBeRetold(work: BookWork, book: Book, here: Section): Promise<boolean> {
@@ -82,6 +54,106 @@ export async function mayBeRetold(work: BookWork, book: Book, here: Section): Pr
   return canBeTold(sorted) && !checked.holy;
 }
 
+/**
+ * What people wrote about the last sections they finished, and checked. 105B only translates it. Undefined in a book that
+ * someone brought, and in the first section of a story.
+ */
+async function inOurWords(
+  work: BookWork,
+  book: Book,
+  finished: Section[],
+  lang: Language,
+): Promise<string | undefined> {
+  const cues = await Promise.all(finished.map(({ n }) => cueOf(work.env, book.id, n)));
+  const ours = lastFew(cues.flatMap((cue) => cue?.soFar ?? []));
+  if (!ours.length) return;
+  if (lang === 'hi' || lang === 'en') return ours.map((told) => told[lang]).join(' ');
+  const blocks = ours.map(({ en }) => sentencesOf(blockOf(en, 'en')));
+  const n = finished.at(-1)?.n ?? 0;
+  const said = await translateSection(work, { book, n, from: [0, 0], blocks }, lang);
+  if (said.left.length) throw new Refused('failed', 'not all of it was translated');
+  return said.blocks.flat().join(' ');
+}
+
+/** The sections of this story that they have read to the end. On the page after a section that is this one as well. */
+async function finishedBefore(
+  env: Bindings,
+  me: Person,
+  book: Book,
+  here: Section,
+  at: Spot,
+  lang: Language,
+): Promise<Section[]> {
+  const text = book.lang
+    ? await sectionText(env, me.id, book.id, here.n)
+    : await retoldText(env, me.id, book.id, here.n, lang === 'hi' ? 'hi' : 'en');
+  const isOver = text && at[0] - text.from[0] >= text.blocks.length;
+  return storyUntil(book, here.n).filter(({ n }) => n < here.n || isOver);
+}
+
+/** The paragraphs before `at` of the last sections, each section by itself. */
+async function readBefore(
+  env: Bindings,
+  me: Person,
+  book: Book,
+  here: Section,
+  at: Spot,
+): Promise<string[][]> {
+  const sections = await Promise.all(
+    storyUntil(book, here.n)
+      .slice(-SECTIONS)
+      .map(({ n }) => sectionText(env, me.id, book.id, n)),
+  );
+  return sections
+    .flatMap((section) => section ?? [])
+    .map(({ n, from, blocks }) =>
+      (n === here.n ? blocks.slice(0, Math.max(0, at[0] - from[0])) : blocks)
+        .map((sentences) => sentences.join('').replace(/\s+/g, ' ').trim())
+        .filter(Boolean),
+    );
+}
+
+/** Tried on both: 105B mixed up fewer people in English and Hindi. The one for talks wrote better in the others. */
+const tellersIn = (lang: Language) => (lang === 'en' || lang === 'hi' ? MODELS : MODELS.toReversed());
+
+/** What mattered in a few pages, if Prism finds right what one of the models says. */
+async function momentOf(
+  work: BookWork,
+  step: string,
+  book: Book,
+  pages: Pages,
+  lang: Language,
+): Promise<string | undefined> {
+  const question = whatMattered(book.title.en, pages, lang);
+  const price = priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens);
+  for (const model of tellersIn(lang)) {
+    const found = await askInTurn(
+      work,
+      step,
+      question,
+      async () => null,
+      async (moment) => moment,
+      price,
+      [model],
+    ).catch(orNull);
+    if (!found) continue;
+    const state = { lines: [...pages.before, ...pages.lines].join('\n'), sentence: found.says };
+    const numbers = await asksPrism(work, `${step}:${model}:right`, state, isItRight);
+    if (numbers && isSurelyRight(numbers)) return inOwnLetters(lang, spoken(found.says));
+  }
+}
+
+/** The last sections of a book that someone brought. Refuses when nothing right was said of any. */
+async function inItsWords(work: BookWork, book: Book, read: string[][], lang: Language): Promise<string> {
+  const turn = `so-far-${crypto.randomUUID()}`;
+  const moments = await Promise.all(
+    pagesOf(read).map((pages, i) => momentOf(work, `${turn}:${i}`, book, pages, lang)),
+  );
+  const said = moments.filter((moment) => moment !== undefined);
+  if (!said.length) throw new Refused('failed', 'nothing right was said');
+  return said.join(' ');
+}
+
 /** Undefined where there is nothing to tell: at the beginning, and in a holy text, which is only read. */
 export async function soFar(
   env: Bindings,
@@ -93,41 +165,31 @@ export async function soFar(
 ): Promise<SoFarSaid | undefined> {
   const here = sectionOf(book, n);
   if (!here) return;
-  const paragraphs = await readBefore(env, me.id, book, here, at, lang);
-  const read = paragraphs.join('\n').slice(-MOST_READ);
-  if (read.length < LEAST) return;
   const work = talkWork(env, me, book.id);
-  if (!(await mayBeRetold(work, book, here))) return;
+  if (!isUpload(book.id)) {
+    const says = await inOurWords(work, book, await finishedBefore(env, me, book, here, at, lang), lang);
+    return says ? aloud(work, book, says, lang) : undefined;
+  }
+  const read = await readBefore(env, me, book, here, at);
+  if (!pagesOf(read).length || !(await mayBeRetold(work, book, here))) return;
+  const name = `said-so-far-${lang}-${EDITION}-${await hashed(JSON.stringify(read))}` as const;
+  const before = (await readBookFile(env.MEDIA, book.id, name)) as SoFarSaid | null;
+  const { says } = before ?? {
+    says: withQuotes(await inItsWords(work, book, read, lang)),
+  };
+  if (!before) await saveBookFile(env.MEDIA, book.id, name, { says, lang });
+  return aloud(work, book, says, lang);
+}
 
-  const [first] = storyUntil(book, n).slice(-SECTIONS);
-  const earlier = first && (await cueOf(env, book.id, first.n))?.soFar?.en;
-  const teller = book.chapters[chapterOf(n) - 1]?.teller;
-  const question = whatHappened(book.title.en, { earlier, read, last: read.slice(-LAST), teller }, lang);
-  const { MEDIA } = env;
-  const text = question.system + JSON.stringify(question.said);
-  const name = `said-so-far-${lang}-${EDITION}-${await hashed(text)}` as const;
-  const aloud = `${name}-aloud` as const;
-  const before = (await readBookFile(MEDIA, book.id, aloud)) as SoFarSaid | null;
-  if (before) return before;
-
-  const told = await askInTurn(
-    work,
-    name,
-    question,
-    async () => (await readBookFile(MEDIA, book.id, name)) as SoFar | null,
-    async (answer) => (await saveBookFile(MEDIA, book.id, name, answer)) as SoFar,
-    priceFor(text.length, question.tokens),
-    tellersIn(lang),
-  );
-  const says = withQuotes(inOwnLetters(lang, spoken(inOneText(told))));
+/** Without its sound when the voice fails. Then the next one who asks gets it. */
+async function aloud(work: BookWork, book: Book, says: string, lang: Language): Promise<SoFarSaid> {
+  const { MEDIA } = work.env;
   const speaker = voiceFor(book.id, lang);
-  const sound = await voiceOf(
-    work,
-    `so-far-${crypto.randomUUID()}`,
-    { voice: { hi: speaker, en: speaker } },
-    says,
-    lang,
-  );
+  const name = `said-so-far-${lang}-${EDITION}-${await hashed(speaker + says)}-aloud` as const;
+  const before = (await readBookFile(MEDIA, book.id, name)) as SoFarSaid | null;
+  if (before) return before;
+  const step = `so-far-${crypto.randomUUID()}`;
+  const sound = await voiceOf(work, step, { voice: { hi: speaker, en: speaker } }, says, lang);
   if (!sound) return { says, lang };
-  return (await saveBookFile(MEDIA, book.id, aloud, { says, lang, sound })) as SoFarSaid;
+  return (await saveBookFile(MEDIA, book.id, name, { says, lang, sound })) as SoFarSaid;
 }

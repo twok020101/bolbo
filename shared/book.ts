@@ -23,11 +23,8 @@ export type Book = {
   closed?: true;
 };
 
-/**
- * Without a `title` it goes by its number. `hi` is what it is called in Hindi, where the book is in another language.
- * `teller` is who says “I” in it, where that is someone in the story.
- */
-export type ChapterInfo = { title: string; hi?: string; teller?: string; words: number };
+/** Without a `title` it goes by its number. `hi` is what it is called in Hindi, where the book is in another language. */
+export type ChapterInfo = { title: string; hi?: string; words: number };
 
 /**
  * What is read before it is someone's turn to tell. `n` is in addresses, and in the database as `part`. In a book it is

@@ -16,7 +16,7 @@
       "en": "The whole story, from Wikisource"
     }
   },
-  "chapters": [{ "title": "", "teller": "Bir", "words": 2676 }],
+  "chapters": [{ "title": "", "words": 2676 }],
   "sections": [
     { "n": 101, "from": [0, 0], "words": 526, "tellable": true },
     { "n": 102, "from": [7, 0], "words": 748, "tellable": true },
