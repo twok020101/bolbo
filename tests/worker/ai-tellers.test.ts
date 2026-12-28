@@ -9,6 +9,7 @@ import { mp3Seconds } from '../../worker/mp3.ts';
 import { trouble } from '../../worker/paid/fake.ts';
 import { silence } from '../silence.ts';
 import { Browser, filesOf, person, told } from './helpers.ts';
+import { spent } from './teller.ts';
 
 const headers = { 'x-admin-key': 'test-admin' };
 const become = (browser: Browser, ai: string, name: string) =>
@@ -83,6 +84,17 @@ describe('an AI storyteller in another language', () => {
       const reply = await viewer.send('GET', `/api/media/${id}/voice-${lang}`);
       expect(mp3Seconds(new Uint8Array(await reply.arrayBuffer()))).toBeCloseTo(secs, 0);
     }
+  });
+
+  it('is paid for by what was said, and once more where it had to be faster', async () => {
+    const used = () => spent('sarvam:voices');
+    const id = await posted();
+    const before = await used();
+    expect(await new Browser().status('POST', `/api/tellings/${id}/voices/en`)).toBe(204);
+    const { words } = await new Browser().read<Subtitles>(`/api/tellings/${id}/subtitles/en`);
+    const once = textOf(words).length / 4;
+    expect((await used()) - before).toBeGreaterThanOrEqual(Math.floor(once));
+    expect((await used()) - before).toBeLessThan(once * 2);
   });
 
   it('is not something that a person who typed can have', async () => {

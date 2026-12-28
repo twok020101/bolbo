@@ -72,6 +72,7 @@ export async function makeVoice(env: Bindings, row: TellingRow, lang: Language):
       // What an AI storyteller says too slowly is said once more. A copied voice may need three tries, and Saaras listens
       // to each, for a quarter of the price.
       price: priceOfVoice(letters, speaker ? 2 : 4),
+      counts: true,
       saved: async () => (await env.MEDIA.head(folder(row.id) + file)) && true,
       run: async (ticket) => {
         const say = speaker ? sayAs(ticket, speaker) : await sayLike(ticket, env, telling);

@@ -174,16 +174,16 @@ flowchart LR
 
 **Must work before the link is shared**
 
-1. **Spending.** The Worker reserves the cost in D1 before every paid call. 300 calls at once never went past the limit **[tested]**.
+1. **Spending.** The Worker reserves the cost in D1 before every paid call. 300 calls at once never went past the limit **[tested]**. A voice may have to be said again, so more is reserved for it than most need. What it didn't need goes back once it is made.
 
    | Pot | Per day | In total |
    | --- | --- | --- |
    | Our own testing | | Rs 150 |
    | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
    | Everyone else's tellings | Rs 50 | Rs 300 |
-   | Pages and videos in another language, and what words mean | Rs 20 | Rs 100 |
+   | Pages and videos in another language, and what words mean | Rs 60 | Rs 200 |
    | Uploaded books | Rs 20 | Rs 100 |
-   | Videos that speak another language, about Rs 2 to 5 each | Rs 200 | Rs 450 |
+   | Videos that speak another language, about Rs 2 to 5 each | Rs 400 | Rs 900 |
    | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 150 | Rs 400 |
    | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
    | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
