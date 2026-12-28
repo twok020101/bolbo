@@ -31,6 +31,7 @@ import type { App } from '../env.ts';
 import { removeAll, writeOnce } from '../files.ts';
 import { json, known, refuse } from '../guard.ts';
 import { castFor } from '../make/cast.ts';
+import { correctPiece, correctTelling } from '../make/correct.ts';
 import { lookOf } from '../make/look.ts';
 import { matchScenes, wordsOf } from '../make/scenes.ts';
 import { textOf } from '../make/sentences.ts';
@@ -144,6 +145,28 @@ make.put('/tellings/:id/pieces/:n', mine, async (c) => {
   // An MP3 is a little longer than the sound in it.
   const { mp3, secs } = await readMp3(c, PIECE_BYTES, PIECE + 1);
   return c.json(await hear(work, { n, at, secs, mp3 }));
+});
+
+/** `mine` comes first: it finds the telling. */
+const byAi = createMiddleware<App>(async (c, next) => (c.var.me?.ai ? next() : refuse(c, 'gone')));
+
+const Words = z.object({
+  words: z
+    .array(z.object({ w: z.string().trim().min(1).max(80), s: Time, e: Time }))
+    .min(1)
+    .max(1000),
+});
+
+make.put('/tellings/:id/pieces/:n/words', mine, byAi, json(Words), async (c) => {
+  const n = PieceAddress.shape.n.safeParse(c.req.param('n'));
+  if (!n.success) return refuse(c, 'bad');
+  await correctPiece(c.env, c.req.param('id'), n.data, c.req.valid('json').words);
+  return c.body(null, 204);
+});
+
+make.put('/tellings/:id/words', mine, byAi, json(Words), async (c) => {
+  await correctTelling(c.env, c.var.work.telling, c.req.valid('json').words);
+  return c.body(null, 204);
 });
 
 make.put('/tellings/:id/voice', mine, async (c) => {

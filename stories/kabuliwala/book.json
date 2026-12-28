@@ -34,19 +34,19 @@
       "n": 1,
       "from": [0, 0],
       "words": 223,
-      "tellable": false
+      "tellable": true
     },
     {
       "n": 2,
       "from": [0, 0],
       "words": 236,
-      "tellable": false
+      "tellable": true
     },
     {
       "n": 3,
       "from": [0, 0],
       "words": 235,
-      "tellable": false
+      "tellable": true
     }
   ]
 }

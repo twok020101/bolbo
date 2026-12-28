@@ -12,6 +12,7 @@ import { transcribe } from '../worker/paid/sarvam.ts';
 import { asJson, send, type Ticket } from '../worker/paid/ticket.ts';
 import { keyOf, resultsIn } from './looks.ts';
 import { likeness, type Script, type Teller, withoutMarks } from './tellers.ts';
+import type { SpokenLine } from './true-words.ts';
 
 const FLASH = 'bulbul:v4-flash';
 /** Another voice model of Sarvam's can be named in front of the command. Not in .env, which is uploaded. All but Flash act what the marks say. */
@@ -126,6 +127,8 @@ const encoders = async () => {
 export type Recording = {
   pieces: { at: number; mp3: Blob }[];
   answer: { at: number; mp3: Blob };
+  /** Everything that is said in it, the answer too. */
+  lines: SpokenLine[];
   voice: Blob;
   secs: number;
   loud: string;
@@ -162,18 +165,23 @@ export function newVoice(folder: string) {
       mp3.add(sound);
       return mp3.end();
     };
-    const sayAll = async (said: string[], what: string) => {
+    const spoken: SpokenLine[] = [];
+    /** `at` is where it starts in the recording. */
+    const sayAll = async (said: string[], what: string, at: number) => {
       const sounds: Sound[] = [];
       for (const [i, line] of said.entries()) {
         if (i) sounds.push(silence(BREATH));
-        sounds.push(await sayWell(`${name}-${what}${i + 1}`, line, teller, encode));
+        const from = at + sounds.reduce((sum, sound) => sum + secondsOf(sound), 0);
+        const sound = await sayWell(`${name}-${what}${i + 1}`, line, teller, encode);
+        spoken.push({ text: withoutMarks(line), from, to: from + secondsOf(sound) });
+        sounds.push(sound);
       }
       const sound = joined(sounds);
       evenOut(sound);
       return sound;
     };
-    const telling = joined([await sayAll(lines, ''), silence(TURN)]);
-    const answered = await sayAll(answer, 'answer');
+    const telling = joined([await sayAll(lines, '', 0), silence(TURN)]);
+    const answered = await sayAll(answer, 'answer', secondsOf(telling));
     const [told, replied] = [secondsOf(telling), secondsOf(answered)];
     if (told > TALK_IN_ALL || replied > ANSWER_IN_ALL) {
       throw new Error(
@@ -193,6 +201,7 @@ export function newVoice(folder: string) {
     return {
       pieces,
       answer: { at: told, mp3: encode(answered) },
+      lines: spoken,
       voice: file.end(),
       secs: secondsOf(whole),
       loud: digits.read(),

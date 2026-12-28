@@ -611,6 +611,32 @@ test.describe('an AI storyteller', () => {
     await choose(page, 'বাংলা');
     await expect(reel(page).locator('.b-watch')).toHaveAttribute('data-page', 'edge');
   });
+
+  for (const button of [say.language, say.more])
+    test(`opens what “${button}” shows in the very moment that its voice arrives`, async ({ page }) => {
+      const stopped = Promise.withResolvers<void>();
+      const arrived = Promise.withResolvers<void>();
+      await page.route('**/voices/en', async (route) => {
+        const voice = await route.fetch();
+        await stopped.promise;
+        await route.fulfill({ response: voice });
+        arrived.resolve();
+      });
+      await page.clock.install();
+      const asks = page.waitForRequest('**/voices/en');
+      await open(page, `/t/${ids[0]}`, ids.slice(1));
+      await lands(page, 'Kabir AI');
+      await asks;
+      // Time stands still from here on: the voice is there, but the video hasn't started again yet.
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+      stopped.resolve();
+      await arrived.promise;
+      await page.waitForTimeout(200);
+      await link(page, button).click();
+      await page.clock.resume();
+      await page.waitForTimeout(1000);
+      await expect(link(page, button)).toHaveAttribute('aria-expanded', 'true');
+    });
 });
 
 test('what the teller named hangs below their name at the end', async ({ page, baseURL }, { project }) => {

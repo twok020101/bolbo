@@ -1,13 +1,13 @@
 import { env } from 'cloudflare:workers';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Feed, Me, PersonPage, TellingView } from '../../shared/api.ts';
-import { LIKENESS } from '../../shared/consent.ts';
+import type { Feed, Heard, Me, PersonPage, TellingView } from '../../shared/api.ts';
+import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import { spread } from '../../worker/make/sentences.ts';
 import { mp3Seconds } from '../../worker/mp3.ts';
 import { trouble } from '../../worker/paid/fake.ts';
 import { silence } from '../silence.ts';
-import { Browser, person, told } from './helpers.ts';
+import { Browser, filesOf, person, told } from './helpers.ts';
 
 const headers = { 'x-admin-key': 'test-admin' };
 const become = (browser: Browser, ai: string, name: string) =>
@@ -88,5 +88,79 @@ describe('an AI storyteller in another language', () => {
     const meera = await person('मीरा');
     const id = await told(meera, { audience: 'everyone', said, audio: { secs, voice: 'bolbo' } });
     expect(await allow(meera, id)).toBe(400);
+  });
+});
+
+describe('the words of a script', () => {
+  const said = {
+    words: [
+      ...spread('ek ladka tha', 0, 3),
+      ...spread('uski patang udi', 4, 7),
+      ...spread('meri patang', 8, 10),
+    ],
+    lines: [
+      { from: 0, to: 2, scene: 'book' },
+      { from: 3, to: 5, scene: 'field' },
+      { from: 6, to: 7, scene: 'answer' },
+    ],
+  };
+  const right = [
+    ...spread('एक लड़का था।', 0, 3),
+    ...spread('उसकी लाल पतंग उड़ी!', 4, 7),
+    ...spread('मेरी पतंग।', 8, 10),
+  ];
+  const correct = (browser: Browser, id: string, words = right) =>
+    browser.status('PUT', `/api/tellings/${id}/words`, { json: { words } });
+  const asAi = async () => {
+    const zoya = new Browser();
+    await become(zoya, 'zoya', 'ज़ोया');
+    zoya.id = (await meOf(zoya)).id;
+    return zoya;
+  };
+
+  it('replace what was heard, for the same scenes, and what was made from that is made again', async () => {
+    const zoya = await asAi();
+    const id = await told(zoya, { audience: 'everyone', said });
+    const english = `/api/tellings/${id}/subtitles/en`;
+    const before = await (await zoya.send('POST', english)).json();
+
+    expect(await correct(zoya, id)).toBe(204);
+    const { telling } = await zoya.read<TellingView>(`/api/tellings/${id}`);
+    expect(telling.words.map(({ w }) => w)).toEqual(right.map(({ w }) => w));
+    expect(telling.lines).toEqual([
+      { from: 0, to: 2, scene: 'book' },
+      { from: 3, to: 6, scene: 'field' },
+      { from: 7, to: 8, scene: 'answer' },
+    ]);
+    expect((await filesOf(id)).filter((name) => name.includes('subtitles'))).toEqual([]);
+    // On the same day too.
+    const after = await zoya.send('POST', english);
+    expect(after.status).toBe(200);
+    expect(await after.json()).not.toEqual(before);
+  });
+
+  it('are there before the scenes are matched', async () => {
+    const zoya = await asAi();
+    const id = crypto.randomUUID();
+    const start = { id, story: 'bade-bhai-sahab', part: 1, consent: CONSENT };
+    await zoya.send('POST', '/api/tellings', { json: start });
+    const piece = `/api/tellings/${id}/pieces/0`;
+    expect(await zoya.status('PUT', `${piece}/words`, { json: { words: right } })).toBe(404);
+    const sound = { body: silence(10), headers: { 'content-type': 'audio/mpeg' } };
+    const heard: Heard = await (await zoya.send('PUT', `${piece}?at=0`, sound)).json();
+    expect(await zoya.status('PUT', `${piece}/words`, { json: { words: right } })).toBe(204);
+    const saved: Heard = await (await zoya.send('PUT', `${piece}?at=0`, sound)).json();
+    expect(saved).toEqual({ ...heard, words: right });
+  });
+
+  it('are nothing that a person can send, or that leaves a scene without words', async () => {
+    const meera = await person('मीरा');
+    const hers = await told(meera, { audience: 'everyone', said });
+    expect(await correct(meera, hers)).toBe(404);
+    const zoya = await asAi();
+    expect(await correct(zoya, hers)).toBe(404);
+    const id = await told(zoya, { audience: 'everyone', said });
+    expect(await correct(zoya, id, right.slice(0, 2))).toBe(400);
+    expect((await zoya.read<TellingView>(`/api/tellings/${id}`)).telling.words).toEqual(said.words);
   });
 });

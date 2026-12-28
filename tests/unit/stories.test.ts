@@ -10,6 +10,8 @@ const parts = import.meta.glob<Part>('../../stories/*/part-*.json', { eager: tru
 const stages = import.meta.glob<Stage>('../../stories/*/stage-*.json', { eager: true, import: 'default' });
 /** Only the names are used, so no picture is loaded. */
 const pictures = import.meta.glob('../../stories/*/pictures/*');
+/** Things that every book can use. */
+const things = import.meta.glob('../../web/stage/puppets/thing-*.svg');
 
 const langs: Lang[] = ['hi', 'en'];
 const at = (id: string, file: string) => `../../stories/${id}/${file}`;
@@ -108,7 +110,9 @@ describe.each(everyPart)('$id part $n', ({ id, n, tellable, part }) => {
     const casts = [...Object.values(stage.scenes), stage.answer];
     expect(casts.filter((cast) => cast.length === 0)).toEqual([]);
     const named = [...casts.flat().map((actor) => actor.picture), stage.hint, ...Object.values(stage.art)];
-    expect(named.filter((name) => !(at(id, `pictures/${name}.webp`) in pictures))).toEqual([]);
+    const isDrawn = (name: string) =>
+      at(id, `pictures/${name}.webp`) in pictures || `../../web/stage/puppets/${name}.svg` in things;
+    expect(named.filter((name) => !isDrawn(name))).toEqual([]);
   });
 });
 
@@ -150,6 +154,31 @@ const saidLoosely: Record<string, [said: string, scene: string][]> = {
     ['he hugs him, both have tears', 'soft'],
     ['tabhi upar se ek kati patang guzri', 'cutkite'],
     ['bhaiya uchhle, dor pakdi aur hostel ki taraf bhaage', 'run'],
+  ],
+  'kabuliwala 1': [
+    ['ek chhoti ladki thi mini, woh chup hi nahi hoti thi', 'window'],
+    ['उसने खिड़की से आवाज़ लगाई, काबुलीवाला', 'window'],
+    ['usko laga jhole mein bachche band hain toh darr ke chhup gayi', 'hiding'],
+    ['phir dono dost ban gaye, woh usko badam aur kishmish deta tha', 'bench'],
+    ['she asked what is in your bag and he said an elephant', 'elephant'],
+    ['वो बोला मैं तो ससुर को मुक्का मारूँगा', 'elephant'],
+    ['ek din police rahmat ko pakad ke le gayi', 'arrest'],
+  ],
+  'kabuliwala 2': [
+    ['padosi ne shawl liya aur jhooth bol diya, toh ladai ho gayi', 'street'],
+    ['रहमत कई साल जेल में रहा और सब उसे भूल गए', 'years'],
+    ['phir mini ki shaadi ka din aaya', 'wedding'],
+    ['her father said we are busy, come another day', 'refused'],
+    ['woh angoor aur badam lekar wapas aaya', 'refused'],
+    ['फिर उसने जेब से एक मैला काग़ज़ निकाला', 'paper'],
+  ],
+  'kabuliwala 3': [
+    ['us kagaz pe ek chhote haath ki chhaap thi', 'handprint'],
+    ['बरसों से वो उसे सीने से लगाकर रखता था', 'carried'],
+    ['mini laal saree mein dulhan ban ke aayi aur sharma gayi', 'bride'],
+    ['रहमत साँस लेकर ज़मीन पर बैठ गया', 'floor'],
+    ['mini ke papa ne usko paise diye, ghar jao apni beti ke paas', 'home'],
+    ['no lights and no band, but the wedding was brighter', 'home'],
   ],
 };
 

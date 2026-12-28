@@ -6,6 +6,8 @@ export type Sentence = Stretch & { text: string };
 
 /** Saaras often writes several things that happen as one sentence. In a longer stretch, a change of scene would be lost. */
 const ONE_SCENE = 10;
+/** Of a caption in another language: long enough for nearly every sentence, and still close to the voice. */
+export const CAPTION_WORDS = 24;
 /** Seconds of quiet that end a sentence when there is no full stop. */
 const PAUSE = 0.7;
 const ENDS_SENTENCE = /[.?!।॥…]["'”’)]*$/;

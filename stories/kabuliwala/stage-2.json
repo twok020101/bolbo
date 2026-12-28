@@ -1,0 +1,448 @@
+{
+  "scenes": {
+    "street": [
+      {
+        "id": "policeman",
+        "picture": "policeman-stand",
+        "x": 0,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 3
+          }
+        ],
+        "idle": ["look", "nod"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 32,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "by": 0.4,
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["ग़ुस्स", "गुस्स", "चिल्ला", "angry", "anger", "shout", "gussa", "রাগ", "চিৎকার"],
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "on": ["हँस", "हंस", "laugh", "hans", "hasn", "হাস", "হেস"],
+            "by": 5.4
+          }
+        ],
+        "idle": ["nod", "look", "lean"]
+      },
+      {
+        "id": "mini",
+        "picture": "mini-stand",
+        "x": 74,
+        "y": 18,
+        "h": 43,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": [
+          "मिनी",
+          "mini",
+          "बिटिया",
+          "little",
+          "छोटी",
+          "মিনি",
+          "খুকি",
+          "आवाज़",
+          "आवाज",
+          "voice",
+          "calls",
+          "calling",
+          "awaaz",
+          "awaz",
+          "গলা"
+        ],
+        "by": 3.6,
+        "acts": [
+          {
+            "move": "hop",
+            "by": 5.2
+          }
+        ],
+        "idle": ["hop", "nod", "look"]
+      }
+    ],
+    "years": [
+      {
+        "id": "door",
+        "picture": "thing-locked-door",
+        "x": 61,
+        "y": 18,
+        "h": 31,
+        "enter": "drop",
+        "on": ["जेल", "jail", "prison", "জেল"],
+        "by": 1.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 4.0
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-low",
+        "x": 4,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "press",
+        "acts": [
+          {
+            "move": "droop",
+            "by": 2.2
+          },
+          {
+            "move": "sob",
+            "on": ["भूल", "forg", "bhool", "bhul", "ভুল"],
+            "by": 6
+          }
+        ],
+        "idle": ["droop", "nod", "look"]
+      },
+      {
+        "id": "clock",
+        "picture": "thing-clock",
+        "x": 38,
+        "top": 12,
+        "h": 15,
+        "enter": "hang",
+        "on": ["साल", "बरस", "year", "saal", "baras", "বছর"],
+        "by": 3.2,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.800000000000001
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ],
+    "wedding": [
+      {
+        "id": "father",
+        "picture": "father-stand",
+        "x": 3,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "look",
+            "by": 2
+          },
+          {
+            "move": "lean",
+            "on": ["पहचान", "know", "recogni", "pehchan", "pahchan", "চিন"],
+            "by": 6
+          }
+        ],
+        "idle": ["nod", "look", "lean"]
+      },
+      {
+        "id": "shehnai",
+        "picture": "thing-shehnai",
+        "x": 33,
+        "top": 12,
+        "h": 15,
+        "enter": "drift",
+        "on": ["शहनाई", "शादी", "pipes", "music", "shehnai", "shaadi", "shadi", "wedding", "সানাই", "বিয়ে"],
+        "by": 1.6,
+        "acts": [
+          {
+            "move": "flutter",
+            "by": 4.2
+          }
+        ],
+        "idle": ["flutter", "wag"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 64,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": ["आदमी", "रहमत", "man", "rahmat", "rehmat", "aadmi", "admi", "লোক", "রহমত"],
+        "by": 4,
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["मुस्कुरा", "मुस्करा", "smil", "muskura"],
+            "by": 6
+          }
+        ],
+        "idle": ["look", "nod", "lean"]
+      }
+    ],
+    "refused": [
+      {
+        "id": "father",
+        "picture": "father-act",
+        "x": 1,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "wag",
+            "on": ["नहीं", "काम", "busy", "not", "another", "nahi", "nahin", "kaam"],
+            "by": 2
+          }
+        ],
+        "idle": ["wag", "nod", "look"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "by": 0.6,
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["नहीं", "not", "nahi", "nahin"],
+            "by": 3
+          },
+          {
+            "move": "lean",
+            "on": ["पल", "moment", "pal"],
+            "by": 6
+          }
+        ],
+        "idle": ["look", "nod", "droop"]
+      },
+      {
+        "id": "nuts",
+        "picture": "thing-almond",
+        "x": 38,
+        "y": 18,
+        "h": 12,
+        "enter": "drop",
+        "on": [
+          "बादाम",
+          "किशमिश",
+          "मेवे",
+          "अंगूर",
+          "almond",
+          "raisin",
+          "nut",
+          "grape",
+          "badam",
+          "kishmish",
+          "mewe",
+          "angoor",
+          "angur",
+          "বাদাম",
+          "কিশমিশ",
+          "আঙুর",
+          "মেওয়া"
+        ],
+        "by": 5,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 7.6
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "money",
+        "picture": "thing-coin",
+        "x": 42,
+        "top": 14,
+        "h": 11,
+        "enter": "drift",
+        "on": ["पैसे", "नोट", "money", "note", "paise", "rupee", "rupay", "টাকা", "নোট"],
+        "by": 8,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 10.6
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ],
+    "paper": [
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 6,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "on": ["जेब", "कुरत", "robe", "pocket", "jeb", "kurt", "জামা"],
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5.4
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "paper",
+        "picture": "thing-paper",
+        "x": 46,
+        "y": 18,
+        "h": 28,
+        "enter": "drop",
+        "on": [
+          "काग़ज़",
+          "कागज",
+          "paper",
+          "kagaz",
+          "kaagaz",
+          "kagaj",
+          "কাগজ",
+          "मैला",
+          "मैले",
+          "dirty",
+          "maila",
+          "ময়লা"
+        ],
+        "by": 2.8,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.4
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "rahmat",
+      "picture": "rahmat-now-stand",
+      "x": 61,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["रहमत", "काबुली", "rahmat", "kabuli", "rehmat", "রহমত", "কাবুলি"],
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod", "lean"]
+    },
+    {
+      "id": "mini",
+      "picture": "mini-stand",
+      "x": 72,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["मिनी", "mini", "बिटिया", "little", "छोटी", "মিনি", "খুকি"],
+      "acts": [
+        {
+          "move": "hop",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "hop", "nod"]
+    },
+    {
+      "id": "father",
+      "picture": "father-stand",
+      "x": 66,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["पिता", "पापा", "father", "papa", "pita", "dad", "বাবা"],
+      "acts": [
+        {
+          "move": "look",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "mother",
+      "picture": "mother-stand",
+      "x": 68,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["माँ", "मां", "mother", "mummy", "maa", "amma"],
+      "acts": [
+        {
+          "move": "look",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "mini",
+      "picture": "mini-stand",
+      "x": 6,
+      "y": 18,
+      "h": 43,
+      "rod": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 1.7
+        },
+        {
+          "move": "hop",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "hop", "look"]
+    }
+  ],
+  "hint": "thing-almond",
+  "art": {}
+}

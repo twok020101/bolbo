@@ -754,6 +754,14 @@ test('closing the telling leads to its page, and so does a section that can’t 
   await page.goto('/tell/bade-bhai-sahab/2');
   await button(page, words.en.close).click();
   await expect(page).toHaveURL('/read/bade-bhai-sahab/2');
+  // Every section on the shelf can be told, so this one stands in for a book that is not ready.
+  await page.route(/kabuliwala\/book\.json/, async (route) => {
+    const book = await route.fetch();
+    await route.fulfill({
+      response: book,
+      body: (await book.text()).replace(/(tellable\W+)true/g, '$1false'),
+    });
+  });
   await page.goto('/tell/kabuliwala/1');
   await expect(page).toHaveURL('/read/kabuliwala/1');
 });

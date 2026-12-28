@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 206" width="170" height="206" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Handprint</title>
+  <path d="M8 14 60 8 112 14 162 8 158 62 164 112 158 160 162 196 110 200 60 194 8 200 13 148 6 100 12 56Z" fill="#e8cf9c"/>
+  <path d="M85 10V196M10 104H160" stroke="#b9935a" stroke-width="4"/>
+  <path d="M58 112Q56 92 66 90H104Q116 92 114 114L106 150Q86 162 68 150Z" fill="#24100a" stroke="none"/>
+  <path d="M66 94 56 58M79 88 76 44M93 88 97 44M106 96 118 60M112 128 136 104" stroke-width="14"/>
+</svg>

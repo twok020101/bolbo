@@ -26,7 +26,7 @@ const peopleOn = (stage: Stage, book: string, drawn: string[]) => {
   return castOf(withPictures(stage, isDrawn)).filter(({ rod }) => rod);
 };
 
-// Kabuliwala has no stage of its own yet.
+// We gave everyone in Kabuliwala a place and a pose by hand, under their own names.
 const books = Object.keys(BOOKS).filter((book) => book !== 'kabuliwala');
 
 describe.each(books)('the people of %s', (book) => {
