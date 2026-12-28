@@ -1,10 +1,11 @@
-import type { Telling, Word } from '../../shared/telling.ts';
+import type { Language } from '../../shared/languages.ts';
+import type { Subtitles, Telling, Word } from '../../shared/telling.ts';
 import type { TellingRow } from '../db/common.ts';
-import { forgetTranslations } from '../db/spending.ts';
+import { forgetTranslations, forgetVoices } from '../db/spending.ts';
 import type { Bindings } from '../env.ts';
-import { readJson, removeTranslations, writeJson } from '../files.ts';
+import { readJson, removeTranslations, removeVoices, writeJson } from '../files.ts';
 import { Refused } from '../refused.ts';
-import { between } from './sentences.ts';
+import { between, spread, textOf } from './sentences.ts';
 
 /**
  * Speech to text misspells names, and the captions and all their translations are made from what it heard. Only of an AI
@@ -30,6 +31,43 @@ export async function correctTelling(env: Bindings, { id }: TellingRow, words: W
   });
   await removeTranslations(env.MEDIA, id);
   await forgetTranslations(env.DB, id);
+}
+
+/** Some words of a translation as they stand there now, and what they should say. */
+export type Better = { now: string; better: string };
+
+/** For what someone found when they read a translation. A voice that says the old words goes, and is made again. */
+export async function correctSubtitles(
+  { DB, MEDIA }: Bindings,
+  { id }: TellingRow,
+  lang: Language,
+  changes: Better[],
+): Promise<void> {
+  const saved = await readJson(MEDIA, id, `subtitles-${lang}`);
+  if (!saved) throw new Refused('gone');
+  await writeJson(MEDIA, id, `subtitles-${lang}`, changes.reduce(withBetter, saved));
+  await removeVoices(MEDIA, id, lang);
+  await forgetVoices(DB, id, lang);
+}
+
+/** In the time that the old words had. They are all in one scene. */
+export function withBetter({ lang, words, lines }: Subtitles, { now, better }: Better): Subtitles {
+  const size = now.split(' ').length;
+  const from = words.findIndex((_, i) => textOf(words.slice(i, i + size)) === now);
+  const to = from + size - 1;
+  const [first, last] = [words[from], words[to]];
+  if (!first || !last || !lines.some((line) => line.from <= from && to <= line.to)) throw new Refused('bad');
+  const said = between(spread(better, first.s, last.e), first.s, last.e);
+  const more = said.length - size;
+  return {
+    lang,
+    words: words.toSpliced(from, size, ...said),
+    lines: lines.map((line) => ({
+      ...line,
+      from: line.from > from ? line.from + more : line.from,
+      to: line.to >= to ? line.to + more : line.to,
+    })),
+  };
 }
 
 /** The same scenes at the same times. Each has at least one word. */

@@ -150,3 +150,26 @@ for (const [name, width, height] of [
     await fold(page).click();
     await expect(page.locator('.part:not([inert]) .b-cap')).toBeVisible({ timeout: 15_000 });
   });
+
+test('stays clear of the camera of a phone on its side, and of the heads', async ({ page }) => {
+  await page.setViewportSize({ width: 852, height: 393 });
+  const camera = 59;
+  const phone = await page.context().newCDPSession(page);
+  await phone.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: camera, right: camera } });
+  await page.goto(zoya);
+  const boxOf = async (selector: string) => {
+    const box = await page.locator(selector).first().boundingBox();
+    return box ?? { x: 0, y: 0, width: 0, height: 0 };
+  };
+  await expect(page.locator('.poster .b-actor').first()).toBeAttached();
+  expect((await boxOf('.poster .plate')).x).toBeGreaterThanOrEqual(camera);
+  await fold(page).click();
+  // All that the plate can say.
+  await expect(page.locator('.part:not([inert]) .who')).toContainText(watch.translated, { timeout: 15_000 });
+  const name = await boxOf('.part:not([inert]) .b-byline .who');
+  expect(name.x).toBeGreaterThanOrEqual(camera);
+  expect(name.x + name.width).toBeLessThan((await boxOf('.b-film .close')).x);
+  const puppet = page.locator('.part:not([inert]) .b-actor:visible img').first();
+  await expect(puppet).toBeVisible();
+  expect((await puppet.boundingBox())?.y).toBeGreaterThanOrEqual(name.y + name.height);
+});

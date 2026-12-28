@@ -193,7 +193,9 @@ async function removeFiles(media: R2Bucket, prefix: string) {
 
 export const removeAll = (media: R2Bucket, id: string) => removeFiles(media, folder(id));
 /** Those in other languages. The teller's own is voice.mp3. */
-export const removeVoices = (media: R2Bucket, id: string) => removeFiles(media, `${folder(id)}voice-`);
+/** Those in other languages, or only the one in `lang`. */
+export const removeVoices = (media: R2Bucket, id: string, lang: Language | '' = '') =>
+  removeFiles(media, `${folder(id)}voice-${lang}`);
 export const removeTranslations = (media: R2Bucket, id: string) =>
   Promise.all([removeVoices(media, id), removeFiles(media, `${folder(id)}subtitles-`)]);
 export const removeBookFiles = (media: R2Bucket, book: string) => removeFiles(media, bookFolder(book));

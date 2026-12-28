@@ -1,4 +1,5 @@
 import type { PotSize, PotState } from '../../shared/admin.ts';
+import type { Language } from '../../shared/languages.ts';
 import { today } from './common.ts';
 
 /** What keeps the costs down: five tellings a day, one payment for each step, and pots of money. */
@@ -90,11 +91,16 @@ export async function releaseStep(
 }
 
 /** What was deleted can be made again, as long as there are tries left. One that is being made goes on. */
-export const forgetVoices = (db: D1Database, telling: string) => forget(db, telling, 'voice-');
+export const forgetVoices = (db: D1Database, telling: string, lang: Language | '' = '') =>
+  forget(db, telling, `voice-${lang}`);
 export const forgetTranslations = (db: D1Database, telling: string) =>
   Promise.all([forgetVoices(db, telling), forget(db, telling, 'subtitles-')]);
 
-async function forget(db: D1Database, telling: string, start: 'voice-' | 'subtitles-'): Promise<void> {
+async function forget(
+  db: D1Database,
+  telling: string,
+  start: `voice-${string}` | 'subtitles-',
+): Promise<void> {
   await db
     .prepare('UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE ?2 AND done=1')
     .bind(telling, `${start}%`)
