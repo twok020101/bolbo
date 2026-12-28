@@ -3,7 +3,15 @@ import { likenessWords } from '../../shared/consent.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
 import { words } from '../../web/words.ts';
 import { Person } from './person.ts';
-import { type APIRequestContext, expect, type Locator, type Page, request, test } from './test.ts';
+import {
+  type APIRequestContext,
+  expect,
+  type Locator,
+  type Page,
+  request,
+  tapOnceStill,
+  test,
+} from './test.ts';
 
 declare global {
   interface Window {
@@ -64,20 +72,8 @@ const link = (page: Page, name: string) => reel(page).getByRole('button', { name
 const lands = (page: Page, name: string) =>
   expect(reel(page).locator('.b-byline b')).toHaveText([name], { timeout: 10_000 });
 
-/**
- * Something on the page under the video, once that page has stopped moving. Playwright tries to scroll to a button that
- * moves, and here that would bring the next reel.
- */
-async function choose(page: Page, choice: string | Locator) {
-  const button = typeof choice === 'string' ? link(page, choice) : choice;
-  await expect(button).toBeVisible();
-  await reel(page)
-    .locator('.floorpage')
-    .evaluate((sheet) =>
-      Promise.allSettled(sheet.getAnimations({ subtree: true }).map(({ finished }) => finished)),
-    );
-  await button.click();
-}
+const choose = (page: Page, choice: string | Locator) =>
+  tapOnceStill(typeof choice === 'string' ? link(page, choice) : choice);
 
 async function swipe(page: Page, reels: 1 | -1 = 1) {
   const phone = await page.context().newCDPSession(page);

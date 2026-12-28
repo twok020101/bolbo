@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs';
-import { test as base } from '@playwright/test';
+import { test as base, expect, type Locator } from '@playwright/test';
 
 export * from '@playwright/test';
 
@@ -14,3 +14,16 @@ export const test = base.extend({
   // biome-ignore lint/correctness/noEmptyPattern: Playwright wants to see which others it uses, and it uses none.
   extraHTTPHeaders: ({}, use) => use({ 'cf-connecting-ip': newHome() }),
 });
+
+/**
+ * Taps something on the page under a video, once that page has stopped moving. Playwright tries to scroll to a button that
+ * moves, and here that would bring the next reel.
+ */
+export async function tapOnceStill(button: Locator) {
+  await expect(button).toBeVisible();
+  await button.evaluate((it) => {
+    const moving = it.closest('.floorpage')?.getAnimations({ subtree: true }) ?? [];
+    return Promise.allSettled(moving.map(({ finished }) => finished));
+  });
+  await button.click();
+}
