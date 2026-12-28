@@ -2,9 +2,11 @@
 
 import type {
   AskAloud,
+  AskBook,
   AskSoFar,
   AskWord,
   Audience,
+  BookSaid,
   Family,
   FamilyVideo,
   Feed,
@@ -156,6 +158,12 @@ export const api = {
   soFar: (book: string, section: number, stopped: AskSoFar) =>
     ask<SoFarSaid>('POST', `/books/${book}/sections/${section}/so-far`, { json: stopped }),
 
+  /** A question for the book, written down. */
+  hearQuestion: (book: string, section: number, page: string, mp3: Blob) =>
+    ask<HeardTalk>('PUT', `/books/${book}/sections/${section}/hear?page=${page}`, { body: mp3 }),
+  /** What the pages they have read say to that. */
+  askBook: (book: string, section: number, asked: AskBook) =>
+    ask<BookSaid>('POST', `/books/${book}/sections/${section}/ask`, { json: asked }),
   /** Who can be talked with after this section of a book of their own. */
   guests: (book: string, section: number) => ask<Met>('POST', `/meet/${book}/${section}`),
   /** One turn of a talk with someone from the book, written down. */

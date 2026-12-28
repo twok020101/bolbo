@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { HeardTalk, Reply, Talked } from '../../shared/api.ts';
 import { MEET_TURNS } from '../../shared/limits.ts';
 import { trouble } from '../../worker/paid/fake.ts';
-import { type Browser, person } from './helpers.ts';
+import { type Browser, mp3, person } from './helpers.ts';
 
 /** Talking with someone from a book. */
 
@@ -111,15 +111,6 @@ it('takes only a talk in which the reader spoke last', async () => {
 });
 
 describe('what the reader says', () => {
-  /** Silence, as real MP3 frames: 24 kHz, 64 kbit/s, 24 ms each. */
-  const mp3 = (seconds: number) => {
-    const frame = new Uint8Array(192);
-    frame.set([0xff, 0xf3, 0x84, 0xc4]);
-    const count = Math.ceil(seconds / 0.024);
-    const file = new Uint8Array(count * frame.length);
-    for (let i = 0; i < count; i++) file.set(frame, i * frame.length);
-    return file;
-  };
   const hear = (reader: Browser, body: Uint8Array<ArrayBuffer>) =>
     reader.send('PUT', '/api/meet/alice/101/hear', { body });
 

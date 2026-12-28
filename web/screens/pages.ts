@@ -341,7 +341,7 @@ function startIn(book: Book, part: number): Spot {
 const REPEAT = 150;
 
 /** Keys that work wherever the focus is, except where a key already does something, and under a question. */
-export function useKeys(keys: Record<string, (isHeld: boolean) => void>): void {
+export function useKeys(keys: Record<string, ((isHeld: boolean) => void) | undefined>): void {
   const latest = useRef(keys);
   latest.current = keys;
   useEffect(() => {
@@ -352,6 +352,7 @@ export function useKeys(keys: Record<string, (isHeld: boolean) => void>): void {
       const isOnButton = event.target instanceof Element && event.target.closest('button, a') !== null;
       if (!act || event.metaKey || event.ctrlKey || event.altKey || (isOnButton && event.key === ' ')) return;
       if (document.querySelector('dialog[open]')) return;
+      if (event.target instanceof HTMLInputElement && name !== 'Escape') return;
       event.preventDefault();
       if (event.repeat && event.timeStamp - last < REPEAT) return;
       last = event.timeStamp;

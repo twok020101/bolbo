@@ -94,6 +94,13 @@ const hi = {
     soFar: 'अब तक की कहानी',
     lookingBack: 'पिछले पन्ने पलट रहे हैं…',
     hearAgain: 'फिर से सुनिए',
+    /** They ask, and the book answers. */
+    ask: 'किताब से पूछिए',
+    askShort: 'पूछिए',
+    onlyRead: 'जवाब सिर्फ़ पढ़े हुए पन्नों से मिलेगा।',
+    whoIs: (name: string) => `${name} कौन हैं?`,
+    notYet: 'अब तक के पन्नों में यह नहीं बताया गया।',
+    askMore: 'और पूछिए',
     noPage: 'यह पन्ना यहाँ नहीं है।',
 
     contents: 'सूची',
@@ -503,6 +510,12 @@ const en: typeof hi = {
     soFar: 'The story so far',
     lookingBack: 'Turning back the pages…',
     hearAgain: 'Hear it again',
+    ask: 'Ask the book',
+    askShort: 'Ask',
+    onlyRead: 'It answers only from pages you’ve read.',
+    whoIs: (name) => `Who is ${name}?`,
+    notYet: 'The pages so far don’t say.',
+    askMore: 'Ask something else',
     noPage: 'There is no such page.',
 
     contents: 'Contents',

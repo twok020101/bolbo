@@ -3,8 +3,7 @@
 // Mac. About Rs 2 for each language.
 //   node --env-file=.env scripts/try-aloud.ts <folder> [alice-101] [en hi ta] [x8] [voice=roopa_hi_narration]
 // Then listen to <folder>/<book>-<section>-<language>-<number>.mp3.
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterOf, sectionOf } from '../shared/book.ts';
 import { breathsOf } from '../shared/breaths.ts';
@@ -17,8 +16,8 @@ import { askInLines, MODELS, readAloud, transcribe } from '../worker/paid/sarvam
 import { howToSayIt } from '../worker/prompts.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf } from './looks.ts';
+import { RATE, samplesOf } from './sound.ts';
 
-const RATE = 24_000;
 const [folder = '', ...only] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the sound.');
 mkdirSync(folder, { recursive: true });
@@ -28,22 +27,6 @@ const most = Number(only.find((word) => /^x\d+$/.test(word))?.slice(1) ?? 5);
 const voice = only.find((word) => word.startsWith('voice='))?.slice('voice='.length);
 
 const ticket = () => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal.timeout(60_000) });
-
-/** The samples of a sound file. macOS can do it too, without ffmpeg. */
-function samplesOf(mp3: string): Float32Array {
-  const wav = `${mp3}.wav`;
-  try {
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-ar', `${RATE}`, '-ac', '1', wav]);
-  } catch {
-    execFileSync('afconvert', ['-f', 'WAVE', '-d', `LEI16@${RATE}`, '-c', '1', mp3, wav]);
-  }
-  const file = readFileSync(wav);
-  const from = file.indexOf('data') + 8;
-  return Float32Array.from(
-    { length: Math.floor((file.length - from) / 2) },
-    (_, i) => file.readInt16LE(from + i * 2) / 32768,
-  );
-}
 
 const plain = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 

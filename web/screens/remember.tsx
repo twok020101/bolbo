@@ -141,7 +141,7 @@ function FromSection({ card, guest, onNext, onClose }: Props<'section'> & { gues
     saying.setNote(undefined);
     void answering.run(
       async () => {
-        const said = await wordsOf(book.id, n, mine);
+        const said = await wordsOf(mine, (mp3) => api.hearTalk(book.id, n, mp3));
         if (!said) return;
         // When nobody can say whether they knew it, it comes back tomorrow.
         const checked = await api.recalled(book.id, n, language, which, said.text).catch(() => undefined);
