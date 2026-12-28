@@ -1,7 +1,7 @@
 // Asks the real Sarvam about our books, the way the app does, with questions that readers could have. Read the answers
 // before a change of the question goes live: they may tell nothing of what comes later. Less than Rs 7 for all.
 //   node --env-file=.env scripts/try-ask-book.ts <folder> [alice-701] [voices]
-// <folder>/answers.md has what was found and every answer by both models. With `voices` each question is said by a
+// <folder>/answers.md has what was found and every answer by both models, short.md only what readers hear. With `voices` each question is said by a
 // Sarvam voice first, and Dictate writes it down. What a book is about is kept in the folder, and paid for once.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -73,6 +73,9 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['en', 'Who is Professor Moriarty?'],
       ['en', 'Why does Miss Stoner come to Holmes so early?'],
       ['en', 'Does Holmes save her?'],
+      ['en', 'Is he guilty?'],
+      ['en', 'What did Holmes find at the pool?'],
+      ['hi', 'क्या होम्स ने उस लड़की को बचा लिया?'],
     ],
   ],
   [
@@ -164,6 +167,7 @@ async function vectorsOf(name: string, passages: Passage[]): Promise<Int8Array> 
 }
 
 const report: string[] = [];
+const short: string[] = [];
 const note = (line: string) => {
   report.push(line);
   writeFileSync(join(folder, 'answers.md'), report.join('\n'));
@@ -242,6 +246,7 @@ for (const [place, at, questions] of PLACES) {
       ),
     );
     const tries: Parameters<typeof choose>[0] = [];
+    const says: string[] = [];
     for (const model of MODELS) {
       const [answer, ms] = await timed(() => ask(ticket(), model, question));
       if (!answer) {
@@ -251,18 +256,22 @@ for (const [place, at, questions] of PLACES) {
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
       const [so, soMs] = await timed(() => chances(ticket(), state, isItSo));
+      const numbers = Object.keys(isItSo)
+        .map((name, i) => `${name} ${so?.[i]?.toFixed(2)}`)
+        .join(', ');
+      says.push(`${answer.says} (${numbers})`);
       note(
-        `- **${model}**, ${ms}, ${Object.keys(isItSo)
-          .map((name, i) => `${name} ${so?.[i]?.toFixed(2)}`)
-          .join(
-            ', ',
-          )} (${soMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
+        `- **${model}**, ${ms}, ${numbers} (${soMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
       tries.push({ hasLine: !!line, doubt: line ? doubtAbout(answer.says, so ?? []) : 0 });
     }
     const first = choose(tries.slice(0, 1), false);
     const heard = first === 'next' ? choose(tries, true) : first;
     note(`- **They hear: ${typeof heard === 'number' ? heard + 1 : 'the pages don’t tell'}**`);
+    short.push(
+      `- ${place} ${typed} → ${typeof heard === 'number' ? `${heard + 1}: ${says[heard]}` : `nothing. ${says.join(' | ')}`}`,
+    );
+    writeFileSync(join(folder, 'short.md'), short.join('\n'));
     console.log(place, lang, typed);
   }
 }

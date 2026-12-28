@@ -33,7 +33,8 @@ only that the pages until now do not tell.
 Use only what the lines say or clearly show. You may know this book: never say or hint at what comes later, and when \
 someone asks how it goes on, line is 0. When they ask who someone is, say who that is to the others and what they have \
 done until now. When the reader has something wrong, say how it is in the book.
-When they ask why and the lines give no reason, never think of one: say what happened, and that the book does not say why. \
+When they ask why and the lines give a reason, say it and stop. When they give none, never think of one: say only what \
+happened, and that the book does not say why. \
 When something is only wished for, planned or about to happen in the lines, say it so: it has not happened yet.
 ${teller ? `“I” in the lines is ${teller[lang === 'hi' ? 'hi' : 'en']}. Call that one so` : 'Whoever says “I” in the lines is someone in the book. Say who that is, or “the one who tells the story”'}: it \
 is never you and never the reader. So never say “you” in the answer. Call people by the name that the lines give them.
@@ -70,10 +71,7 @@ export const isItSo = {
     'Does the answer say something as a fact that the lines from the book neither say nor clearly show? Other words, another language and leaving things out are fine.',
   settled:
     'Is what the answer says settled in the lines: does somebody see it happen, find it out for certain, or admit it? A suspicion, a fear, a sign or a clue is not enough.',
-  guessed:
-    'Does the answer give a reason or an explanation that the lines from the book do not give? No, when the lines give that reason themselves, or when the answer says that the book does not tell why.',
-  early:
-    'Does the answer say that something happens or has happened, although in the lines it is only wished for, planned, expected or about to happen?',
+  beside: 'Is the answer about another person, another case or another event than the question asks about?',
 };
 /** What was said to a question, and how much of it is doubted. Without a line it was that the pages don't tell. */
 type Try = { hasLine: boolean; doubt: number };
