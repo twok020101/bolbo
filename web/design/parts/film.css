@@ -2,7 +2,7 @@
 .b-parts .b-stage {
   --cap: 20px;
   --fl: max(22cqh, 96px);
-  --tl: 76px;
+  --tl: max(76px, calc(var(--plate, 0px) + 4px));
   --hang: calc(var(--plate, 96px) + 12px);
 }
 .b-parts {
@@ -31,6 +31,20 @@
 .b-film .b-byline {
   right: 104px;
   justify-content: flex-start;
+}
+/* A short video: two lines are enough for the same words. */
+@container (max-height: 480px) {
+  .b-film .b-byline {
+    right: 88px;
+  }
+  .b-film .b-byline .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
 }
 
 /* What it is called and who tells it, before it starts and after it ends. The button is as large as the video. */
@@ -79,6 +93,9 @@
 }
 /* Large text. */
 @container (max-width: 280px) {
+  .b-parts .b-stage {
+    --tl: 76px;
+  }
   .b-parts .plate {
     top: 60px;
     left: 8px;
@@ -189,6 +206,12 @@
   }
   .b-film > .b-top {
     width: 50%;
+    padding-right: 12px;
+  }
+  /* Clear of the camera. */
+  .b-film .b-byline,
+  .b-parts .plate {
+    left: max(16px, env(safe-area-inset-left));
   }
   .b-film > .b-under {
     inset: 0 0 0 50%;

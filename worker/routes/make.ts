@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Refusal } from '../../shared/api.ts';
 import { CONSENT } from '../../shared/consent.ts';
 import type { Cut } from '../../shared/cut.ts';
+import { isLanguage } from '../../shared/languages.ts';
 import {
   ANSWER_IN_ALL,
   ANSWER_LETTERS,
@@ -31,7 +32,7 @@ import type { App } from '../env.ts';
 import { removeAll, writeOnce } from '../files.ts';
 import { json, known, refuse } from '../guard.ts';
 import { castFor } from '../make/cast.ts';
-import { correctPiece, correctTelling } from '../make/correct.ts';
+import { correctPiece, correctSubtitles, correctTelling } from '../make/correct.ts';
 import { lookOf } from '../make/look.ts';
 import { matchScenes, wordsOf } from '../make/scenes.ts';
 import { textOf } from '../make/sentences.ts';
@@ -166,6 +167,22 @@ make.put('/tellings/:id/pieces/:n/words', mine, byAi, json(Words), async (c) => 
 
 make.put('/tellings/:id/words', mine, byAi, json(Words), async (c) => {
   await correctTelling(c.env, c.var.work.telling, c.req.valid('json').words);
+  return c.body(null, 204);
+});
+
+const Lang = z.string().refine(isLanguage);
+const Text = z.string().trim().min(1).max(500);
+const Changes = z.object({
+  changes: z
+    .array(z.object({ now: Text, better: Text }))
+    .min(1)
+    .max(50),
+});
+
+make.put('/tellings/:id/subtitles/:lang', mine, byAi, json(Changes), async (c) => {
+  const lang = Lang.safeParse(c.req.param('lang'));
+  if (!lang.success) return refuse(c, 'bad');
+  await correctSubtitles(c.env, c.var.work.telling, lang.data, c.req.valid('json').changes);
   return c.body(null, 204);
 });
 
