@@ -1,6 +1,6 @@
 import { type Book, type Spot, sectionBefore, storyStart } from '../../shared/book.ts';
 import { keptIn } from '../book/kept.ts';
-import { Button } from '../design/parts/buttons.tsx';
+import { Button, Pair } from '../design/parts/buttons.tsx';
 import { PaperSlip } from '../design/parts/slip.tsx';
 import { useLang } from '../session.ts';
 import '../design/parts/arrived.css';
@@ -40,10 +40,26 @@ export function ArrivedSlip({ book, part, way: { isOwn }, onGo, onOwnLang }: Pro
       <div class="b-arrived">
         <p>{arrived}</p>
         {soFar && <p class="so-far">{soFar}</p>}
-        <div class="b-pair">
+        <Pair>
           {onOwnLang && <Button onClick={onOwnLang}>{read.inOwnLang}</Button>}
           <Button onClick={onGo}>{isOwn ? read.yourPage : read.startOver}</Button>
-        </div>
+        </Pair>
+      </div>
+    </PaperSlip>
+  );
+}
+
+/** For a book that isn't in their language, until they have said how they want to read it. */
+export function OwnLangSlip({ onOwnLang, onAsItIs }: { onOwnLang: () => void; onAsItIs: () => void }) {
+  const { read } = words[useLang()];
+  return (
+    <PaperSlip at="bottom" label={read.alsoInOwn}>
+      <div class="b-arrived">
+        <p>{read.alsoInOwn}</p>
+        <Pair>
+          <Button onClick={onOwnLang}>{read.inOwnLang}</Button>
+          <Button onClick={onAsItIs}>{read.asItIs}</Button>
+        </Pair>
       </div>
     </PaperSlip>
   );

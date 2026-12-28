@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Book } from '../../shared/book.ts';
+import { tellerName } from '../../web/names.ts';
 
 /** The scripts of our AI storytellers. What reads them, scripts/tellers.ts, needs files, which these tests don't have. */
 
@@ -14,6 +15,14 @@ const scripts = all.flatMap(({ name, tellings }) => tellings.map((script) => ({ 
 it('gives each storyteller a name and a voice of their own', () => {
   expect(new Set(all.map(({ name }) => name)).size).toBe(all.length);
   expect(new Set(all.map(({ voice }) => voice)).size).toBe(all.length);
+});
+
+it.each(all)('$name can be read in English and in Hindi', ({ name }) => {
+  const teller = { id: 'a', name, ai: true } as const;
+  expect(tellerName(teller, 'en')).toMatch(/^[a-z ]+$/i);
+  expect(tellerName(teller, 'hi')).toMatch(/\p{Script=Devanagari}/u);
+  // A person who chose the same name keeps it as it is.
+  expect(tellerName({ id: 'b', name }, 'en')).toBe(name);
 });
 
 it.each(scripts)('$name tells $story $part, which can be told', ({ story, part }) => {

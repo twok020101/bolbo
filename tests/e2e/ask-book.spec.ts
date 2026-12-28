@@ -51,7 +51,7 @@ test('the book answers aloud what a reader asks it, and shows where it says so',
 
 test('someone who spoke on the last pages can be asked about with one tap', async ({ page }) => {
   await open(page, { path: '/read/alice/202' });
-  const who = slip(page).getByRole('button', { name: /: who’s that\?$/ });
+  const who = slip(page).getByRole('button', { name: /^Who is .+\?$/ });
   await expect(who.first()).toBeVisible();
   const name = (await who.first().textContent()) ?? '';
   await who.first().click();

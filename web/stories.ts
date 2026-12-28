@@ -129,13 +129,13 @@ export function chapterName(book: Book, chapter: number, lang: Lang): string {
   return title || (book.chapters.length > 1 ? words[lang].chapter(chapter) : '');
 }
 
-/** "Part 1", in a whole book "Down the Rabbit-Hole, 2", and in a story without chapters "Part 2" again. */
+/** "Part 1", in a whole book "Down the Rabbit-Hole, Part 2", and in a story without chapters "Part 2" again. */
 export function sectionName(book: Book, n: number, lang: Lang): string {
   const chapter = chapterOf(n);
   const name = chapterName(book, chapter, lang);
   if (!book.lang) return name;
   if (!name) return words[lang].part(n % 100);
-  return sectionsIn(book, chapter).length > 1 ? `${name}, ${n % 100}` : name;
+  return sectionsIn(book, chapter).length > 1 ? `${name}, ${words[lang].part(n % 100)}` : name;
 }
 
 /** The same for a telling, whose book may be newer than this copy of the app. */

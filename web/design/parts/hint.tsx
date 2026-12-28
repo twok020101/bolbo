@@ -1,15 +1,15 @@
 import { useState } from 'preact/hooks';
 import { useLang } from '../../session.ts';
 import { words } from '../../words.ts';
-import { Button } from './buttons.tsx';
+import { Button, Pair } from './buttons.tsx';
 import './hint.css';
 import { PaperSlip } from './slip.tsx';
 
 const NAME = 'bolbo-hint';
 
-/** Whether they still have to be told how a page works. `done` is remembered on this phone. */
-export function useHint(): { isOn: boolean; done: () => void } {
-  const [isOn, setOn] = useState(() => localStorage.getItem(NAME) === null);
+/** Whether they still have to be told how a page works, and `isNow` a good time. `done` is remembered on this phone. */
+export function useHint(isNow: boolean): { isOn: boolean; done: () => void } {
+  const [isOn, setOn] = useState(() => isNow && localStorage.getItem(NAME) === null);
   const done = () => {
     if (!isOn) return;
     localStorage.setItem(NAME, 'seen');
@@ -19,8 +19,8 @@ export function useHint(): { isOn: boolean; done: () => void } {
 }
 
 /** Three things that a page of paper can't do. It lies over the first page someone opens, until they do anything. */
-export function HintSlip({ onDone }: { onDone: () => void }) {
-  const { hint } = words[useLang()].read;
+export function HintSlip({ onDone, onOwnLang }: { onDone: () => void; onOwnLang?: () => void }) {
+  const { hint, inOwnLang } = words[useLang()].read;
   const hasMouse = matchMedia('(hover: hover)').matches;
   return (
     <PaperSlip at="bottom" label={hint.title}>
@@ -34,7 +34,10 @@ export function HintSlip({ onDone }: { onDone: () => void }) {
             </div>
           ))}
         </dl>
-        <Button onClick={onDone}>{hint.ok}</Button>
+        <Pair>
+          {onOwnLang && <Button onClick={onOwnLang}>{inOwnLang}</Button>}
+          <Button onClick={onDone}>{hint.ok}</Button>
+        </Pair>
       </div>
     </PaperSlip>
   );

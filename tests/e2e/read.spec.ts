@@ -736,6 +736,26 @@ test('whoever brought them here can be heard telling this part', async ({ page }
   await expect(page.getByRole('button', { name: /^Hear/ })).toHaveCount(0);
 });
 
+test('a book in another language offers theirs once, on whatever comes first', async ({ page }) => {
+  const { inOwnLang, alsoInOwn, asItIs, hint } = words.hi.read;
+  const inHindi = page.waitForResponse('**/api/books/alice/sections/101/hi');
+  await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'hi'));
+  await page.goto('/read/alice/101');
+  await expect(slip(page)).toContainText(hint.title);
+  await button(page, inOwnLang).click();
+  await inHindi;
+  await expect(slip(page)).toHaveCount(0);
+  await page.goto('/read/time-machine/101');
+  await expect(slip(page)).toContainText(alsoInOwn);
+  await button(page, asItIs).click();
+  await page.goto('/read/time-machine/201');
+  await expect(page.locator('.b-foot')).toBeVisible();
+  await expect(slip(page)).toHaveCount(0);
+  await page.goto('/read/nasha/101');
+  await expect(page.locator('.b-foot')).toBeVisible();
+  await expect(slip(page)).toHaveCount(0);
+});
+
 test('a page that is not there leads back into the book', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'en'));
   await page.goto('/read/bade-bhai-sahab/9');
@@ -837,6 +857,26 @@ test.describe('someone who comes from a video', () => {
     await page.reload();
     await onPage(page, 2);
     await expect(arrived(page)).toHaveCount(0);
+  });
+
+  test('turns the page with the same tap that takes the slip away, and sees no other one after it', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'en'));
+    await page.goto('/read/alice/102?from=t1');
+    await expect(arrived(page)).toBeVisible();
+    await page.touchscreen.tap((page.viewportSize()?.width ?? 0) - 12, 200);
+    await onPage(page, 2);
+    await expect(slip(page)).toHaveCount(0);
+  });
+
+  test('finds the tale that the video told, not the next one', async ({ page }) => {
+    await open(page, 'indian-fairy-tales/301');
+    await page.goto('/read/indian-fairy-tales/201?from=t1');
+    await expect(slip(page)).toContainText(say.toldThis);
+    await expect(heading(page, 'The Lambikin')).toBeVisible();
+    await button(page, say.yourPage).click();
+    await expect(page).toHaveURL('/read/indian-fairy-tales/301');
   });
 
   test('is not asked at the first page of a book', async ({ page }) => {

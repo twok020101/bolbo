@@ -5,7 +5,7 @@ import { nameOf } from '../../shared/casts.ts';
 import { type Language, typedIn } from '../../shared/languages.ts';
 import { api } from '../api.ts';
 import { useVoice, voiceOf } from '../audio/turn.ts';
-import { peopleBefore } from '../book/people-here.ts';
+import { peopleBefore, withThe } from '../book/people-here.ts';
 import { withBook } from '../book/sent.ts';
 import { Button, Pair } from '../design/parts/buttons.tsx';
 import '../design/parts/ask-book.css';
@@ -29,6 +29,8 @@ type Props = {
   page: string;
   /** To be answered in, until they speak another one. */
   lang: Language;
+  /** Missing when there is nothing to tell yet. */
+  onSoFar?: () => void;
   onRead: () => void;
 };
 
@@ -36,7 +38,7 @@ type Props = {
 const PEOPLE = 2;
 
 /** They ask, and the book answers from the pages they have read. */
-export function AskBookSlip({ book, n, at, blocks, page, lang, onRead }: Props) {
+export function AskBookSlip({ book, n, at, blocks, page, lang, onSoFar, onRead }: Props) {
   const own = useLang();
   const { read, answer } = words[own];
   const [asked, setAsked] = useState<string>();
@@ -125,7 +127,7 @@ export function AskBookSlip({ book, n, at, blocks, page, lang, onRead }: Props) 
       <>
         {!saying.isListening && <p>{saying.note ?? read.onlyRead}</p>}
         {!saying.isListening && !saying.field && (
-          <People book={book} blocks={blocks} at={at} onAsk={(who, shown) => ask(who, shown)} />
+          <People book={book} blocks={blocks} at={at} onSoFar={onSoFar} onAsk={ask} />
         )}
         {saying.field}
         {saying.below}
@@ -143,33 +145,35 @@ export function AskBookSlip({ book, n, at, blocks, page, lang, onRead }: Props) 
   );
 }
 
-type PeopleProps = Pick<Props, 'book' | 'blocks' | 'at'> & {
+type PeopleProps = Pick<Props, 'book' | 'blocks' | 'at' | 'onSoFar'> & {
   onAsk: (asked: string, shown: string) => void;
 };
 
-/** One tap is enough to ask for someone who spoke on the last pages. */
-function People({ book, blocks, at, onAsk }: PeopleProps) {
+/** One tap is enough to ask for someone who spoke on the last pages, or for all that happened. */
+function People({ book, blocks, at, onSoFar, onAsk }: PeopleProps) {
   const own = useLang();
   const { read } = words[own];
   const people = peopleBefore(book.id, blocks, at, PEOPLE);
-  if (!people.length) return null;
+  if (!people.length && !onSoFar) return null;
   return (
     <div class="people">
       {people.map((who) => {
         const name = nameOf(book.id, who, own === 'hi') ?? who;
+        const question = read.whoIs(own === 'en' ? withThe(name, blocks) : name);
         return (
           <Button
             key={who}
             onClick={() => {
               unlock();
               // The book may have the name in other letters.
-              onAsk(read.whoIs(name === who ? who : `${name} (${who})`), read.whoIs(name));
+              onAsk(name === who ? question : read.whoIs(`${name} (${who})`), question);
             }}
           >
-            {read.whoIs(name)}
+            {question}
           </Button>
         );
       })}
+      {onSoFar && <Button onClick={onSoFar}>{read.soFar}</Button>}
     </div>
   );
 }

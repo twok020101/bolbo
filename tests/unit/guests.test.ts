@@ -69,17 +69,17 @@ describe('what someone from a book says', () => {
   });
 
   it('hears who tells the pages in front of every line, when that is somebody else', () => {
-    const [, ishwari] = guests['../../stories/nasha/guests.json'] ?? [];
+    const [holmes] = guests['../../stories/sherlock-holmes/guests.json'] ?? [];
     const read = 'He was rich.\nI was poor.';
     const { said } = whatTheySay({
-      guest: ishwari as Guest,
+      guest: holmes as Guest,
       title: '',
       read,
       talk: [],
       lang: 'en',
       isLast: false,
     });
-    expect(said).toContain('your friend Bir says: He was rich.\nyour friend Bir says: I was poor.');
+    expect(said).toContain('your friend Watson says: He was rich.\nyour friend Watson says: I was poor.');
     expect(ask([]).said).not.toContain('says:');
   });
 

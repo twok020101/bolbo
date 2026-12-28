@@ -682,7 +682,9 @@ test('a reported telling leaves the feed until the owner has looked', async ({ p
 test.describe('on a laptop', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('the page lies open beside the reels, and the fold opens the next part there', async ({ page }) => {
+  test('the page lies open beside the reels, and the fold opens the next part in the book', async ({
+    page,
+  }) => {
     await open(page);
     await lands(page, 'Meera');
     const beside = page.locator('.right');
@@ -692,16 +694,17 @@ test.describe('on a laptop', () => {
     await expect(closed).toBeVisible();
     await expect(beside.locator('.last')).toHaveCount(0);
     await expect(beside.locator('.last')).toBeInViewport({ timeout: 20_000 });
-    await beside.getByRole('button', { name: say.next }).click();
-    await expect(beside.locator('.open')).toBeFocused();
-    await expect(beside.getByRole('button', { name: words.en.read.tellIt })).toBeAttached();
-
     await page.mouse.move(300, 500);
     await page.mouse.down();
     await page.mouse.move(300, 300);
     await page.mouse.up();
     await lands(page, 'Rohan');
     await expect(closed).toBeVisible();
+    await beside.getByRole('button', { name: say.next }).click();
+    await expect(page).toHaveURL(/\/read\/bade-bhai-sahab\/2/);
+    await expect(page.getByRole('button', { name: words.en.read.listen, exact: true })).toBeVisible();
+    await page.goBack();
+    await lands(page, 'Rohan');
   });
 
   test('buttons, keys, wheel and the edge of the next reel all lead on', async ({ page }) => {

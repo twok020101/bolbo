@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import type { StoryFilm } from '../../../shared/api.ts';
 import type { Book } from '../../../shared/book.ts';
 import type { Telling } from '../../../shared/telling.ts';
+import { tellerName } from '../../names.ts';
 import { useLang } from '../../session.ts';
 import { type Lamp, lineUp } from '../../stage/stage.ts';
 import { words } from '../../words.ts';
@@ -52,7 +53,7 @@ export function Films({ films, bookOf, onOpen }: FilmsProps) {
               <LineUp film={parts.map((part) => ({ story, part }))} lamp={lampOf(book)} />
               <span class="lbl">
                 <b>{book.title[lang]}</b>
-                <span>{teller.name}</span>
+                <span>{tellerName(teller, lang)}</span>
                 {teller.ai && <small>{watch.ai}</small>}
                 <small>{say.parts(parts.length)}</small>
               </span>
