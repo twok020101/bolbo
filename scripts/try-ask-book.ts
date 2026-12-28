@@ -11,7 +11,16 @@ import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Guest, Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
-import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
+import {
+  after,
+  before,
+  nearness,
+  type Passage,
+  packed,
+  passagesOf,
+  placesFor,
+  placesLater,
+} from '../worker/make/passages.ts';
 import {
   ask,
   chances,
@@ -22,7 +31,7 @@ import {
   readAloud,
 } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isAllWritten, isMadeUp, whatTheBookSays, whereItIsWritten } from '../worker/prompts/ask-book.ts';
+import { isMadeUp, isToldTooEarly, whatTheBookSays } from '../worker/prompts/ask-book.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -149,12 +158,18 @@ for (const [place, at, questions] of PLACES) {
   const chapter = chapterOf(Number(n));
   note(`\n## ${place}, until ${at}`);
   for (const [lang, typed] of questions) {
-    const chapters = await Promise.all(
-      Array.from({ length: chapter }, async (_, i) => {
+    const whole = await Promise.all(
+      Array.from({ length: book.chapters.length }, async (_, i) => {
         const all = passagesOf(i + 1, blocksOf(book, i + 1, lang));
         const name = `${id}-${i + 1}${book.lang ? '' : lang === 'hi' ? '-hi' : '-en'}`;
         return { name, all };
       }),
+    );
+    const [chapters, later] = [whole.slice(0, chapter), whole.slice(chapter - 1)];
+    const unread = after(
+      later.flatMap((each) => each.all),
+      chapter,
+      at,
     );
     const all = before(
       chapters.flatMap((each) => each.all),
@@ -213,17 +228,23 @@ for (const [place, at, questions] of PLACES) {
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
       const [doubt, doubtMs] = await timed(() => chances(ticket(), state, isMadeUp));
-      const written = whereItIsWritten(
-        lines.map(({ text }) => text),
-        answer.says,
-      );
-      const [found, foundMs] = line ? await timed(() => ask(ticket(), MODELS[0], written)) : [];
+      const [saysVector] = await timed(() => embedQuestion(ticket(), answer.says));
+      const nearLater: number[] = [];
+      for (const { name, all } of later)
+        nearLater.push(...nearness(await vectorsOf(name, all), saysVector ?? []));
+      const ahead = placesLater(unread, nearLater, answer.says).flat();
+      const spoils = {
+        read: state.lines,
+        later: ahead.map(({ text }) => text).join('\n'),
+        answer: answer.says,
+      };
+      const [early, earlyMs] = line ? await timed(() => chances(ticket(), spoils, isToldTooEarly)) : [];
       note(
         `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
-      if (foundMs)
+      if (earlyMs)
         note(
-          `  - **${found && isAllWritten(found.claims) ? 'all written' : 'NOT ALL WRITTEN'}**, ${foundMs}: ${found?.claims.map(({ says, line, shows }) => `${says} [${line}, ${shows}]`).join(' · ')}`,
+          `  - told too early: ${early?.map((chance) => chance.toFixed(2)).join(' and ')} (${earlyMs}, ${ahead.length} later lines, from ${ahead[0]?.chapter} to ${ahead.at(-1)?.chapter})`,
         );
     }
     console.log(place, lang, typed);
