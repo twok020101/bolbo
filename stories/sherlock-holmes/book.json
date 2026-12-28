@@ -16,6 +16,7 @@
       "en": "The whole book, from a free library of old books"
     }
   },
+  "tales": true,
   "chapters": [
     { "title": "A Scandal in Bohemia", "words": 8521 },
     { "title": "The Red-Headed League", "words": 9105 },

@@ -94,6 +94,11 @@ export type Guest = {
   who: string;
   /** Whose “I” the pages are, as they would say it, such as “your little brother”. Missing when it is theirs or nobody's. */
   toldBy?: string;
+  /**
+   * What they lived through in each section, by its number, told to them as “you”. For someone at the middle of a story
+   * that another tells. Read instead of its pages, the model no longer takes that one's “I” for theirs.
+   */
+  lived?: Record<string, string>;
   manner: string;
   /** Where they are in the book. Missing when they are in all of it. */
   chapters?: number[];

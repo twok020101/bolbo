@@ -16,6 +16,7 @@
       "en": "Some stories of this book, from a free library of old books"
     }
   },
+  "tales": true,
   "chapters": [
     { "title": "Mowgli’s Brothers", "words": 7401 },
     { "title": "Kaa’s Hunting", "words": 8992 },

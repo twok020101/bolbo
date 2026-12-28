@@ -4,7 +4,7 @@ import type { Book } from '../../shared/book.ts';
 import { guestsAt } from '../../shared/guests.ts';
 import { typedIn } from '../../shared/languages.ts';
 import type { Guest } from '../../shared/story.ts';
-import { whatTheySay } from '../../worker/prompts/meet.ts';
+import { livedUntil, whatTheySay } from '../../worker/prompts/meet.ts';
 
 /** Who can be talked with, and what they are told. */
 
@@ -33,10 +33,9 @@ describe.each(Object.keys(books))('%s', (path) => {
     }
   });
 
-  it('says who tells the pages for everyone else in them', () => {
-    for (const { who, toldBy } of all) {
-      const isTold = /\btells all of this: /.test(who) && !/\b(?:You tell|He tells) all of this\b/.test(who);
-      expect(Boolean(toldBy), who).toBe(isTold || /tells her grandson/.test(who));
+  it('knows what someone lived through in every section, or in none', () => {
+    for (const { id, lived } of all) {
+      if (lived) expect(Object.keys(lived).map(Number), id).toEqual(sections.map(({ n }) => n));
     }
   });
 });
@@ -69,14 +68,31 @@ describe('what someone from a book says', () => {
     expect(said.indexOf('You are Alice, a girl of seven')).toBeGreaterThan(said.indexOf('Reader: Hello!'));
   });
 
-  it('hears in front of every line who tells it, when that is somebody else', () => {
+  it('hears who tells the pages in front of every line, when that is somebody else', () => {
+    const [, ishwari] = guests['../../stories/nasha/guests.json'] ?? [];
+    const read = 'He was rich.\nI was poor.';
+    const { said } = whatTheySay({
+      guest: ishwari as Guest,
+      title: '',
+      read,
+      talk: [],
+      lang: 'en',
+      isLast: false,
+    });
+    expect(said).toContain('your friend Bir says: He was rich.\nyour friend Bir says: I was poor.');
+    expect(ask([]).said).not.toContain('says:');
+  });
+
+  it('is said by the big brother from what he lived through, not from what his brother tells', () => {
     const elder = guests['../../stories/bade-bhai-sahab/guests.json']?.find(
       ({ id }) => id === 'elder',
     ) as Guest;
-    const read = 'He failed.\nI fly kites, and hide it from him.';
+    const read = livedUntil(elder, 2) ?? '';
+    expect(read).toContain('you failed for the second time');
+    expect(read).not.toContain('You grabbed his hand');
     const { said } = whatTheySay({ guest: elder, title: '', read, talk: [], lang: 'en', isLast: false });
-    expect(said).toContain('your little brother says: He failed.\nyour little brother says: I fly kites');
-    expect(ask([]).said).not.toContain('says:');
+    expect(said).not.toContain('says:');
+    expect(said).not.toContain('Every “I” above');
   });
 
   it('asks a question only on some turns, and none at the end', () => {

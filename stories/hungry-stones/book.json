@@ -16,6 +16,7 @@
       "en": "Some stories of this book, from a free library of old books"
     }
   },
+  "tales": true,
   "chapters": [
     { "title": "The Hungry Stones", "words": 4791 },
     { "title": "Once There Was a King", "words": 2833 },

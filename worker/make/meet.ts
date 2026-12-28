@@ -13,8 +13,8 @@ import { toBase64 } from '../paid/ticket.ts';
 import {
   isGivenAway,
   isInDanger,
-  isTheTellers,
   lastOf,
+  livedUntil,
   SURE_OF_DANGER,
   SURE_OF_GIVING_AWAY,
   whatTheySay,
@@ -98,7 +98,7 @@ export async function reply(
   { lang, page, talk }: TalkOn,
 ): Promise<Reply> {
   const work = talkWork(env, me, book.id);
-  const read = await readUntil(env, me.id, book, n, page);
+  const read = livedUntil(guest, n) ?? (await readUntil(env, me.id, book, n, page));
   const isLast = talk.filter(({ by }) => by === 'me').length >= MEET_TURNS;
   const question = whatTheySay({ guest, title: book.title.en, read, talk, lang, isLast });
   const price = priceFor(question.system.length + question.said.length, question.tokens);
@@ -112,17 +112,17 @@ export async function reply(
   const [isDanger, first] = await Promise.all([inDanger(work, turn, talk), asked(`${turn}:say`, TALKERS)]);
   if (isDanger) return care(work, turn, lang);
   const heard = async (says: string, turn: string) => {
-    const [sound, isFine, isAgain] = await Promise.all([
+    const [sound, isFine, isAway] = await Promise.all([
       voiceOf(work, turn, guest, says, lang),
       isFineToHear(work, turn, says),
-      isWrong(work, turn, guest, says, last),
+      givesAway(work, turn, says, last),
     ]);
     if (!isFine) throw new Refused('failed', 'not fine to hear');
-    return { reply: { says, lang, sound, isOver: isLast }, isAgain };
+    return { reply: { says, lang, sound, isOver: isLast }, isAway };
   };
   const once = await heard(first, turn);
-  if (!once.isAgain) return once.reply;
-  // It takes a second longer, and nobody hears how the story goes on, or someone who takes themselves for another.
+  if (!once.isAway) return once.reply;
+  // It takes a second longer, and nobody hears how the story goes on.
   const again = await asked(`${turn}:say-again`, TALKERS.toReversed());
   return (await heard(again, `${turn}:again`)).reply;
 }
@@ -141,7 +141,7 @@ async function hello(
   const saved = async () => (await readBookFile(MEDIA, work.book, `${name}-aloud`)) as Reply | null;
   const before = await saved();
   if (before) return before;
-  /** The first greeting that is right. Everybody hears it, so it may take a while. */
+  /** The first greeting that gives nothing away. Everybody hears it, so it may take a while. */
   const greet = async () => {
     let answer = '';
     for (let turn = 0; turn < GREETINGS; turn++) {
@@ -155,7 +155,7 @@ async function hello(
         price,
         TALKERS,
       );
-      if (!(await isWrong(work, id, guest, answer, last))) break;
+      if (!(await givesAway(work, id, answer, last))) break;
     }
     return answer;
   };
@@ -202,20 +202,10 @@ export async function inDanger(work: BookWork, turn: string, talk: Talked[]): Pr
   return found?.some((chance) => chance >= SURE_OF_DANGER) ?? false;
 }
 
-/**
- * Whether they give away how it goes on, or take what the teller did for their own. When Prism can't look, they are still
- * heard.
- */
-async function isWrong(
-  work: BookWork,
-  turn: string,
-  { toldBy, name }: Guest,
-  says: string,
-  last: string,
-): Promise<boolean> {
-  const state = { last_lines: last, character: name.en, character_says: says };
-  const questions = { ...isGivenAway, ...(toldBy && isTheTellers(toldBy)) };
-  const found = await asksPrism(work, `${turn}:away`, state, questions);
+/** When Prism can't look, they are still heard. */
+async function givesAway(work: BookWork, turn: string, says: string, last: string): Promise<boolean> {
+  const state = { last_lines: last, character_says: says };
+  const found = await asksPrism(work, `${turn}:away`, state, isGivenAway);
   return found?.some((chance) => chance >= SURE_OF_GIVING_AWAY) ?? false;
 }
 

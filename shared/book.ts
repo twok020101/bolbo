@@ -11,6 +11,8 @@ export type Book = {
   lang?: string;
   /** Where the whole text comes from. Missing when someone brought their own book. */
   original?: { url: string; label: Both };
+  /** Every chapter is a story of its own. */
+  tales?: true;
   /** Numbered from 1. */
   chapters: ChapterInfo[];
   /** In the order they are read. */
@@ -83,16 +85,30 @@ export function nextSection(book: Book, n: number): Section | undefined {
   return here && book.sections[book.sections.indexOf(here) + 1];
 }
 
+/** How the story goes on for someone who heard section `n`. Undefined at its end, also where a book has another one next. */
+export function goesOn(book: Book, n: number): Section | undefined {
+  const next = nextSection(book, n);
+  return next && isSameStory(book, n, next.n) ? next : undefined;
+}
+
+/** Where the story that section `n` is in begins. */
+export const storyStart = (book: Book, n: number): Section | undefined =>
+  book.sections.find((section) => isSameStory(book, n, section.n));
+
+const isSameStory = ({ tales }: Pick<Book, 'tales'>, a: number, b: number): boolean =>
+  !tales || chapterOf(a) === chapterOf(b);
+
 export function sectionBefore(book: Book, n: number): Section | undefined {
   const here = sectionOf(book, n);
   return here && book.sections[book.sections.indexOf(here) - 1];
 }
 
-/** The longest row of told sections that follow each other. Empty when there are no two: that makes no film. */
-export function filmOf(book: Pick<Book, 'sections'>, told: number[]): number[] {
+/** The longest row of told sections of one story that follow each other. Empty when there are no two: that makes no film. */
+export function filmOf(book: Pick<Book, 'sections' | 'tales'>, told: number[]): number[] {
   let best: number[] = [];
   let row: number[] = [];
   for (const { n } of book.sections) {
+    if (!isSameStory(book, row.at(-1) ?? n, n)) row = [];
     row = told.includes(n) ? [...row, n] : [];
     if (row.length > best.length) best = row;
   }
