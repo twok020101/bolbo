@@ -10,6 +10,8 @@ test.use({ launchOptions: { args: speaking({ talk: 3, pause: 1 }) }, locale: 'en
 const { meet, tell, read } = words.en;
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const says = (page: Page) => page.locator('.says');
+/** The picture of someone. It stays hidden until it is there. */
+const drawn = (page: Page, where: string) => page.locator(`${where} img:not(.sh)`);
 
 async function open(page: Page, path: string) {
   await page.addInitScript(() => {
@@ -32,6 +34,7 @@ test('a reader talks with Alice at the end of a section, aloud and in writing, a
   await turnTo(page, talk);
   await talk.click();
   await expect(says(page)).toHaveText('Hello, did you like it?');
+  await expect(drawn(page, '.b-guest')).toBeVisible();
   await expect(page.getByText(meet.honest)).toBeVisible();
 
   // Asked once, before the microphone opens.
@@ -55,6 +58,16 @@ test('a reader talks with Alice at the end of a section, aloud and in writing, a
   await expect(button(page, read.tellIt)).toBeVisible();
   await button(page, read.goOn).click();
   await expect(page).toHaveURL(/\/read\/alice\/102/);
+});
+
+test('whoever can be talked with is seen, also by someone who has not watched anything yet', async ({
+  page,
+}) => {
+  await open(page, '/meet/sherlock-holmes/801');
+  await expect(drawn(page, '.stands')).toHaveCount(2);
+  for (const one of await drawn(page, '.stands').all()) await expect(one).toBeVisible();
+  await page.getByRole('button', { name: 'Dr. Watson' }).click();
+  await expect(drawn(page, '.b-guest')).toBeVisible();
 });
 
 test('someone in danger gets the numbers of people who listen', async ({ page }) => {

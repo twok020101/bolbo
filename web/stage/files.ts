@@ -34,7 +34,7 @@ const findThings = () =>
 
 /** The same for the people of each book. Until then, and without them, plain puppets play. */
 let personOf = (_story: string, _picture: string): string => '';
-const findPeople = () =>
+export const findPeople = () =>
   import('./people.ts').then(
     (people) => {
       personOf = people.personOf;
