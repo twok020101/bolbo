@@ -16,6 +16,8 @@ type Video = {
   label: string;
   onPlay: () => void;
   onEnd: () => void;
+  /** They paused it, or put their phone away. */
+  onStop?: () => void;
   /** It stops being the one they watch, after this many seconds of it. */
   onLeft: (secs: number) => void;
 };
@@ -23,7 +25,7 @@ type Video = {
 /** Puts the puppets on the cloth. They play while the reel is on screen, and wait at the start next to it. */
 export function useReelVideo(
   cloth: { current: HTMLElement | null },
-  { telling, subtitles, place, quiet, held, onPlay, onEnd, onLeft, ...look }: Video,
+  { telling, subtitles, place, quiet, held, onPlay, onEnd, onStop, onLeft, ...look }: Video,
 ) {
   const player = useRef<Player>(undefined);
   /**
@@ -31,8 +33,8 @@ export function useReelVideo(
    * phone wants a tap first, as after opening a shared link.
    */
   const [posed, setPosed] = useState(place !== 'opening');
-  const on = useRef({ onPlay, onEnd, onLeft });
-  on.current = { onPlay, onEnd, onLeft };
+  const on = useRef({ onPlay, onEnd, onStop, onLeft });
+  on.current = { onPlay, onEnd, onStop, onLeft };
 
   useEffect(() => {
     if (!cloth.current) return;
@@ -43,6 +45,7 @@ export function useReelVideo(
       posed,
       onPlay: () => on.current.onPlay(),
       onEnd: () => on.current.onEnd(),
+      onStop: () => on.current.onStop?.(),
       onRefused: () => setPosed(true),
     });
     player.current = playing;

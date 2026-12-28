@@ -16,6 +16,8 @@ export type Route =
   | { at: 'paper' }
   /** The feed. With an id it opens at that telling, and the rest of the feed is below it. */
   | { at: 'watch'; id?: string }
+  /** The parts of a book that someone told, one after the other. */
+  | { at: 'film'; teller: string; story: string }
   /** With an id: a telling of theirs that isn't posted yet. */
   | { at: 'me'; id?: string }
   /** Their own family's videos. */
@@ -35,6 +37,8 @@ export function toPath(route: Route): string {
       return `/meet/${route.story}/${route.part}`;
     case 'watch':
       return route.id ? `/t/${route.id}` : '/watch';
+    case 'film':
+      return `/film/${route.teller}/${route.story}`;
     case 'me':
       return route.id ? `/me/${route.id}` : '/me';
     case 'invite':
@@ -53,6 +57,7 @@ export function toRoute({ pathname, search, hash }: Pick<URL, 'pathname' | 'sear
   }
   if ((at === 'tell' || at === 'meet') && first) return { at, story: first, part };
   if (at === 't' && first) return { at: 'watch', id: first };
+  if (at === 'film' && first && second) return { at, teller: first, story: second };
   if (at === 'f' && hash) return { at: 'invite', token: hash.slice(1) };
   if (at === 'me') return { at, id: first };
   if (at === 'books' || at === 'remember' || at === 'paper' || at === 'watch' || at === 'family')

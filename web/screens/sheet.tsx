@@ -6,7 +6,7 @@ import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { Choices } from '../design/parts/slip.tsx';
 import { sendLink } from '../link.ts';
-import { toPath } from '../route.ts';
+import { go, type Route, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import { musicOf } from '../stage/files.ts';
 import { musicOn, setMusic } from '../stage/stage.ts';
@@ -33,7 +33,7 @@ type LinksProps = {
 
 /** The line this part stops on, and the smaller choices. */
 export function Links({
-  view: { telling, teller, mine, followed, audience },
+  view: { telling, teller, mine, followed, audience, film },
   book,
   after,
   onNext,
@@ -53,9 +53,14 @@ export function Links({
         </p>
       )}
       <div class="links">
+        {film && (
+          <TextButton onClick={() => go({ at: 'film', teller: teller.id, story: book.id })}>
+            {say.film.enter(film)}
+          </TextButton>
+        )}
         {onNext && <TextButton onClick={onNext}>{after ?? say.watch.nextVideo}</TextButton>}
         {audience === 'everyone' && (
-          <Send id={id} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
+          <Send to={{ at: 'watch', id }} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
         )}
         {onLanguage && (
           <span class="narrow">
@@ -156,12 +161,13 @@ export function NextPage({ book, n }: { book: Book; n: number }) {
   return typeof text === 'object' ? <Page book={book} n={n} lang={lang} text={text} /> : null;
 }
 
-function Send({ id, title }: { id: string; title: string }) {
+/** `title` goes before the link. */
+export function Send({ to, title }: { to: Route; title: string }) {
   const { send, copied } = words[useLang()].watch;
   const [done, setDone] = useState(false);
   const onSend = async () => {
     // It may be refused. The same link is in the browser's address bar.
-    const how = await sendLink(toPath({ at: 'watch', id }), title);
+    const how = await sendLink(toPath(to), title);
     setDone(how === 'copied');
   };
   return <TextButton onClick={onSend}>{done ? copied : send}</TextButton>;

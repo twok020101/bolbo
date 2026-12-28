@@ -167,10 +167,13 @@ const drawn: Record<string, { lamp: Lamp; art: ComponentChildren }> = {
 const LAMPS: Lamp[] = ['parrot', 'monsoon', 'haldi', 'guava'];
 
 /** The same book always has the same one. */
-function lampOf(id: string): Lamp {
+function anyLamp(id: string): Lamp {
   const sum = [...id].reduce((all, letter) => all + letter.charCodeAt(0), 0);
   return LAMPS[sum % LAMPS.length] ?? 'haldi';
 }
+
+/** The colour of a book's cover. */
+export const lampOf = ({ id }: Book): Lamp => drawn[id]?.lamp ?? anyLamp(id);
 
 /** Whether its title and its author are on the cover, because there is nothing else to draw on it. */
 export const isPlain = ({ id }: Book): boolean => !drawn[id];
@@ -178,7 +181,8 @@ export const isPlain = ({ id }: Book): boolean => !drawn[id];
 /** `bare` leaves the title out where it stands beside the cover. */
 export function Cover({ book, bare }: { book: Book; bare?: boolean }) {
   const lang = useLang();
-  const { lamp, art } = drawn[book.id] ?? { lamp: lampOf(book.id) };
+  const lamp = lampOf(book);
+  const art = drawn[book.id]?.art;
   // Someone's own book keeps the language of its letters.
   const own = art ? undefined : book.lang;
   return (

@@ -2,7 +2,7 @@ import { useEffect } from 'preact/hooks';
 import type { Lang } from '../shared/story.ts';
 import type { Route } from './route.ts';
 import { useLang } from './session.ts';
-import { titleOf } from './stories.ts';
+import { bookOf, titleOf } from './stories.ts';
 import { words } from './words.ts';
 
 function nameOf(route: Route, lang: Lang): string {
@@ -23,6 +23,8 @@ function nameOf(route: Route, lang: Lang): string {
     case 'family':
     case 'invite':
       return family.title;
+    case 'film':
+      return bookOf(route.story)?.title[lang] ?? '';
     default:
       return titleOf(route.story, route.part, lang);
   }

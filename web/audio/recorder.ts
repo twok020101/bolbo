@@ -1,3 +1,4 @@
+import { keepScreenOn } from '../awake.ts';
 import { LISTEN_EVERY, loudnessOf, newMeter } from './loudness.ts';
 import { decode, type Sound, secondsOf } from './sound.ts';
 
@@ -217,9 +218,4 @@ function listenTo(stream: MediaStream, context: AudioContext): () => number {
     analyser.getFloatTimeDomainData(samples);
     return loudnessOf(samples);
   };
-}
-
-async function keepScreenOn() {
-  // Not every phone offers it, and it can refuse on a low battery. Then a locked screen ends the recording.
-  return navigator.wakeLock?.request('screen').catch(() => undefined);
 }

@@ -1,21 +1,39 @@
 import type { MyTelling } from '../shared/api.ts';
-import { nextSection } from '../shared/book.ts';
+import { filmOf, nextSection } from '../shared/book.ts';
+import { isUpload } from '../shared/upload.ts';
 import { ApiError, api } from './api.ts';
 import { meetBook } from './book/met.ts';
 import { bookOf, shelf } from './stories.ts';
 
 /** What a person's own page knows about the things they told. */
 
+export type Mine = { id: string; tellings: MyTelling[] };
+
 /** Everything they finished, newest first. Someone without the cookie has told nothing. */
-export async function myTellings(): Promise<MyTelling[]> {
+export async function myPage(): Promise<Mine> {
   try {
-    const { tellings } = await api.me();
+    const { id, tellings } = await api.me();
     for (const { story, part, title } of tellings) if (title) meetBook(story, part, { title });
-    return tellings;
+    return { id, tellings };
   } catch (error) {
-    if (error instanceof ApiError && error.why === 'gone') return [];
+    if (error instanceof ApiError && error.why === 'gone') return { id: '', tellings: [] };
     throw error;
   }
+}
+
+export const myTellings = async (): Promise<MyTelling[]> => (await myPage()).tellings;
+
+/** The books of which they told everyone parts that follow each other. Those can be watched as one film. */
+export function myFilms(tellings: MyTelling[]): { story: string; parts: number[] }[] {
+  const open = tellings.filter(
+    ({ audience, review }) => audience === 'everyone' && (review === 'passed' || review === 'approved'),
+  );
+  return [...new Set(open.map(({ story }) => story))].flatMap((story) => {
+    const book = bookOf(story);
+    const told = open.filter((telling) => telling.story === story).map(({ part }) => part);
+    const parts = book && !isUpload(story) ? filmOf(book, told) : [];
+    return parts.length ? [{ story, parts }] : [];
+  });
 }
 
 export type News =

@@ -1,5 +1,5 @@
 import type { BookOfTelling, Teller, TellingView } from '../shared/api.ts';
-import { nextSection } from '../shared/book.ts';
+import { filmOf, nextSection } from '../shared/book.ts';
 import type { Telling } from '../shared/telling.ts';
 import { isUpload } from '../shared/upload.ts';
 import { type Card, cards } from './db/lists.ts';
@@ -48,6 +48,7 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
   const copy = await bookOf(env.MEDIA, telling);
   const book = copy ? undefined : await bookFor(env, me, story);
   const nextPart = copy ? copy.next : book && nextSection(book, part)?.n;
+  const parts = book && !isUpload(story) ? filmOf(book, JSON.parse(card.told)) : [];
   return {
     telling,
     book: copy && { ...copy.book, opens: card.opens === 1 },
@@ -61,6 +62,7 @@ async function viewOf(env: Bindings, card: Card, telling: Telling, me: string): 
     asked: card.asked === 1,
     // Only a telling of the very next section carries on from this one.
     next: card.next && card.next_part === nextPart ? card.next : undefined,
+    film: parts.includes(part) ? parts.length : undefined,
     audience: card.audience,
     review: card.review,
   };

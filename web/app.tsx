@@ -19,6 +19,7 @@ const Meet = later(async () => (await import('./screens/meet.tsx')).Meet);
 const Remember = later(async () => (await import('./screens/remember.tsx')).Remember);
 const Paper = later(async () => (await import('./screens/paper.tsx')).Paper);
 const Watch = later(async () => (await import('./screens/watch.tsx')).Watch);
+const Film = later(async () => (await import('./screens/film.tsx')).Film);
 const Me = later(async () => (await import('./screens/me.tsx')).Me);
 const Unposted = later(async () => (await import('./screens/unposted.tsx')).Unposted);
 const Family = later(async () => (await import('./screens/family.tsx')).Family);
@@ -68,6 +69,8 @@ function screen(route: Route): ComponentChild {
       return <Invite key={route.token} token={route.token} />;
     case 'watch':
       return <Watch key={route.id} id={route.id} />;
+    case 'film':
+      return <Film key={`${route.teller}/${route.story}`} teller={route.teller} story={route.story} />;
     default:
       return <Open />;
   }
