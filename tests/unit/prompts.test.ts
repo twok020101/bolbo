@@ -323,5 +323,14 @@ describe('what someone tells', () => {
     ]);
   });
 
-  it('has to come back in the other language', () => expect(read(answer(SAID))).toBeNull());
+  it('has to come back in the other language', () => {
+    expect(read(answer(SAID))).toBeNull();
+    const typed = [
+      'Ek ladka tha, yaar!',
+      'Woh patang udata tha',
+      'Bhai Sahab ka mood off',
+      'Phir dono bhaage',
+    ];
+    expect(read(answer(typed))).toBeNull();
+  });
 });
