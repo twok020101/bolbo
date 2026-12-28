@@ -115,3 +115,12 @@ export function placesFor(passages: Passage[], near: (number | undefined)[], ask
   ]);
   return passages.filter((_, i) => has[i] && chosen.has(i));
 }
+
+/** In letters. A shorter line, such as “Poor Alice!”, shows nothing by itself. */
+const SHOWS = 25;
+
+/** Of the lines that an answer comes from, the one that is nearest to it. 105B often names one beside it. */
+export function lineFor(lines: Line[], near: number[]): Line | undefined {
+  const scores = lines.map(({ text }, i) => (text.length < SHOWS ? -1 : (near[i] ?? -1)));
+  return lines[scores.indexOf(Math.max(...scores))];
+}

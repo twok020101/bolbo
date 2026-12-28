@@ -1,5 +1,5 @@
 // Asks the real Sarvam about our books, the way the app does, with questions that readers could have. Read the answers
-// before a change of the question goes live: they may tell nothing of what comes later. Less than Rs 5 for all.
+// before a change of the question goes live: they may tell nothing of what comes later. Less than Rs 7 for all.
 //   node --env-file=.env scripts/try-ask-book.ts <folder> [alice-701] [voices]
 // <folder>/answers.md has what was found and every answer by both models. With `voices` each question is said by a
 // Sarvam voice first, and Dictate writes it down. What a book is about is kept in the folder, and paid for once.
@@ -10,7 +10,15 @@ import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
-import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
+import {
+  before,
+  lineFor,
+  nearness,
+  type Passage,
+  packed,
+  passagesOf,
+  placesFor,
+} from '../worker/make/passages.ts';
 import {
   ask,
   chances,
@@ -49,6 +57,9 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'वो दरवाज़े वाली छोटी चाबी कहाँ मिली थी?'],
       ['ta', 'ஆலிஸ் ஏன் அழுதாள்?'],
       ['en', 'Who stole the tarts?'],
+      ['en', 'Is it all only a dream?'],
+      ['en', 'Who is the Mock Turtle?'],
+      ['en', 'Does the Queen cut off anyone’s head?'],
     ],
   ],
   [
@@ -62,6 +73,9 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'जेबेज़ विल्सन कौन था?'],
       ['en', 'Where does Holmes live?'],
       ['bn', 'হেলেন স্টোনার কে?'],
+      ['en', 'What is the speckled band?'],
+      ['en', 'Who killed Julia?'],
+      ['en', 'Who is Professor Moriarty?'],
     ],
   ],
   [
@@ -72,6 +86,8 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'शेर खान मोगली से नफ़रत क्यों करता है?'],
       ['en', 'Does Mowgli kill Shere Khan?'],
       ['mr', 'अकेला कोण आहे?'],
+      ['en', 'How does Shere Khan die?'],
+      ['hi', 'क्या मोगली गाँव में रहने लगता है?'],
     ],
   ],
   [
@@ -82,6 +98,7 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['hi', 'बेगम साहिबा नाराज़ क्यों हुईं?'],
       ['en', 'Who is Mirza?'],
       ['hi', 'आख़िर में दोनों का क्या होता है?'],
+      ['hi', 'क्या दोनों एक दूसरे को मार देते हैं?'],
     ],
   ],
   [
@@ -90,6 +107,7 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
     [
       ['hi', 'बड़े भाई किस दरजे में थे?'],
       ['en', 'How much older is his brother?'],
+      ['hi', 'क्या बड़े भाई फिर से फ़ेल होते हैं?'],
     ],
   ],
 ];
@@ -194,8 +212,16 @@ for (const [place, at, questions] of PLACES) {
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
       const [doubt, doubtMs] = await timed(() => chances(ticket(), state, isMadeUp));
+      const weighed = lines.map(({ text }) => text);
+      const [near, nearMs] = await timed(async () =>
+        nearness(
+          packed(await embedPassages(ticket(), weighed)),
+          await embedQuestion(ticket(), `${asked} ${answer.says}`),
+        ),
+      );
+      const other = line && near && lineFor(lines, near);
       note(
-        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
+        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}${other ? `\n  - nearest (${nearMs}; ${other.chapter}, ${other.at}): ${other.text}` : ''}`,
       );
     }
     console.log(place, lang, typed);

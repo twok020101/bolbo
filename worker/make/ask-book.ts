@@ -32,7 +32,7 @@ const EDITION = 1;
 const CHAPTERS = 40;
 /** So many chapters are weighed at a time, the first time that someone asks. */
 const AT_ONCE = 4;
-/** Of the pages they read last, in letters. Names are spelled as they are there. */
+/** The end of the chapters until this one, in letters. Only for Dictate, which spells the names as they are there. */
 const PAGES = 20_000;
 
 type Read = {

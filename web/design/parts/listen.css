@@ -70,9 +70,30 @@
     margin-left: auto;
   }
 }
-/* Large text: a name would lose all but its first letter. */
+/* Large text: a name would lose all but its first letter, and the two buttons take the whole line. */
 @container (max-width: 240px) {
   .b-listen .who {
+    display: none;
+  }
+  .b-foot:has(.b-ask-button) {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .b-foot:has(.b-ask-button) .b-listen {
+    flex: none;
+    margin-left: 0;
+  }
+  .b-foot:has(.b-ask-button) .b-listen button,
+  .b-foot .b-ask-button {
+    gap: 4px;
+    padding-inline: 6px 8px;
+  }
+  .b-foot:has(.b-ask-button) [role="status"]:not(:has(.again)) {
+    position: absolute;
+    visibility: hidden;
+  }
+  .b-listen:has(.pace) ~ .b-ask-button span,
+  .b-foot:has(.again) .b-ask-button {
     display: none;
   }
 }

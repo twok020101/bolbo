@@ -152,3 +152,13 @@ export async function joinFamily(teller: Browser, relative: Browser): Promise<Fa
 
 export const filesOf = async (id: string) =>
   (await env.MEDIA.list({ prefix: folder(id) })).objects.map((file) => file.key);
+
+/** Silence, as real MP3 frames: 24 kHz, 64 kbit/s, 24 ms each. */
+export const mp3 = (seconds: number) => {
+  const frame = new Uint8Array(192);
+  frame.set([0xff, 0xf3, 0x84, 0xc4]);
+  const count = Math.ceil(seconds / 0.024);
+  const file = new Uint8Array(count * frame.length);
+  for (let i = 0; i < count; i++) file.set(frame, i * frame.length);
+  return file;
+};
