@@ -93,7 +93,7 @@ export function choose(tries: Try[], isLast: boolean): number | 'next' | 'none' 
  * From the first chance of a yes the other model is asked too, and the answer with the smaller one counts. From the
  * second nobody hears it. Prism had 0.87 for a good answer in Tamil, so it can't decide by itself.
  */
-export const [DOUBTFUL, MADE_UP] = [0.4, 0.95];
+export const [DOUBTFUL, MADE_UP] = [0.4, 0.9];
 /** The least doubt of an answer that is about the reader. */
 const MIXED_UP = 0.9;
 /**
