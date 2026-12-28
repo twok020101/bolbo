@@ -142,8 +142,12 @@ describe('a voice like the teller’s', () => {
 
   it('can always be taken back, also from a network with many hearts', async () => {
     const id = await allowed();
-    for (let i = 0; i < 70; i++) await teller.status('PUT', `/api/tellings/${id}/heart`);
-    expect(await teller.status('PUT', `/api/tellings/${id}/heart`)).toBe(429);
+    let status = 0;
+    // 60 a minute, counted by the clock: a new minute can begin in the middle of them.
+    for (let i = 0; i <= 120 && status !== 429; i++) {
+      status = await teller.status('PUT', `/api/tellings/${id}/heart`);
+    }
+    expect(status).toBe(429);
     expect(await allow(teller, id, 0)).toBe(204);
   });
 

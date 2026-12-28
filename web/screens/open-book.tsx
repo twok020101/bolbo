@@ -32,7 +32,7 @@ import {
 } from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
-import { hasStoryBefore, isBack } from '../book/so-far.ts';
+import { hasStoryBefore, isBack, unreadAt } from '../book/so-far.ts';
 import {
   isSame,
   type Stretch,
@@ -56,7 +56,7 @@ import { unlock } from '../stage/stage.ts';
 import { loadBeside, minutesFor, textLang } from '../stories.ts';
 import type { Why } from '../wait.ts';
 import { type Words, words } from '../words.ts';
-import { ArrivedSlip, wayFrom } from './arrived.tsx';
+import { ArrivedSlip, OwnLangSlip, wayFrom } from './arrived.tsx';
 import { AskBookSlip } from './ask-book.tsx';
 import { ChapterText } from './chapter-text.tsx';
 import { useListening } from './listen.ts';
@@ -107,15 +107,20 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const { marks, folds } = useKept(book.id);
   const offer = useOffer(book, from);
   const consent = useSendConsent(book);
-  const hint = useHint();
   const [slip, setSlip] = useState<Slip>();
   const [taken, setTaken] = useState<Taken>();
   /** Looked up before this page becomes their place in the book. */
   const [other] = useState(() => (from ? wayFrom(book, part) : undefined));
   const [way, setWay] = useState(other);
+  // Not after another slip: then the second tap to turn the page would only close this one.
+  const hint = useHint(other === undefined);
   /** The story so far: offered when they come back on another day, or being told. */
   const [recap, setRecap] = useState<'offered' | Place | undefined>(() =>
     !from && isBack(book, part) ? 'offered' : undefined,
+  );
+  /** The page could be in their language, and they haven't said yet which one they want. */
+  const [isForeign, setForeign] = useState(
+    () => recap === undefined && lang === book.lang && lang !== own && !keptIn(book.id).lang,
   );
   /** They ask the book something. */
   const [question, setQuestion] = useState<Place>();
@@ -130,8 +135,22 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     setRecap(undefined);
     setQuestion(undefined);
     setDropping(false);
-    if (!way) hint.done();
+    hint.done();
+    // They read on as it is, and are not asked again in this book.
+    if (isForeign) keep(book.id, { lang });
+    setForeign(false);
   };
+  const readIn = (next: string) => {
+    const change = () => {
+      clear();
+      keep(book.id, { lang: next });
+    };
+    if (next === book.lang) change();
+    else consent.first(change);
+  };
+  /** Nothing that they asked for lies over the page. */
+  const isBare = !way && !slip && !taken && !question && typeof recap !== 'object';
+  const toOwnLang = isForeign ? () => readIn(own) : undefined;
   const foldsIn = folds.filter((fold) => fold.chapter === chapter);
   const pages = usePages(
     {
@@ -174,7 +193,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             unlock(); // it is told a few seconds after this tap
             hush();
             clear();
-            setRecap(place);
+            setRecap({ n: place.n, at: unreadAt(place.at) });
           })
       : undefined;
 
@@ -243,8 +262,9 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       setTaken({ stretch: upTo(first, last), word: isSame(first, last) ? first : undefined, isDone });
     },
     onTap({ target, across, isMouse, word }) {
-      if (slip || taken || way || recap || question) return clear();
-      hint.done();
+      if (slip || taken || recap || question) return clear();
+      // What was only offered goes, and the tap still does what it does on a page.
+      if (way || isForeign || hint.isOn) clear();
       if (target.closest('.b-end button, a')) return;
       const by = across < EDGE ? -1 : across > 1 - EDGE ? 1 : undefined;
       const marked = word && markAt(word);
@@ -346,18 +366,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             )}
             {slip === 'letters' && <LettersSlip {...letters} />}
             {slip === 'translate' && (
-              <TranslateSlip
-                lang={wanted}
-                langs={languagesOf(book)}
-                onLang={(next) => {
-                  const change = () => {
-                    keep(book.id, { lang: next });
-                    clear();
-                  };
-                  if (next === book.lang) change();
-                  else consent.first(change);
-                }}
-              />
+              <TranslateSlip lang={wanted} langs={languagesOf(book)} onLang={readIn} />
             )}
             {way && (
               <ArrivedSlip
@@ -368,6 +377,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                   clear();
                   open(chapterOf(way.n), way.at);
                 }}
+                onOwnLang={toOwnLang}
               />
             )}
             {recap === 'offered' && lookBack && !hint.isOn && <BackSlip onTell={lookBack} onRead={clear} />}
@@ -381,10 +391,12 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 blocks={blocks}
                 page={lang}
                 lang={isLanguage(lang) ? lang : own}
+                onSoFar={lookBack}
                 onRead={clear}
               />
             )}
-            {hint.isOn && !way && !slip && !taken && !question && <HintSlip onDone={hint.done} />}
+            {isBare && hint.isOn && <HintSlip onDone={clear} onOwnLang={toOwnLang} />}
+            {isBare && !hint.isOn && toOwnLang && <OwnLangSlip onOwnLang={toOwnLang} onAsItIs={clear} />}
             {taken?.isDone && (
               <WordCard
                 book={book}

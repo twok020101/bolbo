@@ -10,6 +10,7 @@ import { Turn } from '../design/parts/turn.tsx';
 import { useWide } from '../design/parts/wide.ts';
 import { land, useOrder } from '../feed.ts';
 import { firstPart, myTellings, nextPart, ownStories } from '../mine.ts';
+import { tellerName } from '../names.ts';
 import { go, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import type { Lamp } from '../stage/stage.ts';
@@ -40,9 +41,7 @@ export function Watch({ id }: { id?: string }) {
   const ids = Array.isArray(order) ? order : [];
   const start = id ? Math.max(0, ids.indexOf(id)) : 0;
   const [swipedTo, setSwipedTo] = useState<number>();
-  /** On a laptop: the telling whose next part they opened beside it. */
-  const [opened, setOpened] = useState<string>();
-  /** And the one that they have heard to its end. Until then the page beside it would give that away. */
+  /** On a laptop: the telling that they have heard to its end. Until then the page beside it would give that away. */
   const [heard, setHeard] = useState<string>();
   const slot = slots[ids[swipedTo ?? start] ?? ''];
   // At the end of the feed the last page stays open.
@@ -50,7 +49,6 @@ export function Watch({ id }: { id?: string }) {
   if (isHere(slot)) beside.current = slot;
 
   const onAt = (at: number) => {
-    setOpened(undefined);
     setSwipedTo(at);
     if (!localStorage.getItem(SWIPED)) localStorage.setItem(SWIPED, 'yes');
   };
@@ -64,7 +62,7 @@ export function Watch({ id }: { id?: string }) {
   const nameOf = (slot?: Slot) =>
     isHere(slot)
       ? say.watch.nextIs(
-          slot.mine ? say.me.you : slot.teller.name,
+          slot.mine ? say.me.you : tellerName(slot.teller, lang),
           bookOf(slot.telling.story)?.title[lang] ?? '',
         )
       : undefined;
@@ -113,7 +111,6 @@ export function Watch({ id }: { id?: string }) {
         book={told}
         lamp={lampOf(i)}
         place={place}
-        quiet={wide && opened === id}
         onHeard={(all) => setHeard(all ? id : undefined)}
         after={nameOf(slots[ids[i + 1] ?? ''])}
         onNext={onNext}
@@ -131,13 +128,7 @@ export function Watch({ id }: { id?: string }) {
           </YourBook>
         ) : (
           beside.current && (
-            <Beside
-              view={beside.current}
-              opened={opened === beside.current.telling.id}
-              heard={heard === beside.current.telling.id}
-              onOpen={setOpened}
-              fold={isHere(slot)}
-            />
+            <Beside view={beside.current} heard={heard === beside.current.telling.id} fold={isHere(slot)} />
           )
         ))
       }

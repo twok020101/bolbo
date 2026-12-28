@@ -1,6 +1,7 @@
 /* Paper over the page: what someone asks the book, and what it says. */
 .b-ask-book {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .b-ask-book .said {
@@ -25,13 +26,21 @@
   font-size: 15px;
   color: var(--ink-soft);
 }
+/* One line, so that the yellow button stays in sight. The last one is cut by the edge: there are more. */
 .b-ask-book .people {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: -4px -24px;
+  padding: 4px 24px;
+  scroll-padding-inline: 24px;
+  scrollbar-width: none;
 }
 .b-ask-book .people .b-btn {
-  flex: 1 1 140px;
+  flex: 1 0 auto;
+  padding-inline: 16px;
+  font-size: 18px;
 }
 .b-ask-book .b-field {
   padding: 0;
@@ -39,7 +48,52 @@
 .b-ask-book .b-spot {
   margin-top: 0;
 }
+/* The keyboard needs its place. */
+.b-ask-book .b-spot[data-away="true"] {
+  display: none;
+}
 .b-ask-book .b-below {
   min-height: 48px;
   padding: 0;
+}
+
+/* Little room: the yellow button goes beside what can be asked, not below it. */
+@container (max-height: 440px) {
+  .b-ask-book:has(.b-spot) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+  }
+  .b-ask-book > * {
+    grid-column: 1;
+  }
+  .b-ask-book > .b-spot {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .b-ask-book > .b-below {
+    grid-area: 3 / 2 / 4 / 3;
+  }
+  .b-ask-book .people {
+    margin: -4px 0 -4px -16px;
+    padding-left: 16px;
+  }
+}
+/* Large text on a phone: the button comes first, and the rest below it. */
+@container (max-width: 400px) and (max-height: 440px) {
+  .b-ask-book:has(.b-spot) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .b-ask-book > * {
+    grid-column: 1 / 3;
+  }
+  .b-ask-book > .b-spot {
+    grid-area: 2 / 1 / 3 / 2;
+  }
+  .b-ask-book > .b-below {
+    grid-area: 2 / 2 / 3 / 3;
+  }
+  .b-ask-book .people {
+    margin-right: -16px;
+    padding-right: 16px;
+  }
 }

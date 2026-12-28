@@ -16,6 +16,7 @@
       "en": "Some stories of this book, from a free library of old books"
     }
   },
+  "tales": true,
   "chapters": [
     { "title": "How the Raja’s Son won the Princess Labam", "words": 3976 },
     { "title": "The Lambikin", "words": 629 },

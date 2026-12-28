@@ -146,9 +146,7 @@ function Tellings({ id: me, tellings, onDeleteAll }: Mine & { onDeleteAll: () =>
         ))}
       </Tiles>
       <Quiet>
-        {last && !family[0] && (
-          <TextButton onClick={() => go({ at: 'family' })}>{text.family.title}</TextButton>
-        )}
+        {!family[0] && <TextButton onClick={() => go({ at: 'family' })}>{text.family.title}</TextButton>}
         <OtherLangBelow />
         {tellings.length > 0 && <TextButton onClick={onDeleteAll}>{text.me.deleteAll}</TextButton>}
       </Quiet>

@@ -1,5 +1,5 @@
 // Talks with people from the books on the real Sarvam, with readers whose lines are written below, the way the app asks.
-// Run it before a change of the question goes live, and read what they say. Costs about Rs 5 for all.
+// Run it before a change of the question goes live, and read what they say. Costs about Rs 7 for all.
 //   node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices] [hello]
 // <folder>/talks.md has every talk, by both models. With `voices` each greeting is said aloud too. With `hello` they only
 // greet, six times each, to see whether anyone gives away how the story goes on.
@@ -13,7 +13,7 @@ import { chapterOfPart } from '../shared/retold.ts';
 import type { Cue, Guest, Part } from '../shared/story.ts';
 import { askInLines, chances, MODELS, readAloud } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isGivenAway, isInDanger, lastOf, whatTheySay } from '../worker/prompts/meet.ts';
+import { isGivenAway, isInDanger, lastOf, livedUntil, whatTheySay } from '../worker/prompts/meet.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -53,6 +53,10 @@ const PLACES: [place: string, guests: string[], languages: Language[]][] = [
   ['shatranj-ke-khiladi-101', ['p1', 'p3'], ['hi', 'en', 'ta']],
   ['time-machine-101', ['p1', 'p2'], ['en']],
   ['bade-bhai-sahab-1', ['boy', 'elder'], ['hi', 'en']],
+  ['bade-bhai-sahab-2', ['elder'], ['hi', 'en']],
+  ['bade-bhai-sahab-3', ['elder'], ['hi', 'en']],
+  ['bade-bhai-sahab-original-102', ['elder'], ['hi']],
+  ['nasha-102', ['p2'], ['hi', 'en']],
   ['kabuliwala-3', ['rahmat'], ['hi', 'en']],
 ];
 
@@ -97,7 +101,8 @@ function took(what: string, since: number): void {
 async function talkWith(id: string, n: number, guest: Guest, lang: Language, model: (typeof MODELS)[number]) {
   const talked: string[] = [];
   talked.push(`\n### ${guest.name.en}, ${id} ${n}, ${LANGUAGES[lang].name}, ${model}\n`);
-  const base = { guest, title: readBook(id)?.title.en ?? '', read: pagesOf(id, n, lang), lang };
+  const read = livedUntil(guest, n) ?? pagesOf(id, n, lang);
+  const base = { guest, title: readBook(id)?.title.en ?? '', read, lang };
   const talk: Talked[] = [];
   const readers = only.includes('hello') ? [] : (READERS[lang] ?? []);
   let first = '';

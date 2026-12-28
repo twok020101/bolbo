@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
-import { type Book, nextSection } from '../../shared/book.ts';
+import { type Book, goesOn, storyStart } from '../../shared/book.ts';
 import type { Telling } from '../../shared/telling.ts';
 import { api } from '../api.ts';
 import { keepScreenOn } from '../awake.ts';
@@ -15,6 +15,7 @@ import { Choices } from '../design/parts/slip.tsx';
 import { Closer } from '../design/parts/top.tsx';
 import { NotYet, Trouble } from '../design/parts/trouble.tsx';
 import { useWide } from '../design/parts/wide.ts';
+import { tellerName } from '../names.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
 import { type Lamp, unlock } from '../stage/stage.ts';
@@ -75,12 +76,12 @@ function Parts({ book, views, first, onClose }: PartsProps) {
 
   const { teller, mine, followed, readable } = first;
   const story = book.id;
-  const name = mine ? me.you : teller.name;
+  const name = mine ? me.you : tellerName(teller, lang);
   const title = book.title[lang];
   const author = book.author[lang];
   const parts = views.map(({ telling }) => telling.part);
   const [part = 1] = parts.slice(at);
-  const next = nextSection(book, parts.at(-1) ?? 0);
+  const next = goesOn(book, parts.at(-1) ?? 0);
   const minutes = Math.round(views.reduce((secs, { telling }) => secs + telling.audio.secs, 0) / 60);
   const plays = step === 'plays';
 
@@ -113,7 +114,7 @@ function Parts({ book, views, first, onClose }: PartsProps) {
         ? [say.readPart, () => read(part)]
         : next
           ? [watch.next, () => read(next.n)]
-          : [say.read, () => read(book.sections[0]?.n)];
+          : [say.read, () => read(storyStart(book, part)?.n)];
 
   /** While it plays, a phone has room only for the parts. */
   const isQuiet = isOn && !wide;
@@ -183,7 +184,10 @@ function Parts({ book, views, first, onClose }: PartsProps) {
         <div class="links">
           {step === 'over' && <TextButton onClick={() => start(0)}>{say.again}</TextButton>}
           {readable && <TextButton onClick={() => setChoosing(!isChoosing)}>{watch.language}</TextButton>}
-          <Send to={{ at: 'film', teller: teller.id, story }} title={`${title}: ${say.by(teller.name)}`} />
+          <Send
+            to={{ at: 'film', teller: teller.id, story }}
+            title={`${title}: ${say.by(tellerName(teller, lang))}`}
+          />
           {!mine && (
             <TextButton onClick={() => void follow(first, !followed).catch(reasonOf)}>
               {followed ? watch.following : watch.follow}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Block } from '../../shared/book.ts';
 import { tellerOf } from '../../shared/guests.ts';
 import type { Guest } from '../../shared/story.ts';
-import { peopleBefore } from '../../web/book/people-here.ts';
+import { peopleBefore, withThe } from '../../web/book/people-here.ts';
 import {
   before,
   type Line,
@@ -85,6 +85,12 @@ it('the people to ask about are those who spoke last, each once, until this page
   const blocks = [said('Alice'), said('White Rabbit'), said('Alice'), said('Duchess')];
   expect(peopleBefore('alice', blocks, [3, 0], 2)).toEqual(['Alice', 'White Rabbit']);
   expect(peopleBefore('alice', blocks, [0, 0], 2)).toEqual([]);
+});
+
+it('a question about someone says “the” where the page does', () => {
+  const blocks: Block[] = [{ k: 'p', t: 'Alice looked up. The White Rabbit was gone.' }];
+  expect(withThe('White Rabbit', blocks)).toBe('the White Rabbit');
+  expect(withThe('Alice', blocks)).toBe('Alice');
 });
 
 it.each([

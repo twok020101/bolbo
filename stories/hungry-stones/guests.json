@@ -60,6 +60,7 @@
       "en": "chandrika_en_stories"
     },
     "who": "Grannie, an old woman who tells her grandson a story every evening",
+    "toldBy": "your grandson",
     "manner": "warm and sleepy, you love old tales in which anything can happen, and you don’t like to be asked for proof",
     "chapters": [2]
   },
@@ -155,7 +156,8 @@
       "hi": "ratan_hi_latenight",
       "en": "dev_en_recovery"
     },
-    "who": "Rahmun, a fruit seller from Kabul, a tall man with a big bag, whom everyone calls the Cabuliwallah. Mini’s father tells all of this: his “I” is him",
+    "who": "Rahmun, a fruit seller from Kabul, a tall man with a big bag, whom everyone calls the Cabuliwallah",
+    "toldBy": "Mini’s father",
     "manner": "gentle, with a big laugh and few words, you joke with Mini about what is in your bag, and miss your home in the mountains",
     "chapters": [6]
   },
@@ -171,7 +173,8 @@
       "hi": "chhavi_hi_kids",
       "en": "nupur_en_kids"
     },
-    "who": "Mini, a girl of five who never stops talking. Your father tells all of this: his “I” is him",
+    "who": "Mini, a girl of five who never stops talking",
+    "toldBy": "your father",
     "manner": "you jump from one question to the next, and laugh easily",
     "sections": [601, 602]
   }

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { type Book, type Spot, sectionsIn } from '../../../shared/book.ts';
 import { COLOURS, type Mark } from '../../book/kept.ts';
 import { useLang } from '../../session.ts';
-import { chapterName, minutesFor, sectionName } from '../../stories.ts';
+import { chapterName, minutesFor } from '../../stories.ts';
 import { words } from '../../words.ts';
 import { Button, TextButton } from './buttons.tsx';
 import './contents.css';
@@ -50,7 +50,7 @@ export function ContentsSlip({ marks, folds, onSoFar, ...rest }: Props) {
 /** Those that can be told offer it here, so that nobody has to read up to there first. */
 function Chapters({ book, chapter, onGo, onTell }: Omit<Props, 'marks' | 'folds' | 'onSoFar'>) {
   const lang = useLang();
-  const { read, minutes } = words[lang];
+  const { read, minutes, part } = words[lang];
   return (
     <ol class="b-list">
       {book.chapters.map(({ words: count }, i) => {
@@ -72,7 +72,7 @@ function Chapters({ book, chapter, onGo, onTell }: Omit<Props, 'marks' | 'folds'
                 {/* A chapter in one piece is named above. */}
                 {sections.length > 1 && (
                   <button type="button" onClick={() => onGo(each, from)}>
-                    {sectionName(book, n, lang)}
+                    {part(n % 100)}
                   </button>
                 )}
                 <TextButton onClick={() => onTell(n)}>{read.tellNow}</TextButton>

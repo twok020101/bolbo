@@ -30,8 +30,8 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 | Photograph pages | Take a photo of each page, then read | फ़ोटो लीजिए / Take a photo, and अब पढ़िए / Now read it once there is one |
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
-| Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / Phir kya hua? |
-| Film | Watch all that someone told of a book | चलाइए / Play the film. At the end: फिर क्या हुआ? / Phir kya hua? |
+| Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / What happened next? Where the reel is of another story than the one that comes next: यह कहानी पढ़िए / Read this story |
+| Film | Watch all that someone told of a book | चलाइए / Play the film. At the end: फिर क्या हुआ? / What happened next? |
 | You | See what your telling did, read on | भाग 2 पढ़िए / Read Part 2 |
 | Family | Send it, or answer too | परिवार को भेजिए / आप भी बताइए |
 
@@ -56,7 +56,7 @@ It must feel like a book, and everything that a reading app can do must be in si
 - An own book looks like every other book, and its sections end with the same turn. The first time its text has to leave the phone, to tell or to translate, a sheet comes up from below and asks: four short lines, and two equal buttons. No leaves them on their page.
 - While a section of it is prepared for the first time there is only a title and one line. If it may only be read, or only the family may see the video, that is said before they talk.
 
-**The shelf.** The book you are in lies open on top, with the fold Read on. Then the other books, the shortest first, with a line that says in how many languages they can be read, then Bring your own book and Bring a paper book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
+**The shelf.** The book you are in lies open on top, with the fold Read on. Then the other books, the shortest first, with a line that says in how many languages they can be read, then Bring your own book and Photograph a paper book. A cover is one plain object from the story on a cloth of the lamp, with the title on `ink`. No pink or yellow. An own book has only a label.
 
 ## Colour
 - Ground: `sky` for the app, `paper` for anything you read. Text is `ink` on both. Use `ink-soft` only for credits and small notes.

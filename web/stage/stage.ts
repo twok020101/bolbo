@@ -190,6 +190,8 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
     pause,
     seek(seconds) {
       clock.seek(seconds);
+      // Nobody paused it there.
+      sign.hidden = true;
       if (!clock.playing) freeze();
     },
     setThing(i, thing) {

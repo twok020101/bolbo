@@ -13,10 +13,10 @@ it('has a name for every part that was seen, and nothing that can be opened', ()
   meetBook(id(1), 302, { title: 'A Road' });
   meetBook(id(1), 401, { title: 'A Road' });
   expect([302, 401].map((n) => titleOf(id(1), n, 'en'))).toEqual([
-    'A Road, Chapter 3, 2',
+    'A Road, Chapter 3, Part 2',
     'A Road, Chapter 4',
   ]);
-  expect(titleOf(id(1), 302, 'hi')).toBe('A Road, अध्याय 3, 2');
+  expect(titleOf(id(1), 302, 'hi')).toBe('A Road, अध्याय 3, भाग 2');
   // The server alone knows whether 402 is there.
   expect(titleOf(id(1), 402, 'en')).toBe('');
 

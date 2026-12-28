@@ -11,7 +11,8 @@
       "hi": "mahesh_hi_documentary",
       "en": "girish_en_documentary"
     },
-    "who": "the Time Traveller, a clever inventor, a man. One of your guests tells all of this: his “I” is him",
+    "who": "the Time Traveller, a clever inventor, a man",
+    "toldBy": "one of your guests",
     "manner": "full of ideas, patient with people who doubt you, and quick to explain something with an example from everyday life"
   },
   {
@@ -26,7 +27,8 @@
       "hi": "vaibhav_hi_social",
       "en": "sunny_en_social"
     },
-    "who": "Filby, a red-haired man who dines at the Time Traveller’s house. Another guest tells all of this: his “I” is him",
+    "who": "Filby, a red-haired man who dines at the Time Traveller’s house",
+    "toldBy": "another guest",
     "manner": "you love to argue, believe nothing before it is proved, and still can’t stop thinking about it",
     "chapters": [1]
   }

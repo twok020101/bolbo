@@ -87,6 +87,12 @@ const hi = {
     startOver: 'शुरू से पढ़िए',
     /** For someone who comes from a video. */
     arrived: 'वीडियो की कहानी यहाँ तक थी।',
+    /** The same for a whole tale, which they can now read. */
+    toldThis: 'वीडियो में यही कहानी थी।',
+    /** For a book in another language. */
+    inOwnLang: 'हिन्दी में पढ़िए',
+    alsoInOwn: 'यह किताब हिन्दी में भी पढ़ सकते हैं।',
+    asItIs: 'ऐसे ही पढ़िए',
     yourPage: 'अपने पन्ने पर जाइए',
     goOn: 'आगे पढ़िए',
     /** For someone who comes back to a book on another day. */
@@ -135,7 +141,7 @@ const hi = {
     unmark: 'हटाइए',
     translateIt: 'वाक्य का अनुवाद',
     original: 'मूल वाक्य',
-    whole: 'पूरा वाक्य',
+    whole: 'पूरा वाक्य चुनिए',
     meaning: (word: string) => `“${word}” का मतलब`,
     also: 'एक और भाषा में भी',
     translated: 'Bolbo का अनुवाद',
@@ -266,7 +272,7 @@ const hi = {
   },
   /** Photographing the pages of a paper book. */
   paper: {
-    enter: 'काग़ज़ की किताब लाइए',
+    enter: 'काग़ज़ की किताब की फ़ोटो लीजिए',
     ask: 'पन्नों की फ़ोटो लीजिए',
     how: 'हर पन्ने की एक फ़ोटो, सीधी और रोशनी में।',
     language: 'किताब किस भाषा में है?',
@@ -316,6 +322,8 @@ const hi = {
   watch: {
     feed: 'सुनाई हुई कहानियाँ',
     next: 'फिर क्या हुआ?',
+    /** A whole tale was told. */
+    readStory: 'यह कहानी पढ़िए',
     /** Beside the feed on a laptop. */
     ways: { back: 'पिछला', on: 'अगला' },
     nextVideo: 'अगला वीडियो',
@@ -432,7 +440,10 @@ const hi = {
     send: 'परिवार को भेजिए',
     message: 'मेरी आवाज़ में एक कहानी सुनिए, और आप भी बताइए:',
     copied: 'लिंक कॉपी हो गया। अब परिवार को भेजिए।',
-    none: { what: 'अभी परिवार को कुछ नहीं भेजा।', now: 'कहानी सुनाइए, फिर “सिर्फ़ परिवार” चुनिए।' },
+    none: {
+      what: 'अभी परिवार को कुछ नहीं भेजा।',
+      now: 'कहानी सुनाइए और “सिर्फ़ परिवार” चुनिए। वे भी अपनी आवाज़ में जवाब दे सकते हैं।',
+    },
     newLink: 'नया लिंक',
     sureNew: {
       what: 'नया लिंक बनाएँ?',
@@ -511,6 +522,10 @@ const en: typeof hi = {
     hear: (name, part) => `Hear ${name} tell ${part}`,
     startOver: 'Read it from the start',
     arrived: 'The video told it up to here.',
+    toldThis: 'The video told this story.',
+    inOwnLang: 'Read it in English',
+    alsoInOwn: 'You can read this book in English too.',
+    asItIs: 'Read it as it is',
     yourPage: 'Go to your page',
     goOn: 'Read on',
     welcomeBack: 'You read up to here last time.',
@@ -520,7 +535,7 @@ const en: typeof hi = {
     ask: 'Ask the book',
     askShort: 'Ask',
     onlyRead: 'It answers only from pages you’ve read.',
-    whoIs: (name) => `${name}: who’s that?`,
+    whoIs: (name) => `Who is ${name}?`,
     notYet: 'The pages so far don’t say.',
     askMore: 'Ask something else',
     noPage: 'There is no such page.',
@@ -553,7 +568,7 @@ const en: typeof hi = {
     unmark: 'Remove',
     translateIt: 'Translate sentence',
     original: 'Original sentence',
-    whole: 'Whole sentence',
+    whole: 'Select the sentence',
     meaning: (word) => `What is “${word}”?`,
     also: 'In your language too',
     translated: 'Translated by Bolbo',
@@ -673,7 +688,7 @@ const en: typeof hi = {
     toBooks: 'See the books',
   },
   paper: {
-    enter: 'Bring a paper book',
+    enter: 'Photograph a paper book',
     ask: 'Photograph its pages',
     how: 'One photo for each page, straight and in good light.',
     language: 'Which language is it in?',
@@ -721,7 +736,8 @@ const en: typeof hi = {
   },
   watch: {
     feed: 'Tellings',
-    next: 'Phir kya hua?',
+    next: 'What happened next?',
+    readStory: 'Read this story',
     ways: { back: 'Previous', on: 'Next' },
     nextVideo: 'Next video',
     nextIs: (name, book) => `Next: ${name}, ${book}`,
@@ -824,7 +840,10 @@ const en: typeof hi = {
     send: 'Send to family',
     message: 'Hear me tell a story, then answer too:',
     copied: 'Link copied. Now send it to family.',
-    none: { what: 'Nothing sent to family yet.', now: 'Tell a story, then choose “Only family”.' },
+    none: {
+      what: 'Nothing sent to family yet.',
+      now: 'Tell a story and choose “Only family”. They can answer in their own voice.',
+    },
     newLink: 'New link',
     sureNew: {
       what: 'Make a new link?',

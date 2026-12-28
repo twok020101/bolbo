@@ -6,6 +6,7 @@ import { TextButton } from '../design/parts/buttons.tsx';
 import { Page } from '../design/parts/page.tsx';
 import { Choices } from '../design/parts/slip.tsx';
 import { sendLink } from '../link.ts';
+import { tellerName } from '../names.ts';
 import { go, type Route, toPath } from '../route.ts';
 import { useLang } from '../session.ts';
 import { musicOf } from '../stage/files.ts';
@@ -60,7 +61,10 @@ export function Links({
         )}
         {onNext && <TextButton onClick={onNext}>{after ?? say.watch.nextVideo}</TextButton>}
         {audience === 'everyone' && (
-          <Send to={{ at: 'watch', id }} title={`${titleOf(book.id, part, lang)}: ${teller.name}`} />
+          <Send
+            to={{ at: 'watch', id }}
+            title={`${titleOf(book.id, part, lang)}: ${tellerName(teller, lang)}`}
+          />
         )}
         {onLanguage && (
           <span class="narrow">
@@ -141,7 +145,7 @@ export function Languages({ view, now, voice, onRead, onHear, onAllow }: Languag
             onChoose={onHear}
             options={[{ is: AS_TOLD, name: say.realVoice }, ...named]}
           />
-          <p role="status">{status ?? say.byAI(teller.name, mine)}</p>
+          <p role="status">{status ?? say.byAI(tellerName(teller, lang), mine)}</p>
         </>
       )}
       {mine && view.readable && hasOwnVoice(telling) && (

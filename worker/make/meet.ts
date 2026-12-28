@@ -14,6 +14,7 @@ import {
   isGivenAway,
   isInDanger,
   lastOf,
+  livedUntil,
   SURE_OF_DANGER,
   SURE_OF_GIVING_AWAY,
   whatTheySay,
@@ -97,7 +98,7 @@ export async function reply(
   { lang, page, talk }: TalkOn,
 ): Promise<Reply> {
   const work = talkWork(env, me, book.id);
-  const read = await readUntil(env, me.id, book, n, page);
+  const read = livedUntil(guest, n) ?? (await readUntil(env, me.id, book, n, page));
   const isLast = talk.filter(({ by }) => by === 'me').length >= MEET_TURNS;
   const question = whatTheySay({ guest, title: book.title.en, read, talk, lang, isLast });
   const price = priceFor(question.system.length + question.said.length, question.tokens);

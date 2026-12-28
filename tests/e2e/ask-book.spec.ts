@@ -51,7 +51,7 @@ test('the book answers aloud what a reader asks it, and shows where it says so',
 
 test('someone who spoke on the last pages can be asked about with one tap', async ({ page }) => {
   await open(page, { path: '/read/alice/202' });
-  const who = slip(page).getByRole('button', { name: /: who’s that\?$/ });
+  const who = slip(page).getByRole('button', { name: /^Who is .+\?$/ });
   await expect(who.first()).toBeVisible();
   const name = (await who.first().textContent()) ?? '';
   await who.first().click();
@@ -108,5 +108,20 @@ for (const size of [
     await expect(slip(page).locator('.said')).toBeVisible();
     await reached(read.askMore);
     await shot('said');
+  });
+}
+
+for (const [what, width, height] of [
+  ['a small phone', 375, 553],
+  ['a small phone on its side', 667, 331],
+  ['a phone at 150%', 250, 370],
+] as const) {
+  test(`on ${what} they can talk or type without looking for the button`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, { path: '/read/alice/202' });
+    await expect(slip(page).getByRole('button', { name: read.soFar })).toBeAttached();
+    for (const name of [tell.talk, meet.type]) {
+      await expect(button(page, name)).toBeInViewport({ ratio: 0.99 });
+    }
   });
 }

@@ -10,3 +10,9 @@ export function peopleBefore(book: string, blocks: Block[], at: Spot, most: numb
   // Someone in the crowd has no name to ask for.
   return [...new Set(said)].filter((who) => nameOf(book, who, true)).slice(0, most);
 }
+
+/** "the White Rabbit", but "Alice": as the English page itself calls them. */
+export function withThe(name: string, blocks: Block[]): string {
+  const called = `the ${name}`;
+  return blocks.some(({ t }) => t.toLowerCase().includes(called.toLowerCase())) ? called : name;
+}
