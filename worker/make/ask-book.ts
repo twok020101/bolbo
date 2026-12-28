@@ -18,7 +18,16 @@ import { askInTurn } from './ask.ts';
 import { inOwnLetters } from './letters.ts';
 import { asksPrism, care, hearTalk, inDanger, talkWork, voiceOf } from './meet.ts';
 import { voiceFor } from './narrator.ts';
-import { before, type Line, nearness, type Passage, packed, passagesOf, placesFor } from './passages.ts';
+import {
+  before,
+  type Line,
+  linesOf,
+  nearness,
+  type Passage,
+  packed,
+  passagesOf,
+  placesFor,
+} from './passages.ts';
 import { withQuotes } from './quotes.ts';
 import { mayBeRetold } from './so-far.ts';
 
@@ -147,7 +156,7 @@ export async function askBook(
     chapterOf(here.n),
     at,
   );
-  const lines = placesFor(read, near, asked).flat();
+  const lines = linesOf(placesFor(read, near, asked));
   if (!lines.length) return { lang };
 
   const question = whatTheBookSays(

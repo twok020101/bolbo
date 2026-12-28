@@ -7,6 +7,7 @@ import {
   before,
   type Line,
   lettersOf,
+  linesOf,
   nearness,
   packed,
   passagesOf,
@@ -34,6 +35,11 @@ describe('the passages of a chapter', () => {
     expect(read.map((passage) => passage.length)).toEqual([2, 1, 0]);
     expect(read[1]?.[0]?.text).toBe('He came.');
   });
+});
+
+it('the number over a chapter shows no answer', () => {
+  const blocks = ['I.', 'II', 'I am nine.', 'हाँ।'].map(paragraph);
+  expect(linesOf(passagesOf(1, blocks)).map(({ text }) => text)).toEqual(['I am nine.', 'हाँ।']);
 });
 
 describe('the places for a question', () => {
