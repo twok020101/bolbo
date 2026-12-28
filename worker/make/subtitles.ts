@@ -54,8 +54,9 @@ export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Langua
 }
 
 /**
- * When 105B joins two lines, it numbers those after them one too low, and nothing in the answer shows where: only the
- * last line is missing. So then it is asked again in two halves, until nothing is missing or a line stands alone.
+ * When 105B joins two lines or splits one, those after it get the wrong number, and nothing in the answer shows where:
+ * only the last line is missing. So then it is asked again in two halves, until nothing is missing or a line stands
+ * alone.
  */
 async function captionsOf(lines: string[], ask: (lines: string[]) => Promise<InTurn>): Promise<InTurn> {
   const said = await ask(lines);

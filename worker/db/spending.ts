@@ -89,11 +89,15 @@ export async function releaseStep(
     .run();
 }
 
-/** Voices that were deleted can be made again, as long as there are tries left. One that is being made goes on. */
-export async function forgetVoices(db: D1Database, telling: string): Promise<void> {
+/** What was deleted can be made again, as long as there are tries left. One that is being made goes on. */
+export const forgetVoices = (db: D1Database, telling: string) => forget(db, telling, 'voice-');
+export const forgetTranslations = (db: D1Database, telling: string) =>
+  Promise.all([forgetVoices(db, telling), forget(db, telling, 'subtitles-')]);
+
+async function forget(db: D1Database, telling: string, start: 'voice-' | 'subtitles-'): Promise<void> {
   await db
-    .prepare(`UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE 'voice-%' AND done=1`)
-    .bind(telling)
+    .prepare('UPDATE jobs SET done=0, lease=0 WHERE telling_id=?1 AND step LIKE ?2 AND done=1')
+    .bind(telling, `${start}%`)
     .run();
 }
 

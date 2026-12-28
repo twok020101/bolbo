@@ -283,12 +283,12 @@ describe('what someone tells', () => {
   const SAID = ['एक लड़का था', 'वो पतंग उड़ाता था', 'भाई साहब गुस्सा हुए', 'फिर दोनों भागे'];
   const ENGLISH = ['There was a boy', 'He flew kites', 'Bhai Sahab got angry', 'Then they both ran'];
   const { system, said, read } = howToCaption(SAID, 'en', ['Bhai Sahab']);
-  const answer = (lines: string[]) => lines.map((line, i) => `[${i + 1}] ${line}`).join('\n');
+  const answer = (lines: string[]) => [...lines, '***'].map((line, i) => `[${i + 1}] ${line}`).join('\n');
 
   it('is kept out of our instructions', () => {
     const question = howToCaption([ORDER], 'en', []);
     expect(question.system).not.toContain(ORDER);
-    expect(question.said).toBe(`[1] ${ORDER}`);
+    expect(question.said).toBe(`[1] ${ORDER}\n[2] ***`);
   });
 
   it('is sent and read back line by line', () => {
@@ -299,15 +299,25 @@ describe('what someone tells', () => {
 
   it('may miss a line that was mixed up, but not most of them', () => {
     const [first, second, third, fourth] = ENGLISH;
-    expect(read(`[1] ${first}\n[2] ${second} ${third}\n[4] ${fourth}`)).toEqual([
+    expect(read(`[1] ${first}\n[2] ${second} ${third}\n[4] ${fourth}\n[5] ***`)).toEqual([
       ...[first, `${second} ${third}`, null, fourth],
     ]);
     expect(read(`[1] ${first} ${second} ${third} ${fourth}`)).toBeNull();
   });
 
+  it('has no last line when one before it was split or joined, because nothing else shows that', () => {
+    const [first, second, third = '', fourth] = ENGLISH;
+    const split = [first, 'He flew', 'kites', third];
+    expect(read(split.map((line, i) => `[${i + 1}] ${line}`).join('\n'))?.at(-1)).toBeNull();
+    expect(
+      read(`${split.map((line, i) => `[${i + 1}] ${line}`).join('\n')}\n[5] ${fourth}\n[6] ***`)?.at(-1),
+    ).toBe(null);
+    expect(read(`[1] ${first} ${second}\n[2] ${third}\n[3] ${fourth}\n[4] ***`)?.at(-1)).toBeNull();
+  });
+
   it('loses a word that was added in brackets, because a voice would say it twice', () => {
     const { read } = howToCaption(['A cube is real, isn’t it?', 'Yes (no).'], 'pa', []);
-    expect(read('[1] ਇੱਕ ਘਣ (cube) ਅਸਲੀ ਹੁੰਦਾ ਹੈ, ਹੈ ਨਾ?\n[2] ਹਾਂ (ਨਹੀਂ)।')).toEqual([
+    expect(read('[1] ਇੱਕ ਘਣ (cube) ਅਸਲੀ ਹੁੰਦਾ ਹੈ, ਹੈ ਨਾ?\n[2] ਹਾਂ (ਨਹੀਂ)।\n[3] ***')).toEqual([
       'ਇੱਕ ਘਣ ਅਸਲੀ ਹੁੰਦਾ ਹੈ, ਹੈ ਨਾ?',
       'ਹਾਂ (ਨਹੀਂ)।',
     ]);

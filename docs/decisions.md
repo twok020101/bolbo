@@ -87,11 +87,12 @@ flowchart LR
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
 **AI storytellers**
-- Getting real people to tell stories takes longer than a hackathon, so ten storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their captions, scenes and drawings are made exactly like anyone's.
+- Getting real people to tell stories takes longer than a hackathon, so ten storytellers of ours fill the feed. `scripts/ai-tellers.ts` says their scripts with Sarvam voices and posts them with the same requests as a phone. So their scenes, drawings and translations are made exactly like anyone's.
 - **They speak all of our languages**, because their voice was a computer's from the start. They begin in the language of the app, so the first video can be understood. If that voice isn't made after 1.5 s, the video plays as it was told. One choice changes the voice and the words, and the next AI storyteller goes on in that language. A person's video never does that: there the voice changes only for that one video, and only if its teller allowed it.
 - `people.ai` marks them, and only the owner's key can set it. The API sends that mark with the name, and the byline says "AI storyteller" first. Their answers say it too.
 - They get no likes, followers or views from us, and the feed ranks them like everyone else.
 - Each line is said on its own, checked by Saaras, and said again when too little of it was understood. Nothing is cut from it: a pause was meant.
+- Their captions have the words of the script at the times when Saaras heard them. Saaras misspells names, and a wrong name would go on into every translation. Of a person nobody knows better than Saaras what was said.
 
 **Talking with someone from a book**
 - At the end of a section the reader can talk with one of its people. They are given the chapter until that section and what happened before it, never what comes after. So they can't give the story away, even when asked to.
@@ -141,7 +142,7 @@ flowchart LR
 | Drawing | Our own drawing of that thing, one of 54 in `web/stage/puppets`. Without one, their word on a yellow card |
 | The teller's own characters | The story's puppets |
 | Prism | The stage as it always was |
-| A translation of what they said | The same question in halves, down to a single sentence, so that no caption slips to its neighbour. Then the teller's own words, and a line that says so |
+| A translation of what they said | The same question in halves, down to a single sentence, so that no caption slips to its neighbour. An extra last line with only `***` shows it: it comes back with another number when a sentence was split or joined. Then the teller's own words, and a line that says so |
 | The voice in another language | The real voice, and a line that says so |
 | Any of this while a section of an own book is prepared, or after 15 s | A plain start, one of our own questions, key words from the text, and large words on the stage. It can always be told |
 | Sending an own book | It goes on by itself once the connection is back |
@@ -340,7 +341,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | The home-screen icon | `web/design/brand/bolbo-icon.svg`, then `node scripts/draw-icons.ts` |
 | What happens after a video in the feed | `web/screens/reel.tsx` |
 | How the feed swipes | `web/design/parts/swipe.ts` |
-| What an AI storyteller says, and in which voice | `scripts/tellers/<name>.json`; how it becomes sound is in `scripts/voice.ts` |
+| What an AI storyteller says, and in which voice | `scripts/tellers/<name>.json`; how it becomes sound is in `scripts/voice.ts`, and when each word is said in `scripts/true-words.ts` |
 | Consent words | `shared/consent.ts`, and raise its version |
 | Feed order | `worker/trending.ts`; what each thing people do is worth is in `worker/db/lists.ts`; what comes before it is in `web/feed.ts` |
 | What WhatsApp shows for a link | `worker/routes/pages.ts`, and the pictures in `public/links/` from `scripts/draw-links.ts`. One for each part of a short story, and one for a book with many chapters; a test checks that |
