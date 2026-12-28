@@ -109,11 +109,17 @@
   .b-watch .tools {
     bottom: 6px;
   }
-  .b-watch .b-byline :is(span, .name:has(small) ~ small, small + small, .b-follow) {
+  .b-watch .b-byline :is(span, .name:has(small) ~ small, small + small) {
     display: none;
   }
 }
-@container (min-width: 281px) or (min-height: 381px) {
+/* There a line of its own for the button would make everyone below it a third smaller. It is on the page instead. */
+@container (max-width: 280px) and (max-height: 480px) {
+  .b-watch .b-byline .b-follow {
+    display: none;
+  }
+}
+@container (min-width: 281px) or (min-height: 481px) {
   .b-watch .links .tiny {
     display: none;
   }

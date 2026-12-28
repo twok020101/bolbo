@@ -385,18 +385,22 @@ test.describe('the words on a reel', () => {
         expect(Math.max(...heights)).toBeGreaterThan(80);
       });
 
-    test('at 200%, between the bars of the browser, following is on the page as well', async ({ page }) => {
-      await page.setViewportSize({ width: 197, height: 330 });
-      await open(page);
-      await lands(page, 'Meera');
-      await expect(plate(page)).toHaveText(LATIN);
-      expect(await covered(page)).toBe(0);
-      await like(page);
-      expect(await covered(page)).toBe(0);
-      await link(page, say.more).click();
-      await choose(page, say.follow);
-      await expect(link(page, say.following)).toBeVisible();
-    });
+    for (const [how, width, height] of [
+      ['150%', 262, 440],
+      ['200%', 197, 330],
+    ] as const)
+      test(`at ${how}, between the bars of the browser, following is on the page`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await open(page);
+        await lands(page, 'Meera');
+        await expect(plate(page)).toHaveText(LATIN);
+        expect(await covered(page)).toBe(0);
+        await like(page);
+        expect(await covered(page)).toBe(0);
+        await link(page, say.more).click();
+        await choose(page, say.follow);
+        await expect(link(page, say.following)).toBeVisible();
+      });
 
     test('at 200% they are too, and their language is on the page', async ({ page }) => {
       await page.setViewportSize({ width: 195, height: 420 });
