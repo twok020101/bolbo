@@ -154,6 +154,10 @@ export const api = {
   aloud: async (book: string, section: number, what: AskAloud) =>
     read((await send('POST', `/books/${book}/sections/${section}/aloud`, { json: what })).blob()),
 
+  /** A line for someone who reads a page aloud: see web/audio/line.ts. */
+  line: (book: string, section: number, lang: Language) =>
+    new WebSocket(`/api/books/${book}/sections/${section}/follow/${lang}`),
+
   /** What happened in the book until the place where they stopped. */
   soFar: (book: string, section: number, stopped: AskSoFar) =>
     ask<SoFarSaid>('POST', `/books/${book}/sections/${section}/so-far`, { json: stopped }),

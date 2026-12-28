@@ -31,6 +31,7 @@ app.on('POST', '/api/books/:id/sections/:n/:what', (c, next) => {
   return limited(what === 'aloud' ? 'LISTENING' : what === 'ask' ? 'TALKS' : 'TRANSLATIONS')(c, next);
 });
 app.on('PUT', '/api/books/:id/sections/:n/hear', limited('TALKS'));
+app.get('/api/books/:id/sections/:n/follow/:lang', limited('TALKS'));
 app.on('POST', '/api/tellings/:id/:what{subtitles|voices}/:lang', limited('TRANSLATIONS'));
 app.use('/api/meet/*', limited('TALKS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));

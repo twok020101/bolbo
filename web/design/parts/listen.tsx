@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'preact/hooks';
 import { useLang } from '../../session.ts';
+import { still } from '../../stage/motion.ts';
 import { words } from '../../words.ts';
 import { Icon } from './icons.tsx';
 import './listen.css';
@@ -32,6 +34,48 @@ export function ListenButton({ isOn, isBusy, pace, who, onStart, onPause, onPace
       )}
       {who && <span class="who">{who}</span>}
     </div>
+  );
+}
+
+type ReadProps = {
+  isOn: boolean;
+  /** The microphone or the line isn't there yet. */
+  isBusy: boolean;
+  /** 0 to 1: how loud they are. */
+  level: () => number;
+  onStart: () => void;
+  onStop: () => void;
+};
+
+/** Beside it: they read the page aloud themselves. */
+export function ReadButton({ isOn, isBusy, level, onStart, onStop }: ReadProps) {
+  const { read, tell } = words[useLang()];
+  const sign = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!isOn || still()) return;
+    let frame = requestAnimationFrame(function swell() {
+      if (sign.current) sign.current.style.scale = (1 + level() * 0.35).toFixed(2);
+      frame = requestAnimationFrame(swell);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      if (sign.current) sign.current.style.scale = '';
+    };
+  }, [isOn]);
+  return (
+    <button
+      type="button"
+      class="b-read-button"
+      data-on={isOn}
+      aria-busy={isBusy}
+      aria-label={isOn ? tell.done : read.readAloud}
+      onClick={isOn ? onStop : onStart}
+    >
+      <span ref={sign}>
+        <Icon is="talk" />
+      </span>
+      {isOn ? tell.done : read.youRead}
+    </button>
   );
 }
 

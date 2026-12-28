@@ -43,6 +43,7 @@ export const SECURITY = {
 
 export const secured = createMiddleware(async (c, next) => {
   await next();
+  if (c.res.webSocket) return; // a line that stays open has no page
   for (const [name, value] of Object.entries(SECURITY)) c.header(name, value);
   if (!c.res.headers.has('cache-control')) c.header('cache-control', 'no-store');
 });
@@ -68,6 +69,11 @@ export const toTheEnd = createMiddleware(async (c, next) => {
 /** Browsers send Origin with every write. If one leaves it out, Sec-Fetch-Site has to vouch for it. */
 export const fromOurPages = createMiddleware(async (c, next) => {
   if (c.req.method === 'GET' || c.req.method === 'HEAD') return next();
+  return fromHere(c, next);
+});
+
+/** Also for a line that stays open, which begins with GET: other sites could open one. */
+export const fromHere = createMiddleware(async (c, next) => {
   const origin = c.req.header('origin');
   const ours = origin
     ? origin === new URL(c.req.url).origin

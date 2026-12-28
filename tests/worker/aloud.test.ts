@@ -92,6 +92,21 @@ describe('a book read aloud', () => {
     expect(two).toMatchObject({ speaker: 'nupur_en_kids', text: '“and what is the use of a book,”' });
   });
 
+  it('says one word for someone who is stuck on it, by the narrator', async () => {
+    const reader = await person();
+    const word = (what: object) => listen(reader, { block: 0, isWord: true, ...what }, 101, 'alice');
+    // “ stands before “and”, and Alice has a voice of her own.
+    for (const letter of [0, 219]) expect((await word({ letter })).status).toBe(200);
+    const said = vi.mocked(fakeFetch).mock.calls.map(([, { body }]) => JSON.parse(String(body)));
+    expect(said).toMatchObject([
+      { text: 'Alice', speaker: 'shubh_en_audiobook' },
+      { text: 'and', speaker: 'shubh_en_audiobook' },
+    ]);
+    // In the middle of a word, and after the end.
+    for (const letter of [2, 5000]) expect(await why(await word({ letter }))).toEqual([404, 'gone']);
+    expect(await why(await word({ isWord: false }))).toEqual([400, 'bad']);
+  });
+
   it('is refused for a stranger, when Bulbul fails and when the money is used up', async () => {
     expect(await why(await listen(new Browser()))).toEqual([404, 'gone']);
     const reader = await person();

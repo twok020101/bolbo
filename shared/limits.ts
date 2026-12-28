@@ -29,6 +29,12 @@ export const REPLY_LETTERS = 700;
 /** After so many turns of the reader they say goodbye. */
 export const MEET_TURNS = 6;
 
+/** While someone reads aloud, Saaras listens live: 16-bit samples in a second, and the seconds in each piece. */
+export const LIVE_RATE = 16_000;
+export const LIVE_PIECE = 0.2;
+/** Then they can start again. In seconds. */
+export const LIVE_IN_ALL = 600;
+
 /** Of a paper book. A phone makes each photo smaller before it is sent: about 700 KB. */
 export const PHOTO_BYTES = 3_000_000;
 export const PHOTOS = 10;

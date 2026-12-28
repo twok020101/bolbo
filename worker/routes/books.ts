@@ -5,15 +5,18 @@ import { sectionOf } from '../../shared/book.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import { REPLY_LETTERS } from '../../shared/limits.ts';
 import type { App, Bindings, Person } from '../env.ts';
-import { json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
-import { sayBreath } from '../make/aloud.ts';
+import { fromHere, json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
+import { sayBreath, sayWord } from '../make/aloud.ts';
 import { askBook, hearQuestion } from '../make/ask-book.ts';
+import { follow, openLine } from '../make/follow.ts';
 import { meaningOf } from '../make/meaning.ts';
+import { talkWork } from '../make/meet.ts';
 import { retoldText, type SectionText, sectionText } from '../make/section.ts';
 import { soFar } from '../make/so-far.ts';
 import { translateSection } from '../make/translate.ts';
 import { isTurn } from '../mp3.ts';
 import { workOn } from '../paid/index.ts';
+import { Refused } from '../refused.ts';
 import { bookFor } from '../stories.ts';
 
 /** What a reader can ask about a book. The phone sends numbers, never text to be translated or read aloud. */
@@ -33,6 +36,7 @@ const Aloud = z.object({
   sentence: Place,
   letter: Place.default(0),
   lang: Lang,
+  isWord: z.literal(true).optional(),
 }) satisfies z.ZodType<AskAloud>;
 
 const Stopped = z.object({ at: z.tuple([Place, Place]), lang: Lang }) satisfies z.ZodType<AskSoFar>;
@@ -70,11 +74,28 @@ books.post('/:id/sections/:n/aloud', toTheEnd, known, json(Aloud), async (c) => 
     env,
     var: { me },
   } = c;
-  const { lang, block, sentence, letter } = c.req.valid('json');
+  const { lang, block, sentence, letter, isWord } = c.req.valid('json');
   const shown = await onPage(env, me, c.req.param(), lang);
   const work = shown && workOn(env, me, shown.book.id, 'reading');
-  const mp3 = work && (await sayBreath(work, shown, lang, [block, sentence, letter]));
+  const mp3 = work && (await (isWord ? sayWord : sayBreath)(work, shown, lang, [block, sentence, letter]));
   return mp3 ? c.body(mp3, 200, { 'content-type': 'audio/mpeg' }) : refuse(c, 'gone');
+});
+
+/** A line for someone who reads a page aloud: their voice goes in, and what Saaras hears comes back at once. */
+books.get('/:id/sections/:n/follow/:lang', fromHere, async (c) => {
+  if (c.req.header('upgrade') !== 'websocket') return refuse(c, 'bad');
+  const {
+    env,
+    var: { me },
+  } = c;
+  const { id, n, lang } = c.req.param();
+  const { reply, over } = openLine(async (phone) => {
+    const book = me && (await bookFor(env, me.id, id));
+    if (!book || !sectionOf(book, Number(n)) || !isLanguage(lang)) throw new Refused('gone');
+    await follow(talkWork(env, me, book.id), lang, phone);
+  });
+  c.executionCtx.waitUntil(over);
+  return reply;
 });
 
 /** What happened until the page they are on. */
