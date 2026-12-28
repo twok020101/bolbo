@@ -157,6 +157,7 @@ function People({ book, blocks, at, onSoFar, onAsk }: PeopleProps) {
   if (!people.length && !onSoFar) return null;
   return (
     <div class="people">
+      {onSoFar && <Button onClick={onSoFar}>{read.soFar}</Button>}
       {people.map((who) => {
         const name = nameOf(book.id, who, own === 'hi') ?? who;
         const question = read.whoIs(own === 'en' ? withThe(name, blocks) : name);
@@ -173,7 +174,6 @@ function People({ book, blocks, at, onSoFar, onAsk }: PeopleProps) {
           </Button>
         );
       })}
-      {onSoFar && <Button onClick={onSoFar}>{read.soFar}</Button>}
     </div>
   );
 }
