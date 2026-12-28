@@ -195,7 +195,7 @@ export const asksPrism = (work: BookWork, name: string, state: object, questions
   }).catch(orNull);
 
 /** With what they answered, because "yes" alone says nothing. */
-async function inDanger(work: BookWork, turn: string, talk: Talked[]): Promise<boolean> {
+export async function inDanger(work: BookWork, turn: string, talk: Talked[]): Promise<boolean> {
   const lines = talk.slice(-3).map(({ by, text }) => ({ [by === 'me' ? 'reader' : 'character']: text }));
   const found = await asksPrism(work, `${turn}:danger`, { talk: lines }, isInDanger);
   return found?.some((chance) => chance >= SURE_OF_DANGER) ?? false;

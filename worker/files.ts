@@ -91,6 +91,9 @@ type BookJson = {
   /** What a word means in one sentence. */
   [meaning: `word-${string}`]: string;
 
+  /** What each passage of a chapter is about, for questions: the bytes of `packed` as base64. */
+  [vectors: `vectors-${string}`]: string;
+
   /* Only of an uploaded book: the same files that a book on the shelf has in stories/<id>/. */
   book: Book;
   [chapter: `chapter-${number}`]: Chapter;

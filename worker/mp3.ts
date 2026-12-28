@@ -1,3 +1,5 @@
+import { MEET_IN_ALL, PIECE_BYTES } from '../shared/limits.ts';
+
 /** In kilobits a second, by the number in the frame's header. */
 const BITRATES = {
   mpeg1: [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320],
@@ -23,6 +25,12 @@ function framesOf(file: Uint8Array): Frame[] | null {
 export function mp3Seconds(file: Uint8Array): number | null {
   const frames = framesOf(file);
   return frames?.length ? frames.reduce((sum, { secs }) => sum + secs, 0) : null;
+}
+
+/** One turn of someone who talks to a book. An MP3 comes out a little longer than what was recorded. */
+export function isTurn(mp3: ArrayBuffer): boolean {
+  const secs = mp3.byteLength <= PIECE_BYTES ? mp3Seconds(new Uint8Array(mp3)) : null;
+  return secs !== null && secs > 0 && secs <= MEET_IN_ALL + 1;
 }
 
 /** About `secs` seconds from `from` on, or what there is. Null when it isn't an MP3. */

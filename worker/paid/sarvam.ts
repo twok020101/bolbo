@@ -57,6 +57,53 @@ export async function listen(
   };
 }
 
+/* Dictate: what someone meant to say, without “umm” and what they took back */
+
+const Dictated = z.object({ text: z.string(), language_code: z.string().nullish() });
+
+/** Up to 30 s. Names come out as they are written in `pages`, up to 50,000 letters of a book. */
+export async function dictate(
+  ticket: Ticket,
+  mp3: ArrayBuffer,
+  pages: string,
+): Promise<{ text: string; language: string }> {
+  const form = new FormData();
+  form.append('file', new Blob([mp3], { type: 'audio/mpeg' }), 'question.mp3');
+  form.append('mode', 'codemix');
+  if (pages) form.append('context', JSON.stringify({ reference: pages }));
+  const reply = await send(ticket, `${HOST}/v2/dictate`, { headers: headers(ticket), body: form }, Dictated);
+  return { text: reply.text.replace(/\s+/g, ' ').trim(), language: reply.language_code ?? '' };
+}
+
+/* EmbeddingGemma, in Sarvam's Token Factory: what a text is about, as 768 numbers */
+
+const Vectors = z.object({
+  data: z.array(z.object({ index: z.number(), embedding: z.array(z.number()).min(1) })),
+});
+/** In one request. */
+const TEXTS = 64;
+
+/** The model wants to know which of the two a text is. */
+export const embedPassages = (ticket: Ticket, passages: string[]) =>
+  embed(
+    ticket,
+    passages.map((text) => `title: none | text: ${text}`),
+  );
+export const embedQuestion = async (ticket: Ticket, asked: string): Promise<number[]> =>
+  (await embed(ticket, [`task: question answering | query: ${asked}`]))[0] ?? [];
+
+async function embed(ticket: Ticket, texts: string[]): Promise<number[][]> {
+  const vectors: number[][] = [];
+  for (let from = 0; from < texts.length; from += TEXTS) {
+    const input = texts.slice(from, from + TEXTS);
+    const body = asJson(headers(ticket), { model: 'embeddinggemma-2', input });
+    const { data } = await send(ticket, `${HOST}/v2/embeddings`, body, Vectors);
+    if (data.length !== input.length) throw new Refused('failed', 'a text without a vector');
+    vectors.push(...data.toSorted((a, b) => a.index - b.index).map(({ embedding }) => embedding));
+  }
+  return vectors;
+}
+
 /* 105B */
 
 /** The second is the fallback for the first. */

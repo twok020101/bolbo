@@ -1,7 +1,7 @@
 import type { ComponentChild } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import type { HeardTalk } from '../../shared/api.ts';
 import { MEET_IN_ALL, MEET_LETTERS, MEET_TALK } from '../../shared/limits.ts';
-import { api } from '../api.ts';
 import { dropCleaner, prepareCleaner } from '../audio/clean.ts';
 import type { Take } from '../audio/recorder.ts';
 import { turnOf } from '../audio/turn.ts';
@@ -114,10 +114,10 @@ export function useSaying({ label, off, turn, onSaid, onStart, under }: Options)
   };
 }
 
-/** Undefined when nothing was heard. */
-export async function wordsOf(book: string, part: number, mine: Mine) {
+/** Undefined when nothing was heard. `hear` writes it down. */
+export async function wordsOf(mine: Mine, hear: (mp3: Blob) => Promise<HeardTalk>) {
   if (typeof mine === 'string') return { text: mine };
   const mp3 = await turnOf(mine);
-  const heard = mp3 && (await api.hearTalk(book, part, mp3));
+  const heard = mp3 && (await hear(mp3));
   return heard?.text ? heard : undefined;
 }
