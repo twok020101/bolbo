@@ -9,7 +9,7 @@ import { hashed } from '../hash.ts';
 import { type BookWork, PRICE, type Price, paid, priceFor, priceOfVectors } from '../paid/index.ts';
 import { dictate, embedPassages, embedQuestion, MODELS, type Model } from '../paid/sarvam.ts';
 import { fromBase64, toBase64 } from '../paid/ticket.ts';
-import { type Answer, DOUBTFUL, doubtAbout, isItSo, MADE_UP, whatTheBookSays } from '../prompts/ask-book.ts';
+import { type Answer, choose, doubtAbout, isItSo, whatTheBookSays } from '../prompts/ask-book.ts';
 import { spoken } from '../prompts/recall.ts';
 import type { Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
@@ -160,34 +160,34 @@ export async function askBook(
   const price = priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens);
   const speaker = voiceFor(book.id, lang);
   let refusal: Refused | undefined;
-  let best: (BookSaid & { doubt: number }) | undefined;
-  for (const model of MODELS) {
+  const tries: { said?: BookSaid; hasLine: boolean; doubt: number }[] = [];
+  for (const [i, model] of MODELS.entries()) {
+    const isLast = i === MODELS.length - 1;
     const answer = await answerBy(work, `${turn}:say`, question, price, model).catch((error) => {
       if (!(error instanceof Refused)) throw error;
       refusal = error;
     });
-    if (!answer) continue;
-    const line = lines[answer.line - 1];
-    if (!line) return { lang };
-    const says = withQuotes(inOwnLetters(lang, spoken(answer.says)));
-    const [sound, doubt] = await Promise.all([
-      voiceOf(work, `${turn}:${model}`, { voice: { hi: speaker, en: speaker } }, says, lang),
-      doubtOf(work, `${turn}:${model}`, lines, asked, says),
-    ]);
-    const where = {
-      chapter: line.chapter,
-      at: line.at,
-      line: line.text,
-      lang: book.lang ?? (page === 'hi' ? 'hi' : 'en'),
-    };
-    if (!best || doubt < best.doubt) best = { says, lang, ...(sound && { sound }), where, doubt };
-    if (doubt < DOUBTFUL) break; // else the other model may keep closer to the book
+    const line = answer && lines[answer.line - 1];
+    if (answer && line) {
+      const says = withQuotes(inOwnLetters(lang, spoken(answer.says)));
+      const [sound, doubt] = await Promise.all([
+        voiceOf(work, `${turn}:${model}`, { voice: { hi: speaker, en: speaker } }, says, lang),
+        doubtOf(work, `${turn}:${model}`, lines, asked, says),
+      ]);
+      const where = {
+        chapter: line.chapter,
+        at: line.at,
+        line: line.text,
+        lang: book.lang ?? (page === 'hi' ? 'hi' : 'en'),
+      };
+      tries.push({ said: { says, lang, ...(sound && { sound }), where }, hasLine: true, doubt });
+    } else if (answer) tries.push({ hasLine: false, doubt: 0 });
+    const heard = choose(tries, isLast);
+    if (heard === 'next') continue;
+    const said = heard === 'none' ? undefined : tries[heard]?.said;
+    if (said) return said;
   }
-  if (best && best.doubt < MADE_UP) {
-    const { doubt, ...said } = best;
-    return said;
-  }
-  if (refusal && !best) throw refusal;
+  if (refusal && !tries.length) throw refusal;
   return { lang };
 }
 
