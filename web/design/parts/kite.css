@@ -56,12 +56,6 @@
   inset: 0;
   overflow: visible;
 }
-.b-kite .stick {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
 
 /* The square of paper. Each corner folds over the crease between the middles of two sides, and its back is coloured. */
 .b-kite:not([data-open]) :is(.base, .corner) {

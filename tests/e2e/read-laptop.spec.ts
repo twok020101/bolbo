@@ -1,5 +1,5 @@
 import { words } from '../../web/words.ts';
-import { middleOf } from './hands.ts';
+import { middleOf, turnTo } from './hands.ts';
 import { devices, expect, type Page, test } from './test.ts';
 
 /** An open book with a mouse and room for two pages. */
@@ -54,6 +54,21 @@ test('the end of a section is always the right page', async ({ page }) => {
   expect((await tellIt.boundingBox())?.x).toBeGreaterThan(640);
   await page.getByRole('button', { name: say.goOn }).first().click();
   await expect(pages(page)).toHaveText(/^1/);
+});
+
+test('the kite on a blank page stays on that page', async ({ page }) => {
+  // At this height the first part ends on a right page, so the next left one is blank.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, 'bade-bhai-sahab/1');
+  await turnTo(page, page.getByRole('button', { name: say.tellIt }));
+  const parts = page.locator('.b-blank path');
+  await expect(parts.first()).toBeInViewport();
+  for (const part of await parts.all()) {
+    const box = await part.boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThan(640);
+  }
+  // Its sticks are lines, not a patch.
+  await expect(parts.last()).toHaveCSS('fill', 'none');
 });
 
 test('a click on a word says what it means, and so does a double click', async ({ page }) => {

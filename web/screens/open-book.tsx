@@ -103,6 +103,8 @@ type Place = { n: number; at: Spot };
 export function OpenBook({ book, part, from, lang: wanted, letters, credit, original, blocks, page }: Props) {
   const own = useLang();
   const { lang } = page;
+  /** For what is told beside the page: the language that the page has, or gets in a moment. */
+  const told = page.state === 'busy' ? wanted : lang;
   const chapter = chapterOf(part);
   const { marks, folds } = useKept(book.id);
   const offer = useOffer(book, from);
@@ -382,7 +384,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             )}
             {recap === 'offered' && lookBack && !hint.isOn && <BackSlip onTell={lookBack} onRead={clear} />}
             {typeof recap === 'object' && (
-              <SoFarSlip book={book} {...recap} lang={isLanguage(lang) ? lang : own} onRead={clear} />
+              <SoFarSlip book={book} {...recap} lang={isLanguage(told) ? told : own} onRead={clear} />
             )}
             {question && (
               <AskBookSlip
@@ -390,7 +392,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                 {...question}
                 blocks={blocks}
                 page={lang}
-                lang={isLanguage(lang) ? lang : own}
+                lang={isLanguage(told) ? told : own}
                 onSoFar={lookBack}
                 onRead={clear}
               />

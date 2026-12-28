@@ -59,6 +59,18 @@ test('nobody is asked who was here today, and Contents still has it', async ({ p
   await expect(page.getByText(TOLD)).toBeVisible();
 });
 
+test('while the page is still being translated, it is told in the language they chose', async ({ page }) => {
+  await hasRead(page, { days: 0 });
+  await page.route('**/api/books/alice/sections/*/hi', () => {}); // never answers
+  await page.goto('/read/alice/102');
+  await button(page, read.translate).click();
+  await button(page, 'हिन्दी').click();
+  await expect(page.locator('.b-foot')).toContainText(read.translating);
+  await button(page, read.contents).click();
+  await inSlip(page, read.soFar).click();
+  await expect(page.getByText(alice.soFar.hi)).toBeVisible();
+});
+
 test('the page after a part has that part as well', async ({ page }) => {
   await hasRead(page);
   await page.goto('/read/bade-bhai-sahab/2');

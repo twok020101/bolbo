@@ -218,12 +218,6 @@
   margin: 0 auto 28px;
   overflow: visible;
 }
-.b-end .stick {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
 .b-end .b-btn {
   min-height: var(--flap-height);
   font-size: 22px;
@@ -322,8 +316,11 @@
   break-before: column;
 }
 .b-blank .bones {
+  display: block;
+  width: 60%;
   height: 100%;
   margin: 0 auto;
+  overflow: visible;
   opacity: 0.25;
 }
 
