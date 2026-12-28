@@ -292,6 +292,7 @@
 }
 .b-foot [role="status"] {
   flex: 1;
+  text-wrap: balance;
 }
 .b-foot .again {
   margin-left: 8px;

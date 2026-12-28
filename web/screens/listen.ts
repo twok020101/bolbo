@@ -87,6 +87,11 @@ export function useListening(reading: Reading, pages: ReturnType<typeof usePages
     canListen: isLanguage(lang),
     from,
     pause: () => aloud.current?.pause(),
+    /** Nobody listens any more, and the <audio> is free. */
+    stop() {
+      aloud.current?.stop();
+      aloud.current = undefined;
+    },
     /** Reads on, or from the top of this page when they have turned to another one. */
     start() {
       if (state && pages.isHeard()) return aloud.current?.goOn();

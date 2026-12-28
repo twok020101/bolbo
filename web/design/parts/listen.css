@@ -4,10 +4,10 @@
   flex: 0 1 auto;
   align-items: center;
   gap: 4px;
-  min-width: 0;
+  min-width: min-content;
   margin-left: -12px;
 }
-:is(.b-foot .b-listen button, .b-foot .b-ask-button) {
+:is(.b-foot .b-listen button, .b-foot .b-read-button, .b-foot .b-ask-button) {
   display: flex;
   flex: none;
   align-items: center;
@@ -21,7 +21,7 @@
   font-weight: 800;
   font-size: 16px;
 }
-.b-foot .b-listen[data-on="true"] button:first-child {
+:is(.b-foot .b-listen[data-on="true"] button:first-child, .b-foot .b-read-button[data-on="true"]) {
   border-color: var(--ink);
   background: var(--yellow);
   color: var(--on-yellow);
@@ -32,8 +32,10 @@
   border-color: transparent;
   font-weight: 700;
 }
-/* Whoever talks in the story now. Tall enough for the signs above a Hindi letter. */
+/* Whoever talks in the story now. Tall enough for the signs above a Hindi letter. It takes what the buttons leave. */
 .b-listen .who {
+  flex: 1 1 0;
+  width: 0;
   overflow: hidden;
   padding: 6px 0 6px 4px;
   font-weight: 700;
@@ -44,8 +46,12 @@
 .b-listen .b-icon {
   margin-top: -2px;
 }
-/* The first words are on their way. */
-.b-listen [aria-busy="true"] .b-icon {
+/* It swells with their voice. */
+.b-read-button > span {
+  display: flex;
+}
+/* The first words are on their way, or the microphone. */
+:is(.b-listen [aria-busy="true"], .b-read-button[aria-busy="true"]) .b-icon {
   animation: b-waits 900ms var(--e-flick) infinite alternate;
 }
 @keyframes b-waits {
@@ -56,6 +62,61 @@
 /* A name comes and goes in the middle of a paragraph, and nothing beside it moves. */
 .b-listen:has(.pace) {
   flex: 0 0 340px;
+}
+/* On a phone the line below the page is like the one above it: each tool has its name under its sign. */
+@container (max-width: 899px) or (max-height: 499px) {
+  .b-foot {
+    gap: 8px;
+    min-height: 54px;
+    padding: 0 16px 0 8px;
+    background: var(--sky);
+    /* Down to the edge of a phone that keeps some room below. */
+    box-shadow: 0 env(safe-area-inset-bottom) var(--sky);
+  }
+  .b-foot .b-listen {
+    margin-left: 0;
+  }
+  :is(.b-foot .b-listen button, .b-foot .b-read-button, .b-foot .b-ask-button) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-width: 52px;
+    min-height: 50px;
+    padding: 4px 6px 1px;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .b-foot .b-icon {
+    margin-top: 0;
+  }
+  /* What stands beside it doesn't move when its name gets shorter. */
+  .b-foot button.b-read-button {
+    min-width: 74px;
+  }
+  .b-foot .b-listen .pace {
+    min-width: 44px;
+    padding: 0;
+    font-size: 16px;
+  }
+}
+/* A phone on its side, or with very large letters, has no height to spare. */
+@container (max-height: 360px) {
+  .b-foot {
+    min-height: 46px;
+  }
+  :is(.b-foot .b-listen button, .b-foot .b-read-button, .b-foot .b-ask-button) {
+    gap: 0;
+    min-height: 40px;
+    padding-block: 1px 0;
+  }
+  .b-foot .b-icon {
+    width: 20px;
+    height: 20px;
+  }
 }
 /* On a phone, the rest of the line makes way while a voice reads. Not when something went wrong. */
 @container (max-width: 899px) or (max-height: 440px) {
@@ -72,14 +133,33 @@
     text-align: right;
   }
 }
-/* Two buttons and the number of the page fill the line of a small phone. What it says needed a third line, which made the
+/* A usual phone: what the line says has room for two lines. Where to begin to read takes that of the number too. */
+@container (min-width: 373px) and (max-width: 400px) {
+  .b-foot {
+    gap: 4px;
+    padding-right: 12px;
+    font-size: 14px;
+  }
+  :is(.b-foot .b-listen button, .b-foot .b-ask-button) {
+    min-width: 48px;
+    padding-inline: 4px;
+  }
+  .b-foot button.b-read-button {
+    min-width: 70px;
+    padding-inline: 4px;
+  }
+  .b-read-button[data-on="true"] ~ .page {
+    display: none;
+  }
+}
+/* Three buttons and the number of the page fill the line of a small phone. What it says needed a third line, which made the
    page smaller, which changed what it says, and so on. When something went wrong, it is more important than the rest. */
-@container (max-width: 360px) {
+@container (max-width: 372px) {
   .b-ask-button ~ [role="status"]:not(:has(.again)) {
     position: absolute;
     visibility: hidden;
   }
-  .b-listen:has(.pace) ~ .b-ask-button span,
+  .b-listen:has(.pace) ~ .b-read-button,
   .b-foot:has(.again) :is(.b-ask-button, .page) {
     display: none;
   }
@@ -87,8 +167,8 @@
     margin-left: auto;
   }
 }
-/* Large text: a name would lose all but its first letter, and the two buttons take the whole line. */
-@container (max-width: 240px) {
+/* Large text: a name would lose all but its first letter, and the three buttons take the whole line. */
+@container (max-width: 280px) {
   .b-listen .who {
     display: none;
   }
@@ -100,13 +180,16 @@
     flex: none;
     margin-left: 0;
   }
-  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-ask-button) {
-    gap: 4px;
-    padding-inline: 6px 8px;
+  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-read-button, .b-ask-button) {
+    min-width: 44px;
+    padding-inline: 2px;
   }
 }
 @container (max-width: 190px) {
   .b-ask-button span {
     display: none;
+  }
+  .b-foot:has(.b-ask-button) :is(.b-listen button, .b-read-button, .b-ask-button) {
+    min-width: 0;
   }
 }

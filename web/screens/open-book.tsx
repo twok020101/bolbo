@@ -14,6 +14,7 @@ import {
 import { nameOf } from '../../shared/casts.ts';
 import { isLanguage } from '../../shared/languages.ts';
 import type { Both } from '../../shared/story.ts';
+import type { MicProblem } from '../audio/recorder.ts';
 import type { AloudState } from '../book/aloud.ts';
 import { paint } from '../book/bands.ts';
 import { type Hands, watchHands } from '../book/hands.ts';
@@ -43,11 +44,11 @@ import {
   wholeSentences,
 } from '../book/taken.ts';
 import { languagesOf, type Translation } from '../book/translated.ts';
-import { useSendConsent } from '../design/parts/consent.tsx';
+import { useReadConsent, useSendConsent } from '../design/parts/consent.tsx';
 import { ContentsSlip } from '../design/parts/contents.tsx';
 import { HintSlip, useHint } from '../design/parts/hint.tsx';
 import { LettersSlip, TranslateSlip } from '../design/parts/letters.tsx';
-import { AskButton, ListenButton } from '../design/parts/listen.tsx';
+import { AskButton, ListenButton, ReadButton } from '../design/parts/listen.tsx';
 import { Foot, Pages, ReaderBar, type Slip } from '../design/parts/reader.tsx';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
@@ -61,6 +62,7 @@ import { ChapterText } from './chapter-text.tsx';
 import { useListening } from './listen.ts';
 import { useOffer } from './offer.ts';
 import { useKeys, usePages } from './pages.ts';
+import { type ReadingState, useReadingAloud } from './reading.ts';
 import { BackSlip, SoFarSlip } from './so-far.tsx';
 import { WordCard } from './word-card.tsx';
 
@@ -146,7 +148,22 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const { leaf, turn, open } = pages;
   const voice = useListening({ book, chapter, lang, blocks }, pages, taken !== undefined);
   const isListening = voice.state === 'on' || voice.state === 'busy';
-  const listen = () => consent.first(voice.start);
+  const mine = useReadingAloud({ book, chapter, lang, blocks }, pages, taken !== undefined);
+  const readConsent = useReadConsent();
+  /** Only one of the two voices at a time. */
+  const hush = () => {
+    voice.pause();
+    mine.stop();
+  };
+  const listen = () => {
+    mine.stop();
+    consent.first(voice.start);
+  };
+  const readAloud = () => {
+    clear();
+    voice.stop();
+    consent.first(() => readConsent.first(() => void mine.start()));
+  };
 
   const section = leaf && sectionAt(book, chapter, leaf.spot);
   const place = leaf && section && { n: section.n, at: leaf.spot };
@@ -155,7 +172,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       ? () =>
           consent.first(() => {
             unlock(); // it is told a few seconds after this tap
-            voice.pause();
+            hush();
             clear();
             setRecap(place);
           })
@@ -164,7 +181,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   const askBook = () => {
     if (!place || !leaf) return;
     consent.first(() => {
-      voice.pause();
+      hush();
       clear();
       if (!question) setQuestion({ n: place.n, at: leaf.next });
     });
@@ -218,7 +235,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
 
   useHands(pages.scroller, pages.leafWidth, {
     onTake(first, last, isDone) {
-      voice.pause();
+      hush();
       setSlip(undefined);
       setWay(undefined);
       setRecap(undefined);
@@ -232,7 +249,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
       const by = across < EDGE ? -1 : across > 1 - EDGE ? 1 : undefined;
       const marked = word && markAt(word);
       if (word && (isMouse || marked || !by || !pages.leadsOn(by) || target.closest('.b-word'))) {
-        voice.pause();
+        hush();
         setTaken({ stretch: marked ? stretchOf(marked, lang) : word, word, isDone: true });
       } else if (by) turn(by);
     },
@@ -257,6 +274,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
     ArrowUp: () => takeBeside(-1),
     b: onBookmark,
     l: () => (isListening ? voice.pause() : listen()),
+    r: () => (mine.isOn ? mine.stop() : readAloud()),
     c: () => toggle('contents'),
     t: () => toggle('translate'),
     a: askBook,
@@ -294,6 +312,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
   );
 
   const stop = leaf && stopAfter(book, chapter, leaf.spot);
+  const notNow = page.state ?? whyNot(voice.state) ?? whyNotRead(mine.state);
   return (
     <section class="b-screen b-full b-reader">
       <ReaderBar
@@ -385,6 +404,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
                   (() =>
                     consent.first(() => {
                       clear();
+                      mine.stop();
                       voice.from(taken.stretch.from);
                     }))
                 }
@@ -401,9 +421,19 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
         {text}
       </Pages>
       <Foot
-        left={footLine(words[own], page.state ?? whyNot(voice.state), leaf, stop, book)}
+        left={
+          mine.isOn
+            ? hintFor(words[own], mine.isUnderWay)
+            : footLine(words[own], notNow, micProblem(mine.state), leaf, stop, book)
+        }
         again={
-          canAskAgain(page.state) ? page.again : canAskAgain(whyNot(voice.state)) ? voice.start : undefined
+          canAskAgain(page.state)
+            ? page.again
+            : canAskAgain(whyNot(voice.state))
+              ? voice.start
+              : canAskAgain(whyNotRead(mine.state))
+                ? readAloud
+                : undefined
         }
         page={leaf?.page ?? 0}
         beside={leaf?.beside}
@@ -420,9 +450,19 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             onPace={voice.nextPace}
           />
         )}
+        {voice.canListen && leaf !== undefined && leaf.page > 0 && (
+          <ReadButton
+            isOn={mine.isOn}
+            isBusy={mine.state === 'opening'}
+            level={mine.level}
+            onStart={readAloud}
+            onStop={mine.stop}
+          />
+        )}
         {place && <AskButton isOpen={question !== undefined} onClick={askBook} />}
       </Foot>
       {consent.sheet}
+      {readConsent.sheet}
     </section>
   );
 }
@@ -479,13 +519,26 @@ const canAskAgain = (state: Translation['state']) => state && state !== 'busy' &
 const whyNot = (state: AloudState): Why | undefined =>
   state === 'on' || state === 'busy' || state === 'paused' ? undefined : state;
 
+/** Why nobody can hear them. */
+const micProblem = (state: ReadingState): MicProblem | undefined =>
+  state !== undefined && Object.hasOwn(words.en.tell.noMic, state) ? (state as MicProblem) : undefined;
+
+/** Why Saaras can't follow them. */
+const whyNotRead = (state: ReadingState): Why | undefined =>
+  state === 'on' || state === 'opening' || micProblem(state) ? undefined : (state as Why | undefined);
+
+/** Until they have said the first word. */
+const hintFor = ({ read }: Words, isUnderWay: boolean): string => (isUnderWay ? '' : read.fromLit);
+
 function footLine(
-  { read, trouble }: Words,
+  { read, tell, trouble }: Words,
   state: Translation['state'],
+  mic: MicProblem | undefined,
   leaf: Leaf | undefined,
   stop: Section | undefined,
   book: Book,
 ): string {
+  if (mic) return tell.noMic[mic];
   if (state) return state === 'busy' ? read.translating : trouble[state][0];
   if (!leaf || !stop) return '';
   if (leaf.page === 0)

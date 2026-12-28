@@ -6,9 +6,11 @@ import { agreeToSend, isSent } from '../../book/sent.ts';
 import {
   agree,
   agreeToPhotos,
+  agreeToRead,
   agreeToTalk,
   hasAgreed,
   hasAgreedToPhotos,
+  hasAgreedToRead,
   hasAgreedToTalk,
   useLang,
 } from '../../session.ts';
@@ -36,6 +38,12 @@ export function useConsent(): Consent {
 export function useTalkConsent(): Consent {
   const { meet, tell } = words[useLang()];
   return useYes({ has: hasAgreedToTalk, give: agreeToTalk, lines: [meet.agree], ...tell.agree });
+}
+
+/** Asks once, before someone reads a page aloud. */
+export function useReadConsent(): Consent {
+  const { read, tell } = words[useLang()];
+  return useYes({ has: hasAgreedToRead, give: agreeToRead, lines: [read.agree], ...tell.agree });
 }
 
 /** Asks once, before photos of pages leave this phone. */

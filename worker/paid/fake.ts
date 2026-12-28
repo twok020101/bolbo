@@ -7,6 +7,7 @@ import { mp3Seconds } from '../mp3.ts';
 
 type Service =
   | 'codemix'
+  | 'live'
   | 'verbatim'
   | 'dictate'
   | 'vectors'

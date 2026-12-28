@@ -22,7 +22,8 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
    - Tap a word to see what it means, also in your own language. Drag over words to highlight or translate them. Leave a bookmark.
    - Read the whole page in any of the 11 languages.
    - Tap **Listen** and a Sarvam voice reads to you: each word lights up as it is said, and the pages turn by themselves. In our books everyone who talks has a voice of their own: Alice, Holmes, Mowgli, Halku.
-   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate or hear it, or talk with the people in it.
+   - Tap **You read** and read aloud yourself, in any of the 11 languages: each word lights up as you say it, and the pages turn by themselves. Stop at a hard word, and the narrator says it for you. Nobody counts mistakes.
+   - Your own book stays on your phone, until you say yes to sending it so that you can tell, translate, hear or read it aloud, or talk with the people in it.
 2. **Tell** it your own way, in any mix of languages. The text is hidden while you talk, and pauses don't count.
 3. **Answer** one easy question about yourself. The thing you name appears at the end of your video.
 4. **Watch** your telling as a puppet video, with your voice cleaned up and soft music under it.
@@ -80,6 +81,7 @@ The places are drawn beforehand, and your words choose the scenes. The way you t
 | Ask the book: find the places it is about by their meaning, also when you ask in Tamil about an English page | [Sarvam Token Factory](https://docs.sarvam.ai/api/token-factory/models/embeddinggemma-2) | `embeddinggemma-2` |
 | Ask the book: answer from these places, check that nothing is made up, say it aloud | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, with `sarvam-105b-conversations` for a second opinion, `sarvam-prism`, `bulbul:v4-flash` |
 | Ask what you remember: think of the questions, write down your answer, see whether the meaning is still there | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `sarvam-105b`, `bulbul:v4-flash`, `saaras:v4`, `sarvam-prism` |
+| Follow you while you read a page aloud, word by word as you speak | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | Saaras Realtime, and `bulbul:v4-flash` for the word at which you stop |
 | Read a book aloud, or a typed telling | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Let an AI storyteller speak another language | [Sarvam](https://docs.sarvam.ai/api/getting-started/models.md) | `bulbul:v4-flash` |
 | Say a telling in another language in a voice like its teller's, if they allow it | [Sarvam](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) | Instant Voice Cloning (beta) |
@@ -148,6 +150,7 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-captions.ts <folder> [language]` | Translates what every AI storyteller says with the real Sarvam, as the app does for captions, and counts where a sentence was split or joined. Costs about 5 paise for each telling |
 | `node --env-file=.env scripts/try-pages.ts <folder> [language] [section] [x10]` | Translates five sections of the books with the real Sarvam, as the app does, and counts what went wrong. Costs about Rs 6 for every language, or name a few, a section such as `alice-102`, or how many times |
 | `node --env-file=.env scripts/try-aloud.ts <folder> [language] [section] [x8] [voice=…]` | Reads the start of a section aloud with the real Sarvam and compares when each word lights up with when Saaras hears it. Needs ffmpeg or a Mac. About Rs 2 for a language |
+| `node --env-file=.env scripts/try-read-aloud.ts <folder> [en ta] [fast]` | Lets Sarvam voices read a page aloud, also slowly and with mistakes in a noisy room, while the real Saaras listens live. Shows how soon each word lights up. `again` counts what is in the folder once more, for free. Needs ffmpeg or a Mac. About Rs 2 for a language |
 | `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |
 | `node scripts/read-ahead.ts <address> [en hi ta] [x4]` | Has the beginning of every book on the shelf read aloud in an app that is running, so that Listen starts at once. Run it after a voice or a text has changed. The app pays for it from its own limit, about Rs 15 for a language |
 | `node --env-file=.env scripts/try-meet.ts <folder> [alice-101] [voices]` | Talks with people from the books on the real Sarvam, with readers whose lines are in the script, and writes down every talk to read. Costs about Rs 5. With `voices` it also says each greeting aloud. With `hello` they only greet, six times each |

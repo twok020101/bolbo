@@ -50,6 +50,12 @@ const AGREED_TO_TALK = 'bolbo-talk-consent';
 export const hasAgreedToTalk = () => hasAgreed() || localStorage.getItem(AGREED_TO_TALK) === '1';
 export const agreeToTalk = () => localStorage.setItem(AGREED_TO_TALK, '1');
 
+const AGREED_TO_READ = 'bolbo-read-consent';
+
+/** To be heard while they read a page aloud. */
+export const hasAgreedToRead = () => hasAgreedToTalk() || localStorage.getItem(AGREED_TO_READ) === '1';
+export const agreeToRead = () => localStorage.setItem(AGREED_TO_READ, '1');
+
 const AGREED_TO_PHOTOS = 'bolbo-photo-consent';
 
 /** To send photos of pages to be read. */
