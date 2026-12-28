@@ -412,8 +412,9 @@ export function howToCaption(lines: string[], lang: Language, names: string[]): 
     system: `Someone tells a part of a book in their own voice. Translate what they say into ${name}, for the captions \
 under their video. Keep it spoken and lively, in short, simple words that people use when they talk today, with the \
 teller's own humour and feelings. Say what they mean, not word for word. Leave nothing out, add nothing, and never \
-correct their story. The other lines tell you who does something when a line doesn't say it. A greeting stays an \
-everyday one, without religion: “Good evening” is ਗੁੱਡ ਈਵਨਿੰਗ in Punjabi, never ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ.
+correct their story. Some tellers are an AI: when one says so, your line says “AI” too. The other lines tell you who \
+does something when a line doesn't say it. A greeting stays an everyday one, without religion: “Good evening” is \
+ਗੁੱਡ ਈਵਨਿੰਗ in Punjabi, never ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ.
 Each line starts with its number in brackets, such as [3]. Answer with the translated lines only, each on one line with \
 the same number in front. Never join two lines, never split one, and never move words from one to another. The last \
 line is only ${END}: write it too, with its number.

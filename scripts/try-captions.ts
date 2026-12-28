@@ -3,14 +3,15 @@
 //   node --env-file=.env scripts/try-captions.ts <folder> [en hi pa …]
 // It says how often a sentence was split or joined, which makes the app ask again in halves. Then read
 // <folder>/<language>.txt: under each sentence stands its translation.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isLanguage } from '../shared/languages.ts';
+import type { Cue } from '../shared/story.ts';
 import { CAPTION_WORDS, splitSentences, spread } from '../worker/make/sentences.ts';
 import { askInLines, MODELS } from '../worker/paid/sarvam.ts';
 import { howToCaption } from '../worker/prompts.ts';
 import { keyOf } from './looks.ts';
-import { tellers, withoutMarks } from './tellers.ts';
+import { type Script, tellers, withoutMarks } from './tellers.ts';
 
 const [folder = '', ...langs] = process.argv.slice(2);
 if (!folder) throw new Error('Name a folder for the results.');
@@ -20,6 +21,13 @@ const ticket = () => ({ key: keyOf('SARVAM_API_KEY'), fetch, signal: AbortSignal
 const AT_ONCE = 3;
 /** Only its sentences matter here, not when they are said. */
 const SECS = 60;
+
+/** A section that we retold has them in part-N.json, all others in cue-N.json. */
+function namesIn({ story, part }: Script): string[] {
+  const file = (kind: string) => new URL(`../stories/${story}/${kind}-${part}.json`, import.meta.url);
+  const cue: Cue = JSON.parse(readFileSync(existsSync(file('part')) ? file('part') : file('cue'), 'utf8'));
+  return cue.names;
+}
 
 for (const lang of (langs.length ? langs : ['en', 'hi']).filter(isLanguage)) {
   const scripts = tellers
@@ -34,7 +42,9 @@ for (const lang of (langs.length ? langs : ['en', 'hi']).filter(isLanguage)) {
     for (const [i, { name, script }] of left) {
       const said = [...script.lines, ...script.answer].map(withoutMarks).join(' ');
       const lines = splitSentences(spread(said, 0, SECS), CAPTION_WORDS).map(({ text }) => text);
-      const answer = await askInLines(ticket(), MODELS[0], howToCaption(lines, lang, [])).catch(() => null);
+      const answer = await askInLines(ticket(), MODELS[0], howToCaption(lines, lang, namesIn(script))).catch(
+        () => null,
+      );
       const result = !answer
         ? 'failed'
         : answer.at(-1) === null
