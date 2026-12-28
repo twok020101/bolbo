@@ -31,8 +31,21 @@ type Voice = {
   hear: (next: Choice) => void;
 };
 
-/** `isNear`: the reel is beside the one they watch. */
-export function useVoice({ telling, teller, likeness }: TellingView, isNear: boolean): Voice {
+/** The language in which every AI storyteller speaks from now on. */
+export const speakIn = spoken.set;
+
+type Spoken = Pick<TellingView, 'telling' | 'teller' | 'likeness'>;
+
+/** What a telling is heard in when nobody has chosen anything on it. */
+export function useFirstVoice({ telling, teller, likeness }: Spoken): Choice {
+  const app = useLang();
+  const last = spoken.use() ?? app;
+  return likeness && teller.ai ? choiceIn(telling, last) : AS_TOLD;
+}
+
+/** `isNear`: the reel is beside the one they watch. `patience`: how long to wait for a voice when it isn't. */
+export function useVoice(view: TellingView, isNear: boolean, patience = PATIENCE): Voice {
+  const { telling, teller, likeness } = view;
   const [chosen, setChosen] = useState<Choice>(AS_TOLD);
   const [wanted, setWanted] = useState<Choice>(AS_TOLD);
   const { busy, why, run } = useWork();
@@ -50,9 +63,7 @@ export function useVoice({ telling, teller, likeness }: TellingView, isNear: boo
     if (teller.ai) spoken.set(next);
     make(next);
   };
-  const app = useLang();
-  const last = spoken.use() ?? app;
-  const first = likeness && teller.ai ? choiceIn(telling, last) : AS_TOLD;
+  const first = useFirstVoice(view);
   // The teller may take it back while someone listens. What an AI storyteller says is made before its reel is here.
   useEffect(() => {
     if (wanted !== first && (isNear || isPatient || !likeness)) make(first);
@@ -63,7 +74,7 @@ export function useVoice({ telling, teller, likeness }: TellingView, isNear: boo
     const giveUp = setTimeout(() => {
       make(AS_TOLD);
       setPatient(false);
-    }, PATIENCE);
+    }, patience);
     return () => clearTimeout(giveUp);
   }, [waits]);
   const now = likeness ? chosen : AS_TOLD;

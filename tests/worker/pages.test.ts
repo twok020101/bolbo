@@ -26,6 +26,18 @@ describe('a shared link', () => {
     expect(reply.headers.get('x-robots-tag')).toBe('noindex');
   });
 
+  it('shows whose film it is, while there is one', async () => {
+    const teller = await person('मीरा');
+    const film = `/film/${teller.id}/bade-bhai-sahab`;
+    await told(teller, { audience: 'everyone' });
+    expect((await preview(film)).title).toBe('Bolbo');
+    await told(teller, { part: 2, audience: 'everyone' });
+    const { title, picture, reply } = await preview(film);
+    expect(title).toBe('बड़े भाई साहब, पूरी फ़िल्म: मीरा की आवाज़ में · Bade Bhai Sahab, the film');
+    expect(picture).toBe('/links/bade-bhai-sahab-1.jpg');
+    expect(reply.headers.get('x-robots-tag')).toBe('noindex');
+  });
+
   it('shows the book that is open, and in a short story the part', async () => {
     expect(await preview('/read/alice/703')).toMatchObject({
       title: 'आश्चर्यलोक में एलिस · Alice’s Adventures in Wonderland',

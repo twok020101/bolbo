@@ -3,6 +3,7 @@ import type { Book } from '../../shared/book.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { publicTelling } from '../db/tellings.ts';
 import type { App, Bindings } from '../env.ts';
+import { filmBy } from '../films.ts';
 import { bookFor } from '../stories.ts';
 
 /** Every screen is the same page. The browser works out from the address which one to show. */
@@ -33,6 +34,20 @@ async function telling(env: Bindings, id: string): Promise<Shown | undefined> {
     ? [title.hi, title.en]
     : [`${title.hi}, भाग ${told.part}`, `${title.en}, Part ${told.part}`];
   return { title: `${hi}: ${voice} · ${en}`, picture: pictureOf(book, told.part) };
+}
+
+async function film(env: Bindings, person: string, story: string): Promise<Shown | undefined> {
+  const [first] = await filmBy(env, person, story);
+  const [told, book] = await Promise.all([
+    first ? publicTelling(env.DB, first) : null,
+    bookFor(env, '', story),
+  ]);
+  if (!told || !book) return;
+  const { title } = book;
+  return {
+    title: `${title.hi}, पूरी फ़िल्म: ${told.name} की आवाज़ में · ${title.en}, the film`,
+    picture: pictureOf(book, told.part),
+  };
 }
 
 /** Only a book on the shelf: nobody else learns what someone has uploaded. */
@@ -70,11 +85,13 @@ async function shown(c: Context<App>, about: Promise<Shown | undefined>): Promis
 export const pages = new Hono<App>();
 
 /** Only public tellings say what they are. A search engine keeps none of them. */
-pages.get('/t/:id', async (c) => {
-  const reply = await shown(c, telling(c.env, c.req.param('id')));
+async function video(c: Context<App>, about: Promise<Shown | undefined>): Promise<Response> {
+  const reply = await shown(c, about);
   reply.headers.set('x-robots-tag', 'noindex');
   return reply;
-});
+}
+pages.get('/t/:id', (c) => video(c, telling(c.env, c.req.param('id'))));
+pages.get('/film/:teller/:story', (c) => video(c, film(c.env, c.req.param('teller'), c.req.param('story'))));
 
 pages.get('/read/:id/:n', (c) => shown(c, open(c.env, c.req.param('id'), Number(c.req.param('n')))));
 

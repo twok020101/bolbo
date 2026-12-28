@@ -16,6 +16,7 @@ it.each<Route>([
   { at: 'meet', story: 'alice', part: 101 },
   { at: 'watch' },
   { at: 'watch', id: '7e1c' },
+  { at: 'film', teller: '7e1c', story: 'kabuliwala' },
   { at: 'me' },
   { at: 'family' },
   { at: 'invite', token: 'secret' },
@@ -27,7 +28,7 @@ it('reads from the first part when the address names none', () => {
   expect(open('/read/kabuliwala')).toEqual({ at: 'read', story: 'kabuliwala', part: 1 });
 });
 
-it.each(['/read', '/t', '/f', '/nowhere'])('opens the start for %s', (address) => {
+it.each(['/read', '/t', '/f', '/film', '/film/7e1c', '/nowhere'])('opens the start for %s', (address) => {
   expect(open(address)).toEqual({ at: 'open' });
 });
 

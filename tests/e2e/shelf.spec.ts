@@ -32,7 +32,7 @@ async function openShelf(page: Page, lang: keyof typeof LANGS = 'en') {
 }
 
 /** The books on the shelf, without the one that lies open above them. */
-const tiles = (page: Page) => page.getByRole('listitem');
+const tiles = (page: Page) => page.locator('.b-books > li');
 const tile = (page: Page, title: string) => tiles(page).filter({ hasText: title });
 const bring = (page: Page, file: ReturnType<typeof makeEpub>) =>
   page.getByLabel('Bring your own book').setInputFiles(file);

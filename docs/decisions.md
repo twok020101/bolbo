@@ -320,6 +320,8 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | How the words of a book look | `web/design/parts/text.css`; day and night in `web/design/tokens.css` |
 | A page in another language | `web/book/translated.ts` asks, `worker/make/translate.ts` answers. A new language is a line in `shared/languages.ts`, then run `scripts/try-languages.ts`. The question is `howToSayIt` in `worker/prompts.ts`. Run `scripts/try-pages.ts` before a change of it goes live, because the tests can't see what Sarvam makes of it |
 | The words of a reel in another language | `web/subtitles.ts` asks, `worker/make/subtitles.ts` answers. What 105B is told is `howToCaption` in `worker/prompts.ts` |
+| Which parts make a film | `filmOf` in `shared/book.ts`; `worker/films.ts` finds the tellings |
+| How a film plays, its poster and its end | `web/screens/film.tsx`; who stands on the poster and bows is in `web/stage/curtain.ts` |
 | A cover | `web/design/parts/cover.tsx`. A new book on the shelf needs its drawing there, or it gets the plain label |
 | A thing any book can use | `web/stage/puppets/thing-<name>.svg`, then `node scripts/draw-shadows.ts`. How a name finds its drawing is in `web/stage/things.ts` |
 | The clothes of the plain puppets | `scripts/dress-people.ts` |

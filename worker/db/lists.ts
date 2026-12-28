@@ -62,6 +62,8 @@ export type Card = {
   /** The earliest later section by the same teller, and its number. Not always the very next one. */
   next: string | null;
   next_part: number | null;
+  /** All parts of this book that its teller told everyone, as JSON. */
+  told: string;
   /** 1 when this is an uploaded book that `me` can open. */
   opens: number;
   consent: number;
@@ -80,6 +82,8 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
          (SELECT count(*) FROM taps x WHERE x.telling_id=o.id AND x.kind='heart') AS hearts,
          ${tapped('heart')} AS hearted, ${tapped('ask')} AS asked,
          n.id AS next, n.part AS next_part,
+         (SELECT json_group_array(DISTINCT x.part) FROM tellings x
+          WHERE x.person_id=o.person_id AND x.story=o.story AND x.public=1) AS told,
          EXISTS (SELECT 1 FROM books b WHERE b.id=o.story AND b.person_id=?1 AND b.gone=0) AS opens
        FROM o JOIN people p ON p.id=o.person_id LEFT JOIN tellings n ON n.id=(SELECT t.id FROM tellings t
          WHERE t.person_id=o.person_id AND t.story=o.story AND t.part>o.part AND t.reply_to IS NULL
@@ -130,3 +134,34 @@ export const publicTellingsOf = (db: D1Database, person: string) =>
       .prepare('SELECT id FROM tellings WHERE person_id=?1 AND public=1 ORDER BY shared_at DESC LIMIT 30')
       .bind(person),
   );
+
+/** Everything of one book that they told everyone. When they told a part twice, the newest comes first. */
+export const publicPartsOf = async (db: D1Database, person: string, story: string) =>
+  (
+    await db
+      .prepare(
+        `SELECT id, part FROM tellings WHERE person_id=?1 AND story=?2 AND public=1
+         ORDER BY part, shared_at DESC`,
+      )
+      .bind(person, story)
+      .all<{ id: string; part: number }>()
+  ).results;
+
+export type ToldBook = { id: string; name: string; ai: number; story: string; told: string };
+
+/** Who told everyone more than one part of a book, those that were liked most first. `told` is JSON. */
+export const toldBooks = async (db: D1Database) =>
+  (
+    await db
+      .prepare(
+        `SELECT p.id, coalesce(p.name,'') AS name, p.ai IS NOT NULL AS ai, t.story,
+           json_group_array(DISTINCT t.part) AS told
+         FROM tellings t JOIN people p ON p.id=t.person_id
+           LEFT JOIN (SELECT telling_id, count(*) AS n FROM taps WHERE kind='heart' GROUP BY telling_id) h
+             ON h.telling_id=t.id
+         WHERE t.public=1
+         GROUP BY t.person_id, t.story HAVING count(DISTINCT t.part)>1
+         ORDER BY coalesce(sum(h.n),0) DESC, max(t.shared_at) DESC LIMIT 30`,
+      )
+      .all<ToldBook>()
+  ).results;

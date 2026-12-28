@@ -89,6 +89,8 @@ export type TellingView = {
   asked: boolean;
   /** The same teller's next part, if this person may see it. */
   next?: string;
+  /** How many parts the film has that this is one of: its teller told everyone some that follow each other. */
+  film?: number;
   audience: Audience;
   review: Review;
 };
@@ -98,6 +100,8 @@ export type Watched = { heard: number; followed: boolean };
 
 export type Feed = { ids: string[]; first: TellingView[] };
 export type PersonPage = { teller: Teller; followed: boolean; tellings: TellingView[] };
+/** Parts of one book that follow each other, told by one person, to watch as one film. */
+export type StoryFilm = { teller: Teller; story: string; parts: number[] };
 export type Family = { teller: Teller; ids: string[] };
 /** `book` only when someone uploaded it. */
 export type FamilyVideo = { film: Film; book?: BookOfTelling };

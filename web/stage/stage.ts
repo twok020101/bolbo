@@ -1,12 +1,13 @@
 /** The puppet stage: plays a film inside any element. This file is all the screens use. */
 
-import type { Film, Mood, Subtitles, Telling, Thing } from '../../shared/telling.ts';
+import type { Film, Subtitles, Telling, Thing } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { drawingOf } from './card.ts';
 import { forget, puppetsOf } from './cast.ts';
 import type { Cutout } from './cutout.ts';
 import { type Family, family } from './family.ts';
 import { loadCast, loadStage } from './files.ts';
+import { type Lamp, light } from './lamp.ts';
 import { move } from './motion.ts';
 import { startMusic, stopMusic, wakeMusic } from './music.ts';
 import { type Clock, clockOf, type Moment, sharedAudio, unlock as unlockVoice } from './player.ts';
@@ -16,11 +17,11 @@ import './mood.css';
 
 export { actor } from './actor.ts';
 export { card, drawingOf } from './card.ts';
+export { lineUp } from './curtain.ts';
+export type { Lamp } from './lamp.ts';
 export { move } from './motion.ts';
 export { musicOn, setMusic } from './music.ts';
 export { type Speech, speak } from './speak.ts';
-
-export type Lamp = 'haldi' | 'guava' | 'parrot' | 'monsoon';
 
 export type Options = {
   lamp?: Lamp;
@@ -33,6 +34,8 @@ export type Options = {
   /** It starts, goes on after a pause, or starts over after its end. */
   onPlay?(): void;
   onEnd?(): void;
+  /** It was paused here, by a tap or because the phone was put away. The play sign is up. */
+  onStop?(): void;
   /** The phone wants a tap before it plays any sound. The play sign is up. */
   onRefused?(): void;
 };
@@ -64,15 +67,6 @@ const SIGN =
 export function unlock(): void {
   wakeMusic();
   unlockVoice();
-}
-
-/** The lamp-lit cloth and the floor. */
-function light(el: HTMLElement, lamp: Lamp = 'haldi', mood: Mood = 'plain'): void {
-  el.classList.add('b-stage');
-  el.dataset.lamp = lamp;
-  el.dataset.mood = mood;
-  const weather = mood === 'plain' ? [] : [make('div', 'far'), make('div', 'air')];
-  el.replaceChildren(make('div', 'cloth'), ...weather, make('div', 'floor'));
 }
 
 export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
@@ -166,6 +160,7 @@ export function mount(el: HTMLElement, film: Film, o: Options = {}): Player {
   const stop = () => {
     pause();
     sign.hidden = false;
+    o.onStop?.();
   };
 
   const cast = first.look?.cast;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MyTelling } from '../../shared/api.ts';
-import { newsOf, nextPart, ownStories } from '../../web/mine.ts';
+import { myFilms, newsOf, nextPart, ownStories } from '../../web/mine.ts';
 import { words } from '../../web/words.ts';
 
 const mine = (some: Partial<MyTelling>): MyTelling => ({
@@ -55,4 +55,19 @@ it('names whoever liked it, and never counts them twice', () => {
     '4 people liked your Part 2',
   ]);
   expect(words.hi.me.liked('भाग 1', 3, 'मीरा')).toBe('मीरा और 3 लोगों को आपका भाग 1 पसंद आया');
+});
+
+describe('the films that they have told', () => {
+  it('are of the parts that everyone may see', () => {
+    const parts = [mine({ part: 2 }), mine({ part: 1 }), mine({ part: 1, hearts: 2 })];
+    expect(myFilms(parts)).toEqual([{ story: 'bade-bhai-sahab', parts: [1, 2] }]);
+    const others = [
+      mine({ part: 2, audience: 'family' }),
+      mine({ part: 2, audience: 'me' }),
+      mine({ part: 2, review: 'held' }),
+      mine({ part: 2, story: 'kabuliwala' }),
+      mine({ part: 3 }),
+    ];
+    expect(myFilms([mine({ part: 1 }), ...others])).toEqual([]);
+  });
 });

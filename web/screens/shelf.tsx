@@ -6,17 +6,19 @@ import { removeBook, useOwnBooks } from '../book/library.ts';
 import { isSent, unsend } from '../book/sent.ts';
 import { Books, BookTile, OpenBookRow } from '../design/parts/books.tsx';
 import { Button, Quiet, TextButton } from '../design/parts/buttons.tsx';
+import { Films } from '../design/parts/films.tsx';
 import { Heading } from '../design/parts/heading.tsx';
 import { OtherLangBelow } from '../design/parts/lang.tsx';
 import { Sure } from '../design/parts/sure.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { TryAgain } from '../design/parts/trouble.tsx';
 import { useWide } from '../design/parts/wide.ts';
+import { allFilms, filmsNow } from '../films.ts';
 import { go } from '../route.ts';
 import { useLang } from '../session.ts';
 import { unlock } from '../stage/stage.ts';
 import { bookOf, minutesFor, sectionName, shelf, shortestFirst, useText, wordsIn } from '../stories.ts';
-import { useWork } from '../wait.ts';
+import { useLoad, useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 import { Bring } from './bring.tsx';
 import { useDue } from './due.ts';
@@ -33,6 +35,9 @@ export function Shelf() {
   const work = useWork();
   const wide = useWide();
   const due = useDue();
+  const asked = useLoad(allFilms);
+  // Without them the shelf still has every book.
+  const films = filmsNow() ?? (asked.why ? [] : undefined);
 
   const all = shortestFirst([...shelf, ...(own ?? [])]);
   const last = lastBook();
@@ -99,6 +104,16 @@ export function Shelf() {
               {text.remember.enter}
             </Button>
           </div>
+        )}
+        {films?.length !== 0 && (
+          <>
+            <h2>{text.film.shelf}</h2>
+            <Films
+              films={films}
+              bookOf={bookOf}
+              onOpen={({ teller, story }) => go({ at: 'film', teller: teller.id, story })}
+            />
+          </>
         )}
         <h2>{text.shelf.more}</h2>
         <Books>

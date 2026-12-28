@@ -88,6 +88,17 @@ export function sectionBefore(book: Book, n: number): Section | undefined {
   return here && book.sections[book.sections.indexOf(here) - 1];
 }
 
+/** The longest row of told sections that follow each other. Empty when there are no two: that makes no film. */
+export function filmOf(book: Pick<Book, 'sections'>, told: number[]): number[] {
+  let best: number[] = [];
+  let row: number[] = [];
+  for (const { n } of book.sections) {
+    row = told.includes(n) ? [...row, n] : [];
+    if (row.length > best.length) best = row;
+  }
+  return best.length > 1 ? best : [];
+}
+
 export const isLast = (book: Book, n: number): boolean => book.sections.at(-1)?.n === n;
 
 export const sectionsIn = (book: Pick<Book, 'sections'>, chapter: number): Section[] =>

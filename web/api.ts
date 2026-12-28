@@ -28,6 +28,7 @@ import type {
   SoFarSaid,
   StartAnswer,
   StartTelling,
+  StoryFilm,
   TalkOn,
   TellingView,
   Told,
@@ -194,7 +195,8 @@ export const api = {
   feed: () => ask<Feed>('GET', '/feed'),
   /** Next parts, not yet heard, from people this person follows. */
   following: () => ask<Feed>('GET', '/feed/following'),
-  person: (id: string) => ask<PersonPage>('GET', `/people/${id}`),
+  films: () => ask<StoryFilm[]>('GET', '/feed/films'),
+  film: (teller: string, story: string) => ask<PersonPage>('GET', `/people/${teller}/films/${story}`),
   follow: (id: string, on: boolean) =>
     tell(on ? 'PUT' : 'DELETE', `/people/${id}/follow`, { keepalive: true }),
 
