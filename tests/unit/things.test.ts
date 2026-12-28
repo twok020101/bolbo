@@ -16,6 +16,9 @@ describe('our own drawing of what a teller named', () => {
     ['ceiling fan', 'electric-fan'],
     ['geometry compass', 'compass'],
     ['alarm clock', 'clock'],
+    ['cashew nuts', 'almond'],
+    ['old paper', 'paper'],
+    ['newspaper', 'newspaper'],
   ])('%s', (name, found) => {
     expect(drawing(name)).toBe(found);
   });

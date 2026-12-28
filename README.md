@@ -94,7 +94,7 @@ More detail: [how it is built and why](docs/decisions.md), [formats, addresses a
 | Book | Author | Language | Sections you can tell |
 | --- | --- | --- | --- |
 | Bade Bhai Sahab, retold by us | Premchand | Hindi and English | All 3 |
-| Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | None yet: it has no puppets |
+| Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | All 3 |
 | Bade Bhai Sahab, the whole story | Premchand | Hindi | All 3 |
 | Shatranj ke Khiladi, the whole story | Premchand | Hindi | All 4 |
 | Do Bailon ki Katha, the whole story | Premchand | Hindi | All 5 |
@@ -130,7 +130,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser, and what is different on a laptop, with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
-| `node scripts/draw-links.ts <address>` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
+| `node scripts/draw-links.ts <address> [book]` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
 | `node scripts/dress-people.ts` | Gives every plain puppet its two other sets of clothes again, after one was drawn or changed. Free |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |
@@ -141,8 +141,9 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/add-book.ts <file.epub> [id]` | Puts a whole book on the shelf, to be read, or some stories of a collection. Without the id it only says what is in the file. Describe the book in the script first. Free |
 | `node scripts/from-wikisource.ts hi "<page>" <file.epub>` | Makes that file from a story on Wikisource |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
-| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
+| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `--correct` instead puts the words of the script into the captions of what they posted before. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
+| `node --env-file=.env scripts/try-captions.ts <folder> [language]` | Translates what every AI storyteller says with the real Sarvam, as the app does for captions, and counts where a sentence was split or joined. Costs about 5 paise for each telling |
 | `node --env-file=.env scripts/try-pages.ts <folder> [language] [section] [x10]` | Translates five sections of the books with the real Sarvam, as the app does, and counts what went wrong. Costs about Rs 6 for every language, or name a few, a section such as `alice-102`, or how many times |
 | `node --env-file=.env scripts/try-aloud.ts <folder> [language] [section] [x8] [voice=…]` | Reads the start of a section aloud with the real Sarvam and compares when each word lights up with when Saaras hears it. Needs ffmpeg or a Mac. About Rs 2 for a language |
 | `node --env-file=.env scripts/who-speaks.ts <id> [chapter=3]` | Finds out who says each line of a whole book, for the voices that read it. Where the book doesn't say so itself, it asks Sarvam. It writes `who` into the chapters and leaves alone what is there already. Under Rs 5 for a long book |

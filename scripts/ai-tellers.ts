@@ -5,6 +5,8 @@
 //   … --only shatranj-ke-khiladi/101                                                only this section
 //   … --post https://the-address-of-the-app                                         posts them too
 //   … --post https://the-address-of-the-app --draw                                  and draws their things
+//   … --post https://the-address-of-the-app --correct                               only puts the words of the script
+//                                                                                   into what was posted before
 //
 // First listen to <folder>/<name>.mp3. To hear a line again in another way, delete its files in <folder>/takes.
 // It can be started again at any time: nothing is said, posted or paid for twice. <folder>/posted.json remembers
@@ -13,17 +15,24 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import type { MakeTelling, TellingView } from '../shared/api.ts';
+import type { Heard, MakeTelling, TellingView } from '../shared/api.ts';
 import { CONSENT, LIKENESS } from '../shared/consent.ts';
 import { ANSWER_PIECE } from '../shared/limits.ts';
-import type { Telling, Thing } from '../shared/telling.ts';
+import type { Telling, Thing, Word } from '../shared/telling.ts';
+import { textOf } from '../worker/make/sentences.ts';
 import { keyOf } from './looks.ts';
 import { type Script, type Teller, tellers } from './tellers.ts';
+import { trueWords } from './true-words.ts';
 import { newVoice, type Recording } from './voice.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { post: { type: 'string' }, draw: { type: 'boolean' }, only: { type: 'string' } },
+  options: {
+    post: { type: 'string' },
+    draw: { type: 'boolean' },
+    correct: { type: 'boolean' },
+    only: { type: 'string' },
+  },
 });
 const [folder = '', ...names] = positionals;
 if (!folder) throw new Error('Name a folder for the results.');
@@ -89,11 +98,20 @@ async function post(
   { story, part }: Script,
   sound: Recording,
 ): Promise<TellingView> {
-  const { pieces, answer, voice, secs, loud } = sound;
+  const { pieces, answer, lines, voice, secs, loud } = sound;
   const to = `/tellings/${id}`;
   await send(cookie, 'POST', '/tellings', { json: { id, story, part, consent: CONSENT } });
-  for (const [n, { at, mp3 }] of [...pieces.entries(), [ANSWER_PIECE, answer] as const]) {
-    await send(cookie, 'PUT', `${to}/pieces/${n}?at=${at.toFixed(3)}`, { mp3 });
+  const all = [...pieces.map((piece, n) => ({ n, ...piece })), { n: ANSWER_PIECE, ...answer }];
+  const heard: Word[] = [];
+  for (const { n, at, mp3 } of all) {
+    const reply = await send(cookie, 'PUT', `${to}/pieces/${n}?at=${at.toFixed(3)}`, { mp3 });
+    heard.push(...((await reply.json()) as Heard).words);
+  }
+  const said = trueWords(lines, heard);
+  for (const [i, { n, at }] of all.entries()) {
+    const next = all[i + 1]?.at ?? Number.POSITIVE_INFINITY;
+    const words = said.filter(({ s, e }) => s + e >= at * 2 && s + e < next * 2);
+    if (words.length) await send(cookie, 'PUT', `${to}/pieces/${n}/words`, { json: { words } });
   }
   await send(cookie, 'POST', `${to}/scenes`, { json: { pieces: pieces.length } });
   // Nothing is cut: every pause was meant.
@@ -103,6 +121,19 @@ async function post(
   await send(cookie, 'PUT', `${to}/voice`, { mp3: voice });
   await send(cookie, 'PUT', `${to}/likeness`, { json: { version: LIKENESS } });
   return (await send(cookie, 'PATCH', to, { json: { audience: 'everyone' } })).json();
+}
+
+/** For what was posted before we did that. Its captions in Hindi and English are made again at once. */
+async function correct(cookie: string, id: string, { lines }: Recording): Promise<void> {
+  const to = `/tellings/${id}`;
+  const { telling }: TellingView = await (await send(cookie, 'GET', to)).json();
+  const words = trueWords(lines, telling.words);
+  const changed = textOf(words) !== textOf(telling.words);
+  if (changed) await send(cookie, 'PUT', `${to}/words`, { json: { words } });
+  // Also when it stopped halfway before: what is there is not made again.
+  for (const lang of ['hi', 'en'])
+    if (!telling.lang.startsWith(lang)) await send(cookie, 'POST', `${to}/subtitles/${lang}`);
+  console.log(`  ${app}/t/${id} ${changed ? 'has the words of its script now' : 'had them already'}`);
 }
 
 async function draw(cookie: string, id: string, pieces: number): Promise<void> {
@@ -128,6 +159,10 @@ for (const teller of tellers.filter(({ ai }) => !names.length || names.includes(
       console.log(`${name}: ${sound.secs.toFixed(0)} s`);
       if (!app) continue;
       const id = idOf(name);
+      if (values.correct) {
+        await correct(cookie, id, sound);
+        continue;
+      }
       const { review } = await post(cookie, id, script, sound);
       if (values.draw) await draw(cookie, id, sound.pieces.length);
       console.log(

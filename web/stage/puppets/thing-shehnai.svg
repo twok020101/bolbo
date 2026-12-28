@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Shehnai</title>
+  <path d="M8 20 26 27" stroke-width="10"/>
+  <path d="M26 16 142 78 128 106 20 34Z" fill="#7a3b16"/>
+  <path d="M130 72Q164 82 190 60 196 104 160 142 156 114 122 108Z" fill="#f6c445"/>
+  <ellipse cx="176" cy="101" rx="13" ry="44" transform="rotate(20 176 101)" fill="#b9731a"/>
+  <path d="M46 37H46M66 48H66M86 59H86M106 70H106" stroke="#fffaf0" stroke-width="10"/>
+  <path d="M34 20 27 38" stroke="#f6c445"/>
+</svg>

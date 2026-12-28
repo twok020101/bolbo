@@ -66,6 +66,8 @@ export type Film = Telling[];                     // one entry, or a family vide
 | `DELETE /api/me` | me | Everything: every telling with its answers, and every book |
 | `POST /api/tellings` | me | `{id, story, part, consent}`. Counts towards 5 a day. An older `consent` is kept as it is: that page was open when the words changed |
 | `PUT /api/tellings/:id/pieces/:n` | owner | n is 0 to 6. MP3 under 28 s, 1 MB at most. Returns `{words, fillers}` |
+| `PUT /api/tellings/:id/pieces/:n/words` | AI storyteller | `{words}`: what the script says, at the times when it was heard. Before the scenes |
+| `PUT /api/tellings/:id/words` | AI storyteller | `{words}`: the same for a finished telling. Its scenes stay where they are, and its other languages are deleted, so that they are made again |
 | `POST /api/tellings/:id/speak` | owner | `{text}`, 300 characters at most. Returns Bulbul's MP3. The browser then joins it like a recording |
 | `POST /api/tellings/:id/scenes` | owner | Called during the question. A scene for each sentence, and the mood |
 | `POST /api/tellings/:id/cast` | owner | `{pieces}`. Called during the question. The addresses of the teller's own characters, copied from their last telling of this story or drawn now. `{}` when there are none. Not for family answers |

@@ -17,8 +17,8 @@ import { familyFilm, sceneFilm } from './trial.ts';
 const asked = new URLSearchParams(location.search);
 const OURS = 'bade-bhai-sahab';
 const STORY = asked.get('story') ?? OURS;
-/** The first chapter of a whole book. */
-const PARTS = STORY === OURS ? [1, 2, 3] : [101, 102, 103, 104];
+/** What we retold, or the first chapter of a whole book. */
+const PARTS = [OURS, 'kabuliwala'].includes(STORY) ? [1, 2, 3] : [101, 102, 103, 104];
 const SLOW = 0.25;
 
 /** An iPhone cannot play a file that ships with the app, so it is turned into one that lives in the page. */

@@ -1,10 +1,11 @@
 // Draws what WhatsApp, X and others show for a link, from the puppet stage: one picture for each part of a short story,
 // one for a book with many chapters, and one for Bolbo. Start the app with `npm run dev`, then: `node scripts/draw-links.ts http://localhost:5173`.
+// With a book's name after the address, it draws only that book.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readBook } from './book-files.ts';
 
-const address = process.argv[2] ?? 'http://localhost:5173';
+const [address = 'http://localhost:5173', only] = process.argv.slice(2);
 
 /** The scene that says most about each part, and has nothing in the sky where the title is. It may be from a later part. */
 const SCENES: Record<string, Record<number, string>> = {
@@ -15,6 +16,7 @@ const SCENES: Record<string, Record<number, string>> = {
   'hungry-stones': { 101: 'scene_1' },
   'indian-fairy-tales': { 101: 'scene_4' },
   'jungle-book': { 101: '108/scene_2' },
+  kabuliwala: { 1: 'elephant', 2: 'street', 3: 'bride' },
   nasha: { 101: 'scene_1', 102: 'scene_2', 103: 'scene_2', 104: 'scene_1' },
   'poos-ki-raat': { 101: 'scene_4', 102: 'scene_4', 103: 'scene_3' },
   'shatranj-ke-khiladi': { 101: 'game', 102: 'quarrels', 103: 'army', 104: 'move' },
@@ -59,16 +61,18 @@ async function draw(name: string, story: string, film: string, top: string) {
 }
 
 mkdirSync('public/links', { recursive: true });
-await draw(
-  'bolbo',
-  'bade-bhai-sahab',
-  '2/bump',
-  `<div>
-    <img class="big" src="${wordmark('bolbo-wordmark')}">
-    <small>पढ़िए, सुनाइए, देखिए</small><small>Read, tell, watch</small>
-  </div>`,
-);
+if (!only)
+  await draw(
+    'bolbo',
+    'bade-bhai-sahab',
+    '2/bump',
+    `<div>
+      <img class="big" src="${wordmark('bolbo-wordmark')}">
+      <small>पढ़िए, सुनाइए, देखिए</small><small>Read, tell, watch</small>
+    </div>`,
+  );
 for (const [story, scenes] of Object.entries(SCENES)) {
+  if (only && story !== only) continue;
   const title = readBook(story)?.title;
   if (!title) throw new Error(`There is no book ${story}.`);
   for (const [part, scene] of Object.entries(scenes))

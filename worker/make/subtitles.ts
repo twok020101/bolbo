@@ -12,12 +12,9 @@ import { orNull, Refused } from '../refused.ts';
 import { cueOf } from '../stories.ts';
 import { askInTurn } from './ask.ts';
 import { withQuotes } from './quotes.ts';
-import { between, splitSentences, spread, textOf } from './sentences.ts';
+import { between, CAPTION_WORDS, splitSentences, spread, textOf } from './sentences.ts';
 
 /** A telling's captions in another language. 105B translates them once, for everyone who watches it. */
-
-/** Long enough for nearly every sentence, and still close to the voice. */
-const MOST_WORDS = 24;
 
 /** Most people read one of these, so they are ready before anyone watches. */
 const AT_ONCE: Language[] = ['hi', 'en'];
@@ -54,8 +51,9 @@ export async function makeSubtitles(env: Bindings, row: TellingRow, lang: Langua
 }
 
 /**
- * When 105B joins two lines, it numbers those after them one too low, and nothing in the answer shows where: only the
- * last line is missing. So then it is asked again in two halves, until nothing is missing or a line stands alone.
+ * When 105B joins two lines or splits one, those after it get the wrong number, and nothing in the answer shows where:
+ * only the last line is missing. So then it is asked again in two halves, until nothing is missing or a line stands
+ * alone.
  */
 async function captionsOf(lines: string[], ask: (lines: string[]) => Promise<InTurn>): Promise<InTurn> {
   const said = await ask(lines);
@@ -78,7 +76,9 @@ export async function makeCommonSubtitles(env: Bindings, row: TellingRow): Promi
 const sentencesOf = ({ words, lines }: Telling): Word[][][] =>
   lines.map(({ from, to }) => {
     const spoken = words.slice(from, to + 1);
-    return splitSentences(spoken, MOST_WORDS).map((sentence) => spoken.slice(sentence.from, sentence.to + 1));
+    return splitSentences(spoken, CAPTION_WORDS).map((sentence) =>
+      spoken.slice(sentence.from, sentence.to + 1),
+    );
   });
 
 /** Not a voice that nobody understood, or a lone "…". */
