@@ -72,18 +72,19 @@
     text-align: right;
   }
 }
-/* Two buttons and two numbers leave a small phone no room for words. On a third line they would make the page smaller,
-   which changes what they say, and so on. */
+/* Two buttons and the number of the page fill the line of a small phone. What it says needed a third line, which made the
+   page smaller, which changed what it says, and so on. When something went wrong, it is more important than the rest. */
 @container (max-width: 360px) {
-  .b-ask-button ~ .page {
+  .b-ask-button ~ [role="status"]:not(:has(.again)) {
+    position: absolute;
+    visibility: hidden;
+  }
+  .b-listen:has(.pace) ~ .b-ask-button span,
+  .b-foot:has(.again) :is(.b-ask-button, .page) {
     display: none;
   }
-  .b-ask-button ~ [role="status"]:not(:has(.again)) {
-    max-height: calc(2.6em + 4px);
-    margin-top: -4px;
-    overflow: hidden;
-    /* For the signs above a Hindi letter. */
-    padding-top: 4px;
+  .b-ask-button ~ .page {
+    margin-left: auto;
   }
 }
 /* Large text: a name would lose all but its first letter, and the two buttons take the whole line. */
@@ -102,14 +103,6 @@
   .b-foot:has(.b-ask-button) :is(.b-listen button, .b-ask-button) {
     gap: 4px;
     padding-inline: 6px 8px;
-  }
-  .b-foot:has(.b-ask-button) [role="status"]:not(:has(.again)) {
-    position: absolute;
-    visibility: hidden;
-  }
-  .b-listen:has(.pace) ~ .b-ask-button span,
-  .b-foot:has(.again) .b-ask-button {
-    display: none;
   }
 }
 @container (max-width: 190px) {
