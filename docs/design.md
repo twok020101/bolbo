@@ -183,7 +183,7 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 - Budget: 300 KB for the first screen, the first scene's pictures before the first word, the rest while it plays. In the feed only three reels exist at a time, the one on screen and its neighbours. Test at 4x CPU slowdown and on one real cheap Android phone.
 - A box takes the focus only inside a tap, or an iPhone shows a ring and no keyboard. Otherwise it says: Tap here to type.
 - Focus is a 3 px `ink` ring with a `paper` gap. On each new screen, move focus to its heading. Say nothing through a screen reader while the microphone is open.
-- Text at 200% must still show every word and reach every button. Between the bars of a phone's browser that leaves 197 by 330 pixels. What has no room on a video there, Follow and Language, is on its page.
+- Text at 200% must still show every word and reach every button. Between the bars of a phone's browser that leaves 197 by 330 pixels. What has no room on a video there, Follow and Language, is on its page. At 150% that is true as well: a line of its own for Follow would make the puppets a third smaller.
 
 ## Not tested yet
 
