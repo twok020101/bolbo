@@ -61,6 +61,24 @@ describe('following someone who reads aloud', () => {
     expect(said(follower, 'nothing to do once or twice she had')).toBe(at('peeped'));
   });
 
+  it('finds them soon when they leave out a line', () => {
+    const follower = newFollower(alice);
+    follower.hear('Alice was beginning to get very tired of sitting');
+    const heard = 'Alice was beginning to get very tired of sitting nothing to do once or twice';
+    expect(follower.hear(heard)).toBe(at('she'));
+  });
+
+  it('stays at the nearest place when the page says the same thing again', () => {
+    const line = 'the wheels on the bus go round and round';
+    const song = `${line} all day long and then ${line} all through the town`.split(' ');
+    const follower = newFollower(song);
+    let heard = '';
+    for (const [i, word] of song.entries()) {
+      heard += ` ${word}`;
+      expect(follower.hear(heard), `${i} ${word}`).toBe(i + 1);
+    }
+  });
+
   it('is not led astray by a short word that stands elsewhere too', () => {
     const follower = newFollower(alice);
     said(follower, 'Alice was beginning to get very tired of');

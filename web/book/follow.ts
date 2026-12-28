@@ -3,14 +3,15 @@
  * may say a word twice, leave some out, go back to where the sentence began, or say something else in between.
  */
 
-/** So many of the last letters that were heard are compared. More would hold on to a place that they have left. */
+/** So many of the last letters that were heard are compared, and so many of them may be wrong. */
 const TAIL = 36;
+const WRONG = 0.45;
+/** When that finds nothing, they may have just jumped, and half of the letters are from before. So only the last few. */
+const FEW = { letters: 16, wrong: 0.15 };
 /** It is looked for so many words before and after the place where they were. */
 const [BACK, ON] = [30, 60];
 /** What it costs to begin somewhere else than where they were, for each word, in letters. */
 const FAR = 0.12;
-/** Of the letters that were heard, so many may be wrong. */
-const WRONG = 0.45;
 /** To jump over more words than this, more of them have to be right, and there have to be enough. */
 const [JUMP, SURE, ENOUGH] = [5, 0.25, 14];
 /** They have said a word when so much of it was heard. */
@@ -40,23 +41,31 @@ export function newFollower(words: string[], first = 0): Follower {
   /** Where they were when this stretch began. */
   let began = first;
 
+  /** The place that the last letters lead to, and how much of them is wrong. */
+  const placeOf = (heard: string[], letters: number) => {
+    const tail = heard.slice(-letters);
+    // The first of these letters was said that long ago.
+    const start = tail.length === heard.length ? began : wordsBack(spelled, next, tail.length);
+    const from = Math.max(0, Math.min(start, next) - BACK);
+    const found = nearest(tail, spelled.slice(from, next + ON), start - from);
+    return found && { place: from + found.next, wrong: found.off / tail.length };
+  };
+
   return {
     hear(text) {
       const heard = lettersOf(text);
-      const tail = heard.slice(-TAIL);
-      if (!tail.length) return next;
-      // The first of these letters was said that long ago.
-      const isWhole = tail.length === heard.length;
-      const start = isWhole ? began : wordsBack(spelled, next, tail.length);
-      const from = Math.max(0, Math.min(start, next) - BACK);
-      const to = Math.min(words.length, next + ON);
-      const found = nearest(tail, spelled.slice(from, to), start - from);
-      if (!found) return next;
-      const place = from + found.next;
-      const wrong = found.off / tail.length;
-      const by = Math.abs(place - next);
-      const isSure = by <= JUMP + tail.length / 6 || (wrong <= SURE && tail.length >= ENOUGH);
-      if (wrong <= WRONG && isSure) next = place;
+      if (!heard.length) return next;
+      const long = placeOf(heard, TAIL);
+      if (long && long.wrong <= WRONG) {
+        const size = Math.min(heard.length, TAIL);
+        const isNear = Math.abs(long.place - next) <= JUMP + size / 6;
+        if (isNear || (long.wrong <= SURE && size >= ENOUGH)) {
+          next = long.place;
+          return next;
+        }
+      }
+      const short = heard.length > FEW.letters ? placeOf(heard, FEW.letters) : undefined;
+      if (short && short.wrong <= FEW.wrong) next = short.place;
       return next;
     },
     rest() {
