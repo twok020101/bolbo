@@ -8,7 +8,7 @@ Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/y
 
 **Try it: [bolbo.mfd-thetwok.workers.dev](https://bolbo.mfd-thetwok.workers.dev)**. It needs no account, and works on a phone and on a laptop.
 
-> **Status, 27 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our thirteen books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
+> **Status, 28 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our thirteen books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
 
 ## In 11 languages
 
@@ -145,7 +145,7 @@ npm run dev     # opens on http://localhost:5173
 | `node scripts/add-book.ts <file.epub> [id]` | Puts a whole book on the shelf, to be read, or some stories of a collection. Without the id it only says what is in the file. Describe the book in the script first. Free |
 | `node scripts/from-wikisource.ts hi "<page>" <file.epub>` | Makes that file from a story on Wikisource |
 | `node --env-file=.env scripts/prepare-book.ts <id> [chapters]` | Makes its sections tellable: Sarvam finds the people, the scenes and a question. Rs 1 to 4 for a whole book, and it stops at Rs 5 unless you say `--most`. `--dry` shows what it would ask, for free |
-| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `--correct` instead puts the words of the script into the captions of what they posted before. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
+| `node --env-file=.env scripts/ai-tellers.ts <folder>` | Lets the AI storytellers in `scripts/tellers/` say their stories with Sarvam voices, to listen to first. With `--post <address of the app>` they post them there too, about Rs 2 to 4 each, and with `--draw` their things are drawn, 1 to 3 cents each. `--correct` instead puts the words of the script into the captions of what they posted before, and `--captions <file>` puts better translations into them. `STORY_VOICE_MODEL=…` in front of the command chooses another voice model |
 | `node --env-file=.env scripts/try-languages.ts <folder> [storyteller]` | Tries every language on real Sarvam: translates one telling, says it, and writes down what was said to compare. Costs about Rs 25 |
 | `node --env-file=.env scripts/try-captions.ts <folder> [language]` | Translates what every AI storyteller says with the real Sarvam, as the app does for captions, and counts where a sentence was split or joined. Costs about 5 paise for each telling |
 | `node --env-file=.env scripts/try-pages.ts <folder> [language] [section] [x10]` | Translates five sections of the books with the real Sarvam, as the app does, and counts what went wrong. Costs about Rs 6 for every language, or name a few, a section such as `alice-102`, or how many times |

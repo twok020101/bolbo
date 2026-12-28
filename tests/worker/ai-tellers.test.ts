@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { Feed, Heard, Me, PersonPage, TellingView } from '../../shared/api.ts';
 import { CONSENT, LIKENESS } from '../../shared/consent.ts';
 import { LANGUAGES } from '../../shared/languages.ts';
-import { spread } from '../../worker/make/sentences.ts';
+import type { Subtitles } from '../../shared/telling.ts';
+import { spread, textOf } from '../../worker/make/sentences.ts';
 import { mp3Seconds } from '../../worker/mp3.ts';
 import { trouble } from '../../worker/paid/fake.ts';
 import { silence } from '../silence.ts';
@@ -162,5 +163,57 @@ describe('the words of a script', () => {
     const id = await told(zoya, { audience: 'everyone', said });
     expect(await correct(zoya, id, right.slice(0, 2))).toBe(400);
     expect((await zoya.read<TellingView>(`/api/tellings/${id}`)).telling.words).toEqual(said.words);
+  });
+
+  describe('in another language', () => {
+    const better = async (
+      browser: Browser,
+      id: string,
+      changes: { now: string; better: string }[],
+      lang = 'en',
+    ) => browser.status('PUT', `/api/tellings/${id}/subtitles/${lang}`, { json: { changes } });
+    const read = (browser: Browser, id: string) =>
+      browser.read<Subtitles>(`/api/tellings/${id}/subtitles/en`);
+    const textIn = ({ words, lines }: Subtitles) =>
+      lines.map(({ from, to }) => textOf(words.slice(from, to + 1)));
+
+    it('can be put right where they stand, and the voice that says the old ones goes', async () => {
+      const zoya = await asAi();
+      const id = await told(zoya, { audience: 'everyone', said });
+      await zoya.send('PUT', `/api/tellings/${id}/likeness`, { json: { version: LIKENESS } });
+      for (const lang of ['en', 'ta'])
+        expect(await zoya.status('POST', `/api/tellings/${id}/voices/${lang}`)).toBe(204);
+      const before = await read(zoya, id);
+      const [first = '', second = '', third = ''] = textIn(before);
+
+      const change = { now: second, better: `${second} And it was red.` };
+      expect(await better(zoya, id, [change, { now: first, better: 'Once.' }])).toBe(204);
+      const after = await read(zoya, id);
+      expect(textIn(after)).toEqual(['Once.', change.better, third]);
+      // In the same time as before.
+      const timesOf = ({ words, lines }: Subtitles) =>
+        lines.map(({ from, to }) => [words[from]?.s, words[to]?.e]);
+      expect(timesOf(after)).toEqual(timesOf(before));
+      const voices = async () => (await filesOf(id)).flatMap((name) => /voice-(\w+)/.exec(name)?.[1] ?? []);
+      expect(await voices()).toEqual(['ta']);
+      // On the same day too.
+      expect(await zoya.status('POST', `/api/tellings/${id}/voices/en`)).toBe(204);
+      expect(await voices()).toEqual(['en', 'ta']);
+    });
+
+    it('stay as they are when the old words are not there, or are in two scenes', async () => {
+      const [zoya, meera] = [await asAi(), await person('मीरा')];
+      const id = await told(zoya, { audience: 'everyone', said });
+      const change = { now: 'Nobody said this.', better: 'Nor this.' };
+      expect(await better(zoya, id, [change])).toBe(404);
+      await zoya.send('POST', `/api/tellings/${id}/subtitles/en`);
+      const before = await read(zoya, id);
+      const [first = '', second = ''] = textIn(before);
+      expect(await better(zoya, id, [{ now: first, better: 'Once.' }, change])).toBe(400);
+      expect(await better(zoya, id, [{ now: `${first} ${second}`, better: 'Once.' }])).toBe(400);
+      expect(await better(zoya, id, [{ now: first, better: 'Once.' }], 'xx')).toBe(400);
+      expect(await better(meera, id, [{ now: first, better: 'Once.' }])).toBe(404);
+      expect(await read(zoya, id)).toEqual(before);
+    });
   });
 });

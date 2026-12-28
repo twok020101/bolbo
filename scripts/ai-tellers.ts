@@ -7,6 +7,9 @@
 //   … --post https://the-address-of-the-app --draw                                  and draws their things
 //   … --post https://the-address-of-the-app --correct                               only puts the words of the script
 //                                                                                   into what was posted before
+//   … --post https://the-address-of-the-app --captions better.json                  only puts better translations into
+//                                                                                   the captions: a list of
+//                                                                                   {teller, story, part, lang, now, better}
 //
 // First listen to <folder>/<name>.mp3. To hear a line again in another way, delete its files in <folder>/takes.
 // It can be started again at any time: nothing is said, posted or paid for twice. <folder>/posted.json remembers
@@ -18,7 +21,7 @@ import { parseArgs } from 'node:util';
 import type { Heard, MakeTelling, TellingView } from '../shared/api.ts';
 import { CONSENT, LIKENESS } from '../shared/consent.ts';
 import { ANSWER_PIECE } from '../shared/limits.ts';
-import type { Telling, Thing, Word } from '../shared/telling.ts';
+import type { Subtitles, Telling, Thing, Word } from '../shared/telling.ts';
 import { textOf } from '../worker/make/sentences.ts';
 import { keyOf } from './looks.ts';
 import { type Script, type Teller, tellers } from './tellers.ts';
@@ -31,6 +34,7 @@ const { values, positionals } = parseArgs({
     post: { type: 'string' },
     draw: { type: 'boolean' },
     correct: { type: 'boolean' },
+    captions: { type: 'string' },
     only: { type: 'string' },
   },
 });
@@ -136,6 +140,24 @@ async function correct(cookie: string, id: string, { lines }: Recording): Promis
   console.log(`  ${app}/t/${id} ${changed ? 'has the words of its script now' : 'had them already'}`);
 }
 
+/** What someone found when they read a translation. `now` is a whole caption or more, as it stands there. */
+type Found = { teller: string; story: string; part: number; lang: string; now: string; better: string };
+const found: Found[] = values.captions ? JSON.parse(readFileSync(values.captions, 'utf8')) : [];
+
+/** Leaves out what is there already, so that it can be started again. */
+async function correctCaptions(cookie: string, id: string, mine: Found[]): Promise<void> {
+  for (const [lang, all = []] of Map.groupBy(mine, ({ lang }) => lang)) {
+    const to = `/tellings/${id}/subtitles/${lang}`;
+    const { words }: Subtitles = await (await send(cookie, 'GET', to)).json();
+    const text = textOf(words);
+    const changes = all.filter(({ now }) => text.includes(now)).map(({ now, better }) => ({ now, better }));
+    for (const { now, better } of all)
+      if (!text.includes(now) && !text.includes(better)) console.log(`  NOT THERE in ${lang}: ${now}`);
+    if (changes.length) await send(cookie, 'PUT', to, { json: { changes } });
+    console.log(`  ${app}/t/${id} ${lang}: ${changes.length} of ${all.length} are better now`);
+  }
+}
+
 async function draw(cookie: string, id: string, pieces: number): Promise<void> {
   const to = `/tellings/${id}`;
   await send(cookie, 'POST', `${to}/cast`, { json: { pieces } });
@@ -154,6 +176,12 @@ for (const teller of tellers.filter(({ ai }) => !names.length || names.includes(
   for (const script of scripts) {
     const name = `${teller.ai}-${script.story}-${script.part}`;
     try {
+      if (values.captions) {
+        const { story, part } = script;
+        const mine = found.filter((it) => it.teller === teller.ai && it.story === story && it.part === part);
+        if (app && mine.length) await correctCaptions(cookie, idOf(name), mine);
+        continue;
+      }
       const sound = await tell(teller, script);
       writeFileSync(join(folder, `${name}.mp3`), Buffer.from(await sound.voice.arrayBuffer()));
       console.log(`${name}: ${sound.secs.toFixed(0)} s`);
