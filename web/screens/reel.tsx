@@ -57,17 +57,21 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
   const won = useRef(false);
   const { now, subtitles, state } = useSubtitles(view);
   const voice = useVoice(view, place === 'near');
-  /** They changed the voice here, and what they changed it to starts as soon as it is there. */
-  const choseVoice = useRef(false);
+  /**
+   * They opened the page under the video. Set by the tap itself: a voice that arrives before the page is drawn would
+   * start the video, and that puts the page down.
+   */
+  const held = useRef(false);
   const player = useReelVideo(cloth, {
     telling: voice.telling,
     subtitles,
     place,
     quiet: quiet || voice.waits,
-    held: sheet === 'language' && !choseVoice.current,
+    held,
     lamp,
     label: `${name}, ${what}`,
     onPlay: () => {
+      held.current = false;
       setSheet('edge');
       onHeard(false);
     },
@@ -81,7 +85,9 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
 
   // Going back to it starts it again.
   useEffect(() => {
-    if (place === 'near') setSheet('edge');
+    if (place !== 'near') return;
+    held.current = false;
+    setSheet('edge');
   }, [place]);
 
   /** Where they are in this book, if they read it. */
@@ -97,36 +103,40 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
     return () => clearTimeout(risen);
   }, [sheet]);
 
+  const hold = (what: Sheet) => {
+    held.current = true;
+    player.current?.pause();
+    setSheet(what);
+  };
+  /** The page goes down once it plays. */
+  const goOn = () => {
+    held.current = false;
+    player.current?.play();
+  };
   const onFold = () => {
     if (!next) return onNext();
     askNext(view);
-    player.current?.pause();
-    setSheet('next');
+    hold('next');
   };
   /** Brings this up on the page. The same button again puts it down. */
   const open = (what: 'links' | 'language') => () => {
-    // A voice that arrives now would close the page and play.
+    // What they chose before starts as soon as it arrives.
     if (what === 'links') voice.hear(voice.now);
-    if (sheet === what) return player.current?.play();
-    player.current?.pause();
-    choseVoice.current = false;
-    setSheet(what);
+    if (sheet === what) goOn();
+    else hold(what);
   };
   // Escape puts it down again.
   const isUp = place === 'on' || place === 'opening' ? sheet === 'links' || sheet === 'language' : false;
   useEffect(() => {
     if (!isUp) return;
-    const onKey = ({ key }: KeyboardEvent) => key === 'Escape' && player.current?.play();
+    const onKey = ({ key }: KeyboardEvent) => key === 'Escape' && goOn();
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [isUp]);
 
   /** What went wrong is said on the page. */
   const attempt = (act: Promise<void>) => {
-    act.catch((error) => {
-      player.current?.pause();
-      setSheet({ why: reasonOf(error) });
-    });
+    act.catch((error) => hold({ why: reasonOf(error) }));
   };
 
   const onFollow = (on: boolean) => {
@@ -208,16 +218,16 @@ export function TellingReel({ view, book, lamp, place, quiet, onHeard, after, on
           voice={voice}
           onRead={(choice) => {
             readIn(choice);
-            player.current?.play();
+            goOn();
           }}
           onHear={(choice) => {
-            choseVoice.current = true;
             voice.hear(choice);
             // Another voice starts by itself, once it is there.
-            if (choice === voice.now) player.current?.play();
+            if (choice === voice.now) goOn();
+            else held.current = false;
           }}
           onAllow={(on) => {
-            choseVoice.current = true;
+            held.current = false;
             attempt(allowLikeness(view, on));
           }}
         />
