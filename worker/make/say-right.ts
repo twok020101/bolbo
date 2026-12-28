@@ -1,4 +1,4 @@
-import { cutMp3 } from '../mp3.ts';
+import { withoutParts } from '../mp3.ts';
 import { speakLike, transcribe } from '../paid/sarvam.ts';
 import type { Ticket } from '../paid/ticket.ts';
 import { orNull, Refused } from '../refused.ts';
@@ -6,16 +6,14 @@ import { heardRight } from './heard-right.ts';
 
 /** Saaras hears a letter in thirty otherwise, also when all is well. */
 const RIGHT = 0.08;
-/** Above this nobody knows what was said, so there is no right place to end it. */
+/** Above this nobody knows what was said, so nothing can be cut out. */
 const LOST = 0.4;
 /** How often it is said, at most. */
 const TRIES = 3;
 /** Later than this after the start of all the lines, in milliseconds, nothing is said again. */
 export const PATIENCE = 18_000;
-/** After the last word, in seconds. */
-const FADES = 0.12;
 
-/** Saaras listens to what the copied voice said. What is too much at the end is cut off, and what is wrong is said again. */
+/** Saaras listens to what the copied voice said. Words that are too much are cut out, and what is wrong is said again. */
 export async function sayRight(
   ticket: Ticket,
   sample: ArrayBuffer,
@@ -30,9 +28,9 @@ export async function sayRight(
     if (!mp3) break;
     const heard = await transcribe(ticket, mp3, 'verbatim', []).catch(orNull);
     if (!heard) return best?.mp3 ?? mp3;
-    const { off, until } = heardRight(line.text, heard);
-    const cut = until && off < LOST ? cutMp3(new Uint8Array(mp3), 0, until + FADES) : null;
-    if (!best || off < best.off) best = { mp3: cut?.byteLength ? cut : mp3, off };
+    const { off, extra } = heardRight(line.text, heard);
+    const cut = extra.length && off < LOST ? withoutParts(new Uint8Array(mp3), extra) : null;
+    if (!best || off < best.off) best = { mp3: cut ?? mp3, off };
     if (off < RIGHT) break;
   }
   if (!best) throw new Refused('failed', 'no copied voice');

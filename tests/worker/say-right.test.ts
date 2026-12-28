@@ -29,6 +29,7 @@ describe('Saaras listens to a copied voice', () => {
   it.each([
     ['is right, and stays as it is', ['two brothers lived here'], 1, 5],
     ['says its last words again, which are cut off', ['two brothers lived here lived here'], 1, 2],
+    ['makes up a word in the middle, which is cut out', ['two brothers grumph lived here'], 1, 4.5],
     ['says something else, so it is said again', ['who are you', 'two brothers lived here'], 2, 5],
     ['is never right, so the best one counts', ['hello', 'two brothers went there you', 'no'], 3, 2],
     ['cannot be listened to, and stays as it is', ['broken'], 1, 5],
@@ -36,7 +37,7 @@ describe('Saaras listens to a copied voice', () => {
   ])('that %s', async (_, heard, copies, secs) => {
     const made = await say(heard);
     expect(made.copies).toBe(copies);
-    expect(made.secs).toBeCloseTo(secs, 0);
+    expect(made.secs).toBeCloseTo(secs, 0.3);
   });
 
   it('that is wrong is not said again when it is late', async () => {
