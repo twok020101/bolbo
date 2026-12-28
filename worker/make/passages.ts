@@ -14,8 +14,6 @@ export type Passage = Line[];
 const LONG_ENOUGH = 600;
 /** So many are found by what they mean, and so many by a word of the question. */
 const [BY_MEANING, BY_WORDS] = [12, 6];
-/** The same for what comes later, where an answer may have been taken from. */
-const [LATER_BY_MEANING, LATER_BY_WORDS] = [5, 3];
 /** Of all that is read, in letters. With less there is nothing to look for: all of it is given. */
 const SHORT = 12_000;
 
@@ -40,14 +38,6 @@ export const before = (passages: Passage[], chapter: number, at: Spot): Passage[
   passages.map((passage) =>
     passage.filter(
       (line) => line.chapter < chapter || (line.chapter === chapter && compareSpots(line.at, at) < 0),
-    ),
-  );
-
-/** Only what stands from `at` on. It is never shown: it tells whether an answer gives something away. */
-export const after = (passages: Passage[], chapter: number, at: Spot): Passage[] =>
-  passages.map((passage) =>
-    passage.filter(
-      (line) => line.chapter > chapter || (line.chapter === chapter && compareSpots(line.at, at) >= 0),
     ),
   );
 
@@ -124,17 +114,4 @@ export function placesFor(passages: Passage[], near: (number | undefined)[], ask
     has.lastIndexOf(true),
   ]);
   return passages.filter((_, i) => has[i] && chosen.has(i));
-}
-
-/** The passages of what comes later that an answer could have been taken from, in the order of the book. */
-export function placesLater(passages: Passage[], near: (number | undefined)[], says: string): Passage[] {
-  const has = passages.map((passage) => passage.length > 0);
-  const chosen = new Set([
-    ...best(
-      near.map((score, i) => (has[i] ? (score ?? 0) : 0)),
-      LATER_BY_MEANING,
-    ),
-    ...best(shared(passages, says), LATER_BY_WORDS),
-  ]);
-  return passages.filter((_, i) => chosen.has(i));
 }

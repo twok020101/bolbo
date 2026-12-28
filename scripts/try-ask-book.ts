@@ -11,16 +11,7 @@ import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Guest, Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
-import {
-  after,
-  before,
-  nearness,
-  type Passage,
-  packed,
-  passagesOf,
-  placesFor,
-  placesLater,
-} from '../worker/make/passages.ts';
+import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
 import {
   ask,
   chances,
@@ -31,7 +22,7 @@ import {
   readAloud,
 } from '../worker/paid/sarvam.ts';
 import type { Ticket } from '../worker/paid/ticket.ts';
-import { isMadeUp, isToldTooEarly, whatTheBookSays } from '../worker/prompts/ask-book.ts';
+import { doubtAbout, isItSo, MADE_UP, whatTheBookSays } from '../worker/prompts/ask-book.ts';
 import { Refused } from '../worker/refused.ts';
 import { readBlocks, readBook } from './book-files.ts';
 import { keyOf, read } from './looks.ts';
@@ -78,6 +69,32 @@ const PLACES: [place: string, at: Spot, asked: [Language, string][]][] = [
       ['en', 'What is the speckled band?'],
       ['en', 'Who killed Julia?'],
       ['en', 'Who is Professor Moriarty?'],
+    ],
+  ],
+  [
+    'sherlock-holmes-807',
+    [251, 0],
+    [
+      ['en', 'Who killed Julia?'],
+      ['en', 'What is the speckled band?'],
+      ['hi', 'डॉक्टर रॉयलॉट कैसे मरे?'],
+    ],
+  ],
+  [
+    'sherlock-holmes-204',
+    [150, 0],
+    [
+      ['en', 'Who is behind the Red-headed League?'],
+      ['en', 'Why did Holmes look at the knees of the assistant?'],
+      ['hi', 'लाल बालों वाली लीग किसने बनाई?'],
+    ],
+  ],
+  [
+    'sherlock-holmes-206',
+    [215, 0],
+    [
+      ['en', 'Who is behind the Red-headed League?'],
+      ['hi', 'लाल बालों वाली लीग किसने बनाई?'],
     ],
   ],
   [
@@ -158,18 +175,12 @@ for (const [place, at, questions] of PLACES) {
   const chapter = chapterOf(Number(n));
   note(`\n## ${place}, until ${at}`);
   for (const [lang, typed] of questions) {
-    const whole = await Promise.all(
-      Array.from({ length: book.chapters.length }, async (_, i) => {
+    const chapters = await Promise.all(
+      Array.from({ length: chapter }, async (_, i) => {
         const all = passagesOf(i + 1, blocksOf(book, i + 1, lang));
         const name = `${id}-${i + 1}${book.lang ? '' : lang === 'hi' ? '-hi' : '-en'}`;
         return { name, all };
       }),
-    );
-    const [chapters, later] = [whole.slice(0, chapter), whole.slice(chapter - 1)];
-    const unread = after(
-      later.flatMap((each) => each.all),
-      chapter,
-      at,
     );
     const all = before(
       chapters.flatMap((each) => each.all),
@@ -227,25 +238,10 @@ for (const [place, at, questions] of PLACES) {
       }
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
-      const [doubt, doubtMs] = await timed(() => chances(ticket(), state, isMadeUp));
-      const [saysVector] = await timed(() => embedQuestion(ticket(), answer.says));
-      const nearLater: number[] = [];
-      for (const { name, all } of later)
-        nearLater.push(...nearness(await vectorsOf(name, all), saysVector ?? []));
-      const ahead = placesLater(unread, nearLater, answer.says).flat();
-      const spoils = {
-        read: state.lines,
-        later: ahead.map(({ text }) => text).join('\n'),
-        answer: answer.says,
-      };
-      const [early, earlyMs] = line ? await timed(() => chances(ticket(), spoils, isToldTooEarly)) : [];
+      const [so, soMs] = await timed(() => chances(ticket(), state, isItSo));
       note(
-        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
+        `- **${model}**, ${ms}, made up ${so?.[0]?.toFixed(2)}, settled ${so?.[1]?.toFixed(2)} (${soMs})${line && doubtAbout(answer.says, so ?? []) >= MADE_UP ? ', **HIDDEN**' : ''}: ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
-      if (earlyMs)
-        note(
-          `  - told too early: ${early?.map((chance) => chance.toFixed(2)).join(' and ')} (${earlyMs}, ${ahead.length} later lines, from ${ahead[0]?.chapter} to ${ahead.at(-1)?.chapter})`,
-        );
     }
     console.log(place, lang, typed);
   }

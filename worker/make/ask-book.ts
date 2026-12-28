@@ -9,15 +9,7 @@ import { hashed } from '../hash.ts';
 import { type BookWork, PRICE, type Price, paid, priceFor, priceOfVectors } from '../paid/index.ts';
 import { dictate, embedPassages, embedQuestion, MODELS, type Model } from '../paid/sarvam.ts';
 import { fromBase64, toBase64 } from '../paid/ticket.ts';
-import {
-  type Answer,
-  DOUBTFUL,
-  isAboutTheReader,
-  isMadeUp,
-  MADE_UP,
-  MIXED_UP,
-  whatTheBookSays,
-} from '../prompts/ask-book.ts';
+import { type Answer, DOUBTFUL, doubtAbout, isItSo, MADE_UP, whatTheBookSays } from '../prompts/ask-book.ts';
 import { spoken } from '../prompts/recall.ts';
 import type { Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
@@ -178,11 +170,10 @@ export async function askBook(
     const line = lines[answer.line - 1];
     if (!line) return { lang };
     const says = withQuotes(inOwnLetters(lang, spoken(answer.says)));
-    const [sound, chance] = await Promise.all([
+    const [sound, doubt] = await Promise.all([
       voiceOf(work, `${turn}:${model}`, { voice: { hi: speaker, en: speaker } }, says, lang),
       doubtOf(work, `${turn}:${model}`, lines, asked, says),
     ]);
-    const doubt = isAboutTheReader(says) ? Math.max(chance, MIXED_UP) : chance;
     const where = {
       chapter: line.chapter,
       at: line.at,
@@ -214,6 +205,6 @@ const answerBy = (work: BookWork, step: string, question: Question<Answer>, pric
 /** From 0 to 1. When Prism can't look, they still get their answer. */
 async function doubtOf(work: BookWork, turn: string, lines: Line[], asked: string, says: string) {
   const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: says };
-  const found = await asksPrism(work, `${turn}:true`, state, isMadeUp);
-  return found?.[0] ?? 0;
+  const found = await asksPrism(work, `${turn}:true`, state, isItSo);
+  return doubtAbout(says, found ?? []);
 }

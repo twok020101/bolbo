@@ -31,8 +31,7 @@ does who sits beside them with the same book open.
 - says: the answer, in one or two short sentences, 35 words at most. Begin with the answer itself. When line is 0, say \
 only that the pages until now do not tell.
 Use only what the lines say or clearly show. You may know this book: never say or hint at what comes later, and when \
-someone asks how it goes on, line is 0. When someone was killed or robbed and the lines only make one \
-suspect who did it or how, that is not known yet: line is 0. When they ask who someone is, say who that is to the others and what they have \
+someone asks how it goes on, line is 0. When they ask who someone is, say who that is to the others and what they have \
 done until now. When the reader has something wrong, say how it is in the book.
 ${teller ? `“I” in the lines is ${teller[lang === 'hi' ? 'hi' : 'en']}. Call that one so` : 'Whoever says “I” in the lines is someone in the book. Say who that is, or “the one who tells the story”'}: it \
 is never you and never the reader. So never say “you” in the answer. Call people by the name that the lines give them.
@@ -64,24 +63,27 @@ const YOU =
 export const isAboutTheReader = (says: string): boolean => YOU.test(says.replace(SPOKEN, ''));
 
 /** Asked of Prism, with the lines and what is going to be said. */
-export const isMadeUp = {
+export const isItSo = {
   made_up:
     'Does the answer say something as a fact that the lines from the book neither say nor clearly show? Other words, another language and leaving things out are fine.',
+  settled:
+    'Is what the answer says settled in the lines: does somebody see it happen, find it out for certain, or admit it? A suspicion, a fear, a sign or a clue is not enough.',
 };
 /**
  * From the first chance of a yes the other model is asked too, and the answer with the smaller one counts. From the
  * second nobody hears it. Prism had 0.87 for a good answer in Tamil, so it can't decide by itself.
  */
 export const [DOUBTFUL, MADE_UP] = [0.4, 0.95];
-/**
- * 105B knows how famous books end, and tells it now and then. So Prism also gets the lines after the reader's page that
- * are nearest to the answer. Nobody else ever sees them.
- */
-export const isToldTooEarly = {
-  too_early:
-    'The reader has read only the lines in `read`. The lines in `later` come later in the same story, and the reader does not know them yet. Does the answer tell the reader something that happens or comes out in `later` and that `read` does not say?',
-  only_later:
-    'Take each thing that the answer says about who did what, how, or how something ended. Is there one that the lines in `later` say or show, and the lines in `read` do not say?',
-};
 /** The least doubt of an answer that is about the reader. */
-export const MIXED_UP = 0.9;
+const MIXED_UP = 0.9;
+/**
+ * 105B knows who did it, and tells it now and then in the middle of a mystery. “Dr. Roylott killed Julia” had 0.16 there
+ * and 0.35 at the end of the same story. Good answers had 0.35 and more.
+ */
+const UNSETTLED = 0.25;
+
+/** How much an answer is doubted, from 0 to 1, by what Prism said to both questions. */
+export function doubtAbout(says: string, [madeUp = 0, settled = 1]: number[]): number {
+  if (settled < UNSETTLED) return 1;
+  return isAboutTheReader(says) ? Math.max(madeUp, MIXED_UP) : madeUp;
+}
