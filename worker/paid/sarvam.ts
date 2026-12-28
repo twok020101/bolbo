@@ -90,7 +90,7 @@ export const embedPassages = (ticket: Ticket, passages: string[]) =>
     passages.map((text) => `title: none | text: ${text}`),
   );
 export const embedQuestion = async (ticket: Ticket, asked: string): Promise<number[]> =>
-  (await embed(ticket, [`task: search result | query: ${asked}`]))[0] ?? [];
+  (await embed(ticket, [`task: question answering | query: ${asked}`]))[0] ?? [];
 
 async function embed(ticket: Ticket, texts: string[]): Promise<number[][]> {
   const vectors: number[][] = [];

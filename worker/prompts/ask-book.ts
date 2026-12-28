@@ -8,7 +8,7 @@ import type { Question } from '../prompts.ts';
 /** In letters. Longer than this is a lecture. */
 const MOST = 400;
 /** A name may be in English letters. A word may not. */
-const ENGLISH = /\b[a-z]{4}/;
+const ENGLISH = /\b[a-z]{3}/;
 
 /** `line` is the number of the line that says it, or 0 when none does. */
 export type Answer = { line: number; says: string };

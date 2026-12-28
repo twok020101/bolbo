@@ -6,7 +6,7 @@ import { isUpload } from '../../shared/upload.ts';
 import type { Bindings, Person } from '../env.ts';
 import { readBookFile, saveBookFile } from '../files.ts';
 import { hashed } from '../hash.ts';
-import { priceFor } from '../paid/index.ts';
+import { type BookWork, priceFor } from '../paid/index.ts';
 import { MODELS } from '../paid/sarvam.ts';
 import { spoken } from '../prompts/recall.ts';
 import { inOneText, type SoFar, whatHappened } from '../prompts/so-far.ts';
@@ -70,6 +70,19 @@ async function readBefore(
     .filter(Boolean);
 }
 
+/** Not a holy text, which is only read. Our own shelf has none. */
+export async function mayBeRetold(work: BookWork, book: Book, here: Section): Promise<boolean> {
+  if (!isUpload(book.id)) return true;
+  const chapter = await loadChapter(work.env, book.id, chapterOf(here.n));
+  if (!chapter) return false;
+  const [{ sorted }, checked] = await Promise.all([
+    kindOf(work, askAbout(work), book, chapter.blocks),
+    check(work, here.n, startOf(paragraphsOf(book, here, chapter.blocks))),
+  ]);
+  if (!checked) throw new Refused('failed', 'not checked');
+  return canBeTold(sorted) && !checked.holy;
+}
+
 /** Undefined where there is nothing to tell: at the beginning, and in a holy text, which is only read. */
 export async function soFar(
   env: Bindings,
@@ -85,16 +98,7 @@ export async function soFar(
   const read = paragraphs.join('\n').slice(-MOST_READ);
   if (read.length < LEAST) return;
   const work = talkWork(env, me, book.id);
-  if (isUpload(book.id)) {
-    const chapter = await loadChapter(env, book.id, chapterOf(n));
-    if (!chapter) return;
-    const [{ sorted }, checked] = await Promise.all([
-      kindOf(work, askAbout(work), book, chapter.blocks),
-      check(work, n, startOf(paragraphsOf(book, here, chapter.blocks))),
-    ]);
-    if (!checked) throw new Refused('failed', 'not checked');
-    if (!canBeTold(sorted) || checked.holy) return;
-  }
+  if (!(await mayBeRetold(work, book, here))) return;
 
   const first = book.sections[Math.max(0, book.sections.indexOf(here) + 1 - SECTIONS)];
   const earlier = first && (await cueOf(env, book.id, first.n))?.soFar?.en;

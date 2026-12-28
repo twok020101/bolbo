@@ -26,6 +26,8 @@ export const PRICE = {
   hear: { purse: 'sarvam', most: 50, seconds: 6 },
   /** One Saaras call for one turn of a talk. */
   hearTalk: { purse: 'sarvam', most: 25, seconds: 10 },
+  /** A question of at most 28 s, at Rs 0.50 a minute with tax. */
+  dictate: { purse: 'sarvam', most: 30, seconds: 12 },
   /** One question to 105B or Prism. */
   ask: { purse: 'sarvam', most: 5, seconds: 3 },
   readAloud: { purse: 'sarvam', most: 60, seconds: 6 },
@@ -48,6 +50,13 @@ export const priceFor = (letters: number, tokens: number): Price => ({
   purse: 'sarvam',
   most: Math.ceil(letters / 1000 + tokens / 400),
   seconds: 6,
+});
+
+/** What a chapter is about, or a question: at most one token for each letter, at Rs 2 a million with tax. */
+export const priceOfVectors = (letters: number): Price => ({
+  purse: 'sarvam',
+  most: Math.ceil(letters / 4000),
+  seconds: 20,
 });
 
 /** A voice in another language, at Rs 2 for 1,000 letters, with tax. The calls run side by side, `times` at most. */

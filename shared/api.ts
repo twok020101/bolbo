@@ -139,6 +139,27 @@ export type AskSoFar = { at: Spot; lang: Language };
 /** What happened until there. `sound` is an MP3 in base64, missing when the voice could not be made. */
 export type SoFarSaid = { says: string; lang: Language; sound?: string };
 
+/** What someone asks about the pages they have read. `at` is the first sentence that they haven't. */
+export type AskBook = {
+  at: Spot;
+  /** To be answered in. */
+  lang: Language;
+  /** The language in which they read what we retold. */
+  page?: string;
+  asked: string;
+};
+/** Without `says`, the pages they have read don't tell. */
+export type BookSaid = {
+  says?: string;
+  lang: Language;
+  /** An MP3 in base64. Missing when the voice could not be made. */
+  sound?: string;
+  /** Where the book says it, in the writer's words, and the language of those. */
+  where?: { chapter: number; at: Spot; line: string; lang: string };
+  /** Bolbo itself says this, because the reader may need a person who is near. */
+  isCare?: true;
+};
+
 /** One line of a talk with someone from a book. `me` is the reader. */
 export type Talked = { by: 'me' | 'them'; text: string };
 /** What was said until now, the oldest first. Empty when they have only sat down. */

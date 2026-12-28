@@ -27,8 +27,9 @@ app.use('/api/tellings/:id/:tap{heart|ask|report}', limited('TAPS'));
 app.on('PUT', '/api/tellings/:id/watched', limited('WATCHED'));
 app.on('POST', '/api/books/:id/sections/:n', limited('TRANSLATIONS'));
 app.on('POST', '/api/books/:id/sections/:n/:what', (c, next) =>
-  limited(c.req.param('what') === 'aloud' ? 'LISTENING' : 'TRANSLATIONS')(c, next),
+  limited(({ aloud: 'LISTENING', ask: 'TALKS' } as const)[c.req.param('what')] ?? 'TRANSLATIONS')(c, next),
 );
+app.on('PUT', '/api/books/:id/sections/:n/hear', limited('TALKS'));
 app.on('POST', '/api/tellings/:id/:what{subtitles|voices}/:lang', limited('TRANSLATIONS'));
 app.use('/api/meet/*', limited('TALKS'));
 app.on('POST', '/api/books', limited('NEW_BOOKS'));

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { TalkOn } from '../../shared/api.ts';
 import { sectionOf } from '../../shared/book.ts';
 import { isLanguage } from '../../shared/languages.ts';
-import { MEET_IN_ALL, MEET_TURNS, PIECE_BYTES, REPLY_LETTERS } from '../../shared/limits.ts';
+import { MEET_TURNS, REPLY_LETTERS } from '../../shared/limits.ts';
 import { isUpload } from '../../shared/upload.ts';
 import { ownsBook } from '../db/books.ts';
 import type { App } from '../env.ts';
@@ -12,15 +12,12 @@ import { json, known, oneLine, refuse, toTheEnd } from '../guard.ts';
 import { guestsFor, whoIsThere } from '../make/guests.ts';
 import { hearTalk, reply, talkWork } from '../make/meet.ts';
 import { check, recall } from '../make/recall.ts';
-import { mp3Seconds } from '../mp3.ts';
+import { isTurn } from '../mp3.ts';
 import { ASKED } from '../prompts/recall.ts';
 import { bookFor, cueOf } from '../stories.ts';
 
 /** Talking with someone from a book, at the end of a section of it. */
 export const meet = new Hono<App>();
-
-/** An MP3 comes out a little longer than what was recorded. */
-const LONGEST = MEET_IN_ALL + 1;
 
 /** Who is there. In a book that someone brought, they are found the first time. */
 meet.post('/:id/:n', toTheEnd, known, async (c) => {
@@ -46,8 +43,7 @@ meet.put('/:id/:n/hear', toTheEnd, known, async (c) => {
   const n = Number(c.req.param('n'));
   if (!book || !sectionOf(book, n)) return refuse(c, 'gone');
   const mp3 = await c.req.arrayBuffer();
-  const secs = mp3.byteLength <= PIECE_BYTES ? mp3Seconds(new Uint8Array(mp3)) : null;
-  if (!secs || secs > LONGEST) return refuse(c, 'bad');
+  if (!isTurn(mp3)) return refuse(c, 'bad');
   const guests = await guestsFor(talkWork(env, me, book.id), book, n);
   const names = (await cueOf(env, book.id, n))?.names ?? guests.map(({ name }) => name.en);
   return c.json(await hearTalk(env, me, book, mp3, names));

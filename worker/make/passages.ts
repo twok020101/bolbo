@@ -13,9 +13,9 @@ export type Passage = Line[];
 /** In letters. A passage ends with the paragraph that makes it this long. */
 const LONG_ENOUGH = 600;
 /** So many are found by what they mean, and so many by a word of the question. */
-const [BY_MEANING, BY_WORDS] = [6, 4];
+const [BY_MEANING, BY_WORDS] = [12, 6];
 /** Of all that is read, in letters. With less there is nothing to look for: all of it is given. */
-const SHORT = 9_000;
+const SHORT = 12_000;
 
 export const lettersOf = (passages: Passage[]): number =>
   passages.flat().reduce((sum, { text }) => sum + text.length, 0);

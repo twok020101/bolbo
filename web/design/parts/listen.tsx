@@ -34,3 +34,14 @@ export function ListenButton({ isOn, isBusy, pace, who, onStart, onPause, onPace
     </div>
   );
 }
+
+/** Beside it: they talk, and the book answers. */
+export const AskButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) => {
+  const { read } = words[useLang()];
+  return (
+    <button type="button" class="b-ask-button" aria-label={read.ask} aria-expanded={isOpen} onClick={onClick}>
+      <Icon is="ask" />
+      <span>{read.askShort}</span>
+    </button>
+  );
+};

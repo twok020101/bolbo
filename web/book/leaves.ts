@@ -24,6 +24,8 @@ export type Leaf = {
   wordsLeft: number;
   /** The place that is kept while this page is open. */
   spot: Spot;
+  /** The first sentence that begins on a later page. */
+  next: Spot;
 };
 
 /** After the last sentence of a section, and before anything else. */
@@ -176,6 +178,7 @@ export function newLeaves(scroller: HTMLElement, sheet: HTMLElement, behind: HTM
           .filter((start) => start.page >= at && start.page < end)
           .reduce((sum, { words }) => sum + words, 0),
         spot: here?.spot ?? [0, 0],
+        next: starts.find((start) => start.page >= at + across && !start.isEnd)?.spot ?? THE_END,
       };
     },
 

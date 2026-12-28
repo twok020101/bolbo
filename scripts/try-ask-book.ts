@@ -9,6 +9,7 @@ import { type Block, type Book, chapterOf, type Spot } from '../shared/book.ts';
 import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Part } from '../shared/story.ts';
+import { voiceFor } from '../worker/make/narrator.ts';
 import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
 import {
   ask,
@@ -153,7 +154,9 @@ for (const [place, at, questions] of PLACES) {
     note(`\n### ${lang}: ${typed}\n`);
     let asked = typed;
     if (hasVoices) {
-      const mp3 = await patiently(() => readAloud(ticket(), typed, `${lang}-IN`));
+      const mp3 = await patiently(() =>
+        readAloud(ticket(), typed, `${lang}-IN`, { speaker: voiceFor(id, lang) }),
+      );
       const [plain, plainMs] = await timed(() => dictate(ticket(), mp3, ''));
       const [heard, ms] = await timed(() => dictate(ticket(), mp3, pages.slice(-20_000)));
       note(`- Dictate alone, ${plainMs}: ${plain?.text} (${plain?.language})`);
