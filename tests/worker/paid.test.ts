@@ -67,6 +67,44 @@ it('can be tried again at once after a failure, and stops after 3 tries', async 
   expect(await spent('sarvam:public')).toBe(30);
 });
 
+describe('a step that counts what its calls cost', () => {
+  const counting = (paise: number[], then: () => unknown = () => {}): Step<string> => ({
+    ...newStep(),
+    counts: true,
+    run: async ({ count }) => {
+      for (const cost of paise) count?.(cost);
+      await then();
+      return 'words';
+    },
+  });
+  const spentToday = () =>
+    env.DB.prepare(`SELECT day_used FROM pots WHERE id='sarvam:public'`).first<number>('day_used');
+
+  it('gives back what it did not need', async () => {
+    await paid({ env, telling: await newTelling() }, counting([1.5, 1.7]));
+    expect([await spent('sarvam:public'), await spentToday()]).toEqual([4, 4]);
+  });
+
+  it('never costs more than what was set aside', async () => {
+    await paid({ env, telling: await newTelling() }, counting([30]));
+    expect(await spent('sarvam:public')).toBe(10);
+  });
+
+  it('gives nothing back after a failure, because nobody knows what the service took', async () => {
+    expect(await why(paid({ env, telling: await newTelling() }, counting([1], fails)))).toBe('failed');
+    expect(await spent('sarvam:public')).toBe(10);
+  });
+
+  it('leaves the limit of the next day alone when it ends after midnight', async () => {
+    const step = counting([3], async () => {
+      vi.setSystemTime(Date.now() + 24 * 3600_000);
+      await paid({ env, telling: await newTelling() }, newStep());
+    });
+    await paid({ env, telling: await newTelling() }, step);
+    expect([await spent('sarvam:public'), await spentToday()]).toEqual([13, 10]);
+  });
+});
+
 it('never spends more than the pot holds', async () => {
   await env.DB.prepare(`UPDATE pots SET total_used=total_cap-25 WHERE id='sarvam:public'`).run();
   const before = await spent('sarvam:public');

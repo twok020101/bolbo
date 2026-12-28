@@ -4,7 +4,13 @@ import { Refused } from '../refused.ts';
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
 /** What it takes to call a paid service. In the app only `paid()` gives these out, once the money is set aside. */
-export type Ticket = { key: string; fetch: Fetch; signal: AbortSignal };
+export type Ticket = {
+  key: string;
+  fetch: Fetch;
+  signal: AbortSignal;
+  /** Told what each call costs, in paise, by those that know it beforehand. */
+  count?: (paise: number) => void;
+};
 
 /** Sends one request and reads the reply. Whatever goes wrong out there becomes a refusal. */
 export async function send<T extends z.ZodType>(

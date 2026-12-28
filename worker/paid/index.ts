@@ -1,12 +1,14 @@
 import { isUpload } from '../../shared/upload.ts';
-import type { TellingRow } from '../db/common.ts';
+import { type TellingRow, today } from '../db/common.ts';
 import { personById } from '../db/people.ts';
 import {
   finishStep,
+  giveBack,
   isRunning,
   lease,
   type Owner,
   type Pot,
+  type Purse,
   releaseStep,
   reserve,
   type SharedPot,
@@ -14,6 +16,7 @@ import {
 import type { Bindings, Person } from '../env.ts';
 import { Refused } from '../refused.ts';
 import { fakeFetch } from './fake.ts';
+import { COST } from './sarvam.ts';
 import type { Fetch, Ticket } from './ticket.ts';
 
 /** The only door to Sarvam and OpenRouter: nothing is called before its cost is set aside, or paid for twice. */
@@ -59,10 +62,10 @@ export const priceOfVectors = (letters: number): Price => ({
   seconds: 20,
 });
 
-/** A voice in another language, at Rs 2 for 1,000 letters, with tax. The calls run side by side, `times` at most. */
+/** A voice in another language. The calls run side by side, `times` at most. */
 export const priceOfVoice = (letters: number, times = 1): Price => ({
   purse: 'sarvam',
-  most: Math.ceil((letters * times) / 4),
+  most: Math.ceil(letters * times * COST.letter),
   seconds: 35,
 });
 
@@ -93,6 +96,11 @@ export type Step<T> = {
   saved: () => Promise<T | null>;
   /** Makes the call and saves its result before returning it. */
   run: (ticket: Ticket) => Promise<T>;
+  /**
+   * Every call it makes says what it costs, so what was set aside for more of them goes back at the end. Not after a
+   * failure: nobody knows then what the service took.
+   */
+  counts?: true;
 };
 
 export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> {
@@ -108,17 +116,24 @@ export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> 
   const start = Date.now();
   const log = (result: string) =>
     console.log(JSON.stringify({ step: step.name, ms: Date.now() - start, most: step.price.most, result }));
-  let isPaid = false;
+  const day = today();
+  let payer: Purse | null = null;
   try {
-    isPaid = await setAside(work, step.price);
-    if (!isPaid) throw new Refused('full');
-    const result = await step.run({ ...service, signal: AbortSignal.timeout(step.price.seconds * 1000) });
+    payer = await setAside(work, step.price);
+    if (!payer) throw new Refused('full');
+    let cost = 0;
+    const count = (paise: number) => {
+      cost += paise;
+    };
+    const signal = AbortSignal.timeout(step.price.seconds * 1000);
+    const result = await step.run({ ...service, signal, ...(step.counts && { count }) });
     await finishStep(env.DB, owner, step.name);
+    if (step.counts) await giveBack(env.DB, payer, day, step.price.most - Math.ceil(cost));
     log('done');
     return result;
   } catch (error) {
     log(error instanceof Refused ? error.message : 'broke');
-    await releaseStep(env.DB, owner, step.name, tries, isPaid);
+    await releaseStep(env.DB, owner, step.name, tries, payer !== null);
     throw error;
   }
 }
@@ -131,12 +146,13 @@ function serviceFor(env: Bindings, { purse }: Price): { key: string; fetch: Fetc
   return { key, fetch: (url, init) => fetch(url, init) };
 }
 
-/** False when every pot that may pay for it is empty. */
-async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<boolean> {
+/** Which pot pays for it, or null when every pot that may is empty. */
+async function setAside(work: Work | BookWork, { purse, most }: Price): Promise<Purse | null> {
   for (const pot of await potsFor(work)) {
-    if (await reserve(work.env.DB, `${purse}:${pot}`, most)) return true;
+    const payer: Purse = `${purse}:${pot}`;
+    if (await reserve(work.env.DB, payer, most)) return payer;
   }
-  return false;
+  return null;
 }
 
 /** When the judges' pot is empty, they use the public one. */

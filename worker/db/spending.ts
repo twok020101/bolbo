@@ -36,6 +36,9 @@ const RESERVE = `UPDATE pots SET day_used=(CASE WHEN day=?2 THEN day_used ELSE 0
 WHERE id=?1 AND enabled=1 AND total_used+?3<=total_cap
   AND (CASE WHEN day=?2 THEN day_used ELSE 0 END)+?3<=day_cap RETURNING total_used`;
 
+const GIVE_BACK = `UPDATE pots SET total_used=total_used-?3, day_used=day_used-(CASE WHEN day=?2 THEN ?3 ELSE 0 END)
+WHERE id=?1`;
+
 /** Counts one telling towards today's five. False when they are used up. */
 export async function countTelling(db: D1Database, me: string): Promise<boolean> {
   return (await db.prepare(START).bind(me, today()).first()) !== null;
@@ -118,6 +121,12 @@ export async function isRunning(db: D1Database, { kind, id }: Owner, step: strin
 /** Sets money aside before it is spent. False when the pot is empty or switched off. */
 export async function reserve(db: D1Database, purse: Purse, most: number): Promise<boolean> {
   return (await db.prepare(RESERVE).bind(purse, today(), most).first()) !== null;
+}
+
+/** What was set aside on `day` and not spent. Today's limit has nothing of it when that was yesterday. */
+export async function giveBack(db: D1Database, purse: Purse, day: string, unspent: number): Promise<void> {
+  if (unspent <= 0) return;
+  await db.prepare(GIVE_BACK).bind(purse, day, unspent).run();
 }
 
 export async function pots(db: D1Database): Promise<PotState[]> {

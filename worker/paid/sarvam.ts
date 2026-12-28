@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { SAMPLE } from '../../shared/limits.ts';
+import { secondsOfSound } from '../mp3.ts';
 import type { LinesQuestion, Question } from '../prompts.ts';
 import { Refused } from '../refused.ts';
 import { asJson, fromBase64, readAs, send, type Ticket } from './ticket.ts';
@@ -8,6 +9,9 @@ import { asJson, fromBase64, readAs, send, type Ticket } from './ticket.ts';
 
 const HOST = 'https://api.sarvam.ai';
 const headers = ({ key }: Ticket) => ({ 'api-subscription-key': key });
+
+/** With tax and a little more, in paise: Rs 2 for 1,000 letters aloud, and Rs 0.49 for a minute that Saaras listens. */
+export const COST = { letter: 0.25, second: 1 };
 
 /* Saaras: speech to text */
 
@@ -33,6 +37,7 @@ export async function transcribe(
   form.append('language_code', 'unknown');
   form.append('timestamp_granularity', 'word');
   if (names.length) form.append('keyterms', JSON.stringify(names));
+  ticket.count?.(secondsOfSound(mp3) * COST.second);
   const reply = await send(ticket, `${HOST}/speech-to-text`, { headers: headers(ticket), body: form }, Heard);
   return reply.words;
 }
@@ -254,6 +259,7 @@ export async function readAloud(
     output_audio_codec: 'mp3',
     speech_sample_rate: 24_000,
   });
+  ticket.count?.(text.length * COST.letter);
   const { audios } = await send(ticket, `${HOST}/text-to-speech`, body, Speech);
   return fromBase64(audios[0]);
 }
@@ -289,6 +295,7 @@ export async function speakLike(
   form.append('output_audio_codec', 'mp3');
   form.append('speech_sample_rate', '24000');
   form.append('enable_qc', 'true');
+  ticket.count?.(text.length * COST.letter);
   const reply = await send(ticket, `${HOST}/voices/clone`, { headers: headers(ticket), body: form }, Cloned);
   return fromBase64(reply.audio_b64);
 }
