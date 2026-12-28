@@ -8,7 +8,7 @@ import { hashed } from '../hash.ts';
 import { type BookWork, PRICE, type Price, paid, priceFor, priceOfVectors } from '../paid/index.ts';
 import { dictate, embedPassages, embedQuestion, MODELS, type Model } from '../paid/sarvam.ts';
 import { fromBase64, toBase64 } from '../paid/ticket.ts';
-import { type Answer, isMadeUp, SURE_IT_IS_MADE_UP, whatTheBookSays } from '../prompts/ask-book.ts';
+import { type Answer, DOUBTFUL, isMadeUp, MADE_UP, whatTheBookSays } from '../prompts/ask-book.ts';
 import { spoken } from '../prompts/recall.ts';
 import type { Question } from '../prompts.ts';
 import { orNull, Refused } from '../refused.ts';
@@ -158,6 +158,7 @@ export async function askBook(
   const price = priceFor(question.system.length + JSON.stringify(question.said).length, question.tokens);
   const speaker = voiceFor(book.id, lang);
   let refusal: Refused | undefined;
+  let best: (BookSaid & { doubt: number }) | undefined;
   for (const model of MODELS) {
     const answer = await answerBy(work, `${turn}:say`, question, price, model).catch((error) => {
       if (!(error instanceof Refused)) throw error;
@@ -167,20 +168,24 @@ export async function askBook(
     const line = lines[answer.line - 1];
     if (!line) return { lang };
     const says = withQuotes(inOwnLetters(lang, spoken(answer.says)));
-    const [sound, isTrue] = await Promise.all([
+    const [sound, doubt] = await Promise.all([
       voiceOf(work, `${turn}:${model}`, { voice: { hi: speaker, en: speaker } }, says, lang),
-      isInTheBook(work, `${turn}:${model}`, lines, asked, says),
+      doubtOf(work, `${turn}:${model}`, lines, asked, says),
     ]);
-    if (!isTrue) continue; // the other model may keep to the book
     const where = {
       chapter: line.chapter,
       at: line.at,
       line: line.text,
       lang: book.lang ?? (page === 'hi' ? 'hi' : 'en'),
     };
-    return { says, lang, ...(sound && { sound }), where };
+    if (!best || doubt < best.doubt) best = { says, lang, ...(sound && { sound }), where, doubt };
+    if (doubt < DOUBTFUL) break; // else the other model may keep closer to the book
   }
-  if (refusal) throw refusal;
+  if (best && best.doubt < MADE_UP) {
+    const { doubt, ...said } = best;
+    return said;
+  }
+  if (refusal && !best) throw refusal;
   return { lang };
 }
 
@@ -195,9 +200,9 @@ const answerBy = (work: BookWork, step: string, question: Question<Answer>, pric
     [model],
   );
 
-/** When Prism can't look, they still get their answer. */
-async function isInTheBook(work: BookWork, turn: string, lines: Line[], asked: string, says: string) {
+/** From 0 to 1. When Prism can't look, they still get their answer. */
+async function doubtOf(work: BookWork, turn: string, lines: Line[], asked: string, says: string) {
   const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: says };
   const found = await asksPrism(work, `${turn}:true`, state, isMadeUp);
-  return !found?.some((chance) => chance >= SURE_IT_IS_MADE_UP);
+  return found?.[0] ?? 0;
 }

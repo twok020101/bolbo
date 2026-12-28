@@ -10,15 +10,7 @@ import type { Language } from '../shared/languages.ts';
 import { chapterOfPart } from '../shared/retold.ts';
 import type { Part } from '../shared/story.ts';
 import { voiceFor } from '../worker/make/narrator.ts';
-import {
-  before,
-  lineFor,
-  nearness,
-  type Passage,
-  packed,
-  passagesOf,
-  placesFor,
-} from '../worker/make/passages.ts';
+import { before, nearness, type Passage, packed, passagesOf, placesFor } from '../worker/make/passages.ts';
 import {
   ask,
   chances,
@@ -212,16 +204,8 @@ for (const [place, at, questions] of PLACES) {
       const line = lines[answer.line - 1];
       const state = { lines: lines.map(({ text }) => text).join('\n'), question: asked, answer: answer.says };
       const [doubt, doubtMs] = await timed(() => chances(ticket(), state, isMadeUp));
-      const weighed = lines.map(({ text }) => text);
-      const [near, nearMs] = await timed(async () =>
-        nearness(
-          packed(await embedPassages(ticket(), weighed)),
-          await embedQuestion(ticket(), `${asked} ${answer.says}`),
-        ),
-      );
-      const other = line && near && lineFor(lines, near);
       note(
-        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}${other ? `\n  - nearest (${nearMs}; ${other.chapter}, ${other.at}): ${other.text}` : ''}`,
+        `- **${model}**, ${ms}, made up ${doubt?.[0]?.toFixed(2)} (${doubtMs}): ${answer.says}\n  - ${answer.line}${line ? ` (${line.chapter}, ${line.at}): ${line.text}` : ''}`,
       );
     }
     console.log(place, lang, typed);

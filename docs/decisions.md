@@ -112,6 +112,16 @@ flowchart LR
 - Nothing is made before someone taps. What was made serves everyone who stopped at the same paragraph.
 - Before the question changes, run `scripts/try-so-far.ts`.
 
+**Ask the book**
+- Whoever forgets who someone is has to leaf back, or looks it up and reads how it ends. Here they ask aloud on any page.
+- Dictate writes the question down. It leaves out “umm” and what someone took back, and gets the last pages with it, so names are spelled as they are there: “Roylott”, not “Roylot”. Saaras is the fallback.
+- **The search is by meaning, so any language finds an English page.** Each chapter is cut into passages of about 600 letters, and EmbeddingGemma says once for everyone what each is about. The question is compared with them in the Worker: twelve passages by meaning, six by rare words, because a name has no meaning, the first place that has the name and the last passage read. There is no vector database: even a long book has only some hundred passages.
+- **What stands after their page is taken away before the search**, so nothing that comes later can reach the answer. 105B knows famous books, and is told to say that the pages don't tell. It did for every question about the end that we tried.
+- Prism compares the answer with the lines. When it has doubts, `sarvam-105b-conversations` is asked too, and the answer that it doubts less counts. It can't decide alone: it doubted good answers in Tamil.
+- 105B only names the number of the line that shows the answer, so what stands under it is always the book's own sentence. The line nearest to the answer in meaning was tried instead, and was worse for “Who is Mirza?”.
+- About 3 s from the end of the question to the voice. Nothing that was asked is kept.
+- Before the question changes, run `scripts/try-ask-book.ts` and read the answers.
+
 **What you remember**
 - What was read comes back after 0, 1, 3, 7 and 21 days, each time they still knew it, and the next day when they didn't. It is the oldest trick for remembering, and our track asks for it: read more *and remember it*. The first time is at once, so that nobody has to wait a day to find it.
 - Two things come back: a section whose end they saw, and a word whose meaning they read. Three of each at a time at most. `web/book/again.ts` decides.
@@ -326,6 +336,7 @@ THIRD_PARTY.md            licences: RNNoise, LAME, fonts
 | Sound that won't start | `web/stage/player.ts` |
 | Music | `web/stage/music.ts`; `scripts/make-music.ts` makes a new tune |
 | The story so far | `worker/make/so-far.ts`, the question in `worker/prompts/so-far.ts`, when it is offered in `web/book/so-far.ts`, its paper in `web/screens/so-far.tsx` |
+| What the book answers | `worker/make/ask-book.ts`, where it looks in `worker/make/passages.ts`, the question in `worker/prompts/ask-book.ts`, its paper in `web/screens/ask-book.tsx`, whom it offers to ask about in `web/book/people-here.ts` |
 | What comes back, and when | `web/book/again.ts`. The questions are in `worker/prompts/recall.ts`; the screen is `web/screens/remember.tsx` |
 | What is kept of a photographed page | `worker/make/photo-lines.ts`; how pages become a book is in `web/book/paper.ts`, the screen is `web/screens/paper.tsx` |
 | Who can be talked with, and how they are | `stories/<name>/guests.json`; in an uploaded book `worker/make/guests.ts` and `describe.ts`. What they are told is in `worker/prompts/meet.ts`; the screen is `web/screens/meet.tsx` |
