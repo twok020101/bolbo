@@ -17,6 +17,13 @@ export function hasStoryBefore(book: Book, n: number, at: Spot): boolean {
   );
 }
 
+/**
+ * The first paragraph they haven't read, on a page that begins at this place. The page after a section begins half a
+ * sentence later, which only this phone understands, and there all of the section was read.
+ */
+export const unreadAt = ([block, sentence]: Spot): Spot =>
+  Number.isInteger(sentence) ? [block, sentence] : [block + 1, 0];
+
 /** They open a book where they left it, on another day. */
 export function isBack(book: Book, part: number): boolean {
   const { n, at, day } = keptIn(book.id);

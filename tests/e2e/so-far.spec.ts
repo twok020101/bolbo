@@ -55,6 +55,20 @@ test('nobody is asked who was here today, and Contents still has it', async ({ p
   await expect(page.getByText(TOLD)).toBeVisible();
 });
 
+test('it is also told on the page after a part', async ({ page }) => {
+  await hasRead(page);
+  await page.goto('/read/bade-bhai-sahab/2');
+  await expect(page.locator('.b-foot')).toContainText('Your turn');
+  const end = page.locator('.b-end:visible').last();
+  await expect(async () => {
+    await page.keyboard.press('ArrowRight');
+    await expect(end).toBeInViewport({ timeout: 700 });
+  }).toPass();
+  await button(page, read.contents).click();
+  await inSlip(page, read.soFar).click();
+  await expect(page.getByText(TOLD)).toBeVisible();
+});
+
 test('there is nothing to tell on the first page', async ({ page }) => {
   await hasRead(page, { n: 101, block: 0 });
   await page.goto('/read/alice/101');

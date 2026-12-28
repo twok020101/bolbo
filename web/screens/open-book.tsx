@@ -31,7 +31,7 @@ import {
 } from '../book/kept.ts';
 import type { Leaf } from '../book/leaves.ts';
 import type { Letters } from '../book/letters.ts';
-import { hasStoryBefore, isBack } from '../book/so-far.ts';
+import { hasStoryBefore, isBack, unreadAt } from '../book/so-far.ts';
 import {
   isSame,
   type Stretch,
@@ -157,7 +157,7 @@ export function OpenBook({ book, part, from, lang: wanted, letters, credit, orig
             unlock(); // it is told a few seconds after this tap
             voice.pause();
             clear();
-            setRecap(place);
+            setRecap({ n: place.n, at: unreadAt(place.at) });
           })
       : undefined;
 
