@@ -77,10 +77,10 @@ export const [DOUBTFUL, MADE_UP] = [0.4, 0.95];
 /** The least doubt of an answer that is about the reader. */
 const MIXED_UP = 0.9;
 /**
- * 105B knows who did it, and tells it now and then in the middle of a mystery. “Dr. Roylott killed Julia” had 0.16 there
- * and 0.35 at the end of the same story. Good answers had 0.35 and more.
+ * 105B knows who did it, and tells it now and then in the middle of a mystery. “Dr. Roylott killed Julia” had 0.22 there at most
+ * and 0.35 at the end of the same story. In 60 answers no good one had less than 0.31.
  */
-const UNSETTLED = 0.25;
+const UNSETTLED = 0.28;
 
 /** How much an answer is doubted, from 0 to 1, by what Prism said to both questions. */
 export function doubtAbout(says: string, [madeUp = 0, settled = 1]: number[]): number {
