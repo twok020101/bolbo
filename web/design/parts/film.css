@@ -1,4 +1,10 @@
 /* Someone's tellings of a book as one film. finished.css has the video and the page under it. */
+.b-parts .b-stage {
+  --cap: 20px;
+  --fl: max(22cqh, 96px);
+  --tl: 76px;
+  --hang: calc(var(--plate, 96px) + 12px);
+}
 .b-parts {
   container-type: size;
   overflow: hidden;
@@ -8,12 +14,6 @@
 .b-parts .part > .b-stage {
   position: absolute;
   inset: 0;
-}
-.b-parts .b-stage {
-  --cap: 20px;
-  --fl: max(22cqh, 96px);
-  --tl: 76px;
-  --hang: calc(var(--plate, 96px) + 12px);
 }
 /* Not a word before its turn. */
 .b-parts .part:not([data-on]) .b-cap {

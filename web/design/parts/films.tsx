@@ -41,7 +41,7 @@ export function Films({ films, bookOf, onOpen }: FilmsProps) {
   const { film: say, watch } = words[lang];
   return (
     <ul class="b-films">
-      {!films && [1, 2, 3].map((n) => <li key={n} class="coming" />)}
+      {!films && [1, 2, 3].map((n) => <li key={n} class="coming" aria-hidden="true" />)}
       {films?.map((film) => {
         const { teller, story, parts } = film;
         const book = bookOf(story);
