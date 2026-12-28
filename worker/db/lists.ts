@@ -83,7 +83,7 @@ export async function cards(db: D1Database, me: string, ids: string[]): Promise<
          ${tapped('heart')} AS hearted, ${tapped('ask')} AS asked,
          n.id AS next, n.part AS next_part,
          (SELECT json_group_array(DISTINCT x.part) FROM tellings x
-          WHERE x.person_id=o.person_id AND x.story=o.story AND x.public=1 AND x.ms IS NOT NULL) AS told,
+          WHERE x.person_id=o.person_id AND x.story=o.story AND x.public=1) AS told,
          EXISTS (SELECT 1 FROM books b WHERE b.id=o.story AND b.person_id=?1 AND b.gone=0) AS opens
        FROM o JOIN people p ON p.id=o.person_id LEFT JOIN tellings n ON n.id=(SELECT t.id FROM tellings t
          WHERE t.person_id=o.person_id AND t.story=o.story AND t.part>o.part AND t.reply_to IS NULL
@@ -140,7 +140,7 @@ export const publicPartsOf = async (db: D1Database, person: string, story: strin
   (
     await db
       .prepare(
-        `SELECT id, part FROM tellings WHERE person_id=?1 AND story=?2 AND public=1 AND ms IS NOT NULL
+        `SELECT id, part FROM tellings WHERE person_id=?1 AND story=?2 AND public=1
          ORDER BY part, shared_at DESC`,
       )
       .bind(person, story)
@@ -159,7 +159,7 @@ export const toldBooks = async (db: D1Database) =>
          FROM tellings t JOIN people p ON p.id=t.person_id
            LEFT JOIN (SELECT telling_id, count(*) AS n FROM taps WHERE kind='heart' GROUP BY telling_id) h
              ON h.telling_id=t.id
-         WHERE t.public=1 AND t.ms IS NOT NULL
+         WHERE t.public=1
          GROUP BY t.person_id, t.story HAVING count(DISTINCT t.part)>1
          ORDER BY coalesce(sum(h.n),0) DESC, max(t.shared_at) DESC LIMIT 30`,
       )

@@ -17,7 +17,7 @@ import './mood.css';
 
 export { actor } from './actor.ts';
 export { card, drawingOf } from './card.ts';
-export { curtain } from './curtain.ts';
+export { lineUp } from './curtain.ts';
 export type { Lamp } from './lamp.ts';
 export { move } from './motion.ts';
 export { musicOn, setMusic } from './music.ts';

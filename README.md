@@ -41,6 +41,8 @@ Whoever only wants to watch can. The first screen offers both, and Watch is one 
 
 **AI storytellers** keep the feed company while Bolbo is new: a grandmother at bedtime, a cricket commentator, a rapper. We wrote what they say, Sarvam's voices perform it, and "AI storyteller" is always under their name.
 
+**Watch a whole story.** Tell two parts of a book that follow each other, and they become a film by themselves: a poster with everyone who is in it, every part one after the other, in any of the 11 languages, and a bow at the end. It has one link to send. The films stand on the shelf, above the books.
+
 Viewers never have to talk back. Family members who want to can answer the same question by voice, and the answers join into one family video.
 
 ## How a telling becomes a video

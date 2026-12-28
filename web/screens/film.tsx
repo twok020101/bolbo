@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { TellingView } from '../../shared/api.ts';
 import { type Book, nextSection } from '../../shared/book.ts';
+import type { Telling } from '../../shared/telling.ts';
 import { api } from '../api.ts';
 import { keepScreenOn } from '../awake.ts';
 import { Flap, TextButton } from '../design/parts/buttons.tsx';
-import { Byline } from '../design/parts/byline.tsx';
+import { Byline, usePlate } from '../design/parts/byline.tsx';
 import { lampOf } from '../design/parts/cover.tsx';
 import '../design/parts/film.css';
+import { LineUp } from '../design/parts/films.tsx';
 import { Finished } from '../design/parts/finished.tsx';
 import { Title } from '../design/parts/heading.tsx';
 import { Choices } from '../design/parts/slip.tsx';
@@ -15,7 +17,7 @@ import { NotYet, Trouble } from '../design/parts/trouble.tsx';
 import { useWide } from '../design/parts/wide.ts';
 import { go, leave } from '../route.ts';
 import { useLang } from '../session.ts';
-import { curtain, type Lamp, unlock } from '../stage/stage.ts';
+import { type Lamp, unlock } from '../stage/stage.ts';
 import { bookOf, partName } from '../stories.ts';
 import { AS_TOLD, type Choice, choicesFor, readIn, useSubtitles } from '../subtitles.ts';
 import { addTellings, follow, isHere, reasonOf, useSlots, watched } from '../tellings.ts';
@@ -138,47 +140,33 @@ function Parts({ book, views, first, onClose }: PartsProps) {
                 />
               ),
           )}
-          {step === 'over' && <Curtain views={views} lamp={lamp} />}
           {!plays && (
-            <button
-              type="button"
-              class="bill"
-              aria-label={step === 'over' ? say.again : say.play}
-              onClick={() => start(0)}
-            >
-              <span class="plate">
-                {step === 'over' ? (
-                  <>
-                    <b>{next ? say.soFar : say.end}</b>
-                    <span>{say.writer(author)}</span>
-                    <span>{say.teller(name)}</span>
-                  </>
-                ) : (
-                  <>
-                    <b>{title}</b>
-                    <span>{say.by(name)}</span>
-                  </>
-                )}
-                {teller.ai && <span>{watch.ai}</span>}
-              </span>
-              {step === 'poster' && (
-                <span class="b-play">
-                  <svg viewBox="0 0 32 32" aria-hidden="true">
-                    <path d="M9 5L27 16L9 27Z" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              )}
-            </button>
+            <Poster
+              key={step}
+              film={views.map(({ telling }) => telling)}
+              lamp={lamp}
+              isOver={step === 'over'}
+              title={step === 'poster' ? title : next ? say.soFar : say.end}
+              lines={[
+                ...(step === 'poster'
+                  ? [say.by(name)]
+                  : [...(author ? [say.writer(author)] : []), say.teller(name)]),
+                ...(teller.ai ? [watch.ai] : []),
+              ]}
+              action={step === 'poster' ? say.play : say.again}
+              onStart={() => start(0)}
+            />
           )}
         </div>
       }
     >
       <div class="about">
         <Title>{title}</Title>
-        <p>{[author, say.length(views.length, Math.max(1, minutes))].filter(Boolean).join(' · ')}</p>
+        {author && <p>{author}</p>}
+        <p>{say.length(views.length, Math.max(1, minutes))}</p>
       </div>
       {(plays || wide) && (
-        <nav class="parts" aria-label={say.parts}>
+        <nav class="parts" aria-label={say.allParts}>
           {parts.map((n, i) => (
             <button
               key={n}
@@ -208,6 +196,33 @@ function Parts({ book, views, first, onClose }: PartsProps) {
       )}
       <Flap onClick={onFold}>{fold}</Flap>
     </Finished>
+  );
+}
+
+type PosterProps = {
+  film: Telling[];
+  lamp: Lamp;
+  /** They have seen it, and everyone comes out to bow. */
+  isOver: boolean;
+  title: string;
+  lines: string[];
+  action: string;
+  onStart: () => void;
+};
+
+/** What it is called and who tells it, over everyone who is in it. All of it is one button. */
+function Poster({ film, lamp, isOver, title, lines, action, onStart }: PosterProps) {
+  const plate = usePlate<HTMLButtonElement>();
+  return (
+    <div class="poster">
+      <LineUp film={film} lamp={lamp} bows={isOver} />
+      <button type="button" class="plate" ref={plate} onClick={onStart} aria-label={`${title}. ${action}`}>
+        <b>{title}</b>
+        {lines.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </button>
+    </div>
   );
 }
 
@@ -261,7 +276,7 @@ function Part({ view, name, what, lamp, isHere, isOn, onPlay, onStop, onEnd }: P
   });
 
   return (
-    <div class="part" inert={!isHere}>
+    <div class="part" inert={!isHere} data-on={starts || undefined}>
       <div ref={cloth} />
       {isOn && (
         <Byline
@@ -280,23 +295,6 @@ function Part({ view, name, what, lamp, isHere, isOn, onPlay, onStop, onEnd }: P
           {isRead && <span>{say.speaking}</span>}
         </p>
       )}
-    </div>
-  );
-}
-
-function Curtain({ views, lamp }: { views: TellingView[]; lamp: Lamp }) {
-  const cloth = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!cloth.current) return;
-    return curtain(
-      cloth.current,
-      views.map(({ telling }) => telling),
-      lamp,
-    );
-  }, []);
-  return (
-    <div class="part">
-      <div ref={cloth} />
     </div>
   );
 }

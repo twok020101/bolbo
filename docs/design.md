@@ -16,7 +16,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 2. **Pink means "do this next".** One `rani` fold per screen, never two. None on the choice between Everyone and Only family, and none inside a video.
 3. **Yellow means "your voice".** `yellow` is for the talk button, the word being spoken, the part you are on, and word meanings. Nothing else.
 4. **Move only when something happened.** A movement shows what changed, where it went, or that Bolbo heard you. Nothing moves beside words that are being read.
-5. **The page is always near, and so are the videos.** A section ends in telling, or in reading on: neither is hidden behind the other. Every reel carries the fold into the book and ends on the next page. Books and Watch stand at the top of every screen, also of an open book. You swipe to the next reel; it never moves on by itself.
+5. **The page is always near, and so are the videos.** A section ends in telling, or in reading on: neither is hidden behind the other. Every reel carries the fold into the book and ends on the next page. Books and Watch stand at the top of every screen, also of an open book. You swipe to the next reel; it never moves on by itself. Only a film does, because that is what they chose.
 
 ## Screens
 | Screen | The one job | Filled button |
@@ -31,6 +31,7 @@ This page holds the rules. Each part has its own short page in [`web/design/comp
 | Question | Say one thing about yourself | the yellow voice button |
 | Your video | Decide who sees it | none, two equal buttons |
 | Watch | Swipe through tellings, want the next page | फिर क्या हुआ? / Phir kya hua? |
+| Film | Watch all that someone told of a book | चलाइए / Play the film. At the end: फिर क्या हुआ? / Phir kya hua? |
 | You | See what your telling did, read on | भाग 2 पढ़िए / Read Part 2 |
 | Family | Send it, or answer too | परिवार को भेजिए / आप भी बताइए |
 
@@ -117,6 +118,15 @@ From 900 px wide and 500 px high. Below that, everything is the phone's, also a 
 - The answer is in `font-story` and is read by the voice of the book. The writer's own line lies on white paper below, with the name of its chapter. In a language that they don't read, only the chapter is named.
 - When the pages don't tell yet, it says only that. No hint that there is something to come.
 
+## A film
+- What someone told of a book, at least two parts that follow each other, one after the other. Nobody makes it: it is there as soon as the second part is told to everyone.
+- Its poster has everyone who is in it side by side, with the one who is there most in the middle. The plate over their heads says what it is called and who tells it, and whether that is an AI storyteller.
+- Before each part its name stands on a card, long enough to be read. If the voice is still being made in their language, the card says so and waits.
+- While it plays, the page below has only the names of the parts. Language, Send it and Follow come back when it is paused. On a laptop all of it stays.
+- One language holds for the whole film. A new one starts the part again.
+- After the last word everyone comes out once more and bows, while the plate names the writer and the teller. It says The end only at the end of the book, otherwise The story so far, and the fold goes on where the film stopped.
+- The screen of the phone stays on, because nobody touches it for minutes.
+
 ## What you remember
 - One button on the shelf, only on a day when something comes back. No number on it, no reminder and no streak: missing a day costs nothing.
 - Someone from the book asks as a friend would. They never say right or wrong. They tell it themselves, and the writer's sentence stands below in `font-story`.
@@ -164,7 +174,7 @@ Three speeds of arrival and one way out: `t-tap` under a finger, `t-swap` for a 
 - A video that tells more than you have read of that book says so on its plate: This goes past your page. It isn't hidden.
 - The voice on a video is the teller's. If it speaks another language than the app, the words are translated by themselves, and the plate says who did that: Translated by computer. In a translation no word is yellow, because that means: this is being said now. One tap on Language gives the teller's own words back, for this video and all that follow.
 - A voice like the teller's in another language is only for who asks for it under Language, and only where the teller allowed it. Every video begins with the real voice, also when they come back to it. While the other one speaks, the plate says "AI voice, like Meera's", before anything else, so that the smallest screen shows it too. The puppets, the words and the music stay as they are.
-- A video never leads into the next one by itself. Its last page names who is next.
+- A video never leads into the next one by itself. Its last page names who is next. A film says before it starts how many parts it has and how long it takes.
 - Nothing is posted, sent or shared until the person taps who may see it. Neither choice is marked for them. A family answer can never be posted to everyone.
 
 ## Every phone

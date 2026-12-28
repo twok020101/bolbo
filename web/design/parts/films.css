@@ -1,0 +1,87 @@
+/* Everyone who is in a film, on its cloth. */
+.b-lineup {
+  position: relative;
+}
+.b-lineup .b-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* On the shelf: one row, with the edge of the next one in sight. */
+.b-films {
+  display: grid;
+  grid-auto-columns: 148px;
+  grid-auto-flow: column;
+  gap: 12px;
+  padding: 0 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 24px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  list-style: none;
+}
+.b-films li {
+  scroll-snap-align: start;
+}
+.b-films .coming {
+  height: 244px;
+  border-radius: var(--radius-paper);
+  background: var(--paper);
+}
+.b-films button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-paper);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+}
+.b-films .b-lineup {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+}
+/* A small stage. They come closer. */
+.b-films .set {
+  scale: 1.2;
+  transform-origin: 50% 80%;
+}
+.b-films .lbl {
+  display: grid;
+  padding: 8px 10px 7px;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.b-films b {
+  font-weight: 800;
+}
+.b-films small {
+  font-size: 14px;
+}
+
+@media (min-width: 900px) and (min-height: 500px) {
+  .b-films {
+    grid-auto-columns: 196px;
+    gap: var(--gap);
+    padding: 24px var(--gutter) 0;
+    scroll-padding-inline: var(--gutter);
+  }
+  .b-films .lbl {
+    font-size: 17px;
+  }
+  .b-films .coming {
+    height: 300px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-films button:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}

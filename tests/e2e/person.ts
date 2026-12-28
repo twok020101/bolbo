@@ -6,6 +6,7 @@ import { silence } from '../silence.ts';
 import { newHome } from './test.ts';
 
 type Told = {
+  story?: string;
   part?: number;
   secs?: number;
   /** 'none' has only captions, which costs almost nothing. The local database has a daily limit too. */
@@ -54,12 +55,19 @@ export class Person {
   }
 
   /** Tells a part, and shares it if `audience` says so. Returns its id. */
-  async tell({ part = 1, secs = 3, voice = 'none', answer, audience = 'me' }: Told = {}): Promise<string> {
+  async tell({
+    story = 'bade-bhai-sahab',
+    part = 1,
+    secs = 3,
+    voice = 'none',
+    answer,
+    audience = 'me',
+  }: Told = {}): Promise<string> {
     const id = crypto.randomUUID();
     const telling = `/tellings/${id}`;
     const mp3 = Buffer.from(silence(secs));
     const told = { cuts: [], secs, loud: '', ...(answer && { answerAt: secs - 1, answerText: answer }) };
-    await this.send('POST', '/tellings', { id, story: 'bade-bhai-sahab', part, consent: CONSENT });
+    await this.send('POST', '/tellings', { id, story, part, consent: CONSENT });
     if (voice === 'none') {
       await this.send('POST', `${telling}/make`, { ...told, pieces: 0, text: WORDS });
     } else {

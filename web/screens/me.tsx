@@ -11,17 +11,17 @@ import { Tile, Tiles } from '../design/parts/tile.tsx';
 import { Places } from '../design/parts/top.tsx';
 import { NotYet, TryAgain } from '../design/parts/trouble.tsx';
 import { useWide } from '../design/parts/wide.ts';
-import { firstPart, myTellings, newsOf, nextPart, ownStories } from '../mine.ts';
+import { firstPart, type Mine, myFilms, myPage, newsOf, nextPart, ownStories } from '../mine.ts';
 import { go } from '../route.ts';
 import { newHearts, sawHearts, useLang } from '../session.ts';
-import { partName, titleOf } from '../stories.ts';
+import { bookOf, partName, titleOf } from '../stories.ts';
 import { useLoad, useWork } from '../wait.ts';
 import { type Words, words } from '../words.ts';
 
 /** What your tellings did, and the way to the next part. */
 export function Me() {
   const text = words[useLang()].me;
-  const { value: tellings, why, again } = useLoad(myTellings);
+  const { value: mine, why, again } = useLoad(myPage);
   const [asking, setAsking] = useState(false);
   const deleting = useWork();
 
@@ -55,8 +55,8 @@ export function Me() {
             onYes={deleteAll}
             onNo={() => setAsking(false)}
           />
-        ) : tellings ? (
-          <Tellings tellings={tellings} onDeleteAll={() => setAsking(true)} />
+        ) : mine ? (
+          <Tellings {...mine} onDeleteAll={() => setAsking(true)} />
         ) : (
           <NotYet why={why} onAgain={again} />
         )}
@@ -65,7 +65,7 @@ export function Me() {
   );
 }
 
-function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAll: () => void }) {
+function Tellings({ id: me, tellings, onDeleteAll }: Mine & { onDeleteAll: () => void }) {
   const lang = useLang();
   const wide = useWide();
   const text = words[lang];
@@ -117,6 +117,17 @@ function Tellings({ tellings, onDeleteAll }: { tellings: MyTelling[]; onDeleteAl
             tileRef={family[0] === last ? newestTile : undefined}
           />
         )}
+        {myFilms(tellings).map(({ story, parts: [part = 1, ...rest] }) => (
+          <Tile
+            key={story}
+            story={story}
+            part={part}
+            lamp="monsoon"
+            label={text.film.yours(bookOf(story)?.title[lang] ?? '')}
+            note={text.film.parts(rest.length + 1)}
+            onClick={() => go({ at: 'film', teller: me, story })}
+          />
+        ))}
         {others.map((telling) => (
           <Tile
             key={telling.id}

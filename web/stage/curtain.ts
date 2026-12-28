@@ -1,12 +1,14 @@
-/** The curtain call: after the last word everyone who was in the story comes out once more, and bows. */
+/** Everyone who is in a film, side by side: standing still on its poster, or coming out once more at the end to bow. */
 
 import type { Actor, Stage } from '../../shared/story.ts';
-import type { Film } from '../../shared/telling.ts';
+import type { Telling } from '../../shared/telling.ts';
 import { actor, loaded, make } from './actor.ts';
 import { forget, type Puppets, puppetsOf } from './cast.ts';
 import { loadCast, loadStage } from './files.ts';
 import { type Lamp, light } from './lamp.ts';
 import { ease, move, still, time } from './motion.ts';
+
+type Told = Pick<Telling, 'story' | 'part' | 'look'>;
 
 /** How tall they are and how far apart when 1, 2, 3, 4 or 5 stand side by side. `apart` is in percent of the stage. */
 const ROWS = [
@@ -28,16 +30,16 @@ export function inARow(stages: Stage[]): Actor[] {
   // Upright, not as they sit or lie somewhere.
   const upright = most.flatMap((poses) => poses.toSorted((a, b) => b.h - a.h)[0] ?? []);
   const { tall, apart } = ROWS[upright.length - 1] ?? { tall: 1, apart: 0 };
-  return upright
-    .reduce<Actor[]>((row, a, i) => (i % 2 ? [...row, a] : [a, ...row]), [])
-    .map(({ id, picture, h }, i, row) => ({
-      id,
-      picture,
-      rod: true,
-      x: 50 + (i - (row.length - 1) / 2) * apart,
-      y: FLOOR,
-      h: h * tall,
-    }));
+  const left = upright.filter((_, i) => i % 2).toReversed();
+  const right = upright.filter((_, i) => i % 2 === 0);
+  return [...left, ...right].map(({ id, picture, h }, i, row) => ({
+    id,
+    picture,
+    rod: true,
+    x: 50 + (i - (row.length - 1) / 2) * apart,
+    y: FLOOR,
+    h: h * tall,
+  }));
 }
 
 /** One after the other, and they bow once the last one is there. In milliseconds. */
@@ -49,15 +51,21 @@ const BOW: Keyframe[] = [
   { transform: 'none' },
 ];
 
-/** All of the same story. Returns what takes them away. */
-export function curtain(el: HTMLElement, film: Film, lamp?: Lamp): () => void {
+type Options = {
+  lamp?: Lamp;
+  /** They come on one after the other, and bow. Otherwise they are there from the start. */
+  bows?: boolean;
+};
+
+/** All of `film` is of the same story. Returns what takes them away. */
+export function lineUp(el: HTMLElement, film: Told[], { lamp, bows = false }: Options): () => void {
   light(el, lamp);
   el.ariaHidden = 'true';
   const timers: ReturnType<typeof setTimeout>[] = [];
   let own: Puppets | undefined;
   let isGone = false;
 
-  const call = async () => {
+  const come = async () => {
     const [first] = film;
     if (!first) return;
     const { story } = first;
@@ -70,8 +78,9 @@ export function curtain(el: HTMLElement, film: Film, lamp?: Lamp): () => void {
     const row = inARow(stages).map((a) => actor(story, a, own));
     await loaded(row);
     if (isGone) return own && forget(own);
-    for (const puppet of row) puppet.hidden = true;
+    for (const puppet of row) puppet.hidden = bows;
     el.append(make('div', 'set', ...row));
+    if (!bows) return;
     for (const [i, puppet] of row.entries())
       timers.push(
         setTimeout(() => {
@@ -87,7 +96,7 @@ export function curtain(el: HTMLElement, film: Film, lamp?: Lamp): () => void {
     };
     timers.push(setTimeout(bow, row.length * NEXT + time.show));
   };
-  void call();
+  void come();
 
   return () => {
     isGone = true;

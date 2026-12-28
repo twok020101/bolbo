@@ -12,9 +12,9 @@ type Props = {
   children?: ComponentChildren;
 };
 
-/** Who is telling, on an ink plate over the video. `--plate`, on what it lies on, is how far down it reaches. */
-export function Byline({ name, what, notes = [], children }: Props) {
-  const plate = useRef<HTMLDivElement>(null);
+/** `--plate`, on what this plate lies on, is how far down it reaches. */
+export function usePlate<Plate extends HTMLElement>() {
+  const plate = useRef<Plate>(null);
   useLayoutEffect(() => {
     const it = plate.current;
     const under = it?.parentElement;
@@ -25,6 +25,12 @@ export function Byline({ name, what, notes = [], children }: Props) {
     measured.observe(it);
     return () => measured.disconnect();
   }, []);
+  return plate;
+}
+
+/** Who is telling, on an ink plate over the video. */
+export function Byline({ name, what, notes = [], children }: Props) {
+  const plate = usePlate<HTMLDivElement>();
   return (
     <div class="b-byline" ref={plate}>
       <div class="who">
