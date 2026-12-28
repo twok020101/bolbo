@@ -12,7 +12,7 @@ import {
   passagesOf,
   placesFor,
 } from '../../worker/make/passages.ts';
-import { doubtAbout, isAboutTheReader } from '../../worker/prompts/ask-book.ts';
+import { choose, doubtAbout, isAboutTheReader } from '../../worker/prompts/ask-book.ts';
 
 /** Which places in a book a question is about. */
 
@@ -107,10 +107,38 @@ it.each([
   ['a good answer in Tamil', 'ஆலிஸ் அழுதாள்.', [0.87, 0.92], 0.87],
   ['who did it, before anybody knows', 'Dr. Roylott killed Julia.', [0.22, 0.16], 1],
   ['the same at the end of the story', 'Dr. Roylott killed Julia.', [0.22, 0.35], 0.22],
-  ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.9],
+  ['the end of another case', 'McCarthy was acquitted.', [0.07, 0.73, 0.94], 1],
+  ['a hint at who did it', 'His actions caused her death.', [0.23, 0.42, 0.12, 0.9], 1],
+  ['who did it, once it is proven', 'Mr. John Clay is behind it.', [0.3, 0.59, 0.3, 0.9], 0.3],
+  ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.85],
   ['anything while Prism can’t look', 'Bill is a lizard.', [], 0],
 ])('how much it doubts %s', (_, says, chances, doubt) => {
   expect(doubtAbout(says, chances)).toBe(doubt);
+});
+
+describe('which answer they hear', () => {
+  const said = (doubt: number) => ({ hasLine: true, doubt });
+  const none = { hasLine: false, doubt: 0 };
+
+  it.each([
+    ['the first, when it is good', [said(0.1)], false, 0],
+    ['the other model’s, when the first found nothing', [none, said(0.1)], true, 1],
+    ['the less doubted of two', [said(0.5), said(0.8)], true, 0],
+    ['none that is doubted, when one found nothing', [none, said(0.5)], true, 'none'],
+    ['none, when both are made up', [said(0.95), said(0.93)], true, 'none'],
+    ['none, when both found nothing', [none, none], true, 'none'],
+    ['none, when no model answered', [], true, 'none'],
+  ] as const)('%s', (_, tries, isLast, heard) => {
+    expect(choose([...tries], isLast)).toBe(heard);
+  });
+
+  it.each([
+    ['a doubtful one', [said(0.5)]],
+    ['one without a line', [none]],
+    ['no answer', []],
+  ])('after %s the other model is asked', (_, tries) => {
+    expect(choose(tries, false)).toBe('next');
+  });
 });
 
 it('the one who tells a whole book is known by name', () => {
