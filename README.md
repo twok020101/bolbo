@@ -89,7 +89,7 @@ More detail: [how it is built and why](docs/decisions.md), [formats, addresses a
 | Book | Author | Language | Sections you can tell |
 | --- | --- | --- | --- |
 | Bade Bhai Sahab, retold by us | Premchand | Hindi and English | All 3 |
-| Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | None yet: it has no puppets |
+| Kabuliwala, retold by us | Rabindranath Tagore | Hindi and English | All 3 |
 | Bade Bhai Sahab, the whole story | Premchand | Hindi | All 3 |
 | Shatranj ke Khiladi, the whole story | Premchand | Hindi | All 4 |
 | Do Bailon ki Katha, the whole story | Premchand | Hindi | All 5 |
@@ -125,7 +125,7 @@ npm run dev     # opens on http://localhost:5173
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser, and what is different on a laptop, with a made-up microphone. The first time, run `npx playwright install chromium` |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
-| `node scripts/draw-links.ts <address>` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
+| `node scripts/draw-links.ts <address> [book]` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
 | `node scripts/dress-people.ts` | Gives every plain puppet its two other sets of clothes again, after one was drawn or changed. Free |
 | `npm run try-ai` | Scores our questions on the real Sarvam with invented tellings. Costs under Rs 1 |

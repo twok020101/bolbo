@@ -1,0 +1,430 @@
+{
+  "scenes": {
+    "handprint": [
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 4,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "lean",
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "by": 5.6
+          }
+        ],
+        "idle": ["nod", "lean", "look"]
+      },
+      {
+        "id": "print",
+        "picture": "thing-handprint",
+        "x": 46,
+        "y": 18,
+        "h": 32,
+        "enter": "press",
+        "on": [
+          "छाप",
+          "हाथ",
+          "hand",
+          "print",
+          "mark",
+          "chhaap",
+          "chhap",
+          "chaap",
+          "haath",
+          "hath",
+          "ছাপ",
+          "काग़ज़",
+          "कागज",
+          "paper",
+          "kagaz",
+          "kaagaz",
+          "kagaj",
+          "কাগজ"
+        ],
+        "by": 1.8,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 4.4
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ],
+    "carried": [
+      {
+        "id": "rahmat",
+        "picture": "rahmat-stand",
+        "x": 2,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "hop",
+            "on": ["गलि", "street", "gali", "sold", "sell", "बेच", "bech", "রাস্তা", "বেচ"],
+            "by": 2
+          },
+          {
+            "move": "nod",
+            "on": ["दिल", "सीने", "heart", "dil", "seene"],
+            "by": 5.6
+          }
+        ],
+        "idle": ["nod", "look", "lean"]
+      },
+      {
+        "id": "print",
+        "picture": "thing-handprint",
+        "x": 42,
+        "top": 12,
+        "h": 15,
+        "enter": "drift",
+        "on": [
+          "दिल",
+          "सीने",
+          "heart",
+          "dil",
+          "seene",
+          "carried",
+          "বুক",
+          "छाप",
+          "हाथ",
+          "hand",
+          "print",
+          "mark",
+          "chhaap",
+          "chhap",
+          "chaap",
+          "haath",
+          "hath",
+          "ছাপ"
+        ],
+        "by": 2.6,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.2
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "father",
+        "picture": "father-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "on": [
+          "पिता",
+          "पापा",
+          "father",
+          "papa",
+          "pita",
+          "dad",
+          "বাবা",
+          "आँख",
+          "आंख",
+          "आँसू",
+          "आंसू",
+          "eyes",
+          "tear",
+          "aankh",
+          "aansu",
+          "চোখ"
+        ],
+        "by": 4.4,
+        "acts": [
+          {
+            "move": "sob",
+            "by": 6.4
+          }
+        ],
+        "idle": ["droop", "nod", "look"]
+      }
+    ],
+    "bride": [
+      {
+        "id": "bride",
+        "picture": "bride-stand",
+        "x": 70,
+        "y": 18,
+        "h": 49,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["शरमा", "शर्मा", "लजा", "मुँह", "shy", "blush", "turns", "sharma", "লজ্জা"],
+            "by": 2.2
+          },
+          {
+            "move": "look",
+            "by": 6
+          }
+        ],
+        "idle": ["droop", "look"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-act",
+        "x": 4,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "on": [
+          "रहमत",
+          "काबुली",
+          "rahmat",
+          "kabuli",
+          "rehmat",
+          "রহমত",
+          "কাবুলি",
+          "मज़ाक",
+          "मजाक",
+          "joke",
+          "mazaak",
+          "mazak",
+          "majak"
+        ],
+        "by": 2.6,
+        "acts": [
+          {
+            "move": "nod",
+            "by": 4.6
+          }
+        ],
+        "idle": ["nod", "look", "lean"]
+      }
+    ],
+    "floor": [
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-low",
+        "x": 4,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "press",
+        "acts": [
+          {
+            "move": "droop",
+            "on": ["साँस", "सांस", "sigh", "saans", "নিশ্বাস"],
+            "by": 2
+          },
+          {
+            "move": "sob",
+            "by": 6
+          }
+        ],
+        "idle": ["droop", "nod", "look"]
+      },
+      {
+        "id": "print",
+        "picture": "thing-handprint",
+        "x": 66,
+        "top": 14,
+        "h": 20,
+        "enter": "drift",
+        "on": ["बेटी", "बिटिया", "daughter", "girl", "beti", "মেয়ে"],
+        "by": 3,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.6
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ],
+    "home": [
+      {
+        "id": "father",
+        "picture": "father-act",
+        "x": 1,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "voice": true,
+        "enter": "left",
+        "acts": [
+          {
+            "move": "nod",
+            "on": ["घर", "home", "ghar"],
+            "by": 2
+          }
+        ],
+        "idle": ["nod", "wag", "lean"]
+      },
+      {
+        "id": "rahmat",
+        "picture": "rahmat-now-stand",
+        "x": 66,
+        "y": 18,
+        "h": 56,
+        "rod": true,
+        "flip": true,
+        "enter": "right",
+        "by": 0.7,
+        "acts": [
+          {
+            "move": "nod",
+            "by": 3.4
+          }
+        ],
+        "idle": ["nod", "look", "lean"]
+      },
+      {
+        "id": "money",
+        "picture": "thing-coin",
+        "x": 42,
+        "y": 18,
+        "h": 11,
+        "enter": "drop",
+        "on": ["पैसे", "नोट", "money", "note", "paise", "rupee", "rupay", "টাকা", "নোট"],
+        "by": 2.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 5.0
+          }
+        ],
+        "idle": ["wag"]
+      },
+      {
+        "id": "lamp",
+        "picture": "thing-lamp",
+        "x": 42,
+        "top": 12,
+        "h": 18,
+        "enter": "hang",
+        "on": ["बत्ति", "बत्ती", "बिजली", "रोशन", "light", "bright", "batti", "bijli", "roshn", "আলো"],
+        "by": 6.4,
+        "acts": [
+          {
+            "move": "wag",
+            "by": 9.0
+          }
+        ],
+        "idle": ["wag"]
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "bride",
+      "picture": "bride-stand",
+      "x": 70,
+      "y": 18,
+      "h": 49,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["मिनी", "mini", "बिटिया", "little", "छोटी", "মিনি", "খুকি", "दुल्हन", "bride", "dulhan", "বউ"],
+      "acts": [
+        {
+          "move": "droop",
+          "by": 2.6
+        }
+      ],
+      "idle": ["droop", "look"]
+    },
+    {
+      "id": "rahmat",
+      "picture": "rahmat-now-stand",
+      "x": 61,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["रहमत", "काबुली", "rahmat", "kabuli", "rehmat", "রহমত", "কাবুলি"],
+      "acts": [
+        {
+          "move": "nod",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod", "lean"]
+    },
+    {
+      "id": "father",
+      "picture": "father-stand",
+      "x": 66,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["पिता", "पापा", "father", "papa", "pita", "dad", "বাবা"],
+      "acts": [
+        {
+          "move": "look",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod"]
+    },
+    {
+      "id": "mother",
+      "picture": "mother-stand",
+      "x": 68,
+      "y": 18,
+      "h": 53,
+      "rod": true,
+      "flip": true,
+      "enter": "right",
+      "on": ["माँ", "मां", "mother", "mummy", "maa", "amma"],
+      "acts": [
+        {
+          "move": "look",
+          "by": 2.6
+        }
+      ],
+      "idle": ["look", "nod"]
+    }
+  ],
+  "answer": [
+    {
+      "id": "rahmat",
+      "picture": "rahmat-now-stand",
+      "x": 6,
+      "y": 18,
+      "h": 56,
+      "rod": true,
+      "enter": "left",
+      "acts": [
+        {
+          "move": "nod",
+          "by": 1.7
+        },
+        {
+          "move": "lean",
+          "by": 5
+        }
+      ],
+      "idle": ["nod", "lean", "look"]
+    }
+  ],
+  "hint": "thing-handprint",
+  "art": {
+    "0": "thing-handprint"
+  }
+}

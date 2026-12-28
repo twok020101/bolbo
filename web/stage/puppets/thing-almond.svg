@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Almonds and raisins</title>
+  <path d="M8 84 52 66H148L192 84 150 148Q100 160 50 148Z" fill="#c62a1e"/>
+  <path d="M40 92Q26 60 58 42 82 62 74 96Z" fill="#b9731a"/>
+  <path d="M82 80Q74 34 106 8 134 40 118 84Z" fill="#b9731a"/>
+  <path d="M128 92Q122 56 156 40 172 70 158 96Z" fill="#b9731a"/>
+  <path d="M55 56 57 84M104 28 101 68M150 56 144 84" stroke="#f0b566" stroke-width="5"/>
+  <circle cx="76" cy="92" r="13" fill="#5a2340"/>
+  <circle cx="102" cy="96" r="13" fill="#5a2340"/>
+  <circle cx="128" cy="94" r="13" fill="#5a2340"/>
+  <path d="M8 84Q50 112 100 112T192 84L150 148Q100 160 50 148Z" fill="#e2701c"/>
+  <path d="M38 118Q100 140 162 118" stroke="#f6c445"/>
+</svg>

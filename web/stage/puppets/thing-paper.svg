@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 206" width="170" height="206" fill="none" stroke="#24100a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <title>Old paper</title>
+  <path d="M8 14 60 8 112 14 162 8 158 62 164 112 158 160 124 198 60 194 8 200 13 148 6 100 12 56Z" fill="#e8cf9c"/>
+  <path d="M85 10V194M10 104H162" stroke="#b9935a" stroke-width="4"/>
+  <path d="M158 160 124 198 120 164Z" fill="#c9a86c"/>
+  <path d="M32 50Q44 38 56 50M104 138Q116 130 122 142M34 164H52" stroke="#c9a86c" stroke-width="8"/>
+</svg>
