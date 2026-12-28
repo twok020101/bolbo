@@ -12,7 +12,7 @@ import {
   passagesOf,
   placesFor,
 } from '../../worker/make/passages.ts';
-import { isAboutTheReader } from '../../worker/prompts/ask-book.ts';
+import { doubtAbout, isAboutTheReader } from '../../worker/prompts/ask-book.ts';
 
 /** Which places in a book a question is about. */
 
@@ -94,6 +94,17 @@ it.each([
   ['दोनों आपस में लड़ते हैं।', false],
 ])('whether it took the “I” of the book for the reader: %s', (says, is) => {
   expect(isAboutTheReader(says)).toBe(is);
+});
+
+it.each([
+  ['a good answer', 'Bill is a lizard.', [0.05, 0.86], 0.05],
+  ['a good answer in Tamil', 'ஆலிஸ் அழுதாள்.', [0.87, 0.92], 0.87],
+  ['who did it, before anybody knows', 'Dr. Roylott killed Julia.', [0.22, 0.16], 1],
+  ['the same at the end of the story', 'Dr. Roylott killed Julia.', [0.22, 0.35], 0.22],
+  ['something about the reader', 'He is older than you.', [0.02, 0.9], 0.9],
+  ['anything while Prism can’t look', 'Bill is a lizard.', [], 0],
+])('how much it doubts %s', (_, says, chances, doubt) => {
+  expect(doubtAbout(says, chances)).toBe(doubt);
 });
 
 it('the one who tells a whole book is known by name', () => {
