@@ -532,7 +532,7 @@ const en: typeof hi = {
     listen: 'Listen',
     youRead: 'You read',
     readAloud: 'Read this page aloud',
-    fromLit: 'Read aloud from the lit word.',
+    fromLit: 'Read from the lit word.',
     agree:
       'I’m 18 or older. While I read, my voice will be sent to Sarvam AI, so that the words light up. Bolbo doesn’t keep it.',
     pause: 'Pause',

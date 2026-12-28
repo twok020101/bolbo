@@ -194,3 +194,49 @@ test('it says what went wrong, and tries again', async ({ page }) => {
   await button(page, read.readAloud).click();
   await expect(page.locator('.b-foot')).toContainText(tell.noMic.missing);
 });
+
+for (const lang of ['en', 'hi'] as const) {
+  test(`the three buttons below the page never lie on each other, in ${lang}`, async ({ page }) => {
+    await earsIn(page);
+    await open(page, 'alice/202');
+    if (lang === 'hi') {
+      await page.addInitScript(() => localStorage.setItem('bolbo-lang', 'hi'));
+      await page.reload();
+    }
+    const { read } = words[lang];
+    const size = page.viewportSize() ?? { width: 412, height: 839 };
+    /** Neighbours whose names touch, and what sticks out. */
+    const crowded = () =>
+      page.locator('.b-foot').evaluate((foot) => {
+        const line = foot.getBoundingClientRect();
+        const names = [...foot.querySelectorAll('button, .page')]
+          .filter((one) => one.checkVisibility({ visibilityProperty: true }))
+          .map((one) => {
+            const inside = document.createRange();
+            inside.selectNodeContents(one);
+            const { left, right, width } = inside.getBoundingClientRect();
+            return { left, right, width, name: one.textContent };
+          })
+          .filter(({ width }) => width)
+          .sort((a, b) => a.left - b.left);
+        return names
+          .filter(({ left, right }, i) => left < (names[i - 1]?.right ?? line.left) || right > line.right)
+          .map(({ name }) => name);
+      });
+    const everywhere = async (when: string) => {
+      // Up to 200% on a small phone.
+      for (const width of [160, 197, 240, 262, 300, 326, 361, 375, 393, 430]) {
+        await page.setViewportSize({ width, height: 640 });
+        await expect.poll(crowded, `${when}, ${width} wide`).toEqual([]);
+      }
+      await page.setViewportSize(size);
+    };
+    await everywhere('at rest');
+    await button(page, read.readAloud).click();
+    await expect(next(page)).toHaveCount(1);
+    await everywhere('while they read');
+    await button(page, read.listen).click();
+    await expect(page.locator('.pace')).toBeVisible();
+    await everywhere('while a voice reads');
+  });
+}
