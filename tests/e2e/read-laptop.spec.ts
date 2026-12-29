@@ -61,6 +61,8 @@ test('the kite on a blank page stays on that page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, 'bade-bhai-sahab/1');
   await turnTo(page, page.getByRole('button', { name: say.tellIt }));
+  // The turning leaf carries a second kite.
+  await isStill(page);
   const parts = page.locator('.b-blank path');
   await expect(parts.first()).toBeInViewport();
   for (const part of await parts.all()) {
