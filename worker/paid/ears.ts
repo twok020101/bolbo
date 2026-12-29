@@ -3,7 +3,7 @@ import type { HeardSoFar } from '../../shared/api.ts';
 import type { Language } from '../../shared/languages.ts';
 import { LIVE_RATE } from '../../shared/limits.ts';
 import { Refused } from '../refused.ts';
-import { type Ticket, toBase64 } from './ticket.ts';
+import { refusedWith, type Ticket, toBase64 } from './ticket.ts';
 
 /**
  * Saaras, live, as docs.sarvam.ai described it on 28 December 2026. Not in sarvam.ts: scripts run in Node, which opens a
@@ -49,7 +49,7 @@ export async function openEars(
     throw new Refused('failed', error instanceof Error ? error.name : 'unknown');
   });
   const socket = reply.webSocket;
-  if (!socket) throw new Refused('failed', `status ${reply.status}`);
+  if (!socket) throw refusedWith(reply.status);
   socket.addEventListener('message', ({ data }) => {
     const { success, data: said } = Event.safeParse(JSON.parse(String(data)));
     if (!success) return on.closed();

@@ -97,6 +97,8 @@ describe('someone in a book of their own', () => {
     const other = await bring(owner, MIRA);
     trouble.set('prism', 'broken');
     expect((await ask(owner, other)).status).toBe(502);
+    trouble.set('prism', 'unpaid');
+    expect(await (await ask(owner, other)).json()).toEqual({ error: 'resting' });
   });
 
   it('is not there without the text, and goes with the book', async () => {

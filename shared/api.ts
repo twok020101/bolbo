@@ -265,4 +265,5 @@ export type Refusal =
   | 'full' // Bolbo's spending for today is used up
   | 'books' // this person has uploaded as many books as one may
   | 'busy' // too many requests, or the same step is already running
+  | 'resting' // the credits at Sarvam or OpenRouter are used up, until somebody adds more
   | 'failed'; // a service did not answer

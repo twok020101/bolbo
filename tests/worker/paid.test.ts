@@ -44,6 +44,7 @@ const why = (attempt: Promise<unknown>) =>
   );
 const ownerOf = ({ id }: TellingRow): Owner => ({ kind: 'telling', id });
 const fails = () => Promise.reject(new Refused('failed'));
+const noCredits = () => Promise.reject(new Refused('resting'));
 const leaseRunsOut = (telling: TellingRow) =>
   env.DB.prepare('UPDATE jobs SET lease=1 WHERE telling_id=?1').bind(telling.id).run();
 
@@ -65,6 +66,15 @@ it('can be tried again at once after a failure, and stops after 3 tries', async 
   for (let i = 0; i < 5; i++) expect(await why(paid({ env, telling }, step))).toBe('failed');
   expect(step.calls).toBe(3);
   expect(await spent('sarvam:public')).toBe(30);
+});
+
+it('takes no money and no try when the credits are used up, and works at once when there are new ones', async () => {
+  const telling = await newTelling();
+  const step = newStep(noCredits);
+  for (let i = 0; i < 5; i++) expect(await why(paid({ env, telling }, step))).toBe('resting');
+  expect([step.calls, await spent('sarvam:public')]).toEqual([5, 0]);
+  expect(await paid({ env, telling }, newStep())).toBe('words');
+  expect(await spent('sarvam:public')).toBe(10);
 });
 
 describe('a step that counts what its calls cost', () => {
@@ -93,6 +103,12 @@ describe('a step that counts what its calls cost', () => {
   it('gives nothing back after a failure, because nobody knows what the service took', async () => {
     expect(await why(paid({ env, telling: await newTelling() }, counting([1], fails)))).toBe('failed');
     expect(await spent('sarvam:public')).toBe(10);
+  });
+
+  it('pays only for the calls before the credits were used up', async () => {
+    const step = counting([1, 2.5], noCredits);
+    expect(await why(paid({ env, telling: await newTelling() }, step))).toBe('resting');
+    expect(await spent('sarvam:public')).toBe(4);
   });
 
   it('leaves the limit of the next day alone when it ends after midnight', async () => {

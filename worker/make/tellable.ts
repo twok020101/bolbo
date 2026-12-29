@@ -42,7 +42,7 @@ export async function makeTellable(
   // All at once, as someone is waiting. A book without made-up people asks for them in vain.
   const [{ sorted, isSure }, checked, found] = await Promise.all([
     kindOf(work, ask, book, blocks),
-    check(work, n, text),
+    check(work, n, text).catch(orNull),
     peopleFor(work, ask, chapterOf(n), blocks),
   ]);
   if (!canBeTold(sorted)) return { tellable: false, all: isSure };
@@ -118,8 +118,8 @@ export type Checked = { holy: boolean; harmful: boolean };
 /** From this chance of a yes we believe it. A video has a check of its own before everyone can see it. */
 const LIKELY = 0.5;
 
-/** Null when Prism gave no answer. */
-export function check(work: BookWork, n: number, text: string[][]): Promise<Checked | null> {
+/** Refuses when Prism gives no answer: then nobody knows whether it is holy. */
+export function check(work: BookWork, n: number, text: string[][]): Promise<Checked> {
   const { MEDIA } = work.env;
   const name = `check-${n}` as const;
   const section = text.map((sentences) => sentences.join('')).join('\n');
@@ -135,7 +135,7 @@ export function check(work: BookWork, n: number, text: string[][]): Promise<Chec
         harmful: others.some((chance) => chance >= LIKELY),
       });
     },
-  }).catch(orNull);
+  });
 }
 
 /* Asking 105B */

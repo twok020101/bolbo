@@ -60,8 +60,6 @@ async function findGuests(work: BookWork, book: Book, section: Section, blocks: 
     check(work, n, text),
     peopleFor(work, asks, chapterOf(n), blocks),
   ]);
-  // Without a check nobody knows whether it is holy.
-  if (!checked) throw new Refused('failed', 'not checked');
   const isFine = hasMadeUpPeople(sorted) && !checked.holy && !checked.harmful;
   const guests = isFine ? await guestsIn({ ask: asks, prism }, book.title.en, n, text, everyone) : [];
   // Nobody was found because nobody answered: whoever asks next tries again.

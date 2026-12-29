@@ -19,8 +19,11 @@ type Service =
   | 'page'
   | 'flux';
 
-/** `slow` never answers, `refused` is an error status, `broken` is what a confused model writes, `empty` finds nothing. */
-export type Trouble = 'slow' | 'refused' | 'broken' | 'empty';
+/**
+ * `slow` never answers, `refused` is an error status, `unpaid` is the one for no credits, `broken` is what a confused model
+ * writes, `empty` finds nothing.
+ */
+export type Trouble = 'slow' | 'refused' | 'unpaid' | 'broken' | 'empty';
 
 /** Tests set what goes wrong here, and clear it afterwards. */
 export const trouble = new Map<Service, Trouble>();
@@ -58,6 +61,10 @@ async function inTrouble(service: Service, signal: RequestInit['signal'], broken
   }
   if (asked === 'refused') {
     return Response.json({ error: { code: 'rate_limit_exceeded_error', message: '' } }, { status: 429 });
+  }
+  if (asked === 'unpaid') {
+    const error = { code: 'insufficient_quota_error', message: 'No credits available.' };
+    return Response.json({ error }, { status: 402 });
   }
   return asked === 'broken' ? Response.json(broken) : null;
 }

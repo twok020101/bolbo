@@ -165,11 +165,13 @@ const soundOf = async ({ sound, file }: Take): Promise<Sound> => (sound.length ?
 
 const NOTHING_HEARD: Heard = { words: [], fillers: [] };
 
+const PASSING: ApiError['why'][] = ['failed', 'busy', 'resting'];
+
 /** For a step that the video can do without. An empty pot or a deleted telling still ends it. */
 const otherwise =
   <T>(instead: T) =>
   (error: unknown): T => {
-    if (error instanceof ApiError && (error.why === 'failed' || error.why === 'busy')) return instead;
+    if (error instanceof ApiError && PASSING.includes(error.why)) return instead;
     throw error;
   };
 

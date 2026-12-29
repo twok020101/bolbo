@@ -165,9 +165,10 @@ it('sends again at once when the phone says that it is connected', async () => {
   expect(api.start).toHaveBeenCalledTimes(2);
 });
 
-it('still makes the video when speech to text and the drawing fail', async () => {
-  vi.mocked(api.piece).mockRejectedValue(new ApiError('failed'));
-  vi.mocked(api.draw).mockRejectedValue(new ApiError('failed'));
+it.each(['failed', 'resting'] as const)('still makes the video without words and drawing: %s', async (why) => {
+  vi.mocked(api.piece).mockRejectedValue(new ApiError(why));
+  vi.mocked(api.scenes).mockRejectedValue(new ApiError(why));
+  vi.mocked(api.draw).mockRejectedValue(new ApiError(why));
   const telling = tell();
   telling.answer(take);
   await vi.advanceTimersByTimeAsync(20_000);

@@ -188,6 +188,20 @@ describe('never a dead end', () => {
     expect((await made.json<Telling>()).audio.voice).toBe('bolbo');
   });
 
+  it('the credits are used up: still their own voice, and nothing is paid', async () => {
+    for (const service of ['codemix', 'verbatim', 'sarvam-105b', 'sarvam-105b-conversations'] as const)
+      trouble.set(service, 'unpaid');
+    const id = await startTelling(me);
+    expect(await why(await sendPiece(id, 0, 0))).toEqual([503, 'resting']);
+    const telling = await (await makeIt(id)).json<Telling>();
+    expectWhole(telling);
+    expect(telling.audio.voice).toBe('own');
+    expect(await spent('sarvam:testing')).toBe(0);
+    // The next one is as good as ever once there are new credits.
+    trouble.clear();
+    expect((await sendPiece(id, 0, 0)).status).toBe(200);
+  });
+
   it('Bulbul fails: captions of what they typed, without a voice', async () => {
     trouble.set('bulbul', 'refused');
     const id = await startTelling(me);
