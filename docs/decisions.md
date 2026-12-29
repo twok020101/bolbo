@@ -182,16 +182,16 @@ flowchart LR
    | Pot | Per day | In total |
    | --- | --- | --- |
    | Our own testing | | Rs 150 |
-   | Judges, with a private code after `#` in the submitted link | Rs 100 | Rs 250 |
-   | Everyone else's tellings | Rs 50 | Rs 300 |
+   | Judges, with a private code after `#` in the link | Rs 100 | Rs 100 |
+   | Everyone else's tellings, about Rs 1.80 each | Rs 150 | Rs 450 |
    | Pages and videos in another language, and what words mean | Rs 60 | Rs 200 |
-   | Uploaded books | Rs 20 | Rs 100 |
+   | Uploaded books | Rs 60 | Rs 100 |
    | Videos that speak another language, about Rs 2 to 5 each | Rs 400 | Rs 900 |
    | The shelf read aloud, about Rs 2 for 1,000 letters, once for everyone | Rs 150 | Rs 400 |
    | Talks with someone from a book, about 60 paise a turn | Rs 150 | Rs 400 |
-   | Pictures: public, judges | 50, 50 | 300, 100 (about $4) |
+   | Pictures: public, judges | 100, 50 | 300, 100 (about $4) |
 
-   Together the limits are higher than the credits, so look at what Sarvam's own page says is left. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a $5 limit, and Sarvam credits are prepaid.
+   These are the limits for the days on which the judges look, since 29 December: more a day, and the same in all. Together the limits are higher than the credits, so look at what Sarvam's own page says is left. Each person gets 5 tellings a day, except the owner, who uses the testing pot. If the judges' pot is empty, they use the public one. Behind this, the OpenRouter key has a limit of its own, and Sarvam credits are prepaid.
 2. **Keys.** Only `worker/paid/` reads them. They live in Cloudflare as secrets. A check before each commit, and again on GitHub, refuses keys and voice files.
 3. **Who sees what.** One rule in `worker/db/common.ts` decides, for every page, voice and picture. Anyone else gets "not found".
 4. **Family link.** 128 random bits after a `#`, so it never lands in logs. A new link shuts out everyone who used the old one. One link opens everything a teller shares with family, and the button says so.
