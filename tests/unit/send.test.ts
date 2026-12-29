@@ -165,19 +165,22 @@ it('sends again at once when the phone says that it is connected', async () => {
   expect(api.start).toHaveBeenCalledTimes(2);
 });
 
-it.each(['failed', 'resting'] as const)('still makes the video without words and drawing: %s', async (why) => {
-  vi.mocked(api.piece).mockRejectedValue(new ApiError(why));
-  vi.mocked(api.scenes).mockRejectedValue(new ApiError(why));
-  vi.mocked(api.draw).mockRejectedValue(new ApiError(why));
-  const telling = tell();
-  telling.answer(take);
-  await vi.advanceTimersByTimeAsync(20_000);
-  expect(await telling.drawn).toEqual({ said: 'पतंग', state: 'word' });
-  expect(cleaner.join.mock.calls).toEqual([
-    [[], []],
-    [[], []],
-  ]);
-});
+it.each(['failed', 'resting'] as const)(
+  'still makes the video without words and drawing: %s',
+  async (why) => {
+    vi.mocked(api.piece).mockRejectedValue(new ApiError(why));
+    vi.mocked(api.scenes).mockRejectedValue(new ApiError(why));
+    vi.mocked(api.draw).mockRejectedValue(new ApiError(why));
+    const telling = tell();
+    telling.answer(take);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(await telling.drawn).toEqual({ said: 'पतंग', state: 'word' });
+    expect(cleaner.join.mock.calls).toEqual([
+      [[], []],
+      [[], []],
+    ]);
+  },
+);
 
 it('says at once when the tellings for today are used up, and sends nothing more', async () => {
   vi.mocked(api.start).mockRejectedValue(new ApiError('day'));

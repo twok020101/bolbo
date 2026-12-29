@@ -318,7 +318,9 @@ test('when the video can’t be made, another try uses the same recording and an
   expect(await micState(page)).toEqual(['ended']);
 });
 
-test('while the credits are used up, what they said still becomes a video in their voice', async ({ page }) => {
+test('while the credits are used up, what they said still becomes a video in their voice', async ({
+  page,
+}) => {
   await open(page);
   const rests = (route: Route) => route.fulfill({ status: 503, json: { error: 'resting' } });
   await page.route('**/pieces/**', rests);
