@@ -4,11 +4,29 @@
 
 People who like your telling can follow you for the next part, and your family can join in. The name joins *bol* ("speak") and *book*. In Bengali, *bolbo* means "I'll tell".
 
+<p align="center">
+  <img src="docs/pictures/listen-in-tamil.webp" width="19%" alt="A page of Alice in Tamil, read aloud. The word that is being said is lit.">
+  <img src="docs/pictures/ask-the-book.webp" width="19%" alt="A reader has asked who Doctor Roylott is. The book answers, and shows the lines that say so.">
+  <img src="docs/pictures/tell-it.webp" width="19%" alt="Bolbo listens while someone tells the story: a kite flies above the button.">
+  <img src="docs/pictures/your-video.webp" width="19%" alt="The puppet video: the little brother runs to the field. The words are Hindi and English, as they were said.">
+  <img src="docs/pictures/what-you-remember.webp" width="19%" alt="Alice says how it was with the empty jar, after the reader told what they remember.">
+</p>
+<p align="center"><i>Read or listen in 11 languages. Ask the book. Tell it your way. Watch it as a puppet video. And the next day, someone from the book asks what you remember.</i></p>
+
 Bolbo is being built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) (25–30 December 2026), in the **Read More Books** track.
 
 **Try it: [bolbo.mfd-thetwok.workers.dev](https://bolbo.mfd-thetwok.workers.dev)**. It needs no account, and works on a phone and on a laptop.
 
-> **Status, 28 December 2026.** The whole loop below works: read, tell, answer, watch, share, the feed and the family video, also with a book you bring, and talking with a character, in our thirteen books or in yours. When you run it on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it needs no keys and costs nothing.
+> **Status, 29 December 2026.** Everything on this page is live, in our thirteen books and in a book that you bring.
+
+## Five minutes with Bolbo
+
+1. **Read and tell.** Open [Bade Bhai Sahab](https://bolbo.mfd-thetwok.workers.dev/read/bade-bhai-sahab/1), a story of two brothers. The first part takes a minute or two. At its end tap **Now you tell it**, and say it your way in any mix of languages. A few seconds later your puppet video plays.
+2. **Watch.** [The feed](https://bolbo.mfd-thetwok.workers.dev/watch) has AI storytellers in it already. Tap **Language** to hear one of them in Tamil or Bengali.
+3. **Watch a whole story.** [Kabuliwala, told by a grandmother](https://bolbo.mfd-thetwok.workers.dev/film/a6ecd245-6c83-4c38-9d43-313a4cbe88b8/kabuliwala), is a film of three parts, in Hindi or in English.
+4. **Ask the book.** On [this page of Sherlock Holmes](https://bolbo.mfd-thetwok.workers.dev/read/sherlock-holmes/803) tap **Ask**: "Who is Doctor Roylott?" Then ask how it ends. You haven't read that far, so the book won't tell you.
+5. **Talk with [Alice](https://bolbo.mfd-thetwok.workers.dev/meet/alice/101)**, aloud or in writing.
+6. **Read aloud yourself.** On any page tap **You read**, and each word lights up as you say it.
 
 ## In 11 languages
 
@@ -30,7 +48,7 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 5. **Share** it with everyone or only with family. In the feed, what people watch to the end and like comes first, and every fourth video is one that hardly anyone has seen yet. The voice is the teller's own, and the words under it are in the language of whoever watches. If the teller allows it, a video can also speak another language in a voice like theirs, always labelled as an AI voice. The captions come in all 11 languages, and the AI storytellers speak them too.
 6. **Phir kya hua?** ("And then what happened?") Viewers tap this to get your next part, or to let you know they are waiting for it. The next page of the story is there to read too.
 
-**Talk with a character.** At the end of a section in one of our books, someone from it is there to talk to, by voice, in the language you speak. They know the story only as far as you have read, so they can't give anything away.
+**Talk with a character.** At the end of a section someone from the book is there to talk to, by voice, in the language you speak. They know the story only as far as you have read, so they can't give anything away. In a book that you bring, Bolbo finds out who can be talked with.
 
 **The story so far.** Come back to a book after a day or more, and Bolbo tells you what happened until then, aloud and in your language. In our own books we wrote and checked every word of it. In a book you bring, it knows only the pages you have read, and says only what Sarvam Prism finds right. Contents has it at any time.
 
@@ -40,9 +58,9 @@ Sarvam's models do the translating and the speaking. We tried all 11 with the re
 
 Whoever only wants to watch can. The first screen offers both, and Watch is one tap away everywhere, also from an open book.
 
-**AI storytellers** keep the feed company while Bolbo is new: a grandmother at bedtime, a cricket commentator, a rapper. We wrote what they say, Sarvam's voices perform it, and "AI storyteller" is always under their name.
+**AI storytellers** keep the feed company while Bolbo is new: a grandmother at bedtime, a cricket commentator, a rapper. There are ten of them, with 46 videos from all thirteen books. We wrote what they say, Sarvam's voices perform it, and "AI storyteller" is always under their name. Every one of these videos can be heard in Hindi and in English at once. In the other nine languages the voice is made when someone first asks for it.
 
-**Watch a whole story.** Tell two parts of a book that follow each other, and they become a film by themselves: a poster with everyone who is in it, every part one after the other, in any of the 11 languages, and a bow at the end. It has one link to send. The films stand on the shelf, above the books.
+**Watch a whole story.** Tell two parts of a book that follow each other, and they become a film by themselves: a poster with everyone who is in it, every part one after the other, in any of the 11 languages, and a bow at the end. It has one link to send. The films stand on the shelf, above the books, and the AI storytellers have made fifteen.
 
 Viewers never have to talk back. Family members who want to can answer the same question by voice, and the answers join into one family video.
 
@@ -67,6 +85,8 @@ flowchart LR
 ```
 
 The places are drawn beforehand, and your words choose the scenes. The way you tell it sets the light, the weather and the music. The two brothers are drawn once the way you describe them, and look the same in all your later parts. Your answer is drawn too.
+
+Eight of Sarvam's products do the work: Sarvam 105B, Prism, Saaras, Bulbul, Dictate, Document AI, Token Factory and the voice cloning of Content Studio.
 
 | Job | Service | Model |
 | --- | --- | --- |
@@ -117,7 +137,7 @@ The originals are in the public domain in India. Every page of the whole books c
 
 ## Run it
 
-You need Node 22.19 or newer. You don't need any keys.
+You need Node 22.19 or newer. You don't need any keys: on your own computer, everything that Sarvam and FLUX make is a made-up sample, so it costs nothing.
 
 ```sh
 git clone https://github.com/twok020101/bolbo.git
@@ -133,6 +153,14 @@ npm run dev     # opens on http://localhost:5173
 | `npm run check` | Style, import rules and types. `npm run fix` repairs what it can |
 | `npm test` | The parts, and the server with a local database, with no internet and no keys |
 | `npm run e2e` | The whole app in a phone-sized browser, and what is different on a laptop, with a made-up microphone. The first time, run `npx playwright install chromium` |
+
+Every pull request runs all of these on GitHub: about 5,000 tests of the parts and the server, and more than 260 in a browser.
+
+<details>
+<summary><b>Scripts</b> that draw, add books, let the AI storytellers speak, and try our questions on the real Sarvam</summary>
+
+| Command | What it does |
+| --- | --- |
 | `node scripts/draw-icons.ts` | Draws the home-screen icons again after the brand's icon changed |
 | `node scripts/draw-links.ts <address> [book]` | Draws the pictures that WhatsApp and others show for a link, from the puppet stages. Run it with the app running when a book is added |
 | `node scripts/draw-shadows.ts` | Makes the shadows again after a thing in `web/stage/puppets` was drawn or changed. Free |
@@ -162,6 +190,8 @@ npm run dev     # opens on http://localhost:5173
 | `node --env-file=.env scripts/try-words.ts <folder> [ta bn] [x10]` | Asks the real Sarvam what 27 hard words of the books mean, in six languages or those you name. Costs about Rs 2 |
 | `node --env-file=.env scripts/try-page.ts <folder>` | Makes six photos of paper pages in four languages, lets the real Sarvam read them, and counts the words that came back. Costs about Rs 4 |
 | `npm run make-music bade-bhai-sahab` | Makes a story's music on the real OpenRouter. Costs about $0.04. The script says how to make it even and loop on the beat |
+
+</details>
 
 ## Set up your keys
 
