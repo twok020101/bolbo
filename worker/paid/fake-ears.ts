@@ -14,6 +14,7 @@ const LOUD = 600;
 /** Whenever it hears a sound, someone has read two more words of the page. */
 export async function fakeEars(url: string, _: RequestInit): Promise<Response> {
   if (trouble.get('live') === 'refused') return new Response(null, { status: 429 });
+  if (trouble.get('live') === 'unpaid') return new Response(null, { status: 402 });
   const { 0: theirs, 1: ours } = new WebSocketPair();
   const words = PAGES[url.includes('language_code=en') ? 'en' : 'hi'].split(' ');
   let count = 0;

@@ -40,6 +40,7 @@ it('warns only while what they said is nowhere else', () => {
     [{ at: 'silent' }, false],
     [{ at: 'kept', take, flaw: 'short' }, true],
     [{ at: 'stopped', why: 'failed', said: take }, true],
+    [{ at: 'stopped', why: 'resting', said: take }, true],
     [{ at: 'over', why: 'day' }, false],
   ];
   for (const [step, warns] of steps) expect(isOnlyHere(step)).toBe(warns);

@@ -59,7 +59,6 @@ export async function mayBeRetold(work: BookWork, book: Book, here: Section): Pr
     kindOf(work, askAbout(work), book, chapter.blocks),
     check(work, here.n, startOf(paragraphsOf(book, here, chapter.blocks))),
   ]);
-  if (!checked) throw new Refused('failed', 'not checked');
   return canBeTold(sorted) && !checked.holy;
 }
 

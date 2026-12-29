@@ -59,6 +59,19 @@ describe('the book', () => {
     expect(said.sound).toBeUndefined();
   });
 
+  it('rests while there are no credits, takes nothing for it, and answers at once when there are new ones', async () => {
+    const reader = await person();
+    for (const service of ['vectors', 'prism', 'sarvam-105b', 'sarvam-105b-conversations'] as const)
+      trouble.set(service, 'unpaid');
+    for (let i = 0; i < 4; i++) {
+      const reply = await ask(reader, 'Who has the watch?', { n: 202, at: [3, 0] });
+      expect([reply.status, await reply.json()]).toEqual([503, { error: 'resting' }]);
+    }
+    expect(await spent()).toBe(0);
+    trouble.clear();
+    expect((await answer(reader, 'Who has the watch?', { n: 202, at: [3, 0] })).says).toBeTruthy();
+  });
+
   it('lets the other model answer when the first one made something up', async () => {
     const said = await answer(await person(), 'Did they invent the waistcoat?');
     expect(said.says).toBe('It is about the waistcoat.');

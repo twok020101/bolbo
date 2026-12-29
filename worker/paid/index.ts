@@ -101,7 +101,7 @@ export type Step<T> = {
   run: (ticket: Ticket) => Promise<T>;
   /**
    * Every call it makes says what it costs, so what was set aside for more of them goes back at the end. Not after a
-   * failure: nobody knows then what the service took.
+   * failure, unless the credits were used up: nobody knows then what the service took.
    */
   counts?: true;
 };
@@ -121,10 +121,10 @@ export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> 
     console.log(JSON.stringify({ step: step.name, ms: Date.now() - start, most: step.price.most, result }));
   const day = today();
   let payer: Purse | null = null;
+  let cost = 0;
   try {
     payer = await setAside(work, step.price);
     if (!payer) throw new Refused('full');
-    let cost = 0;
     const count = (paise: number) => {
       cost += paise;
     };
@@ -136,7 +136,10 @@ export async function paid<T>(work: Work | BookWork, step: Step<T>): Promise<T> 
     return result;
   } catch (error) {
     log(error instanceof Refused ? error.message : 'broke');
-    await releaseStep(env.DB, owner, step.name, tries, payer !== null);
+    // Without credits nothing was taken, and it has to work at once when there are new ones.
+    const isResting = error instanceof Refused && error.why === 'resting';
+    if (payer && isResting) await giveBack(env.DB, payer, day, step.price.most - Math.ceil(cost));
+    await releaseStep(env.DB, owner, step.name, tries, payer !== null && !isResting);
     throw error;
   }
 }

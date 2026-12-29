@@ -78,6 +78,8 @@ describe('someone reads a page aloud', () => {
     const reader = await person();
     trouble.set('live', 'refused');
     expect(await (await line(reader)).closed).toEqual([LINE_REFUSED, 'failed']);
+    trouble.set('live', 'unpaid');
+    expect(await (await line(reader)).closed).toEqual([LINE_REFUSED, 'resting']);
     trouble.set('live', 'broken');
     const broken = await line(reader);
     broken.webSocket.send(sound(5000));

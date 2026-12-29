@@ -2,7 +2,7 @@ import { CONSENT } from '../../shared/consent.ts';
 import { TYPED_LETTERS } from '../../shared/limits.ts';
 import { words } from '../../web/words.ts';
 import { speaking } from './made-up-voice.ts';
-import { expect, type Page, test } from './test.ts';
+import { expect, type Page, type Route, test } from './test.ts';
 
 test.use({ launchOptions: { args: speaking({ talk: 5, pause: 5 }, { talk: 5 }) }, locale: 'en-IN' });
 
@@ -316,6 +316,19 @@ test('when the video can’t be made, another try uses the same recording and an
   await expect(button(page, 'Everyone')).toBeEnabled();
   expect(await warnsBeforeClosing(page)).toBe(false);
   expect(await micState(page)).toEqual(['ended']);
+});
+
+test('while the credits are used up, what they said still becomes a video in their voice', async ({
+  page,
+}) => {
+  await open(page);
+  const rests = (route: Route) => route.fulfill({ status: 503, json: { error: 'resting' } });
+  await page.route('**/pieces/**', rests);
+  await page.route('**/scenes', rests);
+  await tell(page);
+  await button(page, 'Skip').click();
+  await expect(page.getByText(words.en.video.noWords)).toBeVisible({ timeout: 15_000 });
+  await expect(button(page, 'Everyone')).toBeEnabled();
 });
 
 test('a locked phone keeps what was said, and leaving stops the microphone and the sound', async ({

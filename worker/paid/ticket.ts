@@ -21,7 +21,7 @@ export async function send<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   try {
     const reply = await fetch(url, { method: 'POST', signal, ...init });
-    if (!reply.ok) throw new Refused('failed', `status ${reply.status}`);
+    if (!reply.ok) throw refusedWith(reply.status);
     return readAs(shape, await reply.json());
   } catch (error) {
     if (error instanceof Refused) throw error;
@@ -29,6 +29,12 @@ export async function send<T extends z.ZodType>(
     throw new Refused('failed', error instanceof Error ? error.name : 'unknown');
   }
 }
+
+/** Both services say 402 when the credits are used up, and then nothing works until somebody adds more. */
+const NO_CREDITS = 402;
+
+export const refusedWith = (status: number): Refused =>
+  new Refused(status === NO_CREDITS ? 'resting' : 'failed', `status ${status}`);
 
 export function readAs<T extends z.ZodType>(shape: T, value: unknown): z.infer<T> {
   const read = shape.safeParse(value);

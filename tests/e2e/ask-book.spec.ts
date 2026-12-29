@@ -77,6 +77,16 @@ test('a question that failed can be asked again', async ({ page }) => {
   await expect(slip(page).getByText('It is about the watch.')).toBeVisible();
 });
 
+test('while the credits are used up it says that Bolbo rests, and what still works', async ({ page }) => {
+  await open(page);
+  await page.route('**/ask', (route) => route.fulfill({ status: 503, json: { error: 'resting' } }));
+  await type(page, 'Who has the watch?');
+  for (const line of trouble.resting) await expect(slip(page).getByText(line)).toBeVisible();
+  await page.unroute('**/ask');
+  await page.getByRole('button', { name: trouble.again }).click();
+  await expect(slip(page).getByText('It is about the watch.')).toBeVisible();
+});
+
 test('someone in danger gets the numbers of people who listen', async ({ page }) => {
   await open(page);
   await type(page, 'I want to die.');

@@ -82,7 +82,7 @@ flowchart LR
 
 **Safe to retry**
 - The browser makes the telling's id. Sending the same request twice never pays twice **[tested]**.
-- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries. What serves everyone, such as captions in another language, gets 3 new ones each day.
+- Each paid step holds a 40 s lease in D1, lets go of it when the call fails, and stops after 3 tries. What serves everyone, such as captions in another language, gets 3 new ones each day. When the credits at Sarvam are used up (it answers 402), nothing counts as a try and the money set aside goes back, so everything works again as soon as there are new ones.
 - If the connection drops, only the missing piece is sent again, from the phone's memory.
 - The raw recording is never stored. So closing the tab before the video exists loses the telling, and the app warns first.
 
@@ -172,6 +172,7 @@ flowchart LR
 | Bulbul over 6 s | Captions and music |
 | Sound refused by the phone | A big Play button |
 | Daily limit | "Bolbo is full for today". Watching always works |
+| The credits at Sarvam are used up | "Bolbo's AI is resting", and "Try again". A telling still becomes a video, as when Saaras fails. Reading, watching and all that was made before still work |
 
 ## Security
 
